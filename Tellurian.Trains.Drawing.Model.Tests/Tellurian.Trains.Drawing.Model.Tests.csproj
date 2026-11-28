@@ -18,6 +18,9 @@
     <!-- The sample catalogue for tests (TestData/SampleCatalogue.cs): the app has no built-in catalogue. -->
     <Compile Include="..\TestData\SampleCatalogue.cs" Link="TestData\SampleCatalogue.cs" />
     <EmbeddedResource Include="..\TestData\sample.catalogue.json" LogicalName="sample.catalogue.json" />
+    <!-- A user's catalogue, fetched from the Module Registry before it gave extended standards, and the Registry's catalogue for H0 and SE after. -->
+    <EmbeddedResource Include="..\TestData\user.catalogue.json" LogicalName="user.catalogue.json" />
+    <EmbeddedResource Include="..\TestData\registry-H0-SE.catalogue.json" LogicalName="registry-H0-SE.catalogue.json" />
     <Using Include="Tellurian.Trains.Drawing.TestData" />
   </ItemGroup>
 

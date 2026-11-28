@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 2,
-  "appVersion": "0.9.1",
+  "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "c2546af3-f9a0-43b6-ba91-c05dbb9454ae",
+      "id": "4079eea6-b368-4307-8cce-06b0086edc2d",
       "name": "Terminus",
       "hasFremoDesignation": false,
       "standard": {

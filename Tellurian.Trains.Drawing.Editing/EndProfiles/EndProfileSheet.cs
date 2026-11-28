@@ -73,7 +73,7 @@ public static class EndProfileSheet
         var box = BoundingBox.Empty.Including(Point.Origin);
         if (profile.Outline is { } outline) box = box.Union(outline.ToPath().Bounds);
         if (profile.GroundLine is { } ground) box = box.Union(ground.ToPath().Bounds);
-        foreach (var track in profile.Tracks) box = box.Union(EndProfileScene.TrackBounds(track));
+        foreach (var track in profile.Tracks) box = box.Union(profile.TrackBounds(track));
         foreach (var circle in profile.ScrewHoles.Concat(profile.Dowels))
             box = box.Union(BoundingBox.FromPoints([circle.Center]).Inflated(circle.Diameter / 2));
         return box.Width < Tolerance.Length || box.Height < Tolerance.Length ? box.Inflated(EmptySize / 2) : box;

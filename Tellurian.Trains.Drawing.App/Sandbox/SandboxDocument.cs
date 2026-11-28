@@ -1,13 +1,13 @@
 using System.Text.Json.Serialization;
-using Tellurian.Trains.Schedules.Model.Geometry;
 using Tellurian.Trains.Drawing.Model;
+using Tellurian.Trains.Schedules.Model.Geometry;
 
 namespace Tellurian.Trains.Drawing.App.Sandbox;
 
 /// <summary>The sandbox's test document: shapes to pan, zoom, select, move and undo, and dimensions.</summary>
 public sealed record SandboxDocument(IReadOnlyList<SandboxShape> Shapes)
 {
-    public static SandboxDocument Sample { get; } = new(
+    public static SandboxDocument SampleDocument { get; } = new(
     [
         new(Guid.NewGuid(), PathDrawing.Rectangle(new(600, 250), 1200, 500, Angle.Zero)),
         new(Guid.NewGuid(), PathDrawing.Rectangle(new(2000, 600), 800, 300, new(30))),

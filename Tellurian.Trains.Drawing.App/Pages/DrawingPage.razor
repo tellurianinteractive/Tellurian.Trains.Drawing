@@ -310,7 +310,7 @@ else if (draft is not null)
         }
         catch (Tellurian.Trains.Drawing.App.Catalogues.ModuleRegistryException ex)
         {
-            message = T.Format("RegistryError", ex.Message);
+            message = T.Format(ex.TextKey, ex.Message);
         }
         catch (StorageException ex)
         {

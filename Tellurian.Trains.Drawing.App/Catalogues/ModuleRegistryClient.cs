@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using Microsoft.AspNetCore.Components.WebAssembly.Http;
 
 namespace Tellurian.Trains.Drawing.App.Catalogues;
 
@@ -12,8 +13,12 @@ namespace Tellurian.Trains.Drawing.App.Catalogues;
 /// is (CA-3); public, without API key;</item>
 /// <item>saving an end profile drawing (EX-11), with the user's API key (AP-8), for users who may manage end profiles.</item>
 /// </list>
+/// A browser doesn't tell why a request failed (CORS, server down, offline and so on all give the same error), so
+/// the client works it out when one does (<see cref="ModuleRegistryFailure"/>).
 /// </summary>
-public class ModuleRegistryClient(HttpClient http)
+/// <param name="http">The client for the Registry's origin.</param>
+/// <param name="isOnline">Whether the browser has a network connection; assumed when not given.</param>
+public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = null)
 {
     /// <summary>The Registry's API.</summary>
     public const string ApiUrl = "https://moduleregistry.azurewebsites.net/api";
@@ -48,7 +53,7 @@ public class ModuleRegistryClient(HttpClient http)
     public virtual async Task<string> FetchAsync(string? scale, string? country, CancellationToken cancellationToken = default)
     {
         using var response = await SendAsync(new HttpRequestMessage(HttpMethod.Get, Address(scale, country)), cancellationToken);
-        if (!response.IsSuccessStatusCode) throw new ModuleRegistryException($"{(int)response.StatusCode} {response.ReasonPhrase}");
+        if (!response.IsSuccessStatusCode) throw new ModuleRegistryException(ModuleRegistryFailure.ErrorAnswer, $"{(int)response.StatusCode} {response.ReasonPhrase}");
         return await response.Content.ReadAsStringAsync(cancellationToken);
     }
 
@@ -88,12 +93,50 @@ public class ModuleRegistryClient(HttpClient http)
             }
             catch (HttpRequestException ex)
             {
-                throw new ModuleRegistryException(ex.Message, ex);
+                throw new ModuleRegistryException(await DiagnoseAsync(cancellationToken), ex.Message, ex);
             }
             catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new ModuleRegistryException(ex.Message, ex);
+                throw new ModuleRegistryException(ModuleRegistryFailure.TimedOut, ex.Message, ex);
             }
+        }
+    }
+
+    /// <summary>
+    /// Why a request got no answer the app could read. Offline when the browser says so. Otherwise a request in
+    /// <c>no-cors</c> mode, whose answer the app may not read, tells whether the Registry answers at all: if it does,
+    /// the browser blocked the answer to the real request, because the Registry doesn't allow this app's address.
+    /// </summary>
+    private async Task<ModuleRegistryFailure> DiagnoseAsync(CancellationToken cancellationToken)
+    {
+        if (!await IsOnlineAsync()) return ModuleRegistryFailure.Offline;
+        using var probe = new HttpRequestMessage(HttpMethod.Head, CatalogueUrl);
+        probe.SetBrowserRequestMode(BrowserRequestMode.NoCors);
+        try
+        {
+            using var _ = await http.SendAsync(probe, cancellationToken);
+            return ModuleRegistryFailure.Blocked;
+        }
+        catch (HttpRequestException)
+        {
+            return ModuleRegistryFailure.Unreachable;
+        }
+        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return ModuleRegistryFailure.Unreachable;
+        }
+    }
+
+    private async Task<bool> IsOnlineAsync()
+    {
+        if (isOnline is null) return true;
+        try
+        {
+            return await isOnline();
+        }
+        catch (Exception ex) when (ex is Microsoft.JSInterop.JSException or InvalidOperationException)
+        {
+            return true;
         }
     }
 
@@ -136,5 +179,30 @@ public enum EndProfileUploadStatus
 /// <summary>The status, and the Registry's explanation when it didn't save the drawing.</summary>
 public sealed record EndProfileUploadResult(EndProfileUploadStatus Status, string? Message = null);
 
+/// <summary>Why the app got no usable answer from the Module Registry.</summary>
+public enum ModuleRegistryFailure
+{
+    /// <summary>The browser has no network connection.</summary>
+    Offline,
+    /// <summary>
+    /// The Registry answered, but the browser didn't let the app read the answer: the Registry doesn't allow requests
+    /// from this app's address (CORS). Expected when the app runs on the developer's own computer.
+    /// </summary>
+    Blocked,
+    /// <summary>The Registry doesn't answer: it is down, or its address can't be found, or something blocks the way.</summary>
+    Unreachable,
+    /// <summary>The Registry didn't answer in time.</summary>
+    TimedOut,
+    /// <summary>The Registry answered with an error status; the message has it.</summary>
+    ErrorAnswer,
+}
+
 /// <summary>The Module Registry couldn't be reached or didn't answer as expected.</summary>
-public sealed class ModuleRegistryException(string message, Exception? innerException = null) : Exception(message, innerException);
+public sealed class ModuleRegistryException(ModuleRegistryFailure failure, string message, Exception? innerException = null) : Exception(message, innerException)
+{
+    /// <summary>Why.</summary>
+    public ModuleRegistryFailure Failure { get; } = failure;
+
+    /// <summary>The key of the text that explains the failure; it takes the message as its argument.</summary>
+    public string TextKey => $"RegistryError_{Failure}";
+}

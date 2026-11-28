@@ -115,7 +115,7 @@ public sealed class EditorSessionTests
     public async Task SandboxDocumentRoundTrips()
     {
         var store = new SandboxStore(new InMemoryWorkbench());
-        var document = SandboxDocument.Sample.WithDimension(Dimension.Place(new(0, 0), new(1000, 0), new(500, 100)));
+        var document = SandboxDocument.SampleDocument.WithDimension(Dimension.Place(new(0, 0), new(1000, 0), new(500, 100)));
         await store.SaveAsync(document);
 
         var read = await store.LoadAsync();

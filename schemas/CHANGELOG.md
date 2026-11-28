@@ -8,6 +8,15 @@ new version per file kind, and files of the older version are upgraded when they
 All five file kinds: end profile, module, catalogue, hall and hall plan files. Version 1 files are read and
 upgraded; files are written as version 2. From here on, version 2 changes only by additions.
 
+### 2026-11-28 (Schedules packages after 4.4.1)
+Additions only.
+- **`trackHeight`** on an end profile (every file kind that has end profiles): the height from the underside of the
+  track, where it stands on the end plate (with or without built-in ballast), to rail top of the tracks that state
+  none of their own, mm. Missing means 4 mm, so
+  older files read as before. Rail top stays at Y = 0, 1300 mm above the floor, whatever the height.
+- **`height`** on an end profile's track: the track's own height from its underside to rail top, mm; missing means the
+  end profile's `trackHeight`.
+
 ### 2026-11-26 (Schedules packages 4.4.0)
 Additions only.
 - **`extendsStandardId`** on a module standard (module, catalogue and hall plan files): the id of the standard it

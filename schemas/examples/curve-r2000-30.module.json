@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 2,
-  "appVersion": "0.9.1",
+  "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "7f130d82-0da1-4197-b1b9-74fb8b8111a6",
+      "id": "859fce63-4f81-4b38-89c7-1f7ee58e7a81",
       "name": "Curve R2000 30\u00B0",
       "hasFremoDesignation": false,
       "standard": {

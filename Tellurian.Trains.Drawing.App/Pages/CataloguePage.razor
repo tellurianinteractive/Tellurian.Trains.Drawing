@@ -38,6 +38,15 @@
 {
     <section class="import-preview">
         <h2>@T["ImportPreview"]</h2>
+        <p class="import-confirm-help" id="import-confirm-help">@T["ImportConfirmHelp"]</p>
+        @if (preview.Items.Count > 0)
+        {
+            <p class="note">@T["ImportChoiceNote"]</p>
+        }
+        <div class="toolbar">
+            <BusyButton Busy="busy" Key="apply-import" Class="primary" id="apply-import" Disabled="@(chosen.Count == 0 && !preview.HasEntries)" OnClick="ApplyImportAsync">@T.Format("ImportSelected", chosen.Count)</BusyButton>
+            <button type="button" id="cancel-import" @onclick="() => preview = null">@T["Cancel"]</button>
+        </div>
         @if (preview.Problems.Count > 0)
         {
             <div class="error">
@@ -69,7 +78,7 @@
                     {
                         <tr class="@item.Status.ToString().ToLowerInvariant()">
                             <td>
-                                <input type="checkbox" aria-label="@item.Imported.Designation" disabled="@(item.Status == EndProfileImportStatus.Unchanged)"
+                                <input type="checkbox" aria-label="@item.Imported.Designation" disabled="@(item.Status == EndProfileImportStatus.Unchanged || item.IsAlwaysApplied)"
                                        checked="@chosen.Contains(item)" @onchange="e => Choose(item, e.Value is true)" />
                             </td>
                             <td>@item.Imported.Designation <span class="detail">@item.Imported.Scale@(item.Imported.HasOutline() ? "" : $", {T["NoDrawing"]}")</span></td>
@@ -79,12 +88,7 @@
                     }
                 </tbody>
             </table>
-            <p class="note">@T["ImportChoiceNote"]</p>
         }
-        <div class="toolbar">
-            <BusyButton Busy="busy" Key="apply-import" Class="primary" id="apply-import" Disabled="@(chosen.Count == 0 && !preview.HasEntries)" OnClick="ApplyImportAsync">@T.Format("ImportSelected", chosen.Count)</BusyButton>
-            <button type="button" @onclick="() => preview = null">@T["Cancel"]</button>
-        </div>
     </section>
 }
 
@@ -94,28 +98,26 @@
         <h2>@T["EndProfiles"]</h2>
         <table class="table">
             <thead>
-                <tr><th>@T["EndProfile"]</th><th>@T["Scale"]</th><th>@T["Standards"]</th><th>@T["Tracks"]</th><th></th></tr>
+                <tr><th>@T["Scale"]</th><th>@T["Standards"]</th><th>@T["EndProfile"]</th><th>@T["Actions"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var profile in catalogue.EndProfiles.OrderBy(p => p.Scale).ThenBy(p => p.Designation))
                 {
                     <tr>
-                        @{ var isDrawn = profile.HasOutline(); }
-                        <td>@profile.Designation @if (!isDrawn) { <span class="detail no-drawing">@T["NoDrawing"]</span> }</td>
                         <td>@profile.Scale</td>
                         <td>@string.Join(", ", profile.Standards.Select(s => s.Name))</td>
-                        <td>@(isDrawn ? profile.Tracks.Count : "–")</td>
+                        <td>@profile.Designation</td>
                         <td class="actions">
-                            @if (isDrawn)
+                            @if (profile.HasOutline())
                             {
-                                <BusyButton Busy="busy" Key="@($"copy-{profile.Id}")" Class="link" OnClick="() => CopyAsync(profile)">@T["Copy"]</BusyButton>
-                                <BusyButton Busy="busy" Key="@($"edit-{profile.Id}")" Class="link edit-profile" OnClick="() => EditAsync(profile)">@T["EditAsDraft"]</BusyButton>
+                                <BusyButton Busy="busy" Key="@($"copy-{profile.Id}")" Class="icon" title="@T["Copy"]" aria-label="@T["Copy"]" OnClick="() => CopyAsync(profile)"><i class="fa-solid fa-copy"></i></BusyButton>
+                                <BusyButton Busy="busy" Key="@($"edit-{profile.Id}")" Class="icon edit-profile" title="@T["EditAsDraft"]" aria-label="@T["EditAsDraft"]" OnClick="() => EditAsync(profile)"><i class="fa-solid fa-pen"></i></BusyButton>
                             }
                             else
                             {
-                                <a class="create-drawing" href="@NewEndProfilePage.Url(profile.Id)">@T["CreateDrawing"]</a>
+                                <a class="button icon create-drawing" href="@NewEndProfilePage.Url(profile.Id)" title="@T["CreateDrawing"]" aria-label="@T["CreateDrawing"]"><i class="fa-solid fa-pen-ruler"></i></a>
                             }
-                            <BusyButton Busy="busy" Key="@($"delete-{profile.Id}")" Class="link" OnClick="() => RemoveAsync(profile.Designation, () => Catalogues.DeleteEndProfileAsync(profile.Id))">@T["Delete"]</BusyButton>
+                            <BusyButton Busy="busy" Key="@($"delete-{profile.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(profile.Designation, () => Catalogues.DeleteEndProfileAsync(profile.Id))"><i class="fa-solid fa-trash-can"></i></BusyButton>
                         </td>
                     </tr>
                 }
@@ -128,18 +130,18 @@
         <div class="toolbar"><a class="button" id="new-standard" href="catalogue/standard/new">@T["NewStandard"]</a></div>
         <table class="table">
             <thead>
-                <tr><th>@T["Standard"]</th><th>@T["Scale"]</th><th>@T["Field_Countries"]</th><th></th></tr>
+                <tr><th>@T["Scale"]</th><th>@T["Standard"]</th><th>@T["Field_Countries"]</th><th>@T["Actions"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var standard in catalogue.Standards.OrderBy(s => s.ScaleName).ThenBy(s => s.ShortName))
                 {
                     <tr>
-                        <td>@standard.ShortName</td>
                         <td>@standard.ScaleName</td>
+                        <td>@standard.ShortName</td>
                         <td>@string.Join(", ", standard.Countries ?? [])</td>
                         <td class="actions">
-                            <a href="catalogue/standard/@standard.Id">@T["Edit"]</a>
-                            <BusyButton Busy="busy" Key="@($"delete-{standard.Id}")" Class="link" OnClick="() => RemoveAsync(standard.ShortName, () => Catalogues.DeleteStandardAsync(standard.Id ?? Guid.Empty))">@T["Delete"]</BusyButton>
+                            <a class="button icon" href="catalogue/standard/@standard.Id" title="@T["Edit"]" aria-label="@T["Edit"]"><i class="fa-solid fa-pen"></i></a>
+                            <BusyButton Busy="busy" Key="@($"delete-{standard.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(standard.ShortName, () => Catalogues.DeleteStandardAsync(standard.Id ?? Guid.Empty))"><i class="fa-solid fa-trash-can"></i></BusyButton>
                         </td>
                     </tr>
                 }
@@ -245,14 +247,14 @@
         var result = await Catalogues.PickImportAsync(source);
         if (result is null) return;
         preview = result;
-        chosen = [.. result.Items.Where(i => i.Status is EndProfileImportStatus.New or EndProfileImportStatus.Merged)];
+        chosen = [.. result.Items.Where(i => i.IsChosenByDefault)];
     });
 
     /// <summary>Fetches the Module Registry's catalogue for the scale and country in the settings (CA-5).</summary>
     private async Task FetchFromRegistryAsync() => await RunAsync(async () =>
     {
         preview = await Catalogues.FetchFromModuleRegistryAsync();
-        chosen = [.. preview.Items.Where(i => i.Status is EndProfileImportStatus.New or EndProfileImportStatus.Merged)];
+        chosen = [.. preview.Items.Where(i => i.IsChosenByDefault)];
     });
 
     private async Task ApplyImportAsync() => await RunAsync(async () =>
@@ -304,7 +306,7 @@
         }
         catch (ModuleRegistryException ex)
         {
-            message = T.Format("RegistryError", ex.Message);
+            message = T.Format(ex.TextKey, ex.Message);
         }
         await LoadAsync();
     }

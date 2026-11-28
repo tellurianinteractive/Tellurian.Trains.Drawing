@@ -228,7 +228,29 @@ public sealed class CatalogueServiceTests
         _registry.Unreachable = unreachable;
         _registry.Status = System.Net.HttpStatusCode.ServiceUnavailable;
 
-        await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
+        Assert.AreEqual(unreachable ? ModuleRegistryFailure.Unreachable : ModuleRegistryFailure.ErrorAnswer, ex.Failure);
+    }
+
+    [TestMethod]
+    public async Task AnAnswerTheBrowserBlocksIsToldFromAnUnreachableRegistry()
+    {
+        _registry.Blocked = true;
+
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
+        Assert.AreEqual(ModuleRegistryFailure.Blocked, ex.Failure);
+        Assert.AreEqual(HttpMethod.Head, _registry.Requests[^1].Method);
+    }
+
+    [TestMethod]
+    public async Task WithoutANetworkConnectionTheRegistryIsNotProbed()
+    {
+        _registry.Unreachable = true;
+        var client = new ModuleRegistryClient(new HttpClient(_registry), () => Task.FromResult(false));
+
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => client.FetchAsync(null, null));
+        Assert.AreEqual(ModuleRegistryFailure.Offline, ex.Failure);
+        Assert.HasCount(1, _registry.Requests);
     }
 
     /// <summary>A drawn profile that is the Registry's end profile 42, in the user's catalogue at <paramref name="revision"/>.</summary>

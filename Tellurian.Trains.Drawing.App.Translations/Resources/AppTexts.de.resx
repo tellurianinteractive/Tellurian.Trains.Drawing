@@ -93,7 +93,11 @@
   <data name="ImportArchive" xml:space="preserve"><value>ZIP importieren…</value></data>
   <data name="ImportFolder" xml:space="preserve"><value>Ordner importieren…</value></data>
   <data name="FetchFromRegistry" xml:space="preserve"><value>Aus dem Modulregister holen</value></data>
-  <data name="RegistryError" xml:space="preserve"><value>Das Modulregister ist nicht erreichbar: {0}</value></data>
+  <data name="RegistryError_Offline" xml:space="preserve"><value>Das Modulregister ist nicht erreichbar: Es besteht keine Netzwerkverbindung.</value></data>
+  <data name="RegistryError_Blocked" xml:space="preserve"><value>Das Modulregister hat geantwortet, aber der Browser hat die Antwort blockiert, weil das Register keine Anfragen von dieser Webadresse annimmt. Das ist zu erwarten, wenn die App auf deinem eigenen Computer läuft.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Das Modulregister ist nicht erreichbar. Vielleicht ist es ausgefallen, oder eine Firewall oder das Netzwerk blockiert es. Versuche es später noch einmal.</value></data>
+  <data name="RegistryError_TimedOut" xml:space="preserve"><value>Das Modulregister hat nicht rechtzeitig geantwortet. Versuche es später noch einmal.</value></data>
+  <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Das Modulregister hat mit einem Fehler geantwortet: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Ins Modulregister hochladen</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} ist im Modulregister und in deinem Katalog gespeichert, als Revision {1}.</value></data>
   <data name="UploadNeedsApiKey" xml:space="preserve"><value>Gib deinen API-Schlüssel für das Modulregister in den Einstellungen ein, um Zeichnungen hochzuladen.</value></data>
@@ -105,6 +109,7 @@
   <data name="NewEndProfileFrom" xml:space="preserve"><value>Die Zeichnung wird für das Endprofil {0} in deinem Katalog erstellt: Bezeichnung, Maßstab, Norm und Verweis ins Modulregister bleiben erhalten.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Deinen Katalog exportieren…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>Zu importierende Endprofile</value></data>
+  <data name="ImportConfirmHelp" xml:space="preserve"><value>Noch ist nichts importiert. Prüfe die Liste unten und drücke dann den Import-Knopf, um die markierten Profile in deinen Katalog zu übernehmen.</value></data>
   <data name="NoEndProfilesFound" xml:space="preserve"><value>Die Dateien enthalten keine Endprofile.</value></data>
   <data name="Import" xml:space="preserve"><value>Importieren</value></data>
   <data name="ImportStatus" xml:space="preserve"><value>Status</value></data>
@@ -113,7 +118,8 @@
   <data name="ImportStatus_Unchanged" xml:space="preserve"><value>Bereits im Katalog</value></data>
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Weicht vom Katalog ab</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Wird das des Modulregisters, mit deiner Zeichnung</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Markierte Profile werden deinem Katalog hinzugefügt. Ein abweichendes Profil ersetzt das im Katalog und behält dessen Id, sodass Module, die es verwenden, die importierte Zeichnung erhalten.</value></data>
+  <data name="ImportStatus_Updated" xml:space="preserve"><value>Wird aus dem Modulregister aktualisiert</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Markierte Profile werden deinem Katalog hinzugefügt. Ein abweichendes Profil ersetzt das im Katalog und behält dessen Id, sodass Module, die es verwenden, die importierte Zeichnung erhalten. Eine neuere Version eines Profils, das du schon hast, mit derselben Id, ist von Anfang an markiert. Profile aus dem Modulregister werden immer von dort aktualisiert, da es ihr Original ist.</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>{0} markierte importieren</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} Endprofil(e) importiert.</value></data>
   <data name="Exported" xml:space="preserve"><value>Dein Katalog wurde als {0} gespeichert.</value></data>
@@ -134,6 +140,7 @@
   <data name="CopySuffix" xml:space="preserve"><value>Kopie</value></data>
   <data name="Copied" xml:space="preserve"><value>Als {0} kopiert.</value></data>
   <data name="Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Actions" xml:space="preserve"><value>Aktionen</value></data>
   <data name="ConfirmDelete" xml:space="preserve"><value>{0} aus deinem Katalog löschen?</value></data>
   <data name="Gauge" xml:space="preserve"><value>Spurweite (mm)</value></data>
   <data name="RailTopHeight" xml:space="preserve"><value>SOK (mm)</value></data>
@@ -225,13 +232,12 @@
   <data name="Designation" xml:space="preserve"><value>Bezeichnung</value></data>
   <data name="EndProfileShortName" xml:space="preserve"><value>Kurzname</value></data>
   <data name="PlateWidth" xml:space="preserve"><value>Breite des Endprofils (mm)</value></data>
-  <data name="PlateTopBelowRailTop" xml:space="preserve"><value>Oberkante unter SOK (mm)</value></data>
-  <data name="PlateBottomBelowRailTop" xml:space="preserve"><value>Unterkante unter SOK (mm)</value></data>
+  <data name="TrackHeight" xml:space="preserve"><value>Gleishöhe (mm)</value></data>
+  <data name="HeightFromTrackBed" xml:space="preserve"><value>Höhe ab Gleisunterkante (mm)</value></data>
   <data name="NumberOfTracks" xml:space="preserve"><value>Anzahl Gleise</value></data>
   <data name="CentreDistance" xml:space="preserve"><value>Gleisabstand, c/c (mm)</value></data>
   <data name="CopyScrewHolesFrom" xml:space="preserve"><value>Schraubenlöcher kopieren von</value></data>
   <data name="DesignationRequired" xml:space="preserve"><value>Gib eine Bezeichnung ein.</value></data>
-  <data name="PlateEdgesOrder" xml:space="preserve"><value>Die Unterkante muss tiefer unter SOK liegen als die Oberkante.</value></data>
   <data name="TrackCountRange" xml:space="preserve"><value>Die Anzahl der Gleise muss 0–8 sein.</value></data>
   <data name="EpTool_Select" xml:space="preserve"><value>Auswählen</value></data>
   <data name="EpTool_Outline" xml:space="preserve"><value>Umriss</value></data>
@@ -277,7 +283,6 @@
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Klicke die Punkte der Oberkante des Endprofils von links nach rechts an; Eingabe beendet. Die Seiten folgen dem ersten und letzten Punkt.</value></data>
   <data name="UpperEdgeHelpDrawing" xml:space="preserve"><value>Klicken fügt Punkte hinzu; Eingabe beendet, Rücktaste entfernt einen Punkt, Escape bricht ab.</value></data>
   <data name="PlatePane" xml:space="preserve"><value>Umriss</value></data>
-  <data name="PlateDepth" xml:space="preserve"><value>Unterkante unter SOK (mm)</value></data>
   <data name="AddPoint" xml:space="preserve"><value>Punkt hinzufügen</value></data>
   <data name="DeletePoint" xml:space="preserve"><value>Punkt löschen</value></data>
   <data name="PlateHelp" xml:space="preserve"><value>Die Oberkante ist auch die Geländelinie, die an Übergängen verglichen wird. Ziehe die Punkte in der Zeichnung oder gib sie in mm ein; Y ist unter SOK negativ.</value></data>
@@ -534,5 +539,9 @@
   <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Gleiselement {0} gehört zu keinem Gleis.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Gleis {0} hat keine Gleiselemente, daher ist seine Länge nicht bekannt.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Gleis {0} ist im Fahrplan, aber von ihm aus ist kein Modulende erreichbar.</value></data>
+  <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Gleise {0} und {1} überlappen sich. Nur ein Dreischienengleis mit zwei Spurweiten darf ein anderes Gleis überlappen, und dann haben sie eine Schiene gemeinsam.</value></data>
+  <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Schraubenlöcher {0} und {1} überlappen sich.</value></data>
+  <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Schraubenloch {0} überlappt Gleis {1}.</value></data>
+  <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Gleis {0} liegt nicht auf der Platte: Die Oberkante der Platte darunter liegt nicht an der Gleisunterkante. Passe den Umriss an.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Gleisabstand, bei dem Züge frei vorbeifahren (mm)</value></data>
 </root>

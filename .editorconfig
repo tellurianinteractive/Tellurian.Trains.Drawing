@@ -12,7 +12,7 @@ indent_style = space
 tab_width = 4
 
 # New line preferences
-end_of_line = crlf
+end_of_line = lf
 insert_final_newline = false
 
 #### .NET Coding Conventions ####
@@ -223,3 +223,61 @@ dotnet_naming_style.begins_with_i.required_prefix = I
 dotnet_naming_style.begins_with_i.required_suffix = 
 dotnet_naming_style.begins_with_i.word_separator = 
 dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+# Analyzer rules that Meziantou.Analyzer and the SDK's .NET analyzers both have.
+# Keep one rule of each pair; the list comes from Meziantou's comparison-with-other-analyzers.md.
+# Razor components are included, since their diagnostics are reported against the .razor file.
+[*.{cs,razor}]
+
+# Same rule in both: keep the SDK rule (CA), turn off the Meziantou one.
+dotnet_diagnostic.MA0001.severity = none # CA1307, CA1309, CA1310 StringComparison
+dotnet_diagnostic.MA0005.severity = none # CA1825 Array.Empty
+dotnet_diagnostic.MA0010.severity = none # CA1018 AttributeUsage
+dotnet_diagnostic.MA0011.severity = none # CA1304, CA1305 IFormatProvider
+dotnet_diagnostic.MA0012.severity = none # CA2201 reserved exception types
+dotnet_diagnostic.MA0013.severity = none # CA1058 ApplicationException
+dotnet_diagnostic.MA0014.severity = none # CA2201 reserved exception types
+dotnet_diagnostic.MA0018.severity = none # CA1000 static members on generic types (deprecated in Meziantou)
+dotnet_diagnostic.MA0027.severity = none # CA2200 rethrow
+dotnet_diagnostic.MA0028.severity = none # CA1830, CA1834 StringBuilder
+dotnet_diagnostic.MA0033.severity = none # CA2259
+dotnet_diagnostic.MA0036.severity = none # CA1052 static holder types
+dotnet_diagnostic.MA0038.severity = none # CA1822 make member static (deprecated in Meziantou)
+dotnet_diagnostic.MA0039.severity = none # CA5359 certificate validation
+dotnet_diagnostic.MA0041.severity = none # CA1822 make member static (deprecated in Meziantou)
+dotnet_diagnostic.MA0043.severity = none # CA1507 nameof
+dotnet_diagnostic.MA0046.severity = none # CA1003 event handler signature
+dotnet_diagnostic.MA0047.severity = none # CA1050 types in namespaces
+dotnet_diagnostic.MA0049.severity = none # CA1724 type name clashes with namespace
+dotnet_diagnostic.MA0057.severity = none # CA1710 identifier suffixes
+dotnet_diagnostic.MA0058.severity = none # CA1710 identifier suffixes
+dotnet_diagnostic.MA0059.severity = none # CA1710 identifier suffixes
+dotnet_diagnostic.MA0060.severity = none # CA2022 Stream.Read return value
+dotnet_diagnostic.MA0062.severity = none # CA2217 non-flags enums
+dotnet_diagnostic.MA0065.severity = none # CA1815 struct Equals/GetHashCode
+dotnet_diagnostic.MA0066.severity = none # CA1815 struct Equals/GetHashCode
+dotnet_diagnostic.MA0069.severity = none # CA2211 visible static fields
+dotnet_diagnostic.MA0070.severity = none # CA1041 Obsolete message
+dotnet_diagnostic.MA0072.severity = none # CA2219 throw in finally
+dotnet_diagnostic.MA0074.severity = none # CA1307, CA1309 culture-sensitive string methods
+dotnet_diagnostic.MA0082.severity = none # CA2242 NaN comparison
+dotnet_diagnostic.MA0086.severity = none # CA1065 exceptions in unexpected locations
+dotnet_diagnostic.MA0095.severity = none # CA1067 IEquatable and Equals
+dotnet_diagnostic.MA0097.severity = none # CA1036 IComparable operators
+dotnet_diagnostic.MA0112.severity = none # CA1860 Any() vs Count
+dotnet_diagnostic.MA0131.severity = none # CA2264
+
+# Meziantou covers more cases: keep it, turn off the SDK rule.
+dotnet_diagnostic.CA1002.severity = none  # MA0016 collection abstractions (CA only checks List<T>)
+dotnet_diagnostic.CA1819.severity = none  # MA0016 collection abstractions (CA only checks arrays)
+dotnet_diagnostic.CA1812.severity = none  # MA0182 unused internal classes (MA sees generic arguments and typeof)
+dotnet_diagnostic.CA1826.severity = none  # MA0020 indexer/Find instead of LINQ
+dotnet_diagnostic.CA1829.severity = none  # MA0020 Count property instead of Count()
+dotnet_diagnostic.CA1827.severity = none  # MA0031 Count() optimizations
+dotnet_diagnostic.CA1849.severity = none  # MA0042 blocking calls in async methods (fewer false positives)
+dotnet_diagnostic.CA1852.severity = none  # MA0053 seal classes (CA only checks some internal types)
+dotnet_diagnostic.CA2007.severity = none  # MA0004 ConfigureAwait (MA knows Blazor needs the context)
+dotnet_diagnostic.CA2016.severity = none  # MA0032, MA0040, MA0079, MA0080 forward CancellationToken
+dotnet_diagnostic.CA2208.severity = none  # MA0015 ArgumentException parameter names
+dotnet_diagnostic.CA2214.severity = none  # MA0056 virtual members called in constructors
+dotnet_diagnostic.IDE0330.severity = none # MA0158 System.Threading.Lock

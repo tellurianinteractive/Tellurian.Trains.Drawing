@@ -6,7 +6,9 @@ namespace Tellurian.Trains.Drawing.Model.Catalogues;
 
 /// <summary>
 /// Importing into the user's catalogue (UC-2, CA-2, CA-3). Each imported end profile is matched with an existing one,
-/// by id or else by designation and scale, and compared, so the user can choose which to keep. The other entries of a
+/// by id, by Module Registry id, or else by designation and scale, and compared, so the user can choose which to keep.
+/// The Module Registry is the master of the end profiles that come from it: those are always updated
+/// (<see cref="EndProfileImportStatus.Updated"/>). The other entries of a
 /// catalogue file, its scales, standards, add-ons and overrides, are taken in as they are (<see cref="Entries"/>).
 /// </summary>
 public static class EndProfileImport
@@ -85,6 +87,13 @@ public static class EndProfileImport
         ArgumentNullException.ThrowIfNull(catalogue);
         return [.. imported.DistinctBy(p => p.Id).Select(imported =>
         {
+            if (RegistryId(imported) is int registryId && (catalogue.FindEndProfile(imported.Id) ?? catalogue.EndProfiles.FirstOrDefault(p => RegistryId(p) == registryId)) is { } master)
+            {
+                var updated = FromModuleRegistry(master, imported);
+                var updates = Changes(master, updated);
+                var isSame = updates == EndProfileChanges.None && master.Id == updated.Id;
+                return new EndProfileImportItem(updated, master, isSame ? EndProfileImportStatus.Unchanged : EndProfileImportStatus.Updated, updates);
+            }
             var existing = catalogue.FindEndProfile(imported.Id) ?? catalogue.FindEndProfile(imported.Designation, imported.Scale);
             if (existing is not null && existing.HasOutline() && !imported.HasOutline())
             {
@@ -105,6 +114,41 @@ public static class EndProfileImport
         })];
     }
 
+    /// <summary>The Module Registry's id of an end profile, from its external references; null when it isn't the Registry's.</summary>
+    public static int? RegistryId(EndProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        return Schedules.Model.Layouts.ExternalReferences.ModuleRegistryId(profile.ExternalReferences, Schedules.Model.Layouts.ExternalReferences.EndProfileId);
+    }
+
+    /// <summary>
+    /// The Module Registry's end profile <paramref name="imported"/> replacing <paramref name="existing"/>, the catalogue's
+    /// with the same Registry id or id: the Registry's, with its id, short name, standards and references, the other
+    /// systems' references of the existing kept. The existing drawing is kept when the Registry has none, or an older revision.
+    /// </summary>
+    public static EndProfile FromModuleRegistry(EndProfile existing, EndProfile imported)
+    {
+        ArgumentNullException.ThrowIfNull(existing);
+        ArgumentNullException.ThrowIfNull(imported);
+        if (existing.HasOutline() && (!imported.HasOutline() || existing.Revision > imported.Revision))
+            return KeepingDrawing(existing, imported).With(p =>
+            {
+                p.Id = imported.Id;
+                p.ShortName = imported.ShortName;
+                p.Standards = [.. imported.Standards];
+            });
+        return imported.With(p => p.ExternalReferences = MergedReferences(existing.ExternalReferences, imported.ExternalReferences));
+    }
+
+    /// <summary>The references of both, those of <paramref name="imported"/> taking precedence; null when neither has any.</summary>
+    private static Dictionary<string, System.Text.Json.JsonElement>? MergedReferences(IReadOnlyDictionary<string, System.Text.Json.JsonElement>? existing, IReadOnlyDictionary<string, System.Text.Json.JsonElement>? imported)
+    {
+        if (existing is not { Count: > 0 } && imported is not { Count: > 0 }) return null;
+        var merged = existing is null ? [] : new Dictionary<string, System.Text.Json.JsonElement>(existing);
+        if (imported is not null) foreach (var (system, entry) in imported) merged[system] = entry;
+        return merged;
+    }
+
     /// <summary>
     /// An imported end profile without a shape, such as one the Module Registry has no drawing of, for an end profile
     /// that is drawn in the catalogue: the existing drawing with the imported designation, scale and standards, and the
@@ -119,12 +163,7 @@ public static class EndProfileImport
             p.Designation = imported.Designation;
             p.Scale = imported.Scale;
             if (imported.Standards.Count > 0) p.Standards = [.. imported.Standards];
-            if (imported.ExternalReferences is { Count: > 0 } references)
-            {
-                var merged = existing.ExternalReferences is null ? [] : new Dictionary<string, System.Text.Json.JsonElement>(existing.ExternalReferences);
-                foreach (var (system, entry) in references) merged[system] = entry;
-                p.ExternalReferences = merged;
-            }
+            if (imported.ExternalReferences is { Count: > 0 }) p.ExternalReferences = MergedReferences(existing.ExternalReferences, imported.ExternalReferences);
         });
     }
 
@@ -168,7 +207,7 @@ public static class EndProfileImport
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(chosen);
         var items = chosen.Where(i => i.Status != EndProfileImportStatus.Unchanged).ToList();
-        var added = items.Select(i => i.Status == EndProfileImportStatus.Merged ? i.Imported : i.Imported.With(p => p.Id = i.Existing?.Id ?? i.Imported.Id)).ToList();
+        var added = items.Select(i => KeepsImportedId(i) ? i.Imported : i.Imported.With(p => p.Id = i.Existing?.Id ?? i.Imported.Id)).ToList();
         var merges = Merges(items);
         var removed = added.Select(p => p.Id).Concat(merges.Keys).ToHashSet();
         Guid Moved(Guid id) => merges.GetValueOrDefault(id, id);
@@ -189,10 +228,13 @@ public static class EndProfileImport
     public static IReadOnlyDictionary<Guid, Guid> Merges(IEnumerable<EndProfileImportItem> chosen)
     {
         ArgumentNullException.ThrowIfNull(chosen);
-        return chosen.Where(i => i.Status == EndProfileImportStatus.Merged && i.Existing is not null && i.Existing.Id != i.Imported.Id)
+        return chosen.Where(i => KeepsImportedId(i) && i.Existing is not null && i.Existing.Id != i.Imported.Id)
             .DistinctBy(i => i.Existing!.Id)
             .ToDictionary(i => i.Existing!.Id, i => i.Imported.Id);
     }
+
+    /// <summary>Whether the profile keeps its imported id when applied: a merged one, and the Module Registry's.</summary>
+    private static bool KeepsImportedId(EndProfileImportItem item) => item.Status is EndProfileImportStatus.Merged or EndProfileImportStatus.Updated;
 
     /// <summary>What differs between two drawings of an end profile.</summary>
     public static EndProfileChanges Changes(EndProfile existing, EndProfile imported)
@@ -201,7 +243,7 @@ public static class EndProfileImport
         if (!Same(existing.Designation, imported.Designation) || !Same(existing.ShortNameOrDesignation, imported.ShortNameOrDesignation)) changes |= EndProfileChanges.Designation;
         if (!Same(existing.Scale, imported.Scale)) changes |= EndProfileChanges.Scale;
         if (!existing.Standards.Select(s => s.Id).ToHashSet().SetEquals(imported.Standards.Select(s => s.Id))) changes |= EndProfileChanges.Standards;
-        if (EndProfileComparison.CompareTracks(existing.Tracks, imported.Tracks, Tolerance.Length) != FitDifferences.None) changes |= EndProfileChanges.Tracks;
+        if (EndProfileComparison.CompareTracks(existing.Tracks, imported.Tracks, Tolerance.Length) != FitDifferences.None || TrackHeightsDiffer(existing, imported)) changes |= EndProfileChanges.Tracks;
         if (CirclesDiffer(existing.ScrewHoles, imported.ScrewHoles) || existing.ScrewHolePattern != imported.ScrewHolePattern) changes |= EndProfileChanges.ScrewHoles;
         if (CirclesDiffer(existing.Dowels, imported.Dowels)) changes |= EndProfileChanges.Dowels;
         if (PathsDiffer(existing.Outline, imported.Outline)) changes |= EndProfileChanges.Outline;
@@ -209,6 +251,11 @@ public static class EndProfileImport
         if (existing.Source != imported.Source || !ExternalReferences.Same(existing.ExternalReferences, imported.ExternalReferences)) changes |= EndProfileChanges.Source;
         return changes;
     }
+
+    /// <summary>Whether the profiles' tracks, in order, are of different heights.</summary>
+    private static bool TrackHeightsDiffer(EndProfile existing, EndProfile imported) =>
+        existing.Tracks.Count == imported.Tracks.Count &&
+        existing.Tracks.Zip(imported.Tracks).Any(t => Math.Abs(existing.TrackHeightOf(t.First) - imported.TrackHeightOf(t.Second)) > Tolerance.Length);
 
     private static bool CirclesDiffer(IReadOnlyList<Circle> a, IReadOnlyList<Circle> b) =>
         a.Count != b.Count

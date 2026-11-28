@@ -28,6 +28,15 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- All Roslyn analyzers on build and test: every CAxxxx rule enabled (latest-all) and the IDExxxx code style rules from .editorconfig enforced. -->
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- MSTest.Sdk has its own analyzer switch (MSTESTxxxx rules). -->
+    <MSTestAnalysisMode>All</MSTestAnalysisMode>
   </PropertyGroup>
+  <!-- Third-party analyzers on top of the SDK's. Rules that duplicate CA rules are turned off in .editorconfig. -->
+  <ItemGroup>
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.342" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
 </Project>

@@ -93,7 +93,11 @@
   <data name="ImportArchive" xml:space="preserve"><value>Importer ZIP…</value></data>
   <data name="ImportFolder" xml:space="preserve"><value>Importer mappe…</value></data>
   <data name="FetchFromRegistry" xml:space="preserve"><value>Hent fra Modulregisteret</value></data>
-  <data name="RegistryError" xml:space="preserve"><value>Modulregisteret kunne ikke nås: {0}</value></data>
+  <data name="RegistryError_Offline" xml:space="preserve"><value>Modulregisteret kunne ikke nås: det er ingen nettverkstilkobling.</value></data>
+  <data name="RegistryError_Blocked" xml:space="preserve"><value>Modulregisteret svarte, men nettleseren blokkerte svaret fordi registeret ikke tar imot forespørsler fra denne nettadressen. Det er ventet når appen kjører på din egen datamaskin.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Modulregisteret kunne ikke nås. Det kan være nede, eller en brannmur eller nettverket blokkerer det. Prøv igjen senere.</value></data>
+  <data name="RegistryError_TimedOut" xml:space="preserve"><value>Modulregisteret svarte ikke i tide. Prøv igjen senere.</value></data>
+  <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Modulregisteret svarte med en feil: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Last opp til Modulregisteret</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} er lagret i Modulregisteret og i katalogen din, som revisjon {1}.</value></data>
   <data name="UploadNeedsApiKey" xml:space="preserve"><value>Skriv inn API-nøkkelen din til Modulregisteret i Innstillinger for å laste opp tegninger.</value></data>
@@ -105,6 +109,7 @@
   <data name="NewEndProfileFrom" xml:space="preserve"><value>Tegningen lages for endeprofilen {0} i katalogen din: betegnelse, skala, standard og referanse i Modulregisteret beholdes.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Eksporter katalogen din…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>Endeprofiler som skal importeres</value></data>
+  <data name="ImportConfirmHelp" xml:space="preserve"><value>Ingenting er importert ennå. Gå gjennom listen nedenfor, og trykk deretter på importknappen for å ta de avkryssede profilene inn i katalogen din.</value></data>
   <data name="NoEndProfilesFound" xml:space="preserve"><value>Filene inneholder ingen endeprofiler.</value></data>
   <data name="Import" xml:space="preserve"><value>Importer</value></data>
   <data name="ImportStatus" xml:space="preserve"><value>Status</value></data>
@@ -113,7 +118,8 @@
   <data name="ImportStatus_Unchanged" xml:space="preserve"><value>Finnes allerede i katalogen</value></data>
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Avviker fra katalogen</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Blir Modulregisterets, med tegningen din</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Avkryssede profiler legges til i katalogen din. En profil som avviker, erstatter den i katalogen og beholder dens id, slik at moduler som bruker den, får den importerte tegningen.</value></data>
+  <data name="ImportStatus_Updated" xml:space="preserve"><value>Oppdateres fra Modulregisteret</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Avkryssede profiler legges til i katalogen din. En profil som avviker, erstatter den i katalogen og beholder dens id, slik at moduler som bruker den, får den importerte tegningen. En nyere versjon av en profil du allerede har, med samme id, er avkrysset fra starten. Profiler fra Modulregisteret oppdateres alltid derfra, siden registeret er originalen deres.</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>Importer {0} avkryssede</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} endeprofil(er) importert.</value></data>
   <data name="Exported" xml:space="preserve"><value>Katalogen din ble lagret som {0}.</value></data>
@@ -134,6 +140,7 @@
   <data name="CopySuffix" xml:space="preserve"><value>kopi</value></data>
   <data name="Copied" xml:space="preserve"><value>Kopiert som {0}.</value></data>
   <data name="Delete" xml:space="preserve"><value>Slett</value></data>
+  <data name="Actions" xml:space="preserve"><value>Handlinger</value></data>
   <data name="ConfirmDelete" xml:space="preserve"><value>Slette {0} fra katalogen din?</value></data>
   <data name="Gauge" xml:space="preserve"><value>Sporvidde (mm)</value></data>
   <data name="RailTopHeight" xml:space="preserve"><value>Skinnetopp (mm)</value></data>
@@ -225,13 +232,12 @@
   <data name="Designation" xml:space="preserve"><value>Betegnelse</value></data>
   <data name="EndProfileShortName" xml:space="preserve"><value>Kortnavn</value></data>
   <data name="PlateWidth" xml:space="preserve"><value>Endeprofilens bredde (mm)</value></data>
-  <data name="PlateTopBelowRailTop" xml:space="preserve"><value>Overkant under skinnetopp (mm)</value></data>
-  <data name="PlateBottomBelowRailTop" xml:space="preserve"><value>Underkant under skinnetopp (mm)</value></data>
+  <data name="TrackHeight" xml:space="preserve"><value>Sporhøyde (mm)</value></data>
+  <data name="HeightFromTrackBed" xml:space="preserve"><value>Høyde fra sporets underkant (mm)</value></data>
   <data name="NumberOfTracks" xml:space="preserve"><value>Antall spor</value></data>
   <data name="CentreDistance" xml:space="preserve"><value>Sporavstand, c/c (mm)</value></data>
   <data name="CopyScrewHolesFrom" xml:space="preserve"><value>Kopier skruehull fra</value></data>
   <data name="DesignationRequired" xml:space="preserve"><value>Skriv inn en betegnelse.</value></data>
-  <data name="PlateEdgesOrder" xml:space="preserve"><value>Underkanten må ligge lenger under skinnetopp enn overkanten.</value></data>
   <data name="TrackCountRange" xml:space="preserve"><value>Antallet spor må være 0–8.</value></data>
   <data name="EpTool_Select" xml:space="preserve"><value>Merk</value></data>
   <data name="EpTool_Outline" xml:space="preserve"><value>Omriss</value></data>
@@ -277,7 +283,6 @@
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Klikk på endeprofilens overkant fra venstre mot høyre; trykk Enter for å avslutte. Sidene følger første og siste punkt.</value></data>
   <data name="UpperEdgeHelpDrawing" xml:space="preserve"><value>Klikk for å legge til punkter; Enter avslutter, Tilbake fjerner et punkt, Escape avbryter.</value></data>
   <data name="PlatePane" xml:space="preserve"><value>Omriss</value></data>
-  <data name="PlateDepth" xml:space="preserve"><value>Underkant under skinnetopp (mm)</value></data>
   <data name="AddPoint" xml:space="preserve"><value>Legg til punkt</value></data>
   <data name="DeletePoint" xml:space="preserve"><value>Slett punkt</value></data>
   <data name="PlateHelp" xml:space="preserve"><value>Overkanten er også terrenglinjen som sammenlignes ved skjøter. Dra punktene i tegningen eller skriv dem inn i mm; Y er negativ under skinnetopp.</value></data>
@@ -534,5 +539,9 @@
   <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Sporelement {0} er ikke en del av noe spor.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Spor {0} har ingen sporelementer, så lengden er ikke kjent.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Spor {0} er i ruteplanen, men ingen av modulens ender kan nås fra det.</value></data>
+  <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Spor {0} og {1} overlapper. Bare et spor med to sporvidder kan overlappe et annet spor, og da har de én skinne felles.</value></data>
+  <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Skruehull {0} og {1} overlapper.</value></data>
+  <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Skruehull {0} overlapper spor {1}.</value></data>
+  <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Spor {0} hviler ikke på platen: platens overkant under sporet ligger ikke ved sporets underkant. Juster omrisset.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Sporavstand der tog passerer fritt (mm)</value></data>
 </root>

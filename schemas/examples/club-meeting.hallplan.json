@@ -2,12 +2,12 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 2,
-  "appVersion": "0.9.1",
+  "appVersion": "0.11.1",
   "content": {
-    "id": "dfab005d-4918-4507-a9b8-e602f1422580",
+    "id": "72e09339-52e3-4fd3-b097-ca6c661a35e3",
     "name": "Club meeting",
     "hall": {
-      "id": "b27331d5-a5de-4e6f-942e-8f2bb753993a",
+      "id": "369e5b69-6cb0-4a1f-8bcb-48ddf5d3d290",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -314,7 +314,7 @@
       "timetableStretches": [],
       "dispatchStretches": [],
       "topologyPositions": [],
-      "sourceId": "dfab005d-4918-4507-a9b8-e602f1422580",
+      "sourceId": "72e09339-52e3-4fd3-b097-ca6c661a35e3",
       "preferredStandard": {
         "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
         "shortName": "FREMO/H0-RE",
@@ -341,7 +341,7 @@
         {
           "id": 1,
           "module": {
-            "id": "70279134-4a7a-4554-aa9e-0c45bc17c0ab",
+            "id": "e6f7a2ea-64d0-45a1-b938-208d1681162e",
             "name": "Straight",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -550,7 +550,7 @@
         {
           "id": 2,
           "module": {
-            "id": "7732f4f7-1006-4eb4-b740-83ae5e83b264",
+            "id": "19024a10-a937-445b-9849-aa21a257c579",
             "name": "Curve",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -767,7 +767,7 @@
         {
           "id": 3,
           "module": {
-            "id": "4f74f746-cd91-4f47-bd3b-c7eef7be7030",
+            "id": "d03a2a80-3e43-4540-a3e1-25b1a38a06e8",
             "name": "Junction",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -1035,7 +1035,7 @@
         {
           "id": 4,
           "module": {
-            "id": "30c60e31-7c31-412d-81ef-4ea21dabe435",
+            "id": "30d5fc8d-a3e4-45aa-91a4-5891188d85bd",
             "name": "Terminus",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",

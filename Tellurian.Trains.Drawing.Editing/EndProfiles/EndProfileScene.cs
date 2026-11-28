@@ -26,7 +26,7 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
         for (var i = document.Dowels.Count - 1; i >= 0; i--)
             if (point.DistanceTo(document.Dowels[i].Center) <= document.Dowels[i].Diameter / 2 + tolerance) return Found(EndProfileItem.Dowel(i), out id);
         for (var i = document.Tracks.Count - 1; i >= 0; i--)
-            if (TrackBounds(document.Tracks[i]).Inflated(tolerance).Contains(point)) return Found(EndProfileItem.Track(i), out id);
+            if (document.TrackBounds(document.Tracks[i]).Inflated(tolerance).Contains(point)) return Found(EndProfileItem.Track(i), out id);
         if (document.Outline is { } outline)
         {
             var polyline = outline.Tessellate();
@@ -38,7 +38,7 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
 
     public BoundingBox BoundsOf(EndProfile document, EndProfileItem id) => id.Kind switch
     {
-        EndProfileItemKind.Track when id.Index < document.Tracks.Count => TrackBounds(document.Tracks[id.Index]),
+        EndProfileItemKind.Track when id.Index < document.Tracks.Count => document.TrackBounds(document.Tracks[id.Index]),
         EndProfileItemKind.ScrewHole when id.Index < document.ScrewHoles.Count => CircleBounds(document.ScrewHoles[id.Index]),
         EndProfileItemKind.Dowel when id.Index < document.Dowels.Count => CircleBounds(document.Dowels[id.Index]),
         EndProfileItemKind.Outline when document.Outline is { } outline => outline.ToPath().Bounds,
@@ -118,13 +118,6 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
         for (var i = 0; i < document.Tracks.Count; i++) yield return EndProfileItem.Track(i);
         for (var i = 0; i < document.ScrewHoles.Count; i++) yield return EndProfileItem.ScrewHole(i);
         for (var i = 0; i < document.Dowels.Count; i++) yield return EndProfileItem.Dowel(i);
-    }
-
-    /// <summary>The area a track is drawn in: its sleeper, from the sleeper's underside to rail top.</summary>
-    public static BoundingBox TrackBounds(EndProfileTrack track)
-    {
-        var half = Math.Max(TrackCrossSection.SleeperLength(track.WidestGauge), track.WidestGauge + TrackCrossSection.RailWidth(track.WidestGauge)) / 2;
-        return new(new(track.Offset - half, -TrackCrossSection.Height), new(track.Offset + half, 0));
     }
 
     private static BoundingBox CircleBounds(Circle circle) =>
