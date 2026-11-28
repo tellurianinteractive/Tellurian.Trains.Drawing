@@ -1,5 +1,13 @@
 # Versjonsmerknader
 
+## Versjon 0.12.0
+Utgitt 2026-11-28
+- Endeprofilredigeringen angir *Sporhøyde* og for hvert spor dets *Høyde fra sporets underkant*, i stedet for platens kanter under skinneoverkant. Når sporhøyden endres, flyttes den delen av platen sporet hviler på.
+- Endeprofilredigeringen advarer om spor som overlapper hverandre (unntatt et spor med dobbel sporvidde som deler en skinne), skruehull som overlapper hverandre eller et spor, og et spor som ikke hviler på platen.
+- Når Modulregisteret ikke kan nås, forteller meldingen hvorfor: ikke noe nettverk, nettleseren blokkerte svaret, ikke noe svar i tide eller en feil fra registeret.
+- Ved import av endeprofiler er en nyere versjon av en profil du allerede har, krysset av fra starten, og profiler fra Modulregisteret oppdateres alltid derfra.
+- En ny versjon av filformatet, felles med de andre Tellurian Trains-appene: om en modul har en duck-under, er en endestasjon og hvilke sporvidder den har, utledes av tegningen i stedet for å lagres. Filer fra tidligere versjoner leses som før.
+
 ## Versjon 0.11.1
 Utgitt 2026-11-26
 - Knapper som leser eller lagrer data, viser et snurrende symbol mens de arbeider, og sidens andre slike knapper venter til de er ferdige.
