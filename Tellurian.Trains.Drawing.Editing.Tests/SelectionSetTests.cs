@@ -1,3 +1,4 @@
+using Tellurian.Trains.Drawing.Editing.Spatial;
 using Tellurian.Trains.Drawing.Editing.Selection;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;

@@ -235,6 +235,12 @@
             "null"
           ]
         },
+        "bedWidth": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "railSystem": {
           "enum": [
             "TwoRail",

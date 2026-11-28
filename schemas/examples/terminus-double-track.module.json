@@ -1,11 +1,11 @@
 {
   "format": "tellurian-drawing",
   "kind": "Module",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "4079eea6-b368-4307-8cce-06b0086edc2d",
+      "id": "b410828b-1e91-4b24-a93a-06a1d9c235d0",
       "name": "Terminus",
       "hasFremoDesignation": false,
       "standard": {
@@ -18,11 +18,7 @@
       "tracks": [],
       "addOns": [],
       "numberOfThroughTracks": 2,
-      "hasNormalGauge": true,
-      "hasNarrowGauge": false,
-      "isDuckunder": false,
       "isTurntable": false,
-      "isEndOfLine": true,
       "isEndProfileSwitcher": false,
       "isSignalModule": false,
       "isStandAlone": false,

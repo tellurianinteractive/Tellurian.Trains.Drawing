@@ -3,6 +3,7 @@ using Tellurian.Trains.Drawing.Model.Catalogues;
 using Tellurian.Trains.Drawing.Model.EndProfiles;
 using Tellurian.Trains.Drawing.Model.Modules;
 using Tellurian.Trains.Drawing.Model.Tracks;
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 using Shared = Tellurian.Trains.Schedules.Model.Layouts;
 
 namespace Tellurian.Trains.Drawing.Model.Files;
@@ -29,7 +30,7 @@ namespace Tellurian.Trains.Drawing.Model.Files;
 [JsonSerializable(typeof(DrawingFile<Catalogue>))]
 [JsonSerializable(typeof(DrawingFile<Hall>))]
 [JsonSerializable(typeof(DrawingFile<HallPlan>))]
-[JsonSerializable(typeof(Shared.ModuleStandard), TypeInfoPropertyName = "SharedModuleStandard")]
+[JsonSerializable(typeof(Tellurian.Trains.Schedules.Model.Drawings.ModuleStandard), TypeInfoPropertyName = "SharedModuleStandard")]
 [JsonSerializable(typeof(Shared.Scale), TypeInfoPropertyName = "SharedScale")]
 [JsonSerializable(typeof(DrawingFileKind))]
 [JsonSerializable(typeof(IReadOnlyList<DrawingRevision>))]

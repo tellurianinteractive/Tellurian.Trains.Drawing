@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Schema;
 using System.Text.Json.Serialization.Metadata;
 using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 using static Tellurian.Trains.Schedules.Model.Layouts.LayoutSerialization;
 using SharedLayout = Tellurian.Trains.Schedules.Model.Layouts.Layout;
 

@@ -1,13 +1,13 @@
 {
   "format": "tellurian-drawing",
   "kind": "HallPlan",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "appVersion": "0.11.1",
   "content": {
-    "id": "72e09339-52e3-4fd3-b097-ca6c661a35e3",
+    "id": "07e6d4f1-9e58-4b08-a635-e260a8e9bc74",
     "name": "Club meeting",
     "hall": {
-      "id": "369e5b69-6cb0-4a1f-8bcb-48ddf5d3d290",
+      "id": "24a9aeac-e7a2-46cc-b0b5-455c13f43c9d",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -238,83 +238,12 @@
     },
     "layout": {
       "name": "Club meeting",
-      "settings": {
-        "identity": {
-          "theme": "European",
-          "scaleId": 3,
-          "defaultCountryId": 1
-        },
-        "general": {
-          "startDay": "Monday",
-          "maxSessions": 14,
-          "startTime": "06:00:00",
-          "endTime": "20:00:00",
-          "trainsPerTicket": 4,
-          "reportFontFamily": ""
-        },
-        "graphicTimetable": {
-          "showDepartureMinutes": true,
-          "minuteSpacing": 2,
-          "kilometerSpacing": 3,
-          "stationSpacing": 100,
-          "trackSpacing": 8,
-          "trainLabelFontSize": 8,
-          "printHourSpacingMm": 18,
-          "printKilometerSpacingMm": 1,
-          "printStationSpacingMm": 20,
-          "printTrackSpacingMm": 2
-        },
-        "timeAndSpeed": {
-          "fastClockSpeed": 5,
-          "slow": {
-            "scaleSpeedKmh": 60,
-            "realSpeedMetersPerSecond": 0.15
-          },
-          "normal": {
-            "scaleSpeedKmh": 100,
-            "realSpeedMetersPerSecond": 0.25
-          },
-          "high": {
-            "scaleSpeedKmh": 200,
-            "realSpeedMetersPerSecond": 0.35
-          },
-          "stationTimings": {
-            "minimumStopMinutes": 3,
-            "locoRunaroundRealMinutes": 5,
-            "trainClearanceRealMinutes": 1
-          },
-          "distanceFactor": 1
-        },
-        "validation": {
-          "validateStationCalls": true,
-          "validateStationTracks": true,
-          "validateStretches": true,
-          "validateTrainSpeed": true,
-          "validateRouteContinuity": true,
-          "validateTrainNumbers": true,
-          "validatePassengerExchange": true,
-          "validateStopPatterns": true,
-          "validateScheduledTracks": true,
-          "validateRequiredStopTimes": true,
-          "validateSchedules": true,
-          "validateLocomotiveCoverage": true,
-          "validateDriverDuties": true,
-          "minTrainSpeedMetersPerClockMinute": 0.3,
-          "maxTrainSpeedMetersPerClockMinute": 10
-        },
-        "integration": {
-          "moduleRegistryApiUrl": "https://moduleregistry.azurewebsites.net"
-        }
-      },
       "countries": [],
-      "companies": [],
       "regions": [],
       "operationLocations": [],
       "trackStretches": [],
-      "timetableStretches": [],
-      "dispatchStretches": [],
-      "topologyPositions": [],
-      "sourceId": "72e09339-52e3-4fd3-b097-ca6c661a35e3",
+      "stretchLines": [],
+      "sourceId": "07e6d4f1-9e58-4b08-a635-e260a8e9bc74",
       "preferredStandard": {
         "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
         "shortName": "FREMO/H0-RE",
@@ -341,7 +270,7 @@
         {
           "id": 1,
           "module": {
-            "id": "e6f7a2ea-64d0-45a1-b938-208d1681162e",
+            "id": "d31812dd-e08a-4692-bd5c-343278605f9a",
             "name": "Straight",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -352,7 +281,6 @@
             },
             "tracks": [],
             "addOns": [],
-            "hasNormalGauge": true,
             "revisionLog": [],
             "drawing": {
               "exits": [
@@ -550,7 +478,7 @@
         {
           "id": 2,
           "module": {
-            "id": "19024a10-a937-445b-9849-aa21a257c579",
+            "id": "bef7261f-371c-478c-a909-418678eacc9d",
             "name": "Curve",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -561,7 +489,6 @@
             },
             "tracks": [],
             "addOns": [],
-            "hasNormalGauge": true,
             "revisionLog": [],
             "drawing": {
               "exits": [
@@ -767,7 +694,7 @@
         {
           "id": 3,
           "module": {
-            "id": "d03a2a80-3e43-4540-a3e1-25b1a38a06e8",
+            "id": "69f9d07c-d085-442d-869b-fd646169551c",
             "name": "Junction",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -778,7 +705,6 @@
             },
             "tracks": [],
             "addOns": [],
-            "hasNormalGauge": true,
             "revisionLog": [],
             "drawing": {
               "exits": [
@@ -1035,7 +961,7 @@
         {
           "id": 4,
           "module": {
-            "id": "30d5fc8d-a3e4-45aa-91a4-5891188d85bd",
+            "id": "c8e82774-01b8-4660-b5d8-848de2044a55",
             "name": "Terminus",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -1047,8 +973,6 @@
             "tracks": [],
             "addOns": [],
             "numberOfThroughTracks": 2,
-            "hasNormalGauge": true,
-            "isEndOfLine": true,
             "revisionLog": [],
             "drawing": {
               "exits": [

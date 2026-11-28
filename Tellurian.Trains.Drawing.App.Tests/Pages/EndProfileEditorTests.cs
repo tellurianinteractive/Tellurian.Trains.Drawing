@@ -40,7 +40,7 @@ public sealed class EndProfileEditorTests
         var page = context.Render<NewEndProfilePage>();
         double Shown(string id) => double.Parse(page.Find(id).GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
 
-        Assert.AreEqual(Schedules.Model.Layouts.EndProfiles.TrackCrossSection.DefaultHeight, Shown("#track-height"), TestTolerance.Precision);
+        Assert.AreEqual(Schedules.Model.Drawings.EndProfiles.TrackCrossSection.DefaultHeight, Shown("#track-height"), TestTolerance.Precision);
         page.Find("#designation").Change("BED");
         page.Find("#track-height").Change("5");
         page.Find("#height-from-track-bed").Change("104");

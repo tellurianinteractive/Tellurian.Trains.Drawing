@@ -1,5 +1,5 @@
 using Tellurian.Trains.Schedules.Model.Geometry;
-using static Tellurian.Trains.Schedules.Model.Layouts.ModuleExtensions;
+using static Tellurian.Trains.Schedules.Model.Drawings.ModuleExtensions;
 
 namespace Tellurian.Trains.Drawing.Model.Modules;
 

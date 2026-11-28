@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Model.Files;
 
 /// <summary>

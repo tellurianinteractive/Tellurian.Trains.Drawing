@@ -5,6 +5,7 @@ using Tellurian.Trains.Drawing.Model.EndProfiles;
 using Tellurian.Trains.Drawing.Model.Files;
 using Tellurian.Trains.Drawing.Model.Modules;
 using Tellurian.Trains.Drawing.Model.Tracks;
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
 
 namespace Tellurian.Trains.Drawing.Editing.Modules;

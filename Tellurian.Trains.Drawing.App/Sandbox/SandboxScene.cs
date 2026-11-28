@@ -1,5 +1,6 @@
 using Tellurian.Trains.Drawing.Editing.Commands;
 using Tellurian.Trains.Drawing.Editing.Snapping;
+using Tellurian.Trains.Drawing.Editing.Spatial;
 using Tellurian.Trains.Drawing.Editing.Tools;
 using Tellurian.Trains.Schedules.Model.Geometry;
 using Tellurian.Trains.Drawing.Model;

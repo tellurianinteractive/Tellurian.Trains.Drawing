@@ -6,10 +6,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Tellurian.Trains.Schedules.Exporters.Drawing" Version="4.4.4" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Importers.Drawing" Version="4.4.4" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Model.Geometry" Version="4.4.4" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Model.Layouts" Version="4.4.4" />
+    <PackageReference Include="Tellurian.Trains.Schedules.Exporters.Drawing" Version="5.0.0" />
+    <PackageReference Include="Tellurian.Trains.Schedules.Importers.Drawing" Version="5.0.0" />
+    <PackageReference Include="Tellurian.Trains.Schedules.Model.Drawings" Version="5.0.0" />
+    <PackageReference Include="Tellurian.Trains.Schedules.Model.Geometry" Version="5.0.0" />
+    <PackageReference Include="Tellurian.Trains.Schedules.Model.Layouts" Version="5.0.0" />
     <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
   </ItemGroup>
 

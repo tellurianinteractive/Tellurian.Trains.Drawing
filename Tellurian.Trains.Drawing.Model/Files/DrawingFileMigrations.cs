@@ -1,12 +1,13 @@
 using System.Text.Json.Nodes;
 
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Model.Files;
 
 /// <summary>The migration pipeline: older schema versions are upgraded step by step on load (spec §6).</summary>
 public static class DrawingFileMigrations
 {
     /// <summary>All migrations of this library: from version 1 to 2 for every kind.</summary>
-    public static IReadOnlyList<DrawingFileMigration> All { get; } = [.. SchemaVersion2.Migrations];
+    public static IReadOnlyList<DrawingFileMigration> All { get; } = [.. SchemaVersion2.Migrations, .. SchemaVersion3.Migrations];
 
     /// <summary>
     /// Upgrades <paramref name="content"/> from <paramref name="fromVersion"/> to <paramref name="toVersion"/>

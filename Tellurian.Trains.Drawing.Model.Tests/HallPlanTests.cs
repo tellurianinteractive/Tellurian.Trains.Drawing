@@ -30,7 +30,7 @@ public sealed class HallPlanTests
         Assert.AreEqual(json, DrawingFileSerializer.Serialize(read));
         Assert.AreEqual(plan.Anchors[0].Pose, read.Anchors[0].Pose);
         Assert.AreEqual(plan.Acknowledgements[0].Time, read.Acknowledgements[0].Time);
-        Assert.AreEqual(plan.Id, read.Layout.SourceId, "the layout has the hall plan's identity");
+        Assert.AreEqual(plan.Id, read.Layout.Layout.SourceId, "the layout has the hall plan's identity");
         Assert.AreEqual("Club meeting", HallPlanFile.ReadLayout(json).Name, "the planner reads the layout as written");
     }
 

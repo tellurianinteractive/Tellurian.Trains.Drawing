@@ -1,11 +1,11 @@
 {
   "format": "tellurian-drawing",
   "kind": "Module",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "859fce63-4f81-4b38-89c7-1f7ee58e7a81",
+      "id": "af3ca018-552f-480b-a1e1-b11d3e627f2a",
       "name": "Curve R2000 30\u00B0",
       "hasFremoDesignation": false,
       "standard": {
@@ -18,11 +18,7 @@
       "tracks": [],
       "addOns": [],
       "numberOfThroughTracks": 1,
-      "hasNormalGauge": true,
-      "hasNarrowGauge": false,
-      "isDuckunder": false,
       "isTurntable": false,
-      "isEndOfLine": false,
       "isEndProfileSwitcher": false,
       "isSignalModule": false,
       "isStandAlone": false,

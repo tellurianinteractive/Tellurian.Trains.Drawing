@@ -29,7 +29,7 @@ public sealed class DrawingFileSchemaTests
 
     [TestMethod]
     public void SchemaVersionIsInTheFileName() =>
-        Assert.AreEqual("module.v2.json", DrawingFileSchema.FileName(DrawingFileKind.Module));
+        Assert.AreEqual("module.v3.json", DrawingFileSchema.FileName(DrawingFileKind.Module));
 
     [TestMethod]
     public void EveryKindHasASchema() =>

@@ -4,6 +4,18 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## Version 3 of module and hall plan files (Schedules 5.0.0, 2026-11-28)
+Module and hall plan files only; end profile, catalogue and hall files stay at version 2. Version 2 files are read and
+upgraded (`DrawingMigrations.ModuleToVersion3`, `HallPlanToVersion3`).
+- A module no longer has **`hasNormalGauge`** and **`hasNarrowGauge`**: its gauges and rail systems are those of its
+  exits' end profiles.
+- A module no longer has **`isDuckunder`** and **`isEndOfLine`**: they follow from the drawing (duck-under areas, one
+  exit).
+- A hall plan's layout block no longer has the planner's own data (**`settings`**, **`companies`**,
+  **`timetableStretches`**, **`dispatchStretches`**, **`topologyPositions`**, and on a location its timings, phone
+  number, instructions, hide flags, staffing, start labels, split dispatch list and passenger interchange, and on a
+  track its route); the planner keeps them. A station and an industrial area may have **`hasSignals`**.
+
 ## Version 2 (complete; released with the next release of Module Draw)
 All five file kinds: end profile, module, catalogue, hall and hall plan files. Version 1 files are read and
 upgraded; files are written as version 2. From here on, version 2 changes only by additions.

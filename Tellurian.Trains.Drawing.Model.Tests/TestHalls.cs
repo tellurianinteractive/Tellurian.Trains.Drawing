@@ -46,7 +46,7 @@ internal static class TestHalls
         var hall = Club();
         var standard = catalogue.FindStandard(Fremo)!;
 
-        var layout = new Layout { PreferredStandard = standard };
+        var layout = new DrawnLayout { PreferredStandard = standard };
         layout.Include(standard);
         foreach (var id in modules.SelectMany(m => m.Drawing.Exits).Select(e => e.EndProfile.Id).Distinct()) layout.Include(catalogue.FindEndProfile(id)!);
         var placed = modules.Select(m => layout.Place(m)).ToArray();
@@ -93,7 +93,7 @@ internal static class TestHalls
         return plan;
     }
 
-    private static LineEntry Entry(LayoutModule module) => new() { ModuleId = module.Id };
+    private static LineEntry Entry(PlacedModule module) => new() { ModuleId = module.Id };
 
     private static Module Draw(Catalogue catalogue, AutoDrawParameters parameters) =>
         ModuleAutoDraw.Create(parameters, catalogue).Module ?? throw new InvalidOperationException($"{parameters.Name} couldn't be drawn.");
