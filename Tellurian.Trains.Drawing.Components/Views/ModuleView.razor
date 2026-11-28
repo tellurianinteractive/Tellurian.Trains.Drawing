@@ -1,5 +1,6 @@
 @using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Rendering
+@using Tellurian.Trains.Drawing.Editing.Modules
 @using Tellurian.Trains.Drawing.Editing.Viewing
 @using Tellurian.Trains.Schedules.Model.Geometry
 @using Tellurian.Trains.Drawing.Model.Catalogues
@@ -104,6 +105,19 @@ else
                     <WorldText At="ownerAt" Text="@moduleName.Owner" Size="ownerSize" Rotation="placement.Rotation" Class="md-label md-module-owner" />
                 }
             }
+            @if (Show(ModuleLayers.Measures) && _dimensions is { } measures)
+            {
+                <g class="md-measures">
+                    @foreach (var dimension in measures.Lines)
+                    {
+                        <DimensionLine Dimension="dimension" TextSize="MarkerSize" />
+                    }
+                    @if (measures.CurveText is { } curve && measures.CurveTextAt is { } curveAt)
+                    {
+                        <WorldText At="curveAt" Text="@curve" Size="MarkerSize" Class="md-label md-curve-measure" />
+                    }
+                </g>
+            }
             @if (Show(ModuleLayers.Labels))
             {
                 @foreach (var label in _drawing.Labels.Where(l => !string.IsNullOrWhiteSpace(l.Text)))
@@ -149,6 +163,7 @@ else
     private BoundingBox _bounds;
     private ModuleNameText? _name;
     private ModuleNamePlacement? _namePlacement;
+    private ModuleDimensionSet? _dimensions;
     private Viewport _view = default!;
     private object? _source;
 
@@ -183,6 +198,12 @@ else
     /// With <see cref="Json"/>, profiles it doesn't find are taken from the file.
     /// </summary>
     [Parameter] public Func<Guid, EndProfile?>? EndProfiles { get; set; }
+
+    /// <summary>
+    /// The module's measures, drawn with <see cref="ModuleLayers.Measures"/>; when not given they are worked out from the
+    /// drawing and its end profiles.
+    /// </summary>
+    [Parameter] public ModuleMeasures? Measures { get; set; }
 
     /// <summary>The module's standard, for the track colour.</summary>
     [Parameter] public ModuleStandard? Standard { get; set; }
@@ -273,6 +294,8 @@ else
         _shades = Shades(drawing, _lookup);
         _profileNames = ProfileNames(drawing, _lookup);
         _bounds = Bounds(drawing, _plates);
+        _dimensions = Show(ModuleLayers.Measures) ? ModuleDimensions.Create(drawing, Measures ?? Measured(drawing, _lookup), MarkerSize * 1.5) : null;
+        if (_dimensions is { Lines.Count: > 0 } dimensions) _bounds = _bounds.Union(dimensions.Bounds.Inflated(MarkerSize * 2));
         if (fit) _view = Viewport.Fit(_bounds, Width, Height);
         _name = ModuleNameLabel.Text(_module!);
         _trackLabels = StationTrackLabels.Of(Tracks ?? (IEnumerable<Tellurian.Trains.Schedules.Model.Layouts.StationTrack>?)_module?.Tracks ?? [], drawing);
@@ -280,6 +303,19 @@ else
     }
 
     private bool Show(ModuleLayers layer) => Layers.HasFlag(layer);
+
+    // The measures of the drawing as the shared model works them out; none when an end profile can't be found.
+    private static ModuleMeasures? Measured(ModuleDrawing drawing, Func<Guid, EndProfile?>? lookup)
+    {
+        try
+        {
+            return ModuleMeasurement.Derive(drawing, lookup ?? (_ => null));
+        }
+        catch (KeyNotFoundException)
+        {
+            return null;
+        }
+    }
 
     private IEnumerable<SegmentPath> PublicSidePaths()
     {

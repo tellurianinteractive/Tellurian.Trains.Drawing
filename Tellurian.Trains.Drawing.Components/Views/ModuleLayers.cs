@@ -31,4 +31,10 @@ public enum ModuleLayers
     TrackDesignations = 1 << 9,
 
     All = Sections | EndPlates | Tracks | Exits | OperatorSpaces | PublicSides | DuckUnderAreas | Labels | Name | TrackDesignations,
+
+    /// <summary>
+    /// The module's measures: its overall length and depth as dimension lines, and the radius and angle of a curve. Not
+    /// part of <see cref="All"/>: a host shows them when asked, e.g. the Module Registry's module page.
+    /// </summary>
+    Measures = 1 << 10,
 }
