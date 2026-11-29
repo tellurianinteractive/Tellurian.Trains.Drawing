@@ -261,6 +261,7 @@ public sealed class DrawingDocumentsTests
     [DataRow("  ", null, "Locality.locality.json")]
     [DataRow("Club hall", "old.tdhall", "old.locality.json")]
     [DataRow("Club hall", "old.hall.json", "old.locality.json")]
+    [DataRow("Club hall", "old.HALL.JSON", "old.locality.json")]
     [DataRow("Club hall", "mine.json", "mine.json")]
     public void SuggestedFileNames(string name, string? fileName, string expected)
     {

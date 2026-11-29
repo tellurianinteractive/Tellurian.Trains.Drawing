@@ -27,16 +27,4 @@ public static class ModuleDrawFiles
     /// was at an earlier one; a file already at the current version is returned as it is.
     /// </summary>
     public static string AtCurrentVersion(string json) => DrawingFileSerializer.AtCurrentVersion(json, ModuleDrawVersion.Current);
-
-    /// <summary>
-    /// The file name with a legacy extension (<c>.tdhall</c>) or a former one (<c>.hall.json</c>) replaced by the
-    /// current one (<c>.locality.json</c>); other names are kept.
-    /// </summary>
-    public static string WithCurrentExtension(string fileName, DrawingFileKind kind)
-    {
-        ArgumentNullException.ThrowIfNull(fileName);
-        return DrawingFileFormat.FormerExtension(kind) is { } former && fileName.EndsWith(former, StringComparison.OrdinalIgnoreCase)
-            ? $"{fileName[..^former.Length]}{DrawingFileFormat.Extension(kind)}"
-            : DrawingFileFormat.WithCurrentExtension(fileName, kind);
-    }
 }

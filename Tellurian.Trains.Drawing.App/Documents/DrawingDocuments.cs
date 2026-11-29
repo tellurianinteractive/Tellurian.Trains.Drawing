@@ -170,7 +170,7 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
     /// </summary>
     public static string SuggestedFileName(Draft draft)
     {
-        if (!string.IsNullOrWhiteSpace(draft.FileName)) return ModuleDrawFiles.WithCurrentExtension(draft.FileName, draft.Kind);
+        if (!string.IsNullOrWhiteSpace(draft.FileName)) return DrawingFileFormat.WithCurrentExtension(draft.FileName, draft.Kind);
         var name = new string([.. draft.Name.Trim().Select(c => char.IsControl(c) || InvalidFileNameCharacters.Contains(c) ? '-' : c)]);
         return $"{(name.Length == 0 ? draft.Kind.ToString() : name)}{DrawingFileFormat.Extension(draft.Kind)}";
     }
