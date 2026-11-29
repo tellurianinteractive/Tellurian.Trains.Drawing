@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.13.0
+Unreleased.
+- A hall is now called a *locality drawing* and a hall plan a *layout drawing*, with the same terms as in the other Tellurian Trains apps.
+- Locality drawings are saved as *.locality.json* and layout drawings as *.layoutdrawing.json*. Files named *.hall.json* or *.hallplan.json* (up to version 0.12) still open, and are saved under the new name.
+- Every file Module Draw saves carries the version of Module Draw that saved it.
+- The shared model, file format and drawing views now come from the Tellurian.Trains.Models packages, shared with the other Tellurian Trains apps. Files are read and written as before.
+
 ## Release 0.12.0
 Released 2026-11-28
 - The end profile editor gives the *Track height*, and for each track its *Height from underside of track*, instead of the plate's edges below rail top. Changing the track height moves the part of the plate the track rests on.

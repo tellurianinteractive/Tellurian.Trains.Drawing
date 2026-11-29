@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.13.0
+Noch nicht veröffentlicht.
+- Eine Halle heißt jetzt *Raumzeichnung* und ein Hallenplan *Anlagenzeichnung*, mit denselben Begriffen wie in den anderen Tellurian-Trains-Apps.
+- Raumzeichnungen werden als *.locality.json* und Anlagenzeichnungen als *.layoutdrawing.json* gespeichert. Dateien mit dem Namen *.hall.json* oder *.hallplan.json* (bis Version 0.12) öffnen sich weiterhin und werden unter dem neuen Namen gespeichert.
+- Jede Datei, die der Modulzeichner speichert, enthält die Version des Modulzeichners, die sie gespeichert hat.
+- Das gemeinsame Modell, das Dateiformat und die Zeichnungsansichten kommen jetzt aus den Paketen Tellurian.Trains.Models, gemeinsam mit den anderen Tellurian-Trains-Apps. Dateien werden wie bisher gelesen und geschrieben.
+
 ## Version 0.12.0
 Veröffentlicht am 2026-11-28
 - Der Endprofil-Editor gibt die *Gleishöhe* und für jedes Gleis seine *Höhe ab Gleisunterkante* an, statt der Kanten der Platte unter Schienenoberkante. Eine geänderte Gleishöhe verschiebt den Teil der Platte, auf dem das Gleis liegt.

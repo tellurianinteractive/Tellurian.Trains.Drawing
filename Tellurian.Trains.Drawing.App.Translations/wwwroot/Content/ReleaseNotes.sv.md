@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.13.0
+Ej utgiven än.
+- En hall heter nu *lokalritning* och en hallplan *banritning*, med samma ord som i de andra Tellurian Trains-apparna.
+- Lokalritningar sparas som *.locality.json* och banritningar som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (till och med version 0.12) öppnas fortfarande och sparas under det nya namnet.
+- Varje fil som Modulritaren sparar innehåller versionen av Modulritaren som sparade den.
+- Den gemensamma modellen, filformatet och ritningsvyerna kommer nu från paketen Tellurian.Trains.Models, gemensamma med de andra Tellurian Trains-apparna. Filer läses och skrivs som förut.
+
 ## Version 0.12.0
 Utgiven 2026-11-28
 - Ändprofilsredigeraren anger *Spårhöjd* och för varje spår dess *Höjd från spårets underkant*, i stället för plattans kanter under rälsöverkant. När spårhöjden ändras flyttas den del av plattan som spåret vilar på.

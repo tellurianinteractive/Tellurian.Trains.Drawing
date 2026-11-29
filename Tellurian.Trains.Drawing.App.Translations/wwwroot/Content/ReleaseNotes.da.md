@@ -1,5 +1,12 @@
 # Udgivelsesnoter
 
+## Version 0.13.0
+Endnu ikke udgivet.
+- En hal hedder nu *lokaletegning* og en hal-plan *anlægstegning*, med de samme ord som i de andre Tellurian Trains-apps.
+- Lokaletegninger gemmes som *.locality.json* og anlægstegninger som *.layoutdrawing.json*. Filer, der hedder *.hall.json* eller *.hallplan.json* (til og med version 0.12), åbnes stadig og gemmes under det nye navn.
+- Hver fil, Modultegneren gemmer, indeholder den version af Modultegneren, der gemte den.
+- Den fælles model, filformatet og tegningsvisningerne kommer nu fra pakkerne Tellurian.Trains.Models, fælles med de andre Tellurian Trains-apps. Filer læses og skrives som før.
+
 ## Version 0.12.0
 Udgivet 2026-11-28
 - Endeprofilredigeringen angiver *Sporhøjde* og for hvert spor dets *Højde fra sporets underkant* i stedet for pladens kanter under skinneoverkant. Når sporhøjden ændres, flyttes den del af pladen, som sporet hviler på.
