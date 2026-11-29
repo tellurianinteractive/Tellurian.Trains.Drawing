@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Tellurian.Trains.Schedules.Model.Layouts;
 
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Model.Files;
 
 /// <summary>

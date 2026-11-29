@@ -8,7 +8,7 @@ namespace Tellurian.Trains.Drawing.App.Tests.Sandbox;
 public sealed class SandboxSceneTests
 {
     private static readonly SandboxScene Scene = new();
-    private static SandboxDocument Document => SandboxDocument.Sample;
+    private static SandboxDocument Document => SandboxDocument.SampleDocument;
 
     [TestMethod]
     public void InsideOfAClosedShapeAndNearAnOpenOneAreHits()

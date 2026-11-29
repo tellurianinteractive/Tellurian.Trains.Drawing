@@ -104,7 +104,7 @@
 <p class="detail sandbox-status" id="status" aria-live="polite">@Status</p>
 
 @code {
-    private readonly EditorDocument<SandboxDocument> _document = new(SandboxDocument.Sample);
+    private readonly EditorDocument<SandboxDocument> _document = new(SandboxDocument.SampleDocument);
     private readonly SelectionSet<Guid> _selection = new();
     private readonly SandboxScene _scene = new();
     private readonly SnapEngine _snap = new(SandboxScene.IndexCellSize);
@@ -114,7 +114,7 @@
     private DimensionTool<SandboxDocument> _dimension = default!;
     private SandboxTool _activeTool = SandboxTool.Select;
     private DrawingCanvas? _canvas;
-    private Viewport _view = Viewport.Fit(SandboxDocument.Sample.Bounds, 900, 500);
+    private Viewport _view = Viewport.Fit(SandboxDocument.SampleDocument.Bounds, 900, 500);
     private string _pointer = string.Empty;
 
     private double Tolerance => _view.ToWorld(SnapEngine.DefaultTolerancePixels);
@@ -153,7 +153,7 @@
     {
         Active.Cancel();
         _selection.Clear();
-        _document.Apply(new EditCommand<SandboxDocument>("Reset", _ => SandboxDocument.Sample));
+        _document.Apply(new EditCommand<SandboxDocument>("Reset", _ => SandboxDocument.SampleDocument));
     }
 
     private ITool Active => _activeTool switch

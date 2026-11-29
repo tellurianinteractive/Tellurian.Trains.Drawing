@@ -56,14 +56,14 @@ public sealed class SchemaVersion2MigrationTests
     }
 
     [TestMethod]
-    public void MigratedFilesAreWrittenAsVersion2AndMatchTheSchema()
+    public void MigratedFilesAreWrittenAsTheCurrentVersionAndMatchTheSchema()
     {
         var module = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(Version1(ModuleFile).ToJsonString()));
         var endProfile = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(Version1(EndProfileFile).ToJsonString()));
         var hall = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeHall(Version1(HallFile).ToJsonString()));
         foreach (var (kind, json) in new[] { (DrawingFileKind.Module, module), (DrawingFileKind.EndProfile, endProfile), (DrawingFileKind.Hall, hall) })
         {
-            Assert.AreEqual(2, DrawingFileSerializer.ReadHeader(json).SchemaVersion, kind.ToString());
+            Assert.AreEqual(DrawingFileFormat.CurrentSchemaVersion(kind), DrawingFileSerializer.ReadHeader(json).SchemaVersion, kind.ToString());
             SchemaValidator.AssertValid(kind, json);
             AssertNothingOldIsWritten(json);
         }

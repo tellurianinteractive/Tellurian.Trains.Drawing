@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release 0.12.0
+Released 2026-11-28
+- The end profile editor gives the *Track height*, and for each track its *Height from underside of track*, instead of the plate's edges below rail top. Changing the track height moves the part of the plate the track rests on.
+- The end profile editor warns about tracks that overlap (except a dual-gauge track sharing a rail), screw holes that overlap each other or a track, and a track that doesn't rest on the plate.
+- When the Module Registry can't be reached, the message tells why: no network, the browser blocked the answer, no answer in time, or an error from the Registry.
+- When importing end profiles, a newer version of a profile you already have is ticked from the start, and profiles from the Module Registry are always updated from it.
+- A new version of the file format, shared with the other Tellurian Trains apps: whether a module has a duck-under, is an end of line and which gauges it has are worked out from the drawing instead of being stored. Files from earlier versions are read as before.
+
 ## Release 0.11.1
 Released 2026-11-26
 - Buttons that read or save data show a spinner while they work, and the page's other such buttons wait until they are done.

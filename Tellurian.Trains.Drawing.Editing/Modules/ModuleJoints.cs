@@ -4,6 +4,7 @@ using Tellurian.Trains.Schedules.Model.Geometry;
 using Tellurian.Trains.Drawing.Model.Files;
 using Tellurian.Trains.Drawing.Model.Modules;
 
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>

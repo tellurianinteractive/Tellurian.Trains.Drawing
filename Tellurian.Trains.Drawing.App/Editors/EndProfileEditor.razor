@@ -104,7 +104,8 @@
                     </label>
                     <label class="inline"><input type="checkbox" id="detail-dimensions" @bind="_detailDimensions" /> @T["DetailDimensions"]</label>
                     <div class="property-grid">
-                        <NumberField Label="@T["PlateDepth"]" Value="-plate.Bottom" Min="0" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetPlateBottom(-v))" />
+                        <NumberField Label="@T["TrackHeight"]" Value="_document.Current.DefaultTrackHeight" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetDefaultTrackHeight(v))" />
+                        <NumberField Label="@T["HeightFromTrackBed"]" Value="-plate.Bottom - _document.Current.DefaultTrackHeight" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetPlateBottom(-(_document.Current.DefaultTrackHeight + v)))" />
                         <NumberField Label="@T["PlateWidth"]" Value="plate.Width" ReadOnly="true" />
                     </div>
                     <table class="plate-points">
@@ -190,6 +191,7 @@
                         var track = _document.Current.Tracks[item.Index];
                         <NumberField Label="@(_origin == MeasureOrigin.PlateLowerLeft ? T["OffsetFromLeft"] : T["Offset"])" Value="Frame.ToDisplayX(track.Offset)" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Offset = Frame.FromDisplayX(v); })))" />
                         <NumberField Label="@T["Gauge"]" Value="track.Gauges.FirstOrDefault()" Unit="mm" Min="1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Gauges = [v, .. track.Gauges.Skip(1)]; })))" />
+                        <NumberField Label="@T["TrackHeight"]" Value="_document.Current.TrackHeightOf(track)" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrackHeight(item.Index, Math.Abs(v - _document.Current.DefaultTrackHeight) < Tellurian.Trains.Schedules.Model.Geometry.Tolerance.Length ? null : v))" />
                         <TextField Label="@T["Label"]" Value="@track.Label" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Label = v; })))" />
                         break;
                     case { Kind: EndProfileItemKind.ScrewHole } item when item.Index < _document.Current.ScrewHoles.Count:
@@ -246,6 +248,15 @@
                         @(_derived.IsSymmetric ? T["Symmetric"] : T.Format("AsymmetricIn", AsymmetricText))
                     </dd>
                 </dl>
+                @if (_problems.Count > 0)
+                {
+                    <ul class="error end-profile-problems" role="alert">
+                        @foreach (var problem in _problems)
+                        {
+                            <li>@ProblemText(problem)</li>
+                        }
+                    </ul>
+                }
             </section>
         </aside>
     </div>
@@ -283,6 +294,7 @@
     private DrawingCanvas? _canvas;
     private Viewport _view = default!;
     private EndProfileProperties _derived = default!;
+    private IReadOnlyList<EndProfileProblem> _problems = [];
     private string? _revisionLogJson;
     private IReadOnlyList<DrawingRevision> _revisionLog = [];
 
@@ -596,7 +608,20 @@
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document!.Current));
         _derived = EndProfileAnalysis.Analyze(_document.Current);
+        _problems = EndProfileValidation.Validate(_document.Current);
     }
+
+    /// <summary>The problem's text, naming tracks by their label, else by number, and screw holes by number.</summary>
+    private string ProblemText(EndProfileProblem problem) => problem.Code switch
+    {
+        EndProfileProblemCode.TracksOverlap => T.Format("EndProfileProblem_TracksOverlap", TrackName(problem.First), TrackName(problem.Second)),
+        EndProfileProblemCode.ScrewHoleOverlapsTrack => T.Format("EndProfileProblem_ScrewHoleOverlapsTrack", problem.First + 1, TrackName(problem.Second)),
+        EndProfileProblemCode.TrackNotOnPlate => T.Format("EndProfileProblem_TrackNotOnPlate", TrackName(problem.First)),
+        _ => T.Format($"EndProfileProblem_{problem.Code}", problem.First + 1, problem.Second + 1),
+    };
+
+    private string TrackName(int index) =>
+        _document!.Current.Tracks[index].Label is { Length: > 0 } label ? label : (index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
 
     private static DocumentReference? WithTitle(DocumentReference? source, string? title) =>
         title is null && source?.Url is null ? null : (source ?? new()) with { Title = title };

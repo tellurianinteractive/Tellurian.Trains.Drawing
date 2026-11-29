@@ -1,5 +1,13 @@
 # Versionsinformation
 
+## Version 0.12.0
+Utgiven 2026-11-28
+- Ändprofilsredigeraren anger *Spårhöjd* och för varje spår dess *Höjd från spårets underkant*, i stället för plattans kanter under rälsöverkant. När spårhöjden ändras flyttas den del av plattan som spåret vilar på.
+- Ändprofilsredigeraren varnar för spår som överlappar varandra (utom ett spår med dubbel spårvidd som delar en räl), skruvhål som överlappar varandra eller ett spår, och ett spår som inte vilar på plattan.
+- När Modulregistret inte kan nås berättar meddelandet varför: inget nätverk, webbläsaren blockerade svaret, inget svar i tid eller ett fel från registret.
+- När ändprofiler importeras är en nyare version av en profil du redan har förbockad, och profiler från Modulregistret uppdateras alltid från det.
+- En ny version av filformatet, gemensam med de andra Tellurian Trains-apparna: om en modul har en duck-under, är en ändstation och vilka spårvidder den har räknas fram ur ritningen i stället för att sparas. Filer från tidigare versioner läses som förut.
+
 ## Version 0.11.1
 Utgiven 2026-11-26
 - Knappar som läser eller sparar data visar en snurra medan de arbetar, och sidans övriga sådana knappar väntar tills de är klara.

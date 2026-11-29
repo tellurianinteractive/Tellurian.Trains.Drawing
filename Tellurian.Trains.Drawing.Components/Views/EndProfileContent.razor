@@ -28,15 +28,17 @@
         var track = Profile.Tracks[i];
         var railWidth = TrackCrossSection.RailWidth(track.WidestGauge);
         var sleeperLength = TrackCrossSection.SleeperLength(track.WidestGauge);
+        var height = Profile.TrackHeightOf(track);
+        var railHeight = TrackCrossSection.RailHeight(height);
         <g class="@Classes("ep-track", EndProfileItem.Track(i))" style="@($"--track-color: {TrackColor}")">
-            <rect class="ep-sleeper" x="@SvgPath.Number(track.Offset - sleeperLength / 2)" y="@SvgPath.Number(-TrackCrossSection.Height)" width="@SvgPath.Number(sleeperLength)" height="@SvgPath.Number(TrackCrossSection.SleeperHeight)" />
-            <rect class="ep-rail" x="@SvgPath.Number(track.Offset - track.WidestGauge / 2 - railWidth / 2)" y="@SvgPath.Number(-TrackCrossSection.RailHeight)" width="@SvgPath.Number(railWidth)" height="@SvgPath.Number(TrackCrossSection.RailHeight)" />
-            <rect class="ep-rail" x="@SvgPath.Number(track.Offset + track.WidestGauge / 2 - railWidth / 2)" y="@SvgPath.Number(-TrackCrossSection.RailHeight)" width="@SvgPath.Number(railWidth)" height="@SvgPath.Number(TrackCrossSection.RailHeight)" />
-            <line class="ep-track-centre" x1="@SvgPath.Number(track.Offset)" y1="@SvgPath.Number(-TrackCrossSection.Height)" x2="@SvgPath.Number(track.Offset)" y2="@SvgPath.Number(TrackCrossSection.RailHeight)" />
+            <rect class="ep-sleeper" x="@SvgPath.Number(track.Offset - sleeperLength / 2)" y="@SvgPath.Number(-height)" width="@SvgPath.Number(sleeperLength)" height="@SvgPath.Number(TrackCrossSection.SleeperHeight(height))" />
+            <rect class="ep-rail" x="@SvgPath.Number(track.Offset - track.WidestGauge / 2 - railWidth / 2)" y="@SvgPath.Number(-railHeight)" width="@SvgPath.Number(railWidth)" height="@SvgPath.Number(railHeight)" />
+            <rect class="ep-rail" x="@SvgPath.Number(track.Offset + track.WidestGauge / 2 - railWidth / 2)" y="@SvgPath.Number(-railHeight)" width="@SvgPath.Number(railWidth)" height="@SvgPath.Number(railHeight)" />
+            <line class="ep-track-centre" x1="@SvgPath.Number(track.Offset)" y1="@SvgPath.Number(-height)" x2="@SvgPath.Number(track.Offset)" y2="@SvgPath.Number(railHeight)" />
         </g>
         @if (Show(EndProfileLayers.Labels) && track.Label is { } label)
         {
-            <WorldText At="new(track.Offset, TrackCrossSection.RailHeight + TextSize)" Text="@label" Size="TextSize" />
+            <WorldText At="new(track.Offset, railHeight + TextSize)" Text="@label" Size="TextSize" />
         }
     }
 }
@@ -100,7 +102,7 @@
         var box = BoundingBox.Empty.Including(Point.Origin);
         if (profile.Outline is { } outline) box = box.Union(outline.ToPath().Bounds);
         if (profile.GroundLine is { } ground) box = box.Union(ground.ToPath().Bounds);
-        foreach (var track in profile.Tracks) box = box.Union(Editing.EndProfiles.EndProfileScene.TrackBounds(track));
+        foreach (var track in profile.Tracks) box = box.Union(profile.TrackBounds(track));
         foreach (var hole in profile.ScrewHoles.Concat(profile.Dowels)) box = box.Including(hole.Center);
         return box.Inflated(Math.Max(Math.Max(box.Width, box.Height) * MarginPerSize, 10));
     }

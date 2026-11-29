@@ -126,7 +126,7 @@ public sealed class DrawingFileTests
         CollectionAssert.AreEqual(new[] { "format", "kind", "schemaVersion", "appVersion", "content" }, json.Select(p => p.Key).ToArray());
         Assert.AreEqual(DrawingFileFormat.Format, (string?)json["format"]);
         Assert.AreEqual("Module", (string?)json["kind"]);
-        Assert.AreEqual(2, (int)json["schemaVersion"]!);
+        Assert.AreEqual(DrawingFileFormat.CurrentSchemaVersion(DrawingFileKind.Module), (int)json["schemaVersion"]!);
         Assert.AreEqual("1.2.3", (string?)json["appVersion"]);
     }
 

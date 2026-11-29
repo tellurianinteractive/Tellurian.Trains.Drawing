@@ -22,6 +22,14 @@ public sealed class EndProfileAnalysisTests
     }
 
     [TestMethod]
+    public void TheSampleCatalogueProfilesHaveNoOverlaps()
+    {
+        // Some sample plates are drawn below their tracks (TrackNotOnPlate), which is a warning of its own.
+        foreach (var profile in SampleCatalogue.Instance.EndProfiles)
+            Assert.IsEmpty(EndProfileValidation.Validate(profile).Where(p => p.Code != EndProfileProblemCode.TrackNotOnPlate), profile.Designation);
+    }
+
+    [TestMethod]
     public void AsymmetricGroundLineIsDetected()
     {
         var properties = EndProfileAnalysis.Analyze(TestProfiles.Asymmetric());

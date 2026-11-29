@@ -36,7 +36,7 @@ public sealed class EndProfileImportTests
         var existing = TestCatalogue.FremoSingle;
         var item = CompareOne(Shapeless(existing).With(p => p.Id = existing.Id));
 
-        Assert.AreEqual(EndProfileImportStatus.Changed, item.Status);
+        Assert.AreEqual(EndProfileImportStatus.Updated, item.Status);
         Assert.AreEqual(EndProfileChanges.Source, item.Changes);
         var applied = EndProfileImport.Apply(Catalogue, [item]).FindEndProfile(existing.Id)!;
         Assert.IsTrue(applied.HasOutline());

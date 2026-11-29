@@ -1,11 +1,11 @@
 {
   "format": "tellurian-drawing",
   "kind": "Module",
-  "schemaVersion": 2,
-  "appVersion": "0.9.1",
+  "schemaVersion": 3,
+  "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "d06fb33b-c832-4e81-afef-c976091efea3",
+      "id": "b9dec2ea-49d8-45c7-a40e-bbc55475ade9",
       "name": "Straight 1200",
       "hasFremoDesignation": false,
       "standard": {
@@ -18,11 +18,7 @@
       "tracks": [],
       "addOns": [],
       "numberOfThroughTracks": 1,
-      "hasNormalGauge": true,
-      "hasNarrowGauge": false,
-      "isDuckunder": false,
       "isTurntable": false,
-      "isEndOfLine": false,
       "isEndProfileSwitcher": false,
       "isSignalModule": false,
       "isStandAlone": false,

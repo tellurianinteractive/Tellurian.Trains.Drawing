@@ -34,12 +34,22 @@ public sealed class EndProfileEditorTests
     }
 
     [TestMethod]
-    public void TemplatePlateTopIsAtTheReferenceProfileCentreNotItsEmbankment()
+    public void TheTemplateMeasuresThePlateFromTheTrackBed()
     {
         using var context = new AppTestContext();
         var page = context.Render<NewEndProfilePage>();
-        var top = double.Parse(page.Find("#plate-top").GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
-        Assert.IsTrue(top >= Model.EndProfiles.TrackCrossSection.Height, "The top edge is below the sleepers: the track stands on the plate.");
+        double Shown(string id) => double.Parse(page.Find(id).GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
+
+        Assert.AreEqual(Schedules.Model.Drawings.EndProfiles.TrackCrossSection.DefaultHeight, Shown("#track-height"), TestTolerance.Precision);
+        page.Find("#designation").Change("BED");
+        page.Find("#track-height").Change("5");
+        page.Find("#height-from-track-bed").Change("104");
+        page.Find("form").Submit();
+
+        var profile = DrawingFileSerializer.DeserializeEndProfile(context.Workbench.Drafts.Values.Single().Json);
+        Assert.AreEqual(5, profile.TrackHeight);
+        Assert.AreEqual(-109, profile.Outline!.ToPath().Bounds.Min.Y, TestTolerance.Precision);
+        Assert.AreEqual(-5, profile.Outline!.ToPath().Bounds.Max.Y, TestTolerance.Precision);
     }
 
     [TestMethod]
@@ -55,6 +65,33 @@ public sealed class EndProfileEditorTests
         Assert.AreEqual(profile.ScrewHoles.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), page.Find("#screw-hole-count").TextContent);
         Assert.IsNotNull(page.Find("#save-to-catalogue"));
         Assert.IsNotNull(page.FindComponent<EndProfileEditor>());
+    }
+
+    [TestMethod]
+    public void OverlappingTracksAreShownAsAProblem()
+    {
+        using var context = new AppTestContext();
+        var source = SampleCatalogue.Instance.EndProfiles[0];
+        var profile = source.Copy("OVERLAPPING").With(edited => { edited.Tracks = [.. source.Tracks, source.Tracks[0].With(t => t.Label = "X")]; });
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
+
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.WaitForElement("#symmetry");
+        StringAssert.Contains(page.Find(".end-profile-problems").TextContent, "and X overlap");
+    }
+
+    [TestMethod]
+    public void ACatalogueProfileHasNoProblems()
+    {
+        using var context = new AppTestContext();
+        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("FINE");
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
+
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.WaitForElement("#symmetry");
+        Assert.IsEmpty(page.FindAll(".end-profile-problems"));
     }
 
     [TestMethod]

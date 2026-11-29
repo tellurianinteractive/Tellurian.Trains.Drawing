@@ -117,7 +117,7 @@ public sealed class CataloguePageTests
         var row = page.FindAll(".end-profiles tbody tr").Single(r => r.TextContent.Contains(profile.Designation));
         Assert.AreEqual(NewEndProfilePage.Url(profile.Id), row.QuerySelector("a.create-drawing")!.GetAttribute("href"));
         Assert.IsNull(row.QuerySelector(".edit-profile"));
-        Assert.IsNotNull(row.QuerySelector(".no-drawing"));
+        Assert.DoesNotContain("no drawing", row.TextContent);
     }
 
     [TestMethod]
@@ -135,6 +135,21 @@ public sealed class CataloguePageTests
     }
 
     [TestMethod]
+    public void TheImportIsConfirmedAboveTheListOfEndProfiles()
+    {
+        using var context = new AppTestContext(withCatalogue: false);
+        context.Registry.Json = SampleCatalogue.Json;
+        var page = context.Render<CataloguePage>();
+
+        page.Find("#fetch-registry").Click();
+
+        var markup = page.Find(".import-preview").OuterHtml;
+        StringAssert.Contains(page.Find("#import-confirm-help").TextContent, "Nothing is imported yet");
+        Assert.IsLessThan(markup.IndexOf("<table", StringComparison.Ordinal), markup.IndexOf("id=\"apply-import\"", StringComparison.Ordinal));
+        Assert.IsLessThan(markup.IndexOf("<table", StringComparison.Ordinal), markup.IndexOf("id=\"import-confirm-help\"", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
     public void ARegistryThatCantBeReachedIsShown()
     {
         using var context = new AppTestContext();
@@ -143,7 +158,19 @@ public sealed class CataloguePageTests
 
         page.Find("#fetch-registry").Click();
 
-        StringAssert.Contains(page.Find(".error").TextContent, "Failed to fetch");
+        StringAssert.Contains(page.Find(".error").TextContent, "may be down");
+    }
+
+    [TestMethod]
+    public void AnAnswerTheBrowserBlocksIsExplained()
+    {
+        using var context = new AppTestContext();
+        context.Registry.Blocked = true;
+        var page = context.Render<CataloguePage>();
+
+        page.Find("#fetch-registry").Click();
+
+        StringAssert.Contains(page.Find(".error").TextContent, "doesn't accept requests from this web address");
     }
 
     [TestMethod]

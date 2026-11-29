@@ -1,5 +1,13 @@
 # Versionshinweise
 
+## Version 0.12.0
+Veröffentlicht am 2026-11-28
+- Der Endprofil-Editor gibt die *Gleishöhe* und für jedes Gleis seine *Höhe ab Gleisunterkante* an, statt der Kanten der Platte unter Schienenoberkante. Eine geänderte Gleishöhe verschiebt den Teil der Platte, auf dem das Gleis liegt.
+- Der Endprofil-Editor warnt vor Gleisen, die sich überlappen (außer einem Dreischienengleis, das eine Schiene teilt), vor Schraublöchern, die sich oder ein Gleis überlappen, und vor einem Gleis, das nicht auf der Platte liegt.
+- Ist das Modulregister nicht erreichbar, sagt die Meldung, warum: kein Netz, der Browser hat die Antwort blockiert, keine Antwort in der Zeit oder ein Fehler des Registers.
+- Beim Import von Endprofilen ist eine neuere Version eines Profils, das Sie schon haben, von Anfang an angehakt, und Profile aus dem Modulregister werden immer von dort aktualisiert.
+- Eine neue Version des Dateiformats, gemeinsam mit den anderen Tellurian-Trains-Apps: ob ein Modul eine Durchkriechstelle hat, ein Streckenende ist und welche Spurweiten es hat, wird aus der Zeichnung ermittelt statt gespeichert. Dateien früherer Versionen werden wie bisher gelesen.
+
 ## Version 0.11.1
 Veröffentlicht am 2026-11-26
 - Schaltflächen, die Daten lesen oder speichern, zeigen während der Arbeit ein Drehsymbol, und die übrigen solchen Schaltflächen der Seite warten, bis sie fertig sind.

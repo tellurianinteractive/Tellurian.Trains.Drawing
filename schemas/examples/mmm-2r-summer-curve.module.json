@@ -1,11 +1,11 @@
 {
   "format": "tellurian-drawing",
   "kind": "Module",
-  "schemaVersion": 2,
-  "appVersion": "0.9.1",
+  "schemaVersion": 3,
+  "appVersion": "0.11.1",
   "content": {
     "module": {
-      "id": "4ccdcfc2-c7bb-4fbb-af68-0e27899613ef",
+      "id": "f699d4f8-b40f-4b8f-9adb-b5afaedfed24",
       "name": "Summer curve",
       "hasFremoDesignation": false,
       "standard": {
@@ -22,11 +22,7 @@
           "name": "MMM-Summer"
         }
       ],
-      "hasNormalGauge": true,
-      "hasNarrowGauge": false,
-      "isDuckunder": false,
       "isTurntable": false,
-      "isEndOfLine": false,
       "isEndProfileSwitcher": false,
       "isSignalModule": false,
       "isStandAlone": false,

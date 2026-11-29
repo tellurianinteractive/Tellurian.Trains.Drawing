@@ -278,6 +278,14 @@ button {
     color: var(--app-muted);
 }
 
+/* The import preview's first line: nothing is imported until the user confirms, with the button right below. */
+.import-confirm-help {
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--app-primary);
+    background: #f5f7fa;
+}
+
 .badge {
     font-size: 0.8rem;
     padding: 0.05rem 0.5rem;
@@ -388,6 +396,25 @@ a.button {
         .table .actions button + button {
             margin-left: 0.75rem;
         }
+
+        /* Icon buttons in a table row: small, side by side; the running one shows only its spinner. */
+        .table .actions .icon {
+            padding: 0.2rem 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+
+            .table .actions .icon + .icon {
+                margin-left: 0.3rem;
+            }
+
+            .table .actions .icon.busy > i {
+                display: none;
+            }
+
+            .table .actions .icon .busy-spinner {
+                margin-right: 0;
+            }
 
     .table tr.unchanged {
         color: var(--app-muted);

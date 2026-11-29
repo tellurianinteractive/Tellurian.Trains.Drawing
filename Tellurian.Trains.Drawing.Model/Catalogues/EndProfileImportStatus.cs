@@ -17,4 +17,12 @@ public enum EndProfileImportStatus
     /// drawing of it, e.g. from the Module Registry: they become one end profile, the imported one with the drawing.
     /// </summary>
     Merged,
+
+    /// <summary>
+    /// The Module Registry's end profile, which the catalogue has by its Registry id or id, differs from the catalogue's.
+    /// The Registry is the master of the end profiles that come from it, so it always replaces the catalogue's, with the
+    /// Registry's id; references to a former id move to it. When the Registry has no drawing, or an older revision than
+    /// the catalogue's, the catalogue's drawing is kept, with the Registry's designation, standards and references.
+    /// </summary>
+    Updated,
 }

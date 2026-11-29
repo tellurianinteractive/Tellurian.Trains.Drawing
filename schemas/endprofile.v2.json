@@ -161,6 +161,12 @@
             "$ref": "#/$defs/EndProfileTrack"
           }
         },
+        "trackHeight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "screwHoles": {
           "type": "array",
           "items": {
@@ -222,6 +228,18 @@
           "items": {
             "type": "number"
           }
+        },
+        "height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bedWidth": {
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "railSystem": {
           "enum": [

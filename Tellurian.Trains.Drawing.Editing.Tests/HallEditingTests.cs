@@ -14,7 +14,7 @@ public sealed class HallEditingTests
     private const double Depth = 8000;
     private const double Reach = 50;
 
-    private static Hall Hall() => Tellurian.Trains.Schedules.Model.Layouts.Halls.Hall.Rectangle("Hall", Width, Depth);
+    private static Hall Hall() => Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Hall", Width, Depth);
 
     private static Hall WithDoor() => HallCommands.AddDoor(new(3000, 100), DoorKind.Door).Apply(Hall());
 
@@ -336,7 +336,7 @@ public sealed class HallEditingTests
     [DataRow(10000.0, 11950.0, 10000.0, 12000.0, 270.0)]
     public void DoorsGoInTheShortWallsToo(double x, double y, double expectedX, double expectedY, double heading)
     {
-        var hall = HallCommands.AddDoor(new(x, y), DoorKind.Door).Apply(Tellurian.Trains.Schedules.Model.Layouts.Halls.Hall.Rectangle("Hall", 20000, 12000));
+        var hall = HallCommands.AddDoor(new(x, y), DoorKind.Door).Apply(Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Hall", 20000, 12000));
         Assert.IsTrue(hall.Doors[0].Position.IsCloseTo(new(new(expectedX, expectedY), new(heading)), Precision), hall.Doors[0].Position.ToString());
     }
 
@@ -478,7 +478,7 @@ public sealed class HallEditingTests
     [TestMethod]
     public void PrintedInformationShrinksToFitANarrowHall()
     {
-        var narrow = Tellurian.Trains.Schedules.Model.Layouts.Halls.Hall.Rectangle("Corridor", 3000, 20000);
+        var narrow = Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Corridor", 3000, 20000);
         var sheet = HallSheet.Create(narrow, ["Effective floor area: 59.4 m²"]);
         Assert.IsTrue(sheet.Information[0].Bounds.Width < 3000);
     }

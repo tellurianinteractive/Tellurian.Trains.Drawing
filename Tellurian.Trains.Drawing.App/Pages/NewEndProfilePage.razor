@@ -33,8 +33,8 @@
             </select>
         </label>
         <label><span>@T["PlateWidth"]</span><DecimalInput id="plate-width" @bind-Value="form.PlateWidth" InvalidText="@T["InvalidNumber"]" /></label>
-        <label><span>@T["PlateTopBelowRailTop"]</span><DecimalInput id="plate-top" @bind-Value="form.TopBelowRailTop" InvalidText="@T["InvalidNumber"]" /></label>
-        <label><span>@T["PlateBottomBelowRailTop"]</span><DecimalInput id="plate-bottom" @bind-Value="form.BottomBelowRailTop" InvalidText="@T["InvalidNumber"]" /></label>
+        <label><span>@T["TrackHeight"]</span><DecimalInput id="track-height" @bind-Value="form.TrackHeight" InvalidText="@T["InvalidNumber"]" /></label>
+        <label><span>@T["HeightFromTrackBed"]</span><DecimalInput id="height-from-track-bed" @bind-Value="form.HeightFromTrackBed" InvalidText="@T["InvalidNumber"]" /></label>
         <label><span>@T["NumberOfTracks"]</span><input id="track-count" type="number" min="0" max="8" @bind="form.TrackCount" /></label>
         @if (form.TrackCount > 1)
         {
@@ -74,7 +74,6 @@
     private readonly BusyState busy = new();
 
     private const double FallbackPlateWidth = 500;
-    private const double FallbackTop = 10;
     private const double FallbackBottom = 200;
     private const double FallbackCentreDistancePerGauge = 2.75;
     /// <summary>The prototype's standard gauge, mm.</summary>
@@ -131,10 +130,10 @@
         form.Gauge = gauge > 0 ? gauge : ScaleGauge(standard);
         var bounds = single?.Outline?.ToPath().Bounds;
         form.PlateWidth = bounds is { IsEmpty: false } b1 ? Math.Round(b1.Width, 1) : FallbackPlateWidth;
-        // The track stands on the plate: rails on sleepers, so the top edge is at least that far below rail top.
-        var topBelowRailTop = single?.Outline is { } outline && TopAtCentre(outline) is { } top ? Rounded(-top) : FallbackTop;
-        form.TopBelowRailTop = Math.Max(topBelowRailTop, TrackCrossSection.Height);
-        form.BottomBelowRailTop = bounds is { IsEmpty: false } b3 ? Math.Round(-b3.Min.Y, 1) : FallbackBottom;
+        // The track stands on the plate with its underside, its height below rail top; the plate's height is measured from there.
+        form.TrackHeight = single?.DefaultTrackHeight ?? TrackCrossSection.DefaultHeight;
+        var bottomBelowRailTop = bounds is { IsEmpty: false } b3 ? Math.Round(-b3.Min.Y, 1) : FallbackBottom;
+        form.HeightFromTrackBed = Rounded(bottomBelowRailTop - form.TrackHeight.Value);
         var doubleTrack = Find(standard.DefaultDoubleTrackEndProfileId) ?? ProfilesOfStandard.FirstOrDefault(p => p.Tracks.Count >= 2);
         form.CentreDistance = doubleTrack is not null && EndProfileAnalysis.Analyze(doubleTrack).TrackCentreDistances is [var cc, ..]
             ? Math.Round(cc, 1)
@@ -148,22 +147,6 @@
         var denominator = standard.Scale?.Denominator ?? catalogue?.FindScale(standard.ScaleName)?.Denominator
             ?? (catalogue is null ? null : ScaleChoices.Of(catalogue).FirstOrDefault(s => string.Equals(s.ShortName, standard.ScaleName, StringComparison.OrdinalIgnoreCase))?.Denominator);
         return denominator is > 0 ? Math.Round(StandardGauge / (double)denominator.Value, 1) : null;
-    }
-
-    /// <summary>
-    /// Where the plate's top edge is at the centre line: the highest point where the outline crosses X = 0. The
-    /// bounding box would include embankments beside the track, which don't belong in a rectangular template.
-    /// </summary>
-    private static double? TopAtCentre(PathDrawing outline)
-    {
-        double? top = null;
-        foreach (var (a, b) in outline.Tessellate().Edges())
-        {
-            if ((a.X < 0 && b.X < 0) || (a.X > 0 && b.X > 0) || a.X == b.X) continue;
-            var y = a.Y + (b.Y - a.Y) * (0 - a.X) / (b.X - a.X);
-            top = top is null ? y : Math.Max(top.Value, y);
-        }
-        return top;
     }
 
     /// <summary>Rounded to tenths, and never -0, which a number field would show as "-0".</summary>
@@ -182,8 +165,9 @@
             Scale = standard.ScaleName,
             Standards = [new(standard.Id ?? Guid.Empty, standard.ShortName)],
             PlateWidth = form.PlateWidth!.Value,
-            PlateTop = -form.TopBelowRailTop!.Value,
-            PlateBottom = -form.BottomBelowRailTop!.Value,
+            TrackHeight = form.TrackHeight == TrackCrossSection.DefaultHeight ? null : form.TrackHeight,
+            PlateTop = -form.TrackHeight!.Value,
+            PlateBottom = -(form.TrackHeight!.Value + form.HeightFromTrackBed!.Value),
             TrackOffsets = EndProfileTemplate.CentredOffsets(form.TrackCount ?? 0, form.CentreDistance ?? 0),
             Gauge = form.Gauge!.Value,
             RailSystem = standard.RailSystem ?? default,
@@ -223,8 +207,8 @@
     {
         if (string.IsNullOrWhiteSpace(form.Designation)) yield return T["DesignationRequired"];
         if (form.PlateWidth is not > 0) yield return T.Format("MustBePositive", T["PlateWidth"]);
-        if (form.TopBelowRailTop is null || form.BottomBelowRailTop is null || form.BottomBelowRailTop <= form.TopBelowRailTop)
-            yield return T["PlateEdgesOrder"];
+        if (form.TrackHeight is not > 0) yield return T.Format("MustBePositive", T["TrackHeight"]);
+        if (form.HeightFromTrackBed is not > 0) yield return T.Format("MustBePositive", T["HeightFromTrackBed"]);
         if (form.TrackCount is < 0 or > 8 or null) yield return T["TrackCountRange"];
         if (form.TrackCount > 1 && form.CentreDistance is not > 0) yield return T.Format("MustBePositive", T["CentreDistance"]);
         if (form.Gauge is not > 0) yield return T.Format("MustBePositive", T["Gauge"]);
@@ -235,8 +219,8 @@
         public string Designation { get; set; } = string.Empty;
         public Guid StandardId { get; set; }
         public double? PlateWidth { get; set; }
-        public double? TopBelowRailTop { get; set; }
-        public double? BottomBelowRailTop { get; set; }
+        public double? TrackHeight { get; set; }
+        public double? HeightFromTrackBed { get; set; }
         public int? TrackCount { get; set; } = 1;
         public double? CentreDistance { get; set; }
         public double? Gauge { get; set; }

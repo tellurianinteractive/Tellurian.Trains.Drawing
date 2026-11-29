@@ -206,6 +206,67 @@ public sealed partial class ReadOnlyViewTests
     }
 
     [TestMethod]
+    public async Task ModuleViewDrawsTheMeasuresOnlyWhenAsked()
+    {
+        var parameters = new Dictionary<string, object?>
+        {
+            [nameof(Views.ModuleView.Module)] = Station(),
+            [nameof(Views.ModuleView.EndProfiles)] = (Func<Guid, EndProfile?>)Catalogue.FindEndProfile,
+        };
+        var plain = await StaticRendering.RenderAsync<ModuleView>(parameters);
+        var measured = await StaticRendering.RenderAsync<ModuleView>(new Dictionary<string, object?>(parameters)
+        {
+            [nameof(Views.ModuleView.Layers)] = ModuleLayers.All | ModuleLayers.Measures,
+            [nameof(Views.ModuleView.Measures)] = new ModuleMeasures { Radius = 2000, Angle = 15 },
+        });
+
+        Assert.AreEqual(0, Count(plain, "md-measures"));
+        Assert.AreEqual(1, Count(measured, "md-measures"));
+        Assert.AreEqual(2, Count(measured, "dimension-line"), "The baseboard's length and depth.");
+        StringAssert.Contains(measured, ">R 2000 · 15°</text>");
+    }
+
+    [TestMethod]
+    public async Task ModuleViewWorksOutTheMeasuresWhenNotGiven()
+    {
+        var html = await StaticRendering.RenderAsync<ModuleView>(new Dictionary<string, object?>
+        {
+            [nameof(Views.ModuleView.Module)] = Station(),
+            [nameof(Views.ModuleView.EndProfiles)] = (Func<Guid, EndProfile?>)Catalogue.FindEndProfile,
+            [nameof(Views.ModuleView.Layers)] = ModuleLayers.Sections | ModuleLayers.Measures,
+        });
+        Assert.AreEqual(2, Count(html, "dimension-line"));
+    }
+
+    [TestMethod]
+    public async Task EndProfileSheetViewDimensionsTheProfile()
+    {
+        var profile = Catalogue.FindEndProfile("FREMO-H0-B96", "H0")!;
+        var html = await StaticRendering.RenderAsync<EndProfileSheetView>(new Dictionary<string, object?>
+        {
+            [nameof(Views.EndProfileSheetView.Json)] = DrawingFileSerializer.Serialize(profile),
+            [nameof(Views.EndProfileSheetView.RailTopText)] = "RÖK",
+        });
+        Assert.AreEqual(1, Count(html, "end-profile-sheet"));
+        Assert.AreEqual(1, Count(html, "ep-outline"));
+        Assert.IsGreaterThan(0, Count(html, "dimension-line"));
+        Assert.AreEqual(1, Count(html, "end-profile-sheet-title"));
+        StringAssert.Contains(html, ">RÖK</text>");
+    }
+
+    [TestMethod]
+    public async Task EndProfileSheetViewShowsTheErrorForAnUnreadableFile()
+    {
+        var html = await StaticRendering.RenderAsync<EndProfileSheetView>(new Dictionary<string, object?>
+        {
+            [nameof(Views.EndProfileSheetView.Json)] = "{",
+            [nameof(Views.EndProfileSheetView.Error)] = "Kan inte visas.",
+        });
+        StringAssert.Contains(html, "Kan inte visas.");
+        Assert.AreEqual(0, Count(html, "end-profile-sheet"));
+    }
+
+    [TestMethod]
     public async Task DimensionLineShowsTheValueOrItsText()
     {
         var dimension = Dimension.Place(new(0, 0), new(1234.4, 0), new(600, 100));

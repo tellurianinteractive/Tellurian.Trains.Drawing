@@ -1,3 +1,5 @@
+using Tellurian.Trains.Schedules.Model.Drawings.Files;
+
 namespace Tellurian.Trains.Drawing.Model.Catalogues;
 
 /// <summary>

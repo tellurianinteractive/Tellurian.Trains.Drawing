@@ -132,6 +132,42 @@ public static class EndProfileCommands
     public static IEditCommand<EndProfile> SetTrack(int index, EndProfileTrack track) =>
         new EditCommand<EndProfile>("Change track", profile => profile.With(edited => { edited.Tracks = Replace(profile.Tracks, index, track); }));
 
+    /// <summary>
+    /// Sets the height of track <paramref name="index"/>, null for the profile's (<see cref="EndProfile.TrackHeight"/>).
+    /// Rail top stays at Y = 0, so the level segment of the plate's upper edge that the track rests on moves with its
+    /// track bed (<see cref="PlateShape.WithTrackBed"/>); the rest of the outline stays.
+    /// </summary>
+    public static IEditCommand<EndProfile> SetTrackHeight(int index, double? height) =>
+        new EditCommand<EndProfile>("Change track height", profile => index < profile.Tracks.Count
+            ? WithTrackBeds(profile, profile.With(edited => { edited.Tracks = Replace(profile.Tracks, index, profile.Tracks[index].With(t => t.Height = height)); }))
+            : profile);
+
+    /// <summary>
+    /// Sets the profile's track height, for the tracks that state none of their own; the default height is stored as
+    /// none. The track bed under those tracks moves as with <see cref="SetTrackHeight"/>.
+    /// </summary>
+    public static IEditCommand<EndProfile> SetDefaultTrackHeight(double height) =>
+        new EditCommand<EndProfile>("Change track height", profile =>
+            WithTrackBeds(profile, profile.With(edited => { edited.TrackHeight = Math.Abs(height - TrackCrossSection.DefaultHeight) < Tolerance.Length ? null : height; })));
+
+    /// <summary>
+    /// <paramref name="changed"/> with the track bed of each track whose height differs from <paramref name="profile"/>'s
+    /// moved to its new height, where the plate is level at the old one under it.
+    /// </summary>
+    private static EndProfile WithTrackBeds(EndProfile profile, EndProfile changed)
+    {
+        if (PlateShape.From(profile) is not { } plate) return changed;
+        var shape = plate;
+        var tolerance = FitTolerances.Default.Joint;
+        for (var i = 0; i < profile.Tracks.Count; i++)
+        {
+            double before = profile.TrackHeightOf(profile.Tracks[i]), after = changed.TrackHeightOf(changed.Tracks[i]);
+            if (Math.Abs(before - after) < Tolerance.Length) continue;
+            if (shape.WithTrackBed(profile.Tracks[i].Offset, -before, -after, tolerance) is { } moved) shape = moved;
+        }
+        return ReferenceEquals(shape, plate) ? changed : WithPlate(changed, shape);
+    }
+
     public static IEditCommand<EndProfile> SetScrewHole(int index, Circle hole) =>
         new EditCommand<EndProfile>("Change screw hole", profile => profile.With(edited => { edited.ScrewHoles = Replace(profile.ScrewHoles, index, hole); }));
 

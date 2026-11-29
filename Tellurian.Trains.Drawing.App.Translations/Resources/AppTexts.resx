@@ -93,7 +93,11 @@
   <data name="ImportArchive" xml:space="preserve"><value>Import ZIP…</value></data>
   <data name="ImportFolder" xml:space="preserve"><value>Import folder…</value></data>
   <data name="FetchFromRegistry" xml:space="preserve"><value>Fetch from the Module Registry</value></data>
-  <data name="RegistryError" xml:space="preserve"><value>The Module Registry couldn't be reached: {0}</value></data>
+  <data name="RegistryError_Offline" xml:space="preserve"><value>The Module Registry couldn't be reached: there is no network connection.</value></data>
+  <data name="RegistryError_Blocked" xml:space="preserve"><value>The Module Registry answered, but the browser blocked the answer, because the Registry doesn't accept requests from this web address. That is expected when the app runs on your own computer.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>The Module Registry couldn't be reached. It may be down, or a firewall or the network blocks it. Try again later.</value></data>
+  <data name="RegistryError_TimedOut" xml:space="preserve"><value>The Module Registry didn't answer in time. Try again later.</value></data>
+  <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>The Module Registry answered with an error: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Upload to the Module Registry</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} is saved in the Module Registry and in your catalogue, as revision {1}.</value></data>
   <data name="UploadNeedsApiKey" xml:space="preserve"><value>Enter your Module Registry API key in Settings to upload drawings.</value></data>
@@ -105,6 +109,7 @@
   <data name="NewEndProfileFrom" xml:space="preserve"><value>The drawing is made for the end profile {0} in your catalogue: its designation, scale, standard and Module Registry reference are kept.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Export your catalogue…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>End profiles to import</value></data>
+  <data name="ImportConfirmHelp" xml:space="preserve"><value>Nothing is imported yet. Check the list below, then press the import button to take the ticked profiles into your catalogue.</value></data>
   <data name="NoEndProfilesFound" xml:space="preserve"><value>The files contain no end profiles.</value></data>
   <data name="Import" xml:space="preserve"><value>Import</value></data>
   <data name="ImportStatus" xml:space="preserve"><value>Status</value></data>
@@ -113,7 +118,8 @@
   <data name="ImportStatus_Unchanged" xml:space="preserve"><value>Already in the catalogue</value></data>
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Differs from the catalogue</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Becomes the Module Registry's, with your drawing</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Ticked profiles are added to your catalogue. A profile that differs replaces the one in the catalogue, keeping its id, so modules that use it get the imported drawing.</value></data>
+  <data name="ImportStatus_Updated" xml:space="preserve"><value>Updated from the Module Registry</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Ticked profiles are added to your catalogue. A profile that differs replaces the one in the catalogue, keeping its id, so modules that use it get the imported drawing. A newer version of a profile you already have, with the same id, is ticked from the start. Profiles from the Module Registry are always updated from it, since it is their master.</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>Import {0} selected</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} end profile(s) imported.</value></data>
   <data name="Exported" xml:space="preserve"><value>Your catalogue was saved as {0}.</value></data>
@@ -134,6 +140,7 @@
   <data name="CopySuffix" xml:space="preserve"><value>copy</value></data>
   <data name="Copied" xml:space="preserve"><value>Copied as {0}.</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
   <data name="ConfirmDelete" xml:space="preserve"><value>Delete {0} from your catalogue?</value></data>
   <data name="Gauge" xml:space="preserve"><value>Gauge (mm)</value></data>
   <data name="RailTopHeight" xml:space="preserve"><value>Rail top (mm)</value></data>
@@ -225,13 +232,12 @@
   <data name="Designation" xml:space="preserve"><value>Designation</value></data>
   <data name="EndProfileShortName" xml:space="preserve"><value>Short name</value></data>
   <data name="PlateWidth" xml:space="preserve"><value>End profile width (mm)</value></data>
-  <data name="PlateTopBelowRailTop" xml:space="preserve"><value>Top edge below rail top (mm)</value></data>
-  <data name="PlateBottomBelowRailTop" xml:space="preserve"><value>Bottom edge below rail top (mm)</value></data>
+  <data name="TrackHeight" xml:space="preserve"><value>Track height (mm)</value></data>
+  <data name="HeightFromTrackBed" xml:space="preserve"><value>Height from underside of track (mm)</value></data>
   <data name="NumberOfTracks" xml:space="preserve"><value>Number of tracks</value></data>
   <data name="CentreDistance" xml:space="preserve"><value>Track centre distance, c/c (mm)</value></data>
   <data name="CopyScrewHolesFrom" xml:space="preserve"><value>Copy screw holes from</value></data>
   <data name="DesignationRequired" xml:space="preserve"><value>Enter a designation.</value></data>
-  <data name="PlateEdgesOrder" xml:space="preserve"><value>The bottom edge must be further below rail top than the top edge.</value></data>
   <data name="TrackCountRange" xml:space="preserve"><value>The number of tracks must be 0–8.</value></data>
   <data name="EpTool_Select" xml:space="preserve"><value>Select</value></data>
   <data name="EpTool_Outline" xml:space="preserve"><value>Outline</value></data>
@@ -277,7 +283,6 @@
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Click the points of the end profile's upper edge from left to right; press Enter to finish. The sides follow the first and last points.</value></data>
   <data name="UpperEdgeHelpDrawing" xml:space="preserve"><value>Click to add points; Enter finishes, Backspace removes a point, Escape cancels.</value></data>
   <data name="PlatePane" xml:space="preserve"><value>Outline</value></data>
-  <data name="PlateDepth" xml:space="preserve"><value>Bottom below rail top (mm)</value></data>
   <data name="AddPoint" xml:space="preserve"><value>Add point</value></data>
   <data name="DeletePoint" xml:space="preserve"><value>Delete point</value></data>
   <data name="PlateHelp" xml:space="preserve"><value>The upper edge is also the ground line compared at joints. Drag the points in the drawing or type them in mm; Y is negative below rail top.</value></data>
@@ -534,5 +539,9 @@
   <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Track element {0} is part of no track.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Track {0} has no track elements, so its length isn't known.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Track {0} is scheduled, but no end of the module can be reached from it.</value></data>
+  <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Tracks {0} and {1} overlap. Only a dual-gauge track may overlap another track, and then they share one rail.</value></data>
+  <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Screw holes {0} and {1} overlap.</value></data>
+  <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Screw hole {0} overlaps track {1}.</value></data>
+  <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Track {0} doesn't rest on the plate: the plate's top edge under it isn't at the underside of the track. Adjust the outline.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Track distance where trains pass freely (mm)</value></data>
 </root>
