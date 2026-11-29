@@ -2,7 +2,7 @@
 
 ## Allgemein
 
-Der Modulzeichner dient zum Zeichnen von Endprofilen, Modulen und Bahnzeichnungen für Modultreffen.
+Der Modulzeichner dient zum Zeichnen von Endprofilen, Modulen und Anlagenzeichnungen für Modultreffen.
 
 Dies ist eine Vorabversion zum Ausprobieren. Das Dateiformat kann sich vor Version 1.0 noch ändern. Das kannst du jetzt tun:
 
@@ -11,7 +11,7 @@ Dies ist eine Vorabversion zum Ausprobieren. Das Dateiformat kann sich vor Versi
 - **Raumzeichnungen**: Wände, Säulen, Einbauten, Türen, Notausgänge und Sperrflächen zeichnen, die Bodenfläche sehen und die Zeichnung ausdrucken.
 - **Katalog**: die FREMO-Normen mit ihren Endprofilen, deine eigenen Normen und Zusätze, und aus Dateien importierte Endprofile.
 
-Noch nicht fertig: das Gleis auf einem Modul zeichnen, und Bahnzeichnungen, in denen Module in einem Raum aufgestellt und auf Passung geprüft werden.
+Noch nicht fertig: das Gleis auf einem Modul zeichnen, und Anlagenzeichnungen, in denen Module in einem Raum aufgestellt und auf Passung geprüft werden.
 
 Entwürfe werden während der Arbeit automatisch in diesem Browser gespeichert. Speichere deine Zeichnungen als Dateien, um sie zu behalten und weiterzugeben.
 

@@ -4,7 +4,7 @@ Zeichne den Raum, in dem die Module aufgebaut werden: Wände, Säulen, Einbauten
 
 ## Werkzeuge
 
-- **Auswählen**: Klicken wählt aus, Ziehen verschiebt. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus. Ziehe eine Ecke oder eine Wand, um die Form der Halle zu ändern; Türen folgen ihrer Wand. Ein ausgewähltes Element hat Griffe zum Ändern der Größe; ziehe in seinem Inneren, um es zu verschieben.
+- **Auswählen**: Klicken wählt aus, Ziehen verschiebt. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus. Ziehe eine Ecke oder eine Wand, um die Form des Raums zu ändern; Türen folgen ihrer Wand. Ein ausgewähltes Element hat Griffe zum Ändern der Größe; ziehe in seinem Inneren, um es zu verschieben.
 - **Wände**: Klicke die Ecken der Wände an, und klicke erneut auf die erste Ecke, um sie zu schließen. Die neuen Wände ersetzen die alten.
 - **Runde Säule** und **Eckige Säule**: Klicke dorthin, wo die Mitte der Säule ist; ändere ihre Größe in den Eigenschaften.
 - **Einbauten**, z. B. eine Bühne oder eine Theke, und **Sperrfläche**, eine Fläche, auf der nichts stehen darf: Klicke die Ecken an, und klicke erneut auf die erste Ecke, um zu schließen.

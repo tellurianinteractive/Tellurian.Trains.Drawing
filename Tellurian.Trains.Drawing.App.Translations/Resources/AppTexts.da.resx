@@ -5,7 +5,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="AppName" xml:space="preserve"><value>Modultegneren</value></data>
-  <data name="AppDescription" xml:space="preserve"><value>Tegn endeprofiler, moduler og banetegninger til modeljernbanens modultræf.</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Tegn endeprofiler, moduler og anlægstegninger til modeljernbanens modultræf.</value></data>
   <data name="Start" xml:space="preserve"><value>Start</value></data>
   <data name="Language" xml:space="preserve"><value>Sprog</value></data>
   <data name="Open" xml:space="preserve"><value>Åbn…</value></data>
@@ -36,7 +36,7 @@
   <data name="Kind_EndProfile" xml:space="preserve"><value>Endeprofil</value></data>
   <data name="Kind_Module" xml:space="preserve"><value>Modul</value></data>
   <data name="Kind_Locality" xml:space="preserve"><value>Lokaletegning</value></data>
-  <data name="Kind_Layout" xml:space="preserve"><value>Banetegning</value></data>
+  <data name="Kind_Layout" xml:space="preserve"><value>Anlægstegning</value></data>
   <data name="Kind_Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="NewModule" xml:space="preserve"><value>Nyt modul…</value></data>
   <data name="NewModuleTitle" xml:space="preserve"><value>Nyt modul</value></data>
@@ -382,7 +382,7 @@
   <data name="NoGoDefaultReason" xml:space="preserve"><value>Spærret område</value></data>
   <data name="LocalityDrawingAddress" xml:space="preserve"><value>Adresse</value></data>
   <data name="MinimumAisleWidth" xml:space="preserve"><value>Mindste gangbredde</value></data>
-  <data name="MinimumAisleWidthHelp" xml:space="preserve"><value>0 bruger mindste frie afstand i banetegningens standard.</value></data>
+  <data name="MinimumAisleWidthHelp" xml:space="preserve"><value>0 bruger mindste frie afstand i anlægstegningens standard.</value></data>
   <data name="LocalityDrawingSize" xml:space="preserve"><value>Størrelse</value></data>
   <data name="FloorArea" xml:space="preserve"><value>Gulvareal</value></data>
   <data name="LocalityDrawingWalls" xml:space="preserve"><value>Vægge</value></data>

@@ -1,6 +1,6 @@
 # Hvorfor Modultegneren?
 
-Mange moduler og banetegninger tegnes i dag i almindelige CAD-programmer som AutoCAD og SketchUp. Det er fremragende værktøjer, men de er lavet til bygninger og maskindele, ikke til modeljernbanemoduler. Modultegneren er lavet til netop denne ene opgave.
+Mange moduler og anlægstegninger tegnes i dag i almindelige CAD-programmer som AutoCAD og SketchUp. Det er fremragende værktøjer, men de er lavet til bygninger og maskindele, ikke til modeljernbanemoduler. Modultegneren er lavet til netop denne ene opgave.
 
 ## Ingen licens, intet at installere
 
@@ -15,9 +15,9 @@ For et CAD-program er et modul bare linjer og buer. Du skal selv kende standarde
 - Modulets betegnelse, ejere, sektioner, spor og trafiksted er en del af tegningen, ikke bare tekst på den.
 - Du lærer den på få minutter, ikke på et kursus. Der kræves ingen CAD-kundskaber.
 
-## Banetegninger på minutter, ikke aftener
+## Anlægstegninger på minutter, ikke aftener
 
-I CAD betyder en banetegning, at man kopierer modultegninger ind i én fil og flytter og drejer hver af dem i hånden, til enderne mødes. Hver ændring i rækkefølgen betyder, at det skal gøres om, og ingen kontrollerer, at modulerne faktisk passer sammen. I Modultegneren:
+I CAD betyder en anlægstegning, at man kopierer modultegninger ind i én fil og flytter og drejer hver af dem i hånden, til enderne mødes. Hver ændring i rækkefølgen betyder, at det skal gøres om, og ingen kontrollerer, at modulerne faktisk passer sammen. I Modultegneren:
 
 - Du importerer modulerne til træffet, f.eks. fra Modulregistret, og sætter dem i rækkefølge. Hvert modul slutter sig selv til det foregående.
 - At vende et modul eller ændre rækkefølgen er ét klik; resten af strækningen følger med.
@@ -27,4 +27,4 @@ I CAD betyder en banetegning, at man kopierer modultegninger ind i én fil og fl
 
 ## Tegninger, der kan deles
 
-Tegningerne gemmes som åbne filer, som alle kan læse med Modultegneren, uden licens og uden den rigtige version af et CAD-program. De samme filer bruges af Modulregistret, så et modul, der er tegnet én gang, kan bruges i hver banetegning, ved hvert træf.
+Tegningerne gemmes som åbne filer, som alle kan læse med Modultegneren, uden licens og uden den rigtige version af et CAD-program. De samme filer bruges af Modulregistret, så et modul, der er tegnet én gang, kan bruges i hver anlægstegning, ved hvert træf.

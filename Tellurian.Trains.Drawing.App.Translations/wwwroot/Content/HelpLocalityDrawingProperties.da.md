@@ -3,7 +3,7 @@
 Når intet er markeret, viser panelet selve lokalet:
 
 - **Navn**, **Adresse** og **Note**.
-- **Mindste gangbredde**: den smalleste gang, som banetegninger i dette lokale skal efterlade. 0 bruger den mindste frie afstand i banetegningens standard.
+- **Mindste gangbredde**: den smalleste gang, som anlægstegninger i dette lokale skal efterlade. 0 bruger den mindste frie afstand i anlægstegningens standard.
 - **Ændringslog**: hvem der har gemt lokaletegningen, og hvornår.
 
 ## Markerede elementer
