@@ -8,17 +8,19 @@ files are public contracts (spec EX-7): the Module Registry will accept them for
 | [endprofile.v2.json](endprofile.v2.json) | `EndProfile` | `*.endprofile.json` |
 | [module.v2.json](module.v2.json) | `Module` | `*.module.json` |
 | [catalogue.v2.json](catalogue.v2.json) | `Catalogue` | `*.catalogue.json` |
-| [hall.v2.json](hall.v2.json) | `Hall` | `*.hall.json` |
-| [hallplan.v2.json](hallplan.v2.json) | `HallPlan` | `*.hallplan.json` |
+| [hall.v2.json](hall.v2.json) | `Hall` (a locality drawing) | `*.locality.json` |
+| [hallplan.v2.json](hallplan.v2.json) | `HallPlan` (a layout drawing) | `*.layoutdrawing.json` |
 
 The schemas of the earlier version are kept for files that still have it: [endprofile.v1.json](endprofile.v1.json),
 [module.v1.json](module.v1.json), [catalogue.v1.json](catalogue.v1.json), [hall.v1.json](hall.v1.json) and
 [hallplan.v1.json](hallplan.v1.json). They are no longer generated or checked. This library reads version 1 files,
-except hall plans, and writes version 2.
+except hall plans (layout drawings), and writes version 2.
 
 Drawing files are plain JSON. The kind in the file name is a convention; readers identify a file by its `format`
 (`tellurian-drawing`) and `kind`. Files saved up to version 0.4 used the extensions `.tdendprofile`, `.tdmodule`,
-`.tdcatalogue`, `.tdhall` and `.tdhallplan`; the content is the same.
+`.tdcatalogue`, `.tdhall` and `.tdhallplan`, and locality and layout drawings up to Module Draw 0.12 were named
+`*.hall.json` and `*.hallplan.json`; the content is the same. A hall is now called a locality drawing and a hall plan a
+layout drawing; the `kind` values `Hall` and `HallPlan`, the property `hall` and the schema file names are unchanged.
 
 Examples are in [examples/](examples/). Changes are logged in [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,7 +61,7 @@ Every file is UTF-8 JSON with the same envelope (spec §6):
 
 ### External references
 What another system knows a drawing as is kept apart from the drawing's own properties, in `externalReferences`:
-an object with one entry per system. Modules, end profiles, standards, halls, hall plans and catalogues can have one.
+an object with one entry per system. Modules, end profiles, standards, locality drawings, layout drawings and catalogues can have one.
 
 ```json
 "externalReferences": {
@@ -76,7 +78,7 @@ an object with one entry per system. Modules, end profiles, standards, halls, ha
   end profile `endProfileId`; in a standard `standardId`. These three are what the migration from version 1 writes;
   the Registry may add more, such as `stationId`.
 - Embedded copies carry their sections: the end profiles in a module file, and the modules, end profiles and
-  standards in a hall plan.
+  standards in a layout drawing.
 - A **copy** of a drawing, with a new id, has no external references.
 
 ### End profiles
@@ -106,14 +108,14 @@ An exit's `direction` is `Left`, `Right`, `Up`, `Down` or `Undefined`, as seen b
 place. `Up` is the side away from the viewer and `Down` the side towards the viewer; they are for exits whose track
 leaves across the left–right direction. An exit's `label` is free text for the reader only.
 
-A side (`drawing.sides`) goes from the end plate of `fromExit` to that of `toExit`. It refers to the exits as a hall plan
-does, by `side` and `number` (see *How a hall plan refers to exits*), never by their labels:
+A side (`drawing.sides`) goes from the end plate of `fromExit` to that of `toExit`. It refers to the exits as a layout
+drawing does, by `side` and `number` (see *How a layout drawing refers to exits*), never by their labels:
 `{ "fromExit": { "side": "Left", "number": 1 }, "toExit": { "side": "Right", "number": 1 } }`.
 
 A track element has an `id`, a whole number unique within the drawing, from 1. Nothing in a file refers to it.
 
 #### The module of the shared layout model
-A module is the module of the shared layout model, the NuGet package `Tellurian.Trains.Schedules.Model.Layouts`, which
+A module is the module of the shared layout model, the NuGet package `Tellurian.Trains.Models.Layouts`, which
 the planner, the Module Registry and Dispatch use too, with what this library adds. The names, units (metres) and
 meaning of the shared properties are that contract's.
 
@@ -174,17 +176,18 @@ and `signature` are required.
 
 The operation location is a type of the shared layout model, as the module and its tracks are.
 
-### Halls
-Hall coordinates are millimetres with X to the right and Y up. The `outline` is the walls as a closed path;
+### Locality drawings (`Hall`)
+Locality coordinates are millimetres with X to the right and Y up. The `outline` is the walls as a closed path;
 wall `i` is step `i`. Obstacles (pillars, furniture) and no-go zones are closed paths. A door has a `position`
-(the centre of the opening on the wall, heading into the hall), a `width` and a `keepFreeDepth`.
+(the centre of the opening on the wall, heading into the locality), a `width` and a `keepFreeDepth`.
 
-### Hall plans
-A hall plan is a layout and where it stands in a hall. The file is self-contained: it embeds the `hall`, and its
+### Layout drawings (`HallPlan`)
+A layout drawing is a layout and where it stands in a locality. The file is self-contained: it embeds the locality
+drawing as `hall`, and its
 `layout` holds the placed modules with the end profiles, standards and compatibility overrides they need.
-- `layout` is the contract's layout (`Tellurian.Trains.Schedules.Model.Layouts`), the part the timetable planner
+- `layout` is the contract's layout (`Tellurian.Trains.Models.Layouts`), the part the timetable planner
   reads. It is written with the layout's own options: values that are the default of their type are left out. Its
-  `sourceId` and `sourceRevision` are the hall plan's `id` and `revision`. It also carries the planner's settings,
+  `sourceId` and `sourceRevision` are the layout drawing's `id` and `revision`. It also carries the planner's settings,
   which are kept as they are.
 - `layout.modules` are the placed modules, `{ "id": 1, "module": { … } }`: read-only copies with their `revision`.
   The `id` is the module's id in the layout, a whole number given when it is placed and kept; everything in the plan
@@ -198,13 +201,13 @@ A hall plan is a layout and where it stands in a hall. The file is self-containe
   in another line where it starts. `endAt` joins the last module to a free exit elsewhere (a rejoining branch or a
   loop). A main line and the branches that start from it, and from theirs, are one connected group.
 - Module poses are **not stored**; they are computed from the `anchors`, one per main line: the `pose` of the module
-  `moduleId` (its local origin and X axis in hall coordinates), with the `dimensions` that tell how to find it.
+  `moduleId` (its local origin and X axis in locality coordinates), with the `dimensions` that tell how to find it.
 - A module is in at most one line, once.
 - `layout.joints` only lists joints whose properties the planner has set (join-method override, number of clamps,
   note). Joint fit is evaluated from the end profiles with `layout.fitTolerances`, not stored.
 
-#### How a hall plan refers to exits
-A hall plan refers to an exit by its `side` and its `number` on that side, never by its label: `side` is the exit's
+#### How a layout drawing refers to exits
+A layout drawing refers to an exit by its `side` and its `number` on that side, never by its label: `side` is the exit's
 `direction` (`Left`, `Right`, `Up`, `Down` or `Undefined`) and `number` counts the exits with that direction in the
 order of the drawing's `exits`, from 1. `{ "side": "Right", "number": 2 }` is the second right exit. `number` is 1
 when left out.
@@ -212,11 +215,12 @@ when left out.
   is the entry's or the anchor module.
 - `startAt` and `endAt` of a line, and `first` and `second` of a joint, have `moduleId`, `side` and `number`.
 
-Exit labels in a module drawing are text for the reader; nothing in a plan depends on them. Hall plans in an earlier
-shape, also version 1 hall plans, are refused: no released version of Module Draw made one.
+Exit labels in a module drawing are text for the reader; nothing in a plan depends on them. Layout drawings in an
+earlier shape, also version 1 hall plans, are refused: no released version of Module Draw made one.
 
 ## Keeping the schemas up to date
-The schemas are generated from the code (`DrawingFileSchema.Create`), and a test fails when the code and
+The schemas are generated from the code (`DrawingFileSchema.Create` in the package `Tellurian.Trains.Models.Drawings`),
+and a test (`SchemaGenerationTests`) fails when the code and
 the published files differ. After a deliberate change, check that it is backward compatible, then run
 
 ```bash

@@ -212,7 +212,7 @@ positions with snapping. Snapping a track to an exit checks it against the end p
   kind (station, signal controlled, industrial area, other) and what can be done there, with the centre as a distance
   in metres along the main track from the left end (missing means the middle). A module without it is plain line.
 - The module, its location and its tracks are the types of the shared layout model, the package
-  `Tellurian.Trains.Schedules.Model.Layouts` (spec §10). Lengths in the shared model are in metres.
+  `Tellurian.Trains.Models.Layouts` (spec §10). Lengths in the shared model are in metres.
 - It is entered in the *Operation location* pane of the module editor (`ModuleLocationPane`).
 
 ## 7. Sections, zones and other content
