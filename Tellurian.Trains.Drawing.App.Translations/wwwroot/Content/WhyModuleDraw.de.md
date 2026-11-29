@@ -1,6 +1,6 @@
 # Warum der Modulzeichner?
 
-Viele Module und Hallenpläne werden heute in allgemeinen CAD-Programmen wie AutoCAD und SketchUp gezeichnet. Das sind ausgezeichnete Werkzeuge, aber sie wurden für Gebäude und Maschinenteile gemacht, nicht für Modellbahnmodule. Der Modulzeichner ist genau für diese eine Aufgabe gemacht.
+Viele Module und Bahnzeichnungen werden heute in allgemeinen CAD-Programmen wie AutoCAD und SketchUp gezeichnet. Das sind ausgezeichnete Werkzeuge, aber sie wurden für Gebäude und Maschinenteile gemacht, nicht für Modellbahnmodule. Der Modulzeichner ist genau für diese eine Aufgabe gemacht.
 
 ## Keine Lizenz, nichts zu installieren
 
@@ -15,9 +15,9 @@ Für ein CAD-Programm ist ein Modul nur Linien und Bögen. Du musst die Norm sel
 - Bezeichnung, Besitzer, Segmente, Gleise und Betriebsstelle des Moduls sind Teil der Zeichnung, nicht nur Text darauf.
 - Du lernst ihn in Minuten, nicht in einem Kurs. CAD-Kenntnisse sind nicht nötig.
 
-## Hallenpläne in Minuten, nicht an Abenden
+## Bahnzeichnungen in Minuten, nicht an Abenden
 
-Im CAD bedeutet ein Hallenplan, Modulzeichnungen in eine Datei zu kopieren und jede von Hand zu verschieben und zu drehen, bis die Enden zusammenpassen. Jede Änderung der Reihenfolge heißt, alles noch einmal zu machen, und niemand prüft, ob die Module wirklich zusammenpassen. Im Modulzeichner:
+Im CAD bedeutet eine Bahnzeichnung, Modulzeichnungen in eine Datei zu kopieren und jede von Hand zu verschieben und zu drehen, bis die Enden zusammenpassen. Jede Änderung der Reihenfolge heißt, alles noch einmal zu machen, und niemand prüft, ob die Module wirklich zusammenpassen. Im Modulzeichner:
 
 - Du importierst die Module für das Treffen, z. B. aus dem Modulregister, und bringst sie in eine Reihenfolge. Jedes Modul schließt sich von selbst an das vorige an.
 - Ein Modul umzudrehen oder die Reihenfolge zu ändern, ist ein Klick; der Rest der Strecke folgt.
@@ -27,4 +27,4 @@ Im CAD bedeutet ein Hallenplan, Modulzeichnungen in eine Datei zu kopieren und j
 
 ## Zeichnungen, die man teilen kann
 
-Die Zeichnungen werden als offene Dateien gespeichert, die jeder mit dem Modulzeichner lesen kann, ohne Lizenz und ohne die richtige Version eines CAD-Programms. Dieselben Dateien nutzt das Modulregister, sodass ein einmal gezeichnetes Modul in jedem Hallenplan, bei jedem Treffen verwendet werden kann.
+Die Zeichnungen werden als offene Dateien gespeichert, die jeder mit dem Modulzeichner lesen kann, ohne Lizenz und ohne die richtige Version eines CAD-Programms. Dieselben Dateien nutzt das Modulregister, sodass ein einmal gezeichnetes Modul in jeder Bahnzeichnung, bei jedem Treffen verwendet werden kann.

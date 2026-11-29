@@ -16,4 +16,4 @@ Wähle einen Stoß in der Zeichnung aus, um seine genaue Lage einzugeben:
 - **Punkte**: X und Y jedes Punktes des Stoßes, in Millimetern. Gib sie ein, oder ziehe die Punkte in der Zeichnung. Klicke auf die Nummer, um einen Punkt auszuwählen.
 - **Punkt hinzufügen** fügt einen Punkt nach dem ausgewählten hinzu; verschiebe ihn, damit der Stoß abknickt. **Punkt löschen** entfernt den ausgewählten Punkt. Die Enden bleiben am Modulrand.
 
-Stöße zwischen Segmenten passen immer. Endprofile werden nur verglichen, wo Module in einem Hallenplan aneinanderstoßen.
+Stöße zwischen Segmenten passen immer. Endprofile werden nur verglichen, wo Module in einer Bahnzeichnung aneinanderstoßen.

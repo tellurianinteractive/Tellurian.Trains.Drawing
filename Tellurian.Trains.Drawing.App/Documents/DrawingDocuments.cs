@@ -166,11 +166,11 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
 
     /// <summary>
     /// The previous file name, so the browser can offer to replace the old file, or one made from the drawing's name,
-    /// e.g. <c>Club hall.hall.json</c>. A legacy extension in the previous name becomes the current one.
+    /// e.g. <c>Club hall.locality.json</c>. A legacy or former extension in the previous name becomes the current one.
     /// </summary>
     public static string SuggestedFileName(Draft draft)
     {
-        if (!string.IsNullOrWhiteSpace(draft.FileName)) return DrawingFileFormat.WithCurrentExtension(draft.FileName, draft.Kind);
+        if (!string.IsNullOrWhiteSpace(draft.FileName)) return ModuleDrawFiles.WithCurrentExtension(draft.FileName, draft.Kind);
         var name = new string([.. draft.Name.Trim().Select(c => char.IsControl(c) || InvalidFileNameCharacters.Contains(c) ? '-' : c)]);
         return $"{(name.Length == 0 ? draft.Kind.ToString() : name)}{DrawingFileFormat.Extension(draft.Kind)}";
     }

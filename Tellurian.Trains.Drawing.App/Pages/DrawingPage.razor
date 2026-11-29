@@ -30,13 +30,13 @@ else if (draft is not null && draft.Kind == DrawingFileKind.EndProfile)
         </ArchiveContent>
     </EndProfileEditor>
 }
-else if (draft is not null && draft.Kind == DrawingFileKind.Hall)
+else if (draft is not null && draft.Kind == DrawingFileKind.Locality)
 {
-    <HallEditor @ref="_hallEditor" @key="draft.Id" Draft="draft" DraftChanged="d => draft = d">
+    <LocalityDrawingEditor @ref="_localityDrawingEditor" @key="draft.Id" Draft="draft" DraftChanged="d => draft = d">
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
-    </HallEditor>
+    </LocalityDrawingEditor>
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Module)
 {
@@ -255,7 +255,7 @@ else if (draft is not null)
     }
 
     private EndProfileEditor? _endProfileEditor;
-    private HallEditor? _hallEditor;
+    private LocalityDrawingEditor? _localityDrawingEditor;
     private ModuleEditor? _moduleEditor;
     private string? _trackColor;
 
@@ -323,7 +323,7 @@ else if (draft is not null)
         try
         {
             if (_endProfileEditor is not null) await _endProfileEditor.FlushAsync();
-            if (_hallEditor is not null) await _hallEditor.FlushAsync();
+            if (_localityDrawingEditor is not null) await _localityDrawingEditor.FlushAsync();
             if (_moduleEditor is not null) await _moduleEditor.FlushAsync();
             draft = await Documents.SaveAsync(Id, saveAs) ?? draft;
         }

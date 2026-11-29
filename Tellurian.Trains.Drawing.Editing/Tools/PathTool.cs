@@ -6,7 +6,7 @@ namespace Tellurian.Trains.Drawing.Editing.Tools;
 
 /// <summary>
 /// Draws a path of lines and tangent arcs by clicking (Phase 4): end-plate outlines, ground lines, module
-/// outlines and hall walls. Points snap (MD-12); Shift keeps the direction to <see cref="AngleStep"/> steps.
+/// outlines and locality walls. Points snap (MD-12); Shift keeps the direction to <see cref="AngleStep"/> steps.
 /// Clicking the start closes the path; Enter finishes an open one; Backspace removes the last step;
 /// Escape abandons it. The finished path becomes a command from <see cref="CreateCommand"/>.
 /// </summary>

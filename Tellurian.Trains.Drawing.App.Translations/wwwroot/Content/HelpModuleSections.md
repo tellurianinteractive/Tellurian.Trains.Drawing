@@ -16,4 +16,4 @@ Select a joint in the drawing to set its exact position:
 - **Points**: the X and Y of each point of the joint, in millimetres. Type them, or drag the points in the drawing. Click the number to select a point.
 - **Add point** adds a point after the selected one; move it to make the joint bend. **Delete point** removes the selected point. The ends stay on the module's edge.
 
-Joints between sections always fit. End profiles are compared only where modules meet in a hall plan.
+Joints between sections always fit. End profiles are compared only where modules meet in a layout drawing.

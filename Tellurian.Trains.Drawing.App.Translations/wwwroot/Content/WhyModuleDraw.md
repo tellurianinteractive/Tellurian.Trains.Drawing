@@ -1,6 +1,6 @@
 # Why Module Draw?
 
-Many modules and hall plans are drawn today in general CAD programs such as AutoCAD and SketchUp. They are excellent tools, but they were made for buildings and machine parts, not for model railway modules. Module Draw is made for exactly this one job.
+Many modules and layout drawings are drawn today in general CAD programs such as AutoCAD and SketchUp. They are excellent tools, but they were made for buildings and machine parts, not for model railway modules. Module Draw is made for exactly this one job.
 
 ## No licence, nothing to install
 
@@ -15,9 +15,9 @@ To a CAD program a module is only lines and arcs. You must know the standard you
 - The module's designation, owners, sections, tracks and operation location are part of the drawing, not just text on it.
 - You learn it in minutes, not in a course. No CAD skills are needed.
 
-## Hall plans in minutes, not evenings
+## Layout drawings in minutes, not evenings
 
-In CAD, a hall plan means copying module drawings into one file and moving and rotating each one by hand until the ends meet. Every change in the order means doing it again, and no one checks that the modules really fit together. In Module Draw:
+In CAD, a layout drawing means copying module drawings into one file and moving and rotating each one by hand until the ends meet. Every change in the order means doing it again, and no one checks that the modules really fit together. In Module Draw:
 
 - You import the modules for the meeting, e.g. from the Module Registry, and put them in order. Each module joins the previous one by itself.
 - Turning a module around or changing the order takes one click; the rest of the line follows.
@@ -27,4 +27,4 @@ In CAD, a hall plan means copying module drawings into one file and moving and r
 
 ## Drawings that can be shared
 
-Drawings are saved as open files that everyone can read with Module Draw, without a licence and without the right version of a CAD program. The same files are used by the Module Registry, so a module drawn once can be used in every hall plan, at every meeting.
+Drawings are saved as open files that everyone can read with Module Draw, without a licence and without the right version of a CAD program. The same files are used by the Module Registry, so a module drawn once can be used in every layout drawing, at every meeting.

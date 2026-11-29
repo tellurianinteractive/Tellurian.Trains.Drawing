@@ -7,7 +7,7 @@ namespace Tellurian.Trains.Drawing.Editing.Tools;
 
 /// <summary>
 /// What <see cref="SelectMoveTool{TDocument, TId}"/> needs to know about a document: which item is where,
-/// what it snaps by, and how to move items. Each editor (end profile, module, hall) implements it.
+/// what it snaps by, and how to move items. Each editor (end profile, module, locality) implements it.
 /// </summary>
 public interface ISelectableScene<TDocument, TId> where TDocument : class where TId : notnull
 {

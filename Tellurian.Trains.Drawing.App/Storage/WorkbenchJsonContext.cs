@@ -7,7 +7,7 @@ namespace Tellurian.Trains.Drawing.App.Storage;
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-    Converters = [typeof(CamelCaseEnumConverter<DrawingFileKind>)])]
+    Converters = [typeof(StoredDrawingFileKindConverter)])]
 [JsonSerializable(typeof(Draft))]
 [JsonSerializable(typeof(List<Draft>))]
 [JsonSerializable(typeof(RecentFile))]

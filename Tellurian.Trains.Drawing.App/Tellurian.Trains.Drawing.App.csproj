@@ -24,6 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- The Module Registry's countries, an excerpt of its database until it has an API for them. -->
     <EmbeddedResource Include="Settings\countries.json" LogicalName="countries.json" />
   </ItemGroup>

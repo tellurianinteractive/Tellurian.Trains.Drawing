@@ -166,11 +166,13 @@ public sealed class DrawingFileTests
             if (typeInfo is null) continue;
             foreach (var value in Enum.GetValues(type))
             {
-                var name = value.ToString()!;
+                // The kinds renamed since are written as before: Hall and HallPlan.
+                var name = value is DrawingFileKind kind ? DrawingFileFormat.KindValue(kind) : value.ToString()!;
                 Assert.AreEqual($"\"{name}\"", JsonSerializer.Serialize(value, typeInfo), type.Name);
                 // Version 1 files, and version 2 files of development builds, have the values in camelCase.
+                // The kind in the envelope is read by its value, in any case.
                 foreach (var earlier in new[] { JsonNamingPolicy.CamelCase.ConvertName(name), name.ToLowerInvariant(), name.ToUpperInvariant() })
-                    Assert.AreEqual(value, JsonSerializer.Deserialize($"\"{earlier}\"", typeInfo), $"{type.Name} {earlier}");
+                    Assert.AreEqual(value, value is DrawingFileKind ? DrawingFileFormat.KindOfValue(earlier) : JsonSerializer.Deserialize($"\"{earlier}\"", typeInfo), $"{type.Name} {earlier}");
             }
             checkedCount++;
         }
@@ -245,8 +247,8 @@ public sealed class DrawingFileTests
     {
         foreach (var kind in Enum.GetValues<DrawingFileKind>())
         {
-            // No released version made a hall plan before version 2, so earlier hall plans are refused (2026-11-22).
-            var oldest = kind == DrawingFileKind.HallPlan ? 2 : 1;
+            // No released version made a layout drawing before version 2, so earlier layout drawings are refused (2026-11-22).
+            var oldest = kind == DrawingFileKind.Layout ? 2 : 1;
             for (var version = oldest; version < DrawingFileFormat.CurrentSchemaVersion(kind); version++)
                 Assert.AreEqual(1, DrawingMigrations.FileKind(kind).Migrations.Count(m => m.FromVersion == version), $"{kind} from version {version}");
         }
@@ -255,8 +257,8 @@ public sealed class DrawingFileTests
     [TestMethod]
     [DataRow(DrawingFileKind.EndProfile, ".endprofile.json", ".tdendprofile")]
     [DataRow(DrawingFileKind.Module, ".module.json", ".tdmodule")]
-    [DataRow(DrawingFileKind.Hall, ".hall.json", ".tdhall")]
-    [DataRow(DrawingFileKind.HallPlan, ".hallplan.json", ".tdhallplan")]
+    [DataRow(DrawingFileKind.Locality, ".locality.json", ".tdhall")]
+    [DataRow(DrawingFileKind.Layout, ".layoutdrawing.json", ".tdhallplan")]
     [DataRow(DrawingFileKind.Catalogue, ".catalogue.json", ".tdcatalogue")]
     public void FileNamesAreJsonWithTheKindAndLegacyExtensionsAreStillKnown(DrawingFileKind kind, string extension, string legacy)
     {
@@ -267,6 +269,15 @@ public sealed class DrawingFileTests
         Assert.AreEqual(kind, DrawingFileFormat.KindOf($"old{legacy.ToUpperInvariant()}"));
         Assert.AreEqual($"old{extension}", DrawingFileFormat.WithCurrentExtension($"old{legacy}", kind));
         Assert.IsTrue(DrawingFileFormat.MayBeDrawingFile($"old{legacy}"));
+    }
+
+    [TestMethod]
+    [DataRow(DrawingFileKind.Locality, "Club hall.hall.json")]
+    [DataRow(DrawingFileKind.Layout, "Club meeting.HALLPLAN.JSON")]
+    public void FilesWithTheFormerExtensionsAreStillOpened(DrawingFileKind kind, string fileName)
+    {
+        Assert.AreEqual(kind, DrawingFileFormat.KindOf(fileName));
+        Assert.IsTrue(DrawingFileFormat.MayBeDrawingFile(fileName));
     }
 
     [TestMethod]

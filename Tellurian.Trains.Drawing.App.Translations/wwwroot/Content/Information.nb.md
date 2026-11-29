@@ -2,16 +2,16 @@
 
 ## Generelt
 
-Modultegneren er for å tegne endeprofiler, moduler og hallplaner for modultreff.
+Modultegneren er for å tegne endeprofiler, moduler og banetegninger for modultreff.
 
 Dette er en forhåndsversjon for utprøving. Filformatet kan fortsatt endres før versjon 1.0. Dette kan du gjøre nå:
 
 - **Endeprofiler**: tegn dem etter en målsatt tegning, med spor og skruehull, og skriv dem ut.
 - **Moduler**: lag en rett eller kurvet modul, eller en med begge deler, med en endeprofil i hver ende. Identifiser den med FREMO-betegnelse eller navn, del den inn i seksjoner, og skriv den ut.
-- **Haller**: tegn vegger, søyler, inventar, dører, nødutganger og sperrede områder, se gulvarealet, og skriv ut hallen.
+- **Lokaletegninger**: tegn vegger, søyler, inventar, dører, nødutganger og sperrede områder, se gulvarealet, og skriv ut tegningen.
 - **Katalog**: FREMO-standardene med deres endeprofiler, dine egne standarder og tillegg, og endeprofiler importert fra filer.
 
-Ikke klart ennå: å tegne sporet på en modul, og hallplaner, der moduler plasseres i en hall og kontrolleres for at de passer sammen.
+Ikke klart ennå: å tegne sporet på en modul, og banetegninger, der moduler plasseres i et lokale og kontrolleres for at de passer sammen.
 
 Utkast lagres automatisk i denne nettleseren mens du arbeider. Lagre tegningene dine som filer for å beholde og dele dem.
 

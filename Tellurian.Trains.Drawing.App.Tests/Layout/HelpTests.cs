@@ -15,7 +15,7 @@ public sealed class HelpTests
     public void HelpOpensAsAPopoverAndCloses()
     {
         using var context = new AppTestContext();
-        var help = context.Render<HelpButton>(p => p.Add(h => h.For, "HallEditor"));
+        var help = context.Render<HelpButton>(p => p.Add(h => h.For, "LocalityDrawingEditor"));
         Assert.IsEmpty(help.FindAll(".help-popover"));
 
         help.Find("button.help-toggle").Click();
@@ -83,7 +83,7 @@ public sealed class HelpTests
     {
         using var context = new AppTestContext();
         var texts = context.Services.GetRequiredService<Texts>();
-        Assert.AreEqual("How far into the hall the area in front of the door must be kept free.", texts.Help("KeepFreeDepth"));
+        Assert.AreEqual("How far into the locality the area in front of the door must be kept free.", texts.Help("KeepFreeDepth"));
         Assert.IsNull(texts.Help("Name"));
     }
 }

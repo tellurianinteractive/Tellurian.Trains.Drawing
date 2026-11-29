@@ -23,12 +23,12 @@ public sealed class SafeReloadTests
         using var _ = context;
         var flushed = new List<string>();
         using var first = reload.Register(_ => { flushed.Add("module"); return Task.CompletedTask; });
-        using var second = reload.Register(_ => { flushed.Add("hall plan"); return Task.CompletedTask; });
+        using var second = reload.Register(_ => { flushed.Add("layout drawing"); return Task.CompletedTask; });
 
         var error = await reload.ReloadAsync("sv-SE");
 
         Assert.IsNull(error, error?.ToString());
-        CollectionAssert.AreEqual(new[] { "module", "hall plan" }, flushed);
+        CollectionAssert.AreEqual(new[] { "module", "layout drawing" }, flushed);
         var calls = context.JSInterop.Invocations.Select(i => i.Identifier).ToList();
         CollectionAssert.AreEqual(new[] { "localStorage.setItem", "location.reload" }, calls);
         Assert.AreEqual("sv-SE", context.JSInterop.Invocations["localStorage.setItem"].Single().Arguments[1]);
@@ -48,17 +48,17 @@ public sealed class SafeReloadTests
     }
 
     [TestMethod]
-    public async Task UpdateRunsAfterTheUnsavedHallPlanIsFlushed()
+    public async Task UpdateRunsAfterTheUnsavedLayoutDrawingIsFlushed()
     {
         var (context, reload) = Create();
         using var _ = context;
         var steps = new List<string>();
-        using var registration = reload.Register(_ => { steps.Add("flush hall plan"); return Task.CompletedTask; });
+        using var registration = reload.Register(_ => { steps.Add("flush layout drawing"); return Task.CompletedTask; });
 
         var error = await reload.RunAsync(_ => { steps.Add("activate update"); return Task.CompletedTask; });
 
         Assert.IsNull(error);
-        CollectionAssert.AreEqual(new[] { "flush hall plan", "activate update" }, steps);
+        CollectionAssert.AreEqual(new[] { "flush layout drawing", "activate update" }, steps);
     }
 
     [TestMethod]
