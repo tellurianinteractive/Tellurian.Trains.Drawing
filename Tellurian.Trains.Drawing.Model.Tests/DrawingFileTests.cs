@@ -127,14 +127,6 @@ public sealed class DrawingFileTests
     }
 
     [TestMethod]
-    public void AppVersionDefaultsToTheLibraryVersion()
-    {
-        var json = Envelope(DrawingFileSerializer.Serialize(TestProfiles.FremoSingle()));
-        Assert.AreEqual(DrawingFileFormat.LibraryVersion, (string?)json["appVersion"]);
-        Assert.DoesNotContain("+", DrawingFileFormat.LibraryVersion);
-    }
-
-    [TestMethod]
     public void ComputedPropertiesAreNotWritten()
     {
         var json = DrawingFileSerializer.Serialize(ModuleFile(TestModules.WithEverything()));

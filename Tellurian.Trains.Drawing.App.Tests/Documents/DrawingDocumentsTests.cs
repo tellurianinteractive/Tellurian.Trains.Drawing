@@ -129,6 +129,20 @@ public sealed class DrawingDocumentsTests
     }
 
     [TestMethod]
+    public async Task ASavedFileIsWrittenByThisVersionOfModuleDraw()
+    {
+        var (_, json) = TestDrawings.LocalityDrawing();
+        var files = new FakeFileService { FilesToOpen = [new("club.locality.json", json, "h1")] };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        draft = await documents.UpdateAsync(draft, ModuleDrawFiles.Serialize(TestDrawings.ReadLocalityDrawing(json).With(edited => edited.Name = "Edited")));
+
+        await documents.SaveAsync(draft.Id, saveAs: false);
+
+        Assert.AreEqual(ModuleDrawVersion.Current, DrawingFileSerializer.ReadHeader(files.Saves[0].Text).AppVersion);
+    }
+
+    [TestMethod]
     public async Task SavingRecordsTheUserNameAndDateInTheRevisionLog()
     {
         await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { UserName = " Anna Andersson " });

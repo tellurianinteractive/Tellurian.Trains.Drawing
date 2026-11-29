@@ -8,6 +8,7 @@ global using Scale = Tellurian.Trains.Models.Layouts.Scale;
 global using static Tellurian.Trains.Models.Drawings.ModuleStandardExtensions;
 global using Module = Tellurian.Trains.Models.Drawings.Module;
 global using ExitSide = Tellurian.Trains.Models.Layouts.ExitSide;
+global using Tellurian.Trains.Drawing.Model;
 global using Tellurian.Trains.Drawing.Model.AutoDraw;
 // The view components and their drawing and viewing types, shared with the Module Registry.
 global using Tellurian.Trains.Models.Drawings.Components;

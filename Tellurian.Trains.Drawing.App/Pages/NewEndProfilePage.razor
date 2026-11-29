@@ -176,7 +176,7 @@
         if (drawingFor is { } existing) profile = Drawn(existing, profile);
         try
         {
-            var draft = await Documents.CreateAsync(DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current));
+            var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(profile));
             Navigation.NavigateTo(DrawingPage.Url(draft.Id));
         }
         catch (StorageException ex)

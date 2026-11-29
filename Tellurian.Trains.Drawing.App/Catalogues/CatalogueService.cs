@@ -46,7 +46,7 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
 
     public async Task SaveUserAsync(Catalogue user, CancellationToken cancellationToken = default)
     {
-        await workbench.SetValueAsync(UserCatalogueKey, DrawingFileSerializer.Serialize(user, ModuleDrawVersion.Current), cancellationToken);
+        await workbench.SetValueAsync(UserCatalogueKey, ModuleDrawFiles.Serialize(user), cancellationToken);
         _user = user;
         Changed?.Invoke();
     }
@@ -154,7 +154,7 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
         if ((await settings.GetAsync(cancellationToken)).ApiKey is not { Length: > 0 } apiKey) return (new(EndProfileUploadStatus.NoApiKey), null);
         var known = (await GetUserAsync(cancellationToken)).FindEndProfile(profile.Id)?.Revision ?? 0;
         var uploaded = profile.With(p => p.Revision = Math.Max(profile.Revision, known) + 1);
-        var result = await registry.UploadEndProfileDrawingAsync(registryId, DrawingFileSerializer.Serialize(uploaded, ModuleDrawVersion.Current), apiKey, cancellationToken);
+        var result = await registry.UploadEndProfileDrawingAsync(registryId, ModuleDrawFiles.Serialize(uploaded), apiKey, cancellationToken);
         if (result.Status != EndProfileUploadStatus.Saved) return (result, null);
         await SaveEndProfileAsync(uploaded, cancellationToken);
         return (result, uploaded);
@@ -206,7 +206,7 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
 
     /// <summary>Saves the user's catalogue as a file (CA-3); null if the user cancelled.</summary>
     public async Task<SavedFile?> ExportAsync(CancellationToken cancellationToken = default) =>
-        await files.SaveAsync(DrawingFileSerializer.Serialize(await GetUserAsync(cancellationToken), ModuleDrawVersion.Current), ExportFileName, handleId: null, saveAs: true, cancellationToken);
+        await files.SaveAsync(ModuleDrawFiles.Serialize(await GetUserAsync(cancellationToken)), ExportFileName, handleId: null, saveAs: true, cancellationToken);
 
     /// <summary>A name for a copy that isn't used by another end profile of the same scale.</summary>
     public static string CopyName(string designation, string scale, Catalogue catalogue, string suffix)

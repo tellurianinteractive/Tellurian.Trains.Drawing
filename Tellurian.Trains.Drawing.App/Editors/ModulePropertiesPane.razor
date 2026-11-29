@@ -110,7 +110,7 @@
         var content = _content with { Module = module };
         try
         {
-            var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(content, ModuleDrawVersion.Current));
+            var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(content));
             _content = content;
             _shownJson = draft.Json;
             await DraftChanged.InvokeAsync(draft);

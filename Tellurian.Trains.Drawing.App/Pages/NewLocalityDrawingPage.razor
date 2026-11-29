@@ -49,7 +49,7 @@
         var locality = LocalityDrawing.Rectangle(form.Name.Trim(), form.Width!.Value, form.Depth!.Value);
         try
         {
-            var draft = await Documents.CreateAsync(DrawingFileSerializer.Serialize(locality, ModuleDrawVersion.Current));
+            var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(locality));
             Navigation.NavigateTo(DrawingPage.Url(draft.Id));
         }
         catch (StorageException ex)

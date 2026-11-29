@@ -279,7 +279,7 @@
     /// <summary>Opens one of the user's end profiles in the editor, as a draft (EP-1).</summary>
     private async Task EditAsync(EndProfile profile) => await RunAsync(async () =>
     {
-        var draft = await Documents.EditAsync(DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current));
+        var draft = await Documents.EditAsync(ModuleDrawFiles.Serialize(profile));
         Navigation.NavigateTo(DrawingPage.Url(draft.Id));
     });
 

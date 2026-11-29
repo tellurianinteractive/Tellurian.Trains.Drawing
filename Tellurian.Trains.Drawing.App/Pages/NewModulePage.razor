@@ -279,7 +279,7 @@ else
         }
         try
         {
-            var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile), ModuleDrawVersion.Current);
+            var json = ModuleDrawFiles.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile));
             created = await Documents.CreateAsync(json);
             if (notes.Count == 0) Navigation.NavigateTo(DrawingPage.Url(created.Id));
         }

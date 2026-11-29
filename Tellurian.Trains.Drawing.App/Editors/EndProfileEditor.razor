@@ -499,7 +499,7 @@
 
     private async Task SaveDraftAsync(EndProfile profile, CancellationToken cancellationToken)
     {
-        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(profile), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

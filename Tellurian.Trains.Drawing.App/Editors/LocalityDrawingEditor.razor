@@ -470,7 +470,7 @@
 
     private async Task SaveDraftAsync(LocalityDrawing locality, CancellationToken cancellationToken)
     {
-        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(locality, ModuleDrawVersion.Current), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(locality), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

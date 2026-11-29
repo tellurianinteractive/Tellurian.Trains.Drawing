@@ -246,7 +246,7 @@ else if (draft is not null)
             var (content, updated) = merged.WithCurrentEndProfiles(catalogue.FindEndProfile);
             if (moved.Count == 0 && updated.Count == 0) return module;
             _updatedEndProfiles = [.. moved.Concat(updated).DistinctBy(p => p.Id).Select(p => p.Designation)];
-            return await Documents.UpdateAsync(module.Id, DrawingFileSerializer.Serialize(content, ModuleDrawVersion.Current));
+            return await Documents.UpdateAsync(module.Id, ModuleDrawFiles.Serialize(content));
         }
         catch (DrawingFileException)
         {

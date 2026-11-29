@@ -346,7 +346,7 @@
         {
             file = content;
         }
-        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(file, ModuleDrawVersion.Current), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(file), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

@@ -184,6 +184,7 @@ public sealed class CatalogueServiceTests
         var (text, suggested, _, saveAs) = _files.Saves.Single();
         Assert.AreEqual((CatalogueService.ExportFileName, true), (suggested, saveAs));
         Assert.IsTrue(DrawingFileSerializer.DeserializeCatalogue(text).EndProfiles.Any(p => p.Designation == "MY-PROFILE"));
+        Assert.AreEqual(ModuleDrawVersion.Current, DrawingFileSerializer.ReadHeader(text).AppVersion, "Exported by this version of Module Draw.");
     }
 
     [TestMethod]
