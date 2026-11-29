@@ -2,10 +2,6 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -134,8 +130,8 @@ public sealed class DrawingFileTests
     public void AppVersionDefaultsToTheLibraryVersion()
     {
         var json = Envelope(DrawingFileSerializer.Serialize(TestProfiles.FremoSingle()));
-        Assert.AreEqual(ModuleDrawVersion.Current, (string?)json["appVersion"]);
-        Assert.DoesNotContain("+", ModuleDrawVersion.Current);
+        Assert.AreEqual(DrawingFileFormat.LibraryVersion, (string?)json["appVersion"]);
+        Assert.DoesNotContain("+", DrawingFileFormat.LibraryVersion);
     }
 
     [TestMethod]
@@ -166,7 +162,7 @@ public sealed class DrawingFileTests
         var checkedCount = 0;
         foreach (var type in enums)
         {
-            var typeInfo = Files.DrawingJsonContext.Default.GetTypeInfo(type);
+            var typeInfo = DrawingJsonContext.Default.GetTypeInfo(type);
             if (typeInfo is null) continue;
             foreach (var value in Enum.GetValues(type))
             {
@@ -245,31 +241,6 @@ public sealed class DrawingFileTests
     }
 
     [TestMethod]
-    public void OlderVersionsAreMigratedStepByStep()
-    {
-        var json = Envelope(DrawingFileSerializer.Serialize(TestProfiles.FremoSingle()));
-        json["schemaVersion"] = 1;
-        json["content"]!.AsObject().Remove("designation", out var designation);
-        json["content"]!["name"] = designation!.DeepClone();
-        var applied = new List<int>();
-        IReadOnlyList<DrawingFileMigration> migrations =
-        [
-            new(DrawingFileKind.EndProfile, 1, content => { applied.Add(1); return Rename(content, "name", "title"); }),
-            new(DrawingFileKind.EndProfile, 2, content => { applied.Add(2); return Rename(content, "title", "designation"); }),
-            new(DrawingFileKind.Module, 1, _ => throw new InvalidOperationException("Wrong kind.")),
-        ];
-        var profile = DrawingFileSerializer.Read(json, DrawingFileKind.EndProfile, Files.DrawingJsonContext.Default.DrawingFileEndProfile, migrations, currentVersion: 3);
-        Assert.AreEqual("TEST-FREMO-1", profile.Designation);
-        CollectionAssert.AreEqual(new[] { 1, 2 }, applied);
-    }
-
-    [TestMethod]
-    public void MissingMigrationIsReported() =>
-        AssertRefused(DrawingFileError.InvalidContent, () => DrawingFileSerializer.Read(
-            Envelope(DrawingFileSerializer.Serialize(TestProfiles.FremoSingle())), DrawingFileKind.EndProfile,
-            Files.DrawingJsonContext.Default.DrawingFileEndProfile, [], currentVersion: DrawingFileFormat.CurrentSchemaVersion(DrawingFileKind.EndProfile) + 1));
-
-    [TestMethod]
     public void EveryOlderVersionHasAMigration()
     {
         foreach (var kind in Enum.GetValues<DrawingFileKind>())
@@ -277,7 +248,7 @@ public sealed class DrawingFileTests
             // No released version made a hall plan before version 2, so earlier hall plans are refused (2026-11-22).
             var oldest = kind == DrawingFileKind.HallPlan ? 2 : 1;
             for (var version = oldest; version < DrawingFileFormat.CurrentSchemaVersion(kind); version++)
-                Assert.AreEqual(1, DrawingFileMigrations.All.Count(m => m.Kind == kind && m.FromVersion == version), $"{kind} from version {version}");
+                Assert.AreEqual(1, DrawingMigrations.FileKind(kind).Migrations.Count(m => m.FromVersion == version), $"{kind} from version {version}");
         }
     }
 
@@ -305,13 +276,6 @@ public sealed class DrawingFileTests
         Assert.IsTrue(DrawingFileFormat.MayBeDrawingFile("profile.JSON"));
         Assert.IsFalse(DrawingFileFormat.MayBeDrawingFile("readme.txt"));
         Assert.AreEqual("mine.json", DrawingFileFormat.WithCurrentExtension("mine.json", DrawingFileKind.Module));
-    }
-
-    private static JsonNode Rename(JsonNode content, string from, string to)
-    {
-        content.AsObject().Remove(from, out var value);
-        content[to] = value;
-        return content;
     }
 
     private static DrawingFileException AssertRefused(DrawingFileError error, Action read)

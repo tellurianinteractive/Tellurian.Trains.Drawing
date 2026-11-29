@@ -1,7 +1,4 @@
 using Tellurian.Trains.Drawing.Editing.Modules;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 

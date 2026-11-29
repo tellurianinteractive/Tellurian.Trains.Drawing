@@ -1,4 +1,4 @@
-global using Tellurian.Trains.Schedules.Model.Geometry;
+global using Tellurian.Trains.Models.Drawings.Geometry;
 global using static Tellurian.Trains.Drawing.Model.Tests.TestTolerance;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;

@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
-
 namespace Tellurian.Trains.Drawing.App.Catalogues;
 
 /// <summary>

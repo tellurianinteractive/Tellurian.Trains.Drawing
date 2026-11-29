@@ -1,9 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using System.Text.Json.Nodes;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using OperationLocationKind = Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind;
+using OperationLocationKind = Tellurian.Trains.Models.Layouts.OperationLocationKind;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -332,7 +329,7 @@ public sealed class SchemaVersion2MigrationTests
     public void ADevelopmentVersion2FileBecomesTheModuleOfTheSharedModel(bool isAutoDrawn)
     {
         var module = isAutoDrawn
-            ? TestModules.Straight().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby" }; }).WithGeneratedTrackList()
+            ? TestModules.Straight().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" }; }).WithGeneratedTrackList()
             : TestModules.WithEverything();
         if (isAutoDrawn) module = module.With(c => c.Drawing = module.Drawing.With(edited => edited.AutoDraw = module.Drawing.AutoDraw! with { Parameters = module.Drawing.AutoDraw.Parameters with { Number = 12, Prefix = "AOw", ModuleOwners = "A. Owner, Club" } }));
         var content = ModuleFileContent.Create(module, TestCatalogue.Lookup);
@@ -396,7 +393,7 @@ public sealed class SchemaVersion2MigrationTests
         Assert.AreEqual((string)file["content"]!["name"]!, hall.Name);
         CollectionAssert.Contains(hall.Obstacles.Select(o => o.Kind).ToArray(), ObstacleKind.Pillar);
         CollectionAssert.Contains(hall.Doors.Select(d => d.Kind).ToArray(), DoorKind.EmergencyExit);
-        var written = DrawingFileSerializer.Serialize(hall);
+        var written = DrawingFileSerializer.Serialize(hall, ModuleDrawVersion.Current);
         Assert.AreEqual(new DrawingFileHeader(DrawingFileKind.Hall, 2, ModuleDrawVersion.Current), DrawingFileSerializer.ReadHeader(written));
         StringAssert.Contains(written, "\"kind\": \"Hall\"");
         StringAssert.Contains(written, "\"kind\": \"Pillar\"");

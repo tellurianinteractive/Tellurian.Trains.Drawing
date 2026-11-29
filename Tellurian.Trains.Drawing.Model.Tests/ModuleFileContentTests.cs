@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]

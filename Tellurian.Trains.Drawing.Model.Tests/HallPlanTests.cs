@@ -1,5 +1,4 @@
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Schedules.Model.Layouts;
+using Tellurian.Trains.Models.Layouts;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 

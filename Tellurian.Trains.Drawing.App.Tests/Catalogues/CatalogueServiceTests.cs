@@ -3,9 +3,6 @@ using System.Text;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Files;
 using Tellurian.Trains.Drawing.App.Tests.Fakes;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Catalogues;
 
@@ -259,7 +256,7 @@ public sealed class CatalogueServiceTests
         var profile = SampleProfile.Copy("REGISTRY-42").With(p =>
         {
             p.Revision = revision;
-            p.ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 42);
+            p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42);
         });
         await Service().SaveEndProfileAsync(profile);
         return profile;

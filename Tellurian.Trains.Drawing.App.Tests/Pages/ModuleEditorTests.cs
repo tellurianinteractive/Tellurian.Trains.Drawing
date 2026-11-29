@@ -1,16 +1,11 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Documents;
 using Tellurian.Trains.Drawing.App.Editors;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Components.Canvas;
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -61,7 +56,7 @@ public sealed class ModuleEditorTests
         Assert.IsNotNull(page.Find("#discard"));
     }
 
-    private static Tellurian.Trains.Schedules.Model.Layouts.Station Tellby => new() { Name = "Tellby", Signature = "Tby" };
+    private static Tellurian.Trains.Models.Layouts.Station Tellby => new() { Name = "Tellby", Signature = "Tby" };
 
     [TestMethod]
     public void APlainLineModuleHasNoStationTracksAndNeedsNone()
@@ -192,14 +187,14 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         page.Find(".track-link").Click();
-        Tellurian.Trains.Schedules.Model.Layouts.StationTrack Track() => editor.Current!.Module.Tracks.Single();
+        Tellurian.Trains.Models.Layouts.StationTrack Track() => editor.Current!.Module.Tracks.Single();
 
-        page.Find("#track-direction").Change(nameof(Tellurian.Trains.Schedules.Model.Layouts.TrackDirection.RightToLeft));
+        page.Find("#track-direction").Change(nameof(Tellurian.Trains.Models.Layouts.TrackDirection.RightToLeft));
         page.Find("#track-main").Change(true);
         page.Find("#track-lockable").Change(true);
         page.Find("#track-scheduled").Change(false);
 
-        Assert.AreEqual((Tellurian.Trains.Schedules.Model.Layouts.TrackDirection.RightToLeft, true, true, false), (Track().Direction, Track().IsMain, Track().IsLockable, Track().IsScheduled));
+        Assert.AreEqual((Tellurian.Trains.Models.Layouts.TrackDirection.RightToLeft, true, true, false), (Track().Direction, Track().IsMain, Track().IsLockable, Track().IsScheduled));
         CollectionAssert.AreEqual(
             new[] { "Both directions", "From W to E", "From E to W" },
             page.FindAll("#track-direction option").Select(o => o.TextContent).ToArray(),
@@ -213,7 +208,7 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         page.Find(".track-link").Click();
-        Tellurian.Trains.Schedules.Model.Layouts.StationTrack Track() => editor.Current!.Module.Tracks.Single();
+        Tellurian.Trains.Models.Layouts.StationTrack Track() => editor.Current!.Module.Tracks.Single();
         Assert.IsTrue(page.Find("#track-stub").HasAttribute("disabled"));
 
         page.Find("#track-length-drawn").Change(false);
@@ -277,7 +272,7 @@ public sealed class ModuleEditorTests
         page.Find("#add-location").Click();
 
         var location = editor.Current!.Module.OperationLocation!;
-        Assert.AreEqual(("Tellby", Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind.Station, true, true), (location.Name, location.Kind, location.HasPassengerExchange, location.HasCargoExchange));
+        Assert.AreEqual(("Tellby", Tellurian.Trains.Models.Layouts.OperationLocationKind.Station, true, true), (location.Name, location.Kind, location.HasPassengerExchange, location.HasCargoExchange));
         StringAssert.Contains(page.Find(".location-problems").TextContent, "no signature");
 
         var fields = page.FindAll(".location-pane input.text-field-input");
@@ -306,11 +301,11 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context, isStation: false);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         page.Find("#add-location").Click();
-        const string Halt = nameof(Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind.Other);
+        const string Halt = nameof(Tellurian.Trains.Models.Layouts.OperationLocationKind.Other);
 
         page.Find("#location-kind").Change(Halt);
 
-        Assert.AreEqual(Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind.Station, editor.Current!.Module.OperationLocation!.Kind, "Declined: nothing changes.");
+        Assert.AreEqual(Tellurian.Trains.Models.Layouts.OperationLocationKind.Station, editor.Current!.Module.OperationLocation!.Kind, "Declined: nothing changes.");
         StringAssert.Contains(confirm.Invocations.Single().Arguments[0]!.ToString(), "cargo");
 
         var accepted = context.JSInterop.Setup<bool>("confirm", _ => true);
@@ -318,7 +313,7 @@ public sealed class ModuleEditorTests
         page.Find("#location-kind").Change(Halt);
 
         var location = editor.Current!.Module.OperationLocation!;
-        Assert.AreEqual((Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind.Other, false, true), (location.Kind, location.HasCargoExchange, location.HasPassengerExchange));
+        Assert.AreEqual((Tellurian.Trains.Models.Layouts.OperationLocationKind.Other, false, true), (location.Kind, location.HasCargoExchange, location.HasPassengerExchange));
         Assert.IsTrue(page.Find("#location-cargo").HasAttribute("disabled"), "A halt can't have cargo.");
         Assert.IsEmpty(page.FindAll(".location-problems").Where(p => !p.TextContent.Contains("signature")));
     }

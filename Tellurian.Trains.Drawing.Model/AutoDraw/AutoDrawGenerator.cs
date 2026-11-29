@@ -1,6 +1,4 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
-using Tellurian.Trains.Schedules.Model.Drawings.Tracks;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 

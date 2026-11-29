@@ -2,10 +2,7 @@ using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Files;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -101,7 +98,7 @@ public sealed class CataloguePageTests
         var profile = new EndProfile
         {
             Id = Guid.NewGuid(), Designation = "REGISTRY-SHAPELESS", Scale = like.Scale, Standards = [.. like.Standards],
-            ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 42),
+            ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42),
         };
         context.Services.GetRequiredService<CatalogueService>().SaveEndProfileAsync(profile).Wait();
         return profile;

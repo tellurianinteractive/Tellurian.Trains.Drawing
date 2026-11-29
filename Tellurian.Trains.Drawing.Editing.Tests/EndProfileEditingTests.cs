@@ -3,8 +3,6 @@ using Tellurian.Trains.Drawing.Editing.EndProfiles;
 using Tellurian.Trains.Drawing.Editing.Selection;
 using Tellurian.Trains.Drawing.Editing.Snapping;
 using Tellurian.Trains.Drawing.Editing.Tools;
-using Tellurian.Trains.Drawing.Model;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 

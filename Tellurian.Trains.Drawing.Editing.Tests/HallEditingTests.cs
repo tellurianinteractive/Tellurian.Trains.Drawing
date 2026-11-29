@@ -3,7 +3,6 @@ using Tellurian.Trains.Drawing.Editing.Halls;
 using Tellurian.Trains.Drawing.Editing.Selection;
 using Tellurian.Trains.Drawing.Editing.Snapping;
 using Tellurian.Trains.Drawing.Editing.Tools;
-using Tellurian.Trains.Drawing.Model;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 
@@ -14,7 +13,7 @@ public sealed class HallEditingTests
     private const double Depth = 8000;
     private const double Reach = 50;
 
-    private static Hall Hall() => Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Hall", Width, Depth);
+    private static Hall Hall() => Tellurian.Trains.Models.Drawings.Hall.Rectangle("Hall", Width, Depth);
 
     private static Hall WithDoor() => HallCommands.AddDoor(new(3000, 100), DoorKind.Door).Apply(Hall());
 
@@ -221,7 +220,7 @@ public sealed class HallEditingTests
     {
         var door = WithDoor().Doors[0].With(e => e.IsModuleEntrance = true);
         var zone = door.KeepFreeZone().Tessellate();
-        var symbol = HallScene.EntranceSymbol(door);
+        var symbol = DoorSymbols.EntranceSymbol(door);
         Assert.HasCount(10, symbol);
         Assert.IsTrue(symbol.All(zone.Contains), "The whole arrow is in the area kept free in front of the door.");
     }
@@ -230,7 +229,7 @@ public sealed class HallEditingTests
     public void EmergencySignIsCentredInFrontOfTheExit()
     {
         var exit = HallCommands.AddDoor(new(3000, 0), DoorKind.EmergencyExit).Apply(Hall()).Doors[0];
-        var (center, size, _, _) = HallScene.EmergencySign(exit);
+        var (center, size, _, _) = DoorSymbols.EmergencySign(exit);
         Assert.IsTrue(center.IsCloseTo(new(3000, exit.KeepFreeDepth / 2), Precision));
         Assert.IsTrue(size > 0 && size <= Math.Min(exit.Width, exit.KeepFreeDepth));
     }
@@ -239,8 +238,8 @@ public sealed class HallEditingTests
     public void EmergencyExitThatIsAModuleEntranceHasSignAndArrowSideBySide()
     {
         var exit = HallCommands.AddDoor(new(3000, 0), DoorKind.EmergencyExit).Apply(Hall()).Doors[0].With(e => e.IsModuleEntrance = true);
-        var (center, size, _, _) = HallScene.EmergencySign(exit);
-        var arrow = HallScene.EntranceSymbol(exit);
+        var (center, size, _, _) = DoorSymbols.EmergencySign(exit);
+        var arrow = DoorSymbols.EntranceSymbol(exit);
         // The door heads up (+Y), so its left is -X: the sign is to the left of the opening's centre, the arrow to the right.
         Assert.IsTrue(center.X + size / 2 <= 3000 + Precision, "The sign is in the left half.");
         Assert.IsTrue(arrow.All(p => p.X >= 3000 - Precision), "The arrow is in the right half.");
@@ -255,7 +254,7 @@ public sealed class HallEditingTests
     public void EmergencySignRunsTowardsTheExitAndNeverStandsUpsideDown(double x, double y)
     {
         var exit = HallCommands.AddDoor(new(x, y), DoorKind.EmergencyExit).Apply(Hall()).Doors[0];
-        var (_, _, rotation, mirrored) = HallScene.EmergencySign(exit);
+        var (_, _, rotation, mirrored) = DoorSymbols.EmergencySign(exit);
         var running = Vector.FromAngle(rotation) * (mirrored ? -1 : 1);
         Assert.IsTrue(running.IsCloseTo(-exit.Position.Forward, Precision), "The figure runs towards the wall.");
         Assert.IsTrue(Vector.FromAngle(rotation + Angle.Quarter).Y >= -Precision, "The sign's top doesn't point down.");
@@ -301,8 +300,8 @@ public sealed class HallEditingTests
     public void SignAndArrowAreStackedInADeepArea()
     {
         var exit = HallCommands.AddDoor(new(3000, 0), DoorKind.EmergencyExit).Apply(Hall()).Doors[0].With(e => { e.IsModuleEntrance = true; e.KeepFreeDepth = 3000; });
-        var (center, size, _, _) = HallScene.EmergencySign(exit);
-        var arrow = HallScene.EntranceSymbol(exit);
+        var (center, size, _, _) = DoorSymbols.EmergencySign(exit);
+        var arrow = DoorSymbols.EntranceSymbol(exit);
         Assert.AreEqual(3000, center.X, Precision, "Stacked on the door's centre line.");
         Assert.IsTrue(center.Y + size / 2 <= 1500 + Precision, "The sign is in the half nearest the door.");
         Assert.IsTrue(arrow.All(p => p.Y >= 1500 - Precision), "The arrow is in the half further into the hall.");
@@ -313,9 +312,9 @@ public sealed class HallEditingTests
     public void LabelIsBeyondTheSymbols()
     {
         var door = WithDoor().Doors[0].With(e => e.IsModuleEntrance = true);
-        var label = HallScene.LabelPosition(door, "Gate", 200);
+        var label = DoorSymbols.LabelPosition(door, "Gate", 200);
         Assert.IsTrue(label.Y - 100 >= door.KeepFreeDepth, "The whole text is outside the area in front of the door.");
-        Assert.IsTrue(HallScene.EntranceSymbol(door).All(p => p.Y <= door.KeepFreeDepth));
+        Assert.IsTrue(DoorSymbols.EntranceSymbol(door).All(p => p.Y <= door.KeepFreeDepth));
     }
 
     [TestMethod]
@@ -323,8 +322,8 @@ public sealed class HallEditingTests
     {
         var exit = HallCommands.AddDoor(new(Width, 4000), DoorKind.EmergencyExit).Apply(Hall()).Doors[0];
         const double textSize = 200;
-        var shortLabel = HallScene.LabelPosition(exit, "E", textSize);
-        var longLabel = HallScene.LabelPosition(exit, "Emergency exit 2", textSize);
+        var shortLabel = DoorSymbols.LabelPosition(exit, "E", textSize);
+        var longLabel = DoorSymbols.LabelPosition(exit, "Emergency exit 2", textSize);
         Assert.IsTrue(shortLabel.X < Width - exit.KeepFreeDepth, "Beyond the area in front of the exit.");
         Assert.IsTrue(longLabel.X < shortLabel.X - textSize, "A longer text is centred further into the hall.");
         Assert.AreEqual(4000, longLabel.Y, Precision, "Level with the exit.");
@@ -336,7 +335,7 @@ public sealed class HallEditingTests
     [DataRow(10000.0, 11950.0, 10000.0, 12000.0, 270.0)]
     public void DoorsGoInTheShortWallsToo(double x, double y, double expectedX, double expectedY, double heading)
     {
-        var hall = HallCommands.AddDoor(new(x, y), DoorKind.Door).Apply(Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Hall", 20000, 12000));
+        var hall = HallCommands.AddDoor(new(x, y), DoorKind.Door).Apply(Tellurian.Trains.Models.Drawings.Hall.Rectangle("Hall", 20000, 12000));
         Assert.IsTrue(hall.Doors[0].Position.IsCloseTo(new(new(expectedX, expectedY), new(heading)), Precision), hall.Doors[0].Position.ToString());
     }
 
@@ -390,7 +389,7 @@ public sealed class HallEditingTests
     public void DraggingADoorsEndChangesItsWidthAlongTheWall()
     {
         var hall = WithDoor();
-        var (a, b) = HallScene.Opening(hall.Doors[0]);
+        var (a, b) = DoorSymbols.Opening(hall.Doors[0]);
         var right = a.X > b.X ? 0 : 1;
         var resized = HallHandles.Drag(hall, HallItem.DoorHandle(0, right), new(4000, 300));
         Assert.AreEqual(1500, resized.Doors[0].Width, Precision);
@@ -445,10 +444,10 @@ public sealed class HallEditingTests
     {
         var hall = Hall().With(e => e.Address = "Station Road 1");
         var sheet = HallSheet.Create(hall);
-        var scale = Math.Min(EndProfiles.EndProfileSheet.PageWidth / sheet.Bounds.Width, EndProfiles.EndProfileSheet.PageHeight / sheet.Bounds.Height);
-        Assert.IsTrue(sheet.Bounds.Width * scale <= EndProfiles.EndProfileSheet.PageWidth + Precision);
-        Assert.IsTrue(sheet.Bounds.Height * scale <= EndProfiles.EndProfileSheet.PageHeight + Precision);
-        Assert.IsTrue(sheet.Bounds.Width * scale > EndProfiles.EndProfileSheet.PageWidth * 0.9 || sheet.Bounds.Height * scale > EndProfiles.EndProfileSheet.PageHeight * 0.9, "It fills the page.");
+        var scale = Math.Min(EndProfileSheet.PageWidth / sheet.Bounds.Width, EndProfileSheet.PageHeight / sheet.Bounds.Height);
+        Assert.IsTrue(sheet.Bounds.Width * scale <= EndProfileSheet.PageWidth + Precision);
+        Assert.IsTrue(sheet.Bounds.Height * scale <= EndProfileSheet.PageHeight + Precision);
+        Assert.IsTrue(sheet.Bounds.Width * scale > EndProfileSheet.PageWidth * 0.9 || sheet.Bounds.Height * scale > EndProfileSheet.PageHeight * 0.9, "It fills the page.");
         Assert.AreEqual(HallSheet.PaperTextSize, sheet.TextSize * scale, HallSheet.PaperTextSize * 0.2, "Labels are about their paper size.");
     }
 
@@ -478,7 +477,7 @@ public sealed class HallEditingTests
     [TestMethod]
     public void PrintedInformationShrinksToFitANarrowHall()
     {
-        var narrow = Tellurian.Trains.Schedules.Model.Drawings.Halls.Hall.Rectangle("Corridor", 3000, 20000);
+        var narrow = Tellurian.Trains.Models.Drawings.Hall.Rectangle("Corridor", 3000, 20000);
         var sheet = HallSheet.Create(narrow, ["Effective floor area: 59.4 m²"]);
         Assert.IsTrue(sheet.Information[0].Bounds.Width < 3000);
     }

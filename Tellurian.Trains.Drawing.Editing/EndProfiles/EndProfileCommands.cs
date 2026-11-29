@@ -1,7 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.Commands;
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Drawing.Model;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.EndProfiles;
 

@@ -1,7 +1,4 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Schedules.Model.Layouts;
-using Tellurian.Trains.Drawing.Model.Modules;
+using Tellurian.Trains.Models.Layouts;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 

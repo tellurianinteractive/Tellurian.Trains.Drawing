@@ -1,7 +1,4 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -26,7 +23,7 @@ internal static class SchemaExamples
         Module(directory, "straight-1200", new() { Name = "Straight 1200", Standard = "FREMO/H0-RE", Straight = 1200, Length = 1200, Width = 500, NumberOfThroughTracks = 1, Exits = [West, East] });
         Module(directory, "curve-r2000-30", new() { Name = "Curve R2000 30°", Standard = "FREMO/H0-RE", Radius = 2000, Angle = 30, Length = 1047, NumberOfThroughTracks = 1, Exits = [West, East] });
         Module(directory, "station-3-sections", new() { Name = "Station", Prefix = "SFjä", Number = 12, ModuleOwners = "Module Club", Standard = "FREMO/H0-RE", Straight = 3000, Width = 600, NumberOfSections = 3, NumberOfThroughTracks = 1, IsOperationPlace = true, Exits = [West, East] },
-            module => module.With(c => c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby", CountryCode = "SE", HasPassengerExchange = true, HasCargoExchange = true, IsChangingTrainDirectionPossible = true }));
+            module => module.With(c => c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby", CountryCode = "SE", HasPassengerExchange = true, HasCargoExchange = true, IsChangingTrainDirectionPossible = true }));
         Module(directory, "terminus-double-track", new() { Name = "Terminus", Standard = "FREMO/H0-RE", Straight = 1200, NumberOfThroughTracks = 2, IsEndOfLine = true, Exits = [West with { EndProfile = "FREMO-H0-2E96" }] });
         Module(directory, "mmm-2r-summer-curve", new() { Name = "Summer curve", Standard = "MMM-2R/SSM", Radius = 1500, Angle = 45, Straight = 300, StraightPosition = StraightPosition.Split });
         Save(directory, "club-hall", DrawingFileKind.Hall, DrawingFileSerializer.Serialize(TestHalls.Club()));

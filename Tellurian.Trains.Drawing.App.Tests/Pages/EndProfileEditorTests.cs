@@ -6,8 +6,6 @@ using Tellurian.Trains.Drawing.App.Documents;
 using Tellurian.Trains.Drawing.App.Editors;
 using Tellurian.Trains.Drawing.App.Pages;
 using Tellurian.Trains.Drawing.App.Storage;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -40,7 +38,7 @@ public sealed class EndProfileEditorTests
         var page = context.Render<NewEndProfilePage>();
         double Shown(string id) => double.Parse(page.Find(id).GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
 
-        Assert.AreEqual(Schedules.Model.Drawings.EndProfiles.TrackCrossSection.DefaultHeight, Shown("#track-height"), TestTolerance.Precision);
+        Assert.AreEqual(TrackCrossSection.DefaultHeight, Shown("#track-height"), TestTolerance.Precision);
         page.Find("#designation").Change("BED");
         page.Find("#track-height").Change("5");
         page.Find("#height-from-track-bed").Change("104");
@@ -130,7 +128,7 @@ public sealed class EndProfileEditorTests
         using var context = new AppTestContext();
         await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
         var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("REGISTRY-42").With(p =>
-            p.ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 42));
+            p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42));
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
@@ -147,7 +145,7 @@ public sealed class EndProfileEditorTests
         using var context = new AppTestContext();
         await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
         var profile = SampleCatalogue.Instance.EndProfiles[0].With(p =>
-            p.ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 7));
+            p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 7));
         await context.Services.GetRequiredService<CatalogueService>().SaveEndProfileAsync(profile);
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().EditAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -214,9 +212,9 @@ public sealed class EndProfileEditorTests
         page.WaitForElement("#measure-origin");
         var plate = PlateShape.From(profile)!;
         string FirstPointX() => page.FindAll(".plate-points tbody tr")[0].QuerySelectorAll("input")[0].GetAttribute("value")!;
-        Assert.AreEqual(Editing.Input.NumberInput.Format(plate.Left, 1, System.Globalization.CultureInfo.CurrentCulture), FirstPointX());
+        Assert.AreEqual(NumberInput.Format(plate.Left, 1, System.Globalization.CultureInfo.CurrentCulture), FirstPointX());
 
-        page.Find("#measure-origin").Change(nameof(Editing.EndProfiles.MeasureOrigin.PlateLowerLeft));
+        page.Find("#measure-origin").Change(nameof(MeasureOrigin.PlateLowerLeft));
 
         Assert.AreEqual("0", FirstPointX(), "The left edge is X = 0 measured from the lower left corner.");
         Assert.AreEqual("\"PlateLowerLeft\"", context.Workbench.Values[Editors.EndProfileEditor.MeasureOriginKey]);

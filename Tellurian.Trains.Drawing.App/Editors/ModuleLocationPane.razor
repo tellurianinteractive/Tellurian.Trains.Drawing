@@ -1,15 +1,13 @@
-@using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying
+@using static Tellurian.Trains.Models.Layouts.LayoutPartCopying
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.Editing.Input
-@using Tellurian.Trains.Drawing.Model.Modules
-@using Tellurian.Trains.Drawing.Model.Tracks
-@using OperationLocation = Tellurian.Trains.Schedules.Model.Layouts.OperationLocation
-@using OperationLocationKind = Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind
-@using OperationLocationRules = Tellurian.Trains.Schedules.Model.Layouts.OperationLocationRules
-@using Station = Tellurian.Trains.Schedules.Model.Layouts.Station
-@using SignalControlledLocation = Tellurian.Trains.Schedules.Model.Layouts.SignalControlledLocation
-@using static Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKindExtensions
+@using OperationLocation = Tellurian.Trains.Models.Layouts.OperationLocation
+@using OperationLocationKind = Tellurian.Trains.Models.Layouts.OperationLocationKind
+@using OperationLocationRules = Tellurian.Trains.Models.Layouts.OperationLocationRules
+@using Station = Tellurian.Trains.Models.Layouts.Station
+@using SignalControlledLocation = Tellurian.Trains.Models.Layouts.SignalControlledLocation
+@using static Tellurian.Trains.Models.Layouts.OperationLocationKindExtensions
 @inject BrowserDialogs Dialogs
 
 @* The operation location that a module is (MD-24): a station, a signal controlled location, an industrial area or

@@ -1,9 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.Commands;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
 
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>

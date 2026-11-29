@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 /// <summary>Hand-made end profiles for tests. The values are plausible but not taken from the real standards.</summary>

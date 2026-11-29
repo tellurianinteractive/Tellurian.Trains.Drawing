@@ -1,22 +1,14 @@
 @using System.Globalization
-@using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Rendering
-@using Tellurian.Trains.Drawing.Components.Views
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Modules
 @using Tellurian.Trains.Drawing.Editing.Selection
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
-@using Tellurian.Trains.Drawing.Editing.Viewing
-@using Tellurian.Trains.Schedules.Model.Geometry
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
-@using Tellurian.Trains.Drawing.Model.Modules
-@using Tellurian.Trains.Drawing.Model.Tracks
-@using static Tellurian.Trains.Schedules.Model.Drawings.ModuleExtensions
+@using Tellurian.Trains.Models.Drawings.Geometry
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
 @inject IWorkbench Workbench
@@ -313,7 +305,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var content = Model.Files.DrawingFileSerializer.DeserializeModule(Draft.Json);
+        var content = DrawingFileSerializer.DeserializeModule(Draft.Json);
         // A module drawn before every module had a list of tracks gets one for its generated tracks.
         if (content.Module.WithGeneratedTrackList() is var listed && !ReferenceEquals(listed, content.Module))
             content = TrackCommands.Measured(content with { Module = listed });
@@ -354,7 +346,7 @@
         {
             file = content;
         }
-        var draft = await Documents.UpdateAsync(Draft.Id, Model.Files.DrawingFileSerializer.Serialize(file), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(file, ModuleDrawVersion.Current), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

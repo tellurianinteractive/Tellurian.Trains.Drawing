@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]
@@ -13,9 +10,9 @@ public sealed class DrawingRevisionLogTests
     public void EachPersonHasOneEntryWithTheLastDateNewestFirst()
     {
         IReadOnlyList<DrawingRevision> log = [];
-        log = DrawingRevisionLog.Record(log, "Anna", Monday);
-        log = DrawingRevisionLog.Record(log, "Bo", Monday.AddDays(1));
-        log = DrawingRevisionLog.Record(log, " anna ", Friday);
+        log = DrawingRevision.Record(log, "Anna", Monday);
+        log = DrawingRevision.Record(log, "Bo", Monday.AddDays(1));
+        log = DrawingRevision.Record(log, " anna ", Friday);
 
         CollectionAssert.AreEqual(new[]
         {
@@ -28,7 +25,7 @@ public sealed class DrawingRevisionLogTests
     public void WithoutANameNothingIsRecorded()
     {
         IReadOnlyList<DrawingRevision> log = [new() { Name = "Anna", Date = Monday }];
-        Assert.AreSame(log, DrawingRevisionLog.Record(log, "  ", Friday));
+        CollectionAssert.AreEqual(log.ToArray(), DrawingRevision.Record(log, "  ", Friday).ToArray());
     }
 
     [TestMethod]

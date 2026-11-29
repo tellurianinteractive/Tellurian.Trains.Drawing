@@ -1,19 +1,13 @@
 @using System.Globalization
-@using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Rendering
-@using Tellurian.Trains.Drawing.Components.Views
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.EndProfiles
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Selection
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
-@using Tellurian.Trains.Drawing.Editing.Viewing
-@using Tellurian.Trains.Schedules.Model.Geometry
-@using Tellurian.Trains.Drawing.Model
-@using Tellurian.Trains.Drawing.Model.EndProfiles
+@using Tellurian.Trains.Models.Drawings.Geometry
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
 @inject IWorkbench Workbench
@@ -191,7 +185,7 @@
                         var track = _document.Current.Tracks[item.Index];
                         <NumberField Label="@(_origin == MeasureOrigin.PlateLowerLeft ? T["OffsetFromLeft"] : T["Offset"])" Value="Frame.ToDisplayX(track.Offset)" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Offset = Frame.FromDisplayX(v); })))" />
                         <NumberField Label="@T["Gauge"]" Value="track.Gauges.FirstOrDefault()" Unit="mm" Min="1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Gauges = [v, .. track.Gauges.Skip(1)]; })))" />
-                        <NumberField Label="@T["TrackHeight"]" Value="_document.Current.TrackHeightOf(track)" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrackHeight(item.Index, Math.Abs(v - _document.Current.DefaultTrackHeight) < Tellurian.Trains.Schedules.Model.Geometry.Tolerance.Length ? null : v))" />
+                        <NumberField Label="@T["TrackHeight"]" Value="_document.Current.TrackHeightOf(track)" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrackHeight(item.Index, Math.Abs(v - _document.Current.DefaultTrackHeight) < Tellurian.Trains.Models.Drawings.Geometry.Tolerance.Length ? null : v))" />
                         <TextField Label="@T["Label"]" Value="@track.Label" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Label = v; })))" />
                         break;
                     case { Kind: EndProfileItemKind.ScrewHole } item when item.Index < _document.Current.ScrewHoles.Count:
@@ -306,7 +300,7 @@
             if (!ReferenceEquals(_revisionLogJson, Draft.Json))
             {
                 _revisionLogJson = Draft.Json;
-                _revisionLog = Model.Files.DrawingRevisionLog.Read(Draft.Json);
+                _revisionLog = DrawingRevisionLog.Read(Draft.Json);
             }
             return _revisionLog;
         }
@@ -463,7 +457,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var profile = Model.Files.DrawingFileSerializer.DeserializeEndProfile(Draft.Json);
+        var profile = DrawingFileSerializer.DeserializeEndProfile(Draft.Json);
         // The stored plate is the source; its outline and ground line are generated, so they always match it.
         if (profile.Plate is { } storedPlate) profile = profile.With(edited => { edited.Outline = storedPlate.Outline(); edited.GroundLine = storedPlate.GroundLine(); });
         _document = new(profile, comparer: EndProfileContentComparer.Comparer);
@@ -505,7 +499,7 @@
 
     private async Task SaveDraftAsync(EndProfile profile, CancellationToken cancellationToken)
     {
-        var draft = await Documents.UpdateAsync(Draft.Id, Model.Files.DrawingFileSerializer.Serialize(profile), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

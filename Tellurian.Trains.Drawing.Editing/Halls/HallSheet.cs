@@ -1,6 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.EndProfiles;
-using Tellurian.Trains.Drawing.Editing.Viewing;
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Halls;
 

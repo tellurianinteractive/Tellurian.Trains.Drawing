@@ -1,16 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <IsPackable>true</IsPackable>
-    <Description>Domain model for Tellurian Trains drawings: end profiles, modules, halls, hall plans, joint fit rules, validation, file format and auto-drawing of modules.</Description>
-  </PropertyGroup>
+  <!-- Module Draw's own model: auto-drawing of modules and the app version written in files. The shared model, file
+       format and view components are in Tellurian.Trains.Models.Drawings. -->
 
   <ItemGroup>
-    <PackageReference Include="Tellurian.Trains.Schedules.Exporters.Drawing" Version="5.0.0" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Importers.Drawing" Version="5.0.0" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Model.Drawings" Version="5.0.0" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Model.Geometry" Version="5.0.0" />
-    <PackageReference Include="Tellurian.Trains.Schedules.Model.Layouts" Version="5.0.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="0.9.1" />
+    <PackageReference Include="Tellurian.Trains.Models.Layouts" Version="0.9.1" />
     <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
   </ItemGroup>
 

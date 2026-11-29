@@ -1,12 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
-  <!-- View and editor components, shared by this app (WebAssembly) and the Module Registry (Blazor Server).
-       Must not depend on a specific hosting model or render mode. -->
-  <PropertyGroup>
-    <IsPackable>true</IsPackable>
-    <Description>Blazor components for displaying and editing Tellurian Trains end profile, module and hall plan drawings.</Description>
-  </PropertyGroup>
-
+  <!-- Module Draw's editor components: property fields, the revision log and the editor keyboard. The read-only view
+       components it shares with the Module Registry are in Tellurian.Trains.Models.Drawings (namespace .Components). -->
   <ItemGroup>
     <SupportedPlatform Include="browser" />
   </ItemGroup>

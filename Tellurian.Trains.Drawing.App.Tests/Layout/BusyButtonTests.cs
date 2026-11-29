@@ -1,7 +1,6 @@
 using Bunit;
 using Tellurian.Trains.Drawing.App.Layout;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Layout;
 

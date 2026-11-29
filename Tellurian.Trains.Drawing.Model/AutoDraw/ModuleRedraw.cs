@@ -1,9 +1,6 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
-using Tellurian.Trains.Schedules.Model.Drawings.Tracks;
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
-using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using Tellurian.Trains.Models.Drawings.Geometry;
+using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 

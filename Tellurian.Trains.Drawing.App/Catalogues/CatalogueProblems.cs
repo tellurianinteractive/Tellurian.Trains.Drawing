@@ -1,5 +1,4 @@
 using Tellurian.Trains.Drawing.App.Storage;
-using Tellurian.Trains.Drawing.Model.Catalogues;
 
 namespace Tellurian.Trains.Drawing.App.Catalogues;
 

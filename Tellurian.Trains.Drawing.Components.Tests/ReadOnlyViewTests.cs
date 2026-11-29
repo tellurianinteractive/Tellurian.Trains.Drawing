@@ -1,10 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using System.Text.RegularExpressions;
-using Tellurian.Trains.Drawing.Components.Views;
-using Tellurian.Trains.Drawing.Model;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
+using Views = Tellurian.Trains.Models.Drawings.Components;
 
 namespace Tellurian.Trains.Drawing.Components.Tests;
 
@@ -108,7 +104,7 @@ public sealed partial class ReadOnlyViewTests
     [TestMethod]
     public async Task ModuleViewWritesTheDesignationsOfTheStationTracks()
     {
-        var station = Station().With(c => c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby" });
+        var station = Station().With(c => c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" });
         station = StationTrackList.WithGeneratedTrackList(station);
         station = station.With(c => c.Tracks = [.. station.Tracks.Select(t => t.With(r => r.Designation = "1a"))]);
         var parameters = new Dictionary<string, object?> { [nameof(Views.ModuleView.Module)] = station };
@@ -270,12 +266,12 @@ public sealed partial class ReadOnlyViewTests
     public async Task DimensionLineShowsTheValueOrItsText()
     {
         var dimension = Dimension.Place(new(0, 0), new(1234.4, 0), new(600, 100));
-        var html = await StaticRendering.RenderAsync<Rendering.DimensionLine>(new Dictionary<string, object?> { [nameof(Rendering.DimensionLine.Dimension)] = dimension });
+        var html = await StaticRendering.RenderAsync<Views.DimensionLine>(new Dictionary<string, object?> { [nameof(Views.DimensionLine.Dimension)] = dimension });
         Assert.AreEqual(2, Count(html, "dimension-extension"));
         Assert.AreEqual(2, Count(html, "dimension-tick"));
         StringAssert.Contains(html, ">1234</text>");
 
-        var labelled = await StaticRendering.RenderAsync<Rendering.DimensionLine>(new Dictionary<string, object?> { [nameof(Rendering.DimensionLine.Dimension)] = dimension with { Text = "c/c" } });
+        var labelled = await StaticRendering.RenderAsync<Views.DimensionLine>(new Dictionary<string, object?> { [nameof(Views.DimensionLine.Dimension)] = dimension with { Text = "c/c" } });
         StringAssert.Contains(labelled, ">c/c</text>");
     }
 
@@ -286,10 +282,10 @@ public sealed partial class ReadOnlyViewTests
         try
         {
             System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("en");
-            Assert.AreEqual("45.3", Rendering.DimensionLine.Value(45.26));
-            Assert.AreEqual("1234", Rendering.DimensionLine.Value(1234.4));
+            Assert.AreEqual("45.3", Views.DimensionLine.Value(45.26));
+            Assert.AreEqual("1234", Views.DimensionLine.Value(1234.4));
             System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("sv");
-            Assert.AreEqual("45,3", Rendering.DimensionLine.Value(45.26));
+            Assert.AreEqual("45,3", Views.DimensionLine.Value(45.26));
         }
         finally
         {

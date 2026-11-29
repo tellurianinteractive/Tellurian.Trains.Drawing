@@ -1,7 +1,5 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
+using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 

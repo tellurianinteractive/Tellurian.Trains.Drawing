@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 

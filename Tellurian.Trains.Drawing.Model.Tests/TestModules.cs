@@ -1,8 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
-using OperationLocationKind = Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind;
-using TrackDirection = Tellurian.Trains.Schedules.Model.Layouts.TrackDirection;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
+using OperationLocationKind = Tellurian.Trains.Models.Layouts.OperationLocationKind;
+using TrackDirection = Tellurian.Trains.Models.Layouts.TrackDirection;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -64,7 +62,7 @@ internal static class TestModules
             c.RepresentsUptoYear = 1980;
             c.Note = "Note with \"quotes\", åäö and ‰.";
             c.Revision = 4;
-            c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station
+            c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station
             {
                 Name = "Tellby",
                 Signature = "Tby",

@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Tellurian.Trains.Drawing.Model.Files;
+namespace Tellurian.Trains.Drawing.Model;
 
 /// <summary>The version of Module Draw, written as <c>appVersion</c> in the envelope of the files it saves.</summary>
 public static class ModuleDrawVersion

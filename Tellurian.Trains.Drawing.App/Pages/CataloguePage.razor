@@ -1,7 +1,5 @@
 @page "/catalogue"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
 @inject CatalogueService Catalogues
 @inject BrowserDialogs Dialogs
 @inject DrawingDocuments Documents
@@ -281,7 +279,7 @@
     /// <summary>Opens one of the user's end profiles in the editor, as a draft (EP-1).</summary>
     private async Task EditAsync(EndProfile profile) => await RunAsync(async () =>
     {
-        var draft = await Documents.EditAsync(DrawingFileSerializer.Serialize(profile));
+        var draft = await Documents.EditAsync(DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current));
         Navigation.NavigateTo(DrawingPage.Url(draft.Id));
     });
 

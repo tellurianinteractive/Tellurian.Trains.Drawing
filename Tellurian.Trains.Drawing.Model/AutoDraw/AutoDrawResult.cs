@@ -1,5 +1,3 @@
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
-
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 
 /// <summary>The result of <see cref="ModuleAutoDraw.Create"/>.</summary>

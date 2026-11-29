@@ -7,23 +7,11 @@
     <Copyright>© Stefan Fjällemark 2026</Copyright>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
-  <!-- NuGet metadata for the packable libraries (Model, Editing, Components), reused by the Module Registry. -->
+  <!-- Nothing here is packed: the shared model, file format and view components are the Tellurian.Trains.Models
+       packages (repository Tellurian.Trains.Models). -->
   <PropertyGroup>
-    <Authors>Stefan Fjällemark</Authors>
-    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/tellurianinteractive/Tellurian.Trains.Drawing</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/tellurianinteractive/Tellurian.Trains.Drawing</RepositoryUrl>
-    <PackageTags>model railway;FREMO;module;drawing;blazor</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <!-- Symbol packages (.snupkg) beside the .nupkg; dotnet nuget push sends both. Source Link is built into the SDK. -->
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
-  <ItemGroup Condition="'$(IsPackable)' == 'true'">
-    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
-  </ItemGroup>
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>

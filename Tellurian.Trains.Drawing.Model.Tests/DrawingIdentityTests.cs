@@ -1,5 +1,4 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
-using Tellurian.Trains.Drawing.Model.Files;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -34,7 +33,7 @@ public sealed class DrawingIdentityTests
     [TestMethod]
     public void AnOperationLocationIsNamedByTheDesignationAndTheLocation()
     {
-        var module = TestModules.Straight().With(c => { c.Name = "Tellby station"; c.Number = 12; c.Prefix = "SFjä"; c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby" }; });
+        var module = TestModules.Straight().With(c => { c.Name = "Tellby station"; c.Number = 12; c.Prefix = "SFjä"; c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" }; });
         var identity = DrawingIdentity.Read(DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, TestCatalogue.Lookup)));
         Assert.AreEqual("SFjä 0012 Tellby", identity.Name);
         Assert.AreEqual(module.Title, identity.Name);

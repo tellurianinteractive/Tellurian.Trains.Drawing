@@ -1,6 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using System.Text.Json.Nodes;
-using Tellurian.Trains.Drawing.Model.Files;
+using Tellurian.Trains.Models.Layouts;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 

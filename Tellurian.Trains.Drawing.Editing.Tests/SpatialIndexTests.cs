@@ -1,7 +1,7 @@
 using Tellurian.Trains.Drawing.Editing.Spatial;
 using System.Diagnostics;
 
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 

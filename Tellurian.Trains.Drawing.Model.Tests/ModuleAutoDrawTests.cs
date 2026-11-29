@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]

@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Json.Schema;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 

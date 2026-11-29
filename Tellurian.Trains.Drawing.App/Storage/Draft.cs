@@ -1,5 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Files;
-
 namespace Tellurian.Trains.Drawing.App.Storage;
 
 /// <summary>

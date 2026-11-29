@@ -9,8 +9,8 @@
 
 <form class="form" @onsubmit="@(() => busy.RunAsync("create", CreateAsync))" @onsubmit:preventDefault>
     <label><span>@T["Name"]</span><input id="hall-name" @bind="form.Name" /></label>
-    <label><span>@T["HallWidthMetres"]</span><DecimalInput id="hall-width" @bind-Value="form.Width" LengthUnit="Tellurian.Trains.Drawing.Editing.Input.LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
-    <label><span>@T["HallDepthMetres"]</span><DecimalInput id="hall-depth" @bind-Value="form.Depth" LengthUnit="Tellurian.Trains.Drawing.Editing.Input.LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
+    <label><span>@T["HallWidthMetres"]</span><DecimalInput id="hall-width" @bind-Value="form.Width" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
+    <label><span>@T["HallDepthMetres"]</span><DecimalInput id="hall-depth" @bind-Value="form.Depth" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
 
     @if (errors.Count > 0)
     {
@@ -47,7 +47,7 @@
         var hall = Hall.Rectangle(form.Name.Trim(), form.Width!.Value, form.Depth!.Value);
         try
         {
-            var draft = await Documents.CreateAsync(Model.Files.DrawingFileSerializer.Serialize(hall));
+            var draft = await Documents.CreateAsync(DrawingFileSerializer.Serialize(hall, ModuleDrawVersion.Current));
             Navigation.NavigateTo(DrawingPage.Url(draft.Id));
         }
         catch (StorageException ex)

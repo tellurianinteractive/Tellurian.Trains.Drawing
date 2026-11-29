@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -36,7 +34,7 @@ public sealed class CatalogueEditorPageTests
     {
         using var context = new AppTestContext();
         var registry = SampleCatalogue.Instance.Standards[0].With(s =>
-            s.ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.StandardId, 2));
+            s.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.StandardId, 2));
         context.Services.GetRequiredService<CatalogueService>().SaveUserAsync(User(context).With(registry)).Wait();
         var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, registry.Id));
 
@@ -44,7 +42,7 @@ public sealed class CatalogueEditorPageTests
         page.Find("form").Submit();
 
         var saved = User(context).FindStandard(registry.Id!.Value)!;
-        Assert.AreEqual(2, Schedules.Model.Layouts.ExternalReferences.ModuleRegistryId(saved.ExternalReferences, Schedules.Model.Layouts.ExternalReferences.StandardId));
+        Assert.AreEqual(2, Tellurian.Trains.Models.Layouts.ExternalReferences.ModuleRegistryId(saved.ExternalReferences, Tellurian.Trains.Models.Layouts.ExternalReferences.StandardId));
     }
 
     [TestMethod]

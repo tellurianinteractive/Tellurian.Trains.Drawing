@@ -1,5 +1,4 @@
 using Tellurian.Trains.Drawing.Editing.Modules;
-using Tellurian.Trains.Drawing.Model;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 

@@ -1,18 +1,13 @@
 @using System.Globalization
-@using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Rendering
-@using Tellurian.Trains.Drawing.Components.Views
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Halls
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Selection
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
-@using Tellurian.Trains.Drawing.Editing.Viewing
-@using Tellurian.Trains.Schedules.Model.Geometry
-@using Tellurian.Trains.Drawing.Model
+@using Tellurian.Trains.Models.Drawings.Geometry
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
 @inject IWorkbench Workbench
@@ -29,7 +24,7 @@
             <DrawingCanvas @ref="_canvas" @bind-Viewport="_view" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Name"
                            OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <ChildContent>
-                    <HallContent Hall="Shown" TextSize="_view.ToWorld(12)" Selected="_selection.Items" ShowCorners="true" HandleSize="_view.ToWorld(8)" />
+                    <HallContent Hall="Shown" TextSize="_view.ToWorld(12)" Selected="_selection.Items" ShowCorners="true" HandlesOf="owner => HallHandles.Of(Shown, owner)" HandleSize="_view.ToWorld(8)" />
                     @if (SingleSelected is { Kind: HallItemKind.Door } selectedDoor)
                     {
                         @foreach (var dimension in HallScene.DoorDimensions(Shown, selectedDoor.Index, _view.ToWorld(DimensionOffsetPixels)))
@@ -347,7 +342,7 @@
             if (!ReferenceEquals(_revisionLogJson, Draft.Json))
             {
                 _revisionLogJson = Draft.Json;
-                _revisionLog = Model.Files.DrawingRevisionLog.Read(Draft.Json);
+                _revisionLog = DrawingRevisionLog.Read(Draft.Json);
             }
             return _revisionLog;
         }
@@ -432,7 +427,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var hall = Model.Files.DrawingFileSerializer.DeserializeHall(Draft.Json);
+        var hall = DrawingFileSerializer.DeserializeHall(Draft.Json);
         _document = new(hall, comparer: HallContentComparer.Comparer);
         var bounds = hall.Outline.ToPath().Bounds;
         _view = Viewport.Fit(bounds.Inflated(Math.Max(bounds.Width, bounds.Height) * MarginPerExtent), 800, 500);
@@ -475,7 +470,7 @@
 
     private async Task SaveDraftAsync(Hall hall, CancellationToken cancellationToken)
     {
-        var draft = await Documents.UpdateAsync(Draft.Id, Model.Files.DrawingFileSerializer.Serialize(hall), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(hall, ModuleDrawVersion.Current), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 

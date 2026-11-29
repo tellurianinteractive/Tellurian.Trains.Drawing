@@ -5,9 +5,7 @@
 @inject BrowserDialogs Dialogs
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Views
 @using Tellurian.Trains.Drawing.App.Editors
-@using Tellurian.Trains.Drawing.Model.Catalogues
 
 <PageTitle>@(draft?.Name ?? T["AppName"])</PageTitle>
 
@@ -134,7 +132,7 @@ else if (draft is not null)
     /// The end profile as it is now in the catalogue, so that changes such as a new short name show; the module
     /// view falls back to the copy embedded in the module file.
     /// </summary>
-    private Tellurian.Trains.Schedules.Model.Drawings.EndProfiles.EndProfile? FindEndProfile(Guid id) => _catalogue?.FindEndProfile(id);
+    private Tellurian.Trains.Models.Drawings.EndProfile? FindEndProfile(Guid id) => _catalogue?.FindEndProfile(id);
 
     /// <summary>The track colour of an end profile's first standard.</summary>
     private async Task<string?> TrackColorOfAsync(Draft? draft)
@@ -201,9 +199,9 @@ else if (draft is not null)
     }
 
     /// <summary>The end profiles the module embeds that the catalogue doesn't have, which the user can save there.</summary>
-    private IReadOnlyList<Tellurian.Trains.Schedules.Model.Drawings.EndProfiles.EndProfile> _missingEndProfiles = [];
+    private IReadOnlyList<Tellurian.Trains.Models.Drawings.EndProfile> _missingEndProfiles = [];
 
-    private static IReadOnlyList<Tellurian.Trains.Schedules.Model.Drawings.EndProfiles.EndProfile> MissingEndProfiles(Draft module, Catalogue catalogue)
+    private static IReadOnlyList<Tellurian.Trains.Models.Drawings.EndProfile> MissingEndProfiles(Draft module, Catalogue catalogue)
     {
         try
         {
@@ -248,7 +246,7 @@ else if (draft is not null)
             var (content, updated) = merged.WithCurrentEndProfiles(catalogue.FindEndProfile);
             if (moved.Count == 0 && updated.Count == 0) return module;
             _updatedEndProfiles = [.. moved.Concat(updated).DistinctBy(p => p.Id).Select(p => p.Designation)];
-            return await Documents.UpdateAsync(module.Id, DrawingFileSerializer.Serialize(content));
+            return await Documents.UpdateAsync(module.Id, DrawingFileSerializer.Serialize(content, ModuleDrawVersion.Current));
         }
         catch (DrawingFileException)
         {

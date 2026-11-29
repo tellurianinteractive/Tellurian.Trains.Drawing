@@ -1,9 +1,6 @@
 @page "/new/module"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
-@using Tellurian.Trains.Drawing.Model.Modules
-@using static Tellurian.Trains.Schedules.Model.Drawings.ModuleExtensions
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 @inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -103,7 +100,7 @@ else
             </label>
             <label>
                 <span>@T["Angle"]</span>
-                <DecimalInput id="angle" @bind-Value="form.Angle" Quantity="Tellurian.Trains.Drawing.Editing.Input.Quantity.Angle" InvalidText="@T["InvalidNumber"]" />
+                <DecimalInput id="angle" @bind-Value="form.Angle" Quantity="Quantity.Angle" InvalidText="@T["InvalidNumber"]" />
             </label>
             <label>
                 <span>@T["CurveDirection"]</span>
@@ -238,7 +235,7 @@ else
         errors = Validate().ToList();
         if (errors.Count > 0 || catalogue is null) return;
 
-        creating = new Tellurian.Trains.Schedules.Model.Drawings.Module { Name = form.Name, Prefix = form.Prefix, Number = form.Number }.Title;
+        creating = new Tellurian.Trains.Models.Drawings.Module { Name = form.Name, Prefix = form.Prefix, Number = form.Number }.Title;
         StateHasChanged();
         // Drawing a module takes a while in the browser; let it show the wait message first.
         await Task.Delay(ShowMessageDelay);
@@ -282,7 +279,7 @@ else
         }
         try
         {
-            var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile));
+            var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile), ModuleDrawVersion.Current);
             created = await Documents.CreateAsync(json);
             if (notes.Count == 0) Navigation.NavigateTo(DrawingPage.Url(created.Id));
         }

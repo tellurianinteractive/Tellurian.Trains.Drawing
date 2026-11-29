@@ -1,5 +1,4 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Drawing.Model;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Halls;
 
@@ -33,7 +32,7 @@ public static class HallHandles
                 return Corners(hall.NoGoZones[owner.Index].Area, part => HallItem.NoGoZoneHandle(owner.Index, part));
             case HallItemKind.Door when owner.Index < hall.Doors.Count:
                 var door = hall.Doors[owner.Index];
-                var (a, b) = HallScene.Opening(door);
+                var (a, b) = DoorSymbols.Opening(door);
                 return
                 [
                     (HallItem.DoorHandle(owner.Index, 0), a),
@@ -130,7 +129,7 @@ public static class HallHandles
         }
         var (wall, _) = hall.WallPositionOf(door.Position.Position);
         var segment = hall.Wall(wall);
-        var (a, b) = HallScene.Opening(door);
+        var (a, b) = DoorSymbols.Opening(door);
         var kept = segment.ClosestDistance(handle.Part == 0 ? b : a);
         var dragged = segment.ClosestDistance(point);
         var width = Math.Abs(dragged - kept);

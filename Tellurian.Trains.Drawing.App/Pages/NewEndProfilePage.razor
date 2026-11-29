@@ -1,7 +1,5 @@
 @page "/new/endprofile"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
 @inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -178,7 +176,7 @@
         if (drawingFor is { } existing) profile = Drawn(existing, profile);
         try
         {
-            var draft = await Documents.CreateAsync(Model.Files.DrawingFileSerializer.Serialize(profile));
+            var draft = await Documents.CreateAsync(DrawingFileSerializer.Serialize(profile, ModuleDrawVersion.Current));
             Navigation.NavigateTo(DrawingPage.Url(draft.Id));
         }
         catch (StorageException ex)

@@ -1,6 +1,4 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
+using References = Tellurian.Trains.Models.Layouts.ExternalReferences;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -18,7 +16,7 @@ public sealed class EndProfileImportTests
         Designation = like.Designation,
         Scale = like.Scale,
         Standards = [.. like.Standards],
-        ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 42),
+        ExternalReferences = References.WithModuleRegistryId(null, References.EndProfileId, 42),
     };
 
     private static EndProfile OfFremo(EndProfile profile) => profile.With(p => p.Standards = [new(TestCatalogue.FremoId, "FREMO/H0-RE")]);
@@ -41,7 +39,7 @@ public sealed class EndProfileImportTests
         var applied = EndProfileImport.Apply(Catalogue, [item]).FindEndProfile(existing.Id)!;
         Assert.IsTrue(applied.HasOutline());
         Assert.HasCount(existing.Tracks.Count, applied.Tracks);
-        Assert.IsTrue(applied.ExternalReferences!.ContainsKey(Schedules.Model.Layouts.ExternalReferences.ModuleRegistry));
+        Assert.IsTrue(applied.ExternalReferences!.ContainsKey(References.ModuleRegistry));
     }
 
     [TestMethod]
@@ -73,7 +71,7 @@ public sealed class EndProfileImportTests
         Assert.HasCount(1, applied.EndProfiles.Where(p => p.Designation == existing.Designation));
         Assert.AreEqual(registry.Id, applied.FindStandard(TestCatalogue.FremoId)!.DefaultSingleTrackEndProfileId);
         Assert.AreEqual(registry.Id, applied.Overrides.Single().FirstEndProfileId);
-        Assert.IsTrue(merged.ExternalReferences!.ContainsKey(Schedules.Model.Layouts.ExternalReferences.ModuleRegistry));
+        Assert.IsTrue(merged.ExternalReferences!.ContainsKey(References.ModuleRegistry));
     }
 
     [TestMethod]
@@ -182,8 +180,8 @@ public sealed class EndProfileImportTests
 
         var stored = user.EndProfiles.Single();
         Assert.AreEqual(TestCatalogue.FremoSingle.Id, stored.Id);
-        Assert.IsTrue(Files.ExternalReferences.Same(imported.ExternalReferences, stored.ExternalReferences));
-        Assert.IsTrue(Files.ExternalReferences.Same(imported.ExternalReferences, Catalogue.Merge(Catalogue, user).FindEndProfile(TestCatalogue.FremoSingle.Id)!.ExternalReferences));
+        Assert.IsTrue(References.Same(imported.ExternalReferences, stored.ExternalReferences));
+        Assert.IsTrue(References.Same(imported.ExternalReferences, Catalogue.Merge(Catalogue, user).FindEndProfile(TestCatalogue.FremoSingle.Id)!.ExternalReferences));
     }
 
     [TestMethod]

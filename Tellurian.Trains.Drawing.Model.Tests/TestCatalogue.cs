@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 /// <summary>A small catalogue for auto-draw tests, with hand-made end profiles (see <see cref="TestProfiles"/>).</summary>
