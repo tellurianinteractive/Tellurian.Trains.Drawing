@@ -19,7 +19,7 @@ Für ein CAD-Programm ist ein Modul nur Linien und Bögen. Du musst die Norm sel
 
 Im CAD bedeutet eine Anlagenzeichnung, Modulzeichnungen in eine Datei zu kopieren und jede von Hand zu verschieben und zu drehen, bis die Enden zusammenpassen. Jede Änderung der Reihenfolge heißt, alles noch einmal zu machen, und niemand prüft, ob die Module wirklich zusammenpassen. Im Modulzeichner:
 
-- Du importierst die Module für das Treffen, z. B. aus dem Modulregister, und bringst sie in eine Reihenfolge. Jedes Modul schließt sich von selbst an das vorige an.
+- Du importierst die Module für das Treffen, aus Dateien, die ihre Besitzer geteilt haben, oder aus dem Modulregister, und bringst sie in eine Reihenfolge. Jedes Modul schließt sich von selbst an das vorige an.
 - Ein Modul umzudrehen oder die Reihenfolge zu ändern, ist ein Klick; der Rest der Strecke folgt.
 - Die Übergänge werden gegen Endprofile und Höhen geprüft, und Module, die Wände, Säulen, Notausgänge oder einander überlappen, werden sofort gezeigt.
 - Abzweige, Schleifen, Bedienflächen, Laufwege und Duck-Unders gehören zum Plan.
@@ -27,4 +27,6 @@ Im CAD bedeutet eine Anlagenzeichnung, Modulzeichnungen in eine Datei zu kopiere
 
 ## Zeichnungen, die man teilen kann
 
-Die Zeichnungen werden als offene Dateien gespeichert, die jeder mit dem Modulzeichner lesen kann, ohne Lizenz und ohne die richtige Version eines CAD-Programms. Dieselben Dateien nutzt das Modulregister, sodass ein einmal gezeichnetes Modul in jeder Anlagenzeichnung, bei jedem Treffen verwendet werden kann.
+Die Zeichnungen werden als offene Dateien gespeichert, die jeder mit dem Modulzeichner lesen kann, ohne Lizenz und ohne die richtige Version eines CAD-Programms. Die Dateiformate sind offen spezifiziert, sodass auch andere Programme sie nutzen können. Teile die Dateien, wie du willst: Ein einmal gezeichnetes Modul kann in jeder Anlagenzeichnung, bei jedem Treffen verwendet werden.
+
+Das Modulregister ist freiwillig, erleichtert aber die Zusammenarbeit: Die Normen, Endprofile, Module und Raumzeichnungen, die dort geteilt werden, sind für alle zur Hand. Ohne es fehlt nichts: Jede Zeichnung kann als Datei gespeichert, geteilt und wiederverwendet werden.

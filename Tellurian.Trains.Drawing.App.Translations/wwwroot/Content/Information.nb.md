@@ -17,10 +17,14 @@ Utkast lagres automatisk i denne nettleseren mens du arbeider. Lagre tegningene 
 
 Modultegneren virker uten nett og kan installeres som en app.
 
+## Med eller uten Modulregisteret
+
+[Modulregisteret](https://moduleregistry.azurewebsites.net) er frivillig. Det gjør samarbeid enklere: standarder, endeprofiler, moduler og lokaler med tegningene sine som deles der, er tilgjengelige for alle. Men alt i Modultegneren fungerer uten det. Hver type tegning, og katalogen din, lagres som en fil som du kan dele slik du vil, med e-post, på en delt disk eller på en nettside, og som andre kan åpne eller importere i Modultegneren. Filformatene er åpne: [spesifikasjonene](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er fritt tilgjengelige, slik at også andre programmer kan lese og skrive dem.
+
 ## Nettlesere som støttes
 
 Bruk en datamaskin med en Chromium-basert nettleser, for eksempel Chrome, Edge, Brave, Vivaldi eller Opera, eller Chromium på Linux. I disse nettleserne åpner og lagrer Modultegneren filene dine direkte.
 
 Firefox og Safari virker også, men med begrensninger: de kan ikke lagre direkte i filen du åpnet, så lagring blir en nedlasting. Avhengig av nettleserens innstillinger havner filen i nedlastingsmappen, eller du velger hvor den skal lagres; velg den opprinnelige filen for å erstatte den. Nylige filer og mapper må velges på nytt for å åpnes.
 
-Innstillingene og utkastene dine lagres i nettleseren. Nettlesere beholder dem, med mindre personverninnstillingene sletter nettstedsdata, f.eks. når nettleseren lukkes, eller Safari etter sju dager uten bruk. *Innstillinger* viser om nettleseren din beholder dem og hvordan du endrer det i nettleseren du bruker, og lar deg eksportere innstillingene til en fil og importere dem igjen.
+Utkastene, katalogen og innstillingene dine lagres i nettleseren. Nettlesere beholder dem, med mindre personverninnstillingene sletter nettstedsdata, f.eks. når nettleseren lukkes, eller Safari etter sju dager uten bruk. *Lagring i denne nettleseren* nedenfor viser om nettleseren din beholder dem og hvordan du endrer det i nettleseren du bruker. Ha kopier som filer også: tegningene dine, katalogen (eksporter den på siden *Katalog*) og innstillingene (eksporter dem i *Innstillinger*).

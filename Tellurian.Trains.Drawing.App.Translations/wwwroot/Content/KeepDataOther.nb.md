@@ -1,6 +1,6 @@
 # Behold dataene dine i nettleseren
 
-Nettleseren din kan slette innstillingene og utkastene dine, f.eks. når den lukkes eller når diskplassen tar slutt. Hvis de forsvinner:
+Nettleseren din kan slette utkastene, katalogen og innstillingene dine, f.eks. når den lukkes eller når diskplassen tar slutt. Hvis de forsvinner:
 
 1. Se etter en innstilling i nettleserens personverninnstillinger som sletter infokapsler og nettstedsdata når nettleseren lukkes.
 2. Legg til adressen til dette nettstedet som et unntak som får beholde dataene sine.

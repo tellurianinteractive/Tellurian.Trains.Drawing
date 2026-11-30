@@ -87,7 +87,7 @@
   <data name="AngleRange" xml:space="preserve"><value>{0} skal være større end 0 og højst 360.</value></data>
   <data name="Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="CatalogueIntro" xml:space="preserve"><value>Standarder, tilføjelser og endeprofiler. Dit katalog gemmes i denne browser: importér katalogfiler for at fylde det, tilføj dine egne poster, og eksportér det som en fil.</value></data>
-  <data name="CatalogueEmpty" xml:space="preserve"><value>Dit katalog er tomt. Hent standarder og endeprofiler fra Modulregistret, eller importér en katalogfil (.catalogue.json) med Importér filer, fx fra din klub eller din standard.</value></data>
+  <data name="CatalogueEmpty" xml:space="preserve"><value>Dit katalog er tomt. Importér en katalogfil (.catalogue.json) med Importér filer, f.eks. en fra din klub eller din standard. Hvis du bruger Modulregistret, kan du også hente standarder og endeprofiler derfra.</value></data>
   <data name="ImportEntries" xml:space="preserve"><value>Filerne har også {0} standarder, {1} tilføjelser og {2} kompatibilitetsundtagelser. De tilføjes sammen med de endeprofiler, du vælger; en post med id'et for en post i dit katalog erstatter den.</value></data>
   <data name="ImportFiles" xml:space="preserve"><value>Importér filer…</value></data>
   <data name="ImportArchive" xml:space="preserve"><value>Importér ZIP…</value></data>
@@ -128,7 +128,6 @@
   <data name="Change_Standards" xml:space="preserve"><value>standarder</value></data>
   <data name="Change_Tracks" xml:space="preserve"><value>spor</value></data>
   <data name="Change_ScrewHoles" xml:space="preserve"><value>skruehuller</value></data>
-  <data name="Change_Dowels" xml:space="preserve"><value>styrestifter</value></data>
   <data name="Change_Outline" xml:space="preserve"><value>endeprofilens omrids</value></data>
   <data name="Change_GroundLine" xml:space="preserve"><value>terrænlinje</value></data>
   <data name="Change_Source" xml:space="preserve"><value>kilde</value></data>
@@ -150,7 +149,8 @@
   <data name="UpdateFailed" xml:space="preserve"><value>Opdateringen blev udskudt, fordi dit arbejde ikke kunne gemmes: {0}</value></data>
   <data name="Edit" xml:space="preserve"><value>Redigér</value></data>
   <data name="EditEntry" xml:space="preserve"><value>Redigér {0}</value></data>
-  <data name="NewStandard" xml:space="preserve"><value>Ny standard…</value></data>
+  <data name="AddStandard" xml:space="preserve"><value>Tilføj standard…</value></data>
+  <data name="AddStandardTitle" xml:space="preserve"><value>Tilføj standard</value></data>
   <data name="NewAddOn" xml:space="preserve"><value>Ny tilføjelse…</value></data>
   <data name="NewOverride" xml:space="preserve"><value>Ny undtagelse…</value></data>
   <data name="EditOverride" xml:space="preserve"><value>Redigér undtagelse</value></data>
@@ -169,8 +169,6 @@
   <data name="Field_ShortName" xml:space="preserve"><value>Kort navn</value></data>
   <data name="Field_Scale" xml:space="preserve"><value>Skala</value></data>
   <data name="Field_RailSystem" xml:space="preserve"><value>Skinnesystem</value></data>
-  <data name="Field_NormalGauge" xml:space="preserve"><value>Normalsporvidde (mm)</value></data>
-  <data name="Field_NarrowGauge" xml:space="preserve"><value>Smalsporvidde (mm)</value></data>
   <data name="Field_RailTopHeight" xml:space="preserve"><value>Skinneoverkant over gulv (mm)</value></data>
   <data name="Field_MinimumClearance" xml:space="preserve"><value>Mindste afstand (mm)</value></data>
   <data name="Field_OperatorSpaceDepth" xml:space="preserve"><value>Dybde af operatørområde (mm)</value></data>
@@ -246,7 +244,15 @@
   <data name="EpTool_ScrewHole" xml:space="preserve"><value>Skruehul</value></data>
   <data name="EpItem_Track" xml:space="preserve"><value>Spor</value></data>
   <data name="EpItem_ScrewHole" xml:space="preserve"><value>Skruehul</value></data>
-  <data name="EpItem_Dowel" xml:space="preserve"><value>Styrestift</value></data>
+  <data name="ScrewHoleKind" xml:space="preserve"><value>Bruges til</value></data>
+  <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Samlebolt</value></data>
+  <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Styrestift</value></data>
+  <data name="TrackRails" xml:space="preserve"><value>Skinnesystem</value></data>
+  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Toskinne</value></data>
+  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Treskinne</value></data>
+  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>To- og treskinne</value></data>
+  <data name="TrackRailsHelp" xml:space="preserve"><value>To- og treskinne er et treskinnespor, som toskinnemateriel også kan køre på. Et toskinneanlæg tager det kun, hvis det tillader sådanne moduler; et treskinneanlæg gør det altid.</value></data>
+  <data name="ScrewHoleOptional" xml:space="preserve"><value>Valgfrit (anbefalet)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Endeprofilens omrids</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Terrænlinje</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endeprofil</value></data>
@@ -266,7 +272,7 @@
   <data name="Difference_ScrewHoles" xml:space="preserve"><value>skruehuller</value></data>
   <data name="Difference_GroundLine" xml:space="preserve"><value>terrænlinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>omrids</value></data>
-  <data name="Difference_Dowels" xml:space="preserve"><value>styrestifter</value></data>
+  <data name="Difference_GuidePinHoles" xml:space="preserve"><value>huller til styrestifter</value></data>
   <data name="OutlineHelp" xml:space="preserve"><value>Klik på endeprofilens hjørner; klik på det første hjørne for at lukke omridset. Det nye omrids erstatter det gamle.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klik på terrænets punkter fra venstre mod højre; tryk Enter for at afslutte. Den erstatter den gamle terrænlinje.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klik hvor et skruehul skal sidde; det fastgøres til kanter, andre huller og gitteret.</value></data>
@@ -319,7 +325,7 @@
   <data name="NoCountry" xml:space="preserve"><value>(intet)</value></data>
   <data name="CountryHelp" xml:space="preserve"><value>Standarder, der kun gælder i nogle lande, som MMM i Sverige, vises kun, når du vælger et af de lande; det samme gælder deres tilføjelser og endeprofiler. Tegninger, der bruger dem, åbnes som normalt.</value></data>
   <data name="Field_ApiKey" xml:space="preserve"><value>API-nøgle til Modulregistret</value></data>
-  <data name="ApiKeyHelp" xml:space="preserve"><value>Kun nødvendig for at bruge Modulregistrets API. Den gemmes i denne browser og aldrig i tegninger eller katalogfiler.</value></data>
+  <data name="ApiKeyHelp" xml:space="preserve"><value>Skal bruges til at hente fra og uploade til Modulregistret; i hjælpen står, hvordan du får en. Den gemmes i denne browser og aldrig i tegninger eller katalogfiler.</value></data>
   <data name="Show" xml:space="preserve"><value>Vis</value></data>
   <data name="Hide" xml:space="preserve"><value>Skjul</value></data>
   <data name="SettingsSaved" xml:space="preserve"><value>Indstillingerne er gemt.</value></data>
@@ -327,8 +333,6 @@
   <data name="Field_ExtendsStandardId" xml:space="preserve"><value>Udvider standarden</value></data>
   <data name="CountriesHelp" xml:space="preserve"><value>Landekoder på to bogstaver, for eksempel SE, adskilt med komma. Tomt: standarden gælder i alle lande.</value></data>
   <data name="Problem_CountryInvalid" xml:space="preserve"><value>{0}: brug landekoder på to bogstaver, for eksempel SE.</value></data>
-  <data name="Problem_GaugesMissing" xml:space="preserve"><value>{0}: en standard skal have mindst én sporvidde.</value></data>
-  <data name="Problem_GaugeRepeated" xml:space="preserve"><value>{0}: smalsporvidden skal være forskellig fra normalsporvidden.</value></data>
   <data name="RevisionLog" xml:space="preserve"><value>Ændringslog</value></data>
   <data name="NoRevisions" xml:space="preserve"><value>Endnu ikke gemt af nogen med brugernavn.</value></data>
   <data name="Warning_NoUserName" xml:space="preserve"><value>Intet brugernavn i indstillingerne: når du gemmer en tegning, registreres det ikke i ændringsloggen.</value></data>
@@ -403,8 +407,8 @@
   <data name="SnapGridOff" xml:space="preserve"><value>Fra (følger zoomen)</value></data>
   <data name="EffectiveFloorArea" xml:space="preserve"><value>Brugbart gulvareal</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Lagring i denne browser</value></data>
-  <data name="StoragePersisted" xml:space="preserve"><value>Browseren beholder dine indstillinger og udkast. De fjernes kun, hvis du rydder browserens data for dette websted.</value></data>
-  <data name="StorageNotPersisted" xml:space="preserve"><value>Browseren kan fjerne dine indstillinger og udkast, f.eks. når diskpladsen slipper op, eller webstedet ikke har været brugt i et stykke tid. Gem dine tegninger i filer.</value></data>
+  <data name="StoragePersisted" xml:space="preserve"><value>Browseren beholder dine udkast, seneste filer, dit katalog og dine indstillinger. De fjernes kun, hvis du rydder browserens data for dette websted.</value></data>
+  <data name="StorageNotPersisted" xml:space="preserve"><value>Browseren kan fjerne dine udkast, seneste filer, dit katalog og dine indstillinger, f.eks. når diskpladsen slipper op, eller webstedet ikke har været brugt i et stykke tid. Gem dine tegninger i filer, og eksportér dit katalog og dine indstillinger.</value></data>
   <data name="StorageAskToKeep" xml:space="preserve"><value>Bed browseren om at beholde dem</value></data>
   <data name="StorageRefused" xml:space="preserve"><value>Browseren sagde nej. Nogle browsere siger først ja, når webstedet har været brugt et stykke tid, eller når det er installeret som app.</value></data>
   <data name="KeepDataTitle" xml:space="preserve"><value>Sådan får du {0} til at beholde dine data</value></data>
@@ -420,7 +424,7 @@
   <data name="SettingsFileName" xml:space="preserve"><value>Modultegnerens indstillinger</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Markér</value></data>
   <data name="ModTool_Joint" xml:space="preserve"><value>Sektionssamling</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klik på en sektionssamling eller et af dens punkter for at markere den; træk for at flytte den (Skift: lige, Alt: uden fastgørelse). Enderne bliver på modulets kant. Delete sletter det markerede.</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klik på en sektionssamling eller et af dens punkter for at markere den; træk for at flytte den (Skift: lige, Alt: uden fastgørelse). Enderne bliver på modulets kant. Delete sletter det markerede. Klik på en endeplade for at give den en endeprofil i panelet Ender.</value></data>
   <data name="ModuleJointHelp" xml:space="preserve"><value>Klik, hvor modulet er delt: der tilføjes en lige samling på tværs af sporet. Escape går tilbage til Markér.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Sektioner</value></data>
   <data name="Section" xml:space="preserve"><value>Sektion</value></data>
@@ -448,6 +452,15 @@
   <data name="ExitEnd" xml:space="preserve"><value>Ende {0}</value></data>
   <data name="FlipEnd" xml:space="preserve"><value>Vend</value></data>
   <data name="FlipEndHelp" xml:space="preserve"><value>Vend endepladen med den anden side udad, så den asymmetriske endeprofils høje side kommer på den anden side af sporet.</value></data>
+  <data name="NoEndProfileYet" xml:space="preserve"><value>Ingen endeprofil endnu</value></data>
+  <data name="RemoveEndProfile" xml:space="preserve"><value>Ingen endeprofil</value></data>
+  <data name="EndPlateNumber" xml:space="preserve"><value>Endeplade {0}</value></data>
+  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Midterlinje fra venstre hjørne</value></data>
+  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Hvor endeprofilens midterlinje ligger på endepladen, målt fra pladens venstre hjørne set udefra modulet. Den del af endeprofilen, der ligger uden for pladen, tegnes ikke og kontrolleres ikke, når moduler sættes sammen.</value></data>
+  <data name="TrackBeyondPlate" xml:space="preserve"><value>Et spor ligger uden for endepladen.</value></data>
+  <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen endnu: kun endeplader</value></data>
+  <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulet tegnes med endeplader lige så brede som bredden nedenfor. Giv dem endeprofiler i moduleditoren: klik på en endeplade, og vælg dens endeprofil i panelet Ender.</value></data>
+  <data name="PlateWidthRequired" xml:space="preserve"><value>Angiv endepladernes bredde.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vend kurven</value></data>
   <data name="CannotRedraw" xml:space="preserve"><value>Dette modul er ikke tegnet ud fra en skabelon, så dets endeprofiler og kurve kan ikke ændres her; enderne kan stadig vendes.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Sporene i en endeprofil ligger ikke midt på endepladen, så sektionssamlingernes knæk flyttes i forhold til sporene. Kontrollér samlingerne bagefter. Fortsæt?</value></data>
@@ -544,4 +557,18 @@
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Skruehul {0} overlapper spor {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Spor {0} hviler ikke på pladen: pladens overkant under sporet ligger ikke ved sporets underkant. Juster omridset.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Sporafstand, hvor tog passerer frit (mm)</value></data>
+  <data name="Localities" xml:space="preserve"><value>Lokaler</value></data>
+  <data name="Locality" xml:space="preserve"><value>Lokale</value></data>
+  <data name="Address" xml:space="preserve"><value>Adresse</value></data>
+  <data name="LocalitiesIntro" xml:space="preserve"><value>De lokaletegninger, du har gemt her, og, hvis du bruger Modulregistret, træfstederne i dit land derfra. Et træfsted uden tegning kan tegnes; del tegningen som fil, eller upload den til registret, så andre kan bruge den.</value></data>
+  <data name="NoLocalities" xml:space="preserve"><value>Ingen lokaler endnu. Hent fra Modulregistret for at få mødelokalerne i landet i dine indstillinger.</value></data>
+  <data name="ImportLocalities" xml:space="preserve"><value>Filerne har også {0} lokaler. De tilføjes; et lokale, der allerede er tegnet i dit katalog, beholder sin tegning, medmindre den importerede tegning er nyere.</value></data>
+  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Tegningen laves til lokalet {0} i dit katalog: dets navn, adresse og reference i Modulregistret bevares.</value></data>
+  <data name="LocalityUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillod ikke uploaden ({0}). Kontrollér din API-nøgle; du skal have lov til at redigere lokalet der.</value></data>
+  <data name="LocalityUploadConflict" xml:space="preserve"><value>Modulregistret har en nyere tegning af dette lokale, måske gemt af en anden ({0}). Hent fra Modulregistret på siden Katalog og sammenlign først.</value></data>
+  <data name="ApiKeyNeeded" xml:space="preserve"><value>Kræver din API-nøgle til Modulregistret, indtastet i Indstillinger.</value></data>
+  <data name="HowToGetApiKey" xml:space="preserve"><value>Sådan får du en API-nøgle</value></data>
+  <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog ikke din API-nøgle ({0}). Kontrollér den i Indstillinger: kopiér den igen fra dine brugerindstillinger i Modulregistret.</value></data>
+  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Indtast først din API-nøgle til Modulregistret i Indstillinger.</value></data>
+  <data name="ImportedFromRegistry" xml:space="preserve"><value>Importeret fra Modulregistret: {0} standarder, {1} endeprofiler og {2} lokaler.</value></data>
 </root>

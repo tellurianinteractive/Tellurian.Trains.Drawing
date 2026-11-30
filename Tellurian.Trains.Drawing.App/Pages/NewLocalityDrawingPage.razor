@@ -1,6 +1,8 @@
 @page "/new/locality"
 @* The route of versions up to 0.12, kept for bookmarks. *@
 @page "/new/hall"
+@using Tellurian.Trains.Drawing.App.Catalogues
+@inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
 
@@ -8,9 +10,13 @@
 
 <h1>@T["NewLocalityDrawingTitle"]</h1>
 <p class="note">@T["NewLocalityDrawingIntro"]</p>
+@if (drawingFor is not null)
+{
+    <p class="note" id="drawing-for">@T.Format("NewLocalityDrawingFrom", drawingFor.Name)</p>
+}
 
 <form class="form" @onsubmit="@(() => busy.RunAsync("create", CreateAsync))" @onsubmit:preventDefault>
-    <label><span>@T["Name"]</span><input id="locality-name" @bind="form.Name" /></label>
+    <label><span>@T["Name"]</span><input id="locality-name" @bind="form.Name" readonly="@(drawingFor is not null)" /></label>
     <label><span>@T["LocalityDrawingWidthMetres"]</span><DecimalInput id="locality-width" @bind-Value="form.Width" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
     <label><span>@T["LocalityDrawingDepthMetres"]</span><DecimalInput id="locality-depth" @bind-Value="form.Depth" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" /></label>
 
@@ -36,6 +42,27 @@
 
     public const string Url = "new/locality";
 
+    /// <summary>The address of the form for drawing the locality <paramref name="localityId"/> of the catalogue, which has no drawing yet.</summary>
+    public static string UrlFor(Guid localityId) => $"{Url}?from={localityId}";
+
+    [SupplyParameterFromQuery(Name = "from")] public Guid? From { get; set; }
+
+    /// <summary>The catalogue's locality the drawing is made for, which it takes its id, name, address and references from.</summary>
+    private CatalogueLocality? drawingFor;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            drawingFor = From is { } id ? (await Catalogues.GetAsync()).FindLocality(id) : null;
+            if (drawingFor is not null) form.Name = drawingFor.Name;
+        }
+        catch (StorageException ex)
+        {
+            errors = [T.Format("StorageError", ex.Message)];
+        }
+    }
+
     private const double DefaultWidth = 20000;
     private const double DefaultDepth = 12000;
 
@@ -46,7 +73,7 @@
     {
         errors = Validate().ToList();
         if (errors.Count > 0) return;
-        var locality = LocalityDrawing.Rectangle(form.Name.Trim(), form.Width!.Value, form.Depth!.Value);
+        var locality = drawingFor?.NewDrawing(form.Width!.Value, form.Depth!.Value) ?? LocalityDrawing.Rectangle(form.Name.Trim(), form.Width!.Value, form.Depth!.Value);
         try
         {
             var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(locality));

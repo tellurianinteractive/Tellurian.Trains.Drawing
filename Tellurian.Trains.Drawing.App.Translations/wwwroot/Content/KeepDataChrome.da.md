@@ -1,6 +1,6 @@
 # Behold dine data i Chrome
 
-Chrome beholder dine indstillinger og udkast, medmindre det er sat til at slette webstedsdata, når det lukkes. Hvis de forsvinder:
+Chrome beholder dine udkast, dit katalog og dine indstillinger, medmindre det er sat til at slette webstedsdata, når det lukkes. Hvis de forsvinder:
 
 1. Åbn **Indstillinger** i ⋮-menuen, vælg **Privatliv og sikkerhed** og derefter **Indstillinger for websites**.
 2. Under **Yderligere indholdsindstillinger** vælger du **Websitedata på enheden**.

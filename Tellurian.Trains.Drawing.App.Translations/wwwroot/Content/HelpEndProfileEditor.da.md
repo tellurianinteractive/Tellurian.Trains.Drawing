@@ -9,7 +9,7 @@ Tegn endeprofilen set udefra modulet, med skinneoverkant i højden 0 og sporets 
 - **Markér**: klik for at markere, træk for at flytte. Skift holder flytningen lige, Alt slår fastgørelse fra.
 - **Overkant**: klik på overkantens punkter fra venstre mod højre. Enter afslutter, Backspace fjerner det seneste punkt, og Escape annullerer. Med **Buer** afkrydset bliver de næste dele buer, der fortsætter blødt fra delen før. Den nye overkant erstatter den gamle.
 - **Spor**: klik, hvor et spor skal sidde; dets skinneoverkant ligger altid på skinneoverkantslinjen.
-- **Skruehul**: klik, hvor et skruehul skal sidde; det fastgøres til kanter, andre huller og gitteret.
+- **Skruehul**: klik, hvor et skruehul skal sidde; det fastgøres til kanter, andre huller og gitteret. Et nyt hul er til en samlebolt. Når hullet er markeret, vælger du under **Bruges til**, om det er til en samlebolt eller en styrestift, og sætter kryds ved **Valgfrit** for et hul, som standarden anbefaler, men ikke kræver. Huller til styrestifter er fyldt med gråt, og valgfrie huller tegnes prikkede. Kun obligatoriske huller til samlebolte tæller, når en anlægstegning kontrollerer, om to ender kan boltes sammen: mindst to af dem skal passe.
 
 Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 

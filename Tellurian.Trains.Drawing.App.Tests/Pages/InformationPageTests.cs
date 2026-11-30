@@ -39,10 +39,11 @@ public sealed class InformationPageTests
         using var context = new AppTestContext();
         var page = context.Render<InformationPage>();
 
-        page.WaitForAssertion(() => CollectionAssert.AreEqual(new[] { "General", "Browser support" }, page.FindAll("h2").Select(h => h.TextContent).ToArray()));
+        page.WaitForAssertion(() => CollectionAssert.AreEqual(new[] { "General", "With or without the Module Registry", "Browser support", "Storage in this browser" }, page.FindAll("h2").Select(h => h.TextContent).ToArray()));
         var text = page.Find(".information").TextContent;
         StringAssert.Contains(text, "Chromium-based");
         StringAssert.Contains(text, "Firefox and Safari");
+        StringAssert.Contains(text, "The Module Registry is optional.");
     }
 
     [TestMethod]

@@ -17,10 +17,14 @@ Utkast sparas automatiskt i den här webbläsaren medan du arbetar. Spara dina r
 
 Modulritaren fungerar utan uppkoppling och kan installeras som en app.
 
+## Med eller utan Modulregistret
+
+[Modulregistret](https://moduleregistry.azurewebsites.net) är frivilligt. Det gör samarbete enklare: standarder, ändprofiler, moduler och lokaler med sina ritningar som delas där finns till hands för alla. Men allt i Modulritaren fungerar utan det. Varje slags ritning, och din katalog, sparas som en fil som du kan dela på vilket sätt du vill, med e-post, på en delad disk eller på en webbsida, och som andra kan öppna eller importera i Modulritaren. Filformaten är öppna: deras [specifikationer](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) är fritt tillgängliga, så att även andra program kan läsa och skriva dem.
+
 ## Webbläsare som stöds
 
 Använd en dator med en Chromium-baserad webbläsare, till exempel Chrome, Edge, Brave, Vivaldi eller Opera, eller Chromium på Linux. I dessa webbläsare öppnar och sparar Modulritaren dina filer direkt.
 
 Firefox och Safari fungerar också, men med begränsningar: de kan inte spara direkt i filen du öppnade, så att spara blir en nedladdning. Beroende på webbläsarens inställningar hamnar filen i mappen för nedladdningar, eller så väljer du var den ska sparas; välj originalfilen för att ersätta den. Senaste filer och mappar måste väljas på nytt för att öppnas.
 
-Dina inställningar och utkast sparas i webbläsaren. Webbläsare behåller dem, om inte deras sekretessinställningar raderar webbplatsdata, t.ex. när webbläsaren stängs, eller Safari efter sju dagar utan användning. *Inställningar* visar om din webbläsare behåller dem och hur du ändrar det i den webbläsare du använder, och låter dig exportera dina inställningar till en fil och importera dem igen.
+Dina utkast, din katalog och dina inställningar sparas i webbläsaren. Webbläsare behåller dem, om inte deras sekretessinställningar raderar webbplatsdata, t.ex. när webbläsaren stängs, eller Safari efter sju dagar utan användning. *Lagring i den här webbläsaren* nedan visar om din webbläsare behåller dem och hur du ändrar det i den webbläsare du använder. Ha kopior som filer också: dina ritningar, din katalog (exportera den på sidan *Katalog*) och dina inställningar (exportera dem i *Inställningar*).

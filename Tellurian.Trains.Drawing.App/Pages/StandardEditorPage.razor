@@ -20,7 +20,7 @@
         <label>
             <span>@T["Field_Scale"]</span>
             <select id="scale" @bind="form.Scale">
-                @foreach (var scale in ScaleChoices.Of(catalogue))
+                @foreach (var scale in ScaleChoices.Of(catalogue).InCatalogueOrder())
                 {
                     <option value="@scale.ShortName">@scale</option>
                 }
@@ -36,7 +36,7 @@
 
         <div class="toolbar">
             <BusyButton Busy="busy" Key="save" Type="submit" Class="primary">@T["Save"]</BusyButton>
-            <a class="button" href="catalogue">@T["Cancel"]</a>
+            <a class="button" href="@CataloguePage.Url(CataloguePage.CatalogueTab.Standards)">@T["Cancel"]</a>
         </div>
     </form>
 }
@@ -56,7 +56,7 @@
     private IReadOnlyList<CatalogueProblem> problems = [];
     private string? message;
 
-    private string Title => Id is null ? T["NewStandard"] : T.Format("EditEntry", original?.ShortName ?? string.Empty);
+    private string Title => Id is null ? T["AddStandardTitle"] : T.Format("EditEntry", original?.ShortName ?? string.Empty);
 
     protected override async Task OnParametersSetAsync()
     {
@@ -83,7 +83,7 @@
         try
         {
             problems = await Catalogues.SaveStandardAsync(form.ToStandard(original));
-            if (problems.Count == 0) Navigation.NavigateTo("catalogue");
+            if (problems.Count == 0) Navigation.NavigateTo(CataloguePage.Url(CataloguePage.CatalogueTab.Standards));
         }
         catch (StorageException ex)
         {

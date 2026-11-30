@@ -375,6 +375,8 @@ In priority order (to be confirmed):
 | CA-4 | replaced by EP-* |
 | CA-5 | as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.0; merge of drawn profiles, `EndProfileImport.Merged`, `EndProfileMerges`) |
 | CA-6 | as built, 0.4.0 |
+| CA-8 | as built, 2026-11-30 (`CataloguePage` tabs, `CatalogueOrder`, `CatalogueService.ImportFromModuleRegistryAsync`) |
+| CA-7 | as built, 2026-11-30 (`CatalogueLocality` in Models 1.0.1, the Registry's venues in `ModuleCatalogueService`, `CataloguePage` *Localities*, `NewLocalityDrawingPage.UrlFor`) |
 | EP-1 | 3 (library), 5 |
 | EP-2, EP-7 | 2 (logic), 5 (UI) |
 | EP-3 … EP-6 | 5 |
@@ -414,7 +416,7 @@ In priority order (to be confirmed):
 | EX-5 | 9 |
 | EX-7 | 2 (schemas), 12 (freeze v1) |
 | EX-10 | as built, 0.4.0 |
-| EX-11 | end profiles as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.1); modules later |
+| EX-11 | end profiles as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.1); locality drawings as built, 2026-11-30 (`UploadLocalityDrawingAsync`, Registry `POST /api/localities/{id}/drawing`); modules later |
 | EX-8 | 4 (framework), 5, 6, 9 (per drawing kind) |
 | AP-1 | 0 (skeleton), 3 |
 | AP-2 | 3 (infrastructure), 12 |

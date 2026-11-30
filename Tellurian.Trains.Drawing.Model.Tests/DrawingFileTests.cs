@@ -35,7 +35,7 @@ public sealed class DrawingFileTests
     [TestMethod]
     public void EndProfileRoundTripsIdentically()
     {
-        var profile = TestProfiles.Asymmetric().With(edited => { edited.Standards = [new(TestCatalogue.FremoId, "FREMO/H0-RE")]; edited.Dowels = [new(new(-200, -90), 10)]; edited.Source = new() { Title = "FREMO H0-RE", Url = "https://example.org/b96.pdf", Revision = "2009" }; edited.ExternalReferences = TestReferences.Registry("""{ "endProfileId": 12 }"""); edited.Revision = 3; });
+        var profile = TestProfiles.Asymmetric().With(edited => { edited.Standards = [new(TestCatalogue.FremoId, "FREMO/H0-RE")]; edited.ScrewHoles = [.. edited.ScrewHoles, new(new(-200, -90), 10) { Kind = ScrewHoleKind.GuidePin, IsOptional = true }]; edited.Source = new() { Title = "FREMO H0-RE", Url = "https://example.org/b96.pdf", Revision = "2009" }; edited.ExternalReferences = TestReferences.Registry("""{ "endProfileId": 12 }"""); edited.Revision = 3; });
         var json = DrawingFileSerializer.Serialize(profile);
         var read = DrawingFileSerializer.DeserializeEndProfile(json);
         Assert.AreEqual(json, DrawingFileSerializer.Serialize(read));

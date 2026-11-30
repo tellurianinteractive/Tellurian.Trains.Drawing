@@ -9,9 +9,10 @@ namespace Tellurian.Trains.Drawing.App.Catalogues;
 /// <summary>
 /// The Module Registry's API, on another origin, which allows this app's (CORS):
 /// <list type="bullet">
-/// <item>its catalogue (CA-5), the module standards and end profiles as a catalogue file, imported as any catalogue file
-/// is (CA-3); public, without API key;</item>
-/// <item>saving an end profile drawing (EX-11), with the user's API key (AP-8), for users who may manage end profiles.</item>
+/// <item>its catalogue (CA-5), the module standards and end profiles, and the meeting venues of the user's country, as a catalogue file, imported as any catalogue file
+/// is (CA-3), with the user's API key (AP-8);</item>
+/// <item>saving an end profile drawing (EX-11), with the user's API key (AP-8), for users who may manage end profiles;</item>
+/// <item>saving the locality drawing of a meeting venue (EX-11), with the user's API key, for users who may edit the locality.</item>
 /// </list>
 /// A browser doesn't tell why a request failed (CORS, server down, offline and so on all give the same error), so
 /// the client works it out when one does (<see cref="ModuleRegistryFailure"/>).
@@ -48,11 +49,17 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     /// <summary>Where the drawing of the Registry's end profile <paramref name="endProfileId"/> is saved: <c>POST /api/endprofiles/{id}/drawing</c>.</summary>
     public static Uri EndProfileDrawingAddress(int endProfileId) => new($"{ApiUrl}/endprofiles/{endProfileId}/drawing");
 
-    /// <summary>The catalogue file's text.</summary>
-    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached or didn't answer with the catalogue.</exception>
-    public virtual async Task<string> FetchAsync(string? scale, string? country, CancellationToken cancellationToken = default)
+    /// <summary>Where the drawing of the Registry's locality <paramref name="localityId"/> is saved: <c>POST /api/localities/{id}/drawing</c>.</summary>
+    public static Uri LocalityDrawingAddress(int localityId) => new($"{ApiUrl}/localities/{localityId}/drawing");
+
+    /// <summary>The catalogue file's text, fetched for the user of <paramref name="apiKey"/>.</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with the catalogue.</exception>
+    public virtual async Task<string> FetchAsync(string? scale, string? country, string apiKey, CancellationToken cancellationToken = default)
     {
-        using var response = await SendAsync(new HttpRequestMessage(HttpMethod.Get, Address(scale, country)), cancellationToken);
+        var request = new HttpRequestMessage(HttpMethod.Get, Address(scale, country));
+        request.Headers.Add(ApiKeyHeader, apiKey);
+        using var response = await SendAsync(request, cancellationToken);
+        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden) throw new ModuleRegistryException(ModuleRegistryFailure.NotAllowed, $"{(int)response.StatusCode} {response.ReasonPhrase}");
         if (!response.IsSuccessStatusCode) throw new ModuleRegistryException(ModuleRegistryFailure.ErrorAnswer, $"{(int)response.StatusCode} {response.ReasonPhrase}");
         return await response.Content.ReadAsStringAsync(cancellationToken);
     }
@@ -63,9 +70,21 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     /// </summary>
     /// <returns>How it went; the Registry refuses a drawing whose revision isn't higher than the one it has.</returns>
     /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
-    public virtual async Task<EndProfileUploadResult> UploadEndProfileDrawingAsync(int endProfileId, string json, string apiKey, CancellationToken cancellationToken = default)
+    public virtual Task<DrawingUploadResult> UploadEndProfileDrawingAsync(int endProfileId, string json, string apiKey, CancellationToken cancellationToken = default) =>
+        UploadDrawingAsync(EndProfileDrawingAddress(endProfileId), json, apiKey, cancellationToken);
+
+    /// <summary>
+    /// Saves a locality drawing file (<paramref name="json"/>) as the drawing of the Registry's meeting venue
+    /// <paramref name="localityId"/>, for the user of <paramref name="apiKey"/>.
+    /// </summary>
+    /// <returns>How it went; the Registry refuses a drawing whose revision isn't higher than the one it has.</returns>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
+    public virtual Task<DrawingUploadResult> UploadLocalityDrawingAsync(int localityId, string json, string apiKey, CancellationToken cancellationToken = default) =>
+        UploadDrawingAsync(LocalityDrawingAddress(localityId), json, apiKey, cancellationToken);
+
+    private async Task<DrawingUploadResult> UploadDrawingAsync(Uri address, string json, string apiKey, CancellationToken cancellationToken)
     {
-        var request = new HttpRequestMessage(HttpMethod.Post, EndProfileDrawingAddress(endProfileId))
+        var request = new HttpRequestMessage(HttpMethod.Post, address)
         {
             Content = new StringContent(json, Encoding.UTF8, new MediaTypeHeaderValue("application/json")),
         };
@@ -73,14 +92,14 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
         using var response = await SendAsync(request, cancellationToken);
         var status = response.StatusCode switch
         {
-            HttpStatusCode.OK => EndProfileUploadStatus.Saved,
-            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => EndProfileUploadStatus.NotAllowed,
-            HttpStatusCode.NotFound => EndProfileUploadStatus.NotFound,
-            HttpStatusCode.Conflict => EndProfileUploadStatus.Conflict,
-            HttpStatusCode.RequestEntityTooLarge => EndProfileUploadStatus.TooLarge,
-            _ => EndProfileUploadStatus.Refused,
+            HttpStatusCode.OK => DrawingUploadStatus.Saved,
+            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => DrawingUploadStatus.NotAllowed,
+            HttpStatusCode.NotFound => DrawingUploadStatus.NotFound,
+            HttpStatusCode.Conflict => DrawingUploadStatus.Conflict,
+            HttpStatusCode.RequestEntityTooLarge => DrawingUploadStatus.TooLarge,
+            _ => DrawingUploadStatus.Refused,
         };
-        return new(status, status == EndProfileUploadStatus.Saved ? null : await ProblemTitleAsync(response, cancellationToken) ?? $"{(int)response.StatusCode} {response.ReasonPhrase}");
+        return new(status, status == DrawingUploadStatus.Saved ? null : await ProblemTitleAsync(response, cancellationToken) ?? $"{(int)response.StatusCode} {response.ReasonPhrase}");
     }
 
     private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -157,27 +176,27 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     }
 }
 
-/// <summary>How saving an end profile drawing in the Module Registry went.</summary>
-public enum EndProfileUploadStatus
+/// <summary>How saving an end profile or locality drawing in the Module Registry went.</summary>
+public enum DrawingUploadStatus
 {
     Saved,
-    /// <summary>The API key is missing or wrong, or its user may not manage end profiles.</summary>
+    /// <summary>The API key is missing or wrong, or its user may not manage end profiles or edit the locality.</summary>
     NotAllowed,
-    /// <summary>The Registry has no end profile with the id.</summary>
+    /// <summary>The Registry has no end profile, or meeting venue, with the id.</summary>
     NotFound,
     /// <summary>The Registry has a drawing with the same or a higher revision, perhaps saved by someone else.</summary>
     Conflict,
     TooLarge,
-    /// <summary>The Registry didn't accept the file, e.g. it refers to another end profile.</summary>
+    /// <summary>The Registry didn't accept the file, e.g. it refers to another end profile or locality.</summary>
     Refused,
-    /// <summary>Not sent: the end profile has no Registry id in its external references.</summary>
+    /// <summary>Not sent: the end profile or locality has no Registry id in its external references.</summary>
     NotInRegistry,
     /// <summary>Not sent: there is no API key in the settings.</summary>
     NoApiKey,
 }
 
 /// <summary>The status, and the Registry's explanation when it didn't save the drawing.</summary>
-public sealed record EndProfileUploadResult(EndProfileUploadStatus Status, string? Message = null);
+public sealed record DrawingUploadResult(DrawingUploadStatus Status, string? Message = null);
 
 /// <summary>Why the app got no usable answer from the Module Registry.</summary>
 public enum ModuleRegistryFailure
@@ -195,6 +214,10 @@ public enum ModuleRegistryFailure
     TimedOut,
     /// <summary>The Registry answered with an error status; the message has it.</summary>
     ErrorAnswer,
+    /// <summary>The Registry didn't accept the API key: it is wrong, or its user has no API access.</summary>
+    NotAllowed,
+    /// <summary>Not sent: there is no API key in the settings.</summary>
+    NoApiKey,
 }
 
 /// <summary>The Module Registry couldn't be reached or didn't answer as expected.</summary>

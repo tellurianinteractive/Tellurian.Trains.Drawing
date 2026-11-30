@@ -52,7 +52,7 @@ internal static class TestProfiles
     public static EndProfile Asymmetric() => FremoSingle().With(edited => { edited.Id = Guid.NewGuid(); edited.Designation = "TEST-ASYM"; edited.GroundLine = PathDrawing.Polyline([new(-250, -10), new(-60, -10), new(-30, -40), new(250, -40)]); });
 
     /// <summary>Single track with a single screw hole to the right: asymmetric in the screw holes.</summary>
-    public static EndProfile AsymmetricHoles() => FremoSingle().With(edited => { edited.Id = Guid.NewGuid(); edited.Designation = "TEST-ASYM-HOLES"; edited.ScrewHoles = [new Circle(new Point(150, -70), 8)]; });
+    public static EndProfile AsymmetricHoles() => FremoSingle().With(edited => { edited.Id = Guid.NewGuid(); edited.Designation = "TEST-ASYM-HOLES"; edited.ScrewHoles = [new ScrewHole(new Point(150, -70), 8)]; });
 
     public static EndProfile WithoutScrewHoles(string? pattern) => FremoSingle().With(edited => { edited.Id = Guid.NewGuid(); edited.ScrewHoles = []; edited.ScrewHolePattern = pattern; });
 }

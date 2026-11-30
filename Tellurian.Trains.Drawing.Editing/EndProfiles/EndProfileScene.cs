@@ -22,8 +22,6 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
                 if (point.DistanceTo(plate.UpperEdge[i]) <= tolerance) return Found(EndProfileItem.PlatePoint(i), out id);
         for (var i = document.ScrewHoles.Count - 1; i >= 0; i--)
             if (point.DistanceTo(document.ScrewHoles[i].Center) <= document.ScrewHoles[i].Diameter / 2 + tolerance) return Found(EndProfileItem.ScrewHole(i), out id);
-        for (var i = document.Dowels.Count - 1; i >= 0; i--)
-            if (point.DistanceTo(document.Dowels[i].Center) <= document.Dowels[i].Diameter / 2 + tolerance) return Found(EndProfileItem.Dowel(i), out id);
         for (var i = document.Tracks.Count - 1; i >= 0; i--)
             if (document.TrackBounds(document.Tracks[i]).Inflated(tolerance).Contains(point)) return Found(EndProfileItem.Track(i), out id);
         if (document.Outline is { } outline)
@@ -39,7 +37,6 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
     {
         EndProfileItemKind.Track when id.Index < document.Tracks.Count => document.TrackBounds(document.Tracks[id.Index]),
         EndProfileItemKind.ScrewHole when id.Index < document.ScrewHoles.Count => CircleBounds(document.ScrewHoles[id.Index]),
-        EndProfileItemKind.Dowel when id.Index < document.Dowels.Count => CircleBounds(document.Dowels[id.Index]),
         EndProfileItemKind.Outline when document.Outline is { } outline => outline.ToPath().Bounds,
         EndProfileItemKind.GroundLine when document.GroundLine is { } ground => ground.ToPath().Bounds,
         EndProfileItemKind.PlatePoint when PlateShape.From(document) is { } plate && id.Index < plate.UpperEdge.Count =>
@@ -70,9 +67,6 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
                 break;
             case EndProfileItemKind.ScrewHole when id.Index < document.ScrewHoles.Count:
                 yield return new PointTarget(document.ScrewHoles[id.Index].Center, id);
-                break;
-            case EndProfileItemKind.Dowel when id.Index < document.Dowels.Count:
-                yield return new PointTarget(document.Dowels[id.Index].Center, id);
                 break;
             case EndProfileItemKind.Outline when PlateShape.From(document) is { } plate:
                 // The upper edge's points are targets of their own, which a drag of them can leave out.
@@ -116,10 +110,9 @@ public sealed class EndProfileScene : ISelectableScene<EndProfile, EndProfileIte
             for (var i = 0; i < plate.UpperEdge.Count; i++) yield return EndProfileItem.PlatePoint(i);
         for (var i = 0; i < document.Tracks.Count; i++) yield return EndProfileItem.Track(i);
         for (var i = 0; i < document.ScrewHoles.Count; i++) yield return EndProfileItem.ScrewHole(i);
-        for (var i = 0; i < document.Dowels.Count; i++) yield return EndProfileItem.Dowel(i);
     }
 
-    private static BoundingBox CircleBounds(Circle circle) =>
+    private static BoundingBox CircleBounds(ScrewHole circle) =>
         new BoundingBox(circle.Center, circle.Center).Inflated(circle.Diameter / 2);
 
     private static IEnumerable<SnapTarget> PathTargets(PathDrawing drawing, EndProfileItem id)

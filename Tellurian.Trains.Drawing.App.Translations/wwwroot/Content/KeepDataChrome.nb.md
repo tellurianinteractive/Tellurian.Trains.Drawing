@@ -1,6 +1,6 @@
 # Behold dataene dine i Chrome
 
-Chrome beholder innstillingene og utkastene dine, med mindre det er satt til å slette nettstedsdata når det lukkes. Hvis de forsvinner:
+Chrome beholder utkastene, katalogen og innstillingene dine, med mindre det er satt til å slette nettstedsdata når det lukkes. Hvis de forsvinner:
 
 1. Åpne **Innstillinger** i ⋮-menyen, velg **Personvern og sikkerhet** og deretter **Nettstedsinnstillinger**.
 2. Under **Flere innholdsinnstillinger** velger du **Nettstedsdata på enheten**.

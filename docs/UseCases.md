@@ -5,7 +5,7 @@ Status: **Draft 0.1** (2026-11-13). Part of the [specification](Specification.md
 ## Principles
 
 1. **One drawing at a time.** A user works on one end profile, one module or one hall plan at a time.
-2. **Files are the result.** The primary result of every drawing is its **JSON file**: an end profile, module, hall or hall plan file. Files are what users keep, share and upload to the Module Registry.
+2. **Files are the result.** The primary result of every drawing is its **JSON file**: an end profile, module, hall or hall plan file. Files are what users keep and share, in any way they like; uploading them to the Module Registry is optional.
 3. **IndexedDB is a workbench.** It holds work in progress: autosaved drafts, recently used files, and collections of imported modules for a hall plan. It is not the place where finished work is kept. The user is reminded to save a file when a draft has unsaved changes.
 4. **Hall plans are built by ordering modules.** Almost all module layouts are **end to end**. So a hall plan is built by putting modules in a **sequence**, not by placing each module freely. The app computes every module's position from the previous one. **Branches are common**: layouts often contain junction modules (three or more end profiles) where a branch line starts, and branches often **rejoin** another line. Closed loops built from several modules are rare.
 
@@ -25,7 +25,7 @@ There are no roles in the app (spec §4). The actors below are only typical situ
 | ID | Use case | Primary result |
 |---|---|---|
 | UC-1 | Draw an end profile (selected persons) | End profile file |
-| UC-2 | Import end profiles from the Module Registry | End profiles in the local catalogue |
+| UC-2 | Import end profiles | End profiles in the local catalogue |
 | UC-3 | Draw a module | Module file |
 | UC-4 | Auto-draw a module from parameters | Module file |
 | UC-5 | Resume work in progress | Continued draft |
@@ -47,11 +47,11 @@ There are no roles in the app (spec §4). The actors below are only typical situ
 3. The app shows the derived properties and the symmetry live. The user can compare the profile with another one (EP-8).
 4. The user **saves the end profile file**. The draft is autosaved in IndexedDB in the meantime.
 
-### UC-2 Import end profiles from the Module Registry
+### UC-2 Import end profiles
 **Actor:** module owner or module drawer, before drawing modules.
-1. The user downloads end profile files from the Registry, as single files or a ZIP archive, and opens them in the app.
+1. The user gets end profile or catalogue files that others have shared, as single files, a folder or a ZIP archive, and imports them in the app.
 2. The app adds them to the local catalogue. If a profile already exists, the app shows the differences and the user chooses which to keep.
-3. *Later phase:* the app fetches them directly from the Registry's API (CA-5).
+3. *Optionally*, a user of the Module Registry fetches them directly from the Registry's API (CA-5).
 
 ### UC-3 Draw a module
 **Actor:** module owner, or a module drawer working from data the owner has provided. The owners entered in the module are the real owners, not the person who draws.

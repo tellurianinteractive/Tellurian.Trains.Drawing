@@ -4,6 +4,7 @@
 @inject NavigationManager Navigation
 @inject BrowserDialogs Dialogs
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
+@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.App.Editors
 
@@ -75,13 +76,25 @@ else if (draft is not null)
         @if (current.Kind == DrawingFileKind.EndProfile)
         {
             <BusyButton Busy="busy" Key="save-to-catalogue" id="save-to-catalogue" OnClick="SaveToCatalogueAsync">@T["SaveToCatalogue"]</BusyButton>
-            @if (_endProfileEditor?.Current is { } shown && Tellurian.Trains.Drawing.App.Catalogues.CatalogueService.ModuleRegistryId(shown) is not null)
+            @if (CanUpload(current))
             {
-                <BusyButton Busy="busy" Key="upload" id="upload-to-registry" OnClick="UploadToRegistryAsync">@T["UploadToRegistry"]</BusyButton>
+                <BusyButton Busy="busy" Key="upload" id="upload-to-registry" Disabled="@(!_hasApiKey)" title="@(_hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="UploadToRegistryAsync">@T["UploadToRegistry"]</BusyButton>
+            }
+        }
+        @if (current.Kind == DrawingFileKind.Locality)
+        {
+            <BusyButton Busy="busy" Key="save-to-catalogue" id="save-to-catalogue" OnClick="SaveLocalityToCatalogueAsync">@T["SaveToCatalogue"]</BusyButton>
+            @if (CanUpload(current))
+            {
+                <BusyButton Busy="busy" Key="upload" id="upload-to-registry" Disabled="@(!_hasApiKey)" title="@(_hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="UploadLocalityToRegistryAsync">@T["UploadToRegistry"]</BusyButton>
             }
         }
         <BusyButton Busy="busy" Key="discard" id="discard" OnClick="DiscardAsync">@T["Discard"]</BusyButton>
     </div>
+    @if (!_hasApiKey && CanUpload(current))
+    {
+        <p class="note" id="api-key-needed">@T["ApiKeyNeeded"] <a href="@SettingsPage.Url">@T["Settings"]</a> <HelpButton For="Settings" Title="@T["HowToGetApiKey"]" /></p>
+    }
     <p>
         @if (current.HasUnsavedChanges)
         {
@@ -119,6 +132,16 @@ else if (draft is not null)
 
     private Draft? draft;
     private bool notFound;
+    /// <summary>Whether there is a Module Registry API key in the settings, which uploading needs.</summary>
+    private bool _hasApiKey;
+
+    /// <summary>Whether the drawing shown is the Module Registry's, so that it can be uploaded there.</summary>
+    private bool CanUpload(Draft current) => current.Kind switch
+    {
+        DrawingFileKind.EndProfile => _endProfileEditor?.Current is { } profile && Tellurian.Trains.Drawing.App.Catalogues.CatalogueService.ModuleRegistryId(profile) is not null,
+        DrawingFileKind.Locality => _localityDrawingEditor?.Current is { } locality && Tellurian.Trains.Drawing.App.Catalogues.CatalogueService.ModuleRegistryId(locality.ExternalReferences) is not null,
+        _ => false,
+    };
     /// <summary>Why the draft can't be read, or null when it can.</summary>
     private string? _unreadable;
     private string? message;
@@ -187,6 +210,7 @@ else if (draft is not null)
                 loaded = await WithCurrentEndProfilesAsync(loaded, _catalogue);
                 _missingEndProfiles = MissingEndProfiles(loaded, _catalogue);
             }
+            _hasApiKey = await Settings.ApiKeyAsync() is not null;
             _standard = await StandardOfAsync(loaded);
             _trackColor = await TrackColorOfAsync(loaded);
             draft = loaded;
@@ -298,13 +322,7 @@ else if (draft is not null)
                 _status = T.Format("UploadedToRegistry", uploaded.Designation, uploaded.Revision);
                 return;
             }
-            message = result.Status switch
-            {
-                Tellurian.Trains.Drawing.App.Catalogues.EndProfileUploadStatus.NoApiKey => T["UploadNeedsApiKey"],
-                Tellurian.Trains.Drawing.App.Catalogues.EndProfileUploadStatus.NotAllowed => T.Format("UploadNotAllowed", result.Message ?? string.Empty),
-                Tellurian.Trains.Drawing.App.Catalogues.EndProfileUploadStatus.Conflict => T.Format("UploadConflict", result.Message ?? string.Empty),
-                _ => T.Format("UploadRefused", result.Message ?? string.Empty),
-            };
+            message = UploadProblem(result, ofLocality: false);
         }
         catch (Tellurian.Trains.Drawing.App.Catalogues.ModuleRegistryException ex)
         {
@@ -316,6 +334,63 @@ else if (draft is not null)
         }
     }
 
+    /// <summary>Saves the locality drawing being edited in the user's catalogue, as the drawing of its locality (CA-7).</summary>
+    private async Task SaveLocalityToCatalogueAsync()
+    {
+        message = null;
+        _status = null;
+        try
+        {
+            if (_localityDrawingEditor?.Current is not { } drawing) return;
+            await _localityDrawingEditor.FlushAsync();
+            await Catalogues.SaveLocalityDrawingAsync(drawing);
+            _status = T.Format("SavedToCatalogue", drawing.Name);
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Saves the locality drawing being edited in the Module Registry as a new revision (EX-11), and in the catalogue; for
+    /// users whose API key may edit the locality there.
+    /// </summary>
+    private async Task UploadLocalityToRegistryAsync()
+    {
+        message = null;
+        _status = null;
+        try
+        {
+            if (_localityDrawingEditor?.Current is not { } drawing) return;
+            await _localityDrawingEditor.FlushAsync();
+            var (result, uploaded) = await Catalogues.UploadToModuleRegistryAsync(drawing);
+            if (uploaded is not null)
+            {
+                _status = T.Format("UploadedToRegistry", uploaded.Name, uploaded.Revision);
+                return;
+            }
+            message = UploadProblem(result, ofLocality: true);
+        }
+        catch (Tellurian.Trains.Drawing.App.Catalogues.ModuleRegistryException ex)
+        {
+            message = T.Format(ex.TextKey, ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    /// <summary>Why the Registry didn't save a drawing, of an end profile or of a locality, for the user.</summary>
+    private string UploadProblem(Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadResult result, bool ofLocality) => result.Status switch
+    {
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NoApiKey => T["UploadNeedsApiKey"],
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NotAllowed => T.Format(ofLocality ? "LocalityUploadNotAllowed" : "UploadNotAllowed", result.Message ?? string.Empty),
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.Conflict => T.Format(ofLocality ? "LocalityUploadConflict" : "UploadConflict", result.Message ?? string.Empty),
+        _ => T.Format("UploadRefused", result.Message ?? string.Empty),
+    };
+
     private async Task SaveAsync(bool saveAs)
     {
         message = null;
@@ -326,6 +401,8 @@ else if (draft is not null)
             if (_localityDrawingEditor is not null) await _localityDrawingEditor.FlushAsync();
             if (_moduleEditor is not null) await _moduleEditor.FlushAsync();
             draft = await Documents.SaveAsync(Id, saveAs) ?? draft;
+            // An end profile saved with a new designation is a new end profile, with a new id.
+            if (draft is not null && draft.Id != Id) Navigation.NavigateTo(Url(draft.Id), replace: true);
         }
         catch (FileOperationException ex)
         {

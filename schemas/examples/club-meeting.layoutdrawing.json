@@ -2,12 +2,12 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 3,
-  "appVersion": "0.11.1",
+  "appVersion": "0.13.0",
   "content": {
-    "id": "07e6d4f1-9e58-4b08-a635-e260a8e9bc74",
+    "id": "dcc173d5-df35-4817-90fa-e3657a7ff2a8",
     "name": "Club meeting",
     "hall": {
-      "id": "24a9aeac-e7a2-46cc-b0b5-455c13f43c9d",
+      "id": "99adb170-6e18-4020-9fd9-9a20141afbc0",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -243,7 +243,7 @@
       "operationLocations": [],
       "trackStretches": [],
       "stretchLines": [],
-      "sourceId": "07e6d4f1-9e58-4b08-a635-e260a8e9bc74",
+      "sourceId": "dcc173d5-df35-4817-90fa-e3657a7ff2a8",
       "preferredStandard": {
         "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
         "shortName": "FREMO/H0-RE",
@@ -251,11 +251,6 @@
           "shortName": "H0"
         },
         "railSystem": "TwoRail",
-        "gauges": [
-          {
-            "width": 16.5
-          }
-        ],
         "railTopHeight": 1300,
         "minimumClearance": 0,
         "operatorSpaceDepth": 800,
@@ -270,7 +265,7 @@
         {
           "id": 1,
           "module": {
-            "id": "d31812dd-e08a-4692-bd5c-343278605f9a",
+            "id": "a906af63-f248-4bab-92c2-a4ef69d88916",
             "name": "Straight",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -291,6 +286,7 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "plateId": 1,
                   "pose": {
                     "x": 0,
                     "y": 0,
@@ -305,11 +301,32 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "plateId": 2,
                   "pose": {
                     "x": 1200,
                     "y": 0,
                     "heading": 0
                   }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500.0000000000002
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 1200,
+                    "y": 0,
+                    "heading": 0
+                  },
+                  "width": 500.0000000000002
                 }
               ],
               "mainPath": {
@@ -337,6 +354,8 @@
                     "side": "Right",
                     "number": 1
                   },
+                  "fromPlate": 1,
+                  "toPlate": 2,
                   "path": {
                     "start": {
                       "x": 0,
@@ -362,6 +381,8 @@
                     "side": "Left",
                     "number": 1
                   },
+                  "fromPlate": 2,
+                  "toPlate": 1,
                   "path": {
                     "start": {
                       "x": 1200,
@@ -452,7 +473,7 @@
                 "straight": 1200
               },
               "autoDraw": {
-                "generatorVersion": "1.2",
+                "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Straight",
                   "standard": "FREMO/H0-RE",
@@ -478,7 +499,7 @@
         {
           "id": 2,
           "module": {
-            "id": "bef7261f-371c-478c-a909-418678eacc9d",
+            "id": "c3da0fcb-6b68-4f51-999d-e7b67983a520",
             "name": "Curve",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -499,6 +520,7 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "plateId": 1,
                   "pose": {
                     "x": 1.2246467991473532E-13,
                     "y": 0,
@@ -513,11 +535,32 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "plateId": 2,
                   "pose": {
                     "x": 1000.0000000000002,
                     "y": 267.9491924311228,
                     "heading": 30
                   }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 1.2246467991473532E-13,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500.0000000000002
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 1000.0000000000002,
+                    "y": 267.9491924311228,
+                    "heading": 30
+                  },
+                  "width": 500.0000000000002
                 }
               ],
               "mainPath": {
@@ -546,6 +589,8 @@
                     "side": "Right",
                     "number": 1
                   },
+                  "fromPlate": 1,
+                  "toPlate": 2,
                   "path": {
                     "start": {
                       "x": 1.3777276490407724E-13,
@@ -572,6 +617,8 @@
                     "side": "Left",
                     "number": 1
                   },
+                  "fromPlate": 2,
+                  "toPlate": 1,
                   "path": {
                     "start": {
                       "x": 875.0000000000002,
@@ -667,7 +714,7 @@
                 "angle": 30
               },
               "autoDraw": {
-                "generatorVersion": "1.2",
+                "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Curve",
                   "standard": "FREMO/H0-RE",
@@ -694,7 +741,7 @@
         {
           "id": 3,
           "module": {
-            "id": "69f9d07c-d085-442d-869b-fd646169551c",
+            "id": "0ad99c3c-517e-46b7-bc01-a27c9190dcfe",
             "name": "Junction",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -715,6 +762,7 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "plateId": 1,
                   "pose": {
                     "x": 0,
                     "y": 0,
@@ -729,6 +777,7 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "plateId": 2,
                   "pose": {
                     "x": 1500,
                     "y": 0,
@@ -743,12 +792,42 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "plateId": 3,
                   "pose": {
                     "x": 1500,
                     "y": 600.0000000000002,
                     "heading": 0
                   },
                   "isPositionProvisional": true
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500.0000000000002
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 1500,
+                    "y": 0,
+                    "heading": 0
+                  },
+                  "width": 500.0000000000002
+                },
+                {
+                  "id": 3,
+                  "pose": {
+                    "x": 1500,
+                    "y": 600.0000000000002,
+                    "heading": 0
+                  },
+                  "width": 500.0000000000002
                 }
               ],
               "mainPath": {
@@ -776,6 +855,8 @@
                     "side": "Right",
                     "number": 1
                   },
+                  "fromPlate": 1,
+                  "toPlate": 2,
                   "path": {
                     "start": {
                       "x": -3.0616169978683844E-14,
@@ -801,6 +882,8 @@
                     "side": "Right",
                     "number": 2
                   },
+                  "fromPlate": 2,
+                  "toPlate": 3,
                   "path": {
                     "start": {
                       "x": 1500,
@@ -826,6 +909,8 @@
                     "side": "Left",
                     "number": 1
                   },
+                  "fromPlate": 3,
+                  "toPlate": 1,
                   "path": {
                     "start": {
                       "x": 1500,
@@ -930,7 +1015,7 @@
                 "straight": 1500
               },
               "autoDraw": {
-                "generatorVersion": "1.2",
+                "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Junction",
                   "standard": "FREMO/H0-RE",
@@ -961,7 +1046,7 @@
         {
           "id": 4,
           "module": {
-            "id": "c8e82774-01b8-4660-b5d8-848de2044a55",
+            "id": "545bc338-d294-4dfd-b46f-1186db47efbd",
             "name": "Terminus",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -983,11 +1068,23 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
                     "name": "FREMO-H0-2E96"
                   },
+                  "plateId": 1,
                   "pose": {
                     "x": 0,
                     "y": 0,
                     "heading": 180
                   }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500
                 }
               ],
               "mainPath": {
@@ -1015,6 +1112,8 @@
                     "side": "Left",
                     "number": 1
                   },
+                  "fromPlate": 1,
+                  "toPlate": 1,
                   "path": {
                     "start": {
                       "x": 0,
@@ -1159,7 +1258,7 @@
                 "straight": 1200
               },
               "autoDraw": {
-                "generatorVersion": "1.2",
+                "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Terminus",
                   "standard": "FREMO/H0-RE",
@@ -1512,7 +1611,6 @@
               "diameter": 12
             }
           ],
-          "dowels": [],
           "screwHolePattern": "FREMO-H0",
           "source": {
             "title": "FREMO H0-B96 dimensioned drawing, high and low profile (track at 195 / 104 mm above the plate bottom).",
@@ -1628,7 +1726,6 @@
               "diameter": 8
             }
           ],
-          "dowels": [],
           "screwHolePattern": "FREMO-H0",
           "source": {
             "title": "FREMO: H0 double-track end profile 2E96. Provisional values, to be drawn from the published FREMO PDF.",
@@ -1645,11 +1742,6 @@
             "shortName": "H0"
           },
           "railSystem": "TwoRail",
-          "gauges": [
-            {
-              "width": 16.5
-            }
-          ],
           "railTopHeight": 1300,
           "minimumClearance": 0,
           "operatorSpaceDepth": 800,

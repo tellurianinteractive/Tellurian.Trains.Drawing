@@ -1,0 +1,68 @@
+@inject IWorkbench Workbench
+@inject BrowserEnvironment Browser
+
+@* Whether the browser keeps the app's data: drafts, recent files, the catalogue and the settings, which are all in this
+   browser's storage (AP-8), with a button to ask the browser to keep them and advice for the browser in use. *@
+@if (message is not null)
+{
+    <p class="error" role="alert">@message</p>
+}
+@if (persisted is { } isPersisted)
+{
+    <section class="storage-status" aria-labelledby="storage-title">
+        <h2 id="storage-title">@T["StorageTitle"]</h2>
+        @if (isPersisted)
+        {
+            <p id="storage-persisted" class="note">@T["StoragePersisted"]</p>
+        }
+        else
+        {
+            <p id="storage-not-persisted" class="warning">@T["StorageNotPersisted"]</p>
+            <div class="toolbar">
+                <BusyButton Busy="busy" Key="persist" id="request-persistence" OnClick="RequestPersistenceAsync">@T["StorageAskToKeep"]</BusyButton>
+            </div>
+            @if (persistenceRefused)
+            {
+                <p id="storage-refused" class="note" role="status">@T["StorageRefused"]</p>
+            }
+        }
+        @* The advice for this browser: open when the browser doesn't keep the data, at hand otherwise, since some
+           browsers' privacy settings delete the data when they close even though it is kept. *@
+        <KeepDataHelp Browser="Browser.Capabilities.Kind" Open="!isPersisted" />
+    </section>
+}
+
+@code {
+    /// <summary>The IO action running, if any (BusyButton).</summary>
+    private readonly BusyState busy = new();
+
+    /// <summary>Whether the browser keeps the app's data; null until known, or if it can't be told.</summary>
+    private bool? persisted;
+    private bool persistenceRefused;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            persisted = await Workbench.IsPersistedAsync();
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private async Task RequestPersistenceAsync()
+    {
+        try
+        {
+            persisted = await Workbench.RequestPersistenceAsync();
+            persistenceRefused = persisted == false;
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+}

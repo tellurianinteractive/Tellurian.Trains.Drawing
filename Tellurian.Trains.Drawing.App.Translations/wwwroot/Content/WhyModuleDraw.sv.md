@@ -19,7 +19,7 @@ För ett CAD-program är en modul bara linjer och bågar. Du måste själv kunna
 
 I CAD innebär en banritning att kopiera in modulritningar i en fil och flytta och vrida var och en för hand tills ändarna möts. Varje ändring i ordningen innebär att göra om det, och ingen kontrollerar att modulerna verkligen passar ihop. I Modulritaren:
 
-- Du importerar modulerna till träffen, t.ex. från Modulregistret, och ställer dem i ordning. Varje modul ansluter av sig själv till den föregående.
+- Du importerar modulerna till träffen, från filer som deras ägare har delat eller från Modulregistret, och ställer dem i ordning. Varje modul ansluter av sig själv till den föregående.
 - Att vända en modul eller ändra ordningen tar ett klick; resten av linjen följer med.
 - Skarvarna kontrolleras mot ändprofiler och höjder, och moduler som överlappar väggar, pelare, nödutgångar eller varandra visas direkt.
 - Grenar, slingor, operatörsytor, gångvägar och duck-unders är en del av planen.
@@ -27,4 +27,6 @@ I CAD innebär en banritning att kopiera in modulritningar i en fil och flytta o
 
 ## Ritningar som kan delas
 
-Ritningarna sparas som öppna filer som alla kan läsa med Modulritaren, utan licens och utan rätt version av ett CAD-program. Samma filer används av Modulregistret, så en modul som ritats en gång kan användas i varje banritning, på varje träff.
+Ritningarna sparas som öppna filer som alla kan läsa med Modulritaren, utan licens och utan rätt version av ett CAD-program. Filformaten är öppet specificerade, så att även andra program kan använda dem. Dela filerna på vilket sätt du vill: en modul som ritats en gång kan användas i varje banritning, på varje träff.
+
+Modulregistret är frivilligt men gör samarbete enklare: de standarder, ändprofiler, moduler och lokalritningar som delas där finns till hands för alla. Utan det saknas ingenting: varje ritning kan sparas, delas och återanvändas som filer.

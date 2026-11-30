@@ -69,6 +69,12 @@
             "$ref": "#/$defs/EndProfileCompatibilityOverride"
           }
         },
+        "localities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CatalogueLocality"
+          }
+        },
         "externalReferences": {
           "type": [
             "object",
@@ -76,6 +82,50 @@
           ]
         }
       }
+    },
+    "CatalogueLocality": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drawing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "externalReferences": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
     },
     "CatalogueReference": {
       "type": "object",
@@ -130,6 +180,42 @@
           ]
         }
       }
+    },
+    "Door": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "Door",
+            "EmergencyExit"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Pose"
+        },
+        "width": {
+          "type": "number"
+        },
+        "keepFreeDepth": {
+          "type": "number"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isModuleEntrance": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "position",
+        "width"
+      ]
     },
     "DrawingRevision": {
       "type": "object",
@@ -217,14 +303,18 @@
         "screwHoles": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Circle"
+            "$ref": "#/$defs/ScrewHole"
           }
         },
         "dowels": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/Circle"
-          }
+          },
+          "deprecated": true
         },
         "screwHolePattern": {
           "type": [
@@ -326,6 +416,9 @@
             "ThreeRail"
           ]
         },
+        "isTwoRailCompatible": {
+          "type": "boolean"
+        },
         "label": {
           "type": [
             "string",
@@ -336,6 +429,121 @@
       "required": [
         "offset",
         "gauges"
+      ]
+    },
+    "Hall": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outline": {
+          "$ref": "#/$defs/PathDrawing"
+        },
+        "minimumAisleWidth": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Obstacle"
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Door"
+          }
+        },
+        "noGoZones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NoGoZone"
+          }
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "revisionLog": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DrawingRevision"
+          }
+        },
+        "externalReferences": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "outline"
+      ]
+    },
+    "NoGoZone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "area": {
+          "$ref": "#/$defs/PathDrawing"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "area",
+        "reason"
+      ]
+    },
+    "Obstacle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "Pillar",
+            "Furniture"
+          ]
+        },
+        "area": {
+          "$ref": "#/$defs/PathDrawing"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "area"
       ]
     },
     "PathDrawing": {
@@ -464,6 +672,49 @@
         "y"
       ]
     },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "heading": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "heading"
+      ]
+    },
+    "ScrewHole": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Point"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "JointBolt",
+            "GuidePin"
+          ]
+        },
+        "isOptional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "center",
+        "diameter"
+      ]
+    },
     "SharedModuleStandard": {
       "type": "object",
       "properties": {
@@ -506,15 +757,6 @@
             "ThreeRail",
             null
           ]
-        },
-        "gauges": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "$ref": "#/$defs/TrackGauge"
-          }
         },
         "couplings": {
           "type": [
@@ -684,31 +926,6 @@
         "id",
         "shortName",
         "baseStandardId"
-      ]
-    },
-    "TrackGauge": {
-      "type": "object",
-      "properties": {
-        "width": {
-          "type": "number"
-        },
-        "name": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "default": null
-        },
-        "prototypeWidth": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "default": null
-        }
-      },
-      "required": [
-        "width"
       ]
     }
   }

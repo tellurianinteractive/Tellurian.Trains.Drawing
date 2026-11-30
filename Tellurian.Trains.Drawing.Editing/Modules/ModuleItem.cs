@@ -8,16 +8,24 @@ public enum ModuleItemKind
 
     /// <summary>A point of a section joint: 0 its start, the last its end, the others its bends.</summary>
     JointPoint,
+
+    /// <summary>A drawn end plate, by its id (<see cref="ModuleEndPlate.Id"/>), to give an end profile.</summary>
+    EndPlate,
 }
 
 /// <summary>
-/// An item of the module editor: a section joint by its index in the edited drawing, or one of its points. Indexes
-/// refer to the current document; a selection is cleared when items are added or removed.
+/// An item of the module editor: a section joint by its index in the edited drawing, or one of its points, or a drawn
+/// end plate by its id (in <see cref="Joint"/>). Indexes refer to the current document; a selection is cleared when items
+/// are added or removed.
 /// </summary>
 public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Point = 0)
 {
     public static ModuleItem OfJoint(int joint) => new(ModuleItemKind.Joint, joint);
     public static ModuleItem OfPoint(int joint, int point) => new(ModuleItemKind.JointPoint, joint, point);
+    public static ModuleItem OfPlate(int plateId) => new(ModuleItemKind.EndPlate, plateId);
+
+    /// <summary>The id of the end plate, for an <see cref="ModuleItemKind.EndPlate"/>; null for other items.</summary>
+    public int? PlateId => Kind == ModuleItemKind.EndPlate ? Joint : null;
 
     public override string ToString() => Kind == ModuleItemKind.JointPoint ? $"{Kind}:{Joint}:{Point}" : $"{Kind}:{Joint}";
 

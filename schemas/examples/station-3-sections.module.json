@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.11.1",
+  "appVersion": "0.13.0",
   "content": {
     "module": {
-      "id": "2c2f571a-8d94-4a1c-93b5-d91bdaa99f00",
+      "id": "76cf92f0-e2f4-4693-9a75-84af7ba81aa1",
       "name": "Station",
       "prefix": "SFj\u00E4",
       "number": 12,
@@ -55,6 +55,7 @@
             },
             "orientation": "Normal",
             "railTopOffset": 0,
+            "plateId": 1,
             "pose": {
               "x": 0,
               "y": 0,
@@ -71,12 +72,33 @@
             },
             "orientation": "Mirrored",
             "railTopOffset": 0,
+            "plateId": 2,
             "pose": {
               "x": 3000,
               "y": 0,
               "heading": 0
             },
             "isPositionProvisional": false
+          }
+        ],
+        "endPlates": [
+          {
+            "id": 1,
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "heading": 180
+            },
+            "width": 500.0000000000002
+          },
+          {
+            "id": 2,
+            "pose": {
+              "x": 3000,
+              "y": 0,
+              "heading": 0
+            },
+            "width": 500.0000000000002
           }
         ],
         "mainPath": {
@@ -105,6 +127,8 @@
               "side": "Right",
               "number": 1
             },
+            "fromPlate": 1,
+            "toPlate": 2,
             "mode": "Auto",
             "path": {
               "start": {
@@ -132,6 +156,8 @@
               "side": "Left",
               "number": 1
             },
+            "fromPlate": 2,
+            "toPlate": 1,
             "mode": "Auto",
             "path": {
               "start": {
@@ -406,7 +432,7 @@
           "numberOfSections": 3
         },
         "autoDraw": {
-          "generatorVersion": "1.2",
+          "generatorVersion": "1.3",
           "parameters": {
             "name": "Station",
             "number": 12,
@@ -725,7 +751,6 @@
             "diameter": 12
           }
         ],
-        "dowels": [],
         "screwHolePattern": "FREMO-H0",
         "source": {
           "title": "FREMO H0-B96 dimensioned drawing, high and low profile (track at 195 / 104 mm above the plate bottom).",

@@ -2,9 +2,9 @@
   "format": "tellurian-drawing",
   "kind": "Hall",
   "schemaVersion": 2,
-  "appVersion": "0.11.1",
+  "appVersion": "0.13.0",
   "content": {
-    "id": "b5effa33-94dc-4c96-ab34-794b272bd367",
+    "id": "90ac0403-3755-4306-ba51-52d1f5edaabc",
     "name": "Club hall",
     "address": "Station Road 1",
     "outline": {

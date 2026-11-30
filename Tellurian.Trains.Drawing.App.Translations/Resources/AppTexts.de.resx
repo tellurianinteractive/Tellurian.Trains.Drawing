@@ -87,7 +87,7 @@
   <data name="AngleRange" xml:space="preserve"><value>{0} muss größer als 0 und höchstens 360 sein.</value></data>
   <data name="Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="CatalogueIntro" xml:space="preserve"><value>Normen, Zusätze und Endprofile. Dein Katalog wird in diesem Browser gespeichert: Importiere Katalogdateien, um ihn zu füllen, füge eigene Einträge hinzu und exportiere ihn als Datei.</value></data>
-  <data name="CatalogueEmpty" xml:space="preserve"><value>Dein Katalog ist leer. Hole die Normen und Endprofile aus dem Modulregister, oder importiere mit „Dateien importieren“ eine Katalogdatei (.catalogue.json), z. B. von deinem Verein oder deiner Norm.</value></data>
+  <data name="CatalogueEmpty" xml:space="preserve"><value>Dein Katalog ist leer. Importiere eine Katalogdatei (.catalogue.json) mit Dateien importieren, z. B. eine von deinem Verein oder deiner Norm. Wenn du das Modulregister nutzt, kannst du die Normen und Endprofile auch von dort holen.</value></data>
   <data name="ImportEntries" xml:space="preserve"><value>Die Dateien enthalten außerdem {0} Normen, {1} Zusätze und {2} Kompatibilitätsausnahmen. Sie werden mit den gewählten Endprofilen hinzugefügt; ein Eintrag mit der Id eines Eintrags in deinem Katalog ersetzt diesen.</value></data>
   <data name="ImportFiles" xml:space="preserve"><value>Dateien importieren…</value></data>
   <data name="ImportArchive" xml:space="preserve"><value>ZIP importieren…</value></data>
@@ -128,7 +128,6 @@
   <data name="Change_Standards" xml:space="preserve"><value>Normen</value></data>
   <data name="Change_Tracks" xml:space="preserve"><value>Gleise</value></data>
   <data name="Change_ScrewHoles" xml:space="preserve"><value>Schraubenlöcher</value></data>
-  <data name="Change_Dowels" xml:space="preserve"><value>Passstifte</value></data>
   <data name="Change_Outline" xml:space="preserve"><value>Umriss des Endprofils</value></data>
   <data name="Change_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="Change_Source" xml:space="preserve"><value>Quelle</value></data>
@@ -150,7 +149,8 @@
   <data name="UpdateFailed" xml:space="preserve"><value>Die Aktualisierung wurde verschoben, weil deine Arbeit nicht gespeichert werden konnte: {0}</value></data>
   <data name="Edit" xml:space="preserve"><value>Bearbeiten</value></data>
   <data name="EditEntry" xml:space="preserve"><value>{0} bearbeiten</value></data>
-  <data name="NewStandard" xml:space="preserve"><value>Neue Norm…</value></data>
+  <data name="AddStandard" xml:space="preserve"><value>Norm hinzufügen…</value></data>
+  <data name="AddStandardTitle" xml:space="preserve"><value>Norm hinzufügen</value></data>
   <data name="NewAddOn" xml:space="preserve"><value>Neuer Zusatz…</value></data>
   <data name="NewOverride" xml:space="preserve"><value>Neue Ausnahme…</value></data>
   <data name="EditOverride" xml:space="preserve"><value>Ausnahme bearbeiten</value></data>
@@ -169,8 +169,6 @@
   <data name="Field_ShortName" xml:space="preserve"><value>Kurzname</value></data>
   <data name="Field_Scale" xml:space="preserve"><value>Maßstab</value></data>
   <data name="Field_RailSystem" xml:space="preserve"><value>Stromsystem</value></data>
-  <data name="Field_NormalGauge" xml:space="preserve"><value>Normalspurweite (mm)</value></data>
-  <data name="Field_NarrowGauge" xml:space="preserve"><value>Schmalspurweite (mm)</value></data>
   <data name="Field_RailTopHeight" xml:space="preserve"><value>SOK über Boden (mm)</value></data>
   <data name="Field_MinimumClearance" xml:space="preserve"><value>Mindestabstand (mm)</value></data>
   <data name="Field_OperatorSpaceDepth" xml:space="preserve"><value>Tiefe der Bedienfläche (mm)</value></data>
@@ -246,7 +244,15 @@
   <data name="EpTool_ScrewHole" xml:space="preserve"><value>Schraubenloch</value></data>
   <data name="EpItem_Track" xml:space="preserve"><value>Gleis</value></data>
   <data name="EpItem_ScrewHole" xml:space="preserve"><value>Schraubenloch</value></data>
-  <data name="EpItem_Dowel" xml:space="preserve"><value>Passstift</value></data>
+  <data name="ScrewHoleKind" xml:space="preserve"><value>Verwendung</value></data>
+  <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Verbindungsschraube</value></data>
+  <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Passstift</value></data>
+  <data name="TrackRails" xml:space="preserve"><value>Schienensystem</value></data>
+  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Zweileiter</value></data>
+  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Dreileiter</value></data>
+  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Zwei- und Dreileiter</value></data>
+  <data name="TrackRailsHelp" xml:space="preserve"><value>Zwei- und Dreileiter ist ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können. Eine Zweileiteranlage nimmt es nur, wenn sie solche Module zulässt; eine Dreileiteranlage immer.</value></data>
+  <data name="ScrewHoleOptional" xml:space="preserve"><value>Optional (empfohlen)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Umriss des Endprofils</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endprofil</value></data>
@@ -266,7 +272,7 @@
   <data name="Difference_ScrewHoles" xml:space="preserve"><value>Schraubenlöcher</value></data>
   <data name="Difference_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>Umriss</value></data>
-  <data name="Difference_Dowels" xml:space="preserve"><value>Passstifte</value></data>
+  <data name="Difference_GuidePinHoles" xml:space="preserve"><value>Passstiftlöcher</value></data>
   <data name="OutlineHelp" xml:space="preserve"><value>Klicke die Ecken des Endprofils an; ein Klick auf die erste Ecke schließt den Umriss. Der neue Umriss ersetzt den alten.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicke die Punkte der Geländeoberfläche von links nach rechts an; Eingabe beendet. Sie ersetzt die alte Geländelinie.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicke dorthin, wo ein Schraubenloch hinkommt; es rastet an Kanten, anderen Löchern und am Raster ein.</value></data>
@@ -319,7 +325,7 @@
   <data name="NoCountry" xml:space="preserve"><value>(keins)</value></data>
   <data name="CountryHelp" xml:space="preserve"><value>Normen, die nur in einigen Ländern gelten, wie MMM in Schweden, werden nur angeboten, wenn du eines dieser Länder wählst; ebenso ihre Zusätze und Endprofile. Zeichnungen, die sie verwenden, öffnen sich wie gewohnt.</value></data>
   <data name="Field_ApiKey" xml:space="preserve"><value>API-Schlüssel für das Modulregister</value></data>
-  <data name="ApiKeyHelp" xml:space="preserve"><value>Nur für die API des Modulregisters nötig. Er wird in diesem Browser gespeichert und nie in Zeichnungen oder Katalogdateien.</value></data>
+  <data name="ApiKeyHelp" xml:space="preserve"><value>Wird zum Holen aus dem und Hochladen ins Modulregister gebraucht; in der Hilfe steht, wie du einen bekommst. Er bleibt in diesem Browser und wird nie in Zeichnungen oder Katalogdateien gespeichert.</value></data>
   <data name="Show" xml:space="preserve"><value>Anzeigen</value></data>
   <data name="Hide" xml:space="preserve"><value>Verbergen</value></data>
   <data name="SettingsSaved" xml:space="preserve"><value>Einstellungen gespeichert.</value></data>
@@ -327,8 +333,6 @@
   <data name="Field_ExtendsStandardId" xml:space="preserve"><value>Erweitert die Norm</value></data>
   <data name="CountriesHelp" xml:space="preserve"><value>Ländercodes mit zwei Buchstaben, zum Beispiel SE, durch Kommas getrennt. Leer: Die Norm gilt in allen Ländern.</value></data>
   <data name="Problem_CountryInvalid" xml:space="preserve"><value>{0}: verwende Ländercodes mit zwei Buchstaben, zum Beispiel SE.</value></data>
-  <data name="Problem_GaugesMissing" xml:space="preserve"><value>{0}: ein Standard braucht mindestens eine Spurweite.</value></data>
-  <data name="Problem_GaugeRepeated" xml:space="preserve"><value>{0}: die Schmalspurweite muss sich von der Normalspurweite unterscheiden.</value></data>
   <data name="RevisionLog" xml:space="preserve"><value>Änderungsprotokoll</value></data>
   <data name="NoRevisions" xml:space="preserve"><value>Noch von niemandem mit Benutzernamen gespeichert.</value></data>
   <data name="Warning_NoUserName" xml:space="preserve"><value>Kein Benutzername in den Einstellungen: Wenn du eine Zeichnung speicherst, wird das nicht im Änderungsprotokoll festgehalten.</value></data>
@@ -403,8 +407,8 @@
   <data name="SnapGridOff" xml:space="preserve"><value>Aus (folgt dem Zoom)</value></data>
   <data name="EffectiveFloorArea" xml:space="preserve"><value>Nutzbare Bodenfläche</value></data>
   <data name="StorageTitle" xml:space="preserve"><value>Speicher in diesem Browser</value></data>
-  <data name="StoragePersisted" xml:space="preserve"><value>Der Browser behält deine Einstellungen und Entwürfe. Sie werden nur entfernt, wenn du die Browserdaten für diese Website löschst.</value></data>
-  <data name="StorageNotPersisted" xml:space="preserve"><value>Der Browser kann deine Einstellungen und Entwürfe entfernen, z. B. wenn der Speicherplatz knapp wird oder die Website eine Weile nicht benutzt wurde. Speichere deine Zeichnungen in Dateien.</value></data>
+  <data name="StoragePersisted" xml:space="preserve"><value>Der Browser behält deine Entwürfe, zuletzt verwendeten Dateien, deinen Katalog und deine Einstellungen. Sie werden nur entfernt, wenn du die Browserdaten für diese Website löschst.</value></data>
+  <data name="StorageNotPersisted" xml:space="preserve"><value>Der Browser kann deine Entwürfe, zuletzt verwendeten Dateien, deinen Katalog und deine Einstellungen entfernen, z. B. wenn der Speicherplatz knapp wird oder die Website eine Weile nicht benutzt wurde. Speichere deine Zeichnungen in Dateien und exportiere deinen Katalog und deine Einstellungen.</value></data>
   <data name="StorageAskToKeep" xml:space="preserve"><value>Den Browser bitten, sie zu behalten</value></data>
   <data name="StorageRefused" xml:space="preserve"><value>Der Browser hat nicht zugestimmt. Manche Browser stimmen erst zu, wenn die Website eine Weile benutzt wurde oder als App installiert ist.</value></data>
   <data name="KeepDataTitle" xml:space="preserve"><value>So behält {0} deine Daten</value></data>
@@ -420,7 +424,7 @@
   <data name="SettingsFileName" xml:space="preserve"><value>Modulzeichner-Einstellungen</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Auswählen</value></data>
   <data name="ModTool_Joint" xml:space="preserve"><value>Segmentstoß</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicke auf einen Segmentstoß oder einen seiner Punkte, um ihn auszuwählen; ziehe, um ihn zu verschieben (Umschalt: gerade, Alt: ohne Fangen). Die Enden bleiben am Modulrand. Entf löscht die Auswahl.</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicke auf einen Segmentstoß oder einen seiner Punkte, um ihn auszuwählen; ziehe, um ihn zu verschieben (Umschalt: gerade, Alt: ohne Fangen). Die Enden bleiben am Modulrand. Entf löscht die Auswahl. Klicke auf ein Kopfstück, um ihm im Bereich Enden ein Endprofil zu geben.</value></data>
   <data name="ModuleJointHelp" xml:space="preserve"><value>Klicke dort, wo das Modul geteilt ist: Dort wird ein gerader Stoß quer zum Gleis hinzugefügt. Escape führt zurück zu Auswählen.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Segmente</value></data>
   <data name="Section" xml:space="preserve"><value>Segment</value></data>
@@ -448,6 +452,15 @@
   <data name="ExitEnd" xml:space="preserve"><value>Ende {0}</value></data>
   <data name="FlipEnd" xml:space="preserve"><value>Wenden</value></data>
   <data name="FlipEndHelp" xml:space="preserve"><value>Das Kopfstück mit der anderen Seite nach außen drehen, sodass die hohe Seite des asymmetrischen Endprofils auf der anderen Seite des Gleises liegt.</value></data>
+  <data name="NoEndProfileYet" xml:space="preserve"><value>Noch kein Endprofil</value></data>
+  <data name="RemoveEndProfile" xml:space="preserve"><value>Kein Endprofil</value></data>
+  <data name="EndPlateNumber" xml:space="preserve"><value>Kopfstück {0}</value></data>
+  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Mittellinie ab linker Ecke</value></data>
+  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Wo die Mittellinie des Endprofils auf dem Kopfstück liegt, gemessen von der linken Ecke des Kopfstücks, von außerhalb des Moduls gesehen. Der Teil des Endprofils außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module verbunden werden.</value></data>
+  <data name="TrackBeyondPlate" xml:space="preserve"><value>Ein Gleis liegt außerhalb des Kopfstücks.</value></data>
+  <data name="EndPlatesOnly" xml:space="preserve"><value>Noch keins: nur Kopfstücke</value></data>
+  <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Das Modul wird mit Kopfstücken so breit wie die Breite unten gezeichnet. Gib ihnen im Moduleditor Endprofile: Klicke auf ein Kopfstück und wähle sein Endprofil im Bereich Enden.</value></data>
+  <data name="PlateWidthRequired" xml:space="preserve"><value>Gib die Breite der Kopfstücke ein.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Kurve spiegeln</value></data>
   <data name="CannotRedraw" xml:space="preserve"><value>Dieses Modul wurde nicht aus einer Vorlage gezeichnet, daher können seine Endprofile und seine Kurve hier nicht geändert werden; seine Enden lassen sich trotzdem wenden.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Die Gleise eines Endprofils liegen nicht in der Mitte des Kopfstücks, daher verschieben sich die Knicke der Segmentstöße gegenüber den Gleisen. Prüfe die Stöße danach. Fortfahren?</value></data>
@@ -544,4 +557,18 @@
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Schraubenloch {0} überlappt Gleis {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Gleis {0} liegt nicht auf der Platte: Die Oberkante der Platte darunter liegt nicht an der Gleisunterkante. Passe den Umriss an.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Gleisabstand, bei dem Züge frei vorbeifahren (mm)</value></data>
+  <data name="Localities" xml:space="preserve"><value>Räume</value></data>
+  <data name="Locality" xml:space="preserve"><value>Raum</value></data>
+  <data name="Address" xml:space="preserve"><value>Adresse</value></data>
+  <data name="LocalitiesIntro" xml:space="preserve"><value>Die Raumzeichnungen, die du hier gespeichert hast, und, wenn du das Modulregister nutzt, die Treffpunkte in deinem Land von dort. Ein Treffpunkt ohne Zeichnung kann gezeichnet werden; teile die Zeichnung als Datei oder lade sie ins Register hoch, damit andere sie nutzen können.</value></data>
+  <data name="NoLocalities" xml:space="preserve"><value>Noch keine Räume. Hole die Treffpunkte im Land aus deinen Einstellungen aus dem Modulregister.</value></data>
+  <data name="ImportLocalities" xml:space="preserve"><value>Die Dateien enthalten außerdem {0} Räume. Sie werden hinzugefügt; ein Raum, der in deinem Katalog schon gezeichnet ist, behält seine Zeichnung, außer die importierte ist neuer.</value></data>
+  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Die Zeichnung wird für den Raum {0} in deinem Katalog erstellt: Name, Adresse und Verweis ins Modulregister bleiben erhalten.</value></data>
+  <data name="LocalityUploadNotAllowed" xml:space="preserve"><value>Das Modulregister hat das Hochladen nicht erlaubt ({0}). Prüfe deinen API-Schlüssel; du musst dort den Raum bearbeiten dürfen.</value></data>
+  <data name="LocalityUploadConflict" xml:space="preserve"><value>Das Modulregister hat eine neuere Zeichnung dieses Raums, vielleicht von jemand anderem gespeichert ({0}). Hole sie zuerst auf der Seite Katalog aus dem Modulregister und vergleiche.</value></data>
+  <data name="ApiKeyNeeded" xml:space="preserve"><value>Braucht deinen API-Schlüssel für das Modulregister, eingetragen in den Einstellungen.</value></data>
+  <data name="HowToGetApiKey" xml:space="preserve"><value>So bekommst du einen API-Schlüssel</value></data>
+  <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Das Modulregister hat deinen API-Schlüssel nicht akzeptiert ({0}). Prüfe ihn in den Einstellungen: Kopiere ihn erneut aus deinen Benutzereinstellungen im Modulregister.</value></data>
+  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Trage zuerst deinen API-Schlüssel für das Modulregister in den Einstellungen ein.</value></data>
+  <data name="ImportedFromRegistry" xml:space="preserve"><value>Aus dem Modulregister importiert: {0} Normen, {1} Endprofile und {2} Räume.</value></data>
 </root>

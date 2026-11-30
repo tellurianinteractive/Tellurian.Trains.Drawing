@@ -2,10 +2,23 @@
 
 ## Version 0.13.0
 Ej utgiven än.
+- Sidan *Katalog* har flikar för *Standarder* (var och en med sina tillägg under sig), *Ändprofiler* (med undantag) och *Lokaler*, och listar allt efter skala (den största först), sedan standard, sedan ändprofil eller lokal, liksom listorna att välja i på andra ställen.
+- *Hämta från Modulregistret* importerar direkt, utan förhandsvisning att välja i: registret är sanningen, och fel rättas där.
+- *Lagring i den här webbläsaren* finns nu på välkomstsidan i stället för i *Inställningar*, eftersom den gäller alla dina data i webbläsaren: utkast, senaste filer, katalog och inställningar.
+- *Hämta från Modulregistret* och *Ladda upp till Modulregistret* kräver din API-nyckel till Modulregistret i *Inställningar*, och är inaktiva utan den. Hjälpen för *Inställningar* berättar hur du får en nyckel: en landsadministratör för registret ger ditt konto API-åtkomst, och nyckeln visas i dina användarinställningar där.
+- Katalogen har *Lokaler*: *Hämta från Modulregistret* tar också in möteslokalerna i landet i *Inställningar*, med deras lokalritningar. *Skapa ritning* ritar en lokal som saknar ritning, med dess namn, adress och referens i registret.
+- En lokalritning kan sparas i din katalog med *Spara i min katalog*, och en ritning av en av registrets lokaler laddas upp med *Ladda upp till Modulregistret*, om registret tillåter dig att redigera lokalen.
+- Ett skruvhål i en ändprofil är för en *skarvbult* eller en *styrpinne*, och kan markeras som *valfritt* när standarden rekommenderar men inte kräver det. Hål för styrpinnar fylls med grått och valfria hål ritas prickade. Styrpinnar i tidigare filer öppnas som hål för styrpinnar.
+- En banritning räknar bara obligatoriska hål för skarvbultar när den kontrollerar om två ändar kan skruvas ihop, och nu räcker det att två hål stämmer (tidigare tre).
 - En hall heter nu *lokalritning* och en hallplan *banritning*, med samma ord som i de andra Tellurian Trains-apparna.
 - Lokalritningar sparas som *.locality.json* och banritningar som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (till och med version 0.12) öppnas fortfarande och sparas under det nya namnet.
 - Varje fil som Modulritaren sparar innehåller versionen av Modulritaren som sparade den.
 - Den gemensamma modellen, filformatet och ritningsvyerna kommer nu från paketen Tellurian.Trains.Models, gemensamma med de andra Tellurian Trains-apparna. Filer läses och skrivs som förut.
+- En ändprofil eller lokalritning som sparas med *Spara som…* med en ny beteckning eller ett nytt namn blir en ny ändprofil eller lokalritning med ett eget id, och båda visas bland de senaste filerna. Originalfilen lämnas orörd, och Modulregistret får den nya som en ny ändprofil eller lokalritning. Moduler behåller sitt id.
+- En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. Klicka i modulredigeraren på en ändplatta och välj dess ändprofil i panelen *Ändar*, och placera den längs plattan på millimetern med *Mittlinje från vänster hörn*. En ändprofil får vara smalare eller bredare än sin platta: den del som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop i en banritning.
+- En annan ändprofil i en ände behåller ändplattans bredd; tidigare fick modulen den nya ändprofilens bredd.
+- Ett spår i en ändprofil är *Tvåräls*, *Treräls* eller *Två- och treräls*: ett trerälsspår som även tvårälsmateriel kan köra på. En banritning är tvåräls om den inte säger treräls, och en tvårälsbana tar två- och trerälsmoduler bara om den tillåter dem. Skarvar kontrolleras mot banans rälssystem i båda ändarna, och moduler som inte passar banans rälssystem rapporteras.
+- Menyraden stannar överst i fönstret när du rullar en lång sida.
 
 ## Version 0.12.0
 Utgiven 2026-11-28

@@ -9,7 +9,7 @@ Draw the end profile as seen from outside the module, with rail top at height 0 
 - **Select**: click to select, drag to move. Shift keeps the move straight, Alt turns snapping off.
 - **Upper edge**: click the points of the upper edge from left to right. Enter finishes, Backspace removes the last point and Escape cancels. With **Arcs** ticked, the next parts are arcs that continue smoothly from the part before. The new upper edge replaces the old one.
 - **Track**: click where a track goes; its rail top is always at the rail-top line.
-- **Screw hole**: click where a screw hole goes; it snaps to edges, other holes and the grid.
+- **Screw hole**: click where a screw hole goes; it snaps to edges, other holes and the grid. A new hole is for a joint bolt. When it is selected, choose under **Used for** whether it is for a joint bolt or a guide pin, and tick **Optional** for a hole the standard recommends but doesn't require. Guide pin holes are filled grey and optional holes are drawn dotted. Only mandatory joint bolt holes count when a layout drawing checks whether two ends can be bolted together: at least two of them must line up.
 
 The line at the bottom of the pane tells what the chosen tool does.
 

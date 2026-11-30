@@ -3,6 +3,7 @@ using Tellurian.Trains.Drawing.App.Documents;
 using Tellurian.Trains.Drawing.App.Files;
 using Tellurian.Trains.Drawing.App.Storage;
 using Tellurian.Trains.Drawing.App.Tests.Fakes;
+using Tellurian.Trains.Drawing.Model.AutoDraw;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Documents;
 
@@ -201,6 +202,114 @@ public sealed class DrawingDocumentsTests
         Assert.AreEqual("copy.tdhall", saved?.FileName);
         Assert.AreEqual("new-handle", saved?.HandleId);
         Assert.AreEqual("copy.tdhall", _workbench.Recent.Single().FileName);
+    }
+
+    [TestMethod]
+    public async Task AnEndProfileSavedAsWithANewDesignationBecomesANewEndProfile()
+    {
+        var json = TestDrawings.EndProfile();
+        var files = new FakeFileService { FilesToOpen = [new("original.endprofile.json", json, "h1")], SaveAsName = "renamed.endprofile.json" };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        await documents.UpdateAsync(draft, DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(json).With(p => p.Designation = "Renamed")));
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: true);
+
+        Assert.IsNotNull(saved);
+        Assert.AreNotEqual(draft.Id, saved.Id);
+        var written = DrawingFileSerializer.DeserializeEndProfile(files.Saves.Single().Text);
+        Assert.AreEqual((saved.Id, "Renamed"), (written.Id, written.Designation));
+        Assert.IsNull(written.ExternalReferences);
+        Assert.AreEqual(("Renamed.endprofile.json", null), (files.Saves[0].SuggestedName, files.Saves[0].HandleId), "The new end profile is not offered to replace the original's file.");
+        Assert.IsFalse(_workbench.Drafts.ContainsKey(draft.Id), "The original's draft is removed; its file is unchanged.");
+        Assert.IsFalse(_workbench.Drafts[saved.Id].HasUnsavedChanges);
+        CollectionAssert.AreEquivalent(new[] { draft.Id, saved.Id }, _workbench.Recent.Select(f => f.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task ALocalityDrawingSavedAsWithANewNameBecomesANewLocalityDrawing()
+    {
+        var (id, json) = TestDrawings.LocalityDrawing();
+        var registered = DrawingFileSerializer.Serialize(TestDrawings.ReadLocalityDrawing(json).With(l =>
+        {
+            l.Revision = 4;
+            l.ExternalReferences = new(StringComparer.Ordinal) { ["moduleRegistry"] = System.Text.Json.JsonDocument.Parse("7").RootElement.Clone() };
+        }));
+        var files = new FakeFileService { FilesToOpen = [new("club.locality.json", registered, "h1")], SaveAsName = "other.locality.json" };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        await documents.UpdateAsync(draft, DrawingFileSerializer.Serialize(TestDrawings.ReadLocalityDrawing(registered).With(l => l.Name = "Other hall")));
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: true);
+
+        Assert.IsNotNull(saved);
+        Assert.AreNotEqual(id, saved.Id);
+        var written = TestDrawings.ReadLocalityDrawing(files.Saves.Single().Text);
+        Assert.AreEqual((saved.Id, "Other hall", 0), (written.Id, written.Name, written.Revision));
+        Assert.IsNull(written.ExternalReferences);
+        Assert.AreEqual("Other hall.locality.json", files.Saves[0].SuggestedName);
+        Assert.IsFalse(_workbench.Drafts.ContainsKey(id));
+        CollectionAssert.AreEquivalent(new[] { id, saved.Id }, _workbench.Recent.Select(f => f.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task AModuleSavedAsWithANewNameKeepsItsId()
+    {
+        var catalogue = SampleCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = 1000, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
+        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile));
+        var files = new FakeFileService { FilesToOpen = [new("tellby.module.json", json, "h1")], SaveAsName = "other.module.json" };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        await documents.UpdateAsync(draft, DrawingFileSerializer.Serialize(ModuleFileContent.Create(module.With(m => m.Name = "Other"), catalogue.FindEndProfile)));
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: true);
+
+        Assert.AreEqual(draft.Id, saved?.Id);
+    }
+
+    [TestMethod]
+    public async Task AnEndProfileSavedAsWithTheSameDesignationKeepsItsId()
+    {
+        var files = new FakeFileService { FilesToOpen = [new("original.endprofile.json", TestDrawings.EndProfile(), "h1")], SaveAsName = "copy.endprofile.json" };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: true);
+
+        Assert.AreEqual(draft.Id, saved?.Id);
+        Assert.AreEqual("copy.endprofile.json", _workbench.Recent.Single().FileName);
+    }
+
+    [TestMethod]
+    public async Task ARenamedEndProfileSavedInPlaceKeepsItsId()
+    {
+        var json = TestDrawings.EndProfile();
+        var files = new FakeFileService { FilesToOpen = [new("original.endprofile.json", json, "h1")] };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        await documents.UpdateAsync(draft, DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(json).With(p => p.Designation = "Renamed")));
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: false);
+
+        Assert.AreEqual((draft.Id, "Renamed"), (saved?.Id, saved?.SavedName));
+        Assert.AreEqual("Renamed", _workbench.Recent.Single().Name);
+    }
+
+    [TestMethod]
+    public async Task ADraftStoredWithoutItsSavedNameIsComparedWithTheRecentFile()
+    {
+        var json = TestDrawings.EndProfile();
+        var files = new FakeFileService { FilesToOpen = [new("original.endprofile.json", json, "h1")], SaveAsName = "renamed.endprofile.json" };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        var changed = await documents.UpdateAsync(draft, DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(json).With(p => p.Designation = "Renamed")));
+        await _workbench.SaveDraftAsync(changed with { SavedName = null });
+
+        var saved = await documents.SaveAsync(draft.Id, saveAs: true);
+
+        Assert.AreNotEqual(draft.Id, saved?.Id);
     }
 
     [TestMethod]

@@ -51,7 +51,16 @@ internal sealed class AppTestContext : BunitContext
 
     /// <summary>Chooses the country with the two-letter <paramref name="code"/> in the settings, e.g. SE for the MMM standards.</summary>
     public void UseCountry(string code) =>
-        Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == code).Id }).Wait();
+        UseSettings(s => s with { CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == code).Id });
+
+    /// <summary>A Module Registry API key in the settings, which fetching from and uploading to the Registry need.</summary>
+    public void UseApiKey(string apiKey = "secret-key") => UseSettings(s => s with { ApiKey = apiKey });
+
+    private void UseSettings(Func<global::Tellurian.Trains.Drawing.App.Settings.UserSettings, global::Tellurian.Trains.Drawing.App.Settings.UserSettings> change)
+    {
+        var settings = Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>();
+        settings.SaveAsync(change(settings.GetAsync().Result)).Wait();
+    }
 
     public InMemoryWorkbench Workbench { get; } = new();
     public FakeFileService Files { get; }

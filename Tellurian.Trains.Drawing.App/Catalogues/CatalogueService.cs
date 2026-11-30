@@ -6,7 +6,7 @@ using Tellurian.Trains.Drawing.App.Storage;
 namespace Tellurian.Trains.Drawing.App.Catalogues;
 
 /// <summary>
-/// The user's catalogue (CA-2): the standards, add-ons, end profiles and overrides the user has imported or made. The
+/// The user's catalogue (CA-2): the standards, add-ons, end profiles, overrides and localities the user has imported or made. The
 /// app has no catalogue of its own (survey step 7); a new user imports a catalogue file (CA-3), and later one from the
 /// Module Registry (CA-5). It is kept in the workbench as a catalogue file, and can be exported.
 /// </summary>
@@ -82,11 +82,26 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
     /// Fetches the Module Registry's catalogue for the scale (AP-9) and country (CA-6) in the settings and compares it
     /// with the catalogue, as an imported catalogue file (CA-3, CA-5).
     /// </summary>
-    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
+    /// <exception cref="ModuleRegistryException">There is no API key in the settings, or the Registry couldn't be reached or didn't accept the key.</exception>
     public async Task<CatalogueImportPreview> FetchFromModuleRegistryAsync(CancellationToken cancellationToken = default)
     {
-        var json = await registry.FetchAsync(await settings.ScaleAsync(cancellationToken), await settings.CountryCodeAsync(cancellationToken), cancellationToken);
+        var apiKey = await settings.ApiKeyAsync(cancellationToken) ?? throw new ModuleRegistryException(ModuleRegistryFailure.NoApiKey, "No API key.");
+        var json = await registry.FetchAsync(await settings.ScaleAsync(cancellationToken), await settings.CountryCodeAsync(cancellationToken), apiKey, cancellationToken);
         return await PreviewAsync(DrawingImport.FromFiles([ImportSource.FromText(ModuleRegistryClient.SourceName, json)], EndProfileImport.Kinds), cancellationToken);
+    }
+
+    /// <summary>
+    /// Fetches the Module Registry's catalogue (<see cref="FetchFromModuleRegistryAsync"/>) and takes all of it in at once,
+    /// without a preview to choose from (decided 2026-11-30): the Registry is the truth, and what is wrong there is
+    /// corrected there. Drawings the Registry lacks, or has older revisions of, are kept as when importing a file.
+    /// </summary>
+    /// <returns>What was fetched, and the problems if the answer couldn't be read.</returns>
+    /// <exception cref="ModuleRegistryException">There is no API key in the settings, or the Registry couldn't be reached or didn't accept the key.</exception>
+    public async Task<ModuleRegistryImport> ImportFromModuleRegistryAsync(CancellationToken cancellationToken = default)
+    {
+        var fetched = await FetchFromModuleRegistryAsync(cancellationToken);
+        await ApplyImportAsync(fetched.Items, fetched.Entries, cancellationToken);
+        return new(fetched.Entries.Standards.Count, fetched.Items.Count, fetched.Entries.Localities.Count, fetched.Problems);
     }
 
     private async Task<CatalogueImportPreview> PreviewAsync(DrawingImportResult result, CancellationToken cancellationToken)
@@ -147,15 +162,15 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
     /// </summary>
     /// <returns>How it went, and the uploaded drawing with its revision when it was saved.</returns>
     /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
-    public async Task<(EndProfileUploadResult Result, EndProfile? Uploaded)> UploadToModuleRegistryAsync(EndProfile profile, CancellationToken cancellationToken = default)
+    public async Task<(DrawingUploadResult Result, EndProfile? Uploaded)> UploadToModuleRegistryAsync(EndProfile profile, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(profile);
-        if (ModuleRegistryId(profile) is not int registryId) return (new(EndProfileUploadStatus.NotInRegistry), null);
-        if ((await settings.GetAsync(cancellationToken)).ApiKey is not { Length: > 0 } apiKey) return (new(EndProfileUploadStatus.NoApiKey), null);
+        if (ModuleRegistryId(profile) is not int registryId) return (new(DrawingUploadStatus.NotInRegistry), null);
+        if (await settings.ApiKeyAsync(cancellationToken) is not { } apiKey) return (new(DrawingUploadStatus.NoApiKey), null);
         var known = (await GetUserAsync(cancellationToken)).FindEndProfile(profile.Id)?.Revision ?? 0;
         var uploaded = profile.With(p => p.Revision = Math.Max(profile.Revision, known) + 1);
         var result = await registry.UploadEndProfileDrawingAsync(registryId, ModuleDrawFiles.Serialize(uploaded), apiKey, cancellationToken);
-        if (result.Status != EndProfileUploadStatus.Saved) return (result, null);
+        if (result.Status != DrawingUploadStatus.Saved) return (result, null);
         await SaveEndProfileAsync(uploaded, cancellationToken);
         return (result, uploaded);
     }
@@ -169,6 +184,42 @@ public sealed class CatalogueService(IWorkbench workbench, IFileService files, S
     {
         var user = await GetUserAsync(cancellationToken);
         await SaveUserAsync(user with { EndProfiles = [.. user.EndProfiles.Where(p => p.Id != id)] }, cancellationToken);
+    }
+
+    /// <summary>The Registry's id of a locality or its drawing, from its external references; null when it isn't the Registry's.</summary>
+    public static int? ModuleRegistryId(IReadOnlyDictionary<string, System.Text.Json.JsonElement>? externalReferences) =>
+        Tellurian.Trains.Models.Layouts.ExternalReferences.ModuleRegistryId(externalReferences, Tellurian.Trains.Models.Layouts.ExternalReferences.LocalityId);
+
+    /// <summary>
+    /// Saves a locality drawing in the user's catalogue (CA-7) as the drawing of the locality with its id, or as a new
+    /// locality when the catalogue has none with that id.
+    /// </summary>
+    public async Task SaveLocalityDrawingAsync(LocalityDrawing drawing, CancellationToken cancellationToken = default) =>
+        await SaveUserAsync((await GetUserAsync(cancellationToken)).With(drawing), cancellationToken);
+
+    /// <summary>Removes a locality, with its drawing, from the user's catalogue.</summary>
+    public async Task DeleteLocalityAsync(Guid id, CancellationToken cancellationToken = default) =>
+        await SaveUserAsync((await GetUserAsync(cancellationToken)).WithoutLocality(id), cancellationToken);
+
+    /// <summary>
+    /// Saves the locality drawing <paramref name="drawing"/> in the Module Registry as a new revision (EX-11), with the
+    /// API key in the settings: its revision is one higher than that of the drawing and of the catalogue's copy. When the
+    /// Registry has saved it, the catalogue gets it too.
+    /// </summary>
+    /// <returns>How it went, and the uploaded drawing with its revision when it was saved.</returns>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
+    public async Task<(DrawingUploadResult Result, LocalityDrawing? Uploaded)> UploadToModuleRegistryAsync(LocalityDrawing drawing, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        var locality = (await GetUserAsync(cancellationToken)).FindLocality(drawing.Id);
+        if ((ModuleRegistryId(drawing.ExternalReferences) ?? ModuleRegistryId(locality?.ExternalReferences)) is not int registryId) return (new(DrawingUploadStatus.NotInRegistry), null);
+        if (await settings.ApiKeyAsync(cancellationToken) is not { } apiKey) return (new(DrawingUploadStatus.NoApiKey), null);
+        var uploaded = drawing.Copy();
+        uploaded.Revision = Math.Max(drawing.Revision, locality?.Drawing?.Revision ?? 0) + 1;
+        var result = await registry.UploadLocalityDrawingAsync(registryId, ModuleDrawFiles.Serialize(uploaded), apiKey, cancellationToken);
+        if (result.Status != DrawingUploadStatus.Saved) return (result, null);
+        await SaveLocalityDrawingAsync(uploaded, cancellationToken);
+        return (result, uploaded);
     }
 
     /// <summary>Saves a standard in the user's catalogue, replacing one with the same id; returns the problems if it isn't valid.</summary>

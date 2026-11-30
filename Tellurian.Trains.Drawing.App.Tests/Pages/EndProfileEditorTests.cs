@@ -110,6 +110,27 @@ public sealed class EndProfileEditorTests
     }
 
     [TestMethod]
+    public void AScrewHoleCanBeMadeAnOptionalGuidePinHole()
+    {
+        using var context = new AppTestContext();
+        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("HOLES");
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
+        // The editor reopens with its stored selection (AP-7); a click on the canvas would need JS.
+        var state = new EditorState(0, 0, 1, ["ScrewHole:0"]);
+        context.Workbench.SetValueAsync(EditorState.StorageKey(draft.Id.ToString()), System.Text.Json.JsonSerializer.Serialize(state, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))).Wait();
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.WaitForElement("#screw-hole-kind").Change(nameof(ScrewHoleKind.GuidePin));
+        page.Find("#screw-hole-optional").Change(true);
+
+        var hole = page.FindComponent<EndProfileEditor>().Instance.Current!.ScrewHoles[0];
+        Assert.AreEqual((ScrewHoleKind.GuidePin, true), (hole.Kind, hole.IsOptional));
+        Assert.AreEqual("ep-screw-hole guide-pin optional selected", page.Find("circle.guide-pin").GetAttribute("class"));
+        page.Find("#undo").Click();
+        Assert.IsFalse(page.FindComponent<EndProfileEditor>().Instance.Current!.ScrewHoles[0].IsOptional);
+    }
+
+    [TestMethod]
     public async Task SaveToCatalogueStoresTheProfile()
     {
         using var context = new AppTestContext();

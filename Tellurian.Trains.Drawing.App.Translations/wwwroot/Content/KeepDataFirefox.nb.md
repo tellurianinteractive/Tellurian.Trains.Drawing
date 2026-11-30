@@ -1,6 +1,6 @@
 # Behold dataene dine i Firefox
 
-Firefox beholder innstillingene og utkastene dine, med mindre personverninnstillingene sletter dem når det avsluttes. Hvis de forsvinner:
+Firefox beholder utkastene, katalogen og innstillingene dine, med mindre personverninnstillingene sletter dem når det avsluttes. Hvis de forsvinner:
 
 1. Åpne **Innstillinger** i ☰-menyen og velg **Personvern og sikkerhet**.
 2. Under **Infokapsler og nettstedsdata** klikker du på **Behandle unntak…**, limer inn adressen til dette nettstedet, klikker på **Tillat** (ikke *Tillat for økten*) og deretter på **Lagre endringer**.

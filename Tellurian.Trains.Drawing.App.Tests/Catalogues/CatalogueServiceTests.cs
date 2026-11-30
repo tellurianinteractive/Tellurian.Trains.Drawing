@@ -198,12 +198,13 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task TheModuleRegistrysCatalogueIsFetchedForTheScaleAndCountryInTheSettings()
     {
-        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { Scale = "H0", CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == "SE").Id });
+        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { Scale = "H0", CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == "SE").Id, ApiKey = "secret-key" });
         _registry.Json = SampleCatalogue.Json;
 
         var preview = await Service().FetchFromModuleRegistryAsync();
 
         Assert.AreEqual(new Uri(ModuleRegistryClient.CatalogueUrl + "?scale=H0&country=SE"), _registry.Requested.Single());
+        Assert.AreEqual("secret-key", _registry.Requests.Single().ApiKey, "The catalogue is fetched with the API key.");
         Assert.IsTrue(preview.HasEntries);
         Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, preview.Items);
         Assert.IsEmpty(preview.Problems);
@@ -212,6 +213,7 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task WithoutScaleAndCountryTheWholeCatalogueIsFetched()
     {
+        await WithApiKeyAsync();
         _registry.Json = SampleCatalogue.Json;
 
         await Service().FetchFromModuleRegistryAsync();
@@ -223,6 +225,7 @@ public sealed class CatalogueServiceTests
     [DataRow(false), DataRow(true)]
     public async Task ARegistryThatCantBeReachedIsReported(bool unreachable)
     {
+        await WithApiKeyAsync();
         _registry.Unreachable = unreachable;
         _registry.Status = System.Net.HttpStatusCode.ServiceUnavailable;
 
@@ -233,6 +236,7 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task AnAnswerTheBrowserBlocksIsToldFromAnUnreachableRegistry()
     {
+        await WithApiKeyAsync();
         _registry.Blocked = true;
 
         var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
@@ -246,9 +250,30 @@ public sealed class CatalogueServiceTests
         _registry.Unreachable = true;
         var client = new ModuleRegistryClient(new HttpClient(_registry), () => Task.FromResult(false));
 
-        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => client.FetchAsync(null, null));
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => client.FetchAsync(null, null, "secret-key"));
         Assert.AreEqual(ModuleRegistryFailure.Offline, ex.Failure);
         Assert.HasCount(1, _registry.Requests);
+    }
+
+    [TestMethod]
+    public async Task WithoutAnApiKeyTheCatalogueIsNotFetched()
+    {
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
+
+        Assert.AreEqual(ModuleRegistryFailure.NoApiKey, ex.Failure);
+        Assert.IsEmpty(_registry.Requests);
+    }
+
+    [TestMethod]
+    [DataRow(System.Net.HttpStatusCode.Unauthorized), DataRow(System.Net.HttpStatusCode.Forbidden)]
+    public async Task AnApiKeyTheRegistryDoesntAcceptIsReported(System.Net.HttpStatusCode answer)
+    {
+        await WithApiKeyAsync();
+        _registry.Status = answer;
+
+        var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
+
+        Assert.AreEqual(ModuleRegistryFailure.NotAllowed, ex.Failure);
     }
 
     /// <summary>A drawn profile that is the Registry's end profile 42, in the user's catalogue at <paramref name="revision"/>.</summary>
@@ -275,7 +300,7 @@ public sealed class CatalogueServiceTests
 
         var (result, uploaded) = await Service().UploadToModuleRegistryAsync(profile);
 
-        Assert.AreEqual(EndProfileUploadStatus.Saved, result.Status);
+        Assert.AreEqual(DrawingUploadStatus.Saved, result.Status);
         var request = _registry.Requests.Single();
         Assert.AreEqual((HttpMethod.Post, ModuleRegistryClient.EndProfileDrawingAddress(42), "secret-key"), (request.Method, request.Address, request.ApiKey));
         Assert.AreEqual(4, DrawingFileSerializer.DeserializeEndProfile(request.Body!).Revision);
@@ -301,7 +326,7 @@ public sealed class CatalogueServiceTests
 
         var (result, uploaded) = await Service().UploadToModuleRegistryAsync(profile);
 
-        Assert.AreEqual(EndProfileUploadStatus.NoApiKey, result.Status);
+        Assert.AreEqual(DrawingUploadStatus.NoApiKey, result.Status);
         Assert.IsNull(uploaded);
         Assert.IsEmpty(_registry.Requests);
     }
@@ -313,16 +338,16 @@ public sealed class CatalogueServiceTests
 
         var (result, _) = await Service().UploadToModuleRegistryAsync(NewProfile());
 
-        Assert.AreEqual(EndProfileUploadStatus.NotInRegistry, result.Status);
+        Assert.AreEqual(DrawingUploadStatus.NotInRegistry, result.Status);
         Assert.IsEmpty(_registry.Requests);
     }
 
     [TestMethod]
-    [DataRow(System.Net.HttpStatusCode.Conflict, EndProfileUploadStatus.Conflict)]
-    [DataRow(System.Net.HttpStatusCode.Forbidden, EndProfileUploadStatus.NotAllowed)]
-    [DataRow(System.Net.HttpStatusCode.Unauthorized, EndProfileUploadStatus.NotAllowed)]
-    [DataRow(System.Net.HttpStatusCode.BadRequest, EndProfileUploadStatus.Refused)]
-    public async Task ARefusedUploadTellsWhyAndLeavesTheCatalogue(System.Net.HttpStatusCode answer, EndProfileUploadStatus expected)
+    [DataRow(System.Net.HttpStatusCode.Conflict, DrawingUploadStatus.Conflict)]
+    [DataRow(System.Net.HttpStatusCode.Forbidden, DrawingUploadStatus.NotAllowed)]
+    [DataRow(System.Net.HttpStatusCode.Unauthorized, DrawingUploadStatus.NotAllowed)]
+    [DataRow(System.Net.HttpStatusCode.BadRequest, DrawingUploadStatus.Refused)]
+    public async Task ARefusedUploadTellsWhyAndLeavesTheCatalogue(System.Net.HttpStatusCode answer, DrawingUploadStatus expected)
     {
         var profile = await RegistryProfileAsync(revision: 3);
         await WithApiKeyAsync();
@@ -335,5 +360,88 @@ public sealed class CatalogueServiceTests
         Assert.AreEqual("The drawing is older than the stored one.", result.Message);
         Assert.IsNull(uploaded);
         Assert.AreEqual(3, (await Service().GetUserAsync()).FindEndProfile(profile.Id)!.Revision);
+    }
+
+    private static readonly Guid VenueId = new("3f0f4d0e-6a52-4f55-b2a6-2a9d1c1e0a77");
+
+    /// <summary>A meeting venue of the Registry, as fetched, without a drawing or with one at <paramref name="revision"/>.</summary>
+    private async Task<CatalogueLocality> RegistryVenueAsync(int? revision = null)
+    {
+        var venue = new CatalogueLocality
+        {
+            Id = VenueId,
+            Name = "Folkets hus",
+            Address = "Storgatan 1, 331 30 Värnamo",
+            Country = "SE",
+            ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.LocalityId, 17),
+        };
+        if (revision is int r) venue = venue.WithDrawing(venue.NewDrawing(20000, 12000).With(d => d.Revision = r));
+        await Service().SaveUserAsync(Catalogue.Empty with { Localities = [venue] });
+        return venue;
+    }
+
+    [TestMethod]
+    public async Task ADrawingOfAVenueIsSavedAsTheVenuesDrawing()
+    {
+        var venue = await RegistryVenueAsync();
+
+        await Service().SaveLocalityDrawingAsync(venue.NewDrawing(30000, 15000));
+
+        var saved = (await Service().GetUserAsync()).Localities.Single();
+        Assert.AreEqual("Storgatan 1, 331 30 Värnamo", saved.Address);
+        Assert.AreEqual(30000.0 * 15000, saved.Drawing!.FloorArea, TestTolerance.Precision);
+    }
+
+    [TestMethod]
+    public async Task ADrawingOfAVenueIsUploadedToTheRegistryAsANewRevision()
+    {
+        var venue = await RegistryVenueAsync(revision: 2);
+        await WithApiKeyAsync();
+        _registry.Json = """{"localityId":17}""";
+
+        var (result, uploaded) = await Service().UploadToModuleRegistryAsync(venue.Drawing!);
+
+        Assert.AreEqual(DrawingUploadStatus.Saved, result.Status);
+        var request = _registry.Requests.Single();
+        Assert.AreEqual((HttpMethod.Post, ModuleRegistryClient.LocalityDrawingAddress(17), "secret-key"), (request.Method, request.Address, request.ApiKey));
+        Assert.AreEqual(3, DrawingFileSerializer.DeserializeLocalityDrawing(request.Body!).Revision);
+        Assert.AreEqual(3, uploaded!.Revision);
+        Assert.AreEqual(3, (await Service().GetUserAsync()).FindLocality(VenueId)!.Drawing!.Revision);
+    }
+
+    [TestMethod]
+    public async Task ALocalityDrawingThatIsntTheRegistrysIsNotSent()
+    {
+        await WithApiKeyAsync();
+
+        var (result, _) = await Service().UploadToModuleRegistryAsync(LocalityDrawing.Rectangle("Club room", 8000, 5000));
+
+        Assert.AreEqual(DrawingUploadStatus.NotInRegistry, result.Status);
+        Assert.IsEmpty(_registry.Requests);
+    }
+
+    [TestMethod]
+    public async Task ARefusedLocalityDrawingLeavesTheCatalogue()
+    {
+        var venue = await RegistryVenueAsync(revision: 2);
+        await WithApiKeyAsync();
+        _registry.Status = System.Net.HttpStatusCode.Conflict;
+        _registry.Json = """{"title":"The locality drawing is older.","status":409}""";
+
+        var (result, uploaded) = await Service().UploadToModuleRegistryAsync(venue.Drawing!);
+
+        Assert.AreEqual(DrawingUploadStatus.Conflict, result.Status);
+        Assert.IsNull(uploaded);
+        Assert.AreEqual(2, (await Service().GetUserAsync()).FindLocality(VenueId)!.Drawing!.Revision);
+    }
+
+    [TestMethod]
+    public async Task AVenueIsDeleted()
+    {
+        await RegistryVenueAsync();
+
+        await Service().DeleteLocalityAsync(VenueId);
+
+        Assert.IsEmpty((await Service().GetUserAsync()).Localities);
     }
 }

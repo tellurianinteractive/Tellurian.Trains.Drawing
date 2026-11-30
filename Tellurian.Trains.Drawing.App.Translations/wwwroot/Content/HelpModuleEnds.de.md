@@ -2,9 +2,17 @@
 
 Der Bereich *Enden* zeigt die Enden des Moduls und ihre Endprofile.
 
-- **Ende A**, **Ende B**: Wähle ein anderes Endprofil im Maßstab des Moduls, auch einer anderen Norm, z. B. FREMO an einem Ende und MMM am anderen. Das Modul wird mit dem neuen Endprofil neu gezeichnet und bekommt die Breite, die es ergibt.
+- **Ende A**, **Ende B**: Wähle ein anderes Endprofil im Maßstab des Moduls, auch einer anderen Norm, z. B. FREMO an einem Ende und MMM am anderen. Das Modul wird mit dem neuen Endprofil neu gezeichnet; das Kopfstück behält seine Breite.
 - **Wenden** dreht das Kopfstück mit der anderen Seite nach außen, sodass die hohe Seite eines asymmetrischen Endprofils auf der anderen Seite des Gleises liegt. Nur asymmetrische Endprofile lassen sich wenden.
 - **Endewender**: angehakt, wenn das asymmetrische Endprofil an den beiden Enden auf verschiedenen Seiten des Gleises liegt. Es folgt, wenn du ein Ende wendest; Anhaken wendet Ende B.
+
+## Kopfstücke ohne Endprofile
+
+Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Jedes Kopfstück steht dann hier als **Kopfstück 1**, **Kopfstück 2**.
+
+- Klicke in der Zeichnung auf ein Kopfstück, um es auszuwählen, und wähle hier sein Endprofil. Wähle *Kein Endprofil*, um es wieder zu entfernen.
+- **Mittellinie ab linker Ecke** setzt das Endprofil millimetergenau auf das Kopfstück: wo seine Mittellinie liegt, gemessen von der linken Ecke des Kopfstücks, von außerhalb des Moduls gesehen. Ein neues Endprofil wird in die Mitte des Kopfstücks gesetzt.
+- Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein. Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden. Ein Gleis außerhalb des Kopfstücks wird gemeldet.
 
 ## Segmentstöße
 

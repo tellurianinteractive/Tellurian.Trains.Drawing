@@ -12,8 +12,12 @@ and **layouts** for module meetings, such as those of FREMO and MMM.
   joints, clearances, walking paths and operator spaces.
 
 The app runs entirely in the browser and works offline. Your drawings stay on your device;
-you share them as files. Module files will also be accepted by the
-[Module Registry](https://moduleregistry.azurewebsites.net/).
+you share them as files, in any way you like.
+
+The [Module Registry](https://moduleregistry.azurewebsites.net/) is optional. It makes cooperation easier, as a common
+place to share standards, end profiles, modules and localities with their drawings, but everything works without it:
+every kind of drawing can be saved, shared and reused as files. All data and drawing formats are openly specified:
+see the JSON Schemas and examples in [schemas/](schemas/).
 
 #### Status
 Under development. The latest release runs at https://victorious-ocean-0a8bfd603.4.azurestaticapps.net. See the [specification](docs/Specification.md) and the

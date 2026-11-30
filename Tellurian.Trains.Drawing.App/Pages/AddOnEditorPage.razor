@@ -18,7 +18,7 @@
         <label>
             <span>@T["Field_BaseStandardId"]</span>
             <select id="baseStandard" @bind="baseStandardId">
-                @foreach (var standard in catalogue.Standards.OrderBy(s => s.ShortName))
+                @foreach (var standard in catalogue.Standards.InCatalogueOrder())
                 {
                     <option value="@standard.Id">@standard.ShortName</option>
                 }
@@ -32,7 +32,7 @@
 
         <div class="toolbar">
             <BusyButton Busy="busy" Key="save" Type="submit" Class="primary">@T["Save"]</BusyButton>
-            <a class="button" href="catalogue">@T["Cancel"]</a>
+            <a class="button" href="@CataloguePage.Url(CataloguePage.CatalogueTab.Standards)">@T["Cancel"]</a>
         </div>
     </form>
 }
@@ -69,7 +69,7 @@
                 return;
             }
             shortName = original?.ShortName ?? string.Empty;
-            baseStandardId = original?.BaseStandardId ?? catalogue.Standards.OrderBy(s => s.ShortName).FirstOrDefault()?.Id ?? Guid.Empty;
+            baseStandardId = original?.BaseStandardId ?? catalogue.Standards.InCatalogueOrder().FirstOrDefault()?.Id ?? Guid.Empty;
             description = original?.Description;
             sourceTitle = original?.Source?.Title;
             sourceUrl = original?.Source?.Url;
@@ -88,7 +88,7 @@
         try
         {
             problems = await Catalogues.SaveAddOnAsync(addOn);
-            if (problems.Count == 0) Navigation.NavigateTo("catalogue");
+            if (problems.Count == 0) Navigation.NavigateTo(CataloguePage.Url(CataloguePage.CatalogueTab.Standards));
         }
         catch (StorageException ex)
         {

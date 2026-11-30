@@ -9,7 +9,7 @@ Tegn endeprofilen sett utenfra modulen, med skinneoverkant i høyde 0 og sporets
 - **Merk**: klikk for å merke, dra for å flytte. Skift holder flyttingen rett, Alt slår av festing.
 - **Overkant**: klikk på overkantens punkter fra venstre mot høyre. Enter avslutter, Backspace fjerner det siste punktet og Escape avbryter. Med **Buer** krysset av blir de neste delene buer som fortsetter jevnt fra delen før. Den nye overkanten erstatter den gamle.
 - **Spor**: klikk der et spor skal sitte; skinnetoppen ligger alltid på skinnetopplinjen.
-- **Skruehull**: klikk der et skruehull skal sitte; det festes til kanter, andre hull og rutenettet.
+- **Skruehull**: klikk der et skruehull skal sitte; det festes til kanter, andre hull og rutenettet. Et nytt hull er for en skjøtebolt. Når hullet er markert, velger du under **Brukes til** om det er for en skjøtebolt eller en styrepinne, og krysser av for **Valgfritt** for et hull som standarden anbefaler, men ikke krever. Hull for styrepinner er fylt med grått, og valgfrie hull tegnes prikket. Bare obligatoriske hull for skjøtebolter teller når en anleggstegning kontrollerer om to ender kan boltes sammen: minst to av dem må passe.
 
 Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 

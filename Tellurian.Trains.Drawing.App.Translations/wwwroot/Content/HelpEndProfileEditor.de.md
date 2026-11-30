@@ -9,7 +9,7 @@ Zeichne das Endprofil von außen auf das Modul gesehen, mit der Schienenoberkant
 - **Auswählen**: Klicken wählt aus, Ziehen verschiebt. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus.
 - **Oberkante**: Klicke die Punkte der Oberkante von links nach rechts an. Eingabe beendet, Rücktaste entfernt den letzten Punkt und Escape bricht ab. Mit **Bögen** angehakt werden die nächsten Teile Bögen, die glatt an den vorigen Teil anschließen. Die neue Oberkante ersetzt die alte.
 - **Gleis**: Klicke dorthin, wo ein Gleis hinkommt; seine Schienenoberkante liegt immer auf der SOK-Linie.
-- **Schraubenloch**: Klicke dorthin, wo ein Schraubenloch hinkommt; es rastet an Kanten, anderen Löchern und dem Raster ein.
+- **Schraubenloch**: Klicke dorthin, wo ein Schraubenloch hinkommt; es rastet an Kanten, anderen Löchern und dem Raster ein. Ein neues Loch ist für eine Verbindungsschraube. Wenn es ausgewählt ist, wählst du unter **Verwendung**, ob es für eine Verbindungsschraube oder einen Passstift ist, und kreuzt **Optional** an für ein Loch, das die Norm empfiehlt, aber nicht verlangt. Passstiftlöcher sind grau gefüllt, optionale Löcher gepunktet. Nur vorgeschriebene Löcher für Verbindungsschrauben zählen, wenn eine Anlagenzeichnung prüft, ob zwei Enden verschraubt werden können: mindestens zwei davon müssen übereinstimmen.
 
 Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 

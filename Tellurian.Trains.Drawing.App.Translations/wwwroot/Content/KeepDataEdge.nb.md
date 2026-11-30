@@ -1,6 +1,6 @@
 # Behold dataene dine i Edge
 
-Edge beholder innstillingene og utkastene dine, med mindre det er satt til å fjerne nettstedsdata når det lukkes. Hvis de forsvinner:
+Edge beholder utkastene, katalogen og innstillingene dine, med mindre det er satt til å fjerne nettstedsdata når det lukkes. Hvis de forsvinner:
 
 1. Åpne **Innstillinger** i …-menyen og velg **Personvern, søk og tjenester**.
 2. Under **Fjern nettleserdata** velger du **Velg hva som skal fjernes hver gang du lukker nettleseren**.

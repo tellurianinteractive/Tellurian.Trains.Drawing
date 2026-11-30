@@ -6,6 +6,6 @@ namespace Tellurian.Trains.Drawing.App.Catalogues;
 /// </summary>
 public sealed record CatalogueImportPreview(IReadOnlyList<EndProfileImportItem> Items, IReadOnlyList<ImportProblem> Problems, int Skipped, Catalogue Entries)
 {
-    /// <summary>Whether the files had scales, standards, add-ons or overrides.</summary>
-    public bool HasEntries => Entries.Scales.Count + Entries.Standards.Count + Entries.AddOns.Count + Entries.Overrides.Count > 0;
+    /// <summary>Whether the files had scales, standards, add-ons, overrides or localities.</summary>
+    public bool HasEntries => Entries.Scales.Count + Entries.Standards.Count + Entries.AddOns.Count + Entries.Overrides.Count + Entries.Localities.Count > 0;
 }

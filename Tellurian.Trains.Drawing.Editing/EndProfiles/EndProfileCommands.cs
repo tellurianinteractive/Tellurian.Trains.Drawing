@@ -7,7 +7,6 @@ namespace Tellurian.Trains.Drawing.Editing.EndProfiles;
 public static class EndProfileCommands
 {
     public const double DefaultScrewHoleDiameter = 8;
-    public const double DefaultDowelDiameter = 6;
 
     /// <summary>
     /// Moves items; tracks move only sideways, keeping their rail top at Y = 0. Moving the outline moves the whole
@@ -16,7 +15,7 @@ public static class EndProfileCommands
     public static IEditCommand<EndProfile> Move(IReadOnlyList<EndProfileItem> ids, Vector offset) =>
         new EditCommand<EndProfile>("Move", profile =>
         {
-            var moved = profile.With(edited => { edited.Tracks = Map(profile.Tracks, EndProfileItemKind.Track, ids, t => t.With(edited => { edited.Offset = t.Offset + offset.X; })); edited.ScrewHoles = Map(profile.ScrewHoles, EndProfileItemKind.ScrewHole, ids, h => h with { Center = h.Center + offset }); edited.Dowels = Map(profile.Dowels, EndProfileItemKind.Dowel, ids, d => d with { Center = d.Center + offset }); edited.GroundLine = ids.Contains(EndProfileItem.GroundLine) ? Moved(profile.GroundLine, offset) : profile.GroundLine; });
+            var moved = profile.With(edited => { edited.Tracks = Map(profile.Tracks, EndProfileItemKind.Track, ids, t => t.With(edited => { edited.Offset = t.Offset + offset.X; })); edited.ScrewHoles = Map(profile.ScrewHoles, EndProfileItemKind.ScrewHole, ids, h => h with { Center = h.Center + offset }); edited.GroundLine = ids.Contains(EndProfileItem.GroundLine) ? Moved(profile.GroundLine, offset) : profile.GroundLine; });
             if (PlateShape.From(profile) is not { } plate)
                 return moved.With(edited => { edited.Outline = ids.Contains(EndProfileItem.Outline) ? Moved(profile.Outline, offset) : profile.Outline; });
             if (ids.Contains(EndProfileItem.Outline)) return plate.Moved(offset) is { } whole ? WithPlate(moved, whole) : moved;
@@ -90,12 +89,9 @@ public static class EndProfileCommands
     public static IEditCommand<EndProfile> SetGroundLine(PathDrawing groundLine) =>
         new EditCommand<EndProfile>("Draw ground line", profile => profile.With(edited => { edited.GroundLine = groundLine; }));
 
-    /// <summary>Adds a screw hole with the diameter of the existing ones, or the default.</summary>
+    /// <summary>Adds a mandatory joint bolt hole with the diameter of the existing ones, or the default.</summary>
     public static IEditCommand<EndProfile> AddScrewHole(Point center) =>
-        new EditCommand<EndProfile>("Add screw hole", profile => profile.With(edited => { edited.ScrewHoles = [.. profile.ScrewHoles, new(center, profile.ScrewHoles.LastOrDefault()?.Diameter ?? DefaultScrewHoleDiameter)]; }));
-
-    public static IEditCommand<EndProfile> AddDowel(Point center) =>
-        new EditCommand<EndProfile>("Add dowel", profile => profile.With(edited => { edited.Dowels = [.. profile.Dowels, new(center, profile.Dowels.LastOrDefault()?.Diameter ?? DefaultDowelDiameter)]; }));
+        new EditCommand<EndProfile>("Add screw hole", profile => profile.With(edited => { edited.ScrewHoles = [.. profile.ScrewHoles, new(center, profile.ScrewHoles.LastOrDefault(h => h.Kind == ScrewHoleKind.JointBolt)?.Diameter ?? DefaultScrewHoleDiameter)]; }));
 
     /// <summary>Adds a track at <paramref name="offset"/> with the gauge and rail system of the existing ones, or of <paramref name="defaults"/>.</summary>
     public static IEditCommand<EndProfile> AddTrack(double offset, EndProfileTrack defaults) =>
@@ -109,7 +105,7 @@ public static class EndProfileCommands
     public static IEditCommand<EndProfile> Delete(IReadOnlyList<EndProfileItem> ids) =>
         new EditCommand<EndProfile>("Delete", profile =>
         {
-            var deleted = profile.With(edited => { edited.Tracks = Keep(profile.Tracks, EndProfileItemKind.Track, ids); edited.ScrewHoles = Keep(profile.ScrewHoles, EndProfileItemKind.ScrewHole, ids); edited.Dowels = Keep(profile.Dowels, EndProfileItemKind.Dowel, ids); edited.Outline = ids.Contains(EndProfileItem.Outline) ? null : profile.Outline; edited.Plate = ids.Contains(EndProfileItem.Outline) ? null : profile.Plate; edited.GroundLine = ids.Contains(EndProfileItem.GroundLine) || ids.Contains(EndProfileItem.Outline) ? null : profile.GroundLine; });
+            var deleted = profile.With(edited => { edited.Tracks = Keep(profile.Tracks, EndProfileItemKind.Track, ids); edited.ScrewHoles = Keep(profile.ScrewHoles, EndProfileItemKind.ScrewHole, ids); edited.Outline = ids.Contains(EndProfileItem.Outline) ? null : profile.Outline; edited.Plate = ids.Contains(EndProfileItem.Outline) ? null : profile.Plate; edited.GroundLine = ids.Contains(EndProfileItem.GroundLine) || ids.Contains(EndProfileItem.Outline) ? null : profile.GroundLine; });
             // Plate points can be deleted as long as the upper edge keeps two points.
             if (deleted.Outline is not null && ids.Any(i => i.Kind == EndProfileItemKind.PlatePoint) && PlateShape.From(profile) is { } plate)
             {
@@ -166,11 +162,9 @@ public static class EndProfileCommands
         return ReferenceEquals(shape, plate) ? changed : WithPlate(changed, shape);
     }
 
-    public static IEditCommand<EndProfile> SetScrewHole(int index, Circle hole) =>
+    /// <summary>Changes screw hole <paramref name="index"/>: where it is, its diameter, its kind or whether it is optional.</summary>
+    public static IEditCommand<EndProfile> SetScrewHole(int index, ScrewHole hole) =>
         new EditCommand<EndProfile>("Change screw hole", profile => profile.With(edited => { edited.ScrewHoles = Replace(profile.ScrewHoles, index, hole); }));
-
-    public static IEditCommand<EndProfile> SetDowel(int index, Circle dowel) =>
-        new EditCommand<EndProfile>("Change dowel", profile => profile.With(edited => { edited.Dowels = Replace(profile.Dowels, index, dowel); }));
 
     /// <summary>Changes the profile's own properties: designation, pattern, source.</summary>
     public static IEditCommand<EndProfile> SetProperties(Func<EndProfile, EndProfile> change) =>

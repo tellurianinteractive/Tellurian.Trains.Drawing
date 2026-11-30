@@ -1,6 +1,6 @@
 # Keep your data in Firefox
 
-Firefox keeps your settings and drafts unless its privacy settings delete them when it closes. If they disappear:
+Firefox keeps your drafts, catalogue and settings unless its privacy settings delete them when it closes. If they disappear:
 
 1. Open **Settings** from the ☰ menu and choose **Privacy & Security**.
 2. Under **Cookies and Site Data**, click **Manage Exceptions…**, paste this site's address, click **Allow** (not *Allow for Session*) and then **Save Changes**.

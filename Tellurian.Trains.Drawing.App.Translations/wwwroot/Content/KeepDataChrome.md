@@ -1,6 +1,6 @@
 # Keep your data in Chrome
 
-Chrome keeps your settings and drafts unless it is set to delete site data when it closes. If they disappear:
+Chrome keeps your drafts, catalogue and settings unless it is set to delete site data when it closes. If they disappear:
 
 1. Open **Settings** from the ⋮ menu, choose **Privacy and security** and then **Site settings**.
 2. Under **Additional content settings**, choose **On-device site data**.

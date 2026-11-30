@@ -1,6 +1,6 @@
 # Behåll dina data i Edge
 
-Edge behåller dina inställningar och utkast, om det inte är inställt på att rensa webbplatsdata när det stängs. Om de försvinner:
+Edge behåller dina utkast, din katalog och dina inställningar, om det inte är inställt på att rensa webbplatsdata när det stängs. Om de försvinner:
 
 1. Öppna **Inställningar** i …-menyn och välj **Sekretess, sökning och tjänster**.
 2. Under **Rensa webbinformation**, välj **Välj vad som ska rensas varje gång du stänger webbläsaren**.

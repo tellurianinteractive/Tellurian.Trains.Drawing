@@ -53,7 +53,7 @@ public sealed class LocalityDrawingEditorTests
         Assert.AreEqual("1", page.Find("#obstacle-count").TextContent);
         Assert.AreEqual("96 m²", page.Find("#floor-area").TextContent);
         Assert.AreEqual("95.9 m²", page.Find("#effective-floor-area").TextContent, "Without the pillar.");
-        Assert.IsEmpty(page.FindAll("#save-to-catalogue"), "Only end profiles go in the catalogue.");
+        Assert.IsNotEmpty(page.FindAll("#save-to-catalogue"), "A locality drawing goes in the catalogue too.");
     }
 
     [TestMethod]
