@@ -1,14 +1,11 @@
-@using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying
-@using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack
-@using TrackDirection = Tellurian.Trains.Schedules.Model.Layouts.TrackDirection
+@using static Tellurian.Trains.Models.Layouts.LayoutPartCopying
+@using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack
+@using TrackDirection = Tellurian.Trains.Models.Layouts.TrackDirection
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Modules
-@using Tellurian.Trains.Drawing.Model.EndProfiles
-@using Tellurian.Trains.Drawing.Model.Modules
-@using Tellurian.Trains.Drawing.Model.Tracks
 
 @* The tracks of a module as train planning sees them (MD-8): the list of tracks with the properties that aren't
    geometry, and which track each track element of the drawing is part of. Lengths are in metres here, as in a

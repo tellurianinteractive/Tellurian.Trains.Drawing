@@ -4,8 +4,8 @@ Her begynder du nye tegninger og fortsætter dit arbejde.
 
 ## Begynd
 
-- **Åbn…** åbner tegningsfiler: endeprofiler, moduler og haller. Det er almindelige JSON-filer, f.eks. *Klubhallen.hall.json*.
-- **Nyt modul…**, **Ny endeprofil…** og **Ny hal…** begynder en ny tegning.
+- **Åbn…** åbner tegningsfiler: endeprofiler, moduler og lokaletegninger. Det er almindelige JSON-filer, f.eks. *Klubhallen.locality.json*.
+- **Nyt modul…**, **Ny endeprofil…** og **Ny lokaletegning…** begynder en ny tegning.
 
 ## Fortsæt arbejdet
 

@@ -1,6 +1,4 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
-using Tellurian.Trains.Schedules.Model.Drawings.Tracks;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 
@@ -59,12 +57,15 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     private (IReadOnlyList<ResolvedExit>? Exits, int InternalJoints) ResolveExits(ModuleStandard standard)
     {
         var exits = new List<ResolvedExit>();
-        var internalJoints = 0;
-        foreach (var exit in _p.Exits)
+        var internalJoints = _p.Exits.Count(ModuleAutoDraw.IsInternal);
+        var plateExits = ModuleAutoDraw.PlateExits(_p);
+        for (var i = 0; i < plateExits.Count; i++)
         {
-            if (exit.EndProfileId is null && string.Equals(exit.EndProfile.Trim(), ModuleAutoDraw.InternalEndProfile, StringComparison.OrdinalIgnoreCase))
+            var exit = plateExits[i];
+            var plateId = ModuleAutoDraw.PlateId(i);
+            if (exit.HasNoEndProfile && _p.PlateWidth is > 0)
             {
-                internalJoints++;
+                exits.Add(new(exit.Label, exit.Direction, null, plateId, _p.PlateWidth.Value, exit.PlateOffset));
                 continue;
             }
             var profile = (exit.EndProfileId is { } id ? catalogue.FindEndProfile(id) : null) ?? catalogue.FindEndProfile(exit.EndProfile, standard.ScaleName);
@@ -74,7 +75,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
                 if (profile is null) return (null, 0);
                 Note(AutoDrawNoteCode.EndProfileNotFound, $"The end profile {exit.EndProfile} of exit {exit.Label} isn't in the catalogue; {profile.Designation} is used.");
             }
-            exits.Add(new(exit.Label, exit.Direction, profile));
+            exits.Add(Resolved(exit.Label, exit.Direction, profile, plateId, exit.PlateOffset));
         }
         if (internalJoints > 0)
             Note(AutoDrawNoteCode.InternalExitsBecameJoints, $"{internalJoints} exit(s) with the {ModuleAutoDraw.InternalEndProfile} end profile are drawn as joints between sections.");
@@ -84,8 +85,8 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             var profile = DefaultEndProfile(standard);
             if (profile is null) return (null, 0);
             exits.AddRange(_p.IsEndOfLine
-                ? [new("A", ExitSide.Undefined, profile)]
-                : [new("W", ExitSide.Left, profile), new("E", ExitSide.Right, profile)]);
+                ? [Resolved("A", ExitSide.Undefined, profile, ModuleAutoDraw.PlateId(0))]
+                : [Resolved("W", ExitSide.Left, profile, ModuleAutoDraw.PlateId(0)), Resolved("E", ExitSide.Right, profile, ModuleAutoDraw.PlateId(1))]);
             Note(AutoDrawNoteCode.ExitsInferred, $"Exits inferred: {exits.Count} × {profile.Designation}.");
         }
         else if (exits.Count >= 2 && exits.All(e => e.Direction == ExitSide.Undefined))
@@ -102,13 +103,17 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         {
             if (exit.PlateWidth < Tolerance.Length)
             {
-                Note(AutoDrawNoteCode.EndProfileWithoutOutline, $"The end profile {exit.Profile.Designation} has no end-plate outline, so its width is unknown.", AutoDrawStatus.NeedsManualDrawing);
+                Note(AutoDrawNoteCode.EndProfileWithoutOutline, $"The end profile {exit.Profile?.Designation} has no end-plate outline, so its width is unknown.", AutoDrawStatus.NeedsManualDrawing);
                 return (null, 0);
             }
-            _profiles[exit.Profile.Id] = exit.Profile;
+            if (exit.Profile is { } profile) _profiles[profile.Id] = profile;
         }
         return (exits, internalJoints);
     }
+
+    /// <summary>An exit with <paramref name="profile"/>, on a plate as wide as the parameters say, or else as wide as the profile.</summary>
+    private ResolvedExit Resolved(string label, ExitSide direction, EndProfile profile, int plateId, double plateOffset = 0) =>
+        new(label, direction, profile, plateId, _p.PlateWidth is > 0 ? _p.PlateWidth.Value : EndProfileAnalysis.PlateWidth(profile), plateOffset);
 
     private EndProfile? DefaultEndProfile(ModuleStandard standard)
     {
@@ -160,33 +165,35 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         var second = rest.FirstOrDefault(e => e.Direction == ExitSide.Right) ?? rest[0];
         var extras = rest.Where(e => e != second).ToList();
 
-        var firstExit = Exit(first, main.StartPose.Reversed());
-        var secondExit = Exit(second, main.EndPose, FarEndOrientation(second));
+        var firstPlate = Plate(first, main.StartPose.Reversed());
+        var secondPlate = Plate(second, main.EndPose);
+        var firstExit = Exit(first, firstPlate);
+        var secondExit = Exit(second, secondPlate, FarEndOrientation(second));
         var length = main.Length;
 
-        if (extras.Count > 0) return Junction(standard, main, firstExit, secondExit, first, second, extras, internalJoints);
+        if (extras.Count > 0) return Junction(standard, main, firstPlate, secondPlate, firstExit, secondExit, first, second, extras, internalJoints);
 
         var (right, left) = SideProfiles(main, first.PlateWidth / 2, second.PlateWidth / 2, Math.Max(first.PlateWidth, second.PlateWidth), isEndOfLine: false);
-        ModuleExit[] ends = [firstExit, secondExit];
-        var atFirst = ExitPlace.Of(ends, firstExit)!;
-        var atSecond = ExitPlace.Of(ends, secondExit)!;
+        ModuleExit[] ends = [.. new[] { firstExit, secondExit }.OfType<ModuleExit>()];
         var drawing = new ModuleDrawing
         {
+            EndPlates = [firstPlate, secondPlate],
             Exits = [.. ends],
             MainPath = PathDrawing.From(main),
             Sides =
             [
-                new() { FromExit = atFirst, ToExit = atSecond, Path = PathDrawing.From(SideBuilder.Build(main, right, 0, length)) },
-                new() { FromExit = atSecond, ToExit = atFirst, Path = PathDrawing.From(SideBuilder.Build(main, left, 0, length).Reversed()) },
+                Side(ends, firstPlate, firstExit, secondPlate, secondExit, SideBuilder.Build(main, right, 0, length)),
+                Side(ends, secondPlate, secondExit, firstPlate, firstExit, SideBuilder.Build(main, left, 0, length).Reversed()),
             ],
-            TrackElements = [.. ThroughTracks(standard, main, firstExit, first.Profile, secondExit, second.Profile)],
+            TrackElements = [.. ThroughTracks(standard, main, first, firstExit, second, secondExit)],
         };
         return Finish(standard, main, drawing, right, left, internalJoints);
     }
 
     private ModuleDrawing EndOfLine(ModuleStandard standard, SegmentPath main, ResolvedExit only, int internalJoints)
     {
-        var exit = Exit(only, main.StartPose.Reversed());
+        var plate = Plate(only, main.StartPose.Reversed());
+        var exit = Exit(only, plate);
         var length = main.Length;
         var (right, left) = SideProfiles(main, only.PlateWidth / 2, only.PlateWidth / 2, only.PlateWidth, isEndOfLine: true);
         var rightSide = SideBuilder.Build(main, right, 0, length);
@@ -197,42 +204,48 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         if (isLoop)
             Note(AutoDrawNoteCode.LoopModule, "One exit and a curve of 180° or more: probably a loop module. The return-loop track is drawn by hand.", AutoDrawStatus.Check);
 
+        ModuleExit[] exits = exit is null ? [] : [exit];
         var drawing = new ModuleDrawing
         {
-            Exits = [exit],
+            EndPlates = [plate],
+            Exits = [.. exits],
             MainPath = PathDrawing.From(main),
-            Sides = [new() { FromExit = ExitPlace.Of([exit], exit)!, ToExit = ExitPlace.Of([exit], exit)!, Path = PathDrawing.From(side) }],
-            TrackElements = isLoop ? [] : [.. TerminusTracks(standard, main, exit, only.Profile)],
+            Sides = [Side(exits, plate, exit, plate, exit, side)],
+            TrackElements = isLoop || exit is null || only.Profile is null ? [] : [.. TerminusTracks(standard, main, exit, only.Profile)],
         };
         return Finish(standard, main, drawing, right, left, internalJoints, rightSide.Length);
     }
 
-    private ModuleDrawing Junction(ModuleStandard standard, SegmentPath main, ModuleExit firstExit, ModuleExit secondExit,
+    private ModuleDrawing Junction(ModuleStandard standard, SegmentPath main, ModuleEndPlate firstPlate, ModuleEndPlate secondPlate, ModuleExit? firstExit, ModuleExit? secondExit,
         ResolvedExit first, ResolvedExit second, IReadOnlyList<ResolvedExit> extras, int internalJoints)
     {
         var spacing = Math.Max(first.PlateWidth, second.PlateWidth) + ModuleAutoDraw.ProvisionalExitGap;
         var onRight = extras.Where(e => e.Direction != ExitSide.Left).ToList();
         var onLeft = extras.Where(e => e.Direction == ExitSide.Left).ToList();
         var endPose = main.EndPose;
-        var rightExits = onRight.Select((e, i) => Exit(e, endPose with { Position = endPose.Position + endPose.Left * (spacing * (i + 1)) }, FarEndOrientation(e), provisional: true));
-        var leftExits = onLeft.Select((e, i) => Exit(e, firstExit.Pose with { Position = main.StartPose.Position + main.StartPose.Left * (spacing * (i + 1)) }, provisional: true)).Reverse();
-        IReadOnlyList<ModuleExit> ordered = [firstExit, secondExit, .. rightExits, .. leftExits];
+        var rightPlates = onRight.Select((e, i) => (Resolved: e, Plate: Plate(e, endPose with { Position = endPose.Position + endPose.Left * (spacing * (i + 1)) }))).ToList();
+        var leftPlates = onLeft.Select((e, i) => (Resolved: e, Plate: Plate(e, firstPlate.Pose with { Position = main.StartPose.Position + main.StartPose.Left * (spacing * (i + 1)) }))).Reverse().ToList();
+        var rightExits = rightPlates.Select(p => Exit(p.Resolved, p.Plate, FarEndOrientation(p.Resolved), provisional: true));
+        var leftExits = leftPlates.Select(p => Exit(p.Resolved, p.Plate, provisional: true));
+        IReadOnlyList<ModuleEndPlate> plates = [firstPlate, secondPlate, .. rightPlates.Select(p => p.Plate), .. leftPlates.Select(p => p.Plate)];
+        IReadOnlyList<ModuleExit?> exitOf = [firstExit, secondExit, .. rightExits, .. leftExits];
+        IReadOnlyList<ModuleExit> ordered = [.. exitOf.OfType<ModuleExit>()];
 
-        var plates = ordered.ToDictionary(e => e.Label, e => ModuleGeometry.EndPlate(e, _profiles[e.EndProfile.Id]));
-        var sides = ordered.Select((exit, i) =>
+        var sides = plates.Select((plate, i) =>
         {
-            var next = ordered[(i + 1) % ordered.Count];
-            return new ModuleSide { FromExit = ExitPlace.Of(ordered, exit)!, ToExit = ExitPlace.Of(ordered, next)!, Path = PathDrawing.Polyline([plates[exit.Label].RightCorner, plates[next.Label].LeftCorner]) };
+            var j = (i + 1) % plates.Count;
+            return Side(ordered, plate, exitOf[i], plates[j], exitOf[j], new SegmentPath([new LineSegment(plate.RightCorner, plates[j].LeftCorner)]));
         }).ToList();
 
         Note(AutoDrawNoteCode.JunctionNeedsCompletion, $"Junction: the exits {string.Join(", ", extras.Select(e => e.Label))} are placed provisionally; place them and draw the track work by hand.", AutoDrawStatus.NeedsManualCompletion);
 
         var drawing = new ModuleDrawing
         {
+            EndPlates = [.. plates],
             Exits = [.. ordered],
             MainPath = PathDrawing.From(main),
             Sides = sides,
-            TrackElements = [.. ThroughTracks(standard, main, firstExit, first.Profile, secondExit, second.Profile)],
+            TrackElements = [.. ThroughTracks(standard, main, first, firstExit, second, secondExit)],
         };
         var outline = ModuleGeometry.Outline(drawing, Lookup)!;
         if (Math.Max(_p.NumberOfSections ?? 1, internalJoints + 1) > 1)
@@ -323,15 +336,22 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         return OffsetProfile.FromKnots((0, start), (peakAt, start + slope * peakAt), (length, end));
     }
 
-    private IReadOnlyList<TrackElement> ThroughTracks(ModuleStandard standard, SegmentPath main, ModuleExit firstExit, EndProfile firstProfile, ModuleExit secondExit, EndProfile secondProfile)
+    /// <summary>
+    /// The tracks from the first exit to the second. Before both ends have end profiles, the tracks of the one that has
+    /// run straight through to the other's plate; with neither there are none.
+    /// </summary>
+    private IReadOnlyList<TrackElement> ThroughTracks(ModuleStandard standard, SegmentPath main, ResolvedExit first, ModuleExit? firstExit, ResolvedExit second, ModuleExit? secondExit)
     {
         if (_p.NumberOfThroughTracks == 0) return [];
-        var atStart = Laterals(main, 0, firstExit, firstProfile);
-        var atEnd = Laterals(main, main.Length, secondExit, secondProfile);
+        var atStart = firstExit is null || first.Profile is null ? null : Laterals(main, 0, firstExit, first.Profile);
+        var atEnd = secondExit is null || second.Profile is null ? null : Laterals(main, main.Length, secondExit, second.Profile);
+        if (atStart is null && atEnd is null) return [];
+        atStart ??= atEnd!;
+        atEnd ??= atStart;
         CheckTrackCount(Math.Max(atStart.Count, atEnd.Count));
 
         var tracks = new List<TrackElement>();
-        foreach (var (from, to) in PairTracks(atStart, atEnd, firstExit, secondExit))
+        foreach (var (from, to) in PairTracks(atStart, atEnd, first.Label, second.Label))
         {
             if (Math.Abs(from - to) < Tolerance.Length)
             {
@@ -385,7 +405,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     /// Pairs track position i at the first exit with position i at the second. When the counts differ,
     /// the nearest positions are paired and the rest are reported.
     /// </summary>
-    private List<(double From, double To)> PairTracks(List<double> atStart, List<double> atEnd, ModuleExit firstExit, ModuleExit secondExit)
+    private List<(double From, double To)> PairTracks(List<double> atStart, List<double> atEnd, string firstLabel, string secondLabel)
     {
         if (atStart.Count == atEnd.Count) return [.. atStart.Zip(atEnd)];
 
@@ -400,9 +420,9 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             pairs.Add((atStart[i], atEnd[j]));
         }
         foreach (var i in Enumerable.Range(0, atStart.Count).Where(i => !usedStart.Contains(i)))
-            Note(AutoDrawNoteCode.TrackNotGenerated, $"The track at exit {firstExit.Label} ({atStart[i]:0.#} mm beside the centre line) has no counterpart at exit {secondExit.Label}; draw it by hand.", AutoDrawStatus.NeedsManualCompletion);
+            Note(AutoDrawNoteCode.TrackNotGenerated, $"The track at exit {firstLabel} ({atStart[i]:0.#} mm beside the centre line) has no counterpart at exit {secondLabel}; draw it by hand.", AutoDrawStatus.NeedsManualCompletion);
         foreach (var j in Enumerable.Range(0, atEnd.Count).Where(j => !usedEnd.Contains(j)))
-            Note(AutoDrawNoteCode.TrackNotGenerated, $"The track at exit {secondExit.Label} ({atEnd[j]:0.#} mm beside the centre line) has no counterpart at exit {firstExit.Label}; draw it by hand.", AutoDrawStatus.NeedsManualCompletion);
+            Note(AutoDrawNoteCode.TrackNotGenerated, $"The track at exit {secondLabel} ({atEnd[j]:0.#} mm beside the centre line) has no counterpart at exit {firstLabel}; draw it by hand.", AutoDrawStatus.NeedsManualCompletion);
         return pairs;
     }
 
@@ -427,14 +447,34 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
 
     private static FlexTrack Generated(SegmentPath path) => new() { Path = PathDrawing.From(path), IsGenerated = true };
 
-    private static ModuleExit Exit(ResolvedExit exit, Pose pose, ProfileOrientation orientation = ProfileOrientation.Normal, bool provisional = false) => new()
+    /// <summary>The end plate of <paramref name="exit"/>, centred at <paramref name="pose"/>.</summary>
+    private static ModuleEndPlate Plate(ResolvedExit exit, Pose pose) => new() { Id = exit.PlateId, Pose = pose, Width = exit.PlateWidth };
+
+    /// <summary>The exit on <paramref name="plate"/> at its offset; null when it has no end profile yet, so only the plate is drawn.</summary>
+    private static ModuleExit? Exit(ResolvedExit exit, ModuleEndPlate plate, ProfileOrientation orientation = ProfileOrientation.Normal, bool provisional = false) =>
+        exit.Profile is not { } profile ? null : new()
+        {
+            Label = exit.Label,
+            Direction = exit.Direction,
+            EndProfile = new(profile.Id, profile.Designation),
+            Orientation = orientation,
+            PlateId = plate.Id,
+            PlateOffset = exit.PlateOffset,
+            Pose = plate.ExitPose(exit.PlateOffset),
+            IsPositionProvisional = provisional,
+        };
+
+    /// <summary>
+    /// A side from the right corner of <paramref name="from"/> to the left corner of <paramref name="to"/>. It refers to
+    /// the plates, and also to their exits, by side and number among <paramref name="exits"/>, for readers that don't know plates.
+    /// </summary>
+    private static ModuleSide Side(IReadOnlyList<ModuleExit> exits, ModuleEndPlate from, ModuleExit? fromExit, ModuleEndPlate to, ModuleExit? toExit, SegmentPath path) => new()
     {
-        Label = exit.Label,
-        Direction = exit.Direction,
-        EndProfile = new(exit.Profile.Id, exit.Profile.Designation),
-        Orientation = orientation,
-        Pose = pose,
-        IsPositionProvisional = provisional,
+        FromPlate = from.Id,
+        ToPlate = to.Id,
+        FromExit = fromExit is null ? null : ExitPlace.Of(exits, fromExit),
+        ToExit = toExit is null ? null : ExitPlace.Of(exits, toExit),
+        Path = PathDrawing.From(path),
     };
 
     /// <summary>
@@ -443,7 +483,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     /// unless the module turns it over (<i>Endewender</i>).
     /// </summary>
     private ProfileOrientation FarEndOrientation(ResolvedExit exit) =>
-        _p.IsEndProfileSwitcher || EndProfileAnalysis.Analyze(exit.Profile).IsSymmetric ? ProfileOrientation.Normal : ProfileOrientation.Mirrored;
+        _p.IsEndProfileSwitcher || exit.Profile is null || EndProfileAnalysis.Analyze(exit.Profile).IsSymmetric ? ProfileOrientation.Normal : ProfileOrientation.Mirrored;
 
     private Module Module(ModuleStandard standard, IReadOnlyList<CatalogueReference> addOns, ModuleDrawing drawing) => WithTrackList(standard, new()
     {

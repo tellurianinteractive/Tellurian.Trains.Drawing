@@ -1,4 +1,4 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 using Tellurian.Trains.Drawing.Editing.Input;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;

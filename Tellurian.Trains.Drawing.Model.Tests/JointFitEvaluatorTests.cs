@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]
@@ -66,16 +63,16 @@ public sealed class JointFitEvaluatorTests
         }
     }
 
-    // Spec §3.2: three holes that line up are enough to bolt the ends together.
+    // Spec §3.2: two holes that line up are enough to bolt the ends together.
     [TestMethod]
-    [DataRow(2, JointFit.FitsWithClamps)]
+    [DataRow(1, JointFit.FitsWithClamps)]
+    [DataRow(2, JointFit.Fits)]
     [DataRow(3, JointFit.Fits)]
-    [DataRow(4, JointFit.Fits)]
     public void EnoughCommonScrewHolesAreBolted(int commonHoles, JointFit expected)
     {
         Point[] holes = [new(-150, -70), new(150, -70), new(-150, -110), new(150, -110)];
-        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Take(commonHoles).Select(p => new Circle(p, 8)), new Circle(new(0, -60), 8)]; });
-        var b = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Select(p => new Circle(p, 8))]; });
+        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Take(commonHoles).Select(p => new ScrewHole(p, 8)), new ScrewHole(new(0, -60), 8)]; });
+        var b = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Select(p => new ScrewHole(p, 8))]; });
         var result = Evaluate(a, b);
         Assert.AreEqual(expected, result.Fit);
         Assert.HasCount(1, result.UnmatchedScrewHolesA, "The extra hole is reported even when the ends are bolted.");
@@ -85,10 +82,42 @@ public sealed class JointFitEvaluatorTests
     [TestMethod]
     public void MinimumNumberOfBoltedHolesIsConfigurable()
     {
-        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. TestProfiles.FremoSingle().ScrewHoles.Take(3)]; });
+        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. TestProfiles.FremoSingle().ScrewHoles.Take(2)]; });
         var b = TestProfiles.FremoSingle();
         Assert.AreEqual(JointFit.Fits, JointFitEvaluator.Evaluate(a, Normal, b, Normal).Fit);
-        Assert.AreEqual(JointFit.FitsWithClamps, JointFitEvaluator.Evaluate(a, Normal, b, Normal, tolerances: new() { MinimumBoltedScrewHoles = 4 }).Fit);
+        Assert.AreEqual(JointFit.FitsWithClamps, JointFitEvaluator.Evaluate(a, Normal, b, Normal, tolerances: new() { MinimumBoltedScrewHoles = 3 }).Fit);
+    }
+
+    // A module may be built without the optional holes, so they can't be relied on to bolt two ends together.
+    [TestMethod]
+    public void OptionalHolesAreNotReliedOnForBolting()
+    {
+        Point[] holes = [new(-150, -70), new(150, -70), new(-150, -110), new(150, -110)];
+        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Select((p, i) => new ScrewHole(p, 8) { IsOptional = i > 0 })]; });
+        var b = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. holes.Select(p => new ScrewHole(p, 8))]; });
+
+        Assert.AreEqual(JointFit.FitsWithClamps, Evaluate(a, b).Fit);
+    }
+
+    [TestMethod]
+    public void GuidePinHolesDoNotCountAsBoltHoles()
+    {
+        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [new(new(0, -60), 6) { Kind = ScrewHoleKind.GuidePin }, new(new(-150, -70), 8), new(new(150, -70), 8), new(new(0, -120), 8)]; });
+        var b = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [new(new(-150, -70), 8), new(new(150, -70), 8)]; });
+
+        var result = Evaluate(a, b);
+
+        Assert.AreEqual(JointFit.Fits, result.Fit);
+        CollectionAssert.AreEqual(new[] { 3 }, result.UnmatchedScrewHolesA.ToArray(), "Unmatched holes are given by their index among all the screw holes.");
+        Assert.IsEmpty(result.UnmatchedScrewHolesB);
+    }
+
+    [TestMethod]
+    public void OnlyOptionalHolesOnOneEndAreLikeNoHoles()
+    {
+        var a = TestProfiles.FremoSingle().With(edited => { edited.ScrewHoles = [.. TestProfiles.FremoSingle().ScrewHoles.Select(h => h with { IsOptional = true })]; edited.ScrewHolePattern = null; });
+
+        Assert.IsTrue(Evaluate(a, TestProfiles.FremoSingle()).Differences.HasFlag(FitDifferences.ScrewHolesUnknown));
     }
 
     [TestMethod]

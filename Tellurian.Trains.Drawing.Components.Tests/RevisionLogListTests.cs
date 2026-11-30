@@ -1,6 +1,5 @@
 using System.Globalization;
 using Tellurian.Trains.Drawing.Components.Properties;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.Components.Tests;
 

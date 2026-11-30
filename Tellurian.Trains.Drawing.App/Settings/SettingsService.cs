@@ -38,6 +38,13 @@ public sealed class SettingsService(IWorkbench workbench)
     public async Task<string?> CountryCodeAsync(CancellationToken cancellationToken = default) =>
         Countries.Find((await GetAsync(cancellationToken)).CountryId)?.Code;
 
+    /// <summary>
+    /// The user's Module Registry API key, or null when none is entered. Fetching from and uploading to the Registry
+    /// need it (AP-8); a user gets one from a country administrator of the Registry.
+    /// </summary>
+    public async Task<string?> ApiKeyAsync(CancellationToken cancellationToken = default) =>
+        Clean((await GetAsync(cancellationToken)).ApiKey);
+
     /// <summary>The short name of the user's scale, or null for all scales.</summary>
     public async Task<string?> ScaleAsync(CancellationToken cancellationToken = default) =>
         (await GetAsync(cancellationToken)).Scale;

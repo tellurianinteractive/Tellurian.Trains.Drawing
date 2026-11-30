@@ -1,5 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.Snapping;
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Tools;
 

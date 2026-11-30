@@ -174,6 +174,9 @@
             "null"
           ],
           "format": "uuid"
+        },
+        "plateOffset": {
+          "type": "number"
         }
       },
       "required": [
@@ -246,6 +249,12 @@
           ]
         },
         "width": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plateWidth": {
           "type": [
             "number",
             "null"
@@ -494,6 +503,15 @@
             }
           ]
         },
+        "railSystem": {
+          "enum": [
+            "TwoRail",
+            "ThreeRail"
+          ]
+        },
+        "permitsTwoRailCompatibleModules": {
+          "type": "boolean"
+        },
         "scale": {
           "anyOf": [
             {
@@ -593,14 +611,18 @@
         "screwHoles": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Circle"
+            "$ref": "#/$defs/ScrewHole"
           }
         },
         "dowels": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/Circle"
-          }
+          },
+          "deprecated": true
         },
         "screwHolePattern": {
           "type": [
@@ -701,6 +723,9 @@
             "TwoRail",
             "ThreeRail"
           ]
+        },
+        "isTwoRailCompatible": {
+          "type": "boolean"
         },
         "label": {
           "type": [
@@ -1442,6 +1467,12 @@
             "$ref": "#/$defs/ModuleExit"
           }
         },
+        "endPlates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ModuleEndPlate"
+          }
+        },
         "mainPath": {
           "anyOf": [
             {
@@ -1522,6 +1553,23 @@
         }
       }
     },
+    "ModuleEndPlate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "width": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose"
+      ]
+    },
     "ModuleExit": {
       "type": "object",
       "properties": {
@@ -1547,6 +1595,15 @@
           ]
         },
         "railTopOffset": {
+          "type": "number"
+        },
+        "plateId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "plateOffset": {
           "type": "number"
         },
         "pose": {
@@ -1599,10 +1656,36 @@
       "type": "object",
       "properties": {
         "fromExit": {
-          "$ref": "#/$defs/ExitPlace"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExitPlace"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "toExit": {
-          "$ref": "#/$defs/ExitPlace"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExitPlace"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fromPlate": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "toPlate": {
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "mode": {
           "enum": [
@@ -1615,8 +1698,6 @@
         }
       },
       "required": [
-        "fromExit",
-        "toExit",
         "path"
       ]
     },
@@ -2342,6 +2423,30 @@
         }
       }
     },
+    "ScrewHole": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Point"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "JointBolt",
+            "GuidePin"
+          ]
+        },
+        "isOptional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "center",
+        "diameter"
+      ]
+    },
     "Section": {
       "type": "object",
       "properties": {
@@ -2399,15 +2504,6 @@
             "ThreeRail",
             null
           ]
-        },
-        "gauges": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "$ref": "#/$defs/TrackGauge"
-          }
         },
         "couplings": {
           "type": [
@@ -2913,31 +3009,6 @@
             "pose"
           ]
         }
-      ]
-    },
-    "TrackGauge": {
-      "type": "object",
-      "properties": {
-        "width": {
-          "type": "number"
-        },
-        "name": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "default": null
-        },
-        "prototypeWidth": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "default": null
-        }
-      },
-      "required": [
-        "width"
       ]
     },
     "TrackStretch": {

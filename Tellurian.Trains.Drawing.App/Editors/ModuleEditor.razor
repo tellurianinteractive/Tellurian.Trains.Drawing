@@ -1,22 +1,14 @@
 @using System.Globalization
-@using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Rendering
-@using Tellurian.Trains.Drawing.Components.Views
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Modules
 @using Tellurian.Trains.Drawing.Editing.Selection
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
-@using Tellurian.Trains.Drawing.Editing.Viewing
-@using Tellurian.Trains.Schedules.Model.Geometry
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
-@using Tellurian.Trains.Drawing.Model.Modules
-@using Tellurian.Trains.Drawing.Model.Tracks
-@using static Tellurian.Trains.Schedules.Model.Drawings.ModuleExtensions
+@using Tellurian.Trains.Models.Drawings.Geometry
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
 @inject IWorkbench Workbench
@@ -46,6 +38,10 @@
                         {
                             <path class="editor-selected-joint editor-highlighted-track" d="@SvgPath.From(route)" />
                         }
+                    }
+                    @foreach (var plate in Shown.Module.Drawing.EndPlates.Where(p => _selection.Contains(ModuleItem.OfPlate(p.Id))))
+                    {
+                        <line class="editor-selected-joint editor-selected-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
                     }
                     @for (var j = 0; j < joints.Count; j++)
                     {
@@ -114,14 +110,21 @@
                     var canRedraw = Catalogue is not null && ModuleRedraw.CanRedraw(current);
                 }
                 <div class="property-grid">
-                    @foreach (var exit in exits)
+                    @foreach (var plate in ModuleGeometry.AvailablePlates(current.Module.Drawing, FindEndProfile))
                     {
-                        var label = exit.Label;
-                        var profile = FindEndProfile(exit.EndProfile.Id);
-                        <label class="property-label" for="@($"end-profile-{label}")">@T.Format("ExitEnd", label)</label>
-                        <div class="end-choice">
-                            <select id="@($"end-profile-{label}")" value="@exit.EndProfile.Id" disabled="@(!canRedraw)" @onchange="e => ChangeEndProfileAsync(label, e)">
-                                @if (!EndProfileChoices.Any(p => p.Id == exit.EndProfile.Id))
+                        var exit = plate.Exit;
+                        var profile = exit is null ? null : FindEndProfile(exit.EndProfile.Id);
+                        var key = exit?.Label ?? $"plate-{plate.Id}";
+                        var plateId = plate.Id;
+                        var isSelected = plateId is { } selectedId && _selection.Contains(ModuleItem.OfPlate(selectedId));
+                        <label class="@(isSelected ? "property-label selected" : "property-label")" for="@($"end-profile-{key}")">@PlateText(plate)</label>
+                        <div class="@(isSelected ? "end-choice selected" : "end-choice")">
+                            <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile.Id.ToString() ?? string.Empty)" disabled="@(!canRedraw)" @onchange="e => ChangeEndProfileAsync(plate, e)">
+                                @if (exit is null)
+                                {
+                                    <option value="">@T["NoEndProfileYet"]</option>
+                                }
+                                else if (!EndProfileChoices.Any(p => p.Id == exit.EndProfile.Id))
                                 {
                                     <option value="@exit.EndProfile.Id">@exit.EndProfile.Name</option>
                                 }
@@ -129,9 +132,26 @@
                                 {
                                     <option value="@choice.Id">@ProfileText(choice)</option>
                                 }
+                                @if (exit is not null && plate.IsDrawn)
+                                {
+                                    <option value="">@T["RemoveEndProfile"]</option>
+                                }
                             </select>
-                            <button type="button" id="@($"flip-end-{label}")" disabled="@(!ModuleRedraw.CanFlip(profile))" title="@T["FlipEndHelp"]" @onclick="() => FlipEnd(label)">@T["FlipEnd"]</button>
+                            @if (exit is not null)
+                            {
+                                var label = exit.Label;
+                                <button type="button" id="@($"flip-end-{key}")" disabled="@(!ModuleRedraw.CanFlip(profile))" title="@T["FlipEndHelp"]" @onclick="() => FlipEnd(label)">@T["FlipEnd"]</button>
+                            }
                         </div>
+                        @if (plateId is { } drawnId && exit is not null && ModuleEnds.FromLeftCorner(current.Module.Drawing, exit) is { } fromLeft)
+                        {
+                            <NumberField Label="@T["ProfileFromLeftCorner"]" Help="@T.Help("ProfileFromLeftCorner")" Value="fromLeft" Decimals="1" InvalidText="@T["InvalidNumber"]"
+                                         ReadOnly="@(!canRedraw)" ValueChanged="v => MoveEndProfile(drawnId, v)" />
+                            @if (profile is not null && ModuleGeometry.TracksBeyondPlate(current.Module.Drawing, exit, profile).Count > 0)
+                            {
+                                <p class="error grid-row" id="@($"track-beyond-plate-{drawnId}")" role="alert">@T["TrackBeyondPlate"]</p>
+                            }
+                        }
                     }
                 </div>
                 @if (exits is [_, var second])
@@ -290,10 +310,10 @@
     private ModuleFileContent Shown =>
         _select.DragOffset is { } offset ? ModuleJoints.Move([.. _selection.Items], offset).Apply(_document!.Current) : _document!.Current;
 
-    private bool IsSelected(int joint) => _selection.Items.Any(i => i.Joint == joint);
+    private bool IsSelected(int joint) => _selection.Items.Any(i => i.Kind != ModuleItemKind.EndPlate && i.Joint == joint);
 
     /// <summary>The joint of the selection, if it is one joint or points of one joint.</summary>
-    private int? SelectedJoint => _selection.Items.Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
+    private int? SelectedJoint => _selection.Items.Where(i => i.Kind != ModuleItemKind.EndPlate).Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
 
     /// <summary>The selected bend of a joint, if one is selected; its ends aren't bends.</summary>
     private int? SelectedBend(int joint)
@@ -313,7 +333,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var content = Model.Files.DrawingFileSerializer.DeserializeModule(Draft.Json);
+        var content = DrawingFileSerializer.DeserializeModule(Draft.Json);
         // A module drawn before every module had a list of tracks gets one for its generated tracks.
         if (content.Module.WithGeneratedTrackList() is var listed && !ReferenceEquals(listed, content.Module))
             content = TrackCommands.Measured(content with { Module = listed });
@@ -354,7 +374,7 @@
         {
             file = content;
         }
-        var draft = await Documents.UpdateAsync(Draft.Id, Model.Files.DrawingFileSerializer.Serialize(file), cancellationToken);
+        var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(file), cancellationToken);
         await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
     }
 
@@ -469,17 +489,38 @@
     private string ProfileText(EndProfile profile) =>
         $"{profile.Designation} ({(profile.Tracks.Count == 1 ? T["OneTrack"] : T.Format("TrackCount", profile.Tracks.Count))})";
 
-    private async Task ChangeEndProfileAsync(string exitLabel, ChangeEventArgs e)
+    /// <summary>The end plate as named in the Ends pane: by its exit's label, or by its number before it has an end profile.</summary>
+    private string PlateText(EndPlate plate) =>
+        plate.Exit is { } exit ? T.Format("ExitEnd", exit.Label) : T.Format("EndPlateNumber", plate.Id ?? 0);
+
+    /// <summary>
+    /// Gives the end plate the chosen end profile, or none: a drawn plate keeps its width and the profile its offset along
+    /// it; the plate of an exit in a module drawn before plates were drawn gets the profile at the exit.
+    /// </summary>
+    private async Task ChangeEndProfileAsync(EndPlate plate, ChangeEventArgs e)
     {
-        if (Catalogue is null || !Guid.TryParse(e.Value as string, out var id) || Catalogue.FindEndProfile(id) is not { } profile) return;
-        if (_document!.Current.Module.Drawing.Exit(exitLabel)?.EndProfile.Id == id) return;
-        if (ModuleRedraw.BendsWillChange(_document.Current, profile) && !await Dialogs.ConfirmAsync(T["BendsWillChange"]))
+        if (Catalogue is null) return;
+        var profile = Guid.TryParse(e.Value as string, out var id) ? Catalogue.FindEndProfile(id) : null;
+        if (profile is null && (plate.Exit is null || !plate.IsDrawn)) return;
+        if (plate.Exit?.EndProfile.Id == profile?.Id) return;
+        if (ModuleRedraw.BendsWillChange(_document!.Current, profile) && !await Dialogs.ConfirmAsync(T["BendsWillChange"]))
         {
             StateHasChanged();
             return;
         }
+        var command = plate.Id is { } plateId
+            ? ModuleEnds.SetPlateEndProfile(plateId, profile, Catalogue)
+            : ModuleEnds.SetEndProfile(plate.Exit!.Label, profile!, Catalogue);
         _selection.Clear();
-        Apply(WithTracksMeasured(ModuleEnds.SetEndProfile(exitLabel, profile, Catalogue)));
+        Apply(WithTracksMeasured(command));
+        if (plate.Id is { } selected) _selection.Select(ModuleItem.OfPlate(selected));
+    }
+
+    /// <summary>Moves the end profile along its end plate, its centre line <paramref name="fromLeftCorner"/> mm from the plate's left corner.</summary>
+    private void MoveEndProfile(int plateId, double fromLeftCorner)
+    {
+        if (Catalogue is null) return;
+        Apply(WithTracksMeasured(ModuleEnds.SetPlateOffset(plateId, fromLeftCorner, Catalogue)));
     }
 
     private async Task FlipCurveAsync()

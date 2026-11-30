@@ -1,5 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Files;
-
 namespace Tellurian.Trains.Drawing.App.Storage;
 
 /// <summary>
@@ -19,6 +17,12 @@ public sealed record Draft
 
     /// <summary>The name of the file it was opened from or last saved to.</summary>
     public string? FileName { get; init; }
+
+    /// <summary>
+    /// The drawing's name as in the file it was opened from or last saved to, or as in the catalogue it was opened from;
+    /// null for a new drawing, and in drafts stored before 0.13.0.
+    /// </summary>
+    public string? SavedName { get; init; }
 
     /// <summary>The stored file handle, where the browser can save in place.</summary>
     public string? HandleId { get; init; }

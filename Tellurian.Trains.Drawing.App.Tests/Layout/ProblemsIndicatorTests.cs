@@ -2,8 +2,6 @@ using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Layout;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 using SettingsService = Tellurian.Trains.Drawing.App.Settings.SettingsService;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Layout;

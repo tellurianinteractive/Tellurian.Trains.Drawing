@@ -9,14 +9,11 @@ namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 [TestClass]
 public sealed class SettingsPageTests
 {
-    /// <summary>
-    /// The page once the advice for the browser has arrived: it is loaded after the settings are shown, and until then
-    /// a click on a busy machine could be handled after the test looks for its result.
-    /// </summary>
+    /// <summary>The page once its settings are shown: they are loaded first, and until then there is no form.</summary>
     private static IRenderedComponent<SettingsPage> RenderPage(AppTestContext context)
     {
         var page = context.Render<SettingsPage>();
-        page.WaitForAssertion(() => StringAssert.Contains(page.Find("#keep-data-help").InnerHtml, "<ol>"));
+        page.WaitForElement("#save-settings");
         return page;
     }
 
@@ -101,69 +98,6 @@ public sealed class SettingsPageTests
         service.SaveAsync(new() { UserName = "  ", ApiKey = "" }).Wait();
 
         Assert.AreEqual(UserSettings.Empty, service.GetAsync().Result);
-    }
-
-    [TestMethod]
-    public void StorageKeptByTheBrowserIsShown()
-    {
-        using var context = new AppTestContext();
-        context.Workbench.IsPersisted = true;
-        var page = RenderPage(context);
-
-        Assert.IsNotNull(page.Find("#storage-persisted"));
-        Assert.IsEmpty(page.FindAll("#request-persistence"));
-    }
-
-    [TestMethod]
-    public void StorageThatMayBeClearedCanBeKept()
-    {
-        using var context = new AppTestContext();
-        var page = RenderPage(context);
-        Assert.IsNotNull(page.Find("#storage-not-persisted"));
-
-        page.Find("#request-persistence").Click();
-
-        page.WaitForElement("#storage-persisted");
-    }
-
-    [TestMethod]
-    public void BrowserThatRefusesToKeepTheStorageIsExplained()
-    {
-        using var context = new AppTestContext();
-        context.Workbench.GrantsPersistence = false;
-        var page = RenderPage(context);
-
-        page.Find("#request-persistence").Click();
-
-        page.WaitForElement("#storage-refused");
-        Assert.IsNotNull(page.Find("#storage-not-persisted"));
-    }
-
-    [TestMethod]
-    public void AdviceIsForTheBrowserInUseWithTheSitesAddress()
-    {
-        using var context = new AppTestContext();
-        context.Services.GetRequiredService<BrowserEnvironment>().Capabilities = new() { Browser = "Firefox" };
-        var page = RenderPage(context);
-
-        page.WaitForAssertion(() => StringAssert.Contains(page.Find("#keep-data-help").InnerHtml, "Manage Exceptions"));
-        var help = page.Find("#keep-data-help");
-        Assert.IsTrue(help.HasAttribute("open"), "Open while the browser doesn't keep the data.");
-        StringAssert.Contains(help.QuerySelector("summary")!.TextContent, "Firefox");
-        StringAssert.Contains(help.InnerHtml, "Manage Exceptions");
-        Assert.AreEqual("http://localhost", page.Find("#site-address").TextContent);
-    }
-
-    [TestMethod]
-    public void AdviceIsAtHandAlsoWhenTheBrowserKeepsTheData()
-    {
-        using var context = new AppTestContext();
-        context.Workbench.IsPersisted = true;
-        var page = RenderPage(context);
-
-        var help = page.Find("#keep-data-help");
-        Assert.IsFalse(help.HasAttribute("open"));
-        StringAssert.Contains(help.QuerySelector("summary")!.TextContent, "your browser", "An unknown browser gets the general advice.");
     }
 
     [TestMethod]

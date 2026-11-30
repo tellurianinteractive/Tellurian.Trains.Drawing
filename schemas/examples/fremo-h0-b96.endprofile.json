@@ -2,7 +2,7 @@
   "format": "tellurian-drawing",
   "kind": "EndProfile",
   "schemaVersion": 2,
-  "appVersion": "0.11.1",
+  "appVersion": "0.13.0",
   "content": {
     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
     "designation": "FREMO-H0-B96",
@@ -285,7 +285,6 @@
         "diameter": 12
       }
     ],
-    "dowels": [],
     "screwHolePattern": "FREMO-H0",
     "source": {
       "title": "FREMO H0-B96 dimensioned drawing, high and low profile (track at 195 / 104 mm above the plate bottom).",

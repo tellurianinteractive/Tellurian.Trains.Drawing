@@ -5,7 +5,6 @@ using Tellurian.Trains.Drawing.App.Files;
 using Tellurian.Trains.Drawing.App.Pages;
 using Tellurian.Trains.Drawing.App.Storage;
 using Tellurian.Trains.Drawing.App.Tests.Fakes;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -53,7 +52,7 @@ public sealed class HomeTests
     public void OpeningOneFileGoesToIt()
     {
         using var context = new AppTestContext();
-        var (id, json) = TestDrawings.Hall();
+        var (id, json) = TestDrawings.LocalityDrawing();
         context.Files.FilesToOpen = [new OpenedFile("club.tdhall", json)];
 
         var home = context.Render<Home>();
@@ -79,7 +78,7 @@ public sealed class HomeTests
     public void RecentFileWithoutReopenAsksToPickItAgain()
     {
         using var context = new AppTestContext(canSaveInPlace: false);
-        context.Workbench.Recent.Add(new RecentFile { Id = Guid.NewGuid(), Kind = DrawingFileKind.Hall, Name = "Club hall", FileName = "club.tdhall", Used = context.Time.GetUtcNow() });
+        context.Workbench.Recent.Add(new RecentFile { Id = Guid.NewGuid(), Kind = DrawingFileKind.Locality, Name = "Club hall", FileName = "club.tdhall", Used = context.Time.GetUtcNow() });
 
         var home = context.Render<Home>();
         home.Find(".recent button").Click();
@@ -112,8 +111,8 @@ public sealed class HomeTests
     public void SaveInTheListSavesTheDraftToAFile()
     {
         using var context = new AppTestContext();
-        var (id, json) = TestDrawings.Hall();
-        context.Workbench.Drafts[id] = new() { Id = id, Kind = DrawingFileKind.Hall, Name = "Club hall", Json = json, HasUnsavedChanges = true, Modified = context.Time.GetUtcNow() };
+        var (id, json) = TestDrawings.LocalityDrawing();
+        context.Workbench.Drafts[id] = new() { Id = id, Kind = DrawingFileKind.Locality, Name = "Club hall", Json = json, HasUnsavedChanges = true, Modified = context.Time.GetUtcNow() };
 
         var home = context.Render<Home>();
         home.Find(".drafts button.save").Click();

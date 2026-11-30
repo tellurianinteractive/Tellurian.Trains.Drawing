@@ -1,9 +1,6 @@
 @page "/new/module"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
-@using Tellurian.Trains.Drawing.Model.Modules
-@using static Tellurian.Trains.Schedules.Model.Drawings.ModuleExtensions
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 @inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -58,7 +55,7 @@ else
         <label>
             <span>@T["Standard"]</span>
             <select id="standard" value="@form.StandardId" @onchange="SelectStandard">
-                @foreach (var standard in catalogue.Standards.OrderBy(s => s.ShortName))
+                @foreach (var standard in catalogue.Standards.InCatalogueOrder())
                 {
                     <option value="@standard.Id">@standard.ShortName</option>
                 }
@@ -72,21 +69,29 @@ else
                 {
                     <option value="@profile.Id">@ProfileText(profile)</option>
                 }
+                <option value="@Guid.Empty">@T["EndPlatesOnly"]</option>
             </select>
         </label>
 
-        <label>
-            <span>@T["SecondEndProfile"]</span>
-            <select id="secondEndProfile" @bind="form.SecondEndProfileId">
-                <option value="@Guid.Empty">@T["SameEndProfile"]</option>
-                @foreach (var profile in EndProfilesOfScale)
-                {
-                    <option value="@profile.Id">@ProfileText(profile)</option>
-                }
-            </select>
-        </label>
+        @if (form.HasEndProfiles)
+        {
+            <label>
+                <span>@T["SecondEndProfile"]</span>
+                <select id="secondEndProfile" @bind="form.SecondEndProfileId">
+                    <option value="@Guid.Empty">@T["SameEndProfile"]</option>
+                    @foreach (var profile in EndProfilesOfScale)
+                    {
+                        <option value="@profile.Id">@ProfileText(profile)</option>
+                    }
+                </select>
+            </label>
 
-        <label class="inline"><input type="checkbox" id="endewender" @bind="form.IsEndewender" /> @T["IsEndewender"]</label>
+            <label class="inline"><input type="checkbox" id="endewender" @bind="form.IsEndewender" /> @T["IsEndewender"]</label>
+        }
+        else
+        {
+            <p class="note" id="end-plates-only">@T["EndPlatesOnlyHelp"]</p>
+        }
 
         @if (form.Kind != ModuleTemplateKind.Curve)
         {
@@ -103,7 +108,7 @@ else
             </label>
             <label>
                 <span>@T["Angle"]</span>
-                <DecimalInput id="angle" @bind-Value="form.Angle" Quantity="Tellurian.Trains.Drawing.Editing.Input.Quantity.Angle" InvalidText="@T["InvalidNumber"]" />
+                <DecimalInput id="angle" @bind-Value="form.Angle" Quantity="Quantity.Angle" InvalidText="@T["InvalidNumber"]" />
             </label>
             <label>
                 <span>@T["CurveDirection"]</span>
@@ -129,7 +134,7 @@ else
         }
         <label>
             <span>@T["Width"]</span>
-            <DecimalInput id="width" @bind-Value="form.Width" placeholder="@T["WidthHint"]" InvalidText="@T["InvalidNumber"]" />
+            <DecimalInput id="width" @bind-Value="form.Width" placeholder="@(form.HasEndProfiles ? T["WidthHint"] : null)" InvalidText="@T["InvalidNumber"]" />
         </label>
 
         @if (errors.Count > 0)
@@ -209,7 +214,7 @@ else
             catalogue = await Catalogues.GetForChoicesAsync();
             form.Name = T["NewModuleName"];
             // Start with a standard that has end profiles, so the form can be submitted as it is.
-            var standards = catalogue.Standards.OrderBy(s => s.ShortName).ToList();
+            var standards = catalogue.Standards.InCatalogueOrder().ToList();
             var standard = standards.FirstOrDefault(s => catalogue.EndProfilesOf(s.Id ?? Guid.Empty).WithOutline().Any()) ?? standards.FirstOrDefault();
             if (standard is not null) UseStandard(standard);
         }
@@ -238,7 +243,7 @@ else
         errors = Validate().ToList();
         if (errors.Count > 0 || catalogue is null) return;
 
-        creating = new Tellurian.Trains.Schedules.Model.Drawings.Module { Name = form.Name, Prefix = form.Prefix, Number = form.Number }.Title;
+        creating = new Tellurian.Trains.Models.Drawings.Module { Name = form.Name, Prefix = form.Prefix, Number = form.Number }.Title;
         StateHasChanged();
         // Drawing a module takes a while in the browser; let it show the wait message first.
         await Task.Delay(ShowMessageDelay);
@@ -262,9 +267,9 @@ else
             Prefix = form.Prefix,
             ModuleOwners = form.ModuleOwners,
             Standard = catalogue.FindStandard(form.StandardId)!,
-            EndProfile = catalogue.FindEndProfile(form.EndProfileId)!,
-            SecondEndProfile = catalogue.FindEndProfile(form.SecondEndProfileId),
-            IsEndProfileSwitcher = form.IsEndewender,
+            EndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.EndProfileId) : null,
+            SecondEndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.SecondEndProfileId) : null,
+            IsEndProfileSwitcher = form.HasEndProfiles && form.IsEndewender,
             Straight = form.Straight ?? 0,
             Radius = form.Radius ?? 0,
             Angle = form.Angle ?? 0,
@@ -282,7 +287,7 @@ else
         }
         try
         {
-            var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile));
+            var json = ModuleDrawFiles.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile));
             created = await Documents.CreateAsync(json);
             if (notes.Count == 0) Navigation.NavigateTo(DrawingPage.Url(created.Id));
         }
@@ -295,14 +300,15 @@ else
     private IEnumerable<string> Validate()
     {
         foreach (var problem in ModuleValidation.Validate(form.Name, form.Prefix, form.Number)) yield return T[$"ModuleProblem_{problem.Code}"];
-        if (catalogue?.FindEndProfile(form.EndProfileId) is null) yield return T["EndProfileRequired"];
+        if (form.HasEndProfiles && catalogue?.FindEndProfile(form.EndProfileId) is null) yield return T["EndProfileRequired"];
+        if (!form.HasEndProfiles && form.Width is not > 0) yield return T["PlateWidthRequired"];
         if (form.Kind != ModuleTemplateKind.Curve && form.Straight is not > 0) yield return T.Format("MustBePositive", T["StraightLength"]);
         if (form.Kind != ModuleTemplateKind.Straight)
         {
             if (form.Radius is not > 0) yield return T.Format("MustBePositive", T["Radius"]);
             if (form.Angle is not (> 0 and <= 360)) yield return T.Format("AngleRange", T["Angle"]);
         }
-        if (form.Width is <= 0) yield return T.Format("MustBePositive", T["Width"]);
+        if (form.HasEndProfiles && form.Width is <= 0) yield return T.Format("MustBePositive", T["Width"]);
     }
 
     private sealed class Form
@@ -315,7 +321,10 @@ else
         public int? Number { get; set; }
         public string? ModuleOwners { get; set; }
         public Guid StandardId { get; set; }
+        /// <summary><see cref="Guid.Empty"/>: the module is drawn with its end plates only, and gets end profiles later.</summary>
         public Guid EndProfileId { get; set; }
+
+        public bool HasEndProfiles => EndProfileId != Guid.Empty;
 
         /// <summary><see cref="Guid.Empty"/>: the same as end A.</summary>
         public Guid SecondEndProfileId { get; set; }

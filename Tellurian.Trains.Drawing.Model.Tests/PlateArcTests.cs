@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 /// <summary>Arcs and fillets in a plate's upper edge, entered as a dimensioned drawing gives them.</summary>
@@ -86,9 +83,9 @@ public sealed class PlateArcTests
     {
         var plate = LowB96FromTheDrawing().WithSegment(11, PlateSegment.Fillet(10, FilletSide.Above))!;
         var profile = TestProfiles.FremoSingle().With(edited => { edited.Plate = plate; edited.Outline = plate.Outline(); edited.GroundLine = plate.GroundLine(); });
-        var json = Files.DrawingFileSerializer.Serialize(profile);
+        var json = DrawingFileSerializer.Serialize(profile);
         StringAssert.Contains(json, "\"side\": \"Above\"");
-        Assert.AreEqual(FilletSide.Above, Files.DrawingFileSerializer.DeserializeEndProfile(json).Plate!.Segments[11].Side);
+        Assert.AreEqual(FilletSide.Above, DrawingFileSerializer.DeserializeEndProfile(json).Plate!.Segments[11].Side);
         SchemaValidator.AssertValid(DrawingFileKind.EndProfile, json);
     }
 
@@ -134,7 +131,7 @@ public sealed class PlateArcTests
         var plate = LowB96FromTheDrawing();
         var profile = TestProfiles.FremoSingle().With(edited => { edited.Plate = plate; edited.Outline = plate.Outline(); edited.GroundLine = plate.GroundLine(); });
 
-        var read = Files.DrawingFileSerializer.DeserializeEndProfile(Files.DrawingFileSerializer.Serialize(profile));
+        var read = DrawingFileSerializer.DeserializeEndProfile(DrawingFileSerializer.Serialize(profile));
 
         var segments = PlateShape.From(read)!.Segments;
         Assert.AreEqual(PlateSegmentKind.Fillet, segments[^2].Kind, "The fillet is stored as a fillet, not as the arc it resolves to.");

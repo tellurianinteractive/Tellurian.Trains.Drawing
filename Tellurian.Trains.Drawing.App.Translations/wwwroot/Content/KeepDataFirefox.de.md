@@ -1,6 +1,6 @@
 # Deine Daten in Firefox behalten
 
-Firefox behält deine Einstellungen und Entwürfe, außer seine Datenschutzeinstellungen löschen sie beim Schließen. Wenn sie verschwinden:
+Firefox behält deine Entwürfe, deinen Katalog und deine Einstellungen, außer seine Datenschutzeinstellungen löschen sie beim Schließen. Wenn sie verschwinden:
 
 1. Öffne **Einstellungen** im ☰-Menü und wähle **Datenschutz & Sicherheit**.
 2. Klicke unter **Cookies und Website-Daten** auf **Ausnahmen verwalten…**, füge die Adresse dieser Website ein, klicke auf **Erlauben** (nicht *Für diese Sitzung erlauben*) und dann auf **Änderungen speichern**.

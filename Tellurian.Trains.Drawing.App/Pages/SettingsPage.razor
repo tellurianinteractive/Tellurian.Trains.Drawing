@@ -1,12 +1,10 @@
 @page "/settings"
 @using System.Globalization
+@using Tellurian.Trains.Drawing.App.Catalogues
 @using Tellurian.Trains.Drawing.App.Settings
-@using Tellurian.Trains.Drawing.Model.Catalogues
 @inject SettingsService Settings
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
-@inject IWorkbench Workbench
 @inject IFileService Files
-@inject BrowserEnvironment Browser
 @inject SafeReload Reload
 
 @* The user's settings (AP-8): kept in this browser, never written to drawing or catalogue files. They can be exported
@@ -76,31 +74,6 @@
         </div>
     </section>
 }
-@if (persisted is { } isPersisted)
-{
-    <section class="storage-status" aria-labelledby="storage-title">
-        <h2 id="storage-title">@T["StorageTitle"]</h2>
-        @if (isPersisted)
-        {
-            <p id="storage-persisted" class="note">@T["StoragePersisted"]</p>
-        }
-        else
-        {
-            <p id="storage-not-persisted" class="warning">@T["StorageNotPersisted"]</p>
-            <div class="toolbar">
-                <BusyButton Busy="busy" Key="persist" id="request-persistence" OnClick="RequestPersistenceAsync">@T["StorageAskToKeep"]</BusyButton>
-            </div>
-            @if (persistenceRefused)
-            {
-                <p id="storage-refused" class="note" role="status">@T["StorageRefused"]</p>
-            }
-        }
-        @* The advice for this browser: open when the browser doesn't keep the data, at hand otherwise, since some
-           browsers' privacy settings delete the data when they close even though it is kept. *@
-        <KeepDataHelp Browser="Browser.Capabilities.Kind" Open="!isPersisted" />
-    </section>
-}
-
 @code {
     /// <summary>The IO action running, if any (BusyButton).</summary>
     private readonly BusyState busy = new();
@@ -113,17 +86,12 @@
     private string? status;
     private string? message;
 
-    /// <summary>Whether the browser keeps the settings and drafts; null until known, or if it can't be told.</summary>
-    private bool? persisted;
-    private bool persistenceRefused;
-
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            scales = ScaleChoices.Of(await Catalogues.GetAsync());
+            scales = [.. ScaleChoices.Of(await Catalogues.GetAsync()).InCatalogueOrder()];
             ShowInForm(await Settings.GetAsync());
-            persisted = await Workbench.IsPersistedAsync();
         }
         catch (StorageException ex)
         {
@@ -133,19 +101,6 @@
 
     private void ShowInForm(UserSettings settings) =>
         form = new() { UserName = settings.UserName, CountryId = settings.CountryId, Scale = settings.Scale, ApiKey = settings.ApiKey };
-
-    private async Task RequestPersistenceAsync()
-    {
-        try
-        {
-            persisted = await Workbench.RequestPersistenceAsync();
-            persistenceRefused = persisted == false;
-        }
-        catch (StorageException ex)
-        {
-            message = T.Format("StorageError", ex.Message);
-        }
-    }
 
     private async Task SaveAsync()
     {
@@ -159,7 +114,6 @@
         try
         {
             await Settings.SaveAsync(new() { UserName = form.UserName, CountryId = form.CountryId, Scale = form.Scale, ApiKey = form.ApiKey });
-            persisted = await Workbench.IsPersistedAsync();
             message = null;
             return true;
         }
@@ -201,7 +155,6 @@
             }
             await Settings.SaveAsync(file.Settings);
             ShowInForm(await Settings.GetAsync());
-            persisted = await Workbench.IsPersistedAsync();
             message = null;
             status = T["SettingsImported"];
             if (file.Culture is { } culture && culture != CultureInfo.CurrentUICulture.Name && AppLanguages.All.Select(AppLanguages.CultureOf).Contains(culture))

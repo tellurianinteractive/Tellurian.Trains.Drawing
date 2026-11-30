@@ -1,9 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using System.Text.Json.Nodes;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using OperationLocationKind = Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind;
+using OperationLocationKind = Tellurian.Trains.Models.Layouts.OperationLocationKind;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -17,9 +14,9 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 public sealed class SchemaVersion2MigrationTests
 {
     private const string ModuleFile = "station-3-sections.module.json";
-    private const string HallPlanFile = "club-meeting.hallplan.json";
+    private const string LayoutDrawingFile = "club-meeting.hallplan.json";
     private const string EndProfileFile = "fremo-h0-b96.endprofile.json";
-    private const string HallFile = "club-hall.hall.json";
+    private const string LocalityDrawingFile = "club-hall.hall.json";
 
     private static readonly string[] RemovedProperties =
     [
@@ -60,8 +57,8 @@ public sealed class SchemaVersion2MigrationTests
     {
         var module = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(Version1(ModuleFile).ToJsonString()));
         var endProfile = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(Version1(EndProfileFile).ToJsonString()));
-        var hall = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeHall(Version1(HallFile).ToJsonString()));
-        foreach (var (kind, json) in new[] { (DrawingFileKind.Module, module), (DrawingFileKind.EndProfile, endProfile), (DrawingFileKind.Hall, hall) })
+        var locality = DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeLocalityDrawing(Version1(LocalityDrawingFile).ToJsonString()));
+        foreach (var (kind, json) in new[] { (DrawingFileKind.Module, module), (DrawingFileKind.EndProfile, endProfile), (DrawingFileKind.Locality, locality) })
         {
             Assert.AreEqual(DrawingFileFormat.CurrentSchemaVersion(kind), DrawingFileSerializer.ReadHeader(json).SchemaVersion, kind.ToString());
             SchemaValidator.AssertValid(kind, json);
@@ -332,7 +329,7 @@ public sealed class SchemaVersion2MigrationTests
     public void ADevelopmentVersion2FileBecomesTheModuleOfTheSharedModel(bool isAutoDrawn)
     {
         var module = isAutoDrawn
-            ? TestModules.Straight().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby" }; }).WithGeneratedTrackList()
+            ? TestModules.Straight().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" }; }).WithGeneratedTrackList()
             : TestModules.WithEverything();
         if (isAutoDrawn) module = module.With(c => c.Drawing = module.Drawing.With(edited => edited.AutoDraw = module.Drawing.AutoDraw! with { Parameters = module.Drawing.AutoDraw.Parameters with { Number = 12, Prefix = "AOw", ModuleOwners = "A. Owner, Club" } }));
         var content = ModuleFileContent.Create(module, TestCatalogue.Lookup);
@@ -371,13 +368,13 @@ public sealed class SchemaVersion2MigrationTests
     [TestMethod]
     public void AFileInTheShapeOfTodayIsReadAndWrittenBackUnchanged()
     {
-        var plan = TestHalls.Plan(TestCatalogue.Instance);
+        var plan = TestLocalityDrawings.Plan(TestCatalogue.Instance);
         var files = new (DrawingFileKind Kind, string Json, Func<string, string> ReadAndWrite)[]
         {
             (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.WithEverything(), TestCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
             (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.Junction().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.ConfigurationLabel = "Short"; }), TestCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
-            (DrawingFileKind.HallPlan, DrawingFileSerializer.Serialize(plan), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeHallPlan(json))),
-            (DrawingFileKind.Hall, DrawingFileSerializer.Serialize(plan.Hall), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeHall(json))),
+            (DrawingFileKind.Layout, DrawingFileSerializer.Serialize(plan), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeLayoutDrawing(json))),
+            (DrawingFileKind.Locality, DrawingFileSerializer.Serialize(plan.Locality), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeLocalityDrawing(json))),
             (DrawingFileKind.Catalogue, DrawingFileSerializer.Serialize(TestCatalogue.Instance), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeCatalogue(json))),
             (DrawingFileKind.EndProfile, DrawingFileSerializer.Serialize(TestProfiles.Asymmetric()), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(json))),
         };
@@ -386,23 +383,23 @@ public sealed class SchemaVersion2MigrationTests
     }
 
     [TestMethod]
-    public void AVersion1HallIsReadAndWrittenAsVersion2WithEnumValuesAsInTheCode()
+    public void AVersion1LocalityDrawingIsReadAndWrittenAsVersion2WithEnumValuesAsInTheCode()
     {
-        var file = Version1(HallFile);
+        var file = Version1(LocalityDrawingFile);
         Assert.AreEqual("hall", (string)file["kind"]!, "The version 1 file has its enum values in camelCase.");
 
-        var hall = DrawingFileSerializer.DeserializeHall(file.ToJsonString());
+        var locality = DrawingFileSerializer.DeserializeLocalityDrawing(file.ToJsonString());
 
-        Assert.AreEqual((string)file["content"]!["name"]!, hall.Name);
-        CollectionAssert.Contains(hall.Obstacles.Select(o => o.Kind).ToArray(), ObstacleKind.Pillar);
-        CollectionAssert.Contains(hall.Doors.Select(d => d.Kind).ToArray(), DoorKind.EmergencyExit);
-        var written = DrawingFileSerializer.Serialize(hall);
-        Assert.AreEqual(new DrawingFileHeader(DrawingFileKind.Hall, 2, ModuleDrawVersion.Current), DrawingFileSerializer.ReadHeader(written));
+        Assert.AreEqual((string)file["content"]!["name"]!, locality.Name);
+        CollectionAssert.Contains(locality.Obstacles.Select(o => o.Kind).ToArray(), ObstacleKind.Pillar);
+        CollectionAssert.Contains(locality.Doors.Select(d => d.Kind).ToArray(), DoorKind.EmergencyExit);
+        var written = DrawingFileSerializer.Serialize(locality, ModuleDrawVersion.Current);
+        Assert.AreEqual(new DrawingFileHeader(DrawingFileKind.Locality, 2, ModuleDrawVersion.Current), DrawingFileSerializer.ReadHeader(written));
         StringAssert.Contains(written, "\"kind\": \"Hall\"");
         StringAssert.Contains(written, "\"kind\": \"Pillar\"");
         StringAssert.Contains(written, "\"kind\": \"EmergencyExit\"");
         Assert.DoesNotContain("\"kind\": \"pillar\"", written);
-        SchemaValidator.AssertValid(DrawingFileKind.Hall, written);
+        SchemaValidator.AssertValid(DrawingFileKind.Locality, written);
     }
 
     [TestMethod]
@@ -513,10 +510,10 @@ public sealed class SchemaVersion2MigrationTests
     }
 
     [TestMethod]
-    public void AVersion1HallPlanIsRefused()
+    public void AVersion1LayoutDrawingIsRefused()
     {
-        // No released version made a hall plan; the shape of version 2 is a layout in a hall (owner's decision 2026-11-22).
-        var exception = Assert.ThrowsExactly<DrawingFileException>(() => DrawingFileSerializer.DeserializeHallPlan(Version1(HallPlanFile).ToJsonString()));
+        // No released version made a layout drawing; the shape of version 2 is a layout in a locality (owner's decision 2026-11-22).
+        var exception = Assert.ThrowsExactly<DrawingFileException>(() => DrawingFileSerializer.DeserializeLayoutDrawing(Version1(LayoutDrawingFile).ToJsonString()));
         Assert.AreEqual(DrawingFileError.InvalidContent, exception.Error);
     }
 

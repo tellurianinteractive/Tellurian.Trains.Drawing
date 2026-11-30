@@ -1,7 +1,5 @@
 @page "/new/endprofile"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
 @inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -26,7 +24,7 @@
         <label>
             <span>@T["Standard"]</span>
             <select id="standard" value="@form.StandardId" @onchange="SelectStandard">
-                @foreach (var standard in catalogue.Standards.OrderBy(s => s.ShortName))
+                @foreach (var standard in catalogue.Standards.InCatalogueOrder())
                 {
                     <option value="@standard.Id">@standard.ShortName</option>
                 }
@@ -99,7 +97,7 @@
         try
         {
             catalogue = await Catalogues.GetForChoicesAsync();
-            var standards = catalogue.Standards.OrderBy(s => s.ShortName).ToList();
+            var standards = catalogue.Standards.InCatalogueOrder().ToList();
             drawingFor = From is { } id ? (await Catalogues.GetAsync()).FindEndProfile(id) : null;
             var standard = drawingFor?.Standards.Select(s => catalogue.FindStandard(s.Id)).FirstOrDefault(s => s is not null)
                 ?? standards.FirstOrDefault(s => catalogue.EndProfilesOf(s.Id ?? Guid.Empty).Any(p => p.HasOutline()))
@@ -178,7 +176,7 @@
         if (drawingFor is { } existing) profile = Drawn(existing, profile);
         try
         {
-            var draft = await Documents.CreateAsync(Model.Files.DrawingFileSerializer.Serialize(profile));
+            var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(profile));
             Navigation.NavigateTo(DrawingPage.Url(draft.Id));
         }
         catch (StorageException ex)

@@ -1,5 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Files;
-
 namespace Tellurian.Trains.Drawing.App.Storage;
 
 /// <summary>A file the user opened or saved recently, shown on the start page (UC-5).</summary>

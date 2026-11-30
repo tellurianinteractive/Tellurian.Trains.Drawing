@@ -1,8 +1,8 @@
 @page "/catalogue"
+@page "/catalogue/{Section}"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
 @inject CatalogueService Catalogues
+@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
 @inject BrowserDialogs Dialogs
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -13,13 +13,17 @@
 <p>@T["CatalogueIntro"]</p>
 
 <div class="toolbar">
-    <BusyButton Busy="busy" Key="fetch" id="fetch-registry" OnClick="FetchFromRegistryAsync">@T["FetchFromRegistry"]</BusyButton>
+    <BusyButton Busy="busy" Key="fetch" id="fetch-registry" Disabled="@(!hasApiKey)" title="@(hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="FetchFromRegistryAsync">@T["FetchFromRegistry"]</BusyButton>
     <BusyButton Busy="busy" Key="import-files" id="import-files" OnClick="() => ImportAsync(ImportSourceKind.Files)">@T["ImportFiles"]</BusyButton>
     <BusyButton Busy="busy" Key="import-archive" id="import-archive" OnClick="() => ImportAsync(ImportSourceKind.Archive)">@T["ImportArchive"]</BusyButton>
     <BusyButton Busy="busy" Key="import-folder" id="import-folder" OnClick="() => ImportAsync(ImportSourceKind.Folder)">@T["ImportFolder"]</BusyButton>
     <BusyButton Busy="busy" Key="export" id="export" OnClick="ExportAsync">@T["ExportCatalogue"]</BusyButton>
 </div>
 
+@if (!hasApiKey)
+{
+    <p class="note" id="api-key-needed">@T["ApiKeyNeeded"] <a href="@SettingsPage.Url">@T["Settings"]</a> <HelpButton For="Settings" Title="@T["HowToGetApiKey"]" /></p>
+}
 @if (message is not null)
 {
     <p class="error" role="alert">@message</p>
@@ -27,6 +31,18 @@
 @if (status is not null)
 {
     <p class="status" role="status">@status</p>
+}
+@if (registryProblems.Count > 0)
+{
+    <div class="error" id="registry-problems">
+        <p>@T["CouldNotOpen"]</p>
+        <ul>
+            @foreach (var problem in registryProblems)
+            {
+                <li><b>@problem.Name</b>: @problem.Message</li>
+            }
+        </ul>
+    </div>
 }
 
 @if (catalogue is not null && preview is null && user is { Standards.Count: 0, EndProfiles.Count: 0 })
@@ -63,6 +79,10 @@
         {
             <p id="import-entries">@T.Format("ImportEntries", preview.Entries.Standards.Count, preview.Entries.AddOns.Count, preview.Entries.Overrides.Count)</p>
         }
+        @if (preview.Entries.Localities.Count > 0)
+        {
+            <p id="import-localities">@T.Format("ImportLocalities", preview.Entries.Localities.Count)</p>
+        }
         @if (preview.Items.Count == 0)
         {
             <p class="empty">@T["NoEndProfilesFound"]</p>
@@ -74,7 +94,7 @@
                     <tr><th>@T["Import"]</th><th>@T["EndProfile"]</th><th>@T["ImportStatus"]</th><th>@T["Differences"]</th></tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in preview.Items)
+                    @foreach (var item in preview.Items.InCatalogueOrder())
                     {
                         <tr class="@item.Status.ToString().ToLowerInvariant()">
                             <td>
@@ -94,117 +114,162 @@
 
 @if (catalogue is not null && user is not null)
 {
-    <section class="end-profiles">
-        <h2>@T["EndProfiles"]</h2>
-        <table class="table">
-            <thead>
-                <tr><th>@T["Scale"]</th><th>@T["Standards"]</th><th>@T["EndProfile"]</th><th>@T["Actions"]</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var profile in catalogue.EndProfiles.OrderBy(p => p.Scale).ThenBy(p => p.Designation))
-                {
-                    <tr>
-                        <td>@profile.Scale</td>
-                        <td>@string.Join(", ", profile.Standards.Select(s => s.Name))</td>
-                        <td>@profile.Designation</td>
-                        <td class="actions">
-                            @if (profile.HasOutline())
-                            {
-                                <BusyButton Busy="busy" Key="@($"copy-{profile.Id}")" Class="icon" title="@T["Copy"]" aria-label="@T["Copy"]" OnClick="() => CopyAsync(profile)"><i class="fa-solid fa-copy"></i></BusyButton>
-                                <BusyButton Busy="busy" Key="@($"edit-{profile.Id}")" Class="icon edit-profile" title="@T["EditAsDraft"]" aria-label="@T["EditAsDraft"]" OnClick="() => EditAsync(profile)"><i class="fa-solid fa-pen"></i></BusyButton>
-                            }
-                            else
-                            {
-                                <a class="button icon create-drawing" href="@NewEndProfilePage.Url(profile.Id)" title="@T["CreateDrawing"]" aria-label="@T["CreateDrawing"]"><i class="fa-solid fa-pen-ruler"></i></a>
-                            }
-                            <BusyButton Busy="busy" Key="@($"delete-{profile.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(profile.Designation, () => Catalogues.DeleteEndProfileAsync(profile.Id))"><i class="fa-solid fa-trash-can"></i></BusyButton>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </section>
-
-    <section class="standards">
-        <h2>@T["Standards"]</h2>
-        <div class="toolbar"><a class="button" id="new-standard" href="catalogue/standard/new">@T["NewStandard"]</a></div>
-        <table class="table">
-            <thead>
-                <tr><th>@T["Scale"]</th><th>@T["Standard"]</th><th>@T["Field_Countries"]</th><th>@T["Actions"]</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var standard in catalogue.Standards.OrderBy(s => s.ScaleName).ThenBy(s => s.ShortName))
-                {
-                    <tr>
-                        <td>@standard.ScaleName</td>
-                        <td>@standard.ShortName</td>
-                        <td>@string.Join(", ", standard.Countries ?? [])</td>
-                        <td class="actions">
-                            <a class="button icon" href="catalogue/standard/@standard.Id" title="@T["Edit"]" aria-label="@T["Edit"]"><i class="fa-solid fa-pen"></i></a>
-                            <BusyButton Busy="busy" Key="@($"delete-{standard.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(standard.ShortName, () => Catalogues.DeleteStandardAsync(standard.Id ?? Guid.Empty))"><i class="fa-solid fa-trash-can"></i></BusyButton>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </section>
-
-    <section class="add-ons">
-        <h2>@T["AddOns"]</h2>
-        <div class="toolbar"><a class="button" id="new-addon" href="catalogue/addon/new">@T["NewAddOn"]</a></div>
-        <table class="table">
-            <thead>
-                <tr><th>@T["AddOn"]</th><th>@T["Field_BaseStandardId"]</th><th>@T["Field_Description"]</th><th></th></tr>
-            </thead>
-            <tbody>
-                @foreach (var addOn in catalogue.AddOns.OrderBy(a => a.ShortName))
-                {
-                    <tr>
-                        <td>@addOn.ShortName</td>
-                        <td>@catalogue.FindStandard(addOn.BaseStandardId)?.ShortName</td>
-                        <td>@addOn.Description</td>
-                        <td class="actions">
-                            <a href="catalogue/addon/@addOn.Id">@T["Edit"]</a>
-                            <BusyButton Busy="busy" Key="@($"delete-{addOn.Id}")" Class="link" OnClick="() => RemoveAsync(addOn.ShortName, () => Catalogues.DeleteAddOnAsync(addOn.Id))">@T["Delete"]</BusyButton>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </section>
-
-    <section class="overrides">
-        <h2>@T["Overrides"]</h2>
-        <div class="toolbar"><a class="button" id="new-override" href="catalogue/override">@T["NewOverride"]</a></div>
-        @if (catalogue.Overrides.Count == 0)
+    <nav class="tabs" aria-label="@T["Catalogue"]">
+        @foreach (var tab in Enum.GetValues<CatalogueTab>())
         {
-            <p class="empty">@T["NoOverrides"]</p>
+            <a href="@Url(tab)" id="@($"tab-{Slug(tab)}")" class="@(tab == Tab ? "active" : null)" aria-current="@(tab == Tab ? "page" : null)">@T[TabTextKey(tab)]</a>
         }
-        else
-        {
-            <table class="table">
-                <thead>
-                    <tr><th>@T["Field_FirstEndProfileId"]</th><th>@T["Field_SecondEndProfileId"]</th><th>@T["Field_Fit"]</th><th>@T["Field_Note"]</th><th></th></tr>
-                </thead>
-                <tbody>
-                    @foreach (var entry in catalogue.Overrides)
-                    {
-                        var name = $"{catalogue.FindEndProfile(entry.FirstEndProfileId)?.Designation} – {catalogue.FindEndProfile(entry.SecondEndProfileId)?.Designation}";
-                        <tr>
-                            <td>@catalogue.FindEndProfile(entry.FirstEndProfileId)?.Designation</td>
-                            <td>@catalogue.FindEndProfile(entry.SecondEndProfileId)?.Designation</td>
-                            <td>@T[$"Fit_{entry.Fit}"]</td>
-                            <td>@entry.Note</td>
-                            <td class="actions">
-                                <a href="@OverrideEditorPage.Url(entry)">@T["Edit"]</a>
-                                <BusyButton Busy="busy" Key="@($"delete-{entry.FirstEndProfileId}-{entry.SecondEndProfileId}")" Class="link" OnClick="() => RemoveAsync(name, () => Catalogues.DeleteOverrideAsync(entry))">@T["Delete"]</BusyButton>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
-    </section>
+    </nav>
+
+    @switch (Tab)
+    {
+        case CatalogueTab.Standards:
+            <section class="standards">
+                <h2>@T["Standards"]</h2>
+                <div class="toolbar">
+                    <a class="button" id="new-standard" href="catalogue/standard/new">@T["AddStandard"]</a>
+                    <a class="button" id="new-addon" href="catalogue/addon/new">@T["NewAddOn"]</a>
+                </div>
+                @* Each standard with its add-ons below it; add-ons whose standard the catalogue lacks last. *@
+                <table class="table">
+                    <thead>
+                        <tr><th>@T["Scale"]</th><th>@T["Standard"]</th><th>@T["Field_Countries"]</th><th>@T["Field_Description"]</th><th>@T["Actions"]</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var standard in catalogue.Standards.InCatalogueOrder())
+                        {
+                            <tr class="standard">
+                                <td>@standard.ScaleName</td>
+                                <td>@standard.ShortName</td>
+                                <td>@string.Join(", ", standard.Countries ?? [])</td>
+                                <td></td>
+                                <td class="actions">
+                                    <a class="button icon" href="catalogue/standard/@standard.Id" title="@T["Edit"]" aria-label="@T["Edit"]"><i class="fa-solid fa-pen"></i></a>
+                                    <BusyButton Busy="busy" Key="@($"delete-{standard.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(standard.ShortName, () => Catalogues.DeleteStandardAsync(standard.Id ?? Guid.Empty))"><i class="fa-solid fa-trash-can"></i></BusyButton>
+                                </td>
+                            </tr>
+                            @if (standard.Id is { } standardId)
+                            {
+                                @foreach (var addOn in catalogue.AddOnsOf(standardId).InCatalogueOrder(catalogue))
+                                {
+                                    @AddOnRow(addOn, null)
+                                }
+                            }
+                        }
+                        @foreach (var addOn in catalogue.AddOns.Where(a => catalogue.FindStandard(a.BaseStandardId) is null).InCatalogueOrder(catalogue))
+                        {
+                            @AddOnRow(addOn, T.Format("Problem_BaseStandardUnknown", addOn.ShortName))
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            break;
+        case CatalogueTab.EndProfiles:
+            <section class="end-profiles">
+                <h2>@T["EndProfiles"]</h2>
+                <table class="table">
+                    <thead>
+                        <tr><th>@T["Scale"]</th><th>@T["Standards"]</th><th>@T["EndProfile"]</th><th>@T["Actions"]</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var profile in catalogue.EndProfiles.InCatalogueOrder())
+                        {
+                            <tr>
+                                <td>@profile.Scale</td>
+                                <td>@string.Join(", ", profile.Standards.Select(s => s.Name))</td>
+                                <td>@profile.Designation</td>
+                                <td class="actions">
+                                    @if (profile.HasOutline())
+                                    {
+                                        <BusyButton Busy="busy" Key="@($"copy-{profile.Id}")" Class="icon" title="@T["Copy"]" aria-label="@T["Copy"]" OnClick="() => CopyAsync(profile)"><i class="fa-solid fa-copy"></i></BusyButton>
+                                        <BusyButton Busy="busy" Key="@($"edit-{profile.Id}")" Class="icon edit-profile" title="@T["EditAsDraft"]" aria-label="@T["EditAsDraft"]" OnClick="() => EditAsync(profile)"><i class="fa-solid fa-pen"></i></BusyButton>
+                                    }
+                                    else
+                                    {
+                                        <a class="button icon create-drawing" href="@NewEndProfilePage.Url(profile.Id)" title="@T["CreateDrawing"]" aria-label="@T["CreateDrawing"]"><i class="fa-solid fa-pen-ruler"></i></a>
+                                    }
+                                    <BusyButton Busy="busy" Key="@($"delete-{profile.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(profile.Designation, () => Catalogues.DeleteEndProfileAsync(profile.Id))"><i class="fa-solid fa-trash-can"></i></BusyButton>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="overrides">
+                <h2>@T["Overrides"]</h2>
+                <div class="toolbar"><a class="button" id="new-override" href="catalogue/override">@T["NewOverride"]</a></div>
+                @if (catalogue.Overrides.Count == 0)
+                {
+                    <p class="empty">@T["NoOverrides"]</p>
+                }
+                else
+                {
+                    <table class="table">
+                        <thead>
+                            <tr><th>@T["Field_FirstEndProfileId"]</th><th>@T["Field_SecondEndProfileId"]</th><th>@T["Field_Fit"]</th><th>@T["Field_Note"]</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var entry in catalogue.Overrides.InCatalogueOrder(catalogue))
+                            {
+                                var name = $"{catalogue.FindEndProfile(entry.FirstEndProfileId)?.Designation} – {catalogue.FindEndProfile(entry.SecondEndProfileId)?.Designation}";
+                                <tr>
+                                    <td>@catalogue.FindEndProfile(entry.FirstEndProfileId)?.Designation</td>
+                                    <td>@catalogue.FindEndProfile(entry.SecondEndProfileId)?.Designation</td>
+                                    <td>@T[$"Fit_{entry.Fit}"]</td>
+                                    <td>@entry.Note</td>
+                                    <td class="actions">
+                                        <a href="@OverrideEditorPage.Url(entry)">@T["Edit"]</a>
+                                        <BusyButton Busy="busy" Key="@($"delete-{entry.FirstEndProfileId}-{entry.SecondEndProfileId}")" Class="link" OnClick="() => RemoveAsync(name, () => Catalogues.DeleteOverrideAsync(entry))">@T["Delete"]</BusyButton>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </section>
+            break;
+        default:
+            <section class="localities">
+                <h2>@T["Localities"]</h2>
+                <p class="note">@T["LocalitiesIntro"]</p>
+                @if (catalogue.Localities.Count == 0)
+                {
+                    <p class="empty" id="no-localities">@T["NoLocalities"]</p>
+                }
+                else
+                {
+                    <table class="table">
+                        <thead>
+                            <tr><th>@T["Locality"]</th><th>@T["Address"]</th><th>@T["Actions"]</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var locality in catalogue.Localities.InCatalogueOrder())
+                            {
+                                <tr>
+                                    <td>@locality.Name @if (!locality.HasDrawing) { <span class="detail">@T["NoDrawing"]</span> }</td>
+                                    <td>@locality.Address</td>
+                                    <td class="actions">
+                                        @if (locality.Drawing is { } drawing)
+                                        {
+                                            <BusyButton Busy="busy" Key="@($"edit-{locality.Id}")" Class="icon edit-locality" title="@T["EditAsDraft"]" aria-label="@T["EditAsDraft"]" OnClick="() => EditAsync(drawing)"><i class="fa-solid fa-pen"></i></BusyButton>
+                                        }
+                                        else
+                                        {
+                                            <a class="button icon create-locality-drawing" href="@NewLocalityDrawingPage.UrlFor(locality.Id)" title="@T["CreateDrawing"]" aria-label="@T["CreateDrawing"]"><i class="fa-solid fa-pen-ruler"></i></a>
+                                        }
+                                        <BusyButton Busy="busy" Key="@($"delete-{locality.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(locality.Name, () => Catalogues.DeleteLocalityAsync(locality.Id))"><i class="fa-solid fa-trash-can"></i></BusyButton>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </section>
+
+            break;
+    }
 }
 
 @code {
@@ -213,17 +278,58 @@
 
     private Catalogue? catalogue;
     private Catalogue? user;
+    /// <summary>Whether there is a Module Registry API key in the settings, which fetching from the Registry needs.</summary>
+    private bool hasApiKey;
     private CatalogueImportPreview? preview;
     private HashSet<EndProfileImportItem> chosen = [];
     private string? message;
     private string? status;
+    /// <summary>What couldn't be read in the Module Registry's answer, if anything.</summary>
+    private IReadOnlyList<ImportProblem> registryProblems = [];
 
     protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    /// <summary>The tab shown: <c>standards</c> (the default), <c>endprofiles</c> or <c>localities</c>.</summary>
+    [Parameter] public string? Section { get; set; }
+
+    /// <summary>What a tab of the catalogue shows: standards with their add-ons, end profiles with their overrides, or localities.</summary>
+    public enum CatalogueTab { Standards, EndProfiles, Localities }
+
+    private CatalogueTab Tab => TabOf(Section);
+
+    /// <summary>The address of a tab of the catalogue.</summary>
+    public static string Url(CatalogueTab tab) => $"catalogue/{Slug(tab)}";
+
+    /// <summary>The tab of a section in the address; the standards for none or an unknown one.</summary>
+    public static CatalogueTab TabOf(string? section) =>
+        Enum.GetValues<CatalogueTab>().FirstOrDefault(t => string.Equals(Slug(t), section, StringComparison.OrdinalIgnoreCase));
+
+    private static string Slug(CatalogueTab tab) => tab.ToString().ToLowerInvariant();
+
+    private static string TabTextKey(CatalogueTab tab) => tab switch
+    {
+        CatalogueTab.Standards => "Standards",
+        CatalogueTab.EndProfiles => "EndProfiles",
+        _ => "Localities",
+    };
+
+    /// <summary>An add-on's row under its standard: indented, with its description, or <paramref name="problem"/> when its standard is missing.</summary>
+    private RenderFragment AddOnRow(StandardAddOn addOn, string? problem) => @<tr class="add-on">
+        <td></td>
+        <td><span class="add-on-name" title="@T["AddOn"]">@addOn.ShortName</span></td>
+        <td></td>
+        <td>@if (problem is null) { @addOn.Description } else { <span class="warning">@problem</span> }</td>
+        <td class="actions">
+            <a class="button icon" href="catalogue/addon/@addOn.Id" title="@T["Edit"]" aria-label="@T["Edit"]"><i class="fa-solid fa-pen"></i></a>
+            <BusyButton Busy="busy" Key="@($"delete-{addOn.Id}")" Class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" OnClick="() => RemoveAsync(addOn.ShortName, () => Catalogues.DeleteAddOnAsync(addOn.Id))"><i class="fa-solid fa-trash-can"></i></BusyButton>
+        </td>
+    </tr>;
 
     private async Task LoadAsync()
     {
         try
         {
+            hasApiKey = await Settings.ApiKeyAsync() is not null;
             user = await Catalogues.GetUserAsync();
             catalogue = await Catalogues.GetForChoicesAsync();
         }
@@ -250,11 +356,17 @@
         chosen = [.. result.Items.Where(i => i.IsChosenByDefault)];
     });
 
-    /// <summary>Fetches the Module Registry's catalogue for the scale and country in the settings (CA-5).</summary>
+    /// <summary>
+    /// Imports the Module Registry's catalogue for the scale and country in the settings at once, without a preview
+    /// (CA-5): the Registry is the truth, and errors in it are corrected there.
+    /// </summary>
     private async Task FetchFromRegistryAsync() => await RunAsync(async () =>
     {
-        preview = await Catalogues.FetchFromModuleRegistryAsync();
-        chosen = [.. preview.Items.Where(i => i.IsChosenByDefault)];
+        preview = null;
+        chosen = [];
+        var imported = await Catalogues.ImportFromModuleRegistryAsync();
+        registryProblems = imported.Problems;
+        status = T.Format("ImportedFromRegistry", imported.Standards, imported.EndProfiles, imported.Localities);
     });
 
     private async Task ApplyImportAsync() => await RunAsync(async () =>
@@ -281,7 +393,14 @@
     /// <summary>Opens one of the user's end profiles in the editor, as a draft (EP-1).</summary>
     private async Task EditAsync(EndProfile profile) => await RunAsync(async () =>
     {
-        var draft = await Documents.EditAsync(DrawingFileSerializer.Serialize(profile));
+        var draft = await Documents.EditAsync(ModuleDrawFiles.Serialize(profile));
+        Navigation.NavigateTo(DrawingPage.Url(draft.Id));
+    });
+
+    /// <summary>Opens the drawing of one of the catalogue's localities in the editor, as a draft.</summary>
+    private async Task EditAsync(LocalityDrawing drawing) => await RunAsync(async () =>
+    {
+        var draft = await Documents.EditAsync(ModuleDrawFiles.Serialize(drawing));
         Navigation.NavigateTo(DrawingPage.Url(draft.Id));
     });
 
@@ -296,6 +415,7 @@
     {
         message = null;
         status = null;
+        registryProblems = [];
         try
         {
             await action();

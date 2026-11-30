@@ -1,9 +1,6 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
-using Tellurian.Trains.Schedules.Model.Drawings.Tracks;
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
-using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using Tellurian.Trains.Models.Drawings.Geometry;
+using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 
@@ -66,6 +63,50 @@ public static class ModuleRedraw
         return Redraw(content, changed, catalogue.With(profile), mirrored: false, keepOrientation: label => label != exitLabel);
     }
 
+    /// <summary>
+    /// The module with <paramref name="profile"/> on the end plate with <paramref name="plateId"/>, or without an end profile
+    /// there when it is null, redrawn; null if it can't be redrawn or doesn't have that plate. The plate keeps its width,
+    /// so an end profile can be narrower or wider than it, and the end profile keeps its offset along the plate. The other
+    /// plates keep their end profiles and orientations.
+    /// </summary>
+    public static ModuleFileContent? WithPlateEndProfile(ModuleFileContent content, int plateId, EndProfile? profile, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        if (PlateParameters(content, plateId) is not { } parameters || ModuleAutoDraw.ExitOnPlate(parameters, plateId) is not { } onPlate) return null;
+        var changed = parameters with
+        {
+            Exits = [.. parameters.Exits.Select(e => e == onPlate ? e with { EndProfile = profile?.Designation ?? string.Empty, EndProfileId = profile?.Id } : e)],
+        };
+        return Redraw(content, changed, profile is null ? catalogue : catalogue.With(profile), mirrored: false, keepOrientation: label => label != onPlate.Label);
+    }
+
+    /// <summary>
+    /// The module with the end profile on the end plate with <paramref name="plateId"/> moved along the plate, its centre
+    /// line <paramref name="offset"/> mm from the centre of the plate in end view X (positive towards the plate's right
+    /// corner, as seen from outside), redrawn; null if it can't be redrawn or doesn't have that plate. The plates keep
+    /// their widths.
+    /// </summary>
+    public static ModuleFileContent? WithPlateOffset(ModuleFileContent content, int plateId, double offset, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        if (PlateParameters(content, plateId) is not { } parameters || ModuleAutoDraw.ExitOnPlate(parameters, plateId) is not { } onPlate) return null;
+        var changed = parameters with { Exits = [.. parameters.Exits.Select(e => e == onPlate ? e with { PlateOffset = offset } : e)] };
+        return Redraw(content, changed, catalogue, mirrored: false, keepOrientation: _ => true);
+    }
+
+    /// <summary>
+    /// The parameters the module was drawn from, with the width of its end plates fixed at what they are, so that they
+    /// stay as they are when end profiles change; null if it can't be redrawn or doesn't have the plate.
+    /// </summary>
+    private static AutoDrawParameters? PlateParameters(ModuleFileContent content, int plateId)
+    {
+        var drawing = content.Module.Drawing;
+        if (drawing.AutoDraw?.Parameters is not { } parameters || drawing.EndPlate(plateId) is not { } plate) return null;
+        return parameters.PlateWidth is > 0 ? parameters : parameters with { PlateWidth = plate.Width };
+    }
+
     /// <summary>The module with its curve turning the other way, redrawn; null if it can't be redrawn or has no curve.</summary>
     public static ModuleFileContent? WithCurveFlipped(ModuleFileContent content, Catalogue catalogue)
     {
@@ -116,7 +157,7 @@ public static class ModuleRedraw
         var exits = redrawn.Exits
             .Select(e => keepOrientation(e.Label) && old.Exit(e.Label) is { } before ? e.With(edited => edited.Orientation = before.Orientation) : e)
             .ToList();
-        var drawing = old.With(edited => { edited.Exits = exits; edited.MainPath = redrawn.MainPath; edited.Sides = redrawn.Sides; edited.Sections = redrawn.Sections; edited.InternalJoints = redrawn.InternalJoints; edited.TrackElements = [.. elements]; edited.OperatorSpaces = redrawn.OperatorSpaces; edited.PublicSides = redrawn.PublicSides; edited.DuckUnderAreas = redrawn.DuckUnderAreas; edited.Labels = redrawn.Labels; edited.RegistryMeasures = redrawn.RegistryMeasures; edited.AutoDraw = redrawn.AutoDraw; });
+        var drawing = old.With(edited => { edited.EndPlates = redrawn.EndPlates; edited.Exits = exits; edited.MainPath = redrawn.MainPath; edited.Sides = redrawn.Sides; edited.Sections = redrawn.Sections; edited.InternalJoints = redrawn.InternalJoints; edited.TrackElements = [.. elements]; edited.OperatorSpaces = redrawn.OperatorSpaces; edited.PublicSides = redrawn.PublicSides; edited.DuckUnderAreas = redrawn.DuckUnderAreas; edited.Labels = redrawn.Labels; edited.RegistryMeasures = redrawn.RegistryMeasures; edited.AutoDraw = redrawn.AutoDraw; });
         drawing = WithJointsFrom(old, drawing, mirrored, Lookup);
         var profiles = drawing.Exits.Select(e => e.EndProfile.Id).Distinct().Select(Lookup).OfType<EndProfile>().ToList();
         return WithDrawing(content, drawing, profiles, tracks);

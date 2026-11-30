@@ -3,9 +3,6 @@ using System.Resources;
 using System.Text.RegularExpressions;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Translations.Resources;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Resources;
 
@@ -44,10 +41,10 @@ public sealed partial class AppTextsTests
             .Concat(Keys<JointFit>("Fit"))
             .Concat(Keys<RailSystem>("RailSystem"))
             .Concat(Keys<CatalogueProblemCode>("Problem"))
-            .Concat(Keys<Editing.EndProfiles.MeasureOrigin>("MeasureOrigin"))
-            .Concat(Keys<Tellurian.Trains.Schedules.Model.Layouts.TrackDirection>("TrackDirection"))
+            .Concat(Keys<MeasureOrigin>("MeasureOrigin"))
+            .Concat(Keys<Tellurian.Trains.Models.Layouts.TrackDirection>("TrackDirection"))
             .Concat(Keys<StationTrackProblemCode>("TrackProblem"))
-            .Concat(Keys<Tellurian.Trains.Schedules.Model.Layouts.OperationLocationKind>("LocationKind"))
+            .Concat(Keys<Tellurian.Trains.Models.Layouts.OperationLocationKind>("LocationKind"))
             .Concat(LocationProblemsShown.Select(code => $"LocationProblem_{code}"))
             .Concat(new[] { "StraightTrack", "CurvedTrack", "FlexTrack", "Turnout", "Crossing", "DoubleSlip" }.Select(n => $"TrackElement_{n}"))
             .Concat(Keys<PlateSegmentKind>("SegmentKind"))
@@ -72,19 +69,19 @@ public sealed partial class AppTextsTests
     /// its tracks have the app's own texts (<c>TrackProblem</c>), and what is decided for a location in a layout
     /// (manned, controlled by, instructions) isn't entered in the app.
     /// </summary>
-    private static IEnumerable<Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode> LocationProblemsShown =>
-        Enum.GetValues<Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode>().Except(
+    private static IEnumerable<Tellurian.Trains.Models.Layouts.LocationProblemCode> LocationProblemsShown =>
+        Enum.GetValues<Tellurian.Trains.Models.Layouts.LocationProblemCode>().Except(
         [
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.TrackDesignationMissing,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.TrackDesignationNotUnique,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.TrackLengthNegative,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.KeyNameWithoutLock,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.TrackUnknown,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.MannedNotAllowed,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.ControlledByNotAllowed,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.ControlledByNotManned,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.InstructionsNotAllowed,
-            Tellurian.Trains.Schedules.Model.Layouts.LocationProblemCode.OperationLocationMissing,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.TrackDesignationMissing,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.TrackDesignationNotUnique,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.TrackLengthNegative,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.KeyNameWithoutLock,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.TrackUnknown,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.MannedNotAllowed,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.ControlledByNotAllowed,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.ControlledByNotManned,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.InstructionsNotAllowed,
+            Tellurian.Trains.Models.Layouts.LocationProblemCode.OperationLocationMissing,
         ]);
 
     private static IEnumerable<string> Keys<TEnum>(string prefix) where TEnum : struct, Enum =>

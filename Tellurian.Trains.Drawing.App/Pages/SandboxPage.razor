@@ -2,16 +2,12 @@
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.App.Sandbox
-@using Tellurian.Trains.Drawing.Components.Canvas
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Components.Rendering
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Selection
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
-@using Tellurian.Trains.Drawing.Editing.Viewing
-@using Tellurian.Trains.Schedules.Model.Geometry
-@using Tellurian.Trains.Drawing.Model
+@using Tellurian.Trains.Models.Drawings.Geometry
 @implements IAsyncDisposable
 @inject IWorkbench Workbench
 @inject SafeReload Reload
@@ -129,7 +125,7 @@
     /// <summary>A change in the property panel is one undoable command, like a drag.</summary>
     private void MoveSelection(Vector offset)
     {
-        if (_selection.IsEmpty || offset.Length < Tellurian.Trains.Schedules.Model.Geometry.Tolerance.Length) return;
+        if (_selection.IsEmpty || offset.Length < Tellurian.Trains.Models.Drawings.Geometry.Tolerance.Length) return;
         Active.Cancel();
         _document.Apply(_scene.Move([.. _selection.Items], offset));
     }

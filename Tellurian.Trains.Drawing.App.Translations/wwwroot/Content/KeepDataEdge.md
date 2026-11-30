@@ -1,6 +1,6 @@
 # Keep your data in Edge
 
-Edge keeps your settings and drafts unless it is set to clear site data when it closes. If they disappear:
+Edge keeps your drafts, catalogue and settings unless it is set to clear site data when it closes. If they disappear:
 
 1. Open **Settings** from the … menu and choose **Privacy, search, and services**.
 2. Under **Clear browsing data**, choose **Choose what to clear every time you close the browser**.

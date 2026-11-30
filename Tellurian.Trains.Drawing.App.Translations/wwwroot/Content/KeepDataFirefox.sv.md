@@ -1,6 +1,6 @@
 # Behåll dina data i Firefox
 
-Firefox behåller dina inställningar och utkast, om inte dess sekretessinställningar raderar dem när det stängs. Om de försvinner:
+Firefox behåller dina utkast, din katalog och dina inställningar, om inte dess sekretessinställningar raderar dem när det stängs. Om de försvinner:
 
 1. Öppna **Inställningar** i ☰-menyn och välj **Sekretess & säkerhet**.
 2. Under **Kakor och webbplatsdata**, klicka på **Hantera undantag…**, klistra in den här webbplatsens adress, klicka på **Tillåt** (inte *Tillåt för session*) och sedan på **Spara ändringar**.

@@ -9,7 +9,7 @@ Rita ändprofilen sedd utifrån modulen, med rälsöverkant på höjden 0 och sp
 - **Markera**: klicka för att markera, dra för att flytta. Skift håller flytten rak, Alt stänger av fästningen.
 - **Överkant**: klicka på överkantens punkter från vänster till höger. Enter avslutar, Backsteg tar bort den senaste punkten och Escape avbryter. Med **Bågar** ikryssat blir de följande delarna bågar som fortsätter mjukt från delen före. Den nya överkanten ersätter den gamla.
 - **Spår**: klicka där ett spår ska sitta; dess rälsöverkant ligger alltid på RÖK-linjen.
-- **Skruvhål**: klicka där ett skruvhål ska sitta; det fästs mot kanter, andra hål och rutnätet.
+- **Skruvhål**: klicka där ett skruvhål ska sitta; det fästs mot kanter, andra hål och rutnätet. Ett nytt hål är för en skarvbult. När hålet är markerat väljer du under **Används för** om det är för en skarvbult eller en styrpinne, och kryssar i **Valfritt** för ett hål som standarden rekommenderar men inte kräver. Hål för styrpinnar fylls med grått och valfria hål ritas prickade. Bara obligatoriska hål för skarvbultar räknas när en banritning kontrollerar om två ändar kan skruvas ihop: minst två av dem måste stämma.
 
 Raden längst ner i panelen berättar vad det valda verktyget gör.
 

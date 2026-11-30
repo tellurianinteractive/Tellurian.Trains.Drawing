@@ -532,9 +532,13 @@ label.inline {
     --app-header-height: 2.75rem;
 }
 
+/* The menu bar stays at the top while the page scrolls, under help popovers (900) and dialogs (1000). */
 .app-header {
     min-height: var(--app-header-height);
     box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 800;
 }
 
 /* Editors use the whole window below the header: the drawing gets all the space the panes leave. */
@@ -585,6 +589,21 @@ label.inline {
         flex: 1;
         min-width: 0;
     }
+
+/* The end plate selected in the drawing, in the Ends pane. */
+.ends-pane .property-label.selected {
+    font-weight: bold;
+}
+
+    .ends-pane .end-choice.selected select {
+        outline: 2px solid #c24b1b;
+    }
+
+/* A message across both columns of a property grid. */
+.property-grid .grid-row {
+    grid-column: 1 / -1;
+    margin: 0;
+}
 
 /* The Tracks pane: the marks of a track, one per line, and a track chooser per track element. */
 .track-flags {
@@ -931,6 +950,56 @@ h1:has(> .help-anchor), h2:has(> .help-anchor) {
 }
 
 /* Whether the browser keeps the settings and drafts (Settings page). */
+/* An add-on under its standard in the catalogue: indented, marked as belonging to the standard above. */
+.standards tr.add-on .add-on-name {
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+    .standards tr.add-on .add-on-name::before {
+        content: "+";
+        position: absolute;
+        left: 0.4rem;
+        color: var(--app-muted);
+    }
+
+.standards tr.add-on td {
+    border-top-style: dotted;
+}
+
+    .standards tr.add-on .warning {
+        color: var(--app-error);
+    }
+
+/* Tabs of a page, such as the catalogue's standards, end profiles and localities. */
+.tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1.5rem 0 0.5rem;
+    border-bottom: 1px solid var(--app-border);
+}
+
+    .tabs a {
+        padding: 0.4rem 0.9rem;
+        border: 1px solid transparent;
+        border-bottom: none;
+        border-radius: 4px 4px 0 0;
+        color: var(--app-primary);
+        text-decoration: none;
+        margin-bottom: -1px;
+    }
+
+        .tabs a:hover {
+            background: #f3f6f9;
+        }
+
+        .tabs a.active {
+            border-color: var(--app-border);
+            background: #fff;
+            color: inherit;
+            font-weight: 600;
+        }
+
 .storage-status {
     margin-top: 2rem;
     max-width: 40rem;

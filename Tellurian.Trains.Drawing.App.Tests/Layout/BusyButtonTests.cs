@@ -1,7 +1,6 @@
 using Bunit;
 using Tellurian.Trains.Drawing.App.Layout;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Layout;
 
@@ -66,11 +65,12 @@ public sealed class BusyButtonTests
     {
         using var context = new AppTestContext();
         context.Registry.Json = SampleCatalogue.Json;
+        context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
         page.Find("#fetch-registry").Click();
 
-        page.WaitForAssertion(() => Assert.IsNotEmpty(page.FindAll(".import-preview")));
+        page.WaitForAssertion(() => Assert.IsNotEmpty(page.FindAll(".status")));
         Assert.IsFalse(page.Find("#fetch-registry").HasAttribute("disabled"), "Enabled again when the fetch is done.");
         Assert.IsFalse(page.Find("#import-files").HasAttribute("disabled"));
     }

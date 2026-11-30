@@ -1,0 +1,183 @@
+{
+  "format": "tellurian-drawing",
+  "kind": "EndProfile",
+  "schemaVersion": 2,
+  "appVersion": "0.12.0",
+  "content": {
+    "id": "48b5c1dd-ce4d-4bc3-9eb1-253b2626e448",
+    "designation": "FREMO/2A00",
+    "scale": "H0",
+    "standards": [
+      {
+        "id": "68532471-8a48-5f33-a674-03775cb74904",
+        "name": "FREMO/H0-RE"
+      }
+    ],
+    "outline": {
+      "start": {
+        "x": -272.5,
+        "y": -199
+      },
+      "steps": [
+        {
+          "type": "line",
+          "end": {
+            "x": 273.5,
+            "y": -199
+          }
+        },
+        {
+          "type": "line",
+          "end": {
+            "x": 273.5,
+            "y": -4
+          }
+        },
+        {
+          "type": "line",
+          "end": {
+            "x": -272.5,
+            "y": -4
+          }
+        },
+        {
+          "type": "line",
+          "end": {
+            "x": -272.5,
+            "y": -199
+          }
+        }
+      ],
+      "isClosed": true
+    },
+    "plate": {
+      "start": {
+        "x": -272.5,
+        "y": -4
+      },
+      "segments": [
+        {
+          "kind": "Line",
+          "end": {
+            "x": 273.5,
+            "y": -4
+          }
+        }
+      ],
+      "bottom": -199
+    },
+    "groundLine": {
+      "start": {
+        "x": -272.5,
+        "y": -4
+      },
+      "steps": [
+        {
+          "type": "line",
+          "end": {
+            "x": 273.5,
+            "y": -4
+          }
+        }
+      ],
+      "isClosed": false
+    },
+    "tracks": [
+      {
+        "offset": -22.5,
+        "gauges": [
+          16.5
+        ],
+        "railSystem": "TwoRail"
+      },
+      {
+        "offset": 23.5,
+        "gauges": [
+          16.5
+        ],
+        "railSystem": "TwoRail"
+      }
+    ],
+    "screwHoles": [
+      {
+        "center": {
+          "x": -22.5,
+          "y": -69
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 23.5,
+          "y": -69
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 203.5,
+          "y": -149
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -202.5,
+          "y": -83
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -202.5,
+          "y": -149
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 157.5,
+          "y": -149
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -166.5,
+          "y": -83
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -166.5,
+          "y": -149
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 157.5,
+          "y": -83
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 203.5,
+          "y": -83
+        },
+        "diameter": 12
+      }
+    ],
+    "dowels": [],
+    "screwHolePattern": "DOUBLETRACK",
+    "revision": 0,
+    "revisionLog": [
+      {
+        "name": "Stefan",
+        "date": "2026-11-29"
+      }
+    ]
+  }
+}

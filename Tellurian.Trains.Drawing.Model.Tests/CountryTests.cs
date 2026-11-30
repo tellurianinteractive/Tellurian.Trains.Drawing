@@ -1,5 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]
@@ -60,7 +58,7 @@ public sealed class CountryTests
     [TestMethod]
     public void StandardWithAnInvalidCountryIsReported()
     {
-        var standard = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "MY-H0", Scale = new() { ShortName = "H0" }, Gauges = [new(16.5)], Countries = ["SE", "Sweden"] };
+        var standard = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "MY-H0", Scale = new() { ShortName = "H0" }, Countries = ["SE", "Sweden"] };
         var problem = Assert.ContainsSingle(CatalogueValidation.Validate(standard, TestCatalogue.Instance));
         Assert.AreEqual(new CatalogueProblem(CatalogueProblemCode.CountryInvalid, nameof(ModuleStandard.Countries)), problem);
     }

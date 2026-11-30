@@ -1,6 +1,6 @@
 # Deine Daten im Browser behalten
 
-Dein Browser kann deine Einstellungen und Entwürfe löschen, z. B. beim Schließen oder wenn der Speicherplatz knapp wird. Wenn sie verschwinden:
+Dein Browser kann deine Entwürfe, deinen Katalog und deine Einstellungen löschen, z. B. beim Schließen oder wenn der Speicherplatz knapp wird. Wenn sie verschwinden:
 
 1. Suche in den Datenschutzeinstellungen des Browsers eine Einstellung, die Cookies und Websitedaten beim Schließen des Browsers löscht.
 2. Füge die Adresse dieser Website als Ausnahme hinzu, die ihre Daten behalten darf.

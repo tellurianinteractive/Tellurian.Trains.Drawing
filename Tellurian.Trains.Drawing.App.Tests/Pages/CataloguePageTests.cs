@@ -2,10 +2,7 @@ using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Files;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -20,11 +17,13 @@ public sealed class CataloguePageTests
         if (country is not null) context.UseCountry(country);
         var page = context.Render<CataloguePage>();
 
-        var standards = page.FindAll(".standards tbody tr").Select(r => r.TextContent).ToArray();
+        var standards = page.FindAll(".standards tbody tr.standard").Select(r => r.TextContent).ToArray();
         Assert.IsNotEmpty(standards);
         Assert.IsFalse(standards.Any(s => s.Contains("MMM", StringComparison.Ordinal)), string.Join(" | ", standards));
-        Assert.IsEmpty(page.FindAll(".add-ons tbody tr"));
-        Assert.IsLessThan(SampleCatalogue.Instance.EndProfiles.Count, page.FindAll(".end-profiles tbody tr").Count);
+        Assert.IsEmpty(page.FindAll(".standards tbody tr.add-on"));
+        var endProfiles = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
+        Assert.IsNotEmpty(endProfiles.FindAll(".end-profiles tbody tr"));
+        Assert.IsLessThan(SampleCatalogue.Instance.EndProfiles.Count, endProfiles.FindAll(".end-profiles tbody tr").Count);
     }
 
     [TestMethod]
@@ -32,9 +31,9 @@ public sealed class CataloguePageTests
     {
         using var context = new AppTestContext();
         context.UseCountry("SE");
-        var page = context.Render<CataloguePage>();
+        var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
         Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, page.FindAll(".end-profiles tbody tr"));
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, page.FindAll(".standards tbody tr"));
+        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, context.Render<CataloguePage>().FindAll(".standards tbody tr.standard"));
         Assert.IsTrue(page.FindAll(".end-profiles .badge").All(b => b.TextContent == "Built in"));
     }
 
@@ -44,7 +43,7 @@ public sealed class CataloguePageTests
         using var context = new AppTestContext();
         var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("REGISTRY-1");
         context.Files.FilesToOpen = [new OpenedFile("r.tdendprofile", DrawingFileSerializer.Serialize(profile))];
-        var page = context.Render<CataloguePage>();
+        var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
 
         page.Find("#import-files").Click();
         Assert.AreEqual("New", page.Find(".import-preview tbody td:nth-child(3)").TextContent);
@@ -60,8 +59,8 @@ public sealed class CataloguePageTests
     {
         using var context = new AppTestContext();
         context.UseCountry("SE");
-        var page = context.Render<CataloguePage>();
-        var first = SampleCatalogue.Instance.EndProfiles.OrderBy(p => p.Scale).ThenBy(p => p.Designation).First();
+        var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
+        var first = SampleCatalogue.Instance.EndProfiles.InCatalogueOrder().First();
 
         page.Find(".end-profiles tbody tr .actions button").Click();
 
@@ -75,7 +74,7 @@ public sealed class CataloguePageTests
         using var context = new AppTestContext(withCatalogue: false);
         var page = context.Render<CataloguePage>();
 
-        StringAssert.Contains(page.Find("#catalogue-empty").TextContent, "import a catalogue file");
+        StringAssert.Contains(page.Find("#catalogue-empty").TextContent, "Import a catalogue file");
         Assert.IsEmpty(page.FindAll(".standards tbody tr"));
     }
 
@@ -101,7 +100,7 @@ public sealed class CataloguePageTests
         var profile = new EndProfile
         {
             Id = Guid.NewGuid(), Designation = "REGISTRY-SHAPELESS", Scale = like.Scale, Standards = [.. like.Standards],
-            ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.EndProfileId, 42),
+            ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42),
         };
         context.Services.GetRequiredService<CatalogueService>().SaveEndProfileAsync(profile).Wait();
         return profile;
@@ -112,7 +111,7 @@ public sealed class CataloguePageTests
     {
         using var context = new AppTestContext();
         var profile = Shapeless(context);
-        var page = context.Render<CataloguePage>();
+        var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
 
         var row = page.FindAll(".end-profiles tbody tr").Single(r => r.TextContent.Contains(profile.Designation));
         Assert.AreEqual(NewEndProfilePage.Url(profile.Id), row.QuerySelector("a.create-drawing")!.GetAttribute("href"));
@@ -121,16 +120,18 @@ public sealed class CataloguePageTests
     }
 
     [TestMethod]
-    public void TheModuleRegistrysCatalogueIsFetchedAndPreviewed()
+    public void TheModuleRegistrysCatalogueIsImportedWithoutPreview()
     {
         using var context = new AppTestContext(withCatalogue: false);
         context.Registry.Json = SampleCatalogue.Json;
+        context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
         page.Find("#fetch-registry").Click();
 
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, page.FindAll(".import-preview tbody tr"));
-        page.Find("#apply-import").Click();
+        page.WaitForAssertion(() => StringAssert.Contains(page.Find(".status").TextContent, "Imported from the Module Registry"));
+        Assert.IsEmpty(page.FindAll(".import-preview"), "No preview: the Registry is the truth.");
+        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.EndProfiles);
         Assert.HasCount(SampleCatalogue.Instance.Standards.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.Standards);
     }
 
@@ -138,10 +139,11 @@ public sealed class CataloguePageTests
     public void TheImportIsConfirmedAboveTheListOfEndProfiles()
     {
         using var context = new AppTestContext(withCatalogue: false);
-        context.Registry.Json = SampleCatalogue.Json;
+        context.Files.FilesToOpen = [new OpenedFile("sample.catalogue.json", SampleCatalogue.Json)];
+        context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
-        page.Find("#fetch-registry").Click();
+        page.Find("#import-files").Click();
 
         var markup = page.Find(".import-preview").OuterHtml;
         StringAssert.Contains(page.Find("#import-confirm-help").TextContent, "Nothing is imported yet");
@@ -154,6 +156,7 @@ public sealed class CataloguePageTests
     {
         using var context = new AppTestContext();
         context.Registry.Unreachable = true;
+        context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
         page.Find("#fetch-registry").Click();
@@ -166,6 +169,7 @@ public sealed class CataloguePageTests
     {
         using var context = new AppTestContext();
         context.Registry.Blocked = true;
+        context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
         page.Find("#fetch-registry").Click();

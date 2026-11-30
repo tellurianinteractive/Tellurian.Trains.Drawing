@@ -1,6 +1,6 @@
 # Behåll dina data i webbläsaren
 
-Din webbläsare kan radera dina inställningar och utkast, t.ex. när den stängs eller när diskutrymmet tar slut. Om de försvinner:
+Din webbläsare kan radera dina utkast, din katalog och dina inställningar, t.ex. när den stängs eller när diskutrymmet tar slut. Om de försvinner:
 
 1. Leta i webbläsarens sekretessinställningar efter en inställning som raderar kakor och webbplatsdata när webbläsaren stängs.
 2. Lägg till den här webbplatsens adress som ett undantag som får behålla sina data.

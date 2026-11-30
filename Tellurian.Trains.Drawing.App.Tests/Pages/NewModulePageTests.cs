@@ -2,7 +2,6 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -65,7 +64,7 @@ public sealed class NewModulePageTests
     public void DefaultStandardHasEndProfiles()
     {
         using var context = new AppTestContext();
-        var empty = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "AAA-FIRST", Scale = new() { ShortName = "H0" }, Gauges = [new(16.5)] };
+        var empty = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "AAA-FIRST", Scale = new() { ShortName = "H0" } };
         context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Catalogues.CatalogueService>().SaveUserAsync(SampleCatalogue.Instance with { Standards = [empty, .. SampleCatalogue.Instance.Standards] }).Wait();
 
         var page = context.Render<NewModulePage>();

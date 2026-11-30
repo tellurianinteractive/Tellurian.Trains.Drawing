@@ -1,5 +1,3 @@
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]
@@ -49,11 +47,11 @@ public sealed class EndProfileAnalysisTests
     }
 
     [TestMethod]
-    public void AsymmetricOutlineAndDowelsDoNotMakeTheProfileAsymmetric()
+    public void AsymmetricOutlineAndGuidePinHolesDoNotMakeTheProfileAsymmetric()
     {
-        var profile = TestProfiles.FremoSingle().With(edited => { edited.Outline = PathDrawing.Polyline([new(-250, -140), new(270, -140), new(270, -40), new(-250, -40)], isClosed: true); edited.Dowels = [new Circle(new Point(100, -90), 6)]; });
+        var profile = TestProfiles.FremoSingle().With(edited => { edited.Outline = PathDrawing.Polyline([new(-250, -140), new(270, -140), new(270, -40), new(-250, -40)], isClosed: true); edited.ScrewHoles = [.. edited.ScrewHoles, new ScrewHole(new Point(100, -90), 6) { Kind = ScrewHoleKind.GuidePin }]; });
         var properties = EndProfileAnalysis.Analyze(profile);
-        Assert.AreEqual(FitDifferences.Outline | FitDifferences.Dowels, properties.AsymmetricElements);
+        Assert.AreEqual(FitDifferences.Outline | FitDifferences.GuidePinHoles, properties.AsymmetricElements);
         Assert.IsTrue(properties.IsSymmetric);
     }
 

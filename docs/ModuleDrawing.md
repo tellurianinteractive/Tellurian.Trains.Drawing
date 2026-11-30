@@ -75,6 +75,8 @@ Two warnings help the user:
 ### 4.2 End plate
 - An **end plate** is a part of the drawing in its own right: a straight stretch of the outline where the module meets other modules. It has an id (a whole number, unique in the drawing), a **pose** (the centre of the plate on its joint face and a heading pointing out of the module) and a **width**, the physical width of the plate.
 - It carries **one or more exits** (§4.1). Made exits first, a plate is generated at each exit, as wide as its end profile, which is what every drawing had up to draft 0.2; made outline first, the user marks a straight stretch of the outline as a plate and places exits on it. Every exit lies within its plate.
+- **A plate can be drawn before it has an end profile** (decided 2026-11-30). A template can draw a module with its plates only, as wide as the module; the user then selects a plate and chooses its end profile, which creates the exit on it. The plate keeps its width when an end profile is given or changed. The end profile is placed along the plate at an **offset**, entered to the millimetre as the distance of its centre line from the plate's left corner (seen from outside); a new profile is centred. Files store the offset from the plate's centre, in end view X.
+- An end profile **may be narrower or wider than its plate**. The part beyond the plate isn't there: it isn't drawn (shading, §9.1) and doesn't count when two ends are checked for fit. Where two plates of different widths or offsets meet, only the stretch where both plates are is compared (outline, ground line, screw holes); the tracks are compared wherever they are, and a track outside its plate is an error (§10).
 - It has two **corners**: the *left corner* and the *right corner*, as seen standing outside the module and looking at the end plate. This matches the end view in the profile drawing.
 - It has its **own shape in end view**. By default it is the plate of its (first) exit's end profile, since the frame's height is usually taken from the chosen profile. It can differ: **cut lower** to meet a lower neighbour, or of a **non-standard height** of its own. The screw holes and dowels still come from the end profiles of its exits, at their offsets, so a plate of non-standard height keeps the standard's holes. A plate with two exits whose profiles differ in height has one shape of its own, chosen by the user.
 - The **track positions** at the end plate come from the end profiles of its exits: each profile's track offsets, moved by the exit's offset along the plate (spec §3.1, end view X axis = the plate's lateral axis).
@@ -212,7 +214,7 @@ positions with snapping. Snapping a track to an exit checks it against the end p
   kind (station, signal controlled, industrial area, other) and what can be done there, with the centre as a distance
   in metres along the main track from the left end (missing means the middle). A module without it is plain line.
 - The module, its location and its tracks are the types of the shared layout model, the package
-  `Tellurian.Trains.Schedules.Model.Layouts` (spec §10). Lengths in the shared model are in metres.
+  `Tellurian.Trains.Models.Layouts` (spec §10). Lengths in the shared model are in metres.
 - It is entered in the *Operation location* pane of the module editor (`ModuleLocationPane`).
 
 ## 7. Sections, zones and other content

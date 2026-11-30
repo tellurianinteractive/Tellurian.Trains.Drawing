@@ -1,6 +1,5 @@
 using System.Text.Json.Serialization;
-using Tellurian.Trains.Drawing.Model;
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.App.Sandbox;
 

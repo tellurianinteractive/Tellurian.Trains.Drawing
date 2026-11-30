@@ -4,6 +4,55 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-11-30 (Models packages 1.1.1): a standard has no gauges
+No new schema version: files of both shapes are read.
+- **`gauges`** on a module standard (in catalogue, module and layout drawing files) is no longer part of the schema and is
+  no longer written. Gauges are given only on the tracks of end profiles (`gauges` on an end profile's track), where a
+  track can have several, e.g. a mixed standard and narrow gauge track. Files that have `gauges` on a standard are read as
+  before, and the property is dropped. Older readers, for which it was optional, read the new files as standards without
+  stated gauges.
+
+## 2026-11-30 (Models packages 1.0.6): two- and three-rail tracks, and the layout's rail system
+Additions only; no new schema version.
+- **`isTwoRailCompatible`** on an end profile's track (every file kind that has end profiles): true for a three-rail track
+  that two-rail stock can also run on, a two- and three-rail track. Written only when true; older readers see a
+  three-rail track. Such a track fits a track of either rail system at a joint.
+- **`railSystem`** in a layout drawing's layout block: `TwoRail` (the default when missing) or `ThreeRail`, and
+  **`permitsTwoRailCompatibleModules`**: whether a two-rail layout takes modules with two- and three-rail tracks; missing
+  means false. A joint whose ends the layout doesn't take is incompatible, and such modules are reported.
+
+## 2026-11-30 (Models packages 1.0.6): end plates drawn before their end profiles
+Additions only, in module and hall plan files; no new schema version.
+- **`endPlates`** in a module drawing: the end plates as parts of the drawing (ModuleDrawing §4.2), each with **`id`**
+  (unique in the drawing), **`pose`** (the centre of the plate on its joint face, heading out of the module) and
+  **`width`**. A plate without exits has no end profile yet. Missing in older files: there each exit has a plate of
+  its own, centred on it and as wide as its end profile, as before.
+- **`plateId`** and **`plateOffset`** on an exit: the drawn end plate it is on, and how far its end profile's centre line
+  is from the centre of the plate, in end view X (positive towards the plate's right corner, as seen from outside), mm.
+  The exit's `pose` is still written. The part of an end profile beyond its plate isn't drawn and doesn't count when
+  two ends are checked for fit; where two plates of different widths meet, only the stretch where both are is compared.
+- **`fromPlate`** and **`toPlate`** on a side: the drawn plates it runs between; they take precedence over **`fromExit`**
+  and **`toExit`**, which are now optional and left out at a plate without exits.
+- **`plateWidth`** in the auto-draw parameters and **`plateOffset`** on an auto-draw exit; an auto-draw exit with an
+  empty `endProfile` and no `endProfileId` is a plate without an end profile when `plateWidth` is given.
+
+## 2026-11-30 (Models packages 1.0.1): localities in catalogues
+Additions only, in catalogue files; no new schema version.
+- **`localities`** in a catalogue: the localities, such as the Module Registry's meeting venues (`CatalogueLocality`), each with
+  **`id`**, **`name`**, optional **`address`**, **`country`** (ISO 3166 two-letter code), **`externalReferences`** (the Registry's
+  entry has `localityId`) and **`drawing`**, a locality drawing as in a locality drawing file's content, missing when the
+  locality isn't drawn yet. Older readers keep the property unchanged.
+
+## 2026-11-30 (Models packages after 0.9.4)
+Additions only, in every file kind that has end profiles (end profile, module, catalogue and hall plan files); no new
+schema version.
+- **`kind`** on a screw hole: `JointBolt` (the default when missing) or `GuidePin`.
+- **`isOptional`** on a screw hole: true for a hole the standard recommends but doesn't require; missing means false.
+  Only mandatory joint bolt holes count when two ends are checked for being bolted together.
+- **`dowels`** on an end profile is deprecated: files written before are read with their dowels as guide pin holes
+  (`kind` `GuidePin`) after the screw holes, and `dowels` is no longer written. Older readers see guide pin holes
+  as screw holes.
+
 ## Version 3 of module and hall plan files (Schedules 5.0.0, 2026-11-28)
 Module and hall plan files only; end profile, catalogue and hall files stay at version 2. Version 2 files are read and
 upgraded (`DrawingMigrations.ModuleToVersion3`, `HallPlanToVersion3`).

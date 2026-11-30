@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Tellurian.Trains.Schedules.Model.Drawings.Modules;
 
 namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 
@@ -34,8 +33,11 @@ public sealed record ModuleTemplate
     /// <summary>The standard the module follows.</summary>
     public required ModuleStandard Standard { get; init; }
 
-    /// <summary>The end profile of exit A, and of exit B unless <see cref="SecondEndProfile"/> is given.</summary>
-    public required EndProfile EndProfile { get; init; }
+    /// <summary>
+    /// The end profile of exit A, and of exit B unless <see cref="SecondEndProfile"/> is given; null to draw the module with
+    /// its end plates only, as wide as <see cref="Width"/>, and give them end profiles later.
+    /// </summary>
+    public EndProfile? EndProfile { get; init; }
 
     /// <summary>The end profile of exit B; null uses <see cref="EndProfile"/>.</summary>
     public EndProfile? SecondEndProfile { get; init; }
@@ -52,7 +54,7 @@ public sealed record ModuleTemplate
     /// <summary>The angle of the curve, degrees.</summary>
     public double Angle { get; init; }
 
-    /// <summary>The module's width; null uses the end plate's width.</summary>
+    /// <summary>The module's width; null uses the end plate's width. Without end profiles, it is the width of the end plates.</summary>
     public double? Width { get; init; }
 
     /// <summary>Which way the curve turns.</summary>
@@ -64,7 +66,7 @@ public sealed record ModuleTemplate
     public AutoDrawParameters ToParameters()
     {
         var second = SecondEndProfile ?? EndProfile;
-        var exit = new AutoDrawExit { Label = FirstExit, Direction = ExitSide.Left, EndProfile = EndProfile.Designation, EndProfileId = EndProfile.Id };
+        var exit = new AutoDrawExit { Label = FirstExit, Direction = ExitSide.Left, EndProfile = EndProfile?.Designation ?? string.Empty, EndProfileId = EndProfile?.Id };
         var hasStraight = Kind is ModuleTemplateKind.Straight or ModuleTemplateKind.StraightAndCurve;
         var hasCurve = Kind is ModuleTemplateKind.Curve or ModuleTemplateKind.StraightAndCurve;
         return new()
@@ -78,8 +80,9 @@ public sealed record ModuleTemplate
             Radius = hasCurve ? Radius : null,
             Angle = hasCurve ? Angle : null,
             Width = Width,
-            NumberOfThroughTracks = Math.Max(EndProfile.Tracks.Count, second.Tracks.Count),
-            Exits = [exit, exit with { Label = SecondExit, Direction = ExitSide.Right, EndProfile = second.Designation, EndProfileId = second.Id }],
+            PlateWidth = EndProfile is null ? Width : null,
+            NumberOfThroughTracks = EndProfile is null || second is null ? null : Math.Max(EndProfile.Tracks.Count, second.Tracks.Count),
+            Exits = [exit, exit with { Label = SecondExit, Direction = ExitSide.Right, EndProfile = second?.Designation ?? string.Empty, EndProfileId = second?.Id }],
             IsEndProfileSwitcher = IsEndProfileSwitcher,
             CurveDirection = CurveDirection,
             StraightPosition = StraightPosition,

@@ -1,12 +1,6 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using Tellurian.Trains.Drawing.Editing.Commands;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
-using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
+using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack;
 
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 

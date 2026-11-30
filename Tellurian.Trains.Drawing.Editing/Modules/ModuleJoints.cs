@@ -1,10 +1,7 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using Tellurian.Trains.Drawing.Editing.Commands;
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>

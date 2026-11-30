@@ -1,6 +1,6 @@
 # Deine Daten in Edge behalten
 
-Edge behält deine Einstellungen und Entwürfe, außer es ist so eingestellt, dass es Websitedaten beim Schließen löscht. Wenn sie verschwinden:
+Edge behält deine Entwürfe, deinen Katalog und deine Einstellungen, außer es ist so eingestellt, dass es Websitedaten beim Schließen löscht. Wenn sie verschwinden:
 
 1. Öffne **Einstellungen** im …-Menü und wähle **Datenschutz, Suche und Dienste**.
 2. Wähle unter **Browserdaten löschen** den Punkt **Wählen Sie aus, was bei jedem Schließen des Browsers gelöscht werden soll**.

@@ -17,10 +17,10 @@ Tellurian.Trains.Drawing/
 ├── global.json                           # sdk 11.0.100, test runner = Microsoft.Testing.Platform
 ├── .github/workflows/build-and-deploy.yml
 ├── docs/                                 # Specification, ImplementationPlan, ADRs, schema/
-├── (Geometry: moved to the Schedules repository as the package Tellurian.Trains.Schedules.Model.Geometry, 2026-11-21)
-├── Tellurian.Trains.Drawing.Model/       # Domain model, catalogue, fit evaluator, validation, layout graph, file format
+├── (Geometry, the shared model, the file format and the read-only views: the packages Tellurian.Trains.Models.Drawings and .Layouts, 2026-11-29)
+├── Tellurian.Trains.Drawing.Model/       # What is Module Draw's own: auto-draw, ModuleDrawVersion, ModuleDrawFiles
 ├── Tellurian.Trains.Drawing.Editing/     # UI-independent editor state: documents, commands, undo/redo, snapping, tools
-├── Tellurian.Trains.Drawing.Components/  # Razor class library: ALL view and editor components + their JS modules (reused by the Module Registry)
+├── Tellurian.Trains.Drawing.Components/  # Razor class library: the editor components (the read-only views are in Tellurian.Trains.Models.Drawings)
 ├── Tellurian.Trains.Drawing.App/         # Blazor WASM standalone PWA (AOT): shell, pages, storage, files, service worker
 ├── Tellurian.Trains.Drawing.App.Translations/ # All the app's texts: RESX for UI strings, Markdown for longer texts and release notes
 ├── Tellurian.Trains.Drawing.Model.Tests/
@@ -29,11 +29,13 @@ Tellurian.Trains.Drawing/
 └── Tellurian.Trains.Drawing.App.Tests/   # bUnit tests of app pages
 ```
 
-Dependencies run in one direction: `App → Components → Editing → Model → Geometry`, and `App → App.Translations`. Only `Components` and `App` reference Blazor. Geometry, Model and Editing are plain `net11.0` class libraries, testable without a browser (NF-5). `Model` also depends on the NuGet package `Tellurian.Trains.Schedules.Model.Layouts`, the shared layout model owned by the Schedules repository: a module's operation location and the properties of its tracks are its types (spec §10; since 2026-11-19).
+Dependencies run in one direction: `App → Components → Editing → Model → Tellurian.Trains.Models.Drawings → Tellurian.Trains.Models.Layouts`, and `App → App.Translations`. Model and Editing are plain `net11.0` class libraries, testable without a browser (NF-5). The shared model, geometry, drawing file format and read-only view components are the NuGet packages `Tellurian.Trains.Models.Drawings` and `Tellurian.Trains.Models.Layouts`, owned by the repository Tellurian.Trains.Models: a module, its operation location and its tracks are their types (spec §10; since 2026-11-19, the packages since 2026-11-29).
 
-**Reuse by the Module Registry (NF-10).** Geometry, Model, Editing and Components are packable libraries (NuGet). The Registry, which runs on Blazor Server, can:
-- embed the **display components** to show end profile, module and hall plan drawings (EX-8);
-- call the **auto-draw API** in Model on its server to generate module drawings from its own module data and store the JSON (MD-20).
+**Reuse by the Module Registry (NF-10).** Module Draw publishes no packages. The Registry, which runs on Blazor Server, uses the packages `Tellurian.Trains.Models.Drawings` and `.Layouts`, as Module Draw does, to
+- embed the **display components** to show end profile, module, locality and layout drawings (EX-8);
+- read and write the drawing files.
+
+Auto-draw (MD-20) is Module Draw's own: Module Draw draws modules from the Registry's module data and uploads the JSON; the Registry does not auto-draw (decided 2026-11-28).
 
 The App holds only what is specific to the PWA: shell and pages, IndexedDB storage, file access, service worker and print views.
 
@@ -75,7 +77,7 @@ Each phase ends with something working, tested and deployed to the staging envir
 Results: ADR 0001 (SVG canvas), ADR 0002 (files first, per-browser fallback), ADR 0003 (localization). Production runs on Azure Static Web Apps, deployed with OIDC.
 **Goal:** de-risk the platform before building features.
 1. Initialise the git repository and create the GitHub repository (owner's decision on organisation/visibility). Add `.gitignore`, `README.md`, `LICENSE`, `CLAUDE.md`.
-2. Create the solution, `Directory.Build.props` (net11.0, Version 0.1.0, NuGet metadata), `global.json`, all projects and test projects (empty), and the package references (Tellurian.Utilities, Tellurian.Localization). Geometry, Model, Editing and Components are packable (NF-10).
+2. Create the solution, `Directory.Build.props` (net11.0, Version 0.1.0, NuGet metadata), `global.json`, all projects and test projects (empty), and the package references (Tellurian.Utilities, Tellurian.Localization). Geometry, Model, Editing and Components are packable (NF-10). *(Since 2026-11-29 no project is packable: what the Registry shares is in the Tellurian.Trains.Models packages.)*
 3. Create the App from `dotnet new blazorwasm --pwa`. Configure AOT for Release, trimming, compression, manifest (name, icons, theme colour), and the service-worker update prompt.
 4. Create the Azure Static Web App resource and add `staticwebapp.config.json`.
 5. **CI/CD** (`build-and-deploy.yml`):
@@ -249,7 +251,7 @@ This comes first among the editors because module exits (Phase 6) depend on end 
 
 **Requirements:** HA-1, HA-2, HA-3, HA-5, HA-7, HA-8.
 
-*As built:* *New hall* starts from a rectangle; the editor (`HallEditor`, `HallScene`, `HallCommands`) draws walls with the path tool (lines and tangent arcs) or edits them as a table of corners with wall lengths and arc angles (`PathCorners` in Model), and places round and square pillars, furniture, doors, emergency exits and no-go zones. Any door can be marked as a module entrance (HA-7), drawn with a double arrow. The derived measures show the effective floor area (HA-8) beside the floor area, computed exactly by `AreaMeasure` in Geometry. Doors always sit in a wall (`Hall.PoseOnWall`) and follow it when the walls change. Halls are saved as `.hall.json` files and appear among recent files; a separate hall library (HA-5) waits for hall planning (Phase 9), which embeds a copy of the hall file.
+*As built:* *New hall* starts from a rectangle; the editor (`HallEditor`, `HallScene`, `HallCommands`; since 2026-11-29 *New locality drawing*, `LocalityDrawingEditor`, `LocalityDrawingScene`, `LocalityDrawingCommands`) draws walls with the path tool (lines and tangent arcs) or edits them as a table of corners with wall lengths and arc angles (`PathCorners` in Model), and places round and square pillars, furniture, doors, emergency exits and no-go zones. Any door can be marked as a module entrance (HA-7), drawn with a double arrow. The derived measures show the effective floor area (HA-8) beside the floor area, computed exactly by `AreaMeasure` in Geometry. Doors always sit in a wall (`Hall.PoseOnWall`) and follow it when the walls change. Halls are saved as `.hall.json` files (locality drawings as `.locality.json` since 2026-11-29) and appear among recent files; a separate hall library (HA-5) waits for hall planning (Phase 9), which embeds a copy of the hall file.
 
 ### Phase 9 – Hall planning (≈3 weeks)
 Hall plans are built by **ordering modules into lines** (UseCases.md UC-7…UC-10). There is no free placement of single modules.
@@ -335,7 +337,7 @@ Validation logic lives in `Model` and is unit-tested without UI. Parts of it can
 4. Performance and size review against NF-2/NF-3, including the first-load time from Azure SWA.
 5. Privacy statement (NF-7), about page, release notes. Set the version to 1.0.0 and deploy.
 6. Freeze **end profile and module schemas v1** (EX-7). Publish them with the app (e.g. `/schema/endprofile.v1.json`, `/schema/module.v1.json`) and hand them over to the Module Registry for its upload feature.
-7. Publish the libraries (Geometry, Model, Editing, Components) as NuGet packages, version 1.0.0, for the Module Registry (NF-10). Iterate them first through the local NuGet feed while integrating with the Registry.
+7. ~~Publish the libraries (Geometry, Model, Editing, Components) as NuGet packages~~ *Replaced (2026-11-29): Module Draw publishes no packages; the Module Registry uses the Tellurian.Trains.Models packages (NF-10).*
 
 **Milestone M3:** release 1.0 with all **M** requirements.
 
@@ -373,6 +375,8 @@ In priority order (to be confirmed):
 | CA-4 | replaced by EP-* |
 | CA-5 | as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.0; merge of drawn profiles, `EndProfileImport.Merged`, `EndProfileMerges`) |
 | CA-6 | as built, 0.4.0 |
+| CA-8 | as built, 2026-11-30 (`CataloguePage` tabs, `CatalogueOrder`, `CatalogueService.ImportFromModuleRegistryAsync`) |
+| CA-7 | as built, 2026-11-30 (`CatalogueLocality` in Models 1.0.1, the Registry's venues in `ModuleCatalogueService`, `CataloguePage` *Localities*, `NewLocalityDrawingPage.UrlFor`) |
 | EP-1 | 3 (library), 5 |
 | EP-2, EP-7 | 2 (logic), 5 (UI) |
 | EP-3 … EP-6 | 5 |
@@ -412,7 +416,7 @@ In priority order (to be confirmed):
 | EX-5 | 9 |
 | EX-7 | 2 (schemas), 12 (freeze v1) |
 | EX-10 | as built, 0.4.0 |
-| EX-11 | end profiles as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.1); modules later |
+| EX-11 | end profiles as built, 2026-11-26 (`ModuleRegistryClient`, Registry 1.19.1); locality drawings as built, 2026-11-30 (`UploadLocalityDrawingAsync`, Registry `POST /api/localities/{id}/drawing`); modules later |
 | EX-8 | 4 (framework), 5, 6, 9 (per drawing kind) |
 | AP-1 | 0 (skeleton), 3 |
 | AP-2 | 3 (infrastructure), 12 |
@@ -427,7 +431,7 @@ In priority order (to be confirmed):
 | NF-4 | 0, 12 |
 | NF-5 | 1, 2, 4, 10 |
 | NF-6 | 0, 4 |
-| NF-10 | 0 (packaging), 4 (Server host check), 12 (NuGet publish) |
+| NF-10 | 0, 4 (Server host check); the packages are the Tellurian.Trains.Models repository's |
 | NF-7 | 12 |
 | NF-8 | 1, 2 |
 | NF-9 | 12 |

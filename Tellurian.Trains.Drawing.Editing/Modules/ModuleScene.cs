@@ -2,16 +2,15 @@ using Tellurian.Trains.Drawing.Editing.Spatial;
 using Tellurian.Trains.Drawing.Editing.Commands;
 using Tellurian.Trains.Drawing.Editing.Snapping;
 using Tellurian.Trains.Drawing.Editing.Tools;
-using Tellurian.Trains.Schedules.Model.Geometry;
-using Tellurian.Trains.Drawing.Model.Files;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
-using Tellurian.Trains.Schedules.Model.Drawings.Files;
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>
-/// What the select and move tool needs for the module editor's section joints (Phase 6): joint points on top, then
-/// the joints' lines; snap targets on the joints' points and on the module's outline; and moves. A joint's points
-/// move with the joint, so dragging a joint doesn't snap it to itself.
+/// What the select and move tool needs for the module editor's section joints (Phase 6) and end plates: joint points on
+/// top, then the joints' lines, then the drawn end plates; snap targets on the joints' points and on the module's
+/// outline; and moves. A joint's points move with the joint, so dragging a joint doesn't snap it to itself. End plates
+/// are selected to give them end profiles; they aren't moved.
 /// </summary>
 public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem>
 {
@@ -28,12 +27,16 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         }
         for (var j = joints.Count - 1; j >= 0; j--)
             if (Measure.PointToPolyline(point, new Polyline(joints[j].Points, isClosed: false)) <= tolerance) return Found(ModuleItem.OfJoint(j), out id);
+        foreach (var plate in document.Module.Drawing.EndPlates)
+            if (Measure.PointToPolyline(point, new Polyline([plate.LeftCorner, plate.RightCorner], isClosed: false)) <= tolerance) return Found(ModuleItem.OfPlate(plate.Id), out id);
         id = default;
         return false;
     }
 
     public BoundingBox BoundsOf(ModuleFileContent document, ModuleItem id)
     {
+        if (id.PlateId is { } plateId)
+            return document.Module.Drawing.EndPlate(plateId) is { } plate ? BoundingBox.FromPoints([plate.LeftCorner, plate.RightCorner]) : BoundingBox.Empty;
         var joints = document.Module.Drawing.InternalJoints;
         if (id.Joint >= joints.Count) return BoundingBox.Empty;
         var points = joints[id.Joint].Points;
@@ -55,7 +58,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
     public IEnumerable<SnapTarget> SnapTargetsOf(ModuleFileContent document, ModuleItem id)
     {
         var joints = document.Module.Drawing.InternalJoints;
-        if (id.Joint >= joints.Count) yield break;
+        if (id.Kind == ModuleItemKind.EndPlate || id.Joint >= joints.Count) yield break;
         var points = joints[id.Joint].Points;
         if (id.Kind == ModuleItemKind.JointPoint && id.Point < points.Count) yield return new PointTarget(points[id.Point], id);
         if (id.Kind == ModuleItemKind.Joint)
@@ -77,7 +80,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
 
     /// <summary>A joint point moves with itself and with its joint.</summary>
     public bool MovesWith(SnapTarget target, IReadOnlySet<ModuleItem> dragged) =>
-        target.Source is ModuleItem item && (dragged.Contains(item) || dragged.Contains(ModuleItem.OfJoint(item.Joint)));
+        target.Source is ModuleItem { Kind: not ModuleItemKind.EndPlate } item && (dragged.Contains(item) || dragged.Contains(ModuleItem.OfJoint(item.Joint)));
 
     public IEditCommand<ModuleFileContent> Move(IReadOnlyList<ModuleItem> ids, Vector offset) => ModuleJoints.Move(ids, offset);
 
@@ -89,6 +92,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             yield return ModuleItem.OfJoint(j);
             for (var p = 0; p < joints[j].Points.Count; p++) yield return ModuleItem.OfPoint(j, p);
         }
+        foreach (var plate in document.Module.Drawing.EndPlates) yield return ModuleItem.OfPlate(plate.Id);
     }
 
     /// <summary>The source of the outline's snap targets, which nothing drags.</summary>

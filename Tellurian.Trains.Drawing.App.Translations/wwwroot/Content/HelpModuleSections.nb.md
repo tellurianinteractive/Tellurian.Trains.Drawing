@@ -16,4 +16,4 @@ Merk en skjøt i tegningen for å angi nøyaktig plassering:
 - **Punkter**: X og Y for hvert punkt i skjøten, i millimeter. Skriv dem inn, eller dra punktene i tegningen. Klikk på nummeret for å merke et punkt.
 - **Legg til punkt** legger til et punkt etter det merkede; flytt det for å få skjøten til å knekke. **Slett punkt** sletter det merkede punktet. Endene blir på modulens kant.
 
-Skjøter mellom seksjoner passer alltid. Endeprofiler sammenlignes bare der moduler møtes i en hallplan.
+Skjøter mellom seksjoner passer alltid. Endeprofiler sammenlignes bare der moduler møtes i en anleggstegning.

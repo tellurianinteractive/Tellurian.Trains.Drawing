@@ -1,8 +1,5 @@
-using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying;
-using Tellurian.Trains.Drawing.Model.Files;
-using Tellurian.Trains.Drawing.Model.Modules;
-using Tellurian.Trains.Drawing.Model.Tracks;
-using StationTrack = Tellurian.Trains.Schedules.Model.Layouts.StationTrack;
+using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
+using StationTrack = Tellurian.Trains.Models.Layouts.StationTrack;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
@@ -165,7 +162,7 @@ public sealed class StationTrackTests
         var plainLine = TestModules.Straight().With(c => c.Tracks = []);
         Assert.AreSame(plainLine, plainLine.WithMeasuredTracks(Clearance, TestCatalogue.Lookup));
         CollectionAssert.DoesNotContain(Codes(plainLine), StationTrackProblemCode.NoTracks, "The line between operation locations has no station tracks.");
-        var station = plainLine.With(c => c.OperationLocation = new Tellurian.Trains.Schedules.Model.Layouts.Station { Name = "Tellby", Signature = "Tby" });
+        var station = plainLine.With(c => c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" });
         CollectionAssert.Contains(Codes(station), StationTrackProblemCode.NoTracks);
     }
 

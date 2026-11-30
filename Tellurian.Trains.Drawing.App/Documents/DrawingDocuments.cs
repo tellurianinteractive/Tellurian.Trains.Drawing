@@ -1,6 +1,5 @@
 using Tellurian.Trains.Drawing.App.Files;
 using Tellurian.Trains.Drawing.App.Storage;
-using Tellurian.Trains.Drawing.Model.Files;
 
 namespace Tellurian.Trains.Drawing.App.Documents;
 
@@ -74,6 +73,7 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
                 Name = identity.Name,
                 Json = file.Text,
                 FileName = file.Name,
+                SavedName = identity.Name,
                 HandleId = file.HandleId,
                 Revision = identity.Revision,
                 Modified = now,
@@ -129,27 +129,32 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
         var identity = DrawingIdentity.Read(json);
         var id = identity.Id ?? throw new ArgumentException("A drawing to edit must have an id.", nameof(json));
         if (await workbench.GetDraftAsync(id, cancellationToken) is { } existing) return existing;
-        var draft = await CreateAsync(json, cancellationToken) with { HasUnsavedChanges = false };
+        var draft = await CreateAsync(json, cancellationToken) with { HasUnsavedChanges = false, SavedName = identity.Name };
         await workbench.SaveDraftAsync(draft, cancellationToken);
         return draft;
     }
 
     /// <summary>
     /// Saves a draft to a file, with the user name from the settings and today's date in the drawing's revision log;
-    /// null if the user cancelled.
+    /// null if the user cancelled. An end profile or a locality drawing, the kinds the Module Registry stores by their id,
+    /// saved as a new file with another name than it was opened with becomes a new drawing (<see cref="AsNewDrawing"/>):
+    /// the returned draft has a new id, the original's draft is removed and its file and recent file are left as they were.
     /// </summary>
     public async Task<Draft?> SaveAsync(Guid draftId, bool saveAs, CancellationToken cancellationToken = default)
     {
         var draft = await workbench.GetDraftAsync(draftId, cancellationToken) ?? throw new KeyNotFoundException($"There is no draft {draftId}.");
+        var original = draft;
+        if (saveAs && await IsRenamedRegistryDrawingAsync(draft, cancellationToken)) draft = AsNewDrawing(draft);
         var now = time.GetUtcNow();
         var userName = (await settings.GetAsync(cancellationToken)).UserName;
         // A file opened at an earlier schema version and not edited is written at the current one too.
-        var current = DrawingFileSerializer.AtCurrentVersion(draft.Json);
+        var current = ModuleDrawFiles.AtCurrentVersion(draft.Json);
         var json = userName is null ? current : DrawingRevisionLog.Record(current, userName, DateOnly.FromDateTime(now.ToLocalTime().DateTime));
         var saved = await files.SaveAsync(json, SuggestedFileName(draft), draft.HandleId, saveAs, cancellationToken);
         if (saved is null) return null;
-        var updated = draft with { Json = json, FileName = saved.Name, HandleId = saved.HandleId ?? (files.CanSaveInPlace ? draft.HandleId : null), HasUnsavedChanges = false, Modified = now };
+        var updated = draft with { Json = json, FileName = saved.Name, SavedName = draft.Name, HandleId = saved.HandleId ?? (files.CanSaveInPlace ? draft.HandleId : null), HasUnsavedChanges = false, Modified = now };
         await workbench.SaveDraftAsync(updated, cancellationToken);
+        if (updated.Id != original.Id) await workbench.DeleteDraftAsync(original.Id, cancellationToken);
         await workbench.AddRecentFileAsync(new() { Id = draft.Id, Kind = draft.Kind, Name = draft.Name, FileName = saved.Name, HandleId = updated.HandleId, Used = now }, cancellationToken);
         if (!_persistenceRequested)
         {
@@ -160,6 +165,36 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
     }
 
     /// <summary>
+    /// True when <paramref name="draft"/> is an end profile or a locality drawing whose name (an end profile's designation)
+    /// differs from the one in the file or catalogue it was opened from. Modules keep their id. Drafts stored before
+    /// <see cref="Draft.SavedName"/> existed use the name in the recent files.
+    /// </summary>
+    private async Task<bool> IsRenamedRegistryDrawingAsync(Draft draft, CancellationToken cancellationToken)
+    {
+        if (draft.Kind is not (DrawingFileKind.EndProfile or DrawingFileKind.Locality)) return false;
+        var savedName = draft.SavedName
+            ?? (await workbench.GetRecentFilesAsync(cancellationToken)).FirstOrDefault(f => f.Id == draft.Id)?.Name;
+        return savedName is not null && !string.Equals(savedName.Trim(), draft.Name.Trim(), StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// The draft's end profile or locality drawing as a new one (<see cref="EndProfile.Copy(string)"/>,
+    /// <see cref="LocalityDrawing.Copy(string)"/>): a new id, no external references (so it doesn't point to what the
+    /// original is registered as in the Module Registry), revision 0 and no file.
+    /// </summary>
+    private static Draft AsNewDrawing(Draft draft)
+    {
+        var json = draft.Kind switch
+        {
+            DrawingFileKind.EndProfile => ModuleDrawFiles.Serialize(DrawingFileSerializer.DeserializeEndProfile(draft.Json).Copy(draft.Name)),
+            DrawingFileKind.Locality => ModuleDrawFiles.Serialize(DrawingFileSerializer.DeserializeLocalityDrawing(draft.Json).Copy(draft.Name)),
+            _ => throw new ArgumentException($"A {draft.Kind} isn't saved as a new drawing.", nameof(draft)),
+        };
+        var id = DrawingIdentity.Read(json).Id ?? throw new InvalidOperationException("The new drawing has no id.");
+        return draft with { Id = id, Json = json, FileName = null, HandleId = null, SavedName = null, Revision = 0 };
+    }
+
+    /// <summary>
     /// Characters not allowed in file names on Windows, the strictest of the common systems. A fixed list, as
     /// <see cref="Path.GetInvalidFileNameChars"/> in the browser is the Unix one, which allows most of them.
     /// </summary>
@@ -167,7 +202,7 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
 
     /// <summary>
     /// The previous file name, so the browser can offer to replace the old file, or one made from the drawing's name,
-    /// e.g. <c>Club hall.hall.json</c>. A legacy extension in the previous name becomes the current one.
+    /// e.g. <c>Club hall.locality.json</c>. A legacy or former extension in the previous name becomes the current one.
     /// </summary>
     public static string SuggestedFileName(Draft draft)
     {

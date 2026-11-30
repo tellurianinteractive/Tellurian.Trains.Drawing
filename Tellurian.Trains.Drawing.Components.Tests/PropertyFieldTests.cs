@@ -218,9 +218,9 @@ public sealed class PropertyFieldTests
     public void FieldHelpShowsAQuestionMarkWithItsText() => InCulture("en", () =>
     {
         using var context = new BunitContext();
-        var field = context.Render<NumberField>(p => p.Add(f => f.Label, "Depth").Add(f => f.Value, 1000).Add(f => f.Help, "How far into the hall."));
-        Assert.AreEqual("How far into the hall.", field.Find(".field-help").GetAttribute("aria-label"));
-        Assert.AreEqual("How far into the hall.", field.Find(".field-help-tip").TextContent);
+        var field = context.Render<NumberField>(p => p.Add(f => f.Label, "Depth").Add(f => f.Value, 1000).Add(f => f.Help, "How far into the locality."));
+        Assert.AreEqual("How far into the locality.", field.Find(".field-help").GetAttribute("aria-label"));
+        Assert.AreEqual("How far into the locality.", field.Find(".field-help-tip").TextContent);
 
         var plain = context.Render<TextField>(p => p.Add(f => f.Label, "Name"));
         Assert.IsEmpty(plain.FindAll(".field-help"), "No help text, no question mark.");

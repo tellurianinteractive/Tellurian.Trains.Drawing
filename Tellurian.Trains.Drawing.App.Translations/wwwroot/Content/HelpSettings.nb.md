@@ -4,8 +4,19 @@ Innstillingene dine lagres i denne nettleseren, aldri i tegningsfiler.
 
 - **Brukernavn** skrives inn i revisjonsloggen for tegningene du lagrer.
 - **Land** og **Skala** avgjør hvilke standarder og endeprofiler som tilbys.
-- **API-nøkkel for Modulregisteret** brukes for modulregisteret, når appen bruker det.
+- **API-nøkkel for Modulregisteret** trengs for å hente fra Modulregisteret og for å laste opp tegninger dit. Uten den er de knappene deaktivert. Modulregisteret er frivillig: alt annet fungerer uten nøkkel.
 
-## Å beholde dataene dine
+## Slik får du en API-nøkkel
 
-*Lagring i denne nettleseren* viser om nettleseren beholder innstillingene og utkastene dine, og hvordan du får nettleseren du bruker til å beholde dem. Eksporter innstillingene til en fil, og importer dem igjen hvis nettleseren har glemt dem, eller i en annen nettleser.
+API-nøkkelen kommer fra [Modulregisteret](https://moduleregistry.azurewebsites.net):
+
+1. Du trenger en konto i Modulregisteret. Har du ikke det, spør en landsadministrator for registeret i landet ditt.
+2. En landsadministrator må gi kontoen din API-tilgang (*Er API-tilgang tillatt?* på personen din i registeret).
+3. Logg inn i Modulregisteret og åpne *Brukerinnstillinger*. *API-nøkkelen* din vises der når du har fått API-tilgang.
+4. Kopier nøkkelen, lim den inn i **API-nøkkel for Modulregisteret** her, og lagre.
+
+Nøkkelen er personlig: det du laster opp, gjøres som deg, og registeret avgjør hva du kan gjøre. For å laste opp en endeprofil trenger du retten til å administrere endeprofiler, og for å laste opp en lokaletegning retten til å redigere lokalet.
+
+## Innstillingsfil
+
+Eksporter innstillingene til en fil, og importer dem igjen hvis nettleseren har glemt dem, eller i en annen nettleser. Om nettleseren beholder dataene dine, vises på velkomstsiden.

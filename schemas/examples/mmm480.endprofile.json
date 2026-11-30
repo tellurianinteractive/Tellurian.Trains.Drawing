@@ -2,7 +2,7 @@
   "format": "tellurian-drawing",
   "kind": "EndProfile",
   "schemaVersion": 2,
-  "appVersion": "0.11.1",
+  "appVersion": "0.13.0",
   "content": {
     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d03",
     "designation": "MMM480",
@@ -91,7 +91,6 @@
         "diameter": 8
       }
     ],
-    "dowels": [],
     "screwHolePattern": "MMM",
     "source": {
       "title": "MMM: MMM-2R end profile 480. Provisional values, to be drawn from the published MMM PDF.",

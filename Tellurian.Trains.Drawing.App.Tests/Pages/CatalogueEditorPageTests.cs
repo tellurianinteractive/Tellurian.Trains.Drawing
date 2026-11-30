@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Pages;
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
@@ -28,7 +26,7 @@ public sealed class CatalogueEditorPageTests
 
         var standard = User(context).Standards.Single(s => s.ShortName == "MY-H0");
         Assert.AreEqual(("MY-H0", "H0", "SE,NO"), (standard.ShortName, standard.ScaleName, string.Join(",", standard.Countries!)));
-        Assert.EndsWith("catalogue", Uri(context));
+        Assert.EndsWith("catalogue/standards", Uri(context));
     }
 
     [TestMethod]
@@ -36,7 +34,7 @@ public sealed class CatalogueEditorPageTests
     {
         using var context = new AppTestContext();
         var registry = SampleCatalogue.Instance.Standards[0].With(s =>
-            s.ExternalReferences = Schedules.Model.Layouts.ExternalReferences.WithModuleRegistryId(null, Schedules.Model.Layouts.ExternalReferences.StandardId, 2));
+            s.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.StandardId, 2));
         context.Services.GetRequiredService<CatalogueService>().SaveUserAsync(User(context).With(registry)).Wait();
         var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, registry.Id));
 
@@ -44,7 +42,7 @@ public sealed class CatalogueEditorPageTests
         page.Find("form").Submit();
 
         var saved = User(context).FindStandard(registry.Id!.Value)!;
-        Assert.AreEqual(2, Schedules.Model.Layouts.ExternalReferences.ModuleRegistryId(saved.ExternalReferences, Schedules.Model.Layouts.ExternalReferences.StandardId));
+        Assert.AreEqual(2, Tellurian.Trains.Models.Layouts.ExternalReferences.ModuleRegistryId(saved.ExternalReferences, Tellurian.Trains.Models.Layouts.ExternalReferences.StandardId));
     }
 
     [TestMethod]
@@ -84,7 +82,7 @@ public sealed class CatalogueEditorPageTests
 
         var saved = User(context).FindStandard(standard.Id!.Value)!;
         Assert.AreEqual("RENAMED", saved.ShortName);
-        Assert.AreEqual((standard.NormalGauge, standard.DefaultSingleTrackEndProfileId), (saved.NormalGauge, saved.DefaultSingleTrackEndProfileId), "The values not shown are kept.");
+        Assert.AreEqual((standard.RailTopHeight, standard.DefaultSingleTrackEndProfileId), (saved.RailTopHeight, saved.DefaultSingleTrackEndProfileId), "The values not shown are kept.");
         Assert.HasCount(SampleCatalogue.Instance.Standards.Count, User(context).Standards);
     }
 
@@ -138,7 +136,8 @@ public sealed class CatalogueEditorPageTests
         context.UseCountry("SE");
         var page = context.Render<CataloguePage>();
         Assert.AreEqual("catalogue/standard/new", page.Find("#new-standard").GetAttribute("href"));
-        Assert.HasCount(SampleCatalogue.Instance.AddOns.Count, page.FindAll(".add-ons tbody tr"));
-        Assert.IsTrue(page.FindAll(".standards .actions a").All(a => a.GetAttribute("href")!.StartsWith("catalogue/standard/", StringComparison.Ordinal)));
+        Assert.HasCount(SampleCatalogue.Instance.AddOns.Count, page.FindAll(".standards tbody tr.add-on"));
+        Assert.IsTrue(page.FindAll(".standards tr.standard .actions a").All(a => a.GetAttribute("href")!.StartsWith("catalogue/standard/", StringComparison.Ordinal)));
+        Assert.IsTrue(page.FindAll(".standards tr.add-on .actions a").All(a => a.GetAttribute("href")!.StartsWith("catalogue/addon/", StringComparison.Ordinal)));
     }
 }

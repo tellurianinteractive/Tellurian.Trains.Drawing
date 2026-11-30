@@ -1,6 +1,6 @@
 # Deine Daten in Chrome behalten
 
-Chrome behält deine Einstellungen und Entwürfe, außer es ist so eingestellt, dass es Websitedaten beim Schließen löscht. Wenn sie verschwinden:
+Chrome behält deine Entwürfe, deinen Katalog und deine Einstellungen, außer es ist so eingestellt, dass es Websitedaten beim Schließen löscht. Wenn sie verschwinden:
 
 1. Öffne **Einstellungen** im ⋮-Menü, wähle **Datenschutz und Sicherheit** und dann **Website-Einstellungen**.
 2. Wähle unter **Zusätzliche Inhaltseinstellungen** den Punkt **Auf dem Gerät gespeicherte Websitedaten**.

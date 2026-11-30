@@ -170,14 +170,18 @@
         "screwHoles": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Circle"
+            "$ref": "#/$defs/ScrewHole"
           }
         },
         "dowels": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "$ref": "#/$defs/Circle"
-          }
+          },
+          "deprecated": true
         },
         "screwHolePattern": {
           "type": [
@@ -246,6 +250,9 @@
             "TwoRail",
             "ThreeRail"
           ]
+        },
+        "isTwoRailCompatible": {
+          "type": "boolean"
         },
         "label": {
           "type": [
@@ -383,6 +390,30 @@
       "required": [
         "x",
         "y"
+      ]
+    },
+    "ScrewHole": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Point"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "JointBolt",
+            "GuidePin"
+          ]
+        },
+        "isOptional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "center",
+        "diameter"
       ]
     }
   }

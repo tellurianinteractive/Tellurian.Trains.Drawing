@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 /// <summary>A small catalogue for auto-draw tests, with hand-made end profiles (see <see cref="TestProfiles"/>).</summary>
@@ -25,7 +22,6 @@ internal static class TestCatalogue
                 Id = FremoId,
                 ShortName = "FREMO/H0-RE",
                 Scale = new() { ShortName = "H0" },
-                Gauges = [new(TestProfiles.H0Gauge)],
                 DefaultCurveRadius = 2000,
                 MinimumReverseCurveRadius = 1000,
                 DefaultSingleTrackEndProfileId = FremoSingle.Id,
@@ -36,7 +32,6 @@ internal static class TestCatalogue
                 Id = MmmId,
                 ShortName = "MMM-2R",
                 Scale = new() { ShortName = "H0" },
-                Gauges = [new(TestProfiles.H0Gauge)],
                 DefaultSingleTrackEndProfileId = Mmm480.Id,
             },
         ],

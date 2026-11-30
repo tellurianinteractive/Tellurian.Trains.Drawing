@@ -1,6 +1,3 @@
-using Tellurian.Trains.Drawing.Model.Catalogues;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
-
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 [TestClass]
@@ -10,7 +7,7 @@ public sealed class CatalogueValidationTests
 
     private static ModuleStandard Fremo => Catalogue.FindStandard(TestCatalogue.FremoId)!;
 
-    private static ModuleStandard NewStandard() => new() { Id = Guid.NewGuid(), ShortName = "MY-H0", Scale = new() { ShortName = "H0" }, Gauges = [new(16.5)] };
+    private static ModuleStandard NewStandard() => new() { Id = Guid.NewGuid(), ShortName = "MY-H0", Scale = new() { ShortName = "H0" } };
 
     private static CatalogueProblemCode[] Codes(IEnumerable<CatalogueProblem> problems) => [.. problems.Select(p => p.Code)];
 
@@ -32,10 +29,10 @@ public sealed class CatalogueValidationTests
     [TestMethod]
     public void StandardProblemsAreListedPerProperty()
     {
-        var standard = NewStandard().With(edited => { edited.ShortName = " fremo/h0-re "; edited.Scale = new() { ShortName = "Z" }; edited.Gauges = [new(0)]; edited.RailTopHeight = -1; edited.TrackColor = "blue"; edited.DefaultSingleTrackEndProfileId = TestCatalogue.Mmm480.Id; });
+        var standard = NewStandard().With(edited => { edited.ShortName = " fremo/h0-re "; edited.Scale = new() { ShortName = "Z" }; edited.RailTopHeight = -1; edited.TrackColor = "blue"; edited.DefaultSingleTrackEndProfileId = TestCatalogue.Mmm480.Id; });
         var problems = CatalogueValidation.Validate(standard, Catalogue);
         CollectionAssert.AreEquivalent(
-            new[] { "ShortName", "Scale", "NormalGauge", "RailTopHeight", "TrackColor", "DefaultSingleTrackEndProfileId" },
+            new[] { "ShortName", "Scale", "RailTopHeight", "TrackColor", "DefaultSingleTrackEndProfileId" },
             problems.Select(p => p.Property).ToArray());
         Assert.AreEqual(CatalogueProblemCode.ShortNameInUse, problems[0].Code);
     }

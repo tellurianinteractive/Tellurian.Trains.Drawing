@@ -1,6 +1,6 @@
 # Varför Modulritaren?
 
-Många moduler och hallplaner ritas i dag i allmänna CAD-program som AutoCAD och SketchUp. De är utmärkta verktyg, men de är gjorda för byggnader och maskindelar, inte för moduljärnvägsmoduler. Modulritaren är gjord för just den här uppgiften.
+Många moduler och banritningar ritas i dag i allmänna CAD-program som AutoCAD och SketchUp. De är utmärkta verktyg, men de är gjorda för byggnader och maskindelar, inte för moduljärnvägsmoduler. Modulritaren är gjord för just den här uppgiften.
 
 ## Ingen licens, inget att installera
 
@@ -15,11 +15,11 @@ För ett CAD-program är en modul bara linjer och bågar. Du måste själv kunna
 - Modulens beteckning, ägare, sektioner, spår och trafikplats är en del av ritningen, inte bara text på den.
 - Du lär dig den på några minuter, inte på en kurs. Det behövs inga CAD-kunskaper.
 
-## Hallplaner på minuter, inte kvällar
+## Banritningar på minuter, inte kvällar
 
-I CAD innebär en hallplan att kopiera in modulritningar i en fil och flytta och vrida var och en för hand tills ändarna möts. Varje ändring i ordningen innebär att göra om det, och ingen kontrollerar att modulerna verkligen passar ihop. I Modulritaren:
+I CAD innebär en banritning att kopiera in modulritningar i en fil och flytta och vrida var och en för hand tills ändarna möts. Varje ändring i ordningen innebär att göra om det, och ingen kontrollerar att modulerna verkligen passar ihop. I Modulritaren:
 
-- Du importerar modulerna till träffen, t.ex. från Modulregistret, och ställer dem i ordning. Varje modul ansluter av sig själv till den föregående.
+- Du importerar modulerna till träffen, från filer som deras ägare har delat eller från Modulregistret, och ställer dem i ordning. Varje modul ansluter av sig själv till den föregående.
 - Att vända en modul eller ändra ordningen tar ett klick; resten av linjen följer med.
 - Skarvarna kontrolleras mot ändprofiler och höjder, och moduler som överlappar väggar, pelare, nödutgångar eller varandra visas direkt.
 - Grenar, slingor, operatörsytor, gångvägar och duck-unders är en del av planen.
@@ -27,4 +27,6 @@ I CAD innebär en hallplan att kopiera in modulritningar i en fil och flytta och
 
 ## Ritningar som kan delas
 
-Ritningarna sparas som öppna filer som alla kan läsa med Modulritaren, utan licens och utan rätt version av ett CAD-program. Samma filer används av Modulregistret, så en modul som ritats en gång kan användas i varje hallplan, på varje träff.
+Ritningarna sparas som öppna filer som alla kan läsa med Modulritaren, utan licens och utan rätt version av ett CAD-program. Filformaten är öppet specificerade, så att även andra program kan använda dem. Dela filerna på vilket sätt du vill: en modul som ritats en gång kan användas i varje banritning, på varje träff.
+
+Modulregistret är frivilligt men gör samarbete enklare: de standarder, ändprofiler, moduler och lokalritningar som delas där finns till hands för alla. Utan det saknas ingenting: varje ritning kan sparas, delas och återanvändas som filer.

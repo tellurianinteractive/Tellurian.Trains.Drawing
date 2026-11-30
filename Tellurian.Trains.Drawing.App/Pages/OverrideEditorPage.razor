@@ -1,7 +1,5 @@
 @page "/catalogue/override"
 @using Tellurian.Trains.Drawing.App.Catalogues
-@using Tellurian.Trains.Drawing.Model.Catalogues
-@using Tellurian.Trains.Drawing.Model.EndProfiles
 @inject CatalogueService Catalogues
 @inject NavigationManager Navigation
 
@@ -49,7 +47,7 @@
 
         <div class="toolbar">
             <BusyButton Busy="busy" Key="save" Type="submit" Class="primary">@T["Save"]</BusyButton>
-            <a class="button" href="catalogue">@T["Cancel"]</a>
+            <a class="button" href="@CataloguePage.Url(CataloguePage.CatalogueTab.EndProfiles)">@T["Cancel"]</a>
         </div>
     </form>
 }
@@ -76,7 +74,7 @@
 
     private string Title => original is null ? T["NewOverride"] : T["EditOverride"];
 
-    private IEnumerable<EndProfile> Profiles => catalogue?.EndProfiles.OrderBy(p => p.Scale).ThenBy(p => p.Designation) ?? Enumerable.Empty<EndProfile>();
+    private IEnumerable<EndProfile> Profiles => catalogue?.EndProfiles.InCatalogueOrder() ?? Enumerable.Empty<EndProfile>();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -114,7 +112,7 @@
         try
         {
             problems = await Catalogues.SaveOverrideAsync(entry, original);
-            if (problems.Count == 0) Navigation.NavigateTo("catalogue");
+            if (problems.Count == 0) Navigation.NavigateTo(CataloguePage.Url(CataloguePage.CatalogueTab.EndProfiles));
         }
         catch (StorageException ex)
         {

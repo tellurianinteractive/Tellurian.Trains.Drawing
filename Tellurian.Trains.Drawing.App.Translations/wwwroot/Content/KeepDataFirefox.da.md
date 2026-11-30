@@ -1,6 +1,6 @@
 # Behold dine data i Firefox
 
-Firefox beholder dine indstillinger og udkast, medmindre dets privatlivsindstillinger sletter dem, når det lukkes. Hvis de forsvinder:
+Firefox beholder dine udkast, dit katalog og dine indstillinger, medmindre dets privatlivsindstillinger sletter dem, når det lukkes. Hvis de forsvinder:
 
 1. Åbn **Indstillinger** i ☰-menuen, og vælg **Privatliv & sikkerhed**.
 2. Under **Cookies og webstedsdata** klikker du på **Håndter undtagelser…**, indsætter dette websteds adresse, klikker på **Tillad** (ikke *Tillad for session*) og derefter på **Gem ændringer**.

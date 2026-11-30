@@ -1,5 +1,25 @@
 # Versjonsmerknader
 
+## Versjon 0.13.0
+Utgitt 2026-11-30
+- Siden *Katalog* har faner for *Standarder* (hver med tilleggene sine under seg), *Endeprofiler* (med unntak) og *Lokaler*, og viser alt etter skala (den største først), deretter standard, deretter endeprofil eller lokale, slik som listene å velge i andre steder.
+- *Hent fra Modulregisteret* importerer med en gang, uten forhåndsvisning å velge i: registeret er sannheten, og feil rettes der.
+- *Lagring i denne nettleseren* er nå på velkomstsiden i stedet for i *Innstillinger*, fordi den gjelder alle dataene dine i nettleseren: utkast, siste filer, katalog og innstillinger.
+- *Hent fra Modulregisteret* og *Last opp til Modulregisteret* krever API-nøkkelen din til Modulregisteret i *Innstillinger*, og er deaktivert uten den. Hjelpen for *Innstillinger* forteller hvordan du får en nøkkel: en landsadministrator for registeret gir kontoen din API-tilgang, og nøkkelen vises i brukerinnstillingene dine der.
+- Katalogen har *Lokaler*: *Hent fra Modulregisteret* henter også inn møtelokalene i landet i *Innstillinger*, med lokaletegningene sine. *Lag tegning* tegner et lokale som ennå ikke har tegning, med navnet, adressen og referansen i registeret.
+- En lokaletegning kan lagres i katalogen din med *Lagre i min katalog*, og en tegning av et av registerets lokaler lastes opp med *Last opp til Modulregisteret*, hvis registeret tillater deg å redigere lokalet.
+- Et skruehull i en endeprofil er for en *skjøtebolt* eller en *styrepinne*, og kan merkes som *valgfritt* når standarden anbefaler, men ikke krever det. Hull for styrepinner er fylt med grått, og valgfrie hull tegnes prikket. Styrepinner i tidligere filer åpnes som hull for styrepinner.
+- En anleggstegning teller bare obligatoriske hull for skjøtebolter når den kontrollerer om to ender kan boltes sammen, og nå er to hull som passer, nok (tidligere tre).
+- En hall heter nå *lokaletegning* og en hallplan *anleggstegning*, med de samme ordene som i de andre Tellurian Trains-appene.
+- Lokaletegninger lagres som *.locality.json* og anleggstegninger som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (til og med versjon 0.12), åpnes fortsatt og lagres under det nye navnet.
+- Hver fil Modultegneren lagrer, inneholder versjonen av Modultegneren som lagret den.
+- Den felles modellen, filformatet og tegningsvisningene kommer nå fra pakkene Tellurian.Trains.Models, felles med de andre Tellurian Trains-appene. Filer leses og skrives som før.
+- En endeprofil eller lokaletegning som lagres med *Lagre som…* under en ny betegnelse eller et nytt navn, blir en ny endeprofil eller lokaletegning med sin egen id, og begge vises blant de siste filene. Den opprinnelige filen forblir uendret, og Modulregisteret får den nye som en ny endeprofil eller lokaletegning. Moduler beholder sin id.
+- En modul kan tegnes med endeplatene før den har endeprofiler: velg *Ingen ennå: bare endeplater* på siden *Ny modul* og angi bredden på platene. Klikk på en endeplate i moduleditoren, velg endeprofilen i panelet *Ender*, og plasser den langs platen på millimeteren med *Midtlinje fra venstre hjørne*. En endeprofil kan være smalere eller bredere enn platen: delen som ligger utenfor platen, tegnes ikke og kontrolleres ikke når moduler kobles sammen i en anleggstegning.
+- En annen endeprofil i en ende beholder bredden på endeplaten; tidligere fikk modulen bredden til den nye endeprofilen.
+- Et spor i en endeprofil er *Toskinne*, *Treskinne* eller *To- og treskinne*: et treskinnespor som også toskinnemateriell kan kjøre på. En anleggstegning er toskinne med mindre den sier treskinne, og et toskinneanlegg tar to- og treskinnemoduler bare hvis det tillater dem. Skjøter kontrolleres mot anleggets skinnesystem i begge ender, og moduler som ikke passer anleggets skinnesystem, rapporteres.
+- Menylinjen blir værende øverst i vinduet når du ruller en lang side.
+
 ## Versjon 0.12.0
 Utgitt 2026-11-28
 - Endeprofilredigeringen angir *Sporhøyde* og for hvert spor dets *Høyde fra sporets underkant*, i stedet for platens kanter under skinneoverkant. Når sporhøyden endres, flyttes den delen av platen sporet hviler på.

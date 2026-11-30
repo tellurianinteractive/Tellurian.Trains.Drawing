@@ -2,20 +2,24 @@
 
 ## Generelt
 
-Modultegneren er for å tegne endeprofiler, moduler og hallplaner for modultreff.
+Modultegneren er for å tegne endeprofiler, moduler og anleggstegninger for modultreff.
 
 Dette er en forhåndsversjon for utprøving. Filformatet kan fortsatt endres før versjon 1.0. Dette kan du gjøre nå:
 
 - **Endeprofiler**: tegn dem etter en målsatt tegning, med spor og skruehull, og skriv dem ut.
 - **Moduler**: lag en rett eller kurvet modul, eller en med begge deler, med en endeprofil i hver ende. Identifiser den med FREMO-betegnelse eller navn, del den inn i seksjoner, og skriv den ut.
-- **Haller**: tegn vegger, søyler, inventar, dører, nødutganger og sperrede områder, se gulvarealet, og skriv ut hallen.
+- **Lokaletegninger**: tegn vegger, søyler, inventar, dører, nødutganger og sperrede områder, se gulvarealet, og skriv ut tegningen.
 - **Katalog**: FREMO-standardene med deres endeprofiler, dine egne standarder og tillegg, og endeprofiler importert fra filer.
 
-Ikke klart ennå: å tegne sporet på en modul, og hallplaner, der moduler plasseres i en hall og kontrolleres for at de passer sammen.
+Ikke klart ennå: å tegne sporet på en modul, og anleggstegninger, der moduler plasseres i et lokale og kontrolleres for at de passer sammen.
 
 Utkast lagres automatisk i denne nettleseren mens du arbeider. Lagre tegningene dine som filer for å beholde og dele dem.
 
 Modultegneren virker uten nett og kan installeres som en app.
+
+## Med eller uten Modulregisteret
+
+[Modulregisteret](https://moduleregistry.azurewebsites.net) er frivillig. Det gjør samarbeid enklere: standarder, endeprofiler, moduler og lokaler med tegningene sine som deles der, er tilgjengelige for alle. Men alt i Modultegneren fungerer uten det. Hver type tegning, og katalogen din, lagres som en fil som du kan dele slik du vil, med e-post, på en delt disk eller på en nettside, og som andre kan åpne eller importere i Modultegneren. Filformatene er åpne: [spesifikasjonene](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er fritt tilgjengelige, slik at også andre programmer kan lese og skrive dem.
 
 ## Nettlesere som støttes
 
@@ -23,4 +27,4 @@ Bruk en datamaskin med en Chromium-basert nettleser, for eksempel Chrome, Edge, 
 
 Firefox og Safari virker også, men med begrensninger: de kan ikke lagre direkte i filen du åpnet, så lagring blir en nedlasting. Avhengig av nettleserens innstillinger havner filen i nedlastingsmappen, eller du velger hvor den skal lagres; velg den opprinnelige filen for å erstatte den. Nylige filer og mapper må velges på nytt for å åpnes.
 
-Innstillingene og utkastene dine lagres i nettleseren. Nettlesere beholder dem, med mindre personverninnstillingene sletter nettstedsdata, f.eks. når nettleseren lukkes, eller Safari etter sju dager uten bruk. *Innstillinger* viser om nettleseren din beholder dem og hvordan du endrer det i nettleseren du bruker, og lar deg eksportere innstillingene til en fil og importere dem igjen.
+Utkastene, katalogen og innstillingene dine lagres i nettleseren. Nettlesere beholder dem, med mindre personverninnstillingene sletter nettstedsdata, f.eks. når nettleseren lukkes, eller Safari etter sju dager uten bruk. *Lagring i denne nettleseren* nedenfor viser om nettleseren din beholder dem og hvordan du endrer det i nettleseren du bruker. Ha kopier som filer også: tegningene dine, katalogen (eksporter den på siden *Katalog*) og innstillingene (eksporter dem i *Innstillinger*).

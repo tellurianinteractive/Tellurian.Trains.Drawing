@@ -1,4 +1,4 @@
-using Tellurian.Trains.Schedules.Model.Geometry;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Input;
 
@@ -35,7 +35,7 @@ public enum EditorAction
 public sealed record EditorShortcut(EditorAction Action, string Key, int Tool = 0, Vector Nudge = default);
 
 /// <summary>
-/// The keyboard shortcuts shared by the editors (end profile, module, hall). Tools are chosen by their number in the
+/// The keyboard shortcuts shared by the editors (end profile, module, locality). Tools are chosen by their number in the
 /// toolbar, so the keys are the same in every language. Arrow keys move the selection in drawing coordinates, with Y
 /// up: <see cref="NudgeStep"/>, or <see cref="LargeNudgeStep"/> with Shift.
 /// </summary>

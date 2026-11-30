@@ -1,7 +1,6 @@
-@using static Tellurian.Trains.Schedules.Model.Layouts.LayoutPartCopying
+@using static Tellurian.Trains.Models.Layouts.LayoutPartCopying
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Properties
-@using Tellurian.Trains.Drawing.Model.Modules
 @inject DrawingDocuments Documents
 
 @* The properties of a module drawing (MD-2): how it is identified, by prefix and number or by a name, and its owners. On its own, each change
@@ -31,7 +30,7 @@
             </ul>
         }
         <p class="pane-help">@T["ModuleIdentificationHelp"]</p>
-        <RevisionLogList Log="@Model.Files.DrawingRevisionLog.Read(Draft.Json)" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
+        <RevisionLogList Log="@DrawingRevisionLog.Read(Draft.Json)" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
         @if (_message is not null)
         {
             <p class="error" role="alert">@_message</p>
@@ -111,7 +110,7 @@
         var content = _content with { Module = module };
         try
         {
-            var draft = await Documents.UpdateAsync(Draft.Id, DrawingFileSerializer.Serialize(content));
+            var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(content));
             _content = content;
             _shownJson = draft.Json;
             await DraftChanged.InvokeAsync(draft);

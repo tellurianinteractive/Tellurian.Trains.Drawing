@@ -1,5 +1,4 @@
 using Tellurian.Trains.Drawing.Editing.EndProfiles;
-using Tellurian.Trains.Drawing.Model.EndProfiles;
 
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 
