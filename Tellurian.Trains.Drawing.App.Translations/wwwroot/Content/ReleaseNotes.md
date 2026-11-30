@@ -1,7 +1,7 @@
 # Release Notes
 
 ## Release 0.13.0
-Unreleased.
+Released 2026-11-30
 - The *Catalogue* page has tabs for *Standards* (each with its add-ons below it), *End profiles* (with overrides) and *Localities*, and lists everything by scale (the largest first), then standard, then end profile or locality, as do the lists to choose from elsewhere.
 - *Fetch from the Module Registry* imports at once, without a preview to choose from: the Registry is the truth, and errors are corrected there.
 - *Storage in this browser* is now on the welcome page instead of in *Settings*, since it concerns all your data in the browser: drafts, recent files, catalogue and settings.

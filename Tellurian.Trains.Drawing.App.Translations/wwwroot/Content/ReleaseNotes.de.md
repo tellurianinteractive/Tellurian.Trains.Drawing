@@ -1,7 +1,7 @@
 # Versionshinweise
 
 ## Version 0.13.0
-Noch nicht veröffentlicht.
+Veröffentlicht am 2026-11-30
 - Die Seite *Katalog* hat Reiter für *Normen* (jede mit ihren Zusätzen darunter), *Endprofile* (mit Ausnahmen) und *Räume* und ordnet alles nach Maßstab (der größte zuerst), dann Norm, dann Endprofil oder Raum, wie auch die Auswahllisten an anderen Stellen.
 - *Aus dem Modulregister holen* importiert sofort, ohne Vorschau zum Auswählen: Das Register ist die Wahrheit, und Fehler werden dort korrigiert.
 - *Speicher in diesem Browser* steht jetzt auf der Willkommensseite statt in den *Einstellungen*, weil er alle deine Daten im Browser betrifft: Entwürfe, zuletzt verwendete Dateien, Katalog und Einstellungen.

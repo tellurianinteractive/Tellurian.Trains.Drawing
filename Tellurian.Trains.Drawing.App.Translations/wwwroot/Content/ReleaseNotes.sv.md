@@ -1,7 +1,7 @@
 # Versionsinformation
 
 ## Version 0.13.0
-Ej utgiven än.
+Utgiven 2026-11-30
 - Sidan *Katalog* har flikar för *Standarder* (var och en med sina tillägg under sig), *Ändprofiler* (med undantag) och *Lokaler*, och listar allt efter skala (den största först), sedan standard, sedan ändprofil eller lokal, liksom listorna att välja i på andra ställen.
 - *Hämta från Modulregistret* importerar direkt, utan förhandsvisning att välja i: registret är sanningen, och fel rättas där.
 - *Lagring i den här webbläsaren* finns nu på välkomstsidan i stället för i *Inställningar*, eftersom den gäller alla dina data i webbläsaren: utkast, senaste filer, katalog och inställningar.

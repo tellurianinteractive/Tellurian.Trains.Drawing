@@ -1,7 +1,7 @@
 # Versjonsmerknader
 
 ## Versjon 0.13.0
-Ikke utgitt ennå.
+Utgitt 2026-11-30
 - Siden *Katalog* har faner for *Standarder* (hver med tilleggene sine under seg), *Endeprofiler* (med unntak) og *Lokaler*, og viser alt etter skala (den største først), deretter standard, deretter endeprofil eller lokale, slik som listene å velge i andre steder.
 - *Hent fra Modulregisteret* importerer med en gang, uten forhåndsvisning å velge i: registeret er sannheten, og feil rettes der.
 - *Lagring i denne nettleseren* er nå på velkomstsiden i stedet for i *Innstillinger*, fordi den gjelder alle dataene dine i nettleseren: utkast, siste filer, katalog og innstillinger.
