@@ -271,7 +271,7 @@ that the user chooses, lower left by default, to fractions of a millimetre, on a
 2. End plates on any straight side: choosing the side, the plate's position and width along it; exits and end profiles as on any
    plate; section dividers and operator spaces keep to the new outline.
 
-**Slice 6 – Checks and the rest (MD-6, MD-7, MD-10)**
+**Slice 6 – Checks and the rest (MD-6, MD-7, MD-10)** ✅ 2026-12-01 (`TrackPlanCheck` in Models; the *Track plan* pane with the total track length, problems listed and marked in the drawing)
 1. Turnout checks (one in, two out) and exit checks (a track at an end plate on an end profile track position).
 2. Total track length in derived measures; help for the drawing tools in all five languages.
 

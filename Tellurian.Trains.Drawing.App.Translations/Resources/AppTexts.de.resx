@@ -286,6 +286,13 @@
   <data name="AddEndPlate" xml:space="preserve"><value>Kopfstück hinzufügen</value></data>
   <data name="EndPlateAlong" xml:space="preserve"><value>Mitte ab Linienanfang</value></data>
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Wo auf der Linie die Mitte des Kopfstücks liegt, in mm vom Anfang der Linie; ihre Mitte, wenn du nichts anderes angibst.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Gleisplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Gesamte Gleislänge {0} mm</value></data>
+  <data name="NoTrackProblems" xml:space="preserve"><value>Keine Probleme: Jede Weiche hat ein Gleis hinein und zwei hinaus, und die Gleise treffen die Endprofile.</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Drei Gleise treffen sich, aber nicht als Weiche</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Vier oder mehr Gleise treffen sich</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Gleis endet am Kopfstück neben den Gleisen des Endprofils</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Gleis des Endprofils ohne angeschlossenes Gleis</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisch von links</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der linken Seite werden auf die rechte Seite gespiegelt.</value></data>

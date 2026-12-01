@@ -286,6 +286,13 @@
   <data name="AddEndPlate" xml:space="preserve"><value>Lägg till ändplatta</value></data>
   <data name="EndPlateAlong" xml:space="preserve"><value>Mitten från linjens början</value></data>
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Var på linjen ändplattans mitt är, i mm från linjens början; dess mitt om du inte anger något annat.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Spårplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Total spårlängd {0} mm</value></data>
+  <data name="NoTrackProblems" xml:space="preserve"><value>Inga problem: varje växel har ett spår in och två ut, och spåren möter ändprofilerna.</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spår möts, men inte som en växel</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fyra eller fler spår möts</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spåret slutar vid en ändplatta utanför ändprofilens spår</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Ändprofilens spår utan anslutet spår</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>

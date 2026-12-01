@@ -286,6 +286,13 @@
   <data name="AddEndPlate" xml:space="preserve"><value>Add end plate</value></data>
   <data name="EndPlateAlong" xml:space="preserve"><value>Middle from the line's start</value></data>
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Where on the line the end plate's middle is, in mm from the line's start; its middle unless you give another.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Track plan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Total track length {0} mm</value></data>
+  <data name="NoTrackProblems" xml:space="preserve"><value>No problems: every turnout has one track in and two out, and the tracks meet the end profiles.</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Three tracks meet, but not as a turnout</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Four or more tracks meet</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Track ends at an end plate off the end profile's tracks</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>End profile track without a track</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>

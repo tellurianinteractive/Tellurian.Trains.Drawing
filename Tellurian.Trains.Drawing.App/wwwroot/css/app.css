@@ -766,6 +766,14 @@ label.inline {
 }
 
 /* Handles on the points of section joints, and the selected joint, in the module editor. */
+/* Where the track plan has a problem (TrackPlanCheck). */
+.editor-problem {
+    fill: rgba(194, 75, 27, 0.15);
+    stroke: #c24b1b;
+    stroke-width: 2;
+    stroke-dasharray: 3 2;
+}
+
 .editor-handle {
     fill: #ffffff;
     stroke: #c24b1b;

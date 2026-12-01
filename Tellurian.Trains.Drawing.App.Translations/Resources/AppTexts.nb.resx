@@ -286,6 +286,13 @@
   <data name="AddEndPlate" xml:space="preserve"><value>Legg til endeplate</value></data>
   <data name="EndPlateAlong" xml:space="preserve"><value>Midten fra linjens start</value></data>
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Hvor på linjen endeplatens midte er, i mm fra linjens start; midten hvis du ikke angir noe annet.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Sporplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Samlet sporlengde {0} mm</value></data>
+  <data name="NoTrackProblems" xml:space="preserve"><value>Ingen problemer: hver sporveksel har ett spor inn og to ut, og sporene møter endeprofilene.</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spor møtes, men ikke som en sporveksel</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fire eller flere spor møtes</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spor slutter ved en endeplate utenfor endeprofilens spor</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Endeprofilens spor uten tilkoblet spor</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Speil skruehull</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gjør endeprofilen symmetrisk: midtlinjen legges midt på platen, og platens kant, spor og skruehull på venstre side speiles til høyre side.</value></data>

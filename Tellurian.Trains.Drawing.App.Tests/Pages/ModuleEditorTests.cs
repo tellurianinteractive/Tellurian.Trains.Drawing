@@ -170,6 +170,33 @@ public sealed class ModuleEditorTests
         Assert.AreEqual(origin.Y + 123.4, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1])[1].Y, TestTolerance.Precision);
     }
 
+    // The track plan pane shows the total track length and no problems; a track drawn at a right angle from the middle of
+    // another isn't a turnout, and is shown in the list and marked in the drawing.
+    [TestMethod]
+    public void TrackPlanPaneShowsTheLengthAndWhereTracksDoNotMeetAsATurnout()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        StringAssert.Contains(page.Find("#total-track-length").TextContent, "2000");
+        Assert.IsNotNull(page.Find("#no-track-problems"));
+
+        page.Find("#draw-through-tracks").Change(false);
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, ends[1]);
+        Press(page, "Enter");
+        Assert.IsNotNull(page.Find("#no-track-problems"), "Joined end to end.");
+
+        var middle = Point.Lerp(ends[0], ends[1], 0.5);
+        Click(page, middle);
+        Click(page, new Point(middle.X, middle.Y + 150));
+        Press(page, "Enter");
+        Assert.HasCount(1, page.FindAll("#track-problems li"));
+        Assert.HasCount(1, page.FindAll(".editor-problem"));
+    }
+
     // Measured from the upper right corner, a point typed 100 mm in from it lies 100 mm left of and below that corner; a
     // track copied parallel to the left lies the c/c distance from it; and the grid spacing and corner are remembered.
     [TestMethod]

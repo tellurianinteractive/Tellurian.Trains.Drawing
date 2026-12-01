@@ -105,6 +105,10 @@
                     {
                         <circle class="editor-snap" cx="@SvgPath.Number(trackSnap.Point.X)" cy="@SvgPath.Number(trackSnap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
                     }
+                    @foreach (var problem in _trackProblems)
+                    {
+                        <circle class="editor-problem" cx="@SvgPath.Number(problem.At.X)" cy="@SvgPath.Number(problem.At.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@ProblemText(problem.Code)</title></circle>
+                    }
                     @if (_select.RubberBand is { } band)
                     {
                         <rect class="editor-rubber-band" x="@SvgPath.Number(band.Min.X)" y="@SvgPath.Number(band.Min.Y)" width="@SvgPath.Number(band.Width)" height="@SvgPath.Number(band.Height)" />
@@ -411,6 +415,24 @@
                     </div>
                 </section>
             }
+            <section class="pane track-plan-pane" aria-label="@T["TrackPlanPane"]">
+                <h2>@T["TrackPlanPane"] <HelpButton For="ModuleTrackPlan" Title="@T["TrackPlanPane"]" AlignEnd="true" /></h2>
+                <p class="detail" id="total-track-length">@T.Format("TotalTrackLength", Mm(_document.Current.Module.Drawing.TrackElements.Sum(t => t.TrackLength)))</p>
+                @if (_trackProblems.Count == 0)
+                {
+                    <p class="detail" id="no-track-problems">@T["NoTrackProblems"]</p>
+                }
+                else
+                {
+                    <ul class="track-plan-problems" id="track-problems">
+                        @foreach (var problem in _trackProblems)
+                        {
+                            var shown = ModuleCoordinates.ToShown(_document.Current, problem.At, _corner);
+                            <li>@ProblemText(problem.Code) (@Mm(shown.X); @Mm(shown.Y))</li>
+                        }
+                    </ul>
+                }
+            </section>
             <ModuleTracksPane Content="_document.Current" Commands="TrackCommands" EndProfiles="FindEndProfile" Changed="Apply" ElementHighlighted="id => _highlightedElement = id" />
             <ModuleLocationPane Content="_document.Current" ModuleChanged="ChangeModule" />
             <ModulePropertiesPane Draft="Draft" Content="_document.Current" ModuleChanged="ChangeModule" />
@@ -485,6 +507,11 @@
 
     /// <summary>The joint of the selection, if it is one joint or points of one joint.</summary>
     private int? SelectedJoint => _selection.Items.Where(i => i.IsDivider).Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
+
+    /// <summary>The problems of the track plan, where tracks meet and at the end plates (<see cref="TrackPlanCheck"/>).</summary>
+    private IReadOnlyList<TrackPlanProblem> _trackProblems = [];
+
+    private string ProblemText(TrackPlanProblemCode code) => T[$"TrackProblem_{code}"];
 
     /// <summary>The selected corner of the outline, if one is and it can be moved.</summary>
     private ModuleItem? SelectedSideCorner =>
@@ -934,6 +961,7 @@
         _outline = ModuleJoints.Outline(_document!.Current);
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
+        _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;
         _snap.GridOrigin = ModuleCoordinates.Origin(_document.Current, _corner);
     }
