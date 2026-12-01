@@ -247,7 +247,7 @@ that the user chooses, lower left by default, to fractions of a millimetre, on a
    a straight track from each end plate (`AutoDrawParameters.EndTrackLength`, 20 mm by default) whose inner end is where tracks
    are joined; `TrackJoints.Moved`; open track positions and free track ends marked.
 
-**Slice 2 – Joined anywhere on a track (Models repo, MD-6)**
+**Slice 2 – Joined anywhere on a track (Models repo, MD-6)** ✅ 2026-12-01 (track network, stub mark, free ends; where a point lies on a polyline is `SegmentPath.Project`)
 1. `TrackNetwork`: a track end lying on another track's line, within the join tolerance, is joined to it; lengths to the fouling
    points, the stub mark, `FreeTrackEnds` and `OpenTrackPositions` follow. Tests with a siding branching off between two points.
 2. Where on a polyline a point lies (segment and distance), for snapping and for keeping a branch on its track.
