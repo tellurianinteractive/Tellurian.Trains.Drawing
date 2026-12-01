@@ -1,0 +1,164 @@
+using Tellurian.Trains.Drawing.Editing.Commands;
+using Tellurian.Trains.Models.Drawings.Geometry;
+
+namespace Tellurian.Trains.Drawing.Editing.Modules;
+
+/// <summary>
+/// The commands that draw a module's tracks as polylines (spec MD-6): add a track, move, insert and delete its points,
+/// delete tracks. A track is a <see cref="FlexTrack"/> of straight lines, joined to another where its end lies on it, at
+/// one of its points or between them. Moving a point moves what is joined there: the ends of tracks at the point follow,
+/// and a branch joined between the point and its neighbours stays where it was along that line. A track changed by hand
+/// is no longer a generated one (<see cref="TrackElement.IsGenerated"/>).
+/// </summary>
+public static class ModuleTrackPlan
+{
+    /// <summary>Whether <paramref name="element"/> can be edited as a polyline: a track of straight lines.</summary>
+    public static bool IsPolyline(TrackElement element) =>
+        element is FlexTrack track && track.Path.ToPath().Segments is { Count: > 0 } segments && segments.All(s => s is LineSegment);
+
+    /// <summary>The points of a polyline track, from its start to its end; none for another kind of element.</summary>
+    public static IReadOnlyList<Point> Points(TrackElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        if (!IsPolyline(element)) return [];
+        var segments = ((FlexTrack)element).Path.ToPath().Segments;
+        return [segments[0].Start, .. segments.Select(s => s.End)];
+    }
+
+    /// <summary>The track with element id <paramref name="id"/> in <paramref name="drawing"/>, if it is a polyline.</summary>
+    public static FlexTrack? Track(ModuleDrawing drawing, int id)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        return drawing.TrackElements.FirstOrDefault(e => e.Id == id) is { } element && IsPolyline(element) ? (FlexTrack)element : null;
+    }
+
+    /// <summary>Adds a track through <paramref name="points"/>, at least two, as drawn with the track tool.</summary>
+    public static IEditCommand<ModuleFileContent> Add(IReadOnlyList<Point> points) =>
+        new EditCommand<ModuleFileContent>("Add track", content =>
+        {
+            var distinct = points.Where((p, i) => i == 0 || !p.IsCloseTo(points[i - 1])).ToList();
+            if (distinct.Count < 2) return content;
+            return WithDrawing(content, content.Module.Drawing.With(edited =>
+            {
+                edited.TrackElements = [.. edited.TrackElements, new FlexTrack { Path = PathDrawing.Polyline(distinct) }];
+                edited.NumberTrackElements();
+            }));
+        });
+
+    /// <summary>
+    /// Moves point <paramref name="index"/> of track <paramref name="id"/> to <paramref name="to"/>, with what is joined there
+    /// (<see cref="WithPointMoved"/>).
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetPoint(int id, int index, Point to) =>
+        new EditCommand<ModuleFileContent>("Move track point", content =>
+            WithPointMoved(content.Module.Drawing, id, index, to) is { } drawing ? WithDrawing(content, drawing) : content);
+
+    /// <summary>Adds a point to track <paramref name="id"/> in the middle of the line after point <paramref name="after"/>.</summary>
+    public static IEditCommand<ModuleFileContent> InsertPoint(int id, int after) =>
+        new EditCommand<ModuleFileContent>("Add track point", content =>
+        {
+            if (Track(content.Module.Drawing, id) is not { } track) return content;
+            var points = Points(track).ToList();
+            if (after < 0 || after >= points.Count - 1) return content;
+            points.Insert(after + 1, Point.Lerp(points[after], points[after + 1], 0.5));
+            return WithDrawing(content, Replaced(content.Module.Drawing, track, points));
+        });
+
+    /// <summary>
+    /// Moves the selected tracks and track points by <paramref name="offset"/>: a point with what is joined there, a whole
+    /// track with all its points.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> Move(IReadOnlyList<ModuleItem> items, Vector offset) =>
+        new EditCommand<ModuleFileContent>("Move tracks", content =>
+        {
+            var drawing = content.Module.Drawing;
+            var whole = items.Where(i => i.Kind == ModuleItemKind.Track).Select(i => i.Joint).ToHashSet();
+            foreach (var id in whole)
+            {
+                if (Track(drawing, id) is { } track) drawing = Replaced(drawing, track, [.. Points(track).Select(p => p + offset)]);
+            }
+            foreach (var item in items.Where(i => i.Kind == ModuleItemKind.TrackPoint && !whole.Contains(i.Joint)))
+            {
+                if (Track(drawing, item.Joint) is not { } track || Points(track) is not { } points || item.Point >= points.Count) continue;
+                drawing = WithPointMoved(drawing, item.Joint, item.Point, points[item.Point] + offset) ?? drawing;
+            }
+            return ReferenceEquals(drawing, content.Module.Drawing) ? content : WithDrawing(content, drawing);
+        });
+
+    /// <summary>
+    /// Deletes the selected tracks, and the selected points of the others; a track keeps at least two points, so deleting
+    /// more deletes the track.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> Delete(IReadOnlyList<ModuleItem> items) =>
+        new EditCommand<ModuleFileContent>("Delete tracks", content =>
+        {
+            var drawing = content.Module.Drawing;
+            var whole = items.Where(i => i.Kind == ModuleItemKind.Track).Select(i => i.Joint).ToHashSet();
+            var elements = new List<TrackElement>();
+            foreach (var element in drawing.TrackElements)
+            {
+                if (whole.Contains(element.Id)) continue;
+                var deleted = items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == element.Id).Select(i => i.Point).ToHashSet();
+                if (deleted.Count == 0 || !IsPolyline(element))
+                {
+                    elements.Add(element);
+                    continue;
+                }
+                var kept = Points(element).Where((_, i) => !deleted.Contains(i)).ToList();
+                if (kept.Count >= 2) elements.Add(element.With(edited => { ((FlexTrack)edited).Path = PathDrawing.Polyline(kept); edited.IsGenerated = false; }));
+            }
+            return elements.Count == drawing.TrackElements.Count && whole.Count == 0 && !items.Any(i => i.Kind == ModuleItemKind.TrackPoint)
+                ? content
+                : WithDrawing(content, drawing.With(edited => edited.TrackElements = elements));
+        });
+
+    /// <summary>
+    /// <paramref name="drawing"/> with point <paramref name="index"/> of track <paramref name="id"/> at <paramref name="to"/>:
+    /// the ends of tracks at the point follow (<see cref="TrackJoints.Moved"/>), and a track end lying on one of the two lines
+    /// next to the point, between its ends, keeps its share of the way along that line. Null when there is no such point.
+    /// </summary>
+    public static ModuleDrawing? WithPointMoved(ModuleDrawing drawing, int id, int index, Point to)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        if (Track(drawing, id) is not { } track || Points(track) is not { } points || index < 0 || index >= points.Count) return null;
+        var from = points[index];
+        if (from.IsCloseTo(to, Tolerance.Length / 1000)) return null;
+        var moved = points.ToList();
+        moved[index] = to;
+        // The branches between the point and its neighbours, with where they are along their line, before anything moves.
+        var branches = new List<(Point At, Point Start, Point End, double Share)>();
+        foreach (var neighbour in new[] { index - 1, index + 1 }.Where(n => n >= 0 && n < points.Count))
+        {
+            var (a, b) = (points[Math.Min(index, neighbour)], points[Math.Max(index, neighbour)]);
+            foreach (var end in OtherEnds(drawing, track))
+            {
+                if (end.IsCloseTo(a, ModuleGeometry.CornerTolerance) || end.IsCloseTo(b, ModuleGeometry.CornerTolerance)) continue;
+                var closest = Measure.ClosestPointOnSegment(end, a, b);
+                if (!closest.IsCloseTo(end, ModuleGeometry.CornerTolerance)) continue;
+                branches.Add((end, a, b, a.DistanceTo(end) / a.DistanceTo(b)));
+            }
+        }
+        var result = TrackJoints.Moved(drawing, from, to);
+        result = Replaced(result, Track(result, id)!, moved);
+        foreach (var (at, a, b, share) in branches)
+        {
+            var newA = a.IsCloseTo(from, ModuleGeometry.CornerTolerance) ? to : a;
+            var newB = b.IsCloseTo(from, ModuleGeometry.CornerTolerance) ? to : b;
+            result = TrackJoints.Moved(result, at, Point.Lerp(newA, newB, share));
+        }
+        return result;
+    }
+
+    /// <summary>The ends of the tracks other than <paramref name="track"/>.</summary>
+    private static IEnumerable<Point> OtherEnds(ModuleDrawing drawing, TrackElement track) =>
+        drawing.TrackElements.Where(e => !ReferenceEquals(e, track)).SelectMany(e => e.Routes()).SelectMany(r => new[] { r.Start, r.End });
+
+    /// <summary><paramref name="drawing"/> with <paramref name="track"/> going through <paramref name="points"/>, drawn by hand now.</summary>
+    private static ModuleDrawing Replaced(ModuleDrawing drawing, FlexTrack track, IReadOnlyList<Point> points) =>
+        drawing.With(edited => edited.TrackElements = [.. edited.TrackElements.Select(e => e.Id == track.Id
+            ? e.With(changed => { ((FlexTrack)changed).Path = PathDrawing.Polyline(points); changed.IsGenerated = false; })
+            : e)]);
+
+    private static ModuleFileContent WithDrawing(ModuleFileContent content, ModuleDrawing drawing) =>
+        content with { Module = content.Module.With(m => m.Drawing = drawing) };
+}

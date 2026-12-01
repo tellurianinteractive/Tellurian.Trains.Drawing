@@ -263,6 +263,12 @@
   <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Das Modul ist ein Bahnhof oder eine andere Betriebsstelle. Es werden keine Gleise gezeichnet, auch nicht zwischen den Endprofilen: Die Gleise eines Bahnhofs laufen selten gerade durch, darum zeichnest du sie selbst.</value></data>
   <data name="EndTrackLength" xml:space="preserve"><value>Gerades Gleis ab den Enden</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Wie lang das gerade Gleis ist, das jedes Gleis eines Endprofils vom Kopfstück ins Modul bekommt, z. B. das am Kopfstück angelötete Stück. Sein inneres Ende, mit einem Ring markiert, ist dort, wo die Gleise des Bahnhofs angeschlossen werden. Änderst du es, verschiebt sich dieser Punkt, und dort angeschlossene Gleise folgen.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Gleis</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicke die Punkte des Gleises; sie rasten an den Enden von Gleisen (den Ringen), an Punkten und Linien von Gleisen und an den Gleislagen der Endprofile ein. Beginne oder ende auf einem anderen Gleis, um davon abzuzweigen. Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, Escape verwirft es.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Gleis</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Länge {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte in mm von der linken unteren Ecke des Moduls ein oder ziehe sie in der Zeichnung. Gleise, die an einem Punkt angeschlossen sind, folgen ihm.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Gleis löschen</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisch von links</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der linken Seite werden auf die rechte Seite gespiegelt.</value></data>
@@ -477,7 +483,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Das Modul wird mit Kopfstücken so breit wie die Breite unten gezeichnet. Gib ihnen im Moduleditor Endprofile: Klicke auf ein Kopfstück und wähle sein Endprofil im Bereich Enden.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Gib die Breite der Kopfstücke ein.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Kurve spiegeln</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Dieses Modul wurde nicht aus einer Vorlage gezeichnet, daher können seine Endprofile und seine Kurve hier nicht geändert werden; seine Enden lassen sich trotzdem wenden.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Dieses Modul wurde nicht aus einer Vorlage gezeichnet, oder seine Gleise wurden von Hand gezeichnet, darum können seine Endprofile und seine Kurve hier nicht geändert werden; Rückgängig bringt das zurück. Seine Enden lassen sich weiterhin wenden.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Die Gleise eines Endprofils liegen nicht in der Mitte des Kopfstücks, daher verschieben sich die Knicke der Segmentgrenzen gegenüber den Gleisen. Prüfe die Grenzen danach. Fortfahren?</value></data>
   <data name="Track" xml:space="preserve"><value>Gleis</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Länge</value></data>

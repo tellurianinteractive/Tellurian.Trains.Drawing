@@ -6,6 +6,7 @@ The module is drawn from its exits, end profiles and track. In the editor you di
 
 - **Select**: click a section divider or one of its points to select it, and drag to move it. Shift keeps the move straight, Alt turns snapping off. The ends of a divider stay on the module's edge.
 - **Section divider**: click where the module is divided; a straight divider is added across the track there. The tool can't be used when the module has no outline.
+- **Track**: click the points of a track, drawn as a polyline; see the help of the *Track* pane.
 
 The line at the bottom of the pane tells what the chosen tool does.
 
@@ -23,7 +24,7 @@ Turn the mouse wheel to zoom in or out at the pointer, which stays in place; on 
 
 The keys work wherever you are on the page, except while you type in a field.
 
-- **1**–**2** choose a tool, in the order of the buttons. **0** shows the whole drawing.
+- **1**–**3** choose a tool, in the order of the buttons. **0** shows the whole drawing.
 - **Ctrl+Z** undoes and **Ctrl+Y** redoes (⌘ on a Mac).
 - **Delete** or **Backspace** deletes what is selected.
 - **Arrow keys** move what is selected 1 mm, with **Shift** 10 mm.

@@ -61,6 +61,29 @@
                                   x="@SvgPath.Number(at.X - half)" y="@SvgPath.Number(at.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
                         }
                     }
+                    @* The selected track, and its points as handles to drag. *@
+                    @if (SelectedTrack is { } selectedTrack)
+                    {
+                        foreach (var route in selectedTrack.Routes())
+                        {
+                            <path class="editor-selected-joint editor-selected-track" d="@SvgPath.From(route)" />
+                        }
+                        var trackPoints = ModuleTrackPlan.Points(selectedTrack);
+                        for (var p = 0; p < trackPoints.Count; p++)
+                        {
+                            var at = trackPoints[p];
+                            <rect class="@(_selection.Contains(ModuleItem.OfTrackPoint(selectedTrack.Id, p)) ? "editor-handle selected" : "editor-handle")"
+                                  x="@SvgPath.Number(at.X - half)" y="@SvgPath.Number(at.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
+                        }
+                    }
+                    @if (_activeTool == ModuleTool.Track && _trackTool.Preview is { } trackPreview)
+                    {
+                        <path class="editor-preview" d="@SvgPath.From(trackPreview.ToPath())" />
+                    }
+                    @if (_activeTool == ModuleTool.Track && _trackTool.Snapped is { Kind: not SnapKind.None } trackSnap)
+                    {
+                        <circle class="editor-snap" cx="@SvgPath.Number(trackSnap.Point.X)" cy="@SvgPath.Number(trackSnap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
+                    }
                     @if (_select.RubberBand is { } band)
                     {
                         <rect class="editor-rubber-band" x="@SvgPath.Number(band.Min.X)" y="@SvgPath.Number(band.Min.Y)" width="@SvgPath.Number(band.Width)" height="@SvgPath.Number(band.Height)" />
@@ -270,6 +293,42 @@
                     <p class="pane-help">@T["SectionsHelp"]</p>
                 }
             </section>
+            @if (SelectedTrack is { } track)
+            {
+                var trackId = track.Id;
+                var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p)).ToList();
+                <section class="pane track-pane" aria-label="@T["TrackPane"]">
+                    <h2>@T["TrackPane"] <HelpButton For="ModuleTrack" Title="@T["TrackPane"]" AlignEnd="true" /></h2>
+                    <p class="detail" id="track-length">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
+                    @if (shownPoints.Count > 0)
+                    {
+                        <table class="plate-points track-points">
+                            <thead><tr><th>#</th><th>X (mm)</th><th>Y (mm)</th></tr></thead>
+                            <tbody>
+                                @for (var p = 0; p < shownPoints.Count; p++)
+                                {
+                                    var index = p;
+                                    var at = shownPoints[p];
+                                    <tr class="@(_selection.Contains(ModuleItem.OfTrackPoint(trackId, p)) ? "selected" : null)">
+                                        <td><button type="button" class="link" @onclick="() => _selection.Select(ModuleItem.OfTrackPoint(trackId, index))">@(p + 1)</button></td>
+                                        <td><NumberField Id="@($"track-point-{p}-x")" Label="" Unit="@null" Value="at.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => SetTrackPoint(trackId, index, new(v, at.Y))" /></td>
+                                        <td><NumberField Id="@($"track-point-{p}-y")" Label="" Unit="@null" Value="at.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => SetTrackPoint(trackId, index, new(at.X, v))" /></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <div class="pane-buttons">
+                            <button type="button" id="add-track-point" @onclick="() => AddTrackPoint(trackId, shownPoints.Count)">@T["AddJointPoint"]</button>
+                            <button type="button" id="delete-track-point" disabled="@(SelectedTrackPoint(trackId) is null || shownPoints.Count <= 2)"
+                                    @onclick="() => DeleteTrackPoint(trackId)">@T["DeleteJointPoint"]</button>
+                        </div>
+                        <p class="pane-help">@T["TrackPointsHelp"]</p>
+                    }
+                    <div class="pane-buttons">
+                        <button type="button" id="delete-track" @onclick="() => DeleteTrack(trackId)">@T["DeleteTrack"]</button>
+                    </div>
+                </section>
+            }
             <ModuleTracksPane Content="_document.Current" Commands="TrackCommands" EndProfiles="FindEndProfile" Changed="Apply" ElementHighlighted="id => _highlightedElement = id" />
             <ModuleLocationPane Content="_document.Current" ModuleChanged="ChangeModule" />
             <ModulePropertiesPane Draft="Draft" Content="_document.Current" ModuleChanged="ChangeModule" />
@@ -289,6 +348,7 @@
     private EditorSession<ModuleFileContent>? _session;
     private SelectMoveTool<ModuleFileContent, ModuleItem> _select = default!;
     private ModuleTool _activeTool = ModuleTool.Select;
+    private PathTool<ModuleFileContent> _trackTool = default!;
     private Viewport _view = Viewport.Fit(new BoundingBox(new(0, 0), new(1000, 1000)), 800, 500);
     private SegmentPath? _outline;
     private InternalJoint? _jointPreview;
@@ -339,10 +399,44 @@
     private ModuleFileContent Shown =>
         _select.DragOffset is { } offset ? ModuleJoints.Move([.. _selection.Items], offset).Apply(_document!.Current) : _document!.Current;
 
-    private bool IsSelected(int joint) => _selection.Items.Any(i => i.Kind != ModuleItemKind.EndPlate && i.Joint == joint);
+    private bool IsSelected(int joint) => _selection.Items.Any(i => i.IsDivider && i.Joint == joint);
 
     /// <summary>The joint of the selection, if it is one joint or points of one joint.</summary>
-    private int? SelectedJoint => _selection.Items.Where(i => i.Kind != ModuleItemKind.EndPlate).Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
+    private int? SelectedJoint => _selection.Items.Where(i => i.IsDivider).Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
+
+    /// <summary>The track of the selection, if it is one track or points of one track.</summary>
+    private TrackElement? SelectedTrack =>
+        _selection.Items.Where(i => i.TrackElementId is not null).Select(i => i.Joint).Distinct().ToList() is [var only]
+            ? _document!.Current.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == only)
+            : null;
+
+    /// <summary>The selected point of track <paramref name="trackId"/>, if one is.</summary>
+    private int? SelectedTrackPoint(int trackId) =>
+        _selection.Items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == trackId).Select(i => (int?)i.Point).FirstOrDefault();
+
+    private void SetTrackPoint(int trackId, int index, Point shown) =>
+        Apply(WithTracksMeasured(ModuleTrackPlan.SetPoint(trackId, index, ModuleCoordinates.FromShown(_document!.Current, shown))));
+
+    /// <summary>Adds a point after the selected point of the track, or in its first line, and selects it.</summary>
+    private void AddTrackPoint(int trackId, int count)
+    {
+        var after = Math.Min(SelectedTrackPoint(trackId) ?? 0, count - 2);
+        Apply(WithTracksMeasured(ModuleTrackPlan.InsertPoint(trackId, after)));
+        _selection.Select(ModuleItem.OfTrackPoint(trackId, after + 1));
+    }
+
+    private void DeleteTrackPoint(int trackId)
+    {
+        if (SelectedTrackPoint(trackId) is not { } point) return;
+        _selection.Select(ModuleItem.OfTrack(trackId));
+        Apply(WithTracksMeasured(ModuleTrackPlan.Delete([ModuleItem.OfTrackPoint(trackId, point)])));
+    }
+
+    private void DeleteTrack(int trackId)
+    {
+        _selection.Clear();
+        Apply(WithTracksMeasured(ModuleTrackPlan.Delete([ModuleItem.OfTrack(trackId)])));
+    }
 
     /// <summary>The selected bend of a joint, if one is selected; its ends aren't bends.</summary>
     private int? SelectedBend(int joint)
@@ -352,7 +446,12 @@
             .Select(i => (int?)i.Point).FirstOrDefault();
     }
 
-    private string Status => _activeTool == ModuleTool.Joint ? T["ModuleJointHelp"] : T["ModuleSelectHelp"];
+    private string Status => _activeTool switch
+    {
+        ModuleTool.Joint => T["ModuleJointHelp"],
+        ModuleTool.Track => T["TrackToolHelp"],
+        _ => T["ModuleSelectHelp"],
+    };
 
     private string AutosaveText =>
         _storageError is not null ? T.Format("StorageError", _storageError)
@@ -368,6 +467,7 @@
             content = TrackCommands.Measured(content with { Module = listed });
         _document = new(content);
         _select = new(_document, _selection, _scene, _snap);
+        _trackTool = new(_document, _snap, path => WithTracksMeasured(ModuleTrackPlan.Add(PathPoints(path)))) { AllowsClosed = false };
         _document.Changed += OnDocumentChanged;
         Refresh();
         var key = Draft.Id.ToString();
@@ -411,15 +511,24 @@
 
     private void OnAutosaveFailed(object? sender, Exception e) => _ = InvokeAsync(StateHasChanged);
 
+    /// <summary>The points of a path the track tool drew: its start and the end of each straight step.</summary>
+    private static IReadOnlyList<Point> PathPoints(PathDrawing path) => path.ToPath() is { Segments.Count: > 0 } drawn ? [drawn.Start, .. drawn.Segments.Select(s => s.End)] : [];
+
     private void Choose(ModuleTool tool)
     {
         _select.Cancel();
+        _trackTool.Cancel();
         _jointPreview = null;
         _activeTool = tool;
     }
 
     private void OnDown(CanvasPointerEventArgs e)
     {
+        if (_activeTool == ModuleTool.Track)
+        {
+            _trackTool.PointerDown(e.ToToolPointer(SnapTolerance));
+            return;
+        }
         if (_activeTool == ModuleTool.Joint)
         {
             if (e.Button == 0) Apply(ModuleJoints.Add(e.World));
@@ -430,6 +539,11 @@
 
     private void OnMove(CanvasPointerEventArgs e)
     {
+        if (_activeTool == ModuleTool.Track)
+        {
+            _trackTool.PointerMove(e.ToToolPointer(SnapTolerance));
+            return;
+        }
         if (_activeTool == ModuleTool.Joint)
         {
             _jointPreview = _outline is { } outline ? ModuleSections.Across(outline, _document!.Current.Module.Drawing.MainPath, e.World) : null;
@@ -441,6 +555,7 @@
     private void OnUp(CanvasPointerEventArgs e)
     {
         if (_activeTool == ModuleTool.Select) _select.PointerUp(e.ToToolPointer(SnapTolerance));
+        else if (_activeTool == ModuleTool.Track) _trackTool.PointerUp(e.ToToolPointer(SnapTolerance));
     }
 
     /// <summary>The fit button's tooltip, with its key.</summary>
@@ -460,16 +575,21 @@
             case EditorAction.Tool:
                 if (Enum.GetValues<ModuleTool>() is var tools && shortcut.Tool <= tools.Length && IsAvailable(tools[shortcut.Tool - 1])) Choose(tools[shortcut.Tool - 1]);
                 break;
+            case EditorAction.Finish:
+                if (_activeTool == ModuleTool.Track) _trackTool.KeyDown(shortcut.Key);
+                break;
             case EditorAction.Cancel:
                 if (_activeTool == ModuleTool.Select && _select.KeyDown(shortcut.Key)) break;
+                if (_activeTool == ModuleTool.Track && _trackTool.KeyDown(shortcut.Key)) break;
                 if (_activeTool != ModuleTool.Select) Choose(ModuleTool.Select);
                 else _selection.Clear();
                 break;
             case EditorAction.Delete:
+                if (_activeTool == ModuleTool.Track && _trackTool.KeyDown(shortcut.Key)) break;
                 if (_activeTool == ModuleTool.Select) DeleteSelection();
                 break;
             case EditorAction.Nudge:
-                if (_activeTool == ModuleTool.Select && !_selection.IsEmpty && _select.DragOffset is null) Apply(ModuleJoints.Move([.. _selection.Items], shortcut.Nudge));
+                if (_activeTool == ModuleTool.Select && !_selection.IsEmpty && _select.DragOffset is null) Apply(WithTracksMeasured(_scene.Move([.. _selection.Items], shortcut.Nudge)));
                 break;
         }
     }
@@ -497,7 +617,9 @@
         if (_selection.IsEmpty) return;
         var items = _selection.Items.ToList();
         _selection.Clear();
-        Apply(ModuleJoints.Delete(items));
+        var dividers = ModuleJoints.Delete([.. items.Where(i => i.IsDivider)]);
+        var tracks = ModuleTrackPlan.Delete([.. items.Where(i => i.TrackElementId is not null)]);
+        Apply(WithTracksMeasured(new EditCommand<ModuleFileContent>("Delete", content => tracks.Apply(dividers.Apply(content)))));
     }
 
     /// <summary>Adds a point after the selected point of the joint, or after its start, and selects it.</summary>
@@ -652,5 +774,6 @@
     {
         Select,
         Joint,
+        Track,
     }
 }

@@ -252,7 +252,7 @@ that the user chooses, lower left by default, to fractions of a millimetre, on a
    points, the stub mark, `FreeTrackEnds` and `OpenTrackPositions` follow. Tests with a siding branching off between two points.
 2. Where on a polyline a point lies (segment and distance), for snapping and for keeping a branch on its track.
 
-**Slice 3 – Track polylines (MD-6)**
+**Slice 3 – Track polylines (MD-6)** ✅ 2026-12-01 (`ModuleTrackPlan`, `ModuleCoordinates`, the *Track* tool and pane; a track's station track is given in the *Tracks* pane)
 1. A *Track* tool: click points, snapping to free ends (rings), end profile track positions, track points and lines, and the grid;
    double-click or Enter ends the track, Escape cancels the last point.
 2. A *Track* pane for the selected track: its points table (X, Y in the chosen coordinates, to tenths of a millimetre), insert and

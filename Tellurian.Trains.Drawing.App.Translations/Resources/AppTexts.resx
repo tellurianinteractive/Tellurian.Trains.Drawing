@@ -263,6 +263,12 @@
   <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>The module is a station or another operation location. No tracks are drawn, not even between the end profiles: a station's tracks seldom run straight through, so you draw them yourself.</value></data>
   <data name="EndTrackLength" xml:space="preserve"><value>Straight track from the ends</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>How long the straight track is that each end profile's track gets from the end plate into the module, e.g. the piece soldered at the end plate. Its inner end, marked with a ring, is where the station's tracks are joined. Changing it moves that point, and tracks joined there follow.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Track</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Click the track's points; they snap to the ends of tracks (the rings), to points and lines of tracks, and to the end profiles' track positions. Start or end on another track to branch off it. Enter finishes the track, Backspace removes the last point, Escape abandons it.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Track</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Length {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Type the points' positions in mm from the lower left corner of the module, or drag them in the drawing. Tracks joined at a point follow it.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Delete track</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>
@@ -477,7 +483,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>The module is drawn with end plates as wide as the width below. Give them end profiles in the module editor: click an end plate and choose its end profile in the Ends pane.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Enter the width of the end plates.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Flip curve</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>This module wasn't drawn from a template, so its end profiles and curve can't be changed here; its ends can still be flipped.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>This module wasn't drawn from a template, or its tracks have been drawn by hand, so its end profiles and curve can't be changed here; undo brings that back. Its ends can still be flipped.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>The tracks of an end profile are off the centre of the end plate, so the bends of the section dividers will move relative to the tracks. Check the dividers afterwards. Continue?</value></data>
   <data name="Track" xml:space="preserve"><value>Track</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Length</value></data>

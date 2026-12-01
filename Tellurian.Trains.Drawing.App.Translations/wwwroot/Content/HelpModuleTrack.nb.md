@@ -1,0 +1,15 @@
+# Spor
+
+Panelet *Spor* viser det merkede sporet, tegnet som en polylinje: lengden og punktene.
+
+- **Punkter**: X og Y for hvert punkt, i millimeter fra modulens nedre venstre hjørne. Skriv dem på brøkdeler av en millimeter, eller dra punktene i tegningen. Klikk på et nummer for å merke det punktet.
+- **Legg til punkt** legger til et punkt midt på linjen etter det merkede punktet; flytt det for å få sporet til å knekke. **Slett punkt** sletter det merkede punktet; et spor har alltid minst to.
+- **Slett spor** sletter sporet.
+
+## Tegne spor
+
+Velg verktøyet *Spor* og klikk sporets punkter. De festes til sporendene, merket med ringer, som den indre enden av det rette sporet fra en endeplate; til punktene og linjene på andre spor; og til endeprofilenes sporplasseringer. Enter avslutter sporet, Tilbake fjerner det siste punktet, og Escape forkaster det.
+
+Et spor som starter eller slutter på et annet spor, i et av punktene eller mellom dem, grener av fra det der: det er en sporveksel. Når du flytter et punkt, følger endene på spor som er koblet til der, med, og et spor som grener av mellom punktet og naboene, beholder plassen langs den linjen.
+
+Når en modul har et spor som er tegnet eller endret for hånd, tegnes den ikke lenger på nytt fra malen, så endeprofilene og kurven kan ikke endres i panelet *Ender*; angre gir det tilbake.

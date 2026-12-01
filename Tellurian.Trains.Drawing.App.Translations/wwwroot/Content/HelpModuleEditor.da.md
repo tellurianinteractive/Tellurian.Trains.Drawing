@@ -6,6 +6,7 @@ Modulet tegnes ud fra sine ender, endeprofiler og spor. I editoren deler du det 
 
 - **Markér**: klik på en sektionsgrænse eller et af dens punkter for at markere den, og træk for at flytte den. Skift holder flytningen lige, Alt slår fastgørelse fra. Grænsens ender bliver på modulets kant.
 - **Sektionsgrænse**: klik, hvor modulet er delt; der tilføjes en lige grænse på tværs af sporet. Værktøjet kan ikke bruges, når modulet ikke har en kontur.
+- **Spor**: klik punkterne i et spor, tegnet som en polylinje; se hjælpen til panelet *Spor*.
 
 Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 
@@ -23,7 +24,7 @@ Drej på musehjulet for at zoome ind eller ud ved markøren, som bliver stående
 
 Tasterne virker overalt på siden, undtagen mens du skriver i et felt.
 
-- **1**–**2** vælger et værktøj i knappernes rækkefølge. **0** viser hele tegningen.
+- **1**–**3** vælger et værktøj i knappernes rækkefølge. **0** viser hele tegningen.
 - **Ctrl+Z** fortryder og **Ctrl+Y** gentager (⌘ på en Mac).
 - **Delete** eller **Backspace** sletter det markerede.
 - **Piletasterne** flytter det markerede 1 mm, med **Skift** 10 mm.

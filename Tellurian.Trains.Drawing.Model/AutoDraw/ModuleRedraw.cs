@@ -13,11 +13,15 @@ namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 /// </summary>
 public static class ModuleRedraw
 {
-    /// <summary>Whether the module can be redrawn: it was drawn from parameters.</summary>
+    /// <summary>
+    /// Whether the module can be redrawn: it was drawn from parameters, and its tracks are all as drawn then. Once a track has
+    /// been drawn or changed by hand the module is an ordinary drawing (spec MD-6, MD-20), since redrawing would replace its
+    /// tracks; undoing that change makes it redrawable again.
+    /// </summary>
     public static bool CanRedraw(ModuleFileContent content)
     {
         ArgumentNullException.ThrowIfNull(content);
-        return content.Module.Drawing.AutoDraw is not null;
+        return content.Module.Drawing.AutoDraw is not null && content.Module.Drawing.TrackElements.All(e => e.IsGenerated);
     }
 
     /// <summary>Whether the module curves, so that its curve can be flipped.</summary>

@@ -263,6 +263,12 @@
   <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Modulet er en station eller et andet driftssted. Der tegnes ingen spor, heller ikke mellem endeprofilerne: en stations spor går sjældent lige igennem, så du tegner dem selv.</value></data>
   <data name="EndTrackLength" xml:space="preserve"><value>Lige spor fra enderne</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hvor langt det lige spor er, som hvert af endeprofilens spor får fra endepladen ind i modulet, f.eks. stykket, der loddes fast ved endepladen. Dets indre ende, markeret med en ring, er der, hvor stationens spor tilsluttes. Ændres det, flyttes det punkt, og spor, der er tilsluttet der, følger med.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Spor</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klik sporets punkter; de fastgøres til sporenes ender (ringene), til spors punkter og linjer og til endeprofilernes sporplaceringer. Start eller slut på et andet spor for at grene af fra det. Enter afslutter sporet, Backspace fjerner det sidste punkt, Escape opgiver det.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Spor</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Længde {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternes placering i mm fra modulets nederste venstre hjørne, eller træk dem i tegningen. Spor, der er tilsluttet i et punkt, følger med det.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Slet spor</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spejl skruehuller</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gør endeprofilen symmetrisk: midterlinjen lægges midt på pladen, og pladens kant, spor og skruehuller i venstre side spejles til højre side.</value></data>
@@ -477,7 +483,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulet tegnes med endeplader lige så brede som bredden nedenfor. Giv dem endeprofiler i moduleditoren: klik på en endeplade, og vælg dens endeprofil i panelet Ender.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Angiv endepladernes bredde.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vend kurven</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Dette modul er ikke tegnet ud fra en skabelon, så dets endeprofiler og kurve kan ikke ændres her; enderne kan stadig vendes.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Dette modul blev ikke tegnet fra en skabelon, eller dets spor er tegnet i hånden, så dets endeprofiler og kurve kan ikke ændres her; fortryd giver det tilbage. Dets ender kan stadig vendes.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Sporene i en endeprofil ligger ikke midt på endepladen, så sektionsgrænsernes knæk flyttes i forhold til sporene. Kontrollér grænserne bagefter. Fortsæt?</value></data>
   <data name="Track" xml:space="preserve"><value>Spor</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Længde</value></data>

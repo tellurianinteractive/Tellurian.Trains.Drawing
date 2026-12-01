@@ -263,6 +263,12 @@
   <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Modulen är en station eller en annan driftplats. Inga spår ritas, inte ens mellan ändprofilerna: en stations spår går sällan rakt igenom, så du ritar dem själv.</value></data>
   <data name="EndTrackLength" xml:space="preserve"><value>Rakt spår från ändarna</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hur långt det raka spåret är som varje ändprofils spår får från ändplattan in i modulen, t.ex. biten som löds fast vid ändplattan. Dess inre ände, markerad med en ring, är där stationens spår ansluts. Ändras det flyttas den punkten, och spår som är anslutna där följer med.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Spår</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicka spårets punkter; de fästs mot spårens ändar (ringarna), mot spårs punkter och linjer och mot ändprofilernas spårlägen. Börja eller sluta på ett annat spår för att grena av från det. Enter avslutar spåret, Backsteg tar bort den sista punkten, Escape överger det.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Spår</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Längd {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen i mm från modulens nedre vänstra hörn, eller dra dem i ritningen. Spår som är anslutna i en punkt följer med den.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Ta bort spår</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>
@@ -477,7 +483,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen ritas med ändplattor lika breda som bredden nedan. Ge dem ändprofiler i modulredigeraren: klicka på en ändplatta och välj dess ändprofil i panelen Ändar.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Ange ändplattornas bredd.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vänd kurvan</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Den här modulen ritades inte från en mall, så dess ändprofiler och kurva kan inte ändras här; ändarna kan ändå vändas.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Modulen ritades inte från en mall, eller så har dess spår ritats för hand, så dess ändprofiler och kurva kan inte ändras här; ångra ger tillbaka det. Dess ändar kan fortfarande vändas.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Spåren i en ändprofil ligger inte mitt på ändplattan, så sektionsgränsernas brytpunkter flyttas i förhållande till spåren. Kontrollera gränserna efteråt. Fortsätta?</value></data>
   <data name="Track" xml:space="preserve"><value>Spår</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Längd</value></data>

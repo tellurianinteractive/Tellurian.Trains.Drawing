@@ -6,6 +6,7 @@ Modulen ritas utifrån sina ändar, ändprofiler och spår. I redigeraren delar 
 
 - **Markera**: klicka på en sektionsgräns eller en av dess punkter för att markera den, och dra för att flytta den. Skift håller flytten rak, Alt stänger av fästningen. Gränsens ändar stannar på modulens kant.
 - **Sektionsgräns**: klicka där modulen delas; en rak gräns läggs till tvärs över spåret där. Verktyget kan inte användas när modulen saknar kontur.
+- **Spår**: klicka punkterna i ett spår, ritat som en polylinje; se hjälpen för panelen *Spår*.
 
 Raden längst ner i panelen berättar vad det valda verktyget gör.
 
@@ -23,7 +24,7 @@ Vrid på mushjulet för att zooma in eller ut vid pekaren, som stannar kvar; på
 
 Tangenterna fungerar var du än är på sidan, utom medan du skriver i ett fält.
 
-- **1**–**2** väljer ett verktyg, i knapparnas ordning. **0** visar hela ritningen.
+- **1**–**3** väljer ett verktyg, i knapparnas ordning. **0** visar hela ritningen.
 - **Ctrl+Z** ångrar och **Ctrl+Y** gör om (⌘ på en Mac).
 - **Delete** eller **Backsteg** tar bort det markerade.
 - **Piltangenterna** flyttar det markerade 1 mm, med **Skift** 10 mm.

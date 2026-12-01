@@ -1,0 +1,15 @@
+# Track
+
+The *Track* pane shows the selected track, drawn as a polyline: its length and its points.
+
+- **Points**: the X and Y of each point, in millimetres from the lower left corner of the module. Type them to fractions of a millimetre, or drag the points in the drawing. Click a number to select that point.
+- **Add point** adds a point in the middle of the line after the selected point; move it to make the track bend. **Delete point** removes the selected point; a track keeps at least two.
+- **Delete track** removes the track.
+
+## Drawing tracks
+
+Choose the *Track* tool and click the track's points. They snap to the ends of tracks, marked with rings, such as the inner end of the straight track from an end plate; to the points and lines of other tracks; and to the end profiles' track positions. Enter finishes the track, Backspace removes the last point, and Escape abandons it.
+
+A track that starts or ends on another track, at one of its points or between them, branches off it there: that is a turnout. When you move a point, the ends of tracks joined there follow, and a track branching off between the point and its neighbours keeps its place along that line.
+
+Once a module has a track drawn or changed by hand, it is no longer redrawn from its template, so its end profiles and curve can't be changed in the *Ends* pane; undo brings that back.

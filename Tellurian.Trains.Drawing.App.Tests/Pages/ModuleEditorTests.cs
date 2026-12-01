@@ -138,6 +138,38 @@ public sealed class ModuleEditorTests
         Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.Any(t => t.TrackLength > ModuleAutoDraw.DefaultEndTrackLength), "The through tracks are back.");
     }
 
+    // A station's track drawn with the track tool between the inner ends of the straight tracks from the end plates, then
+    // a point of it typed exactly, in millimetres from the module's lower left corner.
+    [TestMethod]
+    public void TrackIsDrawnBetweenTheStraightTracksFromTheEndsAndItsPointsTyped()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        page.Find("#draw-through-tracks").Change(false);
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        Assert.HasCount(2, ends, "The inner ends of the straight tracks from the end plates.");
+
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, new Point((ends[0].X + ends[1].X) / 2, ends[0].Y + 40));
+        Click(page, ends[1]);
+        Press(page, "Enter");
+
+        var drawing = editor.Current!.Module.Drawing;
+        var track = drawing.TrackElements[^1];
+        Assert.HasCount(3, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(track));
+        Assert.IsEmpty(ModuleGeometry.FreeTrackEnds(drawing, SampleCatalogue.Instance.FindEndProfile), "Joined to both straight tracks.");
+        Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn from its template.");
+
+        page.Find("#tool-select").Click();
+        Click(page, new Point((ends[0].X * 3 + ends[1].X) / 4, ends[0].Y + 20));
+        Assert.IsNotNull(page.Find(".track-pane"));
+        var origin = Tellurian.Trains.Drawing.Editing.Modules.ModuleCoordinates.Origin(editor.Current!);
+        page.Find("#track-point-1-y").Change("123.4");
+        Assert.AreEqual(origin.Y + 123.4, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1])[1].Y, TestTolerance.Precision);
+    }
+
     [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
     {
