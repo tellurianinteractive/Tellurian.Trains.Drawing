@@ -233,15 +233,54 @@ This comes first among the editors because module exits (Phase 6) depend on end 
 **Milestone M1b:** a user can draw a multi-section module with exits, and save, export and import it, with its end profiles embedded.
 **Requirements:** MD-2, MD-3, MD-4, MD-4a, MD-5, MD-7a, MD-9, MD-10, MD-17, MD-18, MD-19. (MD-13 withdrawn 2026-11-19.)
 
-### Phase 7 – Track plan (≈2–3 weeks)
-1. Track element palette and placement. Connection-point snapping between elements and to exit track positions (MD-6).
-2. Parametric editing (length, radius, angle, turnout type/hand/angle) and rotate/flip of elements within the module. (Mirroring a track *element* is allowed; mirroring a *module* is not.)
-3. Exit/profile track checks with tolerance (MD-7).
-4. Track attributes and station track data (MD-8). — ✅ done 2026-11-18 ahead of the rest of the phase: the list of tracks per module (per variant until 2026-11-19), its *Tracks* pane, length to the fouling points, stub suggestion and validation (`docs/OperationLocationsTasks.md`, group C). Tracks can be given to the elements that auto-draw makes; drawing track elements is items 1 and 2.
-5. Total track length in derived measures.
+### Phase 7 – Module drawing: free outline and track polylines (≈3 weeks)
 
-**Exit criteria:** a two-track station module with turnouts can be drawn whose tracks land exactly on the end-profile positions.
-**Requirements:** MD-6, MD-7, MD-8.
+*Redesigned 2026-12-01* (spec MD-5, MD-6, MD-22): modules are drawn as localities are, the outline as any polygon with end
+plates on any straight side, and tracks as polylines, as an end profile's upper edge is drawn. Each track is one polyline (a
+`FlexTrack` of lines); a track that starts or ends on another track's polyline, also between its points, is joined to it there
+(a turnout), which the shared track network learns. Coordinates are typed and shown from a corner of the outline's bounding box
+that the user chooses, lower left by default, to fractions of a millimetre, on a grid of a chosen spacing.
+
+**Slice 1 – End profiles along the plate (MD-5)** ✅ 2026-12-01
+1. *From upper edge*, the same measure at every end; several end profiles on one plate (`AutoDrawExit.OnPlateOf`).
+2. Modules without through tracks (*Operation location* on the New module page, *Draw through tracks* in the *Ends* pane), with
+   a straight track from each end plate (`AutoDrawParameters.EndTrackLength`, 20 mm by default) whose inner end is where tracks
+   are joined; `TrackJoints.Moved`; open track positions and free track ends marked.
+
+**Slice 2 – Joined anywhere on a track (Models repo, MD-6)**
+1. `TrackNetwork`: a track end lying on another track's line, within the join tolerance, is joined to it; lengths to the fouling
+   points, the stub mark, `FreeTrackEnds` and `OpenTrackPositions` follow. Tests with a siding branching off between two points.
+2. Where on a polyline a point lies (segment and distance), for snapping and for keeping a branch on its track.
+
+**Slice 3 – Track polylines (MD-6)**
+1. A *Track* tool: click points, snapping to free ends (rings), end profile track positions, track points and lines, and the grid;
+   double-click or Enter ends the track, Escape cancels the last point.
+2. A *Track* pane for the selected track: its points table (X, Y in the chosen coordinates, to tenths of a millimetre), insert and
+   delete points, the station track it is part of, delete the track.
+3. Dragging a point; the ends of tracks joined at it follow, and a branch joined between two points stays on its track.
+4. `ModuleTrackPlan` commands in Editing, with tests; `ModuleRedraw.CanRedraw` false once the track plan is edited by hand.
+
+**Slice 4 – Parallel tracks and the grid (MD-6)**
+1. *Parallel copy* of the selected track at a c/c distance and side; every point offset, ends on the end plates or free.
+2. Grid spacing and the coordinate origin (a corner of the outline's bounding box, lower left by default) in the editor; shown in
+   the points tables and the status line.
+
+**Slice 5 – Free outline and end plates on any side (MD-22, MD-5)**
+1. Editing the outline's corners as a polygon, dragged or typed, as a locality's walls; inserting and deleting corners. The sides
+   become hand drawn (*Custom*), and the module is no longer redrawn from its template.
+2. End plates on any straight side: choosing the side, the plate's position and width along it; exits and end profiles as on any
+   plate; section dividers and operator spaces keep to the new outline.
+
+**Slice 6 – Checks and the rest (MD-6, MD-7, MD-10)**
+1. Turnout checks (one in, two out) and exit checks (a track at an end plate on an end profile track position).
+2. Total track length in derived measures; help for the drawing tools in all five languages.
+
+**Already done:** track attributes and station track data (MD-8), ✅ 2026-11-18.
+
+**Exit criteria:** a station module with an angled end, drawn as a polygon, with parallel station tracks branching off the main
+track between its points, lands exactly on the end profiles' track positions, all its points typed to a tenth of a millimetre
+from the lower left corner.
+**Requirements:** MD-5, MD-6, MD-7, MD-8, MD-10, MD-22.
 
 ### Phase 8 – Hall editor (≈1–2 weeks) — code complete 2026-11-17; browser check pending
 1. Hall from a rectangle or polygon walls, reusing the path tool (HA-1).
@@ -389,7 +428,7 @@ In priority order (to be confirmed):
 | MD-13 | withdrawn 2026-11-19 |
 | MD-3, MD-10, MD-20, MD-22, MD-23 | 2 (logic), 6 (UI) |
 | MD-21 | 2 (standard colour), 4 (rendering) |
-| MD-6, MD-7, MD-8 | 7 |
+| MD-5 (end profile measure, several per plate), MD-6, MD-7, MD-8 | 7 |
 | MD-24 | model and file format as built 2026-11-19; UI not planned yet |
 | MD-7a | 2 (logic), 6 (UI) |
 | MD-11, MD-12 | 4 |
@@ -446,7 +485,7 @@ In priority order (to be confirmed):
 | Safari IndexedDB eviction / no File System Access | Data loss, clumsy saving | Persistent storage request. Prompt users to export regularly. Download/upload fallback. Workspace backup (EX-6). |
 | Viewing on tablets and phones is poor | Participants can't read the plan at the meeting | Pointer Events for pan and pinch-zoom; a check on a tablet and a phone in Phase 12. Editing on touch devices is not a goal (AP-3). |
 | Schema changes break Registry uploads | Uploaded files rejected or misread | Schema test in CI, change log, only backward-compatible changes within a major version, coordinated releases with the Registry. |
-| Scope creep in track editing (CAD-like) | Delays | Keep to parametric elements (MD-6). No flex-track/easement in release 1. |
+| Scope creep in track editing (CAD-like) | Delays | Keep to straight lines between track joints, and parallel tracks (MD-6, redesigned 2026-12-01). No bending, turnout geometry or easements in the first version. |
 | Localization library behaviour under trimming | Missing strings at runtime | Spike B in Phase 0. Trimmer roots for resource assemblies if needed. |
 
 ## 5. Definition of done (per feature)
