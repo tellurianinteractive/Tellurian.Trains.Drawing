@@ -18,6 +18,7 @@ Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 - **Rückgängig** und **Wiederholen**, auch mit Strg+Z und Strg+Y.
 - **Löschen** entfernt die Auswahl, auch mit der Entf-Taste.
 - **Schraubenlöcher spiegeln** kopiert die Schraubenlöcher auf die andere Seite der Mittellinie, sodass sie symmetrisch sind. Löcher, die schon ein Spiegelbild haben, werden nicht verdoppelt.
+- **Löcher ersetzen** entfernt alle Schrauben- und Führungsstiftlöcher und fügt die des in **Löcher von** gewählten Endprofils hinzu, eines Endprofils derselben Norm. Löcher, die nicht ganz in die Platte passen, werden weggelassen. Du kannst es rückgängig machen.
 - **Drucken** druckt das Endprofil mit seinen Maßen auf einer Seite im Querformat.
 
 ## In der Zeichnung bewegen

@@ -1,5 +1,12 @@
 # Udgivelsesnoter
 
+## Version 0.13.1
+Udgivet 2026-12-01
+- I endeprofileditoren måler *Mål fra* *Skinneoverkant og midterlinje* til siden fra pladens midte, som den er nu, så midten bliver i midten, når den ene side af pladen er gjort bredere. Højder måles stadig fra skinneoverkant.
+- *Erstat huller* i panelet *Redigér* i endeprofileditoren fjerner alle skrue- og styrestifthuller og tilføjer dem fra den endeprofil, der er valgt i *Huller fra*, en endeprofil i samme standard. Huller, der ikke passer helt inden for pladen, udelades.
+- Skillelinjen mellem tegningen og panelerne i editorerne kan trækkes eller flyttes med piletasterne for at give panelerne mere eller mindre bredde; dobbeltklik går tilbage til standardbredden. Bredden huskes, og med mere bredde stables panelerne i kolonner, så der er mindre at rulle.
+- Et nyt app-ikon.
+
 ## Version 0.13.0
 Udgivet 2026-11-30
 - Siden *Katalog* har faner for *Standarder* (hver med sine tilføjelser under sig), *Endeprofiler* (med undtagelser) og *Lokaler* og viser alt efter skala (den største først), derefter standard, derefter endeprofil eller lokale, ligesom listerne at vælge i andre steder.

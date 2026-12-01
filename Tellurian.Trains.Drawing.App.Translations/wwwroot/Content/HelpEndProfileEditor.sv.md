@@ -18,6 +18,7 @@ Raden längst ner i panelen berättar vad det valda verktyget gör.
 - **Ångra** och **Gör om**, även med Ctrl+Z och Ctrl+Y.
 - **Ta bort** tar bort det markerade, även med Delete-tangenten.
 - **Spegla skruvhål** kopierar skruvhålen till andra sidan av mittlinjen, så att de blir symmetriska. Hål som redan har en spegelbild dubbleras inte.
+- **Ersätt hål** tar bort alla skruv- och styrstiftshål och lägger till dem från ändprofilen som är vald i **Hål från**, en ändprofil i samma standard. Hål som inte ryms helt inom plattan utelämnas. Det går att ångra.
 - **Skriv ut** skriver ut ändprofilen på en liggande sida med måtten.
 
 ## Att röra sig i ritningen

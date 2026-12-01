@@ -1,5 +1,6 @@
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Keyboard
+@using Tellurian.Trains.Drawing.Components.Layout
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.LocalityDrawings
@@ -66,7 +67,9 @@
                 </Overlay>
             </DrawingCanvas>
         </div>
+        <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
+            <div class="editor-panes">
             <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
                 <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
                 @ArchiveContent
@@ -254,6 +257,7 @@
                     <dd id="no-go-count">@_document.Current.NoGoZones.Count</dd>
                 </dl>
             </section>
+            </div>
         </aside>
     </div>
     var sheet = LocalityDrawingSheet.Create(_document.Current, PrintedInformation);

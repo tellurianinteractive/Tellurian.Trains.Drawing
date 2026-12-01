@@ -110,6 +110,25 @@ public sealed class EndProfileEditorTests
     }
 
     [TestMethod]
+    public void HolesCanBeReappliedFromAnEndProfileOfTheSameStandard()
+    {
+        using var context = new AppTestContext();
+        var source = SampleCatalogue.Instance.EndProfiles.First(p => p.HasScrewHoles && p.HasOutline());
+        var profile = source.Copy("NO-HOLES").With(edited => { edited.ScrewHoles = [new(new(0, -50), 8)]; });
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+        page.WaitForElement("#reapply-holes");
+
+        page.Find("#holes-from").Change(source.Id.ToString());
+        page.Find("#reapply-holes").Click();
+
+        Assert.AreEqual(source.ScrewHoles.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), page.Find("#screw-hole-count").TextContent,
+            "The earlier hole is replaced by the source's, which all fit the same plate.");
+        page.Find("#undo").Click();
+        Assert.AreEqual("1", page.Find("#screw-hole-count").TextContent);
+    }
+
+    [TestMethod]
     public void AScrewHoleCanBeMadeAnOptionalGuidePinHole()
     {
         using var context = new AppTestContext();

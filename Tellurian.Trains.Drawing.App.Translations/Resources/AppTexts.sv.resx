@@ -256,7 +256,10 @@
   <data name="EpItem_Outline" xml:space="preserve"><value>Ändprofilens kontur</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Marklinje</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Ändprofil</value></data>
+  <data name="PaneDivider" xml:space="preserve"><value>Avdelare mellan ritning och paneler: dra, eller använd piltangenterna, för att ändra bredd; dubbelklicka för standardbredd</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
+  <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Hål från</value></data>
+  <data name="ReapplyScrewHoles" xml:space="preserve"><value>Ersätt hål</value></data>
   <data name="Offset" xml:space="preserve"><value>Avstånd från mitten (mm)</value></data>
   <data name="Diameter" xml:space="preserve"><value>Diameter (mm)</value></data>
   <data name="Label" xml:space="preserve"><value>Etikett</value></data>

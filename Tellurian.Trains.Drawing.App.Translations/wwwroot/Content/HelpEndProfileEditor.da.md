@@ -18,6 +18,7 @@ Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 - **Fortryd** og **Gentag**, også med Ctrl+Z og Ctrl+Y.
 - **Slet** sletter det markerede, også med Delete-tasten.
 - **Spejl skruehuller** kopierer skruehullerne til den anden side af midterlinjen, så de bliver symmetriske. Huller, der allerede har et spejlbillede, fordobles ikke.
+- **Erstat huller** fjerner alle skrue- og styrestifthuller og tilføjer dem fra den endeprofil, der er valgt i **Huller fra**, en endeprofil i samme standard. Huller, der ikke passer helt inden for pladen, udelades. Det kan fortrydes.
 - **Udskriv** udskriver endeprofilen på en side i liggende format med målene.
 
 ## At bevæge sig i tegningen

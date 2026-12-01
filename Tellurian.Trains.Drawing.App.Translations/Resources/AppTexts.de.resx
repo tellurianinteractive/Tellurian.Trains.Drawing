@@ -256,7 +256,10 @@
   <data name="EpItem_Outline" xml:space="preserve"><value>Umriss des Endprofils</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endprofil</value></data>
+  <data name="PaneDivider" xml:space="preserve"><value>Trenner zwischen Zeichnung und Bereichen: ziehen oder Pfeiltasten verwenden, um die Breite zu ändern; Doppelklick für die Standardbreite</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
+  <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Löcher von</value></data>
+  <data name="ReapplyScrewHoles" xml:space="preserve"><value>Löcher ersetzen</value></data>
   <data name="Offset" xml:space="preserve"><value>Abstand von der Mitte (mm)</value></data>
   <data name="Diameter" xml:space="preserve"><value>Durchmesser (mm)</value></data>
   <data name="Label" xml:space="preserve"><value>Beschriftung</value></data>

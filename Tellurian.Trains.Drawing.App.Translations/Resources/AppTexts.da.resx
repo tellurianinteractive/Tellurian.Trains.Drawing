@@ -256,7 +256,10 @@
   <data name="EpItem_Outline" xml:space="preserve"><value>Endeprofilens omrids</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Terrænlinje</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endeprofil</value></data>
+  <data name="PaneDivider" xml:space="preserve"><value>Skillelinje mellem tegning og paneler: træk, eller brug piletasterne, for at ændre bredden; dobbeltklik for standardbredde</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spejl skruehuller</value></data>
+  <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Huller fra</value></data>
+  <data name="ReapplyScrewHoles" xml:space="preserve"><value>Erstat huller</value></data>
   <data name="Offset" xml:space="preserve"><value>Afstand fra midten (mm)</value></data>
   <data name="Diameter" xml:space="preserve"><value>Diameter (mm)</value></data>
   <data name="Label" xml:space="preserve"><value>Etiket</value></data>

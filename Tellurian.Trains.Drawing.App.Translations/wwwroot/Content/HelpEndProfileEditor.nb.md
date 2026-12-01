@@ -18,6 +18,7 @@ Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 - **Angre** og **Gjør om**, også med Ctrl+Z og Ctrl+Y.
 - **Slett** sletter det merkede, også med Delete-tasten.
 - **Speil skruehull** kopierer skruehullene til den andre siden av midtlinjen, slik at de blir symmetriske. Hull som allerede har et speilbilde, dobles ikke.
+- **Erstatt hull** fjerner alle skrue- og styrepinnehull og legger til dem fra endeprofilen som er valgt i **Hull fra**, en endeprofil i samme standard. Hull som ikke får plass helt innenfor platen, utelates. Det kan angres.
 - **Skriv ut** skriver ut endeprofilen på en side i liggende format med målene.
 
 ## Å bevege seg i tegningen

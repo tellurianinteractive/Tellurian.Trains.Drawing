@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.13.1
+Utgiven 2026-12-01
+- I ändprofilredigeraren mäter *Mät från* *RÖK och mittlinjen* i sidled från plattans mitt som den är nu, så mitten stannar i mitten när ena sidan av plattan har breddats. Höjder mäts fortfarande från RÖK.
+- *Ersätt hål* i panelen *Redigera* i ändprofilredigeraren tar bort alla skruv- och styrstiftshål och lägger till dem från ändprofilen som är vald i *Hål från*, en ändprofil i samma standard. Hål som inte ryms helt inom plattan utelämnas.
+- Avdelaren mellan ritningen och panelerna i redigerarna kan dras, eller flyttas med piltangenterna, för att ge panelerna mer eller mindre bredd; dubbelklick går tillbaka till standardbredden. Bredden kommer ihåg, och med mer bredd staplas panelerna i kolumner, så det blir mindre att rulla.
+- En ny appikon.
+
 ## Version 0.13.0
 Utgiven 2026-11-30
 - Sidan *Katalog* har flikar för *Standarder* (var och en med sina tillägg under sig), *Ändprofiler* (med undantag) och *Lokaler*, och listar allt efter skala (den största först), sedan standard, sedan ändprofil eller lokal, liksom listorna att välja i på andra ställen.

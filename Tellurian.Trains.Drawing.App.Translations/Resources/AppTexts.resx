@@ -256,7 +256,10 @@
   <data name="EpItem_Outline" xml:space="preserve"><value>End profile outline</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Ground line</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>End profile</value></data>
+  <data name="PaneDivider" xml:space="preserve"><value>Divider between drawing and panes: drag, or use the arrow keys, to resize; double-click for the standard width</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
+  <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Holes from</value></data>
+  <data name="ReapplyScrewHoles" xml:space="preserve"><value>Reapply holes</value></data>
   <data name="Offset" xml:space="preserve"><value>Offset from centre (mm)</value></data>
   <data name="Diameter" xml:space="preserve"><value>Diameter (mm)</value></data>
   <data name="Label" xml:space="preserve"><value>Label</value></data>

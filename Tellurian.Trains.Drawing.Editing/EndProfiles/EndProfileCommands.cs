@@ -170,6 +170,17 @@ public static class EndProfileCommands
     public static IEditCommand<EndProfile> SetProperties(Func<EndProfile, EndProfile> change) =>
         new EditCommand<EndProfile>("Change properties", change);
 
+    /// <summary>
+    /// Replaces all screw and guide pin holes with those of <paramref name="source"/> that lie wholly within the plate;
+    /// a profile without a plate gets them all.
+    /// </summary>
+    public static IEditCommand<EndProfile> ReapplyScrewHoles(EndProfile source) =>
+        new EditCommand<EndProfile>("Reapply screw holes", profile =>
+        {
+            var plate = PlateShape.From(profile);
+            return profile.With(edited => { edited.ScrewHoles = [.. source.ScrewHoles.Where(h => plate is null || plate.Encloses(h.Center, h.Diameter / 2))]; });
+        });
+
     /// <summary>Mirrors the screw holes of one side to the other, making them symmetric; existing mirrored holes aren't duplicated.</summary>
     public static IEditCommand<EndProfile> MirrorScrewHoles(double tolerance = Tolerance.Length) =>
         new EditCommand<EndProfile>("Mirror screw holes", profile =>

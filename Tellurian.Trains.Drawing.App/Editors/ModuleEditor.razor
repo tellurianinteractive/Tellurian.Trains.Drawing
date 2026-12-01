@@ -1,5 +1,6 @@
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Keyboard
+@using Tellurian.Trains.Drawing.Components.Layout
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
@@ -73,7 +74,9 @@
                 </Overlay>
             </ModuleView>
         </div>
+        <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
+            <div class="editor-panes">
             <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
                 <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
                 @ArchiveContent
@@ -245,6 +248,7 @@
             <ModuleTracksPane Content="_document.Current" Commands="TrackCommands" EndProfiles="FindEndProfile" Changed="Apply" ElementHighlighted="id => _highlightedElement = id" />
             <ModuleLocationPane Content="_document.Current" ModuleChanged="ChangeModule" />
             <ModulePropertiesPane Draft="Draft" Content="_document.Current" ModuleChanged="ChangeModule" />
+            </div>
         </aside>
     </div>
 }

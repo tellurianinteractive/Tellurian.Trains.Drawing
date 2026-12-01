@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.13.1
+Released 2026-12-01
+- In the end profile editor, *Measure from* *Rail top and centre line* measures sideways from the middle of the plate as it is now, so the centre stays in the middle after one side of the plate is widened. Heights are still from rail top.
+- *Reapply holes* in the *Edit* pane of the end profile editor removes all screw and guide pin holes and adds those of the end profile chosen in *Holes from*, an end profile of the same standard. Holes that don't fit wholly within the plate are left out.
+- The divider between the drawing and the panes in the editors can be dragged, or moved with the arrow keys, to give the panes more or less width; double-click goes back to the standard width. The width is remembered, and with more width the panes stack in columns, so there is less to scroll.
+- A new app icon.
+
 ## Release 0.13.0
 Released 2026-11-30
 - The *Catalogue* page has tabs for *Standards* (each with its add-ons below it), *End profiles* (with overrides) and *Localities*, and lists everything by scale (the largest first), then standard, then end profile or locality, as do the lists to choose from elsewhere.

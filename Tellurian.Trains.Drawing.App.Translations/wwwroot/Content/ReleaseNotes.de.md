@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.13.1
+Veröffentlicht am 2026-12-01
+- Im Endprofil-Editor misst *Messen von* *SOK und Mittellinie* seitlich von der Mitte der Platte, wie sie jetzt ist, sodass die Mitte in der Mitte bleibt, wenn eine Seite der Platte verbreitert wurde. Höhen werden weiter von SOK gemessen.
+- *Löcher ersetzen* im Bereich *Bearbeiten* des Endprofil-Editors entfernt alle Schrauben- und Führungsstiftlöcher und fügt die des in *Löcher von* gewählten Endprofils hinzu, eines Endprofils derselben Norm. Löcher, die nicht ganz in die Platte passen, werden weggelassen.
+- Den Trenner zwischen Zeichnung und Bereichen in den Editoren kannst du ziehen oder mit den Pfeiltasten verschieben, um den Bereichen mehr oder weniger Breite zu geben; Doppelklick stellt die Standardbreite wieder her. Die Breite wird gespeichert, und mit mehr Breite stapeln sich die Bereiche in Spalten, sodass weniger zu scrollen ist.
+- Ein neues App-Symbol.
+
 ## Version 0.13.0
 Veröffentlicht am 2026-11-30
 - Die Seite *Katalog* hat Reiter für *Normen* (jede mit ihren Zusätzen darunter), *Endprofile* (mit Ausnahmen) und *Räume* und ordnet alles nach Maßstab (der größte zuerst), dann Norm, dann Endprofil oder Raum, wie auch die Auswahllisten an anderen Stellen.

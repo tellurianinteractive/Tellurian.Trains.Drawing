@@ -18,6 +18,7 @@ The line at the bottom of the pane tells what the chosen tool does.
 - **Undo** and **Redo**, also with Ctrl+Z and Ctrl+Y.
 - **Delete** removes what is selected, also with the Delete key.
 - **Mirror screw holes** copies the screw holes to the other side of the centre line, so that they are symmetric. Holes that already have a mirror image are not doubled.
+- **Reapply holes** removes all screw and guide pin holes and adds those of the end profile chosen in **Holes from**, an end profile of the same standard. Holes that don't fit wholly within the plate are left out. It can be undone.
 - **Print** prints the end profile on a landscape page with its dimensions.
 
 ## Moving around

@@ -1,5 +1,12 @@
 # Versjonsmerknader
 
+## Versjon 0.13.1
+Utgitt 2026-12-01
+- I endeprofilredigeringen måler *Mål fra* *Skinnetopp og midtlinje* sideveis fra midten av platen slik den er nå, så midten blir i midten når den ene siden av platen er gjort bredere. Høyder måles fortsatt fra skinnetopp.
+- *Erstatt hull* i panelet *Rediger* i endeprofilredigeringen fjerner alle skrue- og styrepinnehull og legger til dem fra endeprofilen som er valgt i *Hull fra*, en endeprofil i samme standard. Hull som ikke får plass helt innenfor platen, utelates.
+- Skillelinjen mellom tegningen og panelene i redigeringene kan dras, eller flyttes med piltastene, for å gi panelene mer eller mindre bredde; dobbeltklikk går tilbake til standardbredden. Bredden huskes, og med mer bredde stables panelene i kolonner, så det blir mindre å rulle.
+- Et nytt app-ikon.
+
 ## Versjon 0.13.0
 Utgitt 2026-11-30
 - Siden *Katalog* har faner for *Standarder* (hver med tilleggene sine under seg), *Endeprofiler* (med unntak) og *Lokaler*, og viser alt etter skala (den største først), deretter standard, deretter endeprofil eller lokale, slik som listene å velge i andre steder.

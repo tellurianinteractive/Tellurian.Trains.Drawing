@@ -98,6 +98,21 @@ public sealed class EndProfileEditingTests
     }
 
     [TestMethod]
+    public void ReapplyScrewHolesReplacesThemWithThoseThatFitThePlate()
+    {
+        var profile = Profile().With(edited => { edited.ScrewHoles = [.. edited.ScrewHoles, new(new(0, -150), 8)]; });
+        var source = Profile().With(edited =>
+        {
+            edited.ScrewHoles = [new(new(-200, -100), 10), new(new(200, -100), 10) { Kind = ScrewHoleKind.GuidePin }, new(new(300, -100), 10), new(new(-200, -198), 10)];
+        });
+
+        var reapplied = EndProfileCommands.ReapplyScrewHoles(source).Apply(profile);
+
+        CollectionAssert.AreEqual(source.ScrewHoles.Take(2).ToList(), reapplied.ScrewHoles.ToList(),
+            "The earlier holes are gone; of the source's, the one outside the plate and the one across its bottom are left out.");
+    }
+
+    [TestMethod]
     public void ACommandThatChangesNothingIsNotRecorded()
     {
         var document = new EditorDocument<EndProfile>(Profile(), comparer: EndProfileContentComparer.Comparer);

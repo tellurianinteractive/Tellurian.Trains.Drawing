@@ -1,5 +1,7 @@
 @using System.Globalization
+@using Tellurian.Trains.Drawing.App.Catalogues
 @using Tellurian.Trains.Drawing.Components.Keyboard
+@using Tellurian.Trains.Drawing.Components.Layout
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.EndProfiles
@@ -10,6 +12,7 @@
 @using Tellurian.Trains.Models.Drawings.Geometry
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
+@inject CatalogueService Catalogues
 @inject IWorkbench Workbench
 @inject SafeReload Reload
 @inject TimeProvider Time
@@ -55,7 +58,9 @@
                 </Overlay>
             </DrawingCanvas>
         </div>
+        <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
+            <div class="editor-panes">
             <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
                 <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
                 @ArchiveContent
@@ -81,6 +86,18 @@
                     <button type="button" id="mirror-holes" @onclick="MirrorHoles">@T["MirrorScrewHoles"]</button>
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
+                @if (_holeSources.Count > 0)
+                {
+                    <div class="pane-buttons">
+                        <select id="holes-from" aria-label="@T["ReapplyScrewHolesFrom"]" title="@T["ReapplyScrewHolesFrom"]" @bind="_holesFrom">
+                            @foreach (var source in _holeSources)
+                            {
+                                <option value="@source.Id">@source.Designation (@source.ScrewHoles.Count)</option>
+                            }
+                        </select>
+                        <button type="button" id="reapply-holes" @onclick="ReapplyHoles">@T["ReapplyScrewHoles"]</button>
+                    </div>
+                }
                 <p class="pane-help" aria-live="polite">@Status</p>
             </section>
             @if (Plate is { } plate)
@@ -262,6 +279,7 @@
                     </ul>
                 }
             </section>
+            </div>
         </aside>
     </div>
     var sheet = Sheet;
@@ -487,6 +505,7 @@
         var key = Draft.Id.ToString();
         try
         {
+            await LoadHoleSourcesAsync(profile);
             if (await Workbench.GetValueAsync(MeasureOriginKey) is { } stored && Enum.TryParse<MeasureOrigin>(stored.Trim('"'), out var origin)) _origin = origin;
             if (await EditorSession<EndProfile>.LoadStateAsync(Workbench, key) is { } state)
             {
@@ -598,6 +617,25 @@
     }
 
     private void MirrorHoles() => Apply(EndProfileCommands.MirrorScrewHoles(FitTolerances.Default.Joint));
+
+    /// <summary>The end profiles of the same standards with holes, to reapply holes from; the first is chosen.</summary>
+    private IReadOnlyList<EndProfile> _holeSources = [];
+    private Guid? _holesFrom;
+
+    private async Task LoadHoleSourcesAsync(EndProfile profile)
+    {
+        var catalogue = await Catalogues.GetAsync();
+        _holeSources = [.. profile.Standards.SelectMany(s => catalogue.EndProfilesOf(s.Id))
+            .Where(p => p.HasScrewHoles && p.Id != profile.Id).DistinctBy(p => p.Id).OrderBy(p => p.Designation)];
+        _holesFrom = _holeSources.FirstOrDefault()?.Id;
+    }
+
+    private void ReapplyHoles()
+    {
+        if (_holeSources.FirstOrDefault(p => p.Id == _holesFrom) is not { } source) return;
+        _selection.Clear();
+        Apply(EndProfileCommands.ReapplyScrewHoles(source));
+    }
 
     private void OnDocumentChanged(object? sender, EventArgs e)
     {

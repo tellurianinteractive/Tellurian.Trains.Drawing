@@ -1,0 +1,47 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* The divider between an editor's drawing and its panes, placed between them in the editor layout. Dragging it, or the
+   arrow keys when it has focus, gives the panes more or less width; double-click goes back to the standard width. The
+   width is remembered in the browser. Without JS the divider does nothing and the panes keep the standard width. *@
+<div class="editor-splitter" role="separator" aria-orientation="vertical" aria-label="@Label" title="@Label" tabindex="0" @ref="_element"></div>
+
+@code {
+    private ElementReference _element;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _instance;
+
+    /// <summary>What the divider is for, as read by screen readers and shown as a tooltip.</summary>
+    [Parameter, EditorRequired] public required string Label { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Drawing.Components/Layout/EditorSplitter.razor.js");
+            if (_module is null) return;
+            _instance = await _module.InvokeAsync<IJSObjectReference>("attach", _element);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+        {
+            // No JS (prerendering, tests without a JS runtime): the panes keep the standard width.
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_instance is not null)
+            {
+                await _instance.InvokeVoidAsync("detach");
+                await _instance.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+        }
+    }
+}
