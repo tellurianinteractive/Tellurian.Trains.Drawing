@@ -1,4 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.Commands;
+using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.Modules;
 
@@ -9,37 +10,196 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 /// </summary>
 public static class ModuleEnds
 {
-    /// <summary>Gives exit <paramref name="exitLabel"/> the end profile <paramref name="profile"/>, redrawing the module.</summary>
+    /// <summary>
+    /// Gives exit <paramref name="exitLabel"/> the end profile <paramref name="profile"/>, redrawing the module. On a drawn
+    /// plate the new end profile keeps the old one's distance from the module's upper edge (<see cref="FromUpperEdge"/>).
+    /// </summary>
     public static IEditCommand<ModuleFileContent> SetEndProfile(string exitLabel, EndProfile profile, Catalogue catalogue) =>
-        new EditCommand<ModuleFileContent>("Change end profile", content => ModuleRedraw.WithEndProfile(content, exitLabel, profile, catalogue) ?? content);
+        new EditCommand<ModuleFileContent>("Change end profile", content =>
+        {
+            var before = content.Module.Drawing.Exit(exitLabel) is { } exit ? FromUpperEdge(content.Module.Drawing, exit, Profile(content, catalogue, exit.EndProfile.Id)) : null;
+            if (ModuleRedraw.WithEndProfile(content, exitLabel, profile, catalogue) is not { } changed) return content;
+            return before is { } distance ? MovedTo(changed, exitLabel, distance, catalogue) ?? changed : changed;
+        });
 
     /// <summary>
     /// Gives the end plate with <paramref name="plateId"/> the end profile <paramref name="profile"/>, or takes its end profile
-    /// away when it is null, redrawing the module. The plate keeps its width.
+    /// away when it is null, redrawing the module. The plate keeps its width. A plate's first end profile is placed at the
+    /// module's upper edge; another end profile in its place keeps its distance from the upper edge.
     /// </summary>
     public static IEditCommand<ModuleFileContent> SetPlateEndProfile(int plateId, EndProfile? profile, Catalogue catalogue) =>
-        new EditCommand<ModuleFileContent>(profile is null ? "Remove end profile" : "Change end profile", content => ModuleRedraw.WithPlateEndProfile(content, plateId, profile, catalogue) ?? content);
+        new EditCommand<ModuleFileContent>(profile is null ? "Remove end profile" : "Change end profile", content =>
+        {
+            var drawing = content.Module.Drawing;
+            var first = drawing.ExitsOn(plateId).FirstOrDefault();
+            var before = first is null ? 0 : FromUpperEdge(drawing, first, Profile(content, catalogue, first.EndProfile.Id)) ?? 0;
+            if (ModuleRedraw.WithPlateEndProfile(content, plateId, profile, catalogue) is not { } changed) return content;
+            if (profile is null || changed.Module.Drawing.ExitsOn(plateId).FirstOrDefault() is not { } placed) return changed;
+            return MovedTo(changed, placed.Label, before, catalogue) ?? changed;
+        });
 
     /// <summary>
-    /// Moves the end profile on the end plate with <paramref name="plateId"/> along it, so that its centre line is
-    /// <paramref name="fromLeftCorner"/> mm from the plate's left corner as seen from outside, redrawing the module.
+    /// Moves the end profile of exit <paramref name="exitLabel"/> along its end plate, so that its upper edge is
+    /// <paramref name="fromUpperEdge"/> mm from the module's upper edge (<see cref="FromUpperEdge"/>), redrawing the module.
     /// </summary>
-    public static IEditCommand<ModuleFileContent> SetPlateOffset(int plateId, double fromLeftCorner, Catalogue catalogue) =>
-        new EditCommand<ModuleFileContent>("Move end profile", content =>
-            content.Module.Drawing.EndPlate(plateId) is { } plate
-                ? ModuleRedraw.WithPlateOffset(content, plateId, fromLeftCorner - plate.Width / 2, catalogue) ?? content
-                : content);
+    public static IEditCommand<ModuleFileContent> SetFromUpperEdge(string exitLabel, double fromUpperEdge, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>("Move end profile", content => MovedTo(content, exitLabel, fromUpperEdge, catalogue) ?? content);
 
     /// <summary>
-    /// How far the centre line of <paramref name="exit"/>'s end profile is from the left corner of its drawn end plate, as
-    /// seen from outside, mm; null when it isn't on a drawn plate.
+    /// Adds <paramref name="profile"/> to the end plate with <paramref name="plateId"/>, beside the end profiles it has: as a
+    /// new exit, with the first label no exit has, and with its upper edge where the lowest of them ends, redrawing the
+    /// module. Nothing changes when the plate has no end profile yet.
     /// </summary>
-    public static double? FromLeftCorner(ModuleDrawing drawing, ModuleExit exit)
+    public static IEditCommand<ModuleFileContent> AddEndProfile(int plateId, EndProfile profile, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>("Add end profile", content =>
+        {
+            var drawing = content.Module.Drawing;
+            if (drawing.EndPlate(plateId) is null) return content;
+            var onPlate = drawing.ExitsOn(plateId);
+            var below = onPlate
+                .Select(e => FromUpperEdge(drawing, e, Profile(content, catalogue, e.EndProfile.Id)) + Width(Profile(content, catalogue, e.EndProfile.Id)))
+                .OfType<double>()
+                .DefaultIfEmpty()
+                .Max();
+            var label = FreeLabel(drawing);
+            // Its orientation, and so where its edges are, is the drawing's to give: placed first, then moved to its place.
+            return ModuleRedraw.WithAddedEndProfile(content, plateId, profile, 0, label, catalogue) is { } added
+                ? MovedTo(added, label, below, catalogue) ?? added
+                : content;
+        });
+
+    /// <summary>
+    /// Takes away exit <paramref name="exitLabel"/> and its end profile, redrawing the module. On a plate with other end
+    /// profiles they stay; the only end profile of a plate leaves the plate without one.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> RemoveEndProfile(string exitLabel, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>("Remove end profile", content => ModuleRedraw.WithoutExit(content, exitLabel, catalogue) ?? content);
+
+    /// <summary>
+    /// How far the upper edge of <paramref name="exit"/>'s end profile is from the module's upper edge, along its drawn end
+    /// plate, mm; null when it isn't on a drawn plate. The upper edge is the same side of the module at every end: the side
+    /// on the left going along the main path from its start, which is the top edge when the module is drawn with its first
+    /// end to the left. The end profile's edge is that of its plate as built at the exit; a profile without a plate is
+    /// measured to its centre line.
+    /// </summary>
+    public static double? FromUpperEdge(ModuleDrawing drawing, ModuleExit exit, EndProfile? profile)
     {
         ArgumentNullException.ThrowIfNull(drawing);
         ArgumentNullException.ThrowIfNull(exit);
-        return exit.PlateId is { } id && drawing.EndPlate(id) is { } plate ? exit.PlateOffset + plate.Width / 2 : null;
+        if (exit.PlateId is not { } id || drawing.EndPlate(id) is not { } plate) return null;
+        var (left, right) = Edges(exit, profile);
+        return IsUpperCornerLeft(drawing, plate) ? exit.PlateOffset + left + plate.Width / 2 : plate.Width / 2 - exit.PlateOffset - right;
     }
+
+    /// <summary>
+    /// The offset from the centre of its plate (<see cref="ModuleExit.PlateOffset"/>) that puts the upper edge of
+    /// <paramref name="exit"/>'s end profile <paramref name="fromUpperEdge"/> mm from the module's upper edge; null when the
+    /// exit isn't on a drawn plate.
+    /// </summary>
+    public static double? PlateOffset(ModuleDrawing drawing, ModuleExit exit, EndProfile? profile, double fromUpperEdge)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        ArgumentNullException.ThrowIfNull(exit);
+        if (exit.PlateId is not { } id || drawing.EndPlate(id) is not { } plate) return null;
+        var (left, right) = Edges(exit, profile);
+        return IsUpperCornerLeft(drawing, plate) ? fromUpperEdge - left - plate.Width / 2 : plate.Width / 2 - right - fromUpperEdge;
+    }
+
+    /// <summary>
+    /// Whether the module's upper edge is at the corner of <paramref name="plate"/> on the left as seen from outside: the
+    /// corner on the left of the main path where the plate is. Without a main path it is taken to be.
+    /// </summary>
+    public static bool IsUpperCornerLeft(ModuleDrawing drawing, ModuleEndPlate plate)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        ArgumentNullException.ThrowIfNull(plate);
+        if (drawing.MainPath?.ToPath() is not { } main) return true;
+        var across = main.Project(plate.Pose.Position).Pose.Left;
+        return (plate.LeftCorner - plate.RightCorner).Dot(across) >= 0;
+    }
+
+    /// <summary>
+    /// The first exit label that no exit of <paramref name="drawing"/> has, also among the exits it was drawn from, which
+    /// include plates without an end profile yet: A, B, … Z, then A1, B1, ….
+    /// </summary>
+    public static string FreeLabel(ModuleDrawing drawing)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        var taken = drawing.Exits.Select(e => e.Label)
+            .Concat(drawing.AutoDraw?.Parameters.Exits.Select(e => e.Label) ?? [])
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        for (var round = 0; ; round++)
+        {
+            foreach (var letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+            {
+                var label = round == 0 ? letter.ToString() : $"{letter}{round}";
+                if (!taken.Contains(label)) return label;
+            }
+        }
+    }
+
+    private static ModuleFileContent? MovedTo(ModuleFileContent content, string exitLabel, double fromUpperEdge, Catalogue catalogue)
+    {
+        var drawing = content.Module.Drawing;
+        if (drawing.Exit(exitLabel) is not { } exit || PlateOffset(drawing, exit, Profile(content, catalogue, exit.EndProfile.Id), fromUpperEdge) is not { } offset) return null;
+        return ModuleRedraw.WithExitOffset(content, exitLabel, offset, catalogue);
+    }
+
+    /// <summary>
+    /// The left and right edges of the end profile as built at the exit, in its end view X: those of its outline, which is
+    /// what is drawn on the module and what its width is taken from, and not those of a stored plate shape, which may
+    /// differ from it in a profile edited elsewhere. Its centre line without an outline.
+    /// </summary>
+    private static (double Left, double Right) Edges(ModuleExit exit, EndProfile? profile) =>
+        profile?.Oriented(exit.Orientation).Outline?.ToPath().Bounds is { IsEmpty: false } bounds ? (bounds.Min.X, bounds.Max.X) : (0, 0);
+
+    /// <summary>
+    /// The end profile with <paramref name="id"/> as the module is redrawn with it: the catalogue's, or else the one the
+    /// module carries (<see cref="ModuleRedraw"/>), and as the editor shows it.
+    /// </summary>
+    private static EndProfile? Profile(ModuleFileContent content, Catalogue catalogue, Guid id) =>
+        catalogue.FindEndProfile(id) ?? content.FindEndProfile(id);
+
+    private static double Width(EndProfile? profile) => profile is null ? 0 : EndProfileAnalysis.PlateWidth(profile);
+
+    /// <summary>
+    /// Draws the module with through tracks between its end profiles, or without them, so that its tracks can be drawn by
+    /// hand, as for a station (<see cref="ModuleRedraw.WithThroughTracks"/>).
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetDrawThroughTracks(bool draw, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>(draw ? "Draw through tracks" : "Remove through tracks", content => ModuleRedraw.WithThroughTracks(content, draw, catalogue) ?? content);
+
+    /// <summary>
+    /// For a module drawn without through tracks, how long the straight track from each end plate into the module is
+    /// (<see cref="ModuleAutoDraw.EndTrackLength"/>), mm.
+    /// </summary>
+    public static double EndTrackLength(ModuleDrawing drawing)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        return drawing.AutoDraw?.Parameters is { } parameters ? ModuleAutoDraw.EndTrackLength(parameters) : ModuleAutoDraw.DefaultEndTrackLength;
+    }
+
+    /// <summary>
+    /// Makes the straight track from each end plate <paramref name="length"/> mm long, for a module drawn without through
+    /// tracks. Its inner end is a track joint, which moves along the track (<see cref="TrackJoints.Moved"/>), so tracks drawn
+    /// from it follow. Nothing changes for a module with through tracks or for a length that isn't positive.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetEndTrackLength(double length, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>("Change straight track from the ends", content =>
+        {
+            var drawing = content.Module.Drawing;
+            if (drawing.AutoDraw is not { } record || record.Parameters.NumberOfThroughTracks != 0 || length <= 0) return content;
+            var old = ModuleAutoDraw.EndTrackLength(record.Parameters);
+            if (Math.Abs(length - old) <= Tolerance.Length) return content;
+            foreach (var exit in drawing.Exits)
+            {
+                if (Profile(content, catalogue, exit.EndProfile.Id) is not { } profile) continue;
+                foreach (var position in ModuleGeometry.TrackPositions(exit, profile))
+                    drawing = TrackJoints.Moved(drawing, position.Position - position.Forward * old, position.Position - position.Forward * length);
+            }
+            drawing = drawing.With(edited => edited.AutoDraw = record with { Parameters = record.Parameters with { EndTrackLength = length } });
+            return content with { Module = content.Module.With(m => m.Drawing = drawing) };
+        });
 
     /// <summary>Turns the end plate at exit <paramref name="exitLabel"/> the other side out.</summary>
     public static IEditCommand<ModuleFileContent> FlipEnd(string exitLabel) =>

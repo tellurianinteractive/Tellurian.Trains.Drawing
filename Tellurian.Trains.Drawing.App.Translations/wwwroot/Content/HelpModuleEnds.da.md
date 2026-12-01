@@ -11,13 +11,23 @@ Panelet *Ender* viser modulets ender og deres endeprofiler.
 Et modul kan tegnes med sine endeplader, før det har endeprofiler: vælg *Ingen endnu: kun endeplader* på siden *Nyt modul*, og angiv pladernes bredde. Hver plade vises så her som **Endeplade 1**, **Endeplade 2**.
 
 - Klik på en endeplade i tegningen for at markere den, og vælg dens endeprofil her. Vælg *Ingen endeprofil* for at fjerne den igen.
-- **Midterlinje fra venstre hjørne** placerer endeprofilen langs pladen på millimeteren: hvor dens midterlinje ligger, målt fra pladens venstre hjørne set udefra modulet. En ny endeprofil placeres midt på pladen.
+- **Fra øverste kant** placerer endeprofilen langs pladen, på brøkdele af en millimeter: hvor langt endeprofilens øverste kant ligger fra modulets øverste kant. Øverste kant er samme side af modulet i begge ender, overkanten når modulet tegnes med sin første ende til venstre, så du måler på samme måde i hver ende. En plades første endeprofil placeres ved øverste kant, på 0, og en anden endeprofil, der vælges i dens sted, beholder sin afstand.
 - En endeprofil må være smallere eller bredere end sin plade. Den del, der ligger uden for pladen, tegnes ikke og kontrolleres ikke, når moduler sættes sammen i en anlægstegning. Et spor uden for pladen vises som en fejl.
 
-## Sektionssamlinger
+## Flere endeprofiler på én plade
 
-Når modulet tegnes igen, beholder sektionssamlingerne deres placering langs sporet og deres afstand fra endepladernes midte, og modulets navn og øvrige egenskaber bevares. Med sporene midt på endepladen, enkelt- eller dobbeltspor, bliver samlingernes knæk, hvor de er. Når en endeprofil har sporene uden for midten, flyttes knækkene i forhold til sporene, og du bliver spurgt før ændringen.
+En endeplade kan bære flere endeprofiler ved siden af hinanden, f.eks. strækningen og et sidespor af en anden standard. **Tilføj endeprofil** under en plades endeprofiler tilføjer endnu en, under den nederste, som en kopi af den sidste, vist som sin egen ende, f.eks. *Ende C*. Vælg dens endeprofil, og angiv **Fra øverste kant**: med en 296 mm bred endeprofil på 0 efterlader den næste på 300 4 mm imellem dem. Vælg *Ingen endeprofil* for at fjerne en igen.
 
-**Vend kurven** i panelet *Redigér* får et kurvet modul til at dreje den anden vej; samlingerne spejles med.
+Sporene fra alle endeprofiler på en plade går igennem til den anden ende, parret i rækkefølge hen over modulet. Et spor uden modstykke i den anden ende tegnes ikke; tegn det i hånden.
+
+## Spor mellem endeprofilerne
+
+Et modul tegnes med sine spor lige igennem mellem endeprofilernes sporplaceringer. En stations spor går sjældent sådan, så fjern markeringen ved **Tegn gennemgående spor** for at tegne modulet uden dem og tegne dets spor selv. Hvert af endeprofilens spor får så et kort lige spor fra endepladen, **Lige spor fra enderne**, 20 mm, hvis du ikke ændrer det, som stykket, der loddes fast ved endepladen; dets indre ende, markeret med en ring, er der, hvor stationens spor tilsluttes, og ændres længden, flyttes den med de spor, der er tilsluttet der. Det gælder også, når du ændrer eller tilføjer endeprofiler, og det kan fortrydes. På siden *Nyt modul* tegner **Driftssted (station)** et nyt modul sådan fra begyndelsen og gør det til en station.
+
+## Sektionsgrænser
+
+Når modulet tegnes igen, beholder sektionsgrænserne deres placering langs sporet og deres afstand fra endepladernes midte, og modulets navn og øvrige egenskaber bevares. Med sporene midt på endepladen, enkelt- eller dobbeltspor, bliver grænsernes knæk, hvor de er. Når en endeprofil har sporene uden for midten, flyttes knækkene i forhold til sporene, og du bliver spurgt før ændringen.
+
+**Vend kurven** i panelet *Redigér* får et kurvet modul til at dreje den anden vej; grænserne spejles med.
 
 Kun moduler, der er tegnet ud fra en skabelon, kan få en anden endeprofil eller kurve; andre modulers ender kan stadig vendes. Alle ændringer kan fortrydes.

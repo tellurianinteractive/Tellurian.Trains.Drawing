@@ -18,12 +18,13 @@ The line at the bottom of the pane tells what the chosen tool does.
 - **Undo** and **Redo**, also with Ctrl+Z and Ctrl+Y.
 - **Delete** removes what is selected, also with the Delete key.
 - **Mirror screw holes** copies the screw holes to the other side of the centre line, so that they are symmetric. Holes that already have a mirror image are not doubled.
+- **Symmetric from left** and **Symmetric from right** make the end profile symmetric in one step, with no calculation: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the chosen side are mirrored to the other side, replacing what was there. Use it for an end profile that is drawn off its centre line or is a millimetre or two uneven. It can be undone.
 - **Reapply holes** removes all screw and guide pin holes and adds those of the end profile chosen in **Holes from**, an end profile of the same standard. Holes that don't fit wholly within the plate are left out. It can be undone.
 - **Print** prints the end profile on a landscape page with its dimensions.
 
 ## Moving around
 
-Scroll to zoom, drag with the middle mouse button or with Space held down to pan, and click the button in the drawing's upper right corner to see the whole drawing.
+Turn the mouse wheel to zoom in or out at the pointer, which stays in place; on a touchpad, pinch or scroll. Hold Ctrl and drag to move the drawing: the pointer becomes a hand. A Ctrl click without dragging still adds to the selection. Dragging with the middle mouse button or with Space held down moves the drawing too, and so do the scrollbars along its edges. Click the button in the drawing's upper right corner to see the whole drawing.
 
 ## Keyboard
 

@@ -4,20 +4,20 @@ Das Modul wird aus seinen Enden, Endprofilen und Gleisen gezeichnet. Im Editor t
 
 ## Werkzeuge
 
-- **Auswählen**: Klicke auf einen Segmentstoß oder einen seiner Punkte, um ihn auszuwählen, und ziehe, um ihn zu verschieben. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus. Die Enden des Stoßes bleiben am Modulrand.
-- **Segmentstoß**: Klicke dort, wo das Modul geteilt ist; dort wird ein gerader Stoß quer über das Gleis hinzugefügt. Das Werkzeug ist nicht verfügbar, wenn das Modul keinen Umriss hat.
+- **Auswählen**: Klicke auf eine Segmentgrenze oder einen ihrer Punkte, um sie auszuwählen, und ziehe, um sie zu verschieben. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus. Die Enden der Grenze bleiben am Modulrand.
+- **Segmentgrenze**: Klicke dort, wo das Modul geteilt ist; dort wird eine gerade Grenze quer über das Gleis hinzugefügt. Das Werkzeug ist nicht verfügbar, wenn das Modul keinen Umriss hat.
 
 Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 
 ## Schaltflächen
 
 - **Rückgängig** und **Wiederholen**, auch mit Strg+Z und Strg+Y.
-- **Löschen** entfernt den ausgewählten Stoß oder Punkt, auch mit der Entf-Taste.
+- **Löschen** entfernt die ausgewählte Grenze oder den ausgewählten Punkt, auch mit der Entf-Taste.
 - **Drucken** druckt die Modulzeichnung allein mit dem Namen des Moduls, eingepasst in eine Seite im Querformat.
 
 ## In der Zeichnung bewegen
 
-Scrolle zum Zoomen, ziehe mit der mittleren Maustaste oder mit gedrückter Leertaste zum Verschieben, und klicke auf die Schaltfläche in der oberen rechten Ecke der Zeichnung, um die ganze Zeichnung zu sehen.
+Drehe am Mausrad, um am Mauszeiger hinein- oder herauszuzoomen; der Punkt unter dem Zeiger bleibt, wo er ist. Auf einem Touchpad ziehst du zwei Finger zusammen oder auseinander oder scrollst. Halte Strg gedrückt und ziehe, um die Zeichnung zu verschieben: Der Zeiger wird zur Hand. Ein Strg-Klick ohne Ziehen fügt weiterhin zur Auswahl hinzu. Ziehen mit der mittleren Maustaste oder mit gedrückter Leertaste verschiebt die Zeichnung auch, ebenso die Bildlaufleisten an ihren Rändern. Klicke auf die Schaltfläche in der oberen rechten Ecke der Zeichnung, um die ganze Zeichnung zu sehen.
 
 ## Tastatur
 

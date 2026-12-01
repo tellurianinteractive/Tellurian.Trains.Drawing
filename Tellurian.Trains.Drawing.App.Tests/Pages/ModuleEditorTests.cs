@@ -118,6 +118,27 @@ public sealed class ModuleEditorTests
     }
 
     [TestMethod]
+    public void ThroughTracksCanBeTakenAwayForAStationAndBroughtBack()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        Assert.IsNotEmpty(editor.Current!.Module.Drawing.TrackElements);
+
+        page.Find("#draw-through-tracks").Change(false);
+
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < TestTolerance.Precision),
+            "Only the straight tracks from the ends are left.");
+        page.Find("#end-track-length").Change("35");
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - 35) < TestTolerance.Precision));
+        page.Find("#undo").Click();
+        Assert.IsFalse(page.Find("#draw-through-tracks").HasAttribute("checked"));
+        page.Find("#undo").Click();
+        Assert.IsTrue(ModuleRedraw.DrawsThroughTracks(editor.Current!), "Taking them away can be undone.");
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.Any(t => t.TrackLength > ModuleAutoDraw.DefaultEndTrackLength), "The through tracks are back.");
+    }
+
+    [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
     {
         using var context = new AppTestContext();
@@ -353,6 +374,24 @@ public sealed class ModuleEditorTests
         Assert.AreEqual("1300 mm", page.Find("#section-length-2").TextContent);
     }
 
+    // A joint's points are handles to drag only while working with joints, so they don't clutter the drawing otherwise.
+    [TestMethod]
+    public void JointHandlesShowOnlyWhileWorkingWithJoints()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        page.Find("#tool-joint").Click();
+        Click(page, OnTrack(page, 700));
+        Assert.HasCount(2, page.FindAll(".editor-handle"), "With the joint tool, the new joint's two ends.");
+
+        page.Find("#tool-select").Click();
+        Press(page, "Escape");
+        Assert.IsEmpty(page.FindAll(".editor-handle"), "Nothing selected, no handles.");
+
+        Click(page, OnTrack(page, 700));
+        Assert.HasCount(2, page.FindAll(".editor-handle"), "The selected joint's.");
+    }
+
     [TestMethod]
     public void SelectedJointsPositionIsTypedExactly()
     {
@@ -363,7 +402,7 @@ public sealed class ModuleEditorTests
         page.Find("#tool-select").Click();
 
         Click(page, OnTrack(page, 700));
-        Assert.AreEqual("Joint between sections 1 and 2", page.Find("#joint-title").TextContent);
+        Assert.AreEqual("Divider between sections 1 and 2", page.Find("#joint-title").TextContent);
         var distance = page.Find(".joint-position .number-field-input");
         distance.Input("1234");
         distance.Change("1234");
@@ -475,7 +514,7 @@ public sealed class ModuleEditorTests
 
         Press(page, "2");
         Assert.IsTrue(page.Find("#tool-joint").ClassList.Contains("primary"));
-        Assert.AreEqual("Section joint (2)", page.Find("#tool-joint").GetAttribute("title"));
+        Assert.AreEqual("Section divider (2)", page.Find("#tool-joint").GetAttribute("title"));
 
         Press(page, "1");
         Assert.IsTrue(page.Find("#tool-select").ClassList.Contains("primary"));

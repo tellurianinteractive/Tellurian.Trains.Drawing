@@ -32,6 +32,9 @@ public sealed class EndPlateDrawingTests
     private static ModuleFileContent WithProfile(ModuleFileContent content, int plateId, EndProfile? profile) =>
         ModuleRedraw.WithPlateEndProfile(content, plateId, profile, Catalogue) ?? throw new AssertFailedException("Not redrawn.");
 
+    private static ModuleFileContent Offset(ModuleFileContent content, int plateId, double offset) =>
+        ModuleRedraw.WithExitOffset(content, content.Module.Drawing.ExitsOn(plateId).Single().Label, offset, Catalogue) ?? throw new AssertFailedException("Not redrawn.");
+
     [TestMethod]
     public void ModuleCanBeDrawnWithEndPlatesOnly()
     {
@@ -98,7 +101,7 @@ public sealed class EndPlateDrawingTests
     public void EndProfileIsPlacedAlongItsPlateToTheMillimetre()
     {
         var content = WithProfile(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 2, TestCatalogue.FremoSingle);
-        var moved = ModuleRedraw.WithPlateOffset(content, 1, 100, Catalogue)!;
+        var moved = Offset(content, 1, 100);
         var drawing = moved.Module.Drawing;
 
         var exit = drawing.ExitsOn(1).Single();
@@ -114,7 +117,7 @@ public sealed class EndPlateDrawingTests
     [TestMethod]
     public void PartOfTheProfileBeyondThePlateIsNotThere()
     {
-        var content = ModuleRedraw.WithPlateOffset(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 1, 100, Catalogue)!;
+        var content = Offset(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 1, 100);
         var drawing = content.Module.Drawing;
         var exit = drawing.Exits.Single();
 

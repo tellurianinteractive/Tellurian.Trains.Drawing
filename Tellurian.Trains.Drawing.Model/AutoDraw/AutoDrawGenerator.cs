@@ -16,6 +16,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     private readonly AutoDrawParameters _p = parameters;
     private readonly List<AutoDrawNote> _notes = [];
     private readonly Dictionary<Guid, EndProfile> _profiles = [];
+    private readonly List<ResolvedExit> _shared = [];
     private AutoDrawStatus _status = AutoDrawStatus.Complete;
 
     public AutoDrawResult Run()
@@ -77,6 +78,21 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             }
             exits.Add(Resolved(exit.Label, exit.Direction, profile, plateId, exit.PlateOffset));
         }
+        // Exits beside another exit's end profile, on its plate: as wide as that plate, and only with an end profile.
+        _shared.Clear();
+        foreach (var exit in _p.Exits.Where(e => ModuleAutoDraw.SharesPlate(_p, e)))
+        {
+            var owner = exits[plateExits.ToList().FindIndex(e => e.Label == exit.OnPlateOf)];
+            var profile = (exit.EndProfileId is { } id ? catalogue.FindEndProfile(id) : null) ?? catalogue.FindEndProfile(exit.EndProfile, standard.ScaleName);
+            if (profile is null)
+            {
+                Note(AutoDrawNoteCode.EndProfileNotFound, $"The end profile {exit.EndProfile} of exit {exit.Label} isn't in the catalogue; the exit isn't drawn.");
+                continue;
+            }
+            _profiles[profile.Id] = profile;
+            _shared.Add(new(exit.Label, owner.Direction, profile, owner.PlateId, owner.PlateWidth, exit.PlateOffset));
+        }
+
         if (internalJoints > 0)
             Note(AutoDrawNoteCode.InternalExitsBecameJoints, $"{internalJoints} exit(s) with the {ModuleAutoDraw.InternalEndProfile} end profile are drawn as joints between sections.");
 
@@ -174,7 +190,9 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         if (extras.Count > 0) return Junction(standard, main, firstPlate, secondPlate, firstExit, secondExit, first, second, extras, internalJoints);
 
         var (right, left) = SideProfiles(main, first.PlateWidth / 2, second.PlateWidth / 2, Math.Max(first.PlateWidth, second.PlateWidth), isEndOfLine: false);
-        ModuleExit[] ends = [.. new[] { firstExit, secondExit }.OfType<ModuleExit>()];
+        var atFirst = OnPlate(firstExit, SharedExits(firstPlate, farEnd: false));
+        var atSecond = OnPlate(secondExit, SharedExits(secondPlate, farEnd: true));
+        ModuleExit[] ends = [.. atFirst, .. atSecond];
         var drawing = new ModuleDrawing
         {
             EndPlates = [firstPlate, secondPlate],
@@ -185,7 +203,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
                 Side(ends, firstPlate, firstExit, secondPlate, secondExit, SideBuilder.Build(main, right, 0, length)),
                 Side(ends, secondPlate, secondExit, firstPlate, firstExit, SideBuilder.Build(main, left, 0, length).Reversed()),
             ],
-            TrackElements = [.. ThroughTracks(standard, main, first, firstExit, second, secondExit)],
+            TrackElements = [.. ThroughTracks(standard, main, atFirst, first.Label, atSecond, second.Label)],
         };
         return Finish(standard, main, drawing, right, left, internalJoints);
     }
@@ -204,14 +222,14 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         if (isLoop)
             Note(AutoDrawNoteCode.LoopModule, "One exit and a curve of 180° or more: probably a loop module. The return-loop track is drawn by hand.", AutoDrawStatus.Check);
 
-        ModuleExit[] exits = exit is null ? [] : [exit];
+        var exits = OnPlate(exit, SharedExits(plate, farEnd: false));
         var drawing = new ModuleDrawing
         {
             EndPlates = [plate],
             Exits = [.. exits],
             MainPath = PathDrawing.From(main),
             Sides = [Side(exits, plate, exit, plate, exit, side)],
-            TrackElements = isLoop || exit is null || only.Profile is null ? [] : [.. TerminusTracks(standard, main, exit, only.Profile)],
+            TrackElements = isLoop ? [] : [.. TerminusTracks(main, exits)],
         };
         return Finish(standard, main, drawing, right, left, internalJoints, rightSide.Length);
     }
@@ -229,7 +247,9 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         var leftExits = leftPlates.Select(p => Exit(p.Resolved, p.Plate, provisional: true));
         IReadOnlyList<ModuleEndPlate> plates = [firstPlate, secondPlate, .. rightPlates.Select(p => p.Plate), .. leftPlates.Select(p => p.Plate)];
         IReadOnlyList<ModuleExit?> exitOf = [firstExit, secondExit, .. rightExits, .. leftExits];
-        IReadOnlyList<ModuleExit> ordered = [.. exitOf.OfType<ModuleExit>()];
+        var atFirst = OnPlate(firstExit, SharedExits(firstPlate, farEnd: false));
+        var atSecond = OnPlate(secondExit, SharedExits(secondPlate, farEnd: true));
+        IReadOnlyList<ModuleExit> ordered = [.. atFirst, .. atSecond, .. plates.Skip(2).SelectMany((plate, i) => OnPlate(exitOf[i + 2], SharedExits(plate, farEnd: plate.Id != firstPlate.Id)))];
 
         var sides = plates.Select((plate, i) =>
         {
@@ -245,7 +265,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             Exits = [.. ordered],
             MainPath = PathDrawing.From(main),
             Sides = sides,
-            TrackElements = [.. ThroughTracks(standard, main, first, firstExit, second, secondExit)],
+            TrackElements = [.. ThroughTracks(standard, main, atFirst, first.Label, atSecond, second.Label)],
         };
         var outline = ModuleGeometry.Outline(drawing, Lookup)!;
         if (Math.Max(_p.NumberOfSections ?? 1, internalJoints + 1) > 1)
@@ -340,18 +360,18 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     /// The tracks from the first exit to the second. Before both ends have end profiles, the tracks of the one that has
     /// run straight through to the other's plate; with neither there are none.
     /// </summary>
-    private IReadOnlyList<TrackElement> ThroughTracks(ModuleStandard standard, SegmentPath main, ResolvedExit first, ModuleExit? firstExit, ResolvedExit second, ModuleExit? secondExit)
+    private IReadOnlyList<TrackElement> ThroughTracks(ModuleStandard standard, SegmentPath main, IReadOnlyList<ModuleExit> atFirst, string firstLabel, IReadOnlyList<ModuleExit> atSecond, string secondLabel)
     {
-        if (_p.NumberOfThroughTracks == 0) return [];
-        var atStart = firstExit is null || first.Profile is null ? null : Laterals(main, 0, firstExit, first.Profile);
-        var atEnd = secondExit is null || second.Profile is null ? null : Laterals(main, main.Length, secondExit, second.Profile);
-        if (atStart is null && atEnd is null) return [];
-        atStart ??= atEnd!;
-        atEnd ??= atStart;
+        if (_p.NumberOfThroughTracks == 0) return [.. EndTracks(atFirst), .. EndTracks(atSecond)];
+        var atStart = Laterals(main, 0, atFirst);
+        var atEnd = Laterals(main, main.Length, atSecond);
+        if (atStart.Count == 0 && atEnd.Count == 0) return [];
+        if (atStart.Count == 0) atStart = atEnd;
+        if (atEnd.Count == 0) atEnd = atStart;
         CheckTrackCount(Math.Max(atStart.Count, atEnd.Count));
 
         var tracks = new List<TrackElement>();
-        foreach (var (from, to) in PairTracks(atStart, atEnd, first.Label, second.Label))
+        foreach (var (from, to) in PairTracks(atStart, atEnd, firstLabel, secondLabel))
         {
             if (Math.Abs(from - to) < Tolerance.Length)
             {
@@ -369,10 +389,11 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         return tracks;
     }
 
-    private IReadOnlyList<TrackElement> TerminusTracks(ModuleStandard standard, SegmentPath main, ModuleExit exit, EndProfile profile)
+    private IReadOnlyList<TrackElement> TerminusTracks(SegmentPath main, IReadOnlyList<ModuleExit> exits)
     {
-        if (_p.NumberOfThroughTracks == 0) return [];
-        var laterals = Laterals(main, 0, exit, profile);
+        if (_p.NumberOfThroughTracks == 0) return EndTracks(exits);
+        var laterals = Laterals(main, 0, exits);
+        if (laterals.Count == 0) return [];
         CheckTrackCount(laterals.Count);
         var trackLength = main.Length - ModuleAutoDraw.BufferStopMargin;
         if (trackLength < Tolerance.Length)
@@ -394,12 +415,26 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             Note(AutoDrawNoteCode.ThroughTracksMismatch, $"{given} through track(s) are registered, but the end profiles have {fromProfiles}; the end profiles are followed.");
     }
 
-    /// <summary>The lateral offsets (positive left of the main path) of the tracks at an exit, from right to left.</summary>
-    private static List<double> Laterals(SegmentPath main, double at, ModuleExit exit, EndProfile profile)
+    /// <summary>
+    /// The lateral offsets (positive left of the main path) of the tracks of all the end profiles on one end plate, from
+    /// right to left; none when the plate has no end profile yet.
+    /// </summary>
+    private List<double> Laterals(SegmentPath main, double at, IEnumerable<ModuleExit> exits)
     {
         var pose = main.PoseAt(at);
-        return [.. ModuleGeometry.TrackPositions(exit, profile).Select(t => (t.Position - pose.Position).Dot(pose.Left)).Order()];
+        return [.. exits
+            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .Select(t => (t.Position - pose.Position).Dot(pose.Left))
+            .Order()];
     }
+
+    /// <summary>The exits on one end plate: the one it belongs to, if it has an end profile, and those beside it.</summary>
+    private static IReadOnlyList<ModuleExit> OnPlate(ModuleExit? owner, IEnumerable<ModuleExit> shared) =>
+        [.. new[] { owner }.OfType<ModuleExit>(), .. shared];
+
+    /// <summary>The exits beside another exit's end profile on <paramref name="plate"/>; mirrored as at the far end when <paramref name="farEnd"/>.</summary>
+    private IReadOnlyList<ModuleExit> SharedExits(ModuleEndPlate plate, bool farEnd) =>
+        [.. _shared.Where(s => s.PlateId == plate.Id).Select(s => Exit(s, plate, farEnd ? FarEndOrientation(s) : ProfileOrientation.Normal)).OfType<ModuleExit>()];
 
     /// <summary>
     /// Pairs track position i at the first exit with position i at the second. When the counts differ,
@@ -446,6 +481,18 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     }
 
     private static FlexTrack Generated(SegmentPath path) => new() { Path = PathDrawing.From(path), IsGenerated = true };
+
+    /// <summary>
+    /// Without through tracks, the straight track each end profile track on the plate gets from the end plate into the module
+    /// (<see cref="ModuleAutoDraw.EndTrackLength"/>); the tracks drawn inside the module are joined to its inner end.
+    /// </summary>
+    private IReadOnlyList<TrackElement> EndTracks(IEnumerable<ModuleExit> exits)
+    {
+        var length = ModuleAutoDraw.EndTrackLength(_p);
+        return [.. exits
+            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .Select(position => Generated(new PathBuilder(position.Reversed()).Straight(length).Build()))];
+    }
 
     /// <summary>The end plate of <paramref name="exit"/>, centred at <paramref name="pose"/>.</summary>
     private static ModuleEndPlate Plate(ResolvedExit exit, Pose pose) => new() { Id = exit.PlateId, Pose = pose, Width = exit.PlateWidth };

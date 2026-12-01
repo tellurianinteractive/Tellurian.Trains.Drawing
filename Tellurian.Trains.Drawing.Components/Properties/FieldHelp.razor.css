@@ -1,5 +1,4 @@
 .field-help {
-    position: relative;
     display: inline-grid;
     place-items: center;
     width: 1.05rem;
@@ -17,13 +16,14 @@
 
 .field-help-tip {
     display: none;
+    /* Placed below the field's label, from its left edge, which is inside the pane: centred on the "?" it could reach
+       past the left edge of the editor's panes, which clip what overflows them. The label is positioned. */
     position: absolute;
     z-index: 20;
-    left: 50%;
-    top: calc(100% + 0.35rem);
-    transform: translateX(-50%);
+    left: 0;
+    top: calc(100% + 0.2rem);
     width: max-content;
-    max-width: 18rem;
+    max-width: min(16rem, 90vw);
     padding: 0.45rem 0.6rem;
     background: #1d232b;
     color: #ffffff;

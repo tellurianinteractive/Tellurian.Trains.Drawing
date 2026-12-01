@@ -24,7 +24,7 @@ Punkter fastgøres til et gitter af den valgte størrelse, 0,1 m, hvis du ikke v
 
 ## At bevæge sig i tegningen
 
-Rul for at zoome, træk med midterknappen eller med mellemrum trykket ned for at panorere, og klik på knappen i tegningens øverste højre hjørne for at se hele tegningen.
+Drej på musehjulet for at zoome ind eller ud ved markøren, som bliver stående; på en touchpad kniber eller ruller du. Hold Ctrl nede og træk for at flytte tegningen: markøren bliver til en hånd. Et Ctrl-klik uden at trække tilføjer stadig til markeringen. Træk med midterknappen eller med mellemrum trykket ned flytter også tegningen, ligesom rullepanelerne langs dens kanter. Klik på knappen i tegningens øverste højre hjørne for at se hele tegningen.
 
 ## Tastatur
 

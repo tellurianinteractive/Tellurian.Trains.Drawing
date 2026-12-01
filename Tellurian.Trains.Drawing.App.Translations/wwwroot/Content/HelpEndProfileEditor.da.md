@@ -18,12 +18,13 @@ Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 - **Fortryd** og **Gentag**, også med Ctrl+Z og Ctrl+Y.
 - **Slet** sletter det markerede, også med Delete-tasten.
 - **Spejl skruehuller** kopierer skruehullerne til den anden side af midterlinjen, så de bliver symmetriske. Huller, der allerede har et spejlbillede, fordobles ikke.
+- **Symmetrisk fra venstre** og **Symmetrisk fra højre** gør endeprofilen symmetrisk i ét trin, uden regning: midterlinjen lægges midt på pladen, og pladens kant, spor og skruehuller i den valgte side spejles til den anden side og erstatter det, der var der. Brug det til en endeprofil, der er tegnet ved siden af midterlinjen eller er en millimeter eller to ujævn. Det kan fortrydes.
 - **Erstat huller** fjerner alle skrue- og styrestifthuller og tilføjer dem fra den endeprofil, der er valgt i **Huller fra**, en endeprofil i samme standard. Huller, der ikke passer helt inden for pladen, udelades. Det kan fortrydes.
 - **Udskriv** udskriver endeprofilen på en side i liggende format med målene.
 
 ## At bevæge sig i tegningen
 
-Rul for at zoome, træk med midterknappen eller med mellemrum trykket ned for at panorere, og klik på knappen i tegningens øverste højre hjørne for at se hele tegningen.
+Drej på musehjulet for at zoome ind eller ud ved markøren, som bliver stående; på en touchpad kniber eller ruller du. Hold Ctrl nede og træk for at flytte tegningen: markøren bliver til en hånd. Et Ctrl-klik uden at trække tilføjer stadig til markeringen. Træk med midterknappen eller med mellemrum trykket ned flytter også tegningen, ligesom rullepanelerne langs dens kanter. Klik på knappen i tegningens øverste højre hjørne for at se hele tegningen.
 
 ## Tastatur
 

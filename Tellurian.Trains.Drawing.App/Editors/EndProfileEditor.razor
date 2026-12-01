@@ -84,6 +84,8 @@
                     <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="Redo">@T["Redo"]</button>
                     <button type="button" id="delete" disabled="@_selection.IsEmpty" title="Delete" @onclick="DeleteSelection">@T["Delete"]</button>
                     <button type="button" id="mirror-holes" @onclick="MirrorHoles">@T["MirrorScrewHoles"]</button>
+                    <button type="button" id="symmetric-from-left" disabled="@(Plate is null)" title="@T["SymmetricFromLeftHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Left)">@T["SymmetricFromLeft"]</button>
+                    <button type="button" id="symmetric-from-right" disabled="@(Plate is null)" title="@T["SymmetricFromRightHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Right)">@T["SymmetricFromRight"]</button>
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
                 @if (_holeSources.Count > 0)
@@ -617,6 +619,13 @@
     }
 
     private void MirrorHoles() => Apply(EndProfileCommands.MirrorScrewHoles(FitTolerances.Default.Joint));
+
+    /// <summary>Makes the end profile symmetric about the middle of its plate, from <paramref name="keep"/>; the selection is cleared, since tracks and holes change.</summary>
+    private void MakeSymmetric(ProfileSide keep)
+    {
+        _selection.Clear();
+        Apply(EndProfileCommands.MakeSymmetric(keep));
+    }
 
     /// <summary>The end profiles of the same standards with holes, to reapply holes from; the first is chosen.</summary>
     private IReadOnlyList<EndProfile> _holeSources = [];

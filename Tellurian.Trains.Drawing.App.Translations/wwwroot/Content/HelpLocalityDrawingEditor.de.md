@@ -24,7 +24,7 @@ Punkte rasten an einem Raster der gewählten Größe ein, 0,1 m, wenn du nichts 
 
 ## In der Zeichnung bewegen
 
-Scrolle zum Zoomen, ziehe mit der mittleren Maustaste oder mit gedrückter Leertaste zum Verschieben, und klicke auf die Schaltfläche in der oberen rechten Ecke der Zeichnung, um die ganze Zeichnung zu sehen.
+Drehe am Mausrad, um am Mauszeiger hinein- oder herauszuzoomen; der Punkt unter dem Zeiger bleibt, wo er ist. Auf einem Touchpad ziehst du zwei Finger zusammen oder auseinander oder scrollst. Halte Strg gedrückt und ziehe, um die Zeichnung zu verschieben: Der Zeiger wird zur Hand. Ein Strg-Klick ohne Ziehen fügt weiterhin zur Auswahl hinzu. Ziehen mit der mittleren Maustaste oder mit gedrückter Leertaste verschiebt die Zeichnung auch, ebenso die Bildlaufleisten an ihren Rändern. Klicke auf die Schaltfläche in der oberen rechten Ecke der Zeichnung, um die ganze Zeichnung zu sehen.
 
 ## Tastatur
 

@@ -629,6 +629,11 @@ label.inline {
     }
 
 /* The end plate selected in the drawing, in the Ends pane. */
+/* A field's help tip is placed from its label's left edge (FieldHelp). */
+.property-label:has(.field-help) {
+    position: relative;
+}
+
 .ends-pane .property-label.selected {
     font-weight: bold;
 }

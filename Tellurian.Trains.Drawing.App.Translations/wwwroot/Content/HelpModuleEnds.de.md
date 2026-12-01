@@ -11,13 +11,23 @@ Der Bereich *Enden* zeigt die Enden des Moduls und ihre Endprofile.
 Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Jedes Kopfstück steht dann hier als **Kopfstück 1**, **Kopfstück 2**.
 
 - Klicke in der Zeichnung auf ein Kopfstück, um es auszuwählen, und wähle hier sein Endprofil. Wähle *Kein Endprofil*, um es wieder zu entfernen.
-- **Mittellinie ab linker Ecke** setzt das Endprofil millimetergenau auf das Kopfstück: wo seine Mittellinie liegt, gemessen von der linken Ecke des Kopfstücks, von außerhalb des Moduls gesehen. Ein neues Endprofil wird in die Mitte des Kopfstücks gesetzt.
+- **Ab oberer Kante** setzt das Endprofil auf Bruchteile eines Millimeters genau auf das Kopfstück: wie weit die obere Kante des Endprofils von der oberen Kante des Moduls entfernt ist. Die obere Kante ist an beiden Enden dieselbe Seite des Moduls, die Oberkante, wenn das Modul mit seinem ersten Ende links gezeichnet wird; du misst also an jedem Ende gleich. Das erste Endprofil eines Kopfstücks wird an die obere Kante gesetzt, auf 0, und ein anderes Endprofil, das an seiner Stelle gewählt wird, behält seinen Abstand.
 - Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein. Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden. Ein Gleis außerhalb des Kopfstücks wird gemeldet.
 
-## Segmentstöße
+## Mehrere Endprofile auf einem Kopfstück
 
-Wird das Modul neu gezeichnet, behalten die Segmentstöße ihre Lage entlang des Gleises und ihren Abstand von der Mitte der Kopfstücke, und Name und übrige Eigenschaften des Moduls bleiben. Liegen die Gleise in der Mitte des Kopfstücks, ein- oder zweigleisig, bleiben die Knicke der Stöße, wo sie sind. Hat ein Endprofil seine Gleise außerhalb der Mitte, verschieben sich die Knicke gegenüber den Gleisen, und du wirst vor der Änderung gefragt.
+Ein Kopfstück kann mehrere Endprofile nebeneinander tragen, z. B. die Strecke und ein Nebengleis einer anderen Norm. **Endprofil hinzufügen** unter den Endprofilen eines Kopfstücks fügt ein weiteres hinzu, unterhalb des untersten, als Kopie des letzten, als eigenes Ende aufgeführt, z. B. *Ende C*. Wähle sein Endprofil und gib **Ab oberer Kante** ein: Mit einem 296 mm breiten Endprofil bei 0 lässt das nächste bei 300 4 mm dazwischen. Wähle *Kein Endprofil*, um eines wieder zu entfernen.
 
-**Kurve spiegeln** im Bereich *Bearbeiten* lässt ein gebogenes Modul in die andere Richtung drehen; die Stöße werden mitgespiegelt.
+Die Gleise aller Endprofile auf einem Kopfstück laufen zum anderen Ende durch, der Reihe nach über das Modul gepaart. Ein Gleis ohne Gegenstück am anderen Ende wird nicht gezeichnet; zeichne es von Hand.
+
+## Gleise zwischen den Endprofilen
+
+Ein Modul wird mit seinen Gleisen gerade zwischen den Gleislagen der Endprofile durchgezeichnet. Die Gleise eines Bahnhofs laufen selten so, darum nimm bei **Durchgehende Gleise zeichnen** das Häkchen weg, um das Modul ohne sie zu zeichnen, und zeichne seine Gleise selbst. Jedes Gleis eines Endprofils bekommt dann ein kurzes gerades Gleis vom Kopfstück, **Gerades Gleis ab den Enden**, 20 mm, wenn du es nicht änderst, wie das am Kopfstück angelötete Stück; sein inneres Ende, mit einem Ring markiert, ist dort, wo die Gleise des Bahnhofs angeschlossen werden, und änderst du die Länge, verschiebt es sich mit den dort angeschlossenen Gleisen. Das bleibt so, wenn du Endprofile änderst oder hinzufügst, und du kannst es rückgängig machen. Auf der Seite *Neues Modul* zeichnet **Betriebsstelle (Bahnhof)** ein neues Modul von Anfang an so und macht es zu einem Bahnhof.
+
+## Segmentgrenzen
+
+Wird das Modul neu gezeichnet, behalten die Segmentgrenzen ihre Lage entlang des Gleises und ihren Abstand von der Mitte der Kopfstücke, und Name und übrige Eigenschaften des Moduls bleiben. Liegen die Gleise in der Mitte des Kopfstücks, ein- oder zweigleisig, bleiben die Knicke der Grenzen, wo sie sind. Hat ein Endprofil seine Gleise außerhalb der Mitte, verschieben sich die Knicke gegenüber den Gleisen, und du wirst vor der Änderung gefragt.
+
+**Kurve spiegeln** im Bereich *Bearbeiten* lässt ein gebogenes Modul in die andere Richtung drehen; die Grenzen werden mitgespiegelt.
 
 Nur Module, die aus einer Vorlage gezeichnet wurden, können ein anderes Endprofil oder eine andere Kurve bekommen; die Enden anderer Module lassen sich trotzdem wenden. Jede Änderung lässt sich rückgängig machen.

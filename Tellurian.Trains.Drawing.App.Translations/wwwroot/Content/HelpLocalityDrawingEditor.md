@@ -24,7 +24,7 @@ Points snap to a grid of the chosen size, 0.1 m unless you choose another, which
 
 ## Moving around
 
-Scroll to zoom, drag with the middle mouse button or with Space held down to pan, and click the button in the drawing's upper right corner to see the whole drawing.
+Turn the mouse wheel to zoom in or out at the pointer, which stays in place; on a touchpad, pinch or scroll. Hold Ctrl and drag to move the drawing: the pointer becomes a hand. A Ctrl click without dragging still adds to the selection. Dragging with the middle mouse button or with Space held down moves the drawing too, and so do the scrollbars along its edges. Click the button in the drawing's upper right corner to see the whole drawing.
 
 ## Keyboard
 

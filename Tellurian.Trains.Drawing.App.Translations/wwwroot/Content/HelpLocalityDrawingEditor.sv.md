@@ -24,7 +24,7 @@ Punkter fästs mot ett rutnät av vald storlek, 0,1 m om du inte väljer något 
 
 ## Att röra sig i ritningen
 
-Rulla för att zooma, dra med mittenknappen eller med mellanslag nedtryckt för att panorera, och klicka på knappen i ritningens övre högra hörn för att se hela ritningen.
+Vrid på mushjulet för att zooma in eller ut vid pekaren, som stannar kvar; på en pekplatta nyper eller rullar du. Håll ned Ctrl och dra för att flytta ritningen: pekaren blir en hand. Ett Ctrl-klick utan att dra lägger fortfarande till i markeringen. Att dra med mittenknappen eller med mellanslag nedtryckt flyttar också ritningen, liksom rullningslisterna längs dess kanter. Klicka på knappen i ritningens övre högra hörn för att se hela ritningen.
 
 ## Tangentbord
 

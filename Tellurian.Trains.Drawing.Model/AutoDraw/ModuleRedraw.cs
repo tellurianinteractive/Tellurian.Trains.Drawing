@@ -55,7 +55,9 @@ public static class ModuleRedraw
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(catalogue);
-        if (content.Module.Drawing.AutoDraw?.Parameters is not { } parameters || !parameters.Exits.Any(e => e.Label == exitLabel)) return null;
+        // An exit on a drawn plate keeps the plate as it is; others are drawn on a plate as wide as the new profile.
+        var parameters = ExitParameters(content, exitLabel) ?? content.Module.Drawing.AutoDraw?.Parameters;
+        if (parameters is null || !parameters.Exits.Any(e => e.Label == exitLabel)) return null;
         var changed = parameters with
         {
             Exits = [.. parameters.Exits.Select(e => e.Label == exitLabel ? e with { EndProfile = profile.Designation, EndProfileId = profile.Id } : e)],
@@ -74,6 +76,10 @@ public static class ModuleRedraw
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(catalogue);
         if (PlateParameters(content, plateId) is not { } parameters || ModuleAutoDraw.ExitOnPlate(parameters, plateId) is not { } onPlate) return null;
+        // Taking away the end profile of a plate that has others beside it takes away that exit: the first one beside it
+        // takes its place, so the plate keeps an exit of its own.
+        if (profile is null && ModuleAutoDraw.ExitsOnPlate(parameters, plateId) is [_, var next, ..])
+            return Redraw(content, WithoutOwner(parameters, onPlate, next), catalogue, mirrored: false, keepOrientation: _ => true);
         var changed = parameters with
         {
             Exits = [.. parameters.Exits.Select(e => e == onPlate ? e with { EndProfile = profile?.Designation ?? string.Empty, EndProfileId = profile?.Id } : e)],
@@ -82,19 +88,85 @@ public static class ModuleRedraw
     }
 
     /// <summary>
-    /// The module with the end profile on the end plate with <paramref name="plateId"/> moved along the plate, its centre
-    /// line <paramref name="offset"/> mm from the centre of the plate in end view X (positive towards the plate's right
-    /// corner, as seen from outside), redrawn; null if it can't be redrawn or doesn't have that plate. The plates keep
+    /// The module with the end profile of exit <paramref name="exitLabel"/> moved along its end plate, its centre line
+    /// <paramref name="offset"/> mm from the centre of the plate in end view X (positive towards the plate's right corner,
+    /// as seen from outside), redrawn; null if it can't be redrawn or doesn't have that exit on a plate. The plates keep
     /// their widths.
     /// </summary>
-    public static ModuleFileContent? WithPlateOffset(ModuleFileContent content, int plateId, double offset, Catalogue catalogue)
+    public static ModuleFileContent? WithExitOffset(ModuleFileContent content, string exitLabel, double offset, Catalogue catalogue)
     {
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(catalogue);
-        if (PlateParameters(content, plateId) is not { } parameters || ModuleAutoDraw.ExitOnPlate(parameters, plateId) is not { } onPlate) return null;
-        var changed = parameters with { Exits = [.. parameters.Exits.Select(e => e == onPlate ? e with { PlateOffset = offset } : e)] };
+        if (ExitParameters(content, exitLabel) is not { } parameters) return null;
+        var changed = parameters with { Exits = [.. parameters.Exits.Select(e => e.Label == exitLabel ? e with { PlateOffset = offset } : e)] };
         return Redraw(content, changed, catalogue, mirrored: false, keepOrientation: _ => true);
     }
+
+    /// <summary>
+    /// The module with one more end profile, <paramref name="profile"/>, on the end plate with <paramref name="plateId"/>,
+    /// beside those it has, its centre line <paramref name="offset"/> mm from the centre of the plate in end view X, as a new
+    /// exit labelled <paramref name="exitLabel"/>, redrawn; null if it can't be redrawn, the plate has no exit of its own
+    /// yet or the label is taken. The plates keep their widths.
+    /// </summary>
+    public static ModuleFileContent? WithAddedEndProfile(ModuleFileContent content, int plateId, EndProfile profile, double offset, string exitLabel, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentNullException.ThrowIfNull(profile);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        if (PlateParameters(content, plateId) is not { } parameters || ModuleAutoDraw.ExitOnPlate(parameters, plateId) is not { } owner) return null;
+        if (owner.HasNoEndProfile || parameters.Exits.Any(e => e.Label == exitLabel)) return null;
+        var added = new AutoDrawExit
+        {
+            Label = exitLabel,
+            Direction = owner.Direction,
+            EndProfile = profile.Designation,
+            EndProfileId = profile.Id,
+            PlateOffset = offset,
+            OnPlateOf = owner.Label,
+        };
+        // After the last exit of the plate, so the exits keep their order and places (ExitPlace).
+        var last = ModuleAutoDraw.ExitsOnPlate(parameters, plateId)[^1];
+        var exits = parameters.Exits.ToList();
+        exits.Insert(exits.IndexOf(last) + 1, added);
+        return Redraw(content, parameters with { Exits = exits }, catalogue.With(profile), mirrored: false, keepOrientation: label => label != exitLabel);
+    }
+
+    /// <summary>
+    /// The module without exit <paramref name="exitLabel"/> and its end profile, redrawn; null if it can't be redrawn or
+    /// doesn't have that exit on a plate. When the exit has its plate of its own and others are beside it, the first of
+    /// those takes its place; the only exit of a plate keeps the plate, without an end profile
+    /// (<see cref="WithPlateEndProfile"/>).
+    /// </summary>
+    public static ModuleFileContent? WithoutExit(ModuleFileContent content, string exitLabel, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        if (ExitParameters(content, exitLabel) is not { } parameters || parameters.Exits.FirstOrDefault(e => e.Label == exitLabel) is not { } exit) return null;
+        if (ModuleAutoDraw.SharesPlate(parameters, exit))
+            return Redraw(content, parameters with { Exits = [.. parameters.Exits.Where(e => e != exit)] }, catalogue, mirrored: false, keepOrientation: _ => true);
+        var plateId = ModuleAutoDraw.PlateId(ModuleAutoDraw.PlateExits(parameters).ToList().IndexOf(exit));
+        return WithPlateEndProfile(content, plateId, null, catalogue);
+    }
+
+    /// <summary>
+    /// <paramref name="parameters"/> without <paramref name="owner"/>, the exit with a plate of its own: <paramref name="next"/>,
+    /// the first exit beside it, takes its place in the list, and the others beside it are put beside <paramref name="next"/>.
+    /// </summary>
+    private static AutoDrawParameters WithoutOwner(AutoDrawParameters parameters, AutoDrawExit owner, AutoDrawExit next) => parameters with
+    {
+        Exits = [.. parameters.Exits
+            .Where(e => e != next)
+            .Select(e => e == owner ? next with { OnPlateOf = null }
+                : e.OnPlateOf == owner.Label ? e with { OnPlateOf = next.Label }
+                : e)],
+    };
+
+    /// <summary>
+    /// The parameters the module was drawn from with the plate widths fixed (<see cref="PlateParameters"/>), when
+    /// <paramref name="exitLabel"/> is one of its exits on a drawn plate; null otherwise.
+    /// </summary>
+    private static AutoDrawParameters? ExitParameters(ModuleFileContent content, string exitLabel) =>
+        content.Module.Drawing.Exit(exitLabel) is { PlateId: { } plateId } ? PlateParameters(content, plateId) : null;
 
     /// <summary>
     /// The parameters the module was drawn from, with the width of its end plates fixed at what they are, so that they
@@ -105,6 +177,29 @@ public static class ModuleRedraw
         var drawing = content.Module.Drawing;
         if (drawing.AutoDraw?.Parameters is not { } parameters || drawing.EndPlate(plateId) is not { } plate) return null;
         return parameters.PlateWidth is > 0 ? parameters : parameters with { PlateWidth = plate.Width };
+    }
+
+    /// <summary>
+    /// Whether the module is drawn with through tracks between its end profiles: false for one drawn without them, e.g. an
+    /// operation location whose tracks are drawn by hand (<see cref="ModuleTemplate.IsOperationLocation"/>).
+    /// </summary>
+    public static bool DrawsThroughTracks(ModuleFileContent content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return content.Module.Drawing.AutoDraw?.Parameters.NumberOfThroughTracks is not 0;
+    }
+
+    /// <summary>
+    /// The module redrawn with through tracks between its end profiles, as many as they have, or without any, so that its
+    /// tracks can be drawn by hand; null if it can't be redrawn. It stays so when its end profiles change. The list of
+    /// tracks keeps what the user has entered.
+    /// </summary>
+    public static ModuleFileContent? WithThroughTracks(ModuleFileContent content, bool draw, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        if (content.Module.Drawing.AutoDraw?.Parameters is not { } parameters) return null;
+        return Redraw(content, parameters with { NumberOfThroughTracks = draw ? null : 0 }, catalogue, mirrored: false, keepOrientation: _ => true);
     }
 
     /// <summary>The module with its curve turning the other way, redrawn; null if it can't be redrawn or has no curve.</summary>
@@ -150,6 +245,12 @@ public static class ModuleRedraw
     private static ModuleFileContent? Redraw(ModuleFileContent content, AutoDrawParameters parameters, Catalogue catalogue, bool mirrored, Func<string, bool> keepOrientation)
     {
         var old = content.Module.Drawing;
+        // The end profiles the module carries stand in for those the catalogue doesn't have, e.g. when they couldn't be
+        // fetched from the Module Registry, so the module can still be redrawn with them.
+        catalogue = content.EndProfiles.Where(p => catalogue.FindEndProfile(p.Id) is null).Aggregate(catalogue, (c, p) => c.With(p));
+        // Likewise its standard, of which it carries the name and scale: what else a standard states then takes its default.
+        if (content.Module.Standard is { } standard && catalogue.FindStandard(parameters.Standard.Trim()) is null && string.Equals(standard.ShortName, parameters.Standard.Trim(), StringComparison.OrdinalIgnoreCase))
+            catalogue = catalogue.With(standard);
         if (ModuleAutoDraw.Create(parameters with { ModuleId = content.Module.Id }, catalogue).Module is not { } drawn) return null;
         EndProfile? Lookup(Guid id) => catalogue.FindEndProfile(id) ?? content.FindEndProfile(id);
         var redrawn = drawn.Drawing;
@@ -179,8 +280,10 @@ public static class ModuleRedraw
         var elements = redrawn.Drawing.TrackElements.Select((element, index) =>
         {
             if (index < before.Count) return element.With(edited => edited.StationTrackId = before[index].StationTrackId);
-            // Only an operation location has station tracks; the line of a plain module has none (decided 2026-11-21).
-            if (old.OperationLocation is null || element is BufferStop) return element.With(edited => edited.StationTrackId = null);
+            // Only an operation location has station tracks; the line of a plain module has none (decided 2026-11-21). Without
+            // through tracks, the straight tracks from the end plates are pieces of tracks drawn by hand, not tracks of their own.
+            if (old.OperationLocation is null || element is BufferStop || redrawn.Drawing.AutoDraw?.Parameters.NumberOfThroughTracks == 0)
+                return element.With(edited => edited.StationTrackId = null);
             var key = element.StationTrackId ?? -(index + 1);
             if (!added.TryGetValue(key, out var newId))
             {

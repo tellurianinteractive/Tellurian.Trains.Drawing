@@ -3,7 +3,8 @@
 // here, synchronously, so that their browser default (scrolling, going back) can be prevented; what they do is decided
 // in .NET (EditorShortcuts). Only asynchronous interop is used, so this works under Blazor Server too.
 
-const editable = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
+// The divider between drawing and panes takes the arrow keys itself (EditorSplitter).
+const editable = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="separator"]';
 
 export function attach(dotnet, canNudge) {
     const state = { canNudge };

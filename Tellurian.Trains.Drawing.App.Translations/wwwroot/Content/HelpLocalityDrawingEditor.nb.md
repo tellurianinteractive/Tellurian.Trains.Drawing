@@ -24,7 +24,7 @@ Punkter festes til et rutenett med valgt størrelse, 0,1 m hvis du ikke velger n
 
 ## Å bevege seg i tegningen
 
-Rull for å zoome, dra med midtknappen eller med mellomrom holdt nede for å panorere, og klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
+Vri på musehjulet for å zoome inn eller ut ved pekeren, som blir stående; på en styreplate kniper eller ruller du. Hold Ctrl nede og dra for å flytte tegningen: pekeren blir en hånd. Et Ctrl-klikk uten å dra legger fortsatt til i merkingen. Å dra med midtknappen eller med mellomrom holdt nede flytter også tegningen, i likhet med rullefeltene langs kantene. Klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
 
 ## Tastatur
 
