@@ -260,7 +260,7 @@ that the user chooses, lower left by default, to fractions of a millimetre, on a
 3. Dragging a point; the ends of tracks joined at it follow, and a branch joined between two points stays on its track.
 4. `ModuleTrackPlan` commands in Editing, with tests; `ModuleRedraw.CanRedraw` false once the track plan is edited by hand.
 
-**Slice 4 – Parallel tracks and the grid (MD-6)**
+**Slice 4 – Parallel tracks and the grid (MD-6)** ✅ 2026-12-01 (`Polyline.Offset`, `ModuleTrackPlan.ParallelCopy`, `ModuleCorner`, grid from the corner)
 1. *Parallel copy* of the selected track at a c/c distance and side; every point offset, ends on the end plates or free.
 2. Grid spacing and the coordinate origin (a corner of the outline's bounding box, lower left by default) in the editor; shown in
    the points tables and the status line.

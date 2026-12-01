@@ -267,8 +267,17 @@
   <data name="TrackToolHelp" xml:space="preserve"><value>Klicke die Punkte des Gleises; sie rasten an den Enden von Gleisen (den Ringen), an Punkten und Linien von Gleisen und an den Gleislagen der Endprofile ein. Beginne oder ende auf einem anderen Gleis, um davon abzuzweigen. Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, Escape verwirft es.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Gleis</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Länge {0} mm</value></data>
-  <data name="TrackPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte in mm von der linken unteren Ecke des Moduls ein oder ziehe sie in der Zeichnung. Gleise, die an einem Punkt angeschlossen sind, folgen ihm.</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte in mm von der in Messen von gewählten Ecke ein oder ziehe sie in der Zeichnung. Gleise, die an einem Punkt angeschlossen sind, folgen ihm. Links und rechts gelten von Punkt 1 zum letzten gesehen.</value></data>
   <data name="DeleteTrack" xml:space="preserve"><value>Gleis löschen</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Linke untere Ecke</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Rechte untere Ecke</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Linke obere Ecke</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Rechte obere Ecke</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Paralleles Gleis</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>Gleisabstand</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Der Mittenabstand des neuen Gleises von diesem. Er wird entlang jeder Linie eingehalten, auch an den Knicken.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Nach links kopieren</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Nach rechts kopieren</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisch von links</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der linken Seite werden auf die rechte Seite gespiegelt.</value></data>

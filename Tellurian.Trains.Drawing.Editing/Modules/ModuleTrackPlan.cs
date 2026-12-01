@@ -46,6 +46,19 @@ public static class ModuleTrackPlan
         });
 
     /// <summary>
+    /// Adds a track parallel to track <paramref name="id"/>, <paramref name="distance"/> mm from it, to its left as seen from
+    /// its first point towards its last when <paramref name="toTheLeft"/>, otherwise to its right: every line moved sideways
+    /// and the bends kept at the same distance (<see cref="Polyline.Offset"/>). Its ends are free, to be joined as needed.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> ParallelCopy(int id, double distance, bool toTheLeft) =>
+        new EditCommand<ModuleFileContent>("Parallel track", content =>
+        {
+            if (distance <= 0 || Track(content.Module.Drawing, id) is not { } track) return content;
+            var parallel = new Polyline(Points(track), isClosed: false).Offset(toTheLeft ? distance : -distance);
+            return Add(parallel.Points).Apply(content);
+        });
+
+    /// <summary>
     /// Moves point <paramref name="index"/> of track <paramref name="id"/> to <paramref name="to"/>, with what is joined there
     /// (<see cref="WithPointMoved"/>).
     /// </summary>

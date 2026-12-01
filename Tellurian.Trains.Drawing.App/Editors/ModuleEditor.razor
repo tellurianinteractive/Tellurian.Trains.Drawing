@@ -27,6 +27,7 @@
         <div class="editor-canvas">
             <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="Shown.Module.Drawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
                         FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="v => _view = v"
+                        ShowGrid="@(_gridSpacing > 0)" GridSpacing="@(_gridSpacing > 0 ? _gridSpacing : null)" GridOrigin="ModuleCoordinates.Origin(Shown, _corner)"
                         OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <Overlay>
                     @{
@@ -115,6 +116,22 @@
                         <button type="button" id="@($"tool-{tool.ToString().ToLowerInvariant()}")" class="@(tool == _activeTool ? "primary" : null)"
                                 title="@EditorShortcuts.WithKey(T[$"ModTool_{tool}"], (int)tool + 1)" aria-pressed="@(tool == _activeTool)" disabled="@(!IsAvailable(tool))" @onclick="() => Choose(tool)">@T[$"ModTool_{tool}"]</button>
                     }
+                </div>
+                <div class="property-grid">
+                    <label class="property-label" for="snap-grid">@T["SnapGrid"]</label>
+                    <select id="snap-grid" value="@_gridSpacing.ToString(CultureInfo.InvariantCulture)" @onchange="ChooseGridAsync">
+                        @foreach (var spacing in GridSpacings)
+                        {
+                            <option value="@spacing.ToString(CultureInfo.InvariantCulture)">@(spacing == 0 ? T["SnapGridOff"] : $"{NumberInput.Format(spacing, 1, CultureInfo.CurrentCulture)} mm")</option>
+                        }
+                    </select>
+                    <label class="property-label" for="measure-corner">@T["MeasureFrom"]</label>
+                    <select id="measure-corner" value="@_corner" @onchange="ChooseCornerAsync">
+                        @foreach (var corner in Enum.GetValues<ModuleCorner>())
+                        {
+                            <option value="@corner">@T[$"ModuleCorner_{corner}"]</option>
+                        }
+                    </select>
                 </div>
                 @if (Catalogue is not null && ModuleRedraw.CanRedraw(_document.Current) && ModuleRedraw.HasCurve(_document.Current))
                 {
@@ -269,11 +286,11 @@
                             @for (var p = 0; p < points.Count; p++)
                             {
                                 var index = p;
-                                var at = points[p];
+                                var at = ModuleCoordinates.ToShown(_document.Current, points[p], _corner);
                                 <tr class="@(_selection.Contains(ModuleItem.OfPoint(j, p)) ? "selected" : null)">
                                     <td><button type="button" class="link" @onclick="() => _selection.Select(ModuleItem.OfPoint(j, index))">@(p + 1)</button></td>
-                                    <td><NumberField Label="" Unit="@null" Value="at.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(ModuleJoints.SetPoint(j, index, new(v, at.Y)))" /></td>
-                                    <td><NumberField Label="" Unit="@null" Value="at.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(ModuleJoints.SetPoint(j, index, new(at.X, v)))" /></td>
+                                    <td><NumberField Label="" Unit="@null" Value="at.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(ModuleJoints.SetPoint(j, index, ModuleCoordinates.FromShown(_document.Current, new(v, at.Y), _corner)))" /></td>
+                                    <td><NumberField Label="" Unit="@null" Value="at.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(ModuleJoints.SetPoint(j, index, ModuleCoordinates.FromShown(_document.Current, new(at.X, v), _corner)))" /></td>
                                 </tr>
                             }
                         </tbody>
@@ -296,7 +313,7 @@
             @if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
-                var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p)).ToList();
+                var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
                 <section class="pane track-pane" aria-label="@T["TrackPane"]">
                     <h2>@T["TrackPane"] <HelpButton For="ModuleTrack" Title="@T["TrackPane"]" AlignEnd="true" /></h2>
                     <p class="detail" id="track-length">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
@@ -323,6 +340,15 @@
                                     @onclick="() => DeleteTrackPoint(trackId)">@T["DeleteJointPoint"]</button>
                         </div>
                         <p class="pane-help">@T["TrackPointsHelp"]</p>
+                        <h3>@T["ParallelTrack"]</h3>
+                        <div class="property-grid">
+                            <NumberField Id="parallel-distance" Label="@T["ParallelDistance"]" Help="@T.Help("ParallelDistance")" Value="_parallelDistance" Min="0.1" InvalidText="@T["InvalidNumber"]"
+                                         ValueChanged="v => _parallelDistance = v" />
+                        </div>
+                        <div class="pane-buttons">
+                            <button type="button" id="parallel-left" @onclick="() => CopyParallel(trackId, toTheLeft: true)">@T["ParallelLeft"]</button>
+                            <button type="button" id="parallel-right" @onclick="() => CopyParallel(trackId, toTheLeft: false)">@T["ParallelRight"]</button>
+                        </div>
                     }
                     <div class="pane-buttons">
                         <button type="button" id="delete-track" @onclick="() => DeleteTrack(trackId)">@T["DeleteTrack"]</button>
@@ -415,7 +441,57 @@
         _selection.Items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == trackId).Select(i => (int?)i.Point).FirstOrDefault();
 
     private void SetTrackPoint(int trackId, int index, Point shown) =>
-        Apply(WithTracksMeasured(ModuleTrackPlan.SetPoint(trackId, index, ModuleCoordinates.FromShown(_document!.Current, shown))));
+        Apply(WithTracksMeasured(ModuleTrackPlan.SetPoint(trackId, index, ModuleCoordinates.FromShown(_document!.Current, shown, _corner))));
+
+    /// <summary>Adds a track parallel to the track, at the c/c distance, and selects it.</summary>
+    private void CopyParallel(int trackId, bool toTheLeft)
+    {
+        Apply(WithTracksMeasured(ModuleTrackPlan.ParallelCopy(trackId, _parallelDistance, toTheLeft)));
+        if (_document!.Current.Module.Drawing.TrackElements.LastOrDefault() is { } added && added.Id != trackId) _selection.Select(ModuleItem.OfTrack(added.Id));
+    }
+
+    /// <summary>The grid spacings to choose from, mm; 0 is no grid.</summary>
+    private static readonly double[] GridSpacings = [0, 0.5, 1, 5, 10, 50];
+
+    /// <summary>Where the module editor's grid spacing is kept in the browser.</summary>
+    public const string GridSpacingKey = "module-snap-grid";
+
+    /// <summary>Where the corner the module editor measures from is kept in the browser.</summary>
+    public const string CornerKey = "module-measure-corner";
+
+    private double _gridSpacing;
+    private ModuleCorner _corner = ModuleCorner.LowerLeft;
+
+    /// <summary>The c/c distance a track is copied parallel at, mm.</summary>
+    private double _parallelDistance = 45;
+
+    private async Task ChooseGridAsync(ChangeEventArgs e)
+    {
+        if (!double.TryParse(e.Value as string, NumberStyles.Float, CultureInfo.InvariantCulture, out var spacing) || !GridSpacings.Contains(spacing)) return;
+        _gridSpacing = spacing;
+        Refresh();
+        await StoreAsync(GridSpacingKey, spacing.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private async Task ChooseCornerAsync(ChangeEventArgs e)
+    {
+        if (!Enum.TryParse<ModuleCorner>(e.Value as string, out var corner)) return;
+        _corner = corner;
+        Refresh();
+        await StoreAsync(CornerKey, corner.ToString());
+    }
+
+    private async Task StoreAsync(string key, string value)
+    {
+        try
+        {
+            await Workbench.SetValueAsync(key, value);
+        }
+        catch (StorageException ex)
+        {
+            _storageError = ex.Message;
+        }
+    }
 
     /// <summary>Adds a point after the selected point of the track, or in its first line, and selects it.</summary>
     private void AddTrackPoint(int trackId, int count)
@@ -473,6 +549,9 @@
         var key = Draft.Id.ToString();
         try
         {
+            if (await Workbench.GetValueAsync(GridSpacingKey) is { } storedGrid && double.TryParse(storedGrid, NumberStyles.Float, CultureInfo.InvariantCulture, out var grid) && GridSpacings.Contains(grid)) _gridSpacing = grid;
+            if (await Workbench.GetValueAsync(CornerKey) is { } storedCorner && Enum.TryParse<ModuleCorner>(storedCorner, out var corner)) _corner = corner;
+            Refresh();
             if (await EditorSession<ModuleFileContent>.LoadStateAsync(Workbench, key) is { } state)
             {
                 var items = ModuleScene.Items(content).ToHashSet();
@@ -755,6 +834,8 @@
         _outline = ModuleJoints.Outline(_document!.Current);
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
+        _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;
+        _snap.GridOrigin = ModuleCoordinates.Origin(_document.Current, _corner);
     }
 
     private static string Mm(double value) => NumberInput.Format(value, 0, CultureInfo.CurrentCulture);

@@ -2,8 +2,9 @@
 
 Panelet *Spor* viser det merkede sporet, tegnet som en polylinje: lengden og punktene.
 
-- **Punkter**: X og Y for hvert punkt, i millimeter fra modulens nedre venstre hjørne. Skriv dem på brøkdeler av en millimeter, eller dra punktene i tegningen. Klikk på et nummer for å merke det punktet.
+- **Punkter**: X og Y for hvert punkt, i millimeter fra hjørnet som er valgt i **Mål fra** i panelet *Rediger*, det nedre venstre hvis du ikke velger et annet, regnet inn i modulen. Skriv dem på brøkdeler av en millimeter, eller dra punktene i tegningen. Klikk på et nummer for å merke det punktet.
 - **Legg til punkt** legger til et punkt midt på linjen etter det merkede punktet; flytt det for å få sporet til å knekke. **Slett punkt** sletter det merkede punktet; et spor har alltid minst to.
+- **Parallelt spor**: angi **c/c-avstand** og velg **Kopier til venstre** eller **Kopier til høyre** for å legge til et spor parallelt med dette, sett fra punkt 1 mot det siste. Avstanden holdes langs hver linje, også i knekkene. Endene er frie, så koble dem til etter behov.
 - **Slett spor** sletter sporet.
 
 ## Tegne spor

@@ -2,8 +2,9 @@
 
 Panelen *Spår* visar det markerade spåret, ritat som en polylinje: dess längd och dess punkter.
 
-- **Punkter**: X och Y för varje punkt, i millimeter från modulens nedre vänstra hörn. Skriv dem på bråkdelen av en millimeter, eller dra punkterna i ritningen. Klicka på ett nummer för att markera den punkten.
+- **Punkter**: X och Y för varje punkt, i millimeter från hörnet som är valt i **Mät från** i panelen *Redigera*, det nedre vänstra om du inte väljer ett annat, räknat in i modulen. Skriv dem på bråkdelen av en millimeter, eller dra punkterna i ritningen. Klicka på ett nummer för att markera den punkten.
 - **Lägg till punkt** lägger till en punkt mitt på linjen efter den markerade punkten; flytta den för att få spåret att bryta. **Ta bort punkt** tar bort den markerade punkten; ett spår har alltid minst två.
+- **Parallellt spår**: ange **c/c-avstånd** och välj **Kopiera till vänster** eller **Kopiera till höger** för att lägga till ett spår parallellt med det här, sett från punkt 1 mot den sista. Avståndet hålls längs varje linje, även i brytpunkterna. Dess ändar är fria, så anslut dem efter behov.
 - **Ta bort spår** tar bort spåret.
 
 ## Rita spår

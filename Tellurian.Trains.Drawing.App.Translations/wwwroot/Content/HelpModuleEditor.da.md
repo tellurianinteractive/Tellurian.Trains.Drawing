@@ -10,6 +10,10 @@ Modulet tegnes ud fra sine ender, endeprofiler og spor. I editoren deler du det 
 
 Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 
+## Gitter og koordinater
+
+**Fastgørelsesgitter** får punkter til at fastgøres til et gitter med den afstand, ned til en halv millimeter, og viser det. **Mål fra** vælger det hjørne af modulets omrids, dets omsluttende rektangel, som placeringer skrives og vises fra, regnet ind i modulet; gitteret begynder også der.
+
 ## Knapper
 
 - **Fortryd** og **Gentag**, også med Ctrl+Z og Ctrl+Y.

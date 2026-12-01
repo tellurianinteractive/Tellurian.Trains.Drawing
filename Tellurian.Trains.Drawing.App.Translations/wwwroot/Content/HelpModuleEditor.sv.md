@@ -10,6 +10,10 @@ Modulen ritas utifrån sina ändar, ändprofiler och spår. I redigeraren delar 
 
 Raden längst ner i panelen berättar vad det valda verktyget gör.
 
+## Rutnät och koordinater
+
+**Fästrutnät** får punkter att fästa mot ett rutnät med det avståndet, ned till en halv millimeter, och visar det. **Mät från** väljer det hörn av modulens kontur, dess omgivande rektangel, som lägen skrivs och visas från, räknat in i modulen; rutnätet börjar också där.
+
 ## Knappar
 
 - **Ångra** och **Gör om**, även med Ctrl+Z och Ctrl+Y.

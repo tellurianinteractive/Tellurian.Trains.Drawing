@@ -267,8 +267,17 @@
   <data name="TrackToolHelp" xml:space="preserve"><value>Klik sporets punkter; de fastgøres til sporenes ender (ringene), til spors punkter og linjer og til endeprofilernes sporplaceringer. Start eller slut på et andet spor for at grene af fra det. Enter afslutter sporet, Backspace fjerner det sidste punkt, Escape opgiver det.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Spor</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Længde {0} mm</value></data>
-  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternes placering i mm fra modulets nederste venstre hjørne, eller træk dem i tegningen. Spor, der er tilsluttet i et punkt, følger med det.</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternes placering i mm fra det hjørne, der er valgt i Mål fra, eller træk dem i tegningen. Spor, der er tilsluttet i et punkt, følger med det. Venstre og højre er set fra punkt 1 mod det sidste.</value></data>
   <data name="DeleteTrack" xml:space="preserve"><value>Slet spor</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Nederste venstre hjørne</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Nederste højre hjørne</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Øverste venstre hjørne</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Øverste højre hjørne</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallelt spor</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c-afstand</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nye spors centerafstand fra dette. Den holdes langs hver linje, også i knækkene.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Kopiér til venstre</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Kopiér til højre</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spejl skruehuller</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gør endeprofilen symmetrisk: midterlinjen lægges midt på pladen, og pladens kant, spor og skruehuller i venstre side spejles til højre side.</value></data>

@@ -2,8 +2,9 @@
 
 The *Track* pane shows the selected track, drawn as a polyline: its length and its points.
 
-- **Points**: the X and Y of each point, in millimetres from the lower left corner of the module. Type them to fractions of a millimetre, or drag the points in the drawing. Click a number to select that point.
+- **Points**: the X and Y of each point, in millimetres from the corner chosen in **Measure from** in the *Edit* pane, the lower left one unless you choose another, counted into the module. Type them to fractions of a millimetre, or drag the points in the drawing. Click a number to select that point.
 - **Add point** adds a point in the middle of the line after the selected point; move it to make the track bend. **Delete point** removes the selected point; a track keeps at least two.
+- **Parallel track**: give the **c/c distance** and choose **Copy to the left** or **Copy to the right** to add a track parallel to this one, as seen going from point 1 to the last. The distance is kept along every line, at the bends too. Its ends are free, so join them as needed.
 - **Delete track** removes the track.
 
 ## Drawing tracks

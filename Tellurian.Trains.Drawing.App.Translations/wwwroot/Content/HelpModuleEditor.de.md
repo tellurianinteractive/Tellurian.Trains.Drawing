@@ -10,6 +10,10 @@ Das Modul wird aus seinen Enden, Endprofilen und Gleisen gezeichnet. Im Editor t
 
 Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 
+## Raster und Koordinaten
+
+**Fangraster** lässt Punkte an einem Raster dieses Abstands einrasten, bis zu einem halben Millimeter, und zeigt es. **Messen von** wählt die Ecke des Modulumrisses, seines umgebenden Rechtecks, von der aus Lagen eingegeben und gezeigt werden, ins Modul hinein gezählt; dort beginnt auch das Raster.
+
 ## Schaltflächen
 
 - **Rückgängig** und **Wiederholen**, auch mit Strg+Z und Strg+Y.

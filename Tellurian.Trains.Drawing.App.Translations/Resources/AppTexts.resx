@@ -267,8 +267,17 @@
   <data name="TrackToolHelp" xml:space="preserve"><value>Click the track's points; they snap to the ends of tracks (the rings), to points and lines of tracks, and to the end profiles' track positions. Start or end on another track to branch off it. Enter finishes the track, Backspace removes the last point, Escape abandons it.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Track</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Length {0} mm</value></data>
-  <data name="TrackPointsHelp" xml:space="preserve"><value>Type the points' positions in mm from the lower left corner of the module, or drag them in the drawing. Tracks joined at a point follow it.</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Type the points' positions in mm from the corner chosen in Measure from, or drag them in the drawing. Tracks joined at a point follow it. Left and right are as seen going from point 1 to the last.</value></data>
   <data name="DeleteTrack" xml:space="preserve"><value>Delete track</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Lower left corner</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Lower right corner</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Upper left corner</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Upper right corner</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallel track</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c distance</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>The centre distance of the new track from this one. It is kept along every line, and at the bends too.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Copy to the left</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Copy to the right</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>

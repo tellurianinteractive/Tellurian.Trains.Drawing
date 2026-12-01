@@ -2,8 +2,9 @@
 
 Der Bereich *Gleis* zeigt das ausgewählte Gleis, als Polylinie gezeichnet: seine Länge und seine Punkte.
 
-- **Punkte**: X und Y jedes Punktes, in Millimetern von der linken unteren Ecke des Moduls. Gib sie auf Bruchteile eines Millimeters ein oder ziehe die Punkte in der Zeichnung. Klicke auf eine Nummer, um diesen Punkt auszuwählen.
+- **Punkte**: X und Y jedes Punktes, in Millimetern von der Ecke, die unter **Messen von** im Bereich *Bearbeiten* gewählt ist, der linken unteren, wenn du keine andere wählst, ins Modul hinein gezählt. Gib sie auf Bruchteile eines Millimeters ein oder ziehe die Punkte in der Zeichnung. Klicke auf eine Nummer, um diesen Punkt auszuwählen.
 - **Punkt hinzufügen** fügt einen Punkt in der Mitte der Linie nach dem ausgewählten Punkt hinzu; verschiebe ihn, damit das Gleis abknickt. **Punkt löschen** entfernt den ausgewählten Punkt; ein Gleis behält mindestens zwei.
+- **Paralleles Gleis**: Gib den **Gleisabstand** ein und wähle **Nach links kopieren** oder **Nach rechts kopieren**, um ein Gleis parallel zu diesem hinzuzufügen, von Punkt 1 zum letzten gesehen. Der Abstand wird entlang jeder Linie eingehalten, auch an den Knicken. Seine Enden sind frei; schließe sie nach Bedarf an.
 - **Gleis löschen** entfernt das Gleis.
 
 ## Gleise zeichnen

@@ -170,6 +170,40 @@ public sealed class ModuleEditorTests
         Assert.AreEqual(origin.Y + 123.4, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1])[1].Y, TestTolerance.Precision);
     }
 
+    // Measured from the upper right corner, a point typed 100 mm in from it lies 100 mm left of and below that corner; a
+    // track copied parallel to the left lies the c/c distance from it; and the grid spacing and corner are remembered.
+    [TestMethod]
+    public void PointsAreTypedFromTheChosenCornerAndTracksCopiedParallel()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        page.Find("#draw-through-tracks").Change(false);
+        page.Find("#snap-grid").Change("1");
+        page.Find("#measure-corner").Change(nameof(Tellurian.Trains.Drawing.Editing.Modules.ModuleCorner.UpperRight));
+        Assert.AreEqual("1", context.Workbench.Values[ModuleEditor.GridSpacingKey]);
+        Assert.AreEqual("UpperRight", context.Workbench.Values[ModuleEditor.CornerKey]);
+
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, ends[1]);
+        Press(page, "Enter");
+        page.Find("#tool-select").Click();
+        Click(page, Point.Lerp(ends[0], ends[1], 0.5));
+
+        page.Find("#track-point-0-x").Change("100");
+        var corner = Tellurian.Trains.Drawing.Editing.Modules.ModuleCoordinates.Origin(editor.Current!, Tellurian.Trains.Drawing.Editing.Modules.ModuleCorner.UpperRight);
+        var points = () => Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1]);
+        Assert.AreEqual(corner.X - 100, points()[0].X, TestTolerance.Precision);
+
+        var before = points();
+        page.Find("#parallel-distance").Change("50");
+        page.Find("#parallel-left").Click();
+        var copy = points();
+        Assert.AreEqual(50, Measure.PointToSegment(copy[0], before[0], before[1]), 1e-6, "A new track 50 mm from it.");
+    }
+
     [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
     {

@@ -10,6 +10,10 @@ The module is drawn from its exits, end profiles and track. In the editor you di
 
 The line at the bottom of the pane tells what the chosen tool does.
 
+## Grid and coordinates
+
+**Snap grid** makes points snap to a grid of that spacing, down to half a millimetre, and shows it. **Measure from** chooses the corner of the module's outline, its bounding box, that positions are typed and shown from, counted into the module; the grid starts there too.
+
 ## Buttons
 
 - **Undo** and **Redo**, also with Ctrl+Z and Ctrl+Y.

@@ -267,8 +267,17 @@
   <data name="TrackToolHelp" xml:space="preserve"><value>Klicka spårets punkter; de fästs mot spårens ändar (ringarna), mot spårs punkter och linjer och mot ändprofilernas spårlägen. Börja eller sluta på ett annat spår för att grena av från det. Enter avslutar spåret, Backsteg tar bort den sista punkten, Escape överger det.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Spår</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Längd {0} mm</value></data>
-  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen i mm från modulens nedre vänstra hörn, eller dra dem i ritningen. Spår som är anslutna i en punkt följer med den.</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen i mm från hörnet som är valt i Mät från, eller dra dem i ritningen. Spår som är anslutna i en punkt följer med den. Vänster och höger är sett från punkt 1 mot den sista.</value></data>
   <data name="DeleteTrack" xml:space="preserve"><value>Ta bort spår</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Nedre vänstra hörnet</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Nedre högra hörnet</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Övre vänstra hörnet</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Övre högra hörnet</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallellt spår</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c-avstånd</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nya spårets centrumavstånd från det här. Det hålls längs varje linje, och i brytpunkterna också.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Kopiera till vänster</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Kopiera till höger</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>

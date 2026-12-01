@@ -10,6 +10,10 @@ Modulen tegnes ut fra endene, endeprofilene og sporene. I redigeringen deler du 
 
 Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 
+## Rutenett og koordinater
+
+**Festerutenett** får punkter til å festes til et rutenett med den avstanden, ned til en halv millimeter, og viser det. **Mål fra** velger hjørnet av modulens omriss, det omsluttende rektangelet, som plasseringer skrives og vises fra, regnet inn i modulen; rutenettet begynner også der.
+
 ## Knapper
 
 - **Angre** og **Gjør om**, også med Ctrl+Z og Ctrl+Y.
