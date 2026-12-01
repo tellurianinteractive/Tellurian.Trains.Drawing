@@ -7,6 +7,7 @@ Modulen tegnes ut fra endene, endeprofilene og sporene. I redigeringen deler du 
 - **Merk**: klikk på en seksjonsgrense eller et av punktene for å merke den, og dra for å flytte den. Skift holder flyttingen rett, Alt slår av festing. Endene av grensen blir på modulens kant.
 - **Seksjonsgrense**: klikk der modulen er delt; en rett grense legges til tvers over sporet der. Verktøyet kan ikke brukes når modulen ikke har en kontur.
 - **Spor**: klikk punktene i et spor, tegnet som en polylinje; se hjelpen for panelet *Spor*.
+- **Omriss**: tegn modulens omriss som en polygon, og sett endeplater på sidene; se hjelpen for panelet *Omriss*.
 
 Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 
@@ -28,7 +29,7 @@ Vri på musehjulet for å zoome inn eller ut ved pekeren, som blir stående; på
 
 Tastene virker overalt på siden, unntatt mens du skriver i et felt.
 
-- **1**–**3** velger et verktøy, i knappenes rekkefølge. **0** viser hele tegningen.
+- **1**–**4** velger et verktøy, i knappenes rekkefølge. **0** viser hele tegningen.
 - **Ctrl+Z** angrer og **Ctrl+Y** gjør om (⌘ på en Mac).
 - **Delete** eller **Backspace** sletter det merkede.
 - **Piltastene** flytter det merkede 1 mm, med **Shift** 10 mm.

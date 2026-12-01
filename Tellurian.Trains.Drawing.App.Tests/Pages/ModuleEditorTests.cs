@@ -204,6 +204,40 @@ public sealed class ModuleEditorTests
         Assert.AreEqual(50, Measure.PointToSegment(copy[0], before[0], before[1]), 1e-6, "A new track 50 mm from it.");
     }
 
+    // The outline drawn by hand: a corner put on the upper side and typed 50 mm higher, and an end plate put on the side,
+    // which gets an end profile in the Ends pane though the module, drawn by hand now, isn't redrawn.
+    [TestMethod]
+    public void OutlineGetsACornerAndAnEndPlateOnASide()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        var drawing = editor.Current!.Module.Drawing;
+        var side = Enumerable.Range(0, drawing.Sides.Count).MaxBy(i => Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, i).Average(p => p.Y));
+        var corners = Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, side);
+
+        page.Find("#tool-outline").Click();
+        Click(page, Point.Lerp(corners[0], corners[1], 0.3));
+        Assert.IsNotNull(page.Find(".outline-pane #add-outline-corner"), "The line is selected.");
+        page.Find("#add-end-plate").Click();
+        Assert.HasCount(3, editor.Current!.Module.Drawing.EndPlates, "An end plate in the middle of the side.");
+
+        var plateId = editor.Current!.Module.Drawing.EndPlates[^1].Id;
+        page.Find($"#end-profile-plate-{plateId}").Change(B96.Id.ToString());
+        Assert.AreEqual(B96.Id, editor.Current!.Module.Drawing.ExitsOn(plateId).Single().EndProfile.Id, "It gets an end profile without redrawing.");
+        Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn.");
+
+        Click(page, Point.Lerp(corners[0], corners[1], 0.1));
+        page.Find("#add-outline-corner").Click();
+        var y = page.Find("#outline-corner-y");
+        var shownY = double.Parse(y.GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
+        y.Change((shownY + 50).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Assert.IsTrue(Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(editor.Current!.Module.Drawing, side).Max(p => p.Y) > corners.Max(p => p.Y) + 49,
+            "The corner is 50 mm higher.");
+    }
+
+    private static EndProfile B96 => SampleCatalogue.Instance.FindEndProfile("FREMO-H0-B96", "H0")!;
+
     [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
     {

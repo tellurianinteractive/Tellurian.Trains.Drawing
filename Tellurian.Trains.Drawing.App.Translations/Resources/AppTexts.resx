@@ -278,6 +278,14 @@
   <data name="ParallelDistanceHelp" xml:space="preserve"><value>The centre distance of the new track from this one. It is kept along every line, and at the bends too.</value></data>
   <data name="ParallelLeft" xml:space="preserve"><value>Copy to the left</value></data>
   <data name="ParallelRight" xml:space="preserve"><value>Copy to the right</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Outline</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Click a line of the outline to select it, or a corner to drag it (Shift: straight, Alt: without snapping). Delete removes the selected corner.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Outline</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Delete corner</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Add corner</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Add end plate</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Middle from the line's start</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Where on the line the end plate's middle is, in mm from the line's start; its middle unless you give another.</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>
@@ -301,7 +309,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>ground line</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>outline</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>guide pin holes</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Click the corners of the end profile; click the first corner to close it. The new outline replaces the old one.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Select a line to put a corner or an end plate on it; drag a corner, or type its position, to shape the module. A section divider has to fit the new outline.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Click the points of the landscape surface from left to right; press Enter to finish. It replaces the old ground line.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Click where a screw hole goes; it snaps to edges, other holes and the grid.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Click where a track goes; its rail top is always at the rail-top line.</value></data>
@@ -492,7 +500,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>The module is drawn with end plates as wide as the width below. Give them end profiles in the module editor: click an end plate and choose its end profile in the Ends pane.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Enter the width of the end plates.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Flip curve</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>This module wasn't drawn from a template, or its tracks have been drawn by hand, so its end profiles and curve can't be changed here; undo brings that back. Its ends can still be flipped.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>This module is drawn by hand, or wasn't drawn from a template, so it isn't redrawn: changing an end profile leaves its tracks and outline as they are, and its curve can't be flipped. Undo brings that back.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>The tracks of an end profile are off the centre of the end plate, so the bends of the section dividers will move relative to the tracks. Check the dividers afterwards. Continue?</value></data>
   <data name="Track" xml:space="preserve"><value>Track</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Length</value></data>

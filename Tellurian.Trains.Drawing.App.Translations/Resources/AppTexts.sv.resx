@@ -278,6 +278,14 @@
   <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nya spårets centrumavstånd från det här. Det hålls längs varje linje, och i brytpunkterna också.</value></data>
   <data name="ParallelLeft" xml:space="preserve"><value>Kopiera till vänster</value></data>
   <data name="ParallelRight" xml:space="preserve"><value>Kopiera till höger</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Kontur</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Klicka på en linje i konturen för att markera den, eller på ett hörn för att dra det (Skift: rakt, Alt: utan fästning). Delete tar bort det markerade hörnet.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Kontur</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Ta bort hörn</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Lägg till hörn</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Lägg till ändplatta</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Mitten från linjens början</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Var på linjen ändplattans mitt är, i mm från linjens början; dess mitt om du inte anger något annat.</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>
@@ -301,7 +309,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>marklinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>kontur</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>hål för styrpinnar</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Klicka på ändprofilens hörn; klicka på första hörnet för att sluta konturen. Den nya konturen ersätter den gamla.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Markera en linje för att lägga ett hörn eller en ändplatta på den; dra ett hörn, eller skriv dess läge, för att forma modulen. En sektionsgräns måste passa den nya konturen.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicka på markytans punkter från vänster till höger; tryck Enter för att avsluta. Den ersätter den gamla marklinjen.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicka där ett skruvhål ska sitta; det fästs mot kanter, andra hål och rutnätet.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klicka där ett spår ska ligga; dess RÖK ligger alltid på RÖK-linjen.</value></data>
@@ -492,7 +500,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen ritas med ändplattor lika breda som bredden nedan. Ge dem ändprofiler i modulredigeraren: klicka på en ändplatta och välj dess ändprofil i panelen Ändar.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Ange ändplattornas bredd.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vänd kurvan</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Modulen ritades inte från en mall, eller så har dess spår ritats för hand, så dess ändprofiler och kurva kan inte ändras här; ångra ger tillbaka det. Dess ändar kan fortfarande vändas.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Modulen är ritad för hand, eller ritades inte från en mall, så den ritas inte om: ändras en ändprofil behåller den sina spår och sin kontur, och dess kurva kan inte vändas. Ångra ger tillbaka det.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Spåren i en ändprofil ligger inte mitt på ändplattan, så sektionsgränsernas brytpunkter flyttas i förhållande till spåren. Kontrollera gränserna efteråt. Fortsätta?</value></data>
   <data name="Track" xml:space="preserve"><value>Spår</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Längd</value></data>

@@ -17,6 +17,12 @@ public enum ModuleItemKind
 
     /// <summary>A point of a track's polyline: 0 its start, the last its end.</summary>
     TrackPoint,
+
+    /// <summary>A corner of a side of the outline, by the side's index and the corner's: 0 its start, the last its end.</summary>
+    SideCorner,
+
+    /// <summary>A line of a side of the outline, by the side's index and the line's.</summary>
+    SideLine,
 }
 
 /// <summary>
@@ -31,6 +37,11 @@ public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Poi
     public static ModuleItem OfPlate(int plateId) => new(ModuleItemKind.EndPlate, plateId);
     public static ModuleItem OfTrack(int trackElementId) => new(ModuleItemKind.Track, trackElementId);
     public static ModuleItem OfTrackPoint(int trackElementId, int point) => new(ModuleItemKind.TrackPoint, trackElementId, point);
+    public static ModuleItem OfSideCorner(int side, int corner) => new(ModuleItemKind.SideCorner, side, corner);
+    public static ModuleItem OfSideLine(int side, int line) => new(ModuleItemKind.SideLine, side, line);
+
+    /// <summary>Whether the item is a part of the outline: a side's corner or line.</summary>
+    public bool IsOutline => Kind is ModuleItemKind.SideCorner or ModuleItemKind.SideLine;
 
     /// <summary>The id of the end plate, for an <see cref="ModuleItemKind.EndPlate"/>; null for other items.</summary>
     public int? PlateId => Kind == ModuleItemKind.EndPlate ? Joint : null;
@@ -41,7 +52,9 @@ public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Poi
     /// <summary>Whether the item is a section divider or one of its points.</summary>
     public bool IsDivider => Kind is ModuleItemKind.Joint or ModuleItemKind.JointPoint;
 
-    public override string ToString() => Kind is ModuleItemKind.JointPoint or ModuleItemKind.TrackPoint ? $"{Kind}:{Joint}:{Point}" : $"{Kind}:{Joint}";
+    public override string ToString() => Kind is ModuleItemKind.JointPoint or ModuleItemKind.TrackPoint or ModuleItemKind.SideCorner or ModuleItemKind.SideLine
+        ? $"{Kind}:{Joint}:{Point}"
+        : $"{Kind}:{Joint}";
 
     /// <summary>Reads <see cref="ToString"/>'s text back, e.g. from a stored editor state.</summary>
     public static bool TryParse(string? text, out ModuleItem item)

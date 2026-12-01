@@ -17,8 +17,15 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
 {
     public const double IndexCellSize = 500;
 
+    /// <summary>
+    /// Whether the outline is being drawn (the outline tool): then only its movable corners and its lines are hit, and
+    /// nothing else.
+    /// </summary>
+    public bool IsDrawingOutline { get; set; }
+
     public bool TryHitTest(ModuleFileContent document, Point point, double tolerance, out ModuleItem id)
     {
+        if (IsDrawingOutline) return TryHitOutline(document.Module.Drawing, point, tolerance, out id);
         var joints = document.Module.Drawing.InternalJoints;
         for (var j = joints.Count - 1; j >= 0; j--)
         {
@@ -47,6 +54,12 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
     {
         if (id.PlateId is { } plateId)
             return document.Module.Drawing.EndPlate(plateId) is { } plate ? BoundingBox.FromPoints([plate.LeftCorner, plate.RightCorner]) : BoundingBox.Empty;
+        if (id.IsOutline)
+        {
+            var corners = ModuleOutline.Corners(document.Module.Drawing, id.Joint);
+            if (id.Kind == ModuleItemKind.SideCorner) return id.Point < corners.Count ? new(corners[id.Point], corners[id.Point]) : BoundingBox.Empty;
+            return id.Point + 1 < corners.Count ? BoundingBox.FromPoints([corners[id.Point], corners[id.Point + 1]]) : BoundingBox.Empty;
+        }
         if (id.TrackElementId is { } trackId)
         {
             if (document.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == trackId) is not { } element) return BoundingBox.Empty;
@@ -64,7 +77,8 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
     public SpatialIndex<ModuleItem> Index(ModuleFileContent document)
     {
         var index = new SpatialIndex<ModuleItem>(IndexCellSize);
-        foreach (var item in Items(document))
+        // With the outline tool only the outline's items, otherwise all the others, e.g. for selecting with a rubber band.
+        foreach (var item in Items(document).Where(i => i.IsOutline == IsDrawingOutline))
         {
             var bounds = BoundsOf(document, item);
             if (!bounds.IsEmpty) index.Set(item, bounds);
@@ -74,6 +88,13 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
 
     public IEnumerable<SnapTarget> SnapTargetsOf(ModuleFileContent document, ModuleItem id)
     {
+        if (id.Kind == ModuleItemKind.SideCorner)
+        {
+            var corners = ModuleOutline.Corners(document.Module.Drawing, id.Joint);
+            if (id.Point < corners.Count) yield return new PointTarget(corners[id.Point], id);
+            yield break;
+        }
+        if (id.IsOutline) yield break;
         if (id.TrackElementId is { } trackId)
         {
             if (document.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == trackId) is not { } element) yield break;
@@ -106,12 +127,16 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             if (document.FindEndProfile(exit.EndProfile.Id) is not { } profile) continue;
             foreach (var position in ModuleGeometry.TrackPositions(exit, profile)) yield return new PointTarget(position.Position, ExitSource);
         }
-        if (ModuleJoints.Outline(document) is not { } outline) yield break;
-        foreach (var segment in outline.Segments)
+        // The outline from its sides, so that a corner being dragged doesn't snap to itself or to the lines it moves.
+        for (var side = 0; side < drawing.Sides.Count; side++)
         {
-            yield return new PointTarget(segment.Start, OutlineSource);
-            if (segment is LineSegment line) yield return new EdgeTarget(line.Start, line.End, OutlineSource);
+            var corners = ModuleOutline.Corners(drawing, side);
+            var segments = drawing.Sides[side].Path.ToPath().Segments;
+            for (var c = 0; c < corners.Count; c++) yield return new PointTarget(corners[c], c > 0 && c < corners.Count - 1 ? ModuleItem.OfSideCorner(side, c) : OutlineSource);
+            for (var l = 0; l < segments.Count; l++)
+                if (segments[l] is LineSegment line) yield return new EdgeTarget(line.Start, line.End, ModuleItem.OfSideLine(side, l));
         }
+        foreach (var plate in drawing.EndPlates) yield return new EdgeTarget(plate.LeftCorner, plate.RightCorner, OutlineSource);
     }
 
     /// <summary>A point moves with itself and with its divider or track; a track's lines move with the track and its points.</summary>
@@ -120,6 +145,8 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         ModuleItem { IsDivider: true } item => dragged.Contains(item) || dragged.Contains(ModuleItem.OfJoint(item.Joint)),
         ModuleItem { Kind: ModuleItemKind.TrackPoint } item => dragged.Contains(item) || dragged.Contains(ModuleItem.OfTrack(item.Joint)),
         ModuleItem { Kind: ModuleItemKind.Track } item => dragged.Contains(item) || dragged.Any(d => d.Kind == ModuleItemKind.TrackPoint && d.Joint == item.Joint),
+        ModuleItem { Kind: ModuleItemKind.SideCorner } item => dragged.Contains(item),
+        ModuleItem { Kind: ModuleItemKind.SideLine } item => dragged.Any(d => d.Kind == ModuleItemKind.SideCorner && d.Joint == item.Joint && (d.Point == item.Point || d.Point == item.Point + 1)),
         _ => false,
     };
 
@@ -128,7 +155,8 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
     {
         var dividers = ModuleJoints.Move([.. ids.Where(i => i.IsDivider)], offset);
         var tracks = ModuleTrackPlan.Move([.. ids.Where(i => i.TrackElementId is not null)], offset);
-        return new EditCommand<ModuleFileContent>("Move", content => tracks.Apply(dividers.Apply(content)));
+        var outline = ModuleOutline.Move([.. ids.Where(i => i.IsOutline)], offset);
+        return new EditCommand<ModuleFileContent>("Move", content => outline.Apply(tracks.Apply(dividers.Apply(content))));
     }
 
     public static IEnumerable<ModuleItem> Items(ModuleFileContent document)
@@ -145,6 +173,32 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             yield return ModuleItem.OfTrack(track.Id);
             for (var p = 0; p < ModuleTrackPlan.Points(track).Count; p++) yield return ModuleItem.OfTrackPoint(track.Id, p);
         }
+        var drawing = document.Module.Drawing;
+        for (var side = 0; side < drawing.Sides.Count; side++)
+        {
+            var corners = ModuleOutline.Corners(drawing, side);
+            for (var c = 0; c < corners.Count; c++) yield return ModuleItem.OfSideCorner(side, c);
+            for (var l = 0; l + 1 < corners.Count; l++) yield return ModuleItem.OfSideLine(side, l);
+        }
+    }
+
+    /// <summary>The outline's movable corners on top, then its lines.</summary>
+    private static bool TryHitOutline(ModuleDrawing drawing, Point point, double tolerance, out ModuleItem id)
+    {
+        for (var side = 0; side < drawing.Sides.Count; side++)
+        {
+            var corners = ModuleOutline.Corners(drawing, side);
+            for (var c = 1; c < corners.Count - 1; c++)
+                if (ModuleOutline.IsMovable(drawing, side, c) && point.DistanceTo(corners[c]) <= tolerance) return Found(ModuleItem.OfSideCorner(side, c), out id);
+        }
+        for (var side = 0; side < drawing.Sides.Count; side++)
+        {
+            var segments = drawing.Sides[side].Path.ToPath().Segments;
+            for (var l = 0; l < segments.Count; l++)
+                if (Measure.PointToPolyline(point, new SegmentPath([segments[l]]).Tessellate()) <= tolerance) return Found(ModuleItem.OfSideLine(side, l), out id);
+        }
+        id = default;
+        return false;
     }
 
     /// <summary>The source of the outline's snap targets, which nothing drags.</summary>

@@ -77,6 +77,26 @@
                                   x="@SvgPath.Number(at.X - half)" y="@SvgPath.Number(at.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
                         }
                     }
+                    @if (_activeTool == ModuleTool.Outline)
+                    {
+                        var sides = Shown.Module.Drawing.Sides;
+                        for (var side = 0; side < sides.Count; side++)
+                        {
+                            var corners = ModuleOutline.Corners(Shown.Module.Drawing, side);
+                            if (SelectedSideLine is { } selectedLine && selectedLine.Joint == side && selectedLine.Point + 1 < corners.Count)
+                            {
+                                <line class="editor-selected-joint" x1="@SvgPath.Number(corners[selectedLine.Point].X)" y1="@SvgPath.Number(corners[selectedLine.Point].Y)"
+                                      x2="@SvgPath.Number(corners[selectedLine.Point + 1].X)" y2="@SvgPath.Number(corners[selectedLine.Point + 1].Y)" />
+                            }
+                            for (var c = 1; c < corners.Count - 1; c++)
+                            {
+                                if (!ModuleOutline.IsMovable(Shown.Module.Drawing, side, c)) continue;
+                                var at = corners[c];
+                                <rect class="@(_selection.Contains(ModuleItem.OfSideCorner(side, c)) ? "editor-handle selected" : "editor-handle")"
+                                      x="@SvgPath.Number(at.X - half)" y="@SvgPath.Number(at.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
+                            }
+                        }
+                    }
                     @if (_activeTool == ModuleTool.Track && _trackTool.Preview is { } trackPreview)
                     {
                         <path class="editor-preview" d="@SvgPath.From(trackPreview.ToPath())" />
@@ -93,7 +113,7 @@
                     {
                         <path class="editor-preview" d="@SvgPath.Polyline(preview.Points)" />
                     }
-                    @if (_activeTool == ModuleTool.Select && _select.Snapped is { } snap)
+                    @if (_activeTool is ModuleTool.Select or ModuleTool.Outline && _select.Snapped is { } snap)
                     {
                         <circle class="editor-snap" cx="@SvgPath.Number(snap.Point.X)" cy="@SvgPath.Number(snap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
                     }
@@ -167,7 +187,7 @@
                             var key = exit?.Label ?? $"plate-{plate.Id}";
                             <label class="@(isSelected ? "property-label selected" : "property-label")" for="@($"end-profile-{key}")">@(exit is null ? PlateText(plate) : T.Format("ExitEnd", exit.Label))</label>
                             <div class="@(isSelected ? "end-choice selected" : "end-choice")">
-                                <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile.Id.ToString() ?? string.Empty)" disabled="@(!canRedraw)" @onchange="e => ChangeEndProfileAsync(plate, exit, e)">
+                                <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile.Id.ToString() ?? string.Empty)" disabled="@(Catalogue is null)" @onchange="e => ChangeEndProfileAsync(plate, exit, e)">
                                     @if (exit is null)
                                     {
                                         <option value="">@T["NoEndProfileYet"]</option>
@@ -195,14 +215,14 @@
                             {
                                 var label = exit.Label;
                                 <NumberField Id="@($"from-upper-edge-{key}")" Label="@T["ProfileFromUpperEdge"]" Help="@T.Help("ProfileFromUpperEdge")" Value="fromUpper" Decimals="1" InvalidText="@T["InvalidNumber"]"
-                                             ReadOnly="@(!canRedraw)" ValueChanged="v => MoveEndProfile(label, v)" />
+                                             ValueChanged="v => MoveEndProfile(label, v)" />
                                 @if (profile is not null && ModuleGeometry.TracksBeyondPlate(current.Module.Drawing, exit, profile).Count > 0)
                                 {
                                     <p class="error grid-row" id="@($"track-beyond-{key}")" role="alert">@T["TrackBeyondPlate"]</p>
                                 }
                             }
                         }
-                        @if (plateId is { } drawnId && plate.Exits.Count > 0 && canRedraw)
+                        @if (plateId is { } drawnId && plate.Exits.Count > 0 && Catalogue is not null)
                         {
                             <div class="grid-row">
                                 <button type="button" id="@($"add-end-profile-{drawnId}")" title="@T["AddEndProfileHelp"]" @onclick="() => AddEndProfile(plate)">@T["AddEndProfile"]</button>
@@ -310,6 +330,42 @@
                     <p class="pane-help">@T["SectionsHelp"]</p>
                 }
             </section>
+            @if (_activeTool == ModuleTool.Outline)
+            {
+                var outlineDrawing = _document.Current.Module.Drawing;
+                <section class="pane outline-pane" aria-label="@T["OutlinePane"]">
+                    <h2>@T["OutlinePane"] <HelpButton For="ModuleOutline" Title="@T["OutlinePane"]" AlignEnd="true" /></h2>
+                    @if (SelectedSideCorner is { } corner)
+                    {
+                        var at = ModuleCoordinates.ToShown(_document.Current, ModuleOutline.Corners(outlineDrawing, corner.Joint)[corner.Point], _corner);
+                        <div class="property-grid">
+                            <NumberField Id="outline-corner-x" Label="X" Value="at.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => MoveOutlineCorner(corner, new(v, at.Y))" />
+                            <NumberField Id="outline-corner-y" Label="Y" Value="at.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => MoveOutlineCorner(corner, new(at.X, v))" />
+                        </div>
+                        <div class="pane-buttons">
+                            <button type="button" id="delete-outline-corner" @onclick="() => DeleteOutlineCorner(corner)">@T["DeleteOutlineCorner"]</button>
+                        </div>
+                    }
+                    else if (SelectedSideLine is { } line && ModuleOutline.IsStraight(outlineDrawing, line.Joint, line.Point))
+                    {
+                        var corners = ModuleOutline.Corners(outlineDrawing, line.Joint);
+                        var length = corners[line.Point].DistanceTo(corners[line.Point + 1]);
+                        <p class="detail" id="outline-line-length">@T.Format("TrackPartLength", Mm(length))</p>
+                        <div class="pane-buttons">
+                            <button type="button" id="add-outline-corner" @onclick="() => AddOutlineCorner(line)">@T["AddOutlineCorner"]</button>
+                        </div>
+                        <h3>@T["AddEndPlate"]</h3>
+                        <div class="property-grid">
+                            <NumberField Id="end-plate-along" Label="@T["EndPlateAlong"]" Help="@T.Help("EndPlateAlong")" Value="_plateAlong ?? length / 2" Min="0" InvalidText="@T["InvalidNumber"]" ValueChanged="v => _plateAlong = v" />
+                            <NumberField Id="end-plate-width" Label="@T["Width"]" Value="_plateWidth" Min="1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => _plateWidth = v" />
+                        </div>
+                        <div class="pane-buttons">
+                            <button type="button" id="add-end-plate" @onclick="() => AddEndPlate(line, length)">@T["AddEndPlate"]</button>
+                        </div>
+                    }
+                    <p class="pane-help">@T["OutlineHelp"]</p>
+                </section>
+            }
             @if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
@@ -430,6 +486,44 @@
     /// <summary>The joint of the selection, if it is one joint or points of one joint.</summary>
     private int? SelectedJoint => _selection.Items.Where(i => i.IsDivider).Select(i => i.Joint).Distinct().ToList() is [var only] ? only : null;
 
+    /// <summary>The selected corner of the outline, if one is and it can be moved.</summary>
+    private ModuleItem? SelectedSideCorner =>
+        _selection.Items.Where(i => i.Kind == ModuleItemKind.SideCorner).Select(i => (ModuleItem?)i).FirstOrDefault() is { } corner
+            && ModuleOutline.IsMovable(_document!.Current.Module.Drawing, corner.Joint, corner.Point) ? corner : null;
+
+    /// <summary>The selected line of the outline, if one is.</summary>
+    private ModuleItem? SelectedSideLine => _selection.Items.Where(i => i.Kind == ModuleItemKind.SideLine).Select(i => (ModuleItem?)i).FirstOrDefault();
+
+    /// <summary>Where along the selected line a new end plate's middle is, mm; its middle until the user says.</summary>
+    private double? _plateAlong;
+
+    /// <summary>The width of a new end plate, mm.</summary>
+    private double _plateWidth = 500;
+
+    private void MoveOutlineCorner(ModuleItem corner, Point shown) =>
+        Apply(ModuleOutline.MoveCorner(corner.Joint, corner.Point, ModuleCoordinates.FromShown(_document!.Current, shown, _corner)));
+
+    private void DeleteOutlineCorner(ModuleItem corner)
+    {
+        _selection.Clear();
+        Apply(ModuleOutline.Delete([corner]));
+    }
+
+    /// <summary>Puts a corner in the middle of the line and selects it, to be moved.</summary>
+    private void AddOutlineCorner(ModuleItem line)
+    {
+        Apply(ModuleOutline.InsertCorner(line.Joint, line.Point));
+        _selection.Select(ModuleItem.OfSideCorner(line.Joint, line.Point + 1));
+    }
+
+    /// <summary>Puts an end plate on the line; it gets its end profile in the Ends pane.</summary>
+    private void AddEndPlate(ModuleItem line, double length)
+    {
+        _selection.Clear();
+        Apply(ModuleOutline.AddEndPlate(line.Joint, line.Point, _plateAlong ?? length / 2, _plateWidth));
+        _plateAlong = null;
+    }
+
     /// <summary>The track of the selection, if it is one track or points of one track.</summary>
     private TrackElement? SelectedTrack =>
         _selection.Items.Where(i => i.TrackElementId is not null).Select(i => i.Joint).Distinct().ToList() is [var only]
@@ -526,6 +620,7 @@
     {
         ModuleTool.Joint => T["ModuleJointHelp"],
         ModuleTool.Track => T["TrackToolHelp"],
+        ModuleTool.Outline => T["OutlineToolHelp"],
         _ => T["ModuleSelectHelp"],
     };
 
@@ -597,6 +692,10 @@
     {
         _select.Cancel();
         _trackTool.Cancel();
+        // The outline's items and the others aren't selected together.
+        if ((tool == ModuleTool.Outline) != _scene.IsDrawingOutline) _selection.Clear();
+        _scene.IsDrawingOutline = tool == ModuleTool.Outline;
+        _plateAlong = null;
         _jointPreview = null;
         _activeTool = tool;
     }
@@ -633,7 +732,7 @@
 
     private void OnUp(CanvasPointerEventArgs e)
     {
-        if (_activeTool == ModuleTool.Select) _select.PointerUp(e.ToToolPointer(SnapTolerance));
+        if (_activeTool is ModuleTool.Select or ModuleTool.Outline) _select.PointerUp(e.ToToolPointer(SnapTolerance));
         else if (_activeTool == ModuleTool.Track) _trackTool.PointerUp(e.ToToolPointer(SnapTolerance));
     }
 
@@ -658,17 +757,17 @@
                 if (_activeTool == ModuleTool.Track) _trackTool.KeyDown(shortcut.Key);
                 break;
             case EditorAction.Cancel:
-                if (_activeTool == ModuleTool.Select && _select.KeyDown(shortcut.Key)) break;
+                if (_activeTool is ModuleTool.Select or ModuleTool.Outline && _select.KeyDown(shortcut.Key)) break;
                 if (_activeTool == ModuleTool.Track && _trackTool.KeyDown(shortcut.Key)) break;
                 if (_activeTool != ModuleTool.Select) Choose(ModuleTool.Select);
                 else _selection.Clear();
                 break;
             case EditorAction.Delete:
                 if (_activeTool == ModuleTool.Track && _trackTool.KeyDown(shortcut.Key)) break;
-                if (_activeTool == ModuleTool.Select) DeleteSelection();
+                if (_activeTool is ModuleTool.Select or ModuleTool.Outline) DeleteSelection();
                 break;
             case EditorAction.Nudge:
-                if (_activeTool == ModuleTool.Select && !_selection.IsEmpty && _select.DragOffset is null) Apply(WithTracksMeasured(_scene.Move([.. _selection.Items], shortcut.Nudge)));
+                if (_activeTool is ModuleTool.Select or ModuleTool.Outline && !_selection.IsEmpty && _select.DragOffset is null) Apply(WithTracksMeasured(_scene.Move([.. _selection.Items], shortcut.Nudge)));
                 break;
         }
     }
@@ -698,7 +797,8 @@
         _selection.Clear();
         var dividers = ModuleJoints.Delete([.. items.Where(i => i.IsDivider)]);
         var tracks = ModuleTrackPlan.Delete([.. items.Where(i => i.TrackElementId is not null)]);
-        Apply(WithTracksMeasured(new EditCommand<ModuleFileContent>("Delete", content => tracks.Apply(dividers.Apply(content)))));
+        var outline = ModuleOutline.Delete([.. items.Where(i => i.IsOutline)]);
+        Apply(WithTracksMeasured(new EditCommand<ModuleFileContent>("Delete", content => outline.Apply(tracks.Apply(dividers.Apply(content))))));
     }
 
     /// <summary>Adds a point after the selected point of the joint, or after its start, and selects it.</summary>
@@ -856,5 +956,6 @@
         Select,
         Joint,
         Track,
+        Outline,
     }
 }

@@ -278,6 +278,14 @@
   <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nye sporets senteravstand fra dette. Den holdes langs hver linje, også i knekkene.</value></data>
   <data name="ParallelLeft" xml:space="preserve"><value>Kopier til venstre</value></data>
   <data name="ParallelRight" xml:space="preserve"><value>Kopier til høyre</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Omriss</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Klikk på en linje i omrisset for å merke den, eller på et hjørne for å dra det (Skift: rett, Alt: uten festing). Delete sletter det merkede hjørnet.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Omriss</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Slett hjørne</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Legg til hjørne</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Legg til endeplate</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Midten fra linjens start</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Hvor på linjen endeplatens midte er, i mm fra linjens start; midten hvis du ikke angir noe annet.</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Speil skruehull</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gjør endeprofilen symmetrisk: midtlinjen legges midt på platen, og platens kant, spor og skruehull på venstre side speiles til høyre side.</value></data>
@@ -301,7 +309,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>terrenglinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>omriss</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>hull for styrepinner</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Klikk på endeprofilens hjørner; klikk på det første hjørnet for å lukke omrisset. Det nye omrisset erstatter det gamle.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Merk en linje for å sette et hjørne eller en endeplate på den; dra et hjørne, eller skriv inn plasseringen, for å forme modulen. En seksjonsgrense må passe til det nye omrisset.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klikk på terrengets punkter fra venstre mot høyre; trykk Enter for å avslutte. Den erstatter den gamle terrenglinjen.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klikk der et skruehull skal sitte; det festes til kanter, andre hull og rutenettet.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klikk der et spor skal ligge; skinnetoppen ligger alltid på referanselinjen.</value></data>
@@ -492,7 +500,7 @@
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen tegnes med endeplater like brede som bredden nedenfor. Gi dem endeprofiler i moduleditoren: klikk på en endeplate og velg endeprofilen i panelet Ender.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Angi endeplatenes bredde.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Snu kurven</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Denne modulen ble ikke tegnet fra en mal, eller sporene er tegnet for hånd, så endeprofilene og kurven kan ikke endres her; angre gir det tilbake. Endene kan fortsatt snus.</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Denne modulen er tegnet for hånd, eller ble ikke tegnet fra en mal, så den tegnes ikke på nytt: endres en endeprofil, beholder den sporene og omrisset, og kurven kan ikke snus. Angre gir det tilbake.</value></data>
   <data name="BendsWillChange" xml:space="preserve"><value>Sporene i en endeprofil ligger ikke midt på endeplaten, så knekkene i seksjonsgrensene flyttes i forhold til sporene. Kontroller grensene etterpå. Fortsette?</value></data>
   <data name="Track" xml:space="preserve"><value>Spor</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Lengde</value></data>

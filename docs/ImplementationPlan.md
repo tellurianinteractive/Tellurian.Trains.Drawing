@@ -265,7 +265,7 @@ that the user chooses, lower left by default, to fractions of a millimetre, on a
 2. Grid spacing and the coordinate origin (a corner of the outline's bounding box, lower left by default) in the editor; shown in
    the points tables and the status line.
 
-**Slice 5 – Free outline and end plates on any side (MD-22, MD-5)**
+**Slice 5 – Free outline and end plates on any side (MD-22, MD-5)** ✅ 2026-12-01 (`ModuleOutline`, the *Outline* tool and pane; the *Ends* pane edits exits directly when a module can't be redrawn)
 1. Editing the outline's corners as a polygon, dragged or typed, as a locality's walls; inserting and deleting corners. The sides
    become hand drawn (*Custom*), and the module is no longer redrawn from its template.
 2. End plates on any straight side: choosing the side, the plate's position and width along it; exits and end profiles as on any

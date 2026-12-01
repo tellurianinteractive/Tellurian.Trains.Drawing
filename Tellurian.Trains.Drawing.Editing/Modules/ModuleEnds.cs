@@ -5,8 +5,9 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>
 /// The commands that change a module's ends and shape (<see cref="ModuleRedraw"/>): another end profile at an exit,
-/// an end plate turned the other side out, or the curve turning the other way. A change that can't be made leaves
-/// the module as it was.
+/// an end plate turned the other side out, or the curve turning the other way. A module drawn from a template is redrawn;
+/// one drawn by hand, or with tracks or outline drawn by hand, gets its exits changed as they are, its tracks and outline
+/// staying as drawn. A change that can't be made leaves the module as it was.
 /// </summary>
 public static class ModuleEnds
 {
@@ -18,7 +19,10 @@ public static class ModuleEnds
         new EditCommand<ModuleFileContent>("Change end profile", content =>
         {
             var before = content.Module.Drawing.Exit(exitLabel) is { } exit ? FromUpperEdge(content.Module.Drawing, exit, Profile(content, catalogue, exit.EndProfile.Id)) : null;
-            if (ModuleRedraw.WithEndProfile(content, exitLabel, profile, catalogue) is not { } changed) return content;
+            var changed = ModuleRedraw.CanRedraw(content)
+                ? ModuleRedraw.WithEndProfile(content, exitLabel, profile, catalogue)
+                : Direct(content, catalogue, drawing => WithExit(drawing, exitLabel, e => e.EndProfile = new(profile.Id, profile.Designation)));
+            if (changed is null) return content;
             return before is { } distance ? MovedTo(changed, exitLabel, distance, catalogue) ?? changed : changed;
         });
 
@@ -33,7 +37,11 @@ public static class ModuleEnds
             var drawing = content.Module.Drawing;
             var first = drawing.ExitsOn(plateId).FirstOrDefault();
             var before = first is null ? 0 : FromUpperEdge(drawing, first, Profile(content, catalogue, first.EndProfile.Id)) ?? 0;
-            if (ModuleRedraw.WithPlateEndProfile(content, plateId, profile, catalogue) is not { } changed) return content;
+            var changed = ModuleRedraw.CanRedraw(content) ? ModuleRedraw.WithPlateEndProfile(content, plateId, profile, catalogue)
+                : profile is null ? (first is null ? null : Direct(content, catalogue, d => d.With(edited => edited.Exits = [.. d.Exits.Where(e => e.Label != first.Label)])))
+                : first is not null ? Direct(content, catalogue, d => WithExit(d, first.Label, e => e.EndProfile = new(profile.Id, profile.Designation)))
+                : Direct(content, catalogue, d => WithNewExit(d, plateId, profile, FreeLabel(d)));
+            if (changed is null) return content;
             if (profile is null || changed.Module.Drawing.ExitsOn(plateId).FirstOrDefault() is not { } placed) return changed;
             return MovedTo(changed, placed.Label, before, catalogue) ?? changed;
         });
@@ -63,9 +71,10 @@ public static class ModuleEnds
                 .Max();
             var label = FreeLabel(drawing);
             // Its orientation, and so where its edges are, is the drawing's to give: placed first, then moved to its place.
-            return ModuleRedraw.WithAddedEndProfile(content, plateId, profile, 0, label, catalogue) is { } added
-                ? MovedTo(added, label, below, catalogue) ?? added
-                : content;
+            var added = ModuleRedraw.CanRedraw(content)
+                ? ModuleRedraw.WithAddedEndProfile(content, plateId, profile, 0, label, catalogue)
+                : onPlate.Count == 0 ? null : Direct(content, catalogue, d => WithNewExit(d, plateId, profile, label));
+            return added is null ? content : MovedTo(added, label, below, catalogue) ?? added;
         });
 
     /// <summary>
@@ -73,7 +82,11 @@ public static class ModuleEnds
     /// profiles they stay; the only end profile of a plate leaves the plate without one.
     /// </summary>
     public static IEditCommand<ModuleFileContent> RemoveEndProfile(string exitLabel, Catalogue catalogue) =>
-        new EditCommand<ModuleFileContent>("Remove end profile", content => ModuleRedraw.WithoutExit(content, exitLabel, catalogue) ?? content);
+        new EditCommand<ModuleFileContent>("Remove end profile", content =>
+            (ModuleRedraw.CanRedraw(content)
+                ? ModuleRedraw.WithoutExit(content, exitLabel, catalogue)
+                : Direct(content, catalogue, d => d.Exit(exitLabel) is null ? null : d.With(edited => edited.Exits = [.. d.Exits.Where(e => e.Label != exitLabel)])))
+            ?? content);
 
     /// <summary>
     /// How far the upper edge of <paramref name="exit"/>'s end profile is from the module's upper edge, along its drawn end
@@ -142,7 +155,56 @@ public static class ModuleEnds
     {
         var drawing = content.Module.Drawing;
         if (drawing.Exit(exitLabel) is not { } exit || PlateOffset(drawing, exit, Profile(content, catalogue, exit.EndProfile.Id), fromUpperEdge) is not { } offset) return null;
-        return ModuleRedraw.WithExitOffset(content, exitLabel, offset, catalogue);
+        if (ModuleRedraw.CanRedraw(content)) return ModuleRedraw.WithExitOffset(content, exitLabel, offset, catalogue);
+        return Direct(content, catalogue, d => d.EndPlate(exit.PlateId!.Value) is { } plate
+            ? WithExit(d, exitLabel, e => { e.PlateOffset = offset; e.Pose = plate.ExitPose(offset); })
+            : null);
+    }
+
+    /// <summary>
+    /// The content with the drawing changed as it is, without redrawing, for a module that can't be redrawn; its exits'
+    /// sides worked out again and its end profiles carried; null when <paramref name="change"/> gives nothing.
+    /// </summary>
+    private static ModuleFileContent? Direct(ModuleFileContent content, Catalogue catalogue, Func<ModuleDrawing, ModuleDrawing?> change)
+    {
+        if (change(content.Module.Drawing) is not { } drawing) return null;
+        var module = content.Module.With(m => m.Drawing = drawing.WithInferredExitDirections());
+        try
+        {
+            return ModuleFileContent.Create(module, id => Profile(content, catalogue, id));
+        }
+        catch (KeyNotFoundException)
+        {
+            return content with { Module = module };
+        }
+    }
+
+    /// <summary><paramref name="drawing"/> with exit <paramref name="label"/> changed; null without such an exit.</summary>
+    private static ModuleDrawing? WithExit(ModuleDrawing drawing, string label, Action<ModuleExit> change) =>
+        drawing.Exit(label) is null ? null : drawing.With(d => d.Exits = [.. d.Exits.Select(e => e.Label == label ? e.With(change) : e)]);
+
+    /// <summary>
+    /// <paramref name="drawing"/> with a new exit labelled <paramref name="label"/> on the end plate <paramref name="plateId"/>,
+    /// with <paramref name="profile"/> centred on the plate: on the side of the plate's other exits, or else the first side
+    /// no exit is on, left then right; it is placed where it should be afterwards.
+    /// </summary>
+    private static ModuleDrawing? WithNewExit(ModuleDrawing drawing, int plateId, EndProfile profile, string label)
+    {
+        if (drawing.EndPlate(plateId) is not { } plate) return null;
+        var direction = drawing.ExitsOn(plateId).FirstOrDefault()?.Direction
+            ?? (drawing.Exits.All(e => e.Direction != ExitSide.Left) ? ExitSide.Left
+            : drawing.Exits.All(e => e.Direction != ExitSide.Right) ? ExitSide.Right
+            : ExitSide.Undefined);
+        var exit = new ModuleExit
+        {
+            Label = label,
+            Direction = direction,
+            EndProfile = new(profile.Id, profile.Designation),
+            PlateId = plateId,
+            PlateOffset = 0,
+            Pose = plate.ExitPose(0),
+        };
+        return drawing.With(d => d.Exits = [.. d.Exits, exit]);
     }
 
     /// <summary>

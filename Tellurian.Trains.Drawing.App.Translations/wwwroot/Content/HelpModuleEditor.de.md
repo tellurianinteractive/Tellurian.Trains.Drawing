@@ -7,6 +7,7 @@ Das Modul wird aus seinen Enden, Endprofilen und Gleisen gezeichnet. Im Editor t
 - **Auswählen**: Klicke auf eine Segmentgrenze oder einen ihrer Punkte, um sie auszuwählen, und ziehe, um sie zu verschieben. Umschalt hält die Bewegung gerade, Alt schaltet das Fangen aus. Die Enden der Grenze bleiben am Modulrand.
 - **Segmentgrenze**: Klicke dort, wo das Modul geteilt ist; dort wird eine gerade Grenze quer über das Gleis hinzugefügt. Das Werkzeug ist nicht verfügbar, wenn das Modul keinen Umriss hat.
 - **Gleis**: Klicke die Punkte eines Gleises, als Polylinie gezeichnet; siehe die Hilfe zum Bereich *Gleis*.
+- **Umriss**: Zeichne den Umriss des Moduls als Polygon und setze Kopfstücke auf seine Seiten; siehe die Hilfe zum Bereich *Umriss*.
 
 Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 
@@ -28,7 +29,7 @@ Drehe am Mausrad, um am Mauszeiger hinein- oder herauszuzoomen; der Punkt unter 
 
 Die Tasten wirken überall auf der Seite, außer während du in einem Feld schreibst.
 
-- **1**–**3** wählen ein Werkzeug, in der Reihenfolge der Schaltflächen. **0** zeigt die ganze Zeichnung.
+- **1**–**4** wählen ein Werkzeug, in der Reihenfolge der Schaltflächen. **0** zeigt die ganze Zeichnung.
 - **Strg+Z** macht rückgängig und **Strg+Y** stellt wieder her (⌘ auf einem Mac).
 - **Entf** oder die **Rücktaste** löscht, was ausgewählt ist.
 - Die **Pfeiltasten** verschieben, was ausgewählt ist, um 1 mm, mit **Umschalt** um 10 mm.
