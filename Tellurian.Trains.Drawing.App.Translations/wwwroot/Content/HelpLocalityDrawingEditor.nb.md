@@ -24,7 +24,7 @@ Punkter festes til et rutenett med valgt størrelse, 0,1 m hvis du ikke velger n
 
 ## Å bevege seg i tegningen
 
-Rull for å zoome, dra med midtknappen eller med mellomrom holdt nede for å panorere, og klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
+Vri på musehjulet for å zoome inn eller ut ved pekeren, som blir stående; på en styreplate kniper eller ruller du. Hold Ctrl nede og dra for å flytte tegningen: pekeren blir en hånd. Et Ctrl-klikk uten å dra legger fortsatt til i merkingen. Å dra med midtknappen eller med mellomrom holdt nede flytter også tegningen, i likhet med rullefeltene langs kantene. Klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
 
 ## Tastatur
 
@@ -36,3 +36,5 @@ Tastene virker overalt på siden, unntatt mens du skriver i et felt.
 - **Piltastene** flytter det merkede 1 mm, med **Shift** 10 mm.
 - **Escape** stopper det du holder på med: først en draging eller en figur du tegner, så verktøyet (tilbake til Merk), så merkingen.
 - **Ctrl**+klikk legger til i merkingen.
+
+Pilen i øvre høyre hjørne av hvert panel folder det sammen til overskriften, så du kan konsentrere deg om det du gjør, og folder det ut igjen. Sammenfoldede paneler forblir det, også i de andre redigeringsverktøyene.

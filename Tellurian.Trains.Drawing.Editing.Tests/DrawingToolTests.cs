@@ -85,6 +85,30 @@ public sealed class DrawingToolTests
         Assert.HasCount(1, document.Current.Paths);
     }
 
+    // A double-click: its second click lands next to the point the first one added, which finishes an open path there,
+    // but not an outline, which must be closed.
+    [TestMethod]
+    public void ClickingTheLastPointAgainFinishesAnOpenPath()
+    {
+        var document = NewDocument();
+        var open = new PathTool<Sketch>(document, new SnapEngine(), AddPath) { AllowsClosed = false };
+        Click(open, At(0, 0));
+        Click(open, At(500, 0));
+        Click(open, At(800, 300));
+        Click(open, At(802, 301));
+        Assert.IsFalse(open.IsDrawing);
+        var path = document.Current.Paths.Single();
+        Assert.HasCount(2, path.Steps);
+        Assert.AreEqual(new Point(800, 300), path.ToPath().End);
+
+        var outline = new PathTool<Sketch>(document, new SnapEngine(), AddPath) { RequiresClosed = true };
+        Click(outline, At(0, 0));
+        Click(outline, At(500, 0));
+        Click(outline, At(502, 1));
+        Assert.IsTrue(outline.IsDrawing);
+        Assert.HasCount(1, document.Current.Paths);
+    }
+
     [TestMethod]
     public void BackspaceRemovesTheLastStepAndEscapeAbandons()
     {

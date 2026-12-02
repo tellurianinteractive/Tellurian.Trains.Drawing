@@ -2,14 +2,25 @@
 @inject IJSRuntime JS
 
 @* The divider between an editor's drawing and its panes, placed between them in the editor layout. Dragging it, or the
-   arrow keys when it has focus, gives the panes more or less width; double-click goes back to the standard width. The
-   width is remembered in the browser. Without JS the divider does nothing and the panes keep the standard width. *@
-<div class="editor-splitter" role="separator" aria-orientation="vertical" aria-label="@Label" title="@Label" tabindex="0" @ref="_element"></div>
+   arrow keys when it has focus, gives the panes more or less width; double-click or Home goes back to the standard width.
+   The width is remembered in the browser. What a drag or key does is decided here (PaneWidth); the script only measures,
+   sets the width on the layout and stores it. Without script the panes keep the standard width. *@
+<div class="editor-splitter" role="separator" aria-orientation="vertical" aria-label="@Label" title="@Label" tabindex="0" @ref="_element"
+     @onpointerdown="BeginAsync" @onpointermove="MoveAsync" @onpointerup="EndAsync" @onpointercancel="EndAsync"
+     @onkeydown="KeyAsync" @ondblclick="ResetAsync"></div>
 
 @code {
+    /// <summary>Where the panes' width is kept in the browser, shared by all editors.</summary>
+    public const string StorageKey = "tellurian-drawing.editor-side-width";
+
     private ElementReference _element;
     private IJSObjectReference? _module;
-    private IJSObjectReference? _instance;
+
+    /// <summary>The drag going on: where the divider was grabbed, the panes' width then, and the layout's measures; null when none is.</summary>
+    private (double StartX, double StartWidth, double LayoutWidth, double SplitterWidth)? _drag;
+
+    /// <summary>The panes' width while dragging, px; stored when the drag ends.</summary>
+    private double? _width;
 
     /// <summary>What the divider is for, as read by screen readers and shown as a tooltip.</summary>
     [Parameter, EditorRequired] public required string Label { get; set; }
@@ -20,12 +31,86 @@
         try
         {
             _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Drawing.Components/Layout/EditorSplitter.razor.js");
-            if (_module is null) return;
-            _instance = await _module.InvokeAsync<IJSObjectReference>("attach", _element);
+            // As stored: in a window too narrow for it, the layout's CSS keeps the drawing its minimum width, and the panes
+            // get their width back when the window grows.
+            if (_module is not null && await _module.InvokeAsync<double?>("load", StorageKey) is { } stored and > 0)
+                await _module.InvokeVoidAsync("setWidth", _element, stored);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
         {
             // No JS (prerendering, tests without a JS runtime): the panes keep the standard width.
+            _module = null;
+        }
+    }
+
+    private async Task BeginAsync(PointerEventArgs e)
+    {
+        if (e.Button != 0 || await MeasureAsync() is not { } measures) return;
+        _drag = (e.ClientX, measures.Side, measures.Layout, measures.Splitter);
+        await CallAsync("beginDrag", _element, e.PointerId);
+    }
+
+    private async Task MoveAsync(PointerEventArgs e)
+    {
+        if (_drag is not { } drag) return;
+        _width = PaneWidth.Clamp(PaneWidth.Dragged(drag.StartWidth, drag.StartX, e.ClientX), drag.LayoutWidth, drag.SplitterWidth);
+        await CallAsync("setWidth", _element, _width);
+    }
+
+    private async Task EndAsync(PointerEventArgs e)
+    {
+        if (_drag is null) return;
+        _drag = null;
+        await CallAsync("endDrag", _element, e.PointerId);
+        if (_width is { } width) await CallAsync("save", StorageKey, width);
+    }
+
+    private async Task KeyAsync(KeyboardEventArgs e)
+    {
+        if (await MeasureAsync() is not { } measures) return;
+        var (handled, reset, width) = PaneWidth.ForKey(e.Key, measures.Side);
+        if (!handled) return;
+        if (reset)
+        {
+            await ResetAsync();
+            return;
+        }
+        var clamped = PaneWidth.Clamp(width, measures.Layout, measures.Splitter);
+        await CallAsync("setWidth", _element, clamped);
+        await CallAsync("save", StorageKey, clamped);
+    }
+
+    /// <summary>Back to the standard width, which is then no longer stored.</summary>
+    private async Task ResetAsync()
+    {
+        await CallAsync("setWidth", _element, null);
+        await CallAsync("save", StorageKey, null);
+    }
+
+    /// <summary>The widths of the editor layout, its panes and the divider, px; null without script.</summary>
+    private async Task<(double Layout, double Side, double Splitter)?> MeasureAsync()
+    {
+        if (_module is null) return null;
+        try
+        {
+            var widths = await _module.InvokeAsync<double[]>("measure", _element);
+            return widths is [var layout, var side, var splitter] ? (layout, side, splitter) : null;
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+            return null;
+        }
+    }
+
+    private async Task CallAsync(string identifier, params object?[] arguments)
+    {
+        if (_module is null) return;
+        try
+        {
+            await _module.InvokeVoidAsync(identifier, arguments);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
         }
     }
 
@@ -33,11 +118,6 @@
     {
         try
         {
-            if (_instance is not null)
-            {
-                await _instance.InvokeVoidAsync("detach");
-                await _instance.DisposeAsync();
-            }
             if (_module is not null) await _module.DisposeAsync();
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException)

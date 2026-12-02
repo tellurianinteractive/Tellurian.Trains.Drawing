@@ -97,6 +97,25 @@ public sealed class ModuleEndPlatesTests
     }
 
     [TestMethod]
+    public void NewOperationLocationIsDrawnWithOnlyTheStraightTracksFromTheEnds()
+    {
+        using var context = new AppTestContext();
+        var page = context.Render<NewModulePage>();
+
+        page.Find("#name").Change("Tellby");
+        page.Find("#operation-location").Change(true);
+        page.Find("form").Submit();
+        page.WaitForAssertion(() => Assert.HasCount(1, context.Workbench.Drafts));
+
+        var module = DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts.Values.Single().Json).Module;
+        Assert.HasCount(2, module.Drawing.Exits);
+        Assert.HasCount(2, module.Drawing.TrackElements, "A straight track from each end plate, for the single-track end profiles.");
+        Assert.IsTrue(module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < TestTolerance.Precision));
+        Assert.AreEqual("Tellby", module.OperationLocation?.Name);
+        Assert.IsEmpty(module.Tracks, "No station tracks are made of them.");
+    }
+
+    [TestMethod]
     public void EndProfileIsChosenForAPlateAndPlacedAlongIt()
     {
         using var context = new AppTestContext();
@@ -108,14 +127,41 @@ public sealed class ModuleEndPlatesTests
         Assert.AreEqual(B96.Id, exit.EndProfile.Id);
         Assert.AreEqual(PlateWidth, Drawing(page).EndPlate(1)!.Width, TestTolerance.Precision);
 
-        var offset = page.Find(".ends-pane .number-field-input");
-        Assert.AreEqual("300", offset.GetAttribute("value"), "Centred on the plate.");
-        offset.Input("250");
-        offset.Change("250");
+        var fromUpperEdge = page.Find("#from-upper-edge-A");
+        Assert.AreEqual("0", fromUpperEdge.GetAttribute("value"), "A plate's first end profile is placed at the module's upper edge.");
+        fromUpperEdge.Input("12.5");
+        fromUpperEdge.Change("12.5");
 
-        Assert.AreEqual(-50, Drawing(page).ExitsOn(1).Single().PlateOffset, TestTolerance.Precision);
+        Assert.AreEqual(12.5, UpperEdge(page, "A"), TestTolerance.Precision);
         page.Find("#undo").Click();
-        Assert.AreEqual(0, Drawing(page).ExitsOn(1).Single().PlateOffset, TestTolerance.Precision, "Moving can be undone.");
+        Assert.AreEqual(0, UpperEdge(page, "A"), TestTolerance.Precision, "Moving can be undone.");
+    }
+
+    [TestMethod]
+    public void SecondEndProfileIsAddedBelowTheFirstOnItsPlate()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        page.Find("#end-profile-plate-1").Change(B96.Id.ToString());
+
+        page.Find("#add-end-profile-1").Click();
+
+        var onPlate = Drawing(page).ExitsOn(1);
+        Assert.HasCount(2, onPlate);
+        Assert.AreEqual("C", onPlate[1].Label, "B is the label of the other plate, which has no end profile yet.");
+        Assert.AreEqual(EndProfileAnalysis.PlateWidth(B96), UpperEdge(page, "C"), TestTolerance.Precision, "Right below the first.");
+        page.Find("#from-upper-edge-C").Change("300.5");
+        Assert.AreEqual(300.5, UpperEdge(page, "C"), TestTolerance.Precision);
+
+        page.Find("#end-profile-C").Change(string.Empty);
+        Assert.HasCount(1, Drawing(page).ExitsOn(1), "The added end profile can be taken away again.");
+    }
+
+    private static double UpperEdge(IRenderedComponent<DrawingPage> page, string label)
+    {
+        var drawing = Drawing(page);
+        var exit = drawing.Exit(label)!;
+        return Tellurian.Trains.Drawing.Editing.Modules.ModuleEnds.FromUpperEdge(drawing, exit, SampleCatalogue.Instance.FindEndProfile(exit.EndProfile.Id))!.Value;
     }
 
     [TestMethod]
@@ -138,10 +184,10 @@ public sealed class ModuleEndPlatesTests
         var page = OpenPlatesOnly(context);
         page.Find("#end-profile-plate-1").Change(B96.Id.ToString());
 
-        var offset = page.Find(".ends-pane .number-field-input");
-        offset.Input("0");
-        offset.Change("0");
+        var fromUpperEdge = page.Find("#from-upper-edge-A");
+        fromUpperEdge.Input("-300");
+        fromUpperEdge.Change("-300");
 
-        Assert.IsNotNull(page.Find("#track-beyond-plate-1"));
+        Assert.IsNotNull(page.Find("#track-beyond-A"));
     }
 }

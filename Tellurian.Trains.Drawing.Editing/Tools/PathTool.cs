@@ -7,8 +7,8 @@ namespace Tellurian.Trains.Drawing.Editing.Tools;
 /// <summary>
 /// Draws a path of lines and tangent arcs by clicking (Phase 4): end-plate outlines, ground lines, module
 /// outlines and locality walls. Points snap (MD-12); Shift keeps the direction to <see cref="AngleStep"/> steps.
-/// Clicking the start closes the path; Enter finishes an open one; Backspace removes the last step;
-/// Escape abandons it. The finished path becomes a command from <see cref="CreateCommand"/>.
+/// Clicking the start closes the path; Enter, or clicking the last point again (so a double-click), finishes an open one;
+/// Backspace removes the last step; Escape abandons it. The finished path becomes a command from <see cref="CreateCommand"/>.
 /// </summary>
 public sealed class PathTool<TDocument> : ITool where TDocument : class
 {
@@ -75,6 +75,11 @@ public sealed class PathTool<TDocument> : ITool where TDocument : class
         if (WouldClose)
         {
             Finish(close: true);
+            return;
+        }
+        if (_steps.Count > 0 && !RequiresClosed && (point.IsCloseTo(End, Tolerance.Length) || pointer.World.DistanceTo(End) <= pointer.Tolerance))
+        {
+            Finish(close: false);
             return;
         }
         if (point.IsCloseTo(End, Tolerance.Length)) return;

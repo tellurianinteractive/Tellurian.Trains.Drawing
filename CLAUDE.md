@@ -7,7 +7,7 @@ Guidance for Claude Code when working in this repository.
 Progressive web app for drawing model railway **end profiles**, **modules**, **locality drawings** and **layout drawings** (all 2D). Blazor WebAssembly **standalone**, **AOT compiled** in Release, .NET 11, hosted on **Azure Static Web Apps**. No server code; data lives in the browser (IndexedDB) and is shared as JSON files.
 
 Read these before changing behaviour:
-- `docs/Specification.md` – requirements with stable IDs (CA, EP, MD, HA, HP, VA, RP, EX, AP, NF). Terminology: *locality* (the room a layout is set up in, not "hall" or "venue"), *locality drawing* (not "hall"), *layout drawing* (not "hall plan"), and *connected group* for the modules of a layout drawing that are joined to each other.
+- `docs/Specification.md` – requirements with stable IDs (CA, EP, MD, HA, HP, VA, RP, EX, AP, NF). Terminology: *locality* (the room a layout is set up in, not "hall" or "venue"), *locality drawing* (not "hall"), *layout drawing* (not "hall plan"), and *connected group* for the modules of a layout drawing that are joined to each other. A *section divider* (not "section joint") is where a module is divided into sections, so that *joint* means only where modules meet in a layout drawing; the model and file format still call it an internal joint (`internalJoints`).
 - `docs/ImplementationPlan.md` – architecture, phases, traceability.
 
 The domain follows the sibling repository **Module Registry** (`../Modules Registry App`, entities `Module`, `ModuleExit`, `ModuleEndProfile`, `ModuleStandard`, `ModuleOwnership`).

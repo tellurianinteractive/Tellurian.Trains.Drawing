@@ -24,7 +24,7 @@
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == EndProfileTool.Select && !_selection.IsEmpty)" />
     <div class="editor-layout">
         <div class="editor-canvas">
-            <DrawingCanvas @ref="_canvas" @bind-Viewport="_view" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Designation"
+            <DrawingCanvas @ref="_canvas" Viewport="_view" ViewportChanged="OnViewChanged" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Designation"
                            OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <ChildContent>
                     <EndProfileContent Profile="Shown" TrackColor="@TrackColor" RailTopText="@T["RailTop"]" TextSize="_view.ToWorld(12)" Selected="_selection.Items"
@@ -61,13 +61,11 @@
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
             <div class="editor-panes">
-            <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
-                <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
+            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
                 @ArchiveContent
                 <p class="detail" id="autosave">@AutosaveText</p>
-            </section>
-            <section class="pane edit-pane" aria-label="@T["EditPane"]">
-                <h2>@T["EditPane"] <HelpButton For="EndProfileEditor" Title="@T["EditPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="edit-pane" Title="@T["EditPane"]" Help="EndProfileEditor">
                 <div class="pane-buttons" role="toolbar">
                     @foreach (var tool in Enum.GetValues<EndProfileTool>())
                     {
@@ -84,6 +82,8 @@
                     <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="Redo">@T["Redo"]</button>
                     <button type="button" id="delete" disabled="@_selection.IsEmpty" title="Delete" @onclick="DeleteSelection">@T["Delete"]</button>
                     <button type="button" id="mirror-holes" @onclick="MirrorHoles">@T["MirrorScrewHoles"]</button>
+                    <button type="button" id="symmetric-from-left" disabled="@(Plate is null)" title="@T["SymmetricFromLeftHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Left)">@T["SymmetricFromLeft"]</button>
+                    <button type="button" id="symmetric-from-right" disabled="@(Plate is null)" title="@T["SymmetricFromRightHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Right)">@T["SymmetricFromRight"]</button>
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
                 @if (_holeSources.Count > 0)
@@ -99,11 +99,10 @@
                     </div>
                 }
                 <p class="pane-help" aria-live="polite">@Status</p>
-            </section>
+            </EditorPane>
             @if (Plate is { } plate)
             {
-                <section class="pane plate-pane" aria-label="@T["PlatePane"]">
-                    <h2>@T["PlatePane"] <HelpButton For="EndProfileOutline" Title="@T["PlatePane"]" AlignEnd="true" /></h2>
+                <EditorPane Class="plate-pane" Title="@T["PlatePane"]" Help="EndProfileOutline">
                     <label class="stacked">
                         <span>@T["MeasureFrom"]</span>
                         <select id="measure-origin" value="@_origin" @onchange="ChooseOriginAsync">
@@ -191,7 +190,7 @@
                         <button type="button" id="delete-point" disabled="@(!_selection.Items.Any(i => i.Kind == EndProfileItemKind.PlatePoint) || plate.UpperEdge.Count <= 2)" @onclick="DeleteSelection">@T["DeletePoint"]</button>
                     </div>
                     <p class="pane-help">@T["PlateHelp"]</p>
-                </section>
+                </EditorPane>
             }
             <PropertyPanel Title="@SelectionTitle" Class="pane">
                 <TitleContent><HelpButton For="EndProfileProperties" Title="@T["EndProfileProperties"]" AlignEnd="true" /></TitleContent>
@@ -203,13 +202,6 @@
                         <NumberField Label="@(_origin == MeasureOrigin.PlateLowerLeft ? T["OffsetFromLeft"] : T["Offset"])" Value="Frame.ToDisplayX(track.Offset)" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Offset = Frame.FromDisplayX(v); })))" />
                         <NumberField Label="@T["Gauge"]" Value="track.Gauges.FirstOrDefault()" Unit="mm" Min="1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Gauges = [v, .. track.Gauges.Skip(1)]; })))" />
                         <NumberField Label="@T["TrackHeight"]" Value="_document.Current.TrackHeightOf(track)" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(EndProfileCommands.SetTrackHeight(item.Index, Math.Abs(v - _document.Current.DefaultTrackHeight) < Tellurian.Trains.Models.Drawings.Geometry.Tolerance.Length ? null : v))" />
-                        <label class="property-label" for="track-rails">@T["TrackRails"]<FieldHelp Text="@T.Help("TrackRails")" /></label>
-                        <select id="track-rails" value="@track.Rails" @onchange="e => { if (Enum.TryParse<TrackRails>(e.Value as string, out var rails)) Apply(EndProfileCommands.SetTrack(item.Index, track.WithRails(rails))); }">
-                            @foreach (var rails in Enum.GetValues<TrackRails>())
-                            {
-                                <option value="@rails">@T[$"TrackRails_{rails}"]</option>
-                            }
-                        </select>
                         <TextField Label="@T["Label"]" Value="@track.Label" ValueChanged="v => Apply(EndProfileCommands.SetTrack(item.Index, track.With(edited => { edited.Label = v; })))" />
                         break;
                     case { Kind: EndProfileItemKind.ScrewHole } item when item.Index < _document.Current.ScrewHoles.Count:
@@ -245,8 +237,7 @@
                 </ChildContent>
             </PropertyPanel>
 
-            <section class="pane derived" aria-label="@T["Derived"]">
-                <h2>@T["Derived"] <HelpButton For="EndProfileDerived" Title="@T["Derived"]" AlignEnd="true" /></h2>
+            <EditorPane Class="derived" Title="@T["Derived"]" Help="EndProfileDerived" Problems="_problems.Count">
                 <dl class="properties">
                     <dt>@T["PlateSize"]</dt>
                     <dd id="plate-size">@(_derived.PlateBounds.IsEmpty ? "–" : $"{Mm(_derived.PlateWidth)} × {Mm(_derived.PlateHeight)} mm")</dd>
@@ -278,7 +269,7 @@
                         }
                     </ul>
                 }
-            </section>
+            </EditorPane>
             </div>
         </aside>
     </div>
@@ -298,6 +289,11 @@
             </g>
         </svg>
     </div>
+}
+else
+{
+    @* The drawing is being read, which takes a moment at start. *@
+    <LoadingRing Text="@T["LoadingWork"]" />
 }
 
 @code {
@@ -618,6 +614,13 @@
 
     private void MirrorHoles() => Apply(EndProfileCommands.MirrorScrewHoles(FitTolerances.Default.Joint));
 
+    /// <summary>Makes the end profile symmetric about the middle of its plate, from <paramref name="keep"/>; the selection is cleared, since tracks and holes change.</summary>
+    private void MakeSymmetric(ProfileSide keep)
+    {
+        _selection.Clear();
+        Apply(EndProfileCommands.MakeSymmetric(keep));
+    }
+
     /// <summary>The end profiles of the same standards with holes, to reapply holes from; the first is chosen.</summary>
     private IReadOnlyList<EndProfile> _holeSources = [];
     private Guid? _holesFrom;
@@ -690,5 +693,20 @@
         UpperEdge,
         Track,
         ScrewHole,
+    }
+
+    /// <summary>The view panned or zoomed: remembered for the drawing, so that it opens the same way again.</summary>
+    private async Task OnViewChanged(Viewport view)
+    {
+        _view = view;
+        if (_session is null) return;
+        try
+        {
+            await _session.StoreStateAsync();
+        }
+        catch (StorageException)
+        {
+            // The view is stored again when the editor closes.
+        }
     }
 }

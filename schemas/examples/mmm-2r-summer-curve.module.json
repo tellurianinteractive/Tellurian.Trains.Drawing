@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
     "module": {
-      "id": "787b86e2-6359-4474-af91-4c7b5f63dd1c",
+      "id": "9384da7e-24b3-46e7-b20f-35773c6934d7",
       "name": "Summer curve",
       "hasFremoDesignation": false,
       "standard": {
@@ -38,6 +38,9 @@
               "name": "MMM480"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 1,
             "pose": {
@@ -55,6 +58,9 @@
               "name": "MMM480"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 2,
             "pose": {

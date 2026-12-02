@@ -18,12 +18,13 @@ Raden längst ner i panelen berättar vad det valda verktyget gör.
 - **Ångra** och **Gör om**, även med Ctrl+Z och Ctrl+Y.
 - **Ta bort** tar bort det markerade, även med Delete-tangenten.
 - **Spegla skruvhål** kopierar skruvhålen till andra sidan av mittlinjen, så att de blir symmetriska. Hål som redan har en spegelbild dubbleras inte.
+- **Symmetrisk från vänster** och **Symmetrisk från höger** gör ändprofilen symmetrisk i ett steg, utan räkning: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på den valda sidan speglas till andra sidan och ersätter det som fanns där. Använd det för en ändprofil som är ritad vid sidan av mittlinjen eller är en millimeter eller två ojämn. Det går att ångra.
 - **Ersätt hål** tar bort alla skruv- och styrstiftshål och lägger till dem från ändprofilen som är vald i **Hål från**, en ändprofil i samma standard. Hål som inte ryms helt inom plattan utelämnas. Det går att ångra.
 - **Skriv ut** skriver ut ändprofilen på en liggande sida med måtten.
 
 ## Att röra sig i ritningen
 
-Rulla för att zooma, dra med mittenknappen eller med mellanslag nedtryckt för att panorera, och klicka på knappen i ritningens övre högra hörn för att se hela ritningen.
+Vrid på mushjulet för att zooma in eller ut vid pekaren, som stannar kvar; på en pekplatta nyper eller rullar du. Håll ned Ctrl och dra för att flytta ritningen: pekaren blir en hand. Ett Ctrl-klick utan att dra lägger fortfarande till i markeringen. Att dra med mittenknappen eller med mellanslag nedtryckt flyttar också ritningen, liksom rullningslisterna längs dess kanter. Klicka på knappen i ritningens övre högra hörn för att se hela ritningen.
 
 ## Tangentbord
 
@@ -35,3 +36,5 @@ Tangenterna fungerar var du än är på sidan, utom medan du skriver i ett fält
 - **Piltangenterna** flyttar det markerade 1 mm, med **Skift** 10 mm.
 - **Escape** avbryter det du håller på med: först en dragning eller en form du ritar, sedan verktyget (tillbaka till Markera), sedan markeringen.
 - **Ctrl**+klick lägger till i markeringen.
+
+Pilen i det övre högra hörnet av varje panel fäller ihop den till sin rubrik, så att du kan fokusera på det du gör, och fäller ut den igen. Ihopfällda paneler förblir det, även i de andra redigerarna.

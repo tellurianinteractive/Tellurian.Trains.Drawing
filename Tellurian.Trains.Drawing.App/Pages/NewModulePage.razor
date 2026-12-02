@@ -93,6 +93,9 @@ else
             <p class="note" id="end-plates-only">@T["EndPlatesOnlyHelp"]</p>
         }
 
+        <label class="inline"><input type="checkbox" id="operation-location" @bind="form.IsOperationLocation" /> @T["NewModuleOperationLocation"]</label>
+        <p class="note">@T["NewModuleOperationLocationHelp"]</p>
+
         @if (form.Kind != ModuleTemplateKind.Curve)
         {
             <label>
@@ -270,6 +273,7 @@ else
             EndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.EndProfileId) : null,
             SecondEndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.SecondEndProfileId) : null,
             IsEndProfileSwitcher = form.HasEndProfiles && form.IsEndewender,
+            IsOperationLocation = form.IsOperationLocation,
             Straight = form.Straight ?? 0,
             Radius = form.Radius ?? 0,
             Angle = form.Angle ?? 0,
@@ -330,6 +334,9 @@ else
         public Guid SecondEndProfileId { get; set; }
 
         public bool IsEndewender { get; set; }
+
+        /// <summary>The module is an operation location, e.g. a station: drawn without tracks, which are drawn by hand.</summary>
+        public bool IsOperationLocation { get; set; }
         public double? Straight { get; set; } = 1000;
         public double? Radius { get; set; } = FallbackRadius;
         public double? Angle { get; set; } = 30;

@@ -6,6 +6,7 @@
 @inject BrowserDialogs Dialogs
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
+@inject IWorkbench Workbench
 
 <PageTitle>@T["Catalogue"]</PageTitle>
 
@@ -288,6 +289,15 @@
     private IReadOnlyList<ImportProblem> registryProblems = [];
 
     protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    /// <summary>The workbench value with the tab last chosen, shown again when the catalogue is opened without one.</summary>
+    public const string TabKey = "CatalogueTab";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Section is not null) await Workbench.SetValueAsync(TabKey, Slug(Tab));
+        else if (TabOf(await Workbench.GetValueAsync(TabKey)) is var last && last != Tab) Navigation.NavigateTo(Url(last), replace: true);
+    }
 
     /// <summary>The tab shown: <c>standards</c> (the default), <c>endprofiles</c> or <c>localities</c>.</summary>
     [Parameter] public string? Section { get; set; }

@@ -247,17 +247,61 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Verwendung</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Verbindungsschraube</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Passstift</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Schienensystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Zweileiter</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Dreileiter</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Zwei- und Dreileiter</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Zwei- und Dreileiter ist ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können. Eine Zweileiteranlage nimmt es nur, wenn sie solche Module zulässt; eine Dreileiteranlage immer.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Stromsystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Wie dieses Ende verdrahtet ist: Zweileiter, Dreileiter oder beides. Es entscheidet nur, an welche Module es angeschlossen werden kann. Eine Zweileiteranlage nimmt ein für beides verdrahtetes Ende nur, wenn sie solche Module zulässt.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Optional (empfohlen)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Umriss des Endprofils</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endprofil</value></data>
   <data name="PaneDivider" xml:space="preserve"><value>Trenner zwischen Zeichnung und Bereichen: ziehen oder Pfeiltasten verwenden, um die Breite zu ändern; Doppelklick für die Standardbreite</value></data>
+  <data name="DrawThroughTracks" xml:space="preserve"><value>Durchgehende Gleise zeichnen</value></data>
+  <data name="DrawThroughTracksHelp" xml:space="preserve"><value>Die Gleise gerade zwischen den Endprofilen durchzeichnen. Nimm das Häkchen für einen Bahnhof weg, dessen Gleise du selbst zeichnest; es bleibt so, wenn sich die Endprofile ändern.</value></data>
+  <data name="NewModuleOperationLocation" xml:space="preserve"><value>Betriebsstelle (Bahnhof)</value></data>
+  <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Das Modul ist ein Bahnhof oder eine andere Betriebsstelle. Es werden keine Gleise gezeichnet, auch nicht zwischen den Endprofilen: Die Gleise eines Bahnhofs laufen selten gerade durch, darum zeichnest du sie selbst.</value></data>
+  <data name="EndTrackLength" xml:space="preserve"><value>Gerades Gleis ab den Enden</value></data>
+  <data name="EndTrackLengthHelp" xml:space="preserve"><value>Wie lang das gerade Gleis ist, das jedes Gleis eines Endprofils vom Kopfstück ins Modul bekommt, z. B. das am Kopfstück angelötete Stück. Sein inneres Ende, mit einem Ring markiert, ist dort, wo die Gleise des Bahnhofs angeschlossen werden. Änderst du es, verschiebt sich dieser Punkt, und dort angeschlossene Gleise folgen.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Gleis</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicke die Punkte des Gleises; sie rasten an den Enden von Gleisen (den Ringen), an Punkten und Linien von Gleisen und an den Gleislagen der Endprofile ein. Beginne oder ende auf einem anderen Gleis, um davon abzuzweigen. Doppelklick oder Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, Escape verwirft es.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Gleis</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Länge {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte in mm von der in Messen von gewählten Ecke ein oder ziehe sie in der Zeichnung. Gleise, die an einem Punkt angeschlossen sind, folgen ihm. Links und rechts gelten von Punkt 1 zum letzten gesehen.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Gleis löschen</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Linke untere Ecke</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Rechte untere Ecke</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Linke obere Ecke</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Rechte obere Ecke</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Paralleles Gleis</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>Gleisabstand</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Der Mittenabstand des neuen Gleises von diesem. Er wird entlang jeder Linie eingehalten, auch an den Knicken.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Nach links kopieren</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Nach rechts kopieren</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Umriss</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Klicke auf eine Linie des Umrisses, um sie auszuwählen, oder auf eine Ecke, um sie zu ziehen (Umschalt: gerade, Alt: ohne Fangen). Entf löscht die ausgewählte Ecke.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Umriss</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Ecke löschen</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Ecke hinzufügen</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Kopfstück hinzufügen</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Mitte ab Linienanfang</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Wo auf der Linie die Mitte des Kopfstücks liegt, in mm vom Anfang der Linie; ihre Mitte, wenn du nichts anderes angibst.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Gleisplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Gesamte Gleislänge {0} mm</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Drei Gleise treffen sich, aber nicht als Weiche</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Vier oder mehr Gleise treffen sich</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Gleis endet am Kopfstück neben den Gleisen des Endprofils</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Gleis des Endprofils ohne angeschlossenes Gleis</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>An Ende {0} ist kein Gleis angeschlossen.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1}: kein Gleis angeschlossen.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>oberes Gleis</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>unteres Gleis</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>linkes Gleis</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>rechtes Gleis</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>mittleres Gleis</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>Gleis {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
+  <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisch von links</value></data>
+  <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der linken Seite werden auf die rechte Seite gespiegelt.</value></data>
+  <data name="SymmetricFromRight" xml:space="preserve"><value>Symmetrisch von rechts</value></data>
+  <data name="SymmetricFromRightHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der rechten Seite werden auf die linke Seite gespiegelt.</value></data>
   <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Löcher von</value></data>
   <data name="ReapplyScrewHoles" xml:space="preserve"><value>Löcher ersetzen</value></data>
   <data name="Offset" xml:space="preserve"><value>Abstand von der Mitte (mm)</value></data>
@@ -276,7 +320,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>Umriss</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>Passstiftlöcher</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Klicke die Ecken des Endprofils an; ein Klick auf die erste Ecke schließt den Umriss. Der neue Umriss ersetzt den alten.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Wähle eine Linie aus, um eine Ecke oder ein Kopfstück darauf zu setzen; ziehe eine Ecke oder gib ihre Lage ein, um das Modul zu formen. Eine Segmentgrenze muss zum neuen Umriss passen.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicke die Punkte der Geländeoberfläche von links nach rechts an; Eingabe beendet. Sie ersetzt die alte Geländelinie.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicke dorthin, wo ein Schraubenloch hinkommt; es rastet an Kanten, anderen Löchern und am Raster ein.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klicke dorthin, wo ein Gleis liegt; seine SOK liegt immer auf der SOK-Linie.</value></data>
@@ -426,30 +470,30 @@
   <data name="SettingsFileInvalid" xml:space="preserve"><value>{0} ist keine Einstellungsdatei des Modulzeichners.</value></data>
   <data name="SettingsFileName" xml:space="preserve"><value>Modulzeichner-Einstellungen</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Auswählen</value></data>
-  <data name="ModTool_Joint" xml:space="preserve"><value>Segmentstoß</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicke auf einen Segmentstoß oder einen seiner Punkte, um ihn auszuwählen; ziehe, um ihn zu verschieben (Umschalt: gerade, Alt: ohne Fangen). Die Enden bleiben am Modulrand. Entf löscht die Auswahl. Klicke auf ein Kopfstück, um ihm im Bereich Enden ein Endprofil zu geben.</value></data>
-  <data name="ModuleJointHelp" xml:space="preserve"><value>Klicke dort, wo das Modul geteilt ist: Dort wird ein gerader Stoß quer zum Gleis hinzugefügt. Escape führt zurück zu Auswählen.</value></data>
+  <data name="ModTool_Joint" xml:space="preserve"><value>Segmentgrenze</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicke auf eine Segmentgrenze oder einen ihrer Punkte, um sie auszuwählen; ziehe, um sie zu verschieben (Umschalt: gerade, Alt: ohne Fangen). Die Enden bleiben am Modulrand. Entf löscht die Auswahl. Klicke auf ein Kopfstück, um ihm im Bereich Enden ein Endprofil zu geben.</value></data>
+  <data name="ModuleJointHelp" xml:space="preserve"><value>Klicke dort, wo das Modul geteilt ist: Dort wird eine gerade Grenze quer zum Gleis hinzugefügt. Escape führt zurück zu Auswählen.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Segmente</value></data>
   <data name="Section" xml:space="preserve"><value>Segment</value></data>
   <data name="SectionLength" xml:space="preserve"><value>Länge entlang des Gleises</value></data>
-  <data name="JointBetween" xml:space="preserve"><value>Stoß zwischen Segment {0} und {1}</value></data>
+  <data name="JointBetween" xml:space="preserve"><value>Grenze zwischen Segment {0} und {1}</value></data>
   <data name="JointDistance" xml:space="preserve"><value>Abstand vom Anfang entlang des Gleises</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Punkt hinzufügen</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Punkt löschen</value></data>
-  <data name="JointPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte ein oder ziehe sie in der Zeichnung. Ein neuer Punkt kommt nach dem ausgewählten; verschiebe ihn, damit der Stoß abknickt. Die Enden bleiben am Modulrand.</value></data>
-  <data name="SectionsHelp" xml:space="preserve"><value>Ein Modul aus mehreren Segmenten wird durch Segmentstöße geteilt. Wähle Segmentstoß und klicke dort, wo das Modul geteilt ist, und wähle dann den Stoß aus, um seine genaue Lage einzugeben. Stöße zwischen Segmenten passen immer.</value></data>
+  <data name="JointPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte ein oder ziehe sie in der Zeichnung. Ein neuer Punkt kommt nach dem ausgewählten; verschiebe ihn, damit die Grenze abknickt. Die Enden bleiben am Modulrand.</value></data>
+  <data name="SectionsHelp" xml:space="preserve"><value>Ein Modul aus mehreren Segmenten wird durch Segmentgrenzen geteilt. Wähle Segmentgrenze und klicke dort, wo das Modul geteilt ist, und wähle dann die Grenze aus, um ihre genaue Lage einzugeben. Grenzen zwischen Segmenten passen immer.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Dieses Modul hat keinen Umriss, der in Segmente geteilt werden kann.</value></data>
   <data name="AboutThisPage" xml:space="preserve"><value>Über diese Seite</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Für diese Seite gibt es noch keine Hilfe.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Wie weit in den Raum hinein die Fläche vor der Tür frei bleiben muss.</value></data>
   <data name="RotationHelp" xml:space="preserve"><value>Wie weit die Säule gegen den Uhrzeigersinn gedreht ist, in Grad.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>Eine neue Länge verschiebt die Ecke, an der die Wand endet.</value></data>
-  <data name="JointDistanceHelp" xml:space="preserve"><value>Wo der Stoß das Gleis kreuzt, entlang des Gleises vom ersten Ende des Moduls gemessen.</value></data>
+  <data name="JointDistanceHelp" xml:space="preserve"><value>Wo die Grenze das Gleis kreuzt, entlang des Gleises vom ersten Ende des Moduls gemessen.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Anzahl Segmente</value></data>
-  <data name="SectionCountHelp" xml:space="preserve"><value>Teilt das Modul in so viele gleich lange Segmente entlang des Gleises. Die vorhandenen Stöße werden ersetzt.</value></data>
+  <data name="SectionCountHelp" xml:space="preserve"><value>Teilt das Modul in so viele gleich lange Segmente entlang des Gleises. Die vorhandenen Grenzen werden ersetzt.</value></data>
   <data name="EqualSections" xml:space="preserve"><value>Gleich lang machen</value></data>
   <data name="JointAngle" xml:space="preserve"><value>Winkel vom Anfang der Kurve</value></data>
-  <data name="JointAngleHelp" xml:space="preserve"><value>Wo der Stoß das Gleis kreuzt, als Winkel vom Anfang der Kurve. Der Stoß steht rechtwinklig zum Gleis, daher ist der Winkel am Gleis und an beiden Kanten gleich.</value></data>
+  <data name="JointAngleHelp" xml:space="preserve"><value>Wo die Grenze das Gleis kreuzt, als Winkel vom Anfang der Kurve. Die Grenze steht rechtwinklig zum Gleis, daher ist der Winkel am Gleis und an beiden Kanten gleich.</value></data>
   <data name="EndProfileShortNameHelp" xml:space="preserve"><value>Wird in Modulzeichnungen entlang des Modulendes geschrieben, z. B. B96. Ohne ihn wird die Bezeichnung verwendet.</value></data>
   <data name="EndsPane" xml:space="preserve"><value>Enden</value></data>
   <data name="ExitEnd" xml:space="preserve"><value>Ende {0}</value></data>
@@ -458,15 +502,17 @@
   <data name="NoEndProfileYet" xml:space="preserve"><value>Noch kein Endprofil</value></data>
   <data name="RemoveEndProfile" xml:space="preserve"><value>Kein Endprofil</value></data>
   <data name="EndPlateNumber" xml:space="preserve"><value>Kopfstück {0}</value></data>
-  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Mittellinie ab linker Ecke</value></data>
-  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Wo die Mittellinie des Endprofils auf dem Kopfstück liegt, gemessen von der linken Ecke des Kopfstücks, von außerhalb des Moduls gesehen. Der Teil des Endprofils außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module verbunden werden.</value></data>
+  <data name="ProfileFromUpperEdge" xml:space="preserve"><value>Ab oberer Kante</value></data>
+  <data name="ProfileFromUpperEdgeHelp" xml:space="preserve"><value>Wie weit die obere Kante des Endprofils von der oberen Kante des Moduls entfernt ist, gemessen entlang des Kopfstücks. Die obere Kante ist an beiden Enden dieselbe Seite des Moduls: die Oberkante, wenn das Modul mit seinem ersten Ende links gezeichnet wird. Der Teil des Endprofils außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module verbunden werden.</value></data>
+  <data name="AddEndProfile" xml:space="preserve"><value>Endprofil hinzufügen</value></data>
+  <data name="AddEndProfileHelp" xml:space="preserve"><value>Füge diesem Kopfstück ein weiteres Endprofil hinzu, unterhalb der vorhandenen. Es beginnt als Kopie des letzten; wähle sein Endprofil und platziere es.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Ein Gleis liegt außerhalb des Kopfstücks.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Noch keins: nur Kopfstücke</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Das Modul wird mit Kopfstücken so breit wie die Breite unten gezeichnet. Gib ihnen im Moduleditor Endprofile: Klicke auf ein Kopfstück und wähle sein Endprofil im Bereich Enden.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Gib die Breite der Kopfstücke ein.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Kurve spiegeln</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Dieses Modul wurde nicht aus einer Vorlage gezeichnet, daher können seine Endprofile und seine Kurve hier nicht geändert werden; seine Enden lassen sich trotzdem wenden.</value></data>
-  <data name="BendsWillChange" xml:space="preserve"><value>Die Gleise eines Endprofils liegen nicht in der Mitte des Kopfstücks, daher verschieben sich die Knicke der Segmentstöße gegenüber den Gleisen. Prüfe die Stöße danach. Fortfahren?</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Dieses Modul ist von Hand gezeichnet oder wurde nicht aus einer Vorlage gezeichnet, darum wird es nicht neu gezeichnet: Änderst du ein Endprofil, bleiben Gleise und Umriss, wie sie sind, und die Kurve lässt sich nicht spiegeln. Rückgängig bringt das zurück.</value></data>
+  <data name="BendsWillChange" xml:space="preserve"><value>Die Gleise eines Endprofils liegen nicht in der Mitte des Kopfstücks, daher verschieben sich die Knicke der Segmentgrenzen gegenüber den Gleisen. Prüfe die Grenzen danach. Fortfahren?</value></data>
   <data name="Track" xml:space="preserve"><value>Gleis</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Länge</value></data>
   <data name="TrackPlatform" xml:space="preserve"><value>Bahnsteig</value></data>
@@ -574,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Das Modulregister hat deinen API-Schlüssel nicht akzeptiert ({0}). Prüfe ihn in den Einstellungen: Kopiere ihn erneut aus deinen Benutzereinstellungen im Modulregister.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Trage zuerst deinen API-Schlüssel für das Modulregister in den Einstellungen ein.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Aus dem Modulregister importiert: {0} Normen, {1} Endprofile und {2} Räume.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>{0} einklappen</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>{0} ausklappen</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Hier muss etwas korrigiert werden: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Deine Arbeit wird geladen…</value></data>
 </root>

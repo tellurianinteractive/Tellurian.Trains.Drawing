@@ -45,6 +45,13 @@ public sealed record ModuleTemplate
     /// <summary>The module turns an asymmetric end profile over (<i>Endewender</i>).</summary>
     public bool IsEndProfileSwitcher { get; init; }
 
+    /// <summary>
+    /// The module is an operation location, e.g. a station: it is drawn without tracks, also when its end profiles are given
+    /// or changed later, since a station's tracks seldom run straight between its end profiles and are drawn by hand; and it
+    /// is made a station, called as the module, where passengers and cargo are exchanged (spec MD-24).
+    /// </summary>
+    public bool IsOperationLocation { get; init; }
+
     /// <summary>The length of a straight module, or of the straight part of a straight + curve module, mm.</summary>
     public double Straight { get; init; }
 
@@ -81,7 +88,7 @@ public sealed record ModuleTemplate
             Angle = hasCurve ? Angle : null,
             Width = Width,
             PlateWidth = EndProfile is null ? Width : null,
-            NumberOfThroughTracks = EndProfile is null || second is null ? null : Math.Max(EndProfile.Tracks.Count, second.Tracks.Count),
+            NumberOfThroughTracks = IsOperationLocation ? 0 : EndProfile is null || second is null ? null : Math.Max(EndProfile.Tracks.Count, second.Tracks.Count),
             Exits = [exit, exit with { Label = SecondExit, Direction = ExitSide.Right, EndProfile = second?.Designation ?? string.Empty, EndProfileId = second?.Id }],
             IsEndProfileSwitcher = IsEndProfileSwitcher,
             CurveDirection = CurveDirection,
@@ -90,5 +97,11 @@ public sealed record ModuleTemplate
     }
 
     /// <summary>Draws the module from this template with <paramref name="catalogue"/>.</summary>
-    public AutoDrawResult Create(Catalogue catalogue) => ModuleAutoDraw.Create(ToParameters(), catalogue);
+    public AutoDrawResult Create(Catalogue catalogue)
+    {
+        var result = ModuleAutoDraw.Create(ToParameters(), catalogue);
+        if (!IsOperationLocation || result.Module is not { } module) return result;
+        var station = new Tellurian.Trains.Models.Layouts.Station { Name = Name.Trim(), Signature = string.Empty, HasPassengerExchange = true, HasCargoExchange = true };
+        return result with { Module = module.With(m => m.OperationLocation = station) };
+    }
 }

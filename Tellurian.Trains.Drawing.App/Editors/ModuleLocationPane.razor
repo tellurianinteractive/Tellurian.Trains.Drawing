@@ -17,9 +17,9 @@
 @{
     var module = Content.Module;
     var location = module.OperationLocation;
+    var problems = location is null ? [] : OperationLocationRules.Validate(location).Select(p => T[$"LocationProblem_{p.Code}"]).Distinct().ToList();
 }
-<section class="pane location-pane" aria-label="@T["OperationLocation"]">
-    <h2>@T["OperationLocation"] <HelpButton For="ModuleLocation" Title="@T["OperationLocation"]" AlignEnd="true" /></h2>
+<EditorPane Class="location-pane" Title="@T["OperationLocation"]" Help="ModuleLocation" Problems="problems.Count">
     @if (location is null)
     {
         <p class="pane-help" id="no-location">@T["LocationNone"]</p>
@@ -77,7 +77,6 @@
                              InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(l => l.With(c => c.Centre = v / MillimetresPerMetre))" />
             </div>
         }
-        var problems = OperationLocationRules.Validate(location).Select(p => T[$"LocationProblem_{p.Code}"]).Distinct().ToList();
         @if (problems.Count > 0)
         {
             <ul class="error location-problems" role="alert">
@@ -92,7 +91,7 @@
         </div>
         <p class="pane-help">@T["LocationHelp"]</p>
     }
-</section>
+</EditorPane>
 
 @code {
     private const double MillimetresPerMetre = 1000;

@@ -20,6 +20,9 @@ public sealed class SnapEngine
     /// <summary>The grid spacing in millimetres; null or zero turns grid snapping off.</summary>
     public double? GridSpacing { get; set; }
 
+    /// <summary>Where the grid's lines start, e.g. the corner coordinates are measured from; the origin by default.</summary>
+    public Point GridOrigin { get; set; }
+
     /// <summary>
     /// True if a point with nothing else within reach always snaps to the nearest grid point, however far it is, e.g.
     /// to draw rectangles on a fine grid; false if only grid points within reach catch it.
@@ -62,7 +65,9 @@ public sealed class SnapEngine
 
         if (EnabledKinds.Contains(SnapKind.Grid) && GridSpacing is > 0 and var spacing)
         {
-            var grid = new Point(Math.Round(point.X / spacing) * spacing, Math.Round(point.Y / spacing) * spacing);
+            var grid = new Point(
+                GridOrigin.X + Math.Round((point.X - GridOrigin.X) / spacing) * spacing,
+                GridOrigin.Y + Math.Round((point.Y - GridOrigin.Y) / spacing) * spacing);
             if (SnapsAlwaysToGrid || grid.DistanceTo(point) <= tolerance) return new(grid, SnapKind.Grid);
         }
         return new(point, SnapKind.None);

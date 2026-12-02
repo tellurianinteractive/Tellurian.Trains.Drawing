@@ -75,6 +75,43 @@
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
+/* The work being read at start (LoadingRing): the boot loader's ring above, in the same place, with the blue arc spinning. */
+.app-loading {
+    position: fixed;
+    inset: 20vh 0 auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    pointer-events: none;
+}
+
+.app-loading-progress {
+    display: block;
+    width: 8rem;
+    height: 8rem;
+}
+
+    .app-loading-progress circle {
+        fill: none;
+        stroke: #e0e0e0;
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+    }
+
+        .app-loading-progress circle:last-child {
+            stroke: #1b6ec2;
+            stroke-dasharray: 25 100;
+            stroke-linecap: round;
+            animation: app-loading-spin 1s linear infinite;
+        }
+
+@keyframes app-loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 code {
     color: #c02d76;
 }
@@ -629,6 +666,11 @@ label.inline {
     }
 
 /* The end plate selected in the drawing, in the Ends pane. */
+/* A field's help tip is placed from its label's left edge (FieldHelp). */
+.property-label:has(.field-help) {
+    position: relative;
+}
+
 .ends-pane .property-label.selected {
     font-weight: bold;
 }
@@ -680,6 +722,45 @@ label.inline {
         font-size: 0.95rem;
         margin: 0 0 0.4rem;
     }
+
+    /* Collapsed to its heading (EditorPane), to focus on another task. */
+    .pane.collapsed > h2 {
+        margin-bottom: 0;
+    }
+
+/* Something in the pane needs fixing (EditorPane): just before the collapse button, also while collapsed. */
+.pane-problems {
+    display: inline-grid;
+    place-items: center;
+    margin-left: auto;
+    color: #d9a406;
+    font-size: 0.85rem;
+}
+
+    .pane-problems + .pane-toggle {
+        margin-left: 0.2rem;
+    }
+
+/* Collapses or expands its pane, in the upper right corner (EditorPane). */
+.pane-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--app-muted, #555555);
+    font-size: 0.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .pane-toggle:hover, .pane-toggle:focus-visible {
+        color: var(--app-accent, #1b6ec2);
+    }
+
 
     .pane p {
         margin: 0.3rem 0;
@@ -761,6 +842,14 @@ label.inline {
 }
 
 /* Handles on the points of section joints, and the selected joint, in the module editor. */
+/* Where the track plan has a problem (TrackPlanCheck). */
+.editor-problem {
+    fill: rgba(194, 75, 27, 0.15);
+    stroke: #c24b1b;
+    stroke-width: 2;
+    stroke-dasharray: 3 2;
+}
+
 .editor-handle {
     fill: #ffffff;
     stroke: #c24b1b;
@@ -1255,6 +1344,14 @@ button.danger, a.button.danger {
 
     .app-header .problems-panel li.warning a {
         border-left-color: #d9a406;
+    }
+
+    /* A warning of the drawing open in an editor, fixed there rather than on a page of its own, so not a link. */
+    .problems-panel li.drawing-warning {
+        padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+        border-left: 0.25rem solid #d9a406;
+        font-size: 0.9rem;
+        line-height: 1.35;
     }
 
 .problems-panel .close,

@@ -18,12 +18,13 @@ Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 - **Angre** og **Gjør om**, også med Ctrl+Z og Ctrl+Y.
 - **Slett** sletter det merkede, også med Delete-tasten.
 - **Speil skruehull** kopierer skruehullene til den andre siden av midtlinjen, slik at de blir symmetriske. Hull som allerede har et speilbilde, dobles ikke.
+- **Symmetrisk fra venstre** og **Symmetrisk fra høyre** gjør endeprofilen symmetrisk i ett steg, uten regning: midtlinjen legges midt på platen, og platens kant, spor og skruehull på den valgte siden speiles til den andre siden og erstatter det som var der. Bruk det for en endeprofil som er tegnet ved siden av midtlinjen eller er en millimeter eller to ujevn. Det kan angres.
 - **Erstatt hull** fjerner alle skrue- og styrepinnehull og legger til dem fra endeprofilen som er valgt i **Hull fra**, en endeprofil i samme standard. Hull som ikke får plass helt innenfor platen, utelates. Det kan angres.
 - **Skriv ut** skriver ut endeprofilen på en side i liggende format med målene.
 
 ## Å bevege seg i tegningen
 
-Rull for å zoome, dra med midtknappen eller med mellomrom holdt nede for å panorere, og klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
+Vri på musehjulet for å zoome inn eller ut ved pekeren, som blir stående; på en styreplate kniper eller ruller du. Hold Ctrl nede og dra for å flytte tegningen: pekeren blir en hånd. Et Ctrl-klikk uten å dra legger fortsatt til i merkingen. Å dra med midtknappen eller med mellomrom holdt nede flytter også tegningen, i likhet med rullefeltene langs kantene. Klikk på knappen øverst til høyre i tegningen for å se hele tegningen.
 
 ## Tastatur
 
@@ -35,3 +36,5 @@ Tastene virker overalt på siden, unntatt mens du skriver i et felt.
 - **Piltastene** flytter det merkede 1 mm, med **Shift** 10 mm.
 - **Escape** stopper det du holder på med: først en draging eller en figur du tegner, så verktøyet (tilbake til Merk), så merkingen.
 - **Ctrl**+klikk legger til i merkingen.
+
+Pilen i øvre høyre hjørne av hvert panel folder det sammen til overskriften, så du kan konsentrere deg om det du gjør, og folder det ut igjen. Sammenfoldede paneler forblir det, også i de andre redigeringsverktøyene.

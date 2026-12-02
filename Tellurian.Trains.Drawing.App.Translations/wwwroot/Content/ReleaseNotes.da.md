@@ -1,5 +1,21 @@
 # Udgivelsesnoter
 
+## Version 0.14.0
+Udgivet 2026-12-02
+- Et moduls spor tegnes med værktøjet *Spor*, punkt for punkt, som linjer mellem punkterne. Punkterne fastgøres til sporenes ender, til andre spors punkter og linjer og til endeprofilernes sporplaceringer; dobbeltklik eller Enter afslutter sporet. Et spor, der begynder eller slutter på et andet spor, også mellem dets punkter, grener af fra det som et sporskifte.
+- Panelet *Spor* viser det valgte spors punkter med tiendedele millimeter, hvor punkter kan indtastes, tilføjes og slettes. Punkterne kan også trækkes i tegningen; spor, der er forbundet der, følger med.
+- *Parallelt spor* i panelet *Spor* kopierer det valgte spor til venstre eller højre med en angivet sporafstand, som holdes også i knækkene.
+- *Fastgørelsesgitter* og *Mål fra* i panelet *Redigér*: punkter fastgøres til et gitter med den valgte afstand, og positioner indtastes og vises i millimeter fra et hjørne af modulet, det nederste venstre, medmindre du vælger et andet.
+- Et moduls omrids tegnes som en vilkårlig polygon med værktøjet og panelet *Omrids*: tilføj hjørner, træk eller indtast dem, og slet dem. *Tilføj endeplade* sætter en endeplade på en vilkårlig lige side, også en skrå.
+- I panelet *Ender* placeres endeprofiler *Fra øverste kant*, samme mål i begge ender, og flere endeprofiler kan sidde på én plade med *Tilføj endeprofil*.
+- Et stationsmodul kan laves uden gennemgående spor: vælg *Driftssted* på siden *Nyt modul*, eller fjern fluebenet ved *Tegn gennemgående spor* i panelet *Ender*. Hvert spor i endeprofilen får så et kort *Lige spor fra enderne* (20 mm, medmindre du ændrer det), hvis inderste ende er der, hvor stationens spor forbindes.
+- Panelet *Sporplan* viser den samlede længde af modulets spor. Sporene kontrolleres: sporskifter, der ikke kan bygges, spor, der ender ved en endeplade uden for endeprofilens spor, og spor i endeprofilen, som intet spor er forbundet til, f.eks. *Ende B, øverste spor har intet spor forbundet*. Problemerne vises i problemlisten og markeres i tegningen.
+- Et modul, hvis spor eller omrids du har tegnet i hånden, tegnes ikke længere om fra sin skabelon.
+- Skinnesystemet hører til hver ende af et modul, ikke til endeprofilen: sæt flueben ved *Toskinne*, *Treskinne* eller begge i panelet *Ender* efter, hvordan enden er forbundet. Ender i ældre filer beholder, hvad deres endeprofil angav.
+- Endeprofileditoren kan gøre en profil *Symmetrisk fra venstre* eller *Symmetrisk fra højre*.
+- Hvert panel kan foldes sammen til sin overskrift med pilen i dets øverste højre hjørne og forbliver sammenfoldet, også i de andre editorer. Et advarselsskilt på et panel viser, at der er noget at rette i det.
+- En indlæsningsring vises, mens dit arbejde gendannes, når appen starter.
+
 ## Version 0.13.1
 Udgivet 2026-12-01
 - I endeprofileditoren måler *Mål fra* *Skinneoverkant og midterlinje* til siden fra pladens midte, som den er nu, så midten bliver i midten, når den ene side af pladen er gjort bredere. Højder måles stadig fra skinneoverkant.

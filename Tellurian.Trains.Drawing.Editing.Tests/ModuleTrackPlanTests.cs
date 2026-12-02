@@ -1,0 +1,174 @@
+using Tellurian.Trains.Drawing.Editing.Commands;
+using Tellurian.Trains.Drawing.Editing.Modules;
+using Tellurian.Trains.Drawing.Editing.Snapping;
+
+namespace Tellurian.Trains.Drawing.Editing.Tests;
+
+/// <summary>
+/// Tracks drawn as polylines (spec MD-6) on a 1000 mm station drawn without through tracks: a main track drawn from the
+/// inner end of the straight track at the west end, and sidings branching off it.
+/// </summary>
+[TestClass]
+public sealed class ModuleTrackPlanTests
+{
+    private const string Profile = "FREMO-H0-B96";
+    private const double Reach = 5;
+
+    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = Profile };
+    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = Profile };
+
+    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static readonly ModuleScene Scene = new();
+
+    private static ModuleFileContent Station()
+    {
+        var module = ModuleAutoDraw.Create(new() { Name = "Station", Standard = "FREMO/H0-RE", Straight = 1000, NumberOfThroughTracks = 0, Exits = [West, East] }, Catalogue).Module!;
+        return ModuleFileContent.Create(module, Catalogue.FindEndProfile);
+    }
+
+    /// <summary>The free ends: the inner ends of the straight tracks from the end plates, west first.</summary>
+    private static Point[] FreeEnds(ModuleFileContent content) =>
+        [.. ModuleGeometry.FreeTrackEnds(content.Module.Drawing, content.FindEndProfile).OrderBy(p => p.X)];
+
+    /// <summary>The station with a main track from the west straight track's inner end to the east one's, through a bend at 500 mm.</summary>
+    private static (ModuleFileContent Content, int MainId) WithMainTrack()
+    {
+        var content = Station();
+        var ends = FreeEnds(content);
+        content = ModuleTrackPlan.Add([ends[0], new(500, ends[0].Y), ends[1]]).Apply(content);
+        return (content, content.Module.Drawing.TrackElements[^1].Id);
+    }
+
+    private static FlexTrack Track(ModuleFileContent content, int id) => ModuleTrackPlan.Track(content.Module.Drawing, id)!;
+
+    [TestMethod]
+    public void TrackIsAddedThroughItsPointsAndJoinsTheStraightTracks()
+    {
+        var (content, id) = WithMainTrack();
+
+        Assert.HasCount(3, ModuleTrackPlan.Points(Track(content, id)));
+        Assert.IsFalse(Track(content, id).IsGenerated, "Drawn by hand.");
+        Assert.IsPositive(id, "It has an id.");
+        Assert.IsEmpty(FreeEnds(content), "Joined at both ends.");
+        Assert.IsFalse(ModuleRedraw.CanRedraw(content), "A module with tracks drawn by hand isn't redrawn from its template.");
+    }
+
+    [TestMethod]
+    public void TrackOfOnePointIsNotAdded()
+    {
+        var content = Station();
+        Assert.AreSame(content, ModuleTrackPlan.Add([new(100, 0), new(100, 0)]).Apply(content));
+    }
+
+    [TestMethod]
+    public void PointIsPlacedToFractionsOfAMillimetre()
+    {
+        var (content, id) = WithMainTrack();
+        content = ModuleTrackPlan.SetPoint(id, 1, new(512.3, 40.7)).Apply(content);
+        Assert.AreEqual(new Point(512.3, 40.7), ModuleTrackPlan.Points(Track(content, id))[1]);
+    }
+
+    // Dragging the joint at the inner end of the west straight track: the main track's end follows, and so does that
+    // straight track, which keeps its other end on the end plate.
+    [TestMethod]
+    public void MovingAnEndMovesTheTracksJoinedThere()
+    {
+        var (content, id) = WithMainTrack();
+        var joint = FreeEnds(Station())[0];
+        var to = joint + new Vector(10, 0);
+
+        content = ModuleTrackPlan.SetPoint(id, 0, to).Apply(content);
+
+        Assert.AreEqual(to, ModuleTrackPlan.Points(Track(content, id))[0]);
+        Assert.IsTrue(content.Module.Drawing.TrackElements.Any(t => t.Id != id && t.Routes()[0].End.IsCloseTo(to)), "The straight track from the end follows.");
+        Assert.IsEmpty(FreeEnds(content));
+    }
+
+    // A siding branching off the main track a quarter of the way along its first line stays a quarter of the way along when
+    // the bend at the line's other end is moved.
+    [TestMethod]
+    public void BranchBetweenPointsStaysOnItsTrackWhenAPointMoves()
+    {
+        var (content, id) = WithMainTrack();
+        var main = ModuleTrackPlan.Points(Track(content, id));
+        var start = Point.Lerp(main[0], main[1], 0.25);
+        content = ModuleTrackPlan.Add([start, start + new Vector(100, 80)]).Apply(content);
+        var sidingId = content.Module.Drawing.TrackElements[^1].Id;
+
+        content = ModuleTrackPlan.SetPoint(id, 1, main[1] + new Vector(0, 60)).Apply(content);
+
+        var moved = ModuleTrackPlan.Points(Track(content, id));
+        var sidingStart = ModuleTrackPlan.Points(Track(content, sidingId))[0];
+        Assert.IsTrue(sidingStart.IsCloseTo(Point.Lerp(moved[0], moved[1], 0.25)), $"{sidingStart} should be a quarter along the moved line.");
+        Assert.AreEqual(start + new Vector(100, 80), ModuleTrackPlan.Points(Track(content, sidingId))[1], "Its other end stays.");
+    }
+
+    [TestMethod]
+    public void PointIsInsertedInTheMiddleOfALineAndDeleted()
+    {
+        var (content, id) = WithMainTrack();
+        var before = ModuleTrackPlan.Points(Track(content, id));
+
+        content = ModuleTrackPlan.InsertPoint(id, 0).Apply(content);
+        Assert.AreEqual(Point.Lerp(before[0], before[1], 0.5), ModuleTrackPlan.Points(Track(content, id))[1]);
+
+        content = ModuleTrackPlan.Delete([ModuleItem.OfTrackPoint(id, 1)]).Apply(content);
+        CollectionAssert.AreEqual(before.ToArray(), ModuleTrackPlan.Points(Track(content, id)).ToArray());
+    }
+
+    [TestMethod]
+    public void TrackKeepsTwoPointsOrIsDeleted()
+    {
+        var (content, id) = WithMainTrack();
+        content = ModuleTrackPlan.Delete([ModuleItem.OfTrackPoint(id, 0), ModuleItem.OfTrackPoint(id, 1)]).Apply(content);
+        Assert.IsNull(ModuleTrackPlan.Track(content.Module.Drawing, id));
+    }
+
+    [TestMethod]
+    public void TrackIsDeleted()
+    {
+        var (content, id) = WithMainTrack();
+        content = ModuleTrackPlan.Delete([ModuleItem.OfTrack(id)]).Apply(content);
+        Assert.IsNull(ModuleTrackPlan.Track(content.Module.Drawing, id));
+        Assert.HasCount(2, FreeEnds(content), "The straight tracks from the ends are free again.");
+    }
+
+    [TestMethod]
+    public void TrackPointsAreSelectedBeforeTheTrackAndTheTrackBetweenThem()
+    {
+        var (content, id) = WithMainTrack();
+        var points = ModuleTrackPlan.Points(Track(content, id));
+
+        Assert.IsTrue(Scene.TryHitTest(content, points[1], Reach, out var onPoint));
+        Assert.AreEqual(ModuleItem.OfTrackPoint(id, 1), onPoint);
+        Assert.IsTrue(Scene.TryHitTest(content, Point.Lerp(points[1], points[2], 0.5), Reach, out var onLine));
+        Assert.AreEqual(ModuleItem.OfTrack(id), onLine);
+    }
+
+    [TestMethod]
+    public void DraggingATrackPointMovesItAndWhatIsJoinedThere()
+    {
+        var (content, id) = WithMainTrack();
+        var document = new EditorDocument<ModuleFileContent>(content);
+        var point = ModuleTrackPlan.Points(Track(content, id))[1];
+
+        document.Apply(Scene.Move([ModuleItem.OfTrackPoint(id, 1)], new Vector(0, 25)));
+
+        Assert.AreEqual(point + new Vector(0, 25), ModuleTrackPlan.Points(Track(document.Current, id))[1]);
+        document.Undo();
+        Assert.AreEqual(point, ModuleTrackPlan.Points(Track(document.Current, id))[1]);
+    }
+
+    [TestMethod]
+    public void TracksPointsAndTheEndProfilesTrackPositionsAreSnapTargets()
+    {
+        var (content, id) = WithMainTrack();
+        var targets = Scene.AllSnapTargets(content).ToList();
+
+        Assert.IsTrue(targets.OfType<PointTarget>().Any(t => t.Source is ModuleItem { Kind: ModuleItemKind.TrackPoint } item && item.Joint == id));
+        Assert.IsTrue(targets.OfType<EdgeTarget>().Any(t => t.Source is ModuleItem { Kind: ModuleItemKind.Track } item && item.Joint == id), "Its lines, to branch off between its points.");
+        var exit = content.Module.Drawing.Exit("W")!;
+        var position = ModuleGeometry.TrackPositions(exit, Catalogue.FindEndProfile(exit.EndProfile.Id)!)[0].Position;
+        Assert.IsTrue(targets.OfType<PointTarget>().Any(t => t.Point.IsCloseTo(position)));
+    }
+}

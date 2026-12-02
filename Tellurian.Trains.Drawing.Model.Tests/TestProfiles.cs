@@ -32,7 +32,7 @@ internal static class TestProfiles
         ScrewHolePattern = "MMM",
     });
 
-    public static EndProfile Double(double centreDistance, RailSystem railSystem = RailSystem.TwoRail) => EndProfileTemplate.Create(new()
+    public static EndProfile Double(double centreDistance) => EndProfileTemplate.Create(new()
     {
         Designation = $"TEST-DOUBLE-{centreDistance}",
         Scale = "H0",
@@ -40,7 +40,6 @@ internal static class TestProfiles
         PlateTop = -40,
         PlateBottom = -140,
         Gauge = H0Gauge,
-        RailSystem = railSystem,
         TrackOffsets = EndProfileTemplate.CentredOffsets(2, centreDistance),
         ScrewHoles = [new(-150, -70), new(150, -70)],
     });

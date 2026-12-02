@@ -1,0 +1,51 @@
+@inject PaneStates Panes
+
+@* A pane of an editor: its heading with the help button and, in the upper right corner, a button that collapses the pane
+   to its heading or expands it again, so that the user can focus on one task. Before it, a warning sign when something in
+   the pane needs fixing. Which panes are collapsed is remembered
+   (PaneStates). *@
+<section class="@(IsCollapsed ? $"pane {Class} collapsed" : $"pane {Class}")" aria-label="@Title">
+    <h2>
+        @Title <HelpButton For="@Help" Title="@Title" AlignEnd="true" />
+        @if (Problems > 0)
+        {
+            <span class="pane-problems" id="@($"pane-problems-{Help.ToLowerInvariant()}")" role="img" aria-label="@T.Format("PaneProblems", Problems)" title="@T.Format("PaneProblems", Problems)">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </span>
+        }
+        <button type="button" class="pane-toggle" id="@($"pane-toggle-{Help.ToLowerInvariant()}")" aria-expanded="@(IsCollapsed ? "false" : "true")"
+                aria-label="@(IsCollapsed ? T.Format("ExpandPane", Title) : T.Format("CollapsePane", Title))"
+                title="@(IsCollapsed ? T.Format("ExpandPane", Title) : T.Format("CollapsePane", Title))" @onclick="ToggleAsync">
+            <i class="@(IsCollapsed ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up")"></i>
+        </button>
+    </h2>
+    @if (!IsCollapsed)
+    {
+        @ChildContent
+    }
+</section>
+
+@code {
+    /// <summary>The heading.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+
+    /// <summary>The help topic, which also names the pane for remembering whether it is collapsed.</summary>
+    [Parameter, EditorRequired] public string Help { get; set; } = string.Empty;
+
+    /// <summary>
+    /// How many validation warnings or errors can be fixed in this pane: when any, a warning sign in the heading, also
+    /// while the pane is collapsed.
+    /// </summary>
+    [Parameter] public int Problems { get; set; }
+
+    /// <summary>The pane's own CSS class, e.g. <c>ends-pane</c>.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool IsCollapsed => Panes.IsCollapsed(Help);
+
+    protected override async Task OnInitializedAsync() => await Panes.LoadAsync();
+
+    private Task ToggleAsync() => Panes.ToggleAsync(Help);
+}

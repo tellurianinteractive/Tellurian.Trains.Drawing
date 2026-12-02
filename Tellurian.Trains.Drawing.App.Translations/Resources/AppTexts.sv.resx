@@ -247,17 +247,61 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Används för</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Skarvbult</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Styrpinne</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Rälssystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Tvåräls</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Treräls</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Två- och treräls</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Två- och treräls är ett trerälsspår som även tvårälsmateriel kan köra på. En tvårälsbana tar det bara om den tillåter sådana moduler; en trerälsbana gör det alltid.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Rälssystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Hur änden är kopplad: tvåräls, treräls eller båda. Det avgör bara vilka moduler den kan kopplas ihop med. En tvårälsbana tar en ände kopplad för båda bara om den tillåter sådana moduler.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Valfritt (rekommenderat)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Ändprofilens kontur</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Marklinje</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Ändprofil</value></data>
   <data name="PaneDivider" xml:space="preserve"><value>Avdelare mellan ritning och paneler: dra, eller använd piltangenterna, för att ändra bredd; dubbelklicka för standardbredd</value></data>
+  <data name="DrawThroughTracks" xml:space="preserve"><value>Rita genomgående spår</value></data>
+  <data name="DrawThroughTracksHelp" xml:space="preserve"><value>Rita spåren rakt igenom mellan ändprofilerna. Avmarkera för en station, vars spår du ritar själv; det gäller även när ändprofilerna ändras.</value></data>
+  <data name="NewModuleOperationLocation" xml:space="preserve"><value>Driftplats (station)</value></data>
+  <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Modulen är en station eller en annan driftplats. Inga spår ritas, inte ens mellan ändprofilerna: en stations spår går sällan rakt igenom, så du ritar dem själv.</value></data>
+  <data name="EndTrackLength" xml:space="preserve"><value>Rakt spår från ändarna</value></data>
+  <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hur långt det raka spåret är som varje ändprofils spår får från ändplattan in i modulen, t.ex. biten som löds fast vid ändplattan. Dess inre ände, markerad med en ring, är där stationens spår ansluts. Ändras det flyttas den punkten, och spår som är anslutna där följer med.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Spår</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicka spårets punkter; de fästs mot spårens ändar (ringarna), mot spårs punkter och linjer och mot ändprofilernas spårlägen. Börja eller sluta på ett annat spår för att grena av från det. Dubbelklick eller Enter avslutar spåret, Backsteg tar bort den sista punkten, Escape överger det.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Spår</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Längd {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen i mm från hörnet som är valt i Mät från, eller dra dem i ritningen. Spår som är anslutna i en punkt följer med den. Vänster och höger är sett från punkt 1 mot den sista.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Ta bort spår</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Nedre vänstra hörnet</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Nedre högra hörnet</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Övre vänstra hörnet</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Övre högra hörnet</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallellt spår</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c-avstånd</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nya spårets centrumavstånd från det här. Det hålls längs varje linje, och i brytpunkterna också.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Kopiera till vänster</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Kopiera till höger</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Kontur</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Klicka på en linje i konturen för att markera den, eller på ett hörn för att dra det (Skift: rakt, Alt: utan fästning). Delete tar bort det markerade hörnet.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Kontur</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Ta bort hörn</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Lägg till hörn</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Lägg till ändplatta</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Mitten från linjens början</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Var på linjen ändplattans mitt är, i mm från linjens början; dess mitt om du inte anger något annat.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Spårplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Total spårlängd {0} mm</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spår möts, men inte som en växel</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fyra eller fler spår möts</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spåret slutar vid en ändplatta utanför ändprofilens spår</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Ändprofilens spår utan anslutet spår</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ände {0} har inget spår anslutet.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ände {0}, {1} har inget spår anslutet.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>övre spåret</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>nedre spåret</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>vänstra spåret</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>högra spåret</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>mittersta spåret</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>spår {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
+  <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
+  <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>
+  <data name="SymmetricFromRight" xml:space="preserve"><value>Symmetrisk från höger</value></data>
+  <data name="SymmetricFromRightHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på höger sida speglas till vänster sida.</value></data>
   <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Hål från</value></data>
   <data name="ReapplyScrewHoles" xml:space="preserve"><value>Ersätt hål</value></data>
   <data name="Offset" xml:space="preserve"><value>Avstånd från mitten (mm)</value></data>
@@ -276,7 +320,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>marklinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>kontur</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>hål för styrpinnar</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Klicka på ändprofilens hörn; klicka på första hörnet för att sluta konturen. Den nya konturen ersätter den gamla.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Markera en linje för att lägga ett hörn eller en ändplatta på den; dra ett hörn, eller skriv dess läge, för att forma modulen. En sektionsgräns måste passa den nya konturen.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicka på markytans punkter från vänster till höger; tryck Enter för att avsluta. Den ersätter den gamla marklinjen.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicka där ett skruvhål ska sitta; det fästs mot kanter, andra hål och rutnätet.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klicka där ett spår ska ligga; dess RÖK ligger alltid på RÖK-linjen.</value></data>
@@ -426,30 +470,30 @@
   <data name="SettingsFileInvalid" xml:space="preserve"><value>{0} är ingen inställningsfil för Modulritaren.</value></data>
   <data name="SettingsFileName" xml:space="preserve"><value>Modulritarens inställningar</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Markera</value></data>
-  <data name="ModTool_Joint" xml:space="preserve"><value>Sektionsskarv</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicka på en sektionsskarv eller en av dess punkter för att markera den; dra för att flytta den (Skift: rakt, Alt: utan fästning). Ändarna stannar på modulens kant. Delete tar bort det markerade. Klicka på en ändplatta för att ge den en ändprofil i panelen Ändar.</value></data>
-  <data name="ModuleJointHelp" xml:space="preserve"><value>Klicka där modulen delas: en rak skarv läggs till tvärs över spåret där. Escape går tillbaka till Markera.</value></data>
+  <data name="ModTool_Joint" xml:space="preserve"><value>Sektionsgräns</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klicka på en sektionsgräns eller en av dess punkter för att markera den; dra för att flytta den (Skift: rakt, Alt: utan fästning). Ändarna stannar på modulens kant. Delete tar bort det markerade. Klicka på en ändplatta för att ge den en ändprofil i panelen Ändar.</value></data>
+  <data name="ModuleJointHelp" xml:space="preserve"><value>Klicka där modulen delas: en rak gräns läggs till tvärs över spåret där. Escape går tillbaka till Markera.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Sektioner</value></data>
   <data name="Section" xml:space="preserve"><value>Sektion</value></data>
   <data name="SectionLength" xml:space="preserve"><value>Längd längs spåret</value></data>
-  <data name="JointBetween" xml:space="preserve"><value>Skarv mellan sektion {0} och {1}</value></data>
+  <data name="JointBetween" xml:space="preserve"><value>Gräns mellan sektion {0} och {1}</value></data>
   <data name="JointDistance" xml:space="preserve"><value>Avstånd från början längs spåret</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Lägg till punkt</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Ta bort punkt</value></data>
-  <data name="JointPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen, eller dra dem i ritningen. En ny punkt läggs till efter den markerade; flytta den för att få skarven att bryta. Ändarna stannar på modulens kant.</value></data>
-  <data name="SectionsHelp" xml:space="preserve"><value>En modul med flera sektioner delas av sektionsskarvar. Välj Sektionsskarv och klicka där modulen delas, markera sedan skarven för att ange dess exakta läge. Skarvar mellan sektioner passar alltid.</value></data>
+  <data name="JointPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen, eller dra dem i ritningen. En ny punkt läggs till efter den markerade; flytta den för att få gränsen att bryta. Ändarna stannar på modulens kant.</value></data>
+  <data name="SectionsHelp" xml:space="preserve"><value>En modul med flera sektioner delas av sektionsgränser. Välj Sektionsgräns och klicka där modulen delas, markera sedan gränsen för att ange dess exakta läge. Gränser mellan sektioner passar alltid.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Den här modulen har ingen kontur att dela i sektioner.</value></data>
   <data name="AboutThisPage" xml:space="preserve"><value>Om den här sidan</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Det finns ingen hjälp för den här sidan ännu.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Hur långt in i lokalen ytan framför dörren ska hållas fri.</value></data>
   <data name="RotationHelp" xml:space="preserve"><value>Hur mycket pelaren är vriden moturs, i grader.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>En ny längd flyttar hörnet där väggen slutar.</value></data>
-  <data name="JointDistanceHelp" xml:space="preserve"><value>Där skarven korsar spåret, mätt längs spåret från modulens första ände.</value></data>
+  <data name="JointDistanceHelp" xml:space="preserve"><value>Där gränsen korsar spåret, mätt längs spåret från modulens första ände.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Antal sektioner</value></data>
-  <data name="SectionCountHelp" xml:space="preserve"><value>Delar modulen i så många lika långa sektioner längs spåret. De skarvar som finns nu ersätts.</value></data>
+  <data name="SectionCountHelp" xml:space="preserve"><value>Delar modulen i så många lika långa sektioner längs spåret. De gränser som finns nu ersätts.</value></data>
   <data name="EqualSections" xml:space="preserve"><value>Gör lika långa</value></data>
   <data name="JointAngle" xml:space="preserve"><value>Vinkel från kurvans början</value></data>
-  <data name="JointAngleHelp" xml:space="preserve"><value>Där skarven korsar spåret, som vinkeln från där kurvan börjar. Skarven går vinkelrätt mot spåret, så vinkeln är densamma vid spåret och vid båda kanterna.</value></data>
+  <data name="JointAngleHelp" xml:space="preserve"><value>Där gränsen korsar spåret, som vinkeln från där kurvan börjar. Gränsen går vinkelrätt mot spåret, så vinkeln är densamma vid spåret och vid båda kanterna.</value></data>
   <data name="EndProfileShortNameHelp" xml:space="preserve"><value>Skrivs längs modulens ände i modulritningar, t.ex. B96. Utan det används beteckningen.</value></data>
   <data name="EndsPane" xml:space="preserve"><value>Ändar</value></data>
   <data name="ExitEnd" xml:space="preserve"><value>Ände {0}</value></data>
@@ -458,15 +502,17 @@
   <data name="NoEndProfileYet" xml:space="preserve"><value>Ingen ändprofil än</value></data>
   <data name="RemoveEndProfile" xml:space="preserve"><value>Ingen ändprofil</value></data>
   <data name="EndPlateNumber" xml:space="preserve"><value>Ändplatta {0}</value></data>
-  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Mittlinje från vänster hörn</value></data>
-  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Var ändprofilens mittlinje ligger på ändplattan, mätt från plattans vänstra hörn sett utifrån modulen. Den del av ändprofilen som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop.</value></data>
+  <data name="ProfileFromUpperEdge" xml:space="preserve"><value>Från övre kanten</value></data>
+  <data name="ProfileFromUpperEdgeHelp" xml:space="preserve"><value>Hur långt ändprofilens övre kant ligger från modulens övre kant, mätt längs ändplattan. Övre kanten är samma sida av modulen i båda ändarna: överkanten när modulen ritas med sin första ände till vänster. Den del av ändprofilen som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop.</value></data>
+  <data name="AddEndProfile" xml:space="preserve"><value>Lägg till ändprofil</value></data>
+  <data name="AddEndProfileHelp" xml:space="preserve"><value>Lägg till ytterligare en ändprofil på den här ändplattan, nedanför dem den har. Den börjar som en kopia av den sista; välj dess ändprofil och placera den.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Ett spår ligger utanför ändplattan.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen än: bara ändplattor</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen ritas med ändplattor lika breda som bredden nedan. Ge dem ändprofiler i modulredigeraren: klicka på en ändplatta och välj dess ändprofil i panelen Ändar.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Ange ändplattornas bredd.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vänd kurvan</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Den här modulen ritades inte från en mall, så dess ändprofiler och kurva kan inte ändras här; ändarna kan ändå vändas.</value></data>
-  <data name="BendsWillChange" xml:space="preserve"><value>Spåren i en ändprofil ligger inte mitt på ändplattan, så sektionsskarvarnas brytpunkter flyttas i förhållande till spåren. Kontrollera skarvarna efteråt. Fortsätta?</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Modulen är ritad för hand, eller ritades inte från en mall, så den ritas inte om: ändras en ändprofil behåller den sina spår och sin kontur, och dess kurva kan inte vändas. Ångra ger tillbaka det.</value></data>
+  <data name="BendsWillChange" xml:space="preserve"><value>Spåren i en ändprofil ligger inte mitt på ändplattan, så sektionsgränsernas brytpunkter flyttas i förhållande till spåren. Kontrollera gränserna efteråt. Fortsätta?</value></data>
   <data name="Track" xml:space="preserve"><value>Spår</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Längd</value></data>
   <data name="TrackPlatform" xml:space="preserve"><value>Plattform</value></data>
@@ -574,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog inte din API-nyckel ({0}). Kontrollera den i Inställningar: kopiera den igen från dina användarinställningar i Modulregistret.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Mata först in din API-nyckel till Modulregistret i Inställningar.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importerat från Modulregistret: {0} standarder, {1} ändprofiler och {2} lokaler.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Fäll ihop {0}</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Fäll ut {0}</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Något här behöver rättas: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Läser in ditt arbete…</value></data>
 </root>

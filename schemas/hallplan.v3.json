@@ -177,6 +177,12 @@
         },
         "plateOffset": {
           "type": "number"
+        },
+        "onPlateOf": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -263,6 +269,12 @@
         "numberOfThroughTracks": {
           "type": [
             "integer",
+            "null"
+          ]
+        },
+        "endTrackLength": {
+          "type": [
+            "number",
             "null"
           ]
         },
@@ -1593,6 +1605,18 @@
             "Normal",
             "Mirrored"
           ]
+        },
+        "railSystems": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "TwoRail",
+              "ThreeRail"
+            ]
+          }
         },
         "railTopOffset": {
           "type": "number"

@@ -1,5 +1,21 @@
 # Versionshinweise
 
+## Version 0.14.0
+Veröffentlicht am 2026-12-02
+- Die Gleise eines Moduls werden mit dem Werkzeug *Gleis* Punkt für Punkt gezeichnet, als Linien zwischen den Punkten. Die Punkte rasten an Gleisenden, an Punkten und Linien anderer Gleise und an den Gleislagen der Endprofile ein; Doppelklick oder Enter beendet das Gleis. Ein Gleis, das auf einem anderen Gleis beginnt oder endet, auch zwischen dessen Punkten, zweigt dort als Weiche ab.
+- Der Bereich *Gleis* listet die Punkte des gewählten Gleises auf Zehntelmillimeter, wo du Punkte eingeben, hinzufügen und löschen kannst. Die Punkte lassen sich auch in der Zeichnung ziehen; dort angeschlossene Gleise folgen.
+- *Paralleles Gleis* im Bereich *Gleis* kopiert das gewählte Gleis nach links oder rechts mit einem angegebenen Gleisabstand, der auch in den Knicken gehalten wird.
+- *Fangraster* und *Messen von* im Bereich *Bearbeiten*: Punkte rasten an einem Raster mit gewählter Weite ein, und Positionen werden in Millimetern von einer Ecke des Moduls eingegeben und angezeigt, der unteren linken, wenn du keine andere wählst.
+- Der Umriss eines Moduls wird mit Werkzeug und Bereich *Umriss* als beliebiges Polygon gezeichnet: Ecken hinzufügen, ziehen oder eingeben und löschen. *Kopfstück hinzufügen* setzt ein Kopfstück auf eine beliebige gerade Seite, auch eine schräge.
+- Im Bereich *Enden* werden Endprofile *Ab oberer Kante* platziert, mit demselben Maß an beiden Enden, und mit *Endprofil hinzufügen* können mehrere Endprofile auf einem Kopfstück sitzen.
+- Ein Bahnhofsmodul kann ohne durchgehende Gleise angelegt werden: Wähle *Betriebsstelle* auf der Seite *Neues Modul* oder entferne den Haken bei *Durchgehende Gleise zeichnen* im Bereich *Enden*. Jedes Gleis des Endprofils bekommt dann ein kurzes *Gerades Gleis ab den Enden* (20 mm, wenn du es nicht änderst), an dessen innerem Ende die Gleise des Bahnhofs angeschlossen werden.
+- Der Bereich *Gleisplan* zeigt die Gesamtlänge der Gleise des Moduls. Die Gleise werden geprüft: Weichen, die sich nicht bauen lassen, Gleise, die an einem Kopfstück neben den Gleisen des Endprofils enden, und Gleise des Endprofils ohne angeschlossenes Gleis, z. B. *Ende B, oberes Gleis hat kein angeschlossenes Gleis*. Probleme stehen in der Problemliste und werden in der Zeichnung markiert.
+- Ein Modul, dessen Gleise oder Umriss du von Hand gezeichnet hast, wird nicht mehr aus seiner Vorlage neu gezeichnet.
+- Das Stromsystem gehört zu jedem Ende eines Moduls, nicht zum Endprofil: Kreuze im Bereich *Enden* *Zweileiter*, *Dreileiter* oder beides an, je nachdem, wie das Ende verdrahtet ist. Enden in älteren Dateien behalten, was ihr Endprofil angab.
+- Der Endprofil-Editor kann ein Profil *Symmetrisch von links* oder *Symmetrisch von rechts* machen.
+- Jeder Bereich lässt sich mit dem Pfeil oben rechts auf seine Überschrift einklappen und bleibt eingeklappt, auch in den anderen Editoren. Ein Warnzeichen an einem Bereich zeigt, dass darin etwas zu korrigieren ist.
+- Ein Ladering wird angezeigt, während deine Arbeit beim Start der App wiederhergestellt wird.
+
 ## Version 0.13.1
 Veröffentlicht am 2026-12-01
 - Im Endprofil-Editor misst *Messen von* *SOK und Mittellinie* seitlich von der Mitte der Platte, wie sie jetzt ist, sodass die Mitte in der Mitte bleibt, wenn eine Seite der Platte verbreitert wurde. Höhen werden weiter von SOK gemessen.

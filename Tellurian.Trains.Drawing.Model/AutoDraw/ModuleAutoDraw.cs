@@ -19,25 +19,61 @@ public static class ModuleAutoDraw
     /// <summary>Gap between provisionally placed junction exits, beyond their plate width, mm.</summary>
     public const double ProvisionalExitGap = 100;
 
+    /// <summary>
+    /// The straight track each end profile track gets from the end plate into a module drawn without through tracks, when the
+    /// parameters don't say, mm: the piece of track soldered at the end plate.
+    /// </summary>
+    public const double DefaultEndTrackLength = 20;
+
+    /// <summary>The straight track from the end plates of a module drawn without through tracks (<see cref="AutoDrawParameters.EndTrackLength"/>), mm.</summary>
+    public static double EndTrackLength(AutoDrawParameters parameters)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        return parameters.EndTrackLength is > 0 and var length ? length : DefaultEndTrackLength;
+    }
+
     /// <summary>Reverse-curve radius when the standard has none, mm.</summary>
     public const double FallbackReverseCurveRadius = 1000;
 
     /// <summary>
-    /// The exits of <paramref name="parameters"/> that are drawn as exits or end plates, not as joints between sections, in
-    /// their order: the n:th of them is drawn on the end plate with id n (<see cref="PlateId"/>).
+    /// The exits of <paramref name="parameters"/> that have an end plate of their own, not joints between sections and not
+    /// exits on another exit's plate (<see cref="SharesPlate"/>), in their order: the n:th of them is drawn on the end plate
+    /// with id n (<see cref="PlateId"/>).
     /// </summary>
     public static IReadOnlyList<AutoDrawExit> PlateExits(AutoDrawParameters parameters)
     {
         ArgumentNullException.ThrowIfNull(parameters);
-        return [.. parameters.Exits.Where(e => !IsInternal(e))];
+        return [.. parameters.Exits.Where(e => !IsInternal(e) && !SharesPlate(parameters, e))];
     }
 
     /// <summary>The id of the end plate that the n:th (from 0) of the <see cref="PlateExits"/> is drawn on.</summary>
     public static int PlateId(int index) => index + 1;
 
-    /// <summary>The exit of <paramref name="parameters"/> drawn on the end plate with <paramref name="plateId"/>; null when there is none.</summary>
+    /// <summary>The exit of <paramref name="parameters"/> with the end plate <paramref name="plateId"/> of its own; null when there is none.</summary>
     public static AutoDrawExit? ExitOnPlate(AutoDrawParameters parameters, int plateId) =>
         PlateExits(parameters).ElementAtOrDefault(plateId - 1);
+
+    /// <summary>
+    /// All the exits of <paramref name="parameters"/> on the end plate <paramref name="plateId"/>: the one it belongs to
+    /// first, then those placed beside it (<see cref="AutoDrawExit.OnPlateOf"/>), in their order; none when there is no such plate.
+    /// </summary>
+    public static IReadOnlyList<AutoDrawExit> ExitsOnPlate(AutoDrawParameters parameters, int plateId) =>
+        ExitOnPlate(parameters, plateId) is { } owner
+            ? [owner, .. parameters.Exits.Where(e => e.OnPlateOf == owner.Label && SharesPlate(parameters, e))]
+            : [];
+
+    /// <summary>
+    /// Whether <paramref name="exit"/> is on the end plate of another exit (<see cref="AutoDrawExit.OnPlateOf"/>): that exit
+    /// is among the parameters' exits, has a plate of its own and isn't a joint between sections. An exit that refers to
+    /// any other is drawn on a plate of its own.
+    /// </summary>
+    public static bool SharesPlate(AutoDrawParameters parameters, AutoDrawExit exit)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(exit);
+        return !IsInternal(exit) && exit.OnPlateOf is { } label && label != exit.Label
+            && parameters.Exits.Any(o => o.Label == label && o.OnPlateOf is null && !IsInternal(o));
+    }
 
     /// <summary>Whether <paramref name="exit"/> is a joint between sections: it has the end profile <see cref="InternalEndProfile"/>.</summary>
     public static bool IsInternal(AutoDrawExit exit)

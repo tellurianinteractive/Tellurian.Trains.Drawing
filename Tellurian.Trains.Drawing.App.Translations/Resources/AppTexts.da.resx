@@ -247,17 +247,61 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Bruges til</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Samlebolt</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Styrestift</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Skinnesystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Toskinne</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Treskinne</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>To- og treskinne</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>To- og treskinne er et treskinnespor, som toskinnemateriel også kan køre på. Et toskinneanlæg tager det kun, hvis det tillader sådanne moduler; et treskinneanlæg gør det altid.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Skinnesystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Hvordan enden er forbundet: toskinne, treskinne eller begge. Det afgør kun, hvilke moduler den kan sættes sammen med. Et toskinneanlæg tager en ende forbundet til begge kun, hvis det tillader sådanne moduler.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Valgfrit (anbefalet)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Endeprofilens omrids</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Terrænlinje</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>Endeprofil</value></data>
   <data name="PaneDivider" xml:space="preserve"><value>Skillelinje mellem tegning og paneler: træk, eller brug piletasterne, for at ændre bredden; dobbeltklik for standardbredde</value></data>
+  <data name="DrawThroughTracks" xml:space="preserve"><value>Tegn gennemgående spor</value></data>
+  <data name="DrawThroughTracksHelp" xml:space="preserve"><value>Tegn sporene lige igennem mellem endeprofilerne. Fjern markeringen for en station, hvis spor du selv tegner; det gælder også, når endeprofilerne ændres.</value></data>
+  <data name="NewModuleOperationLocation" xml:space="preserve"><value>Driftssted (station)</value></data>
+  <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>Modulet er en station eller et andet driftssted. Der tegnes ingen spor, heller ikke mellem endeprofilerne: en stations spor går sjældent lige igennem, så du tegner dem selv.</value></data>
+  <data name="EndTrackLength" xml:space="preserve"><value>Lige spor fra enderne</value></data>
+  <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hvor langt det lige spor er, som hvert af endeprofilens spor får fra endepladen ind i modulet, f.eks. stykket, der loddes fast ved endepladen. Dets indre ende, markeret med en ring, er der, hvor stationens spor tilsluttes. Ændres det, flyttes det punkt, og spor, der er tilsluttet der, følger med.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Spor</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klik sporets punkter; de fastgøres til sporenes ender (ringene), til spors punkter og linjer og til endeprofilernes sporplaceringer. Start eller slut på et andet spor for at grene af fra det. Dobbeltklik eller Enter afslutter sporet, Backspace fjerner det sidste punkt, Escape opgiver det.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Spor</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Længde {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternes placering i mm fra det hjørne, der er valgt i Mål fra, eller træk dem i tegningen. Spor, der er tilsluttet i et punkt, følger med det. Venstre og højre er set fra punkt 1 mod det sidste.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Slet spor</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Nederste venstre hjørne</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Nederste højre hjørne</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Øverste venstre hjørne</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Øverste højre hjørne</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallelt spor</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c-afstand</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>Det nye spors centerafstand fra dette. Den holdes langs hver linje, også i knækkene.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Kopiér til venstre</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Kopiér til højre</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Omrids</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Klik på en linje i omridset for at markere den, eller på et hjørne for at trække det (Skift: lige, Alt: uden fastgørelse). Delete sletter det markerede hjørne.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Omrids</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Slet hjørne</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Tilføj hjørne</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Tilføj endeplade</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Midten fra linjens start</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Hvor på linjen endepladens midte er, i mm fra linjens start; dens midte, hvis du ikke angiver andet.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Sporplan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Samlet sporlængde {0} mm</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spor mødes, men ikke som et sporskifte</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fire eller flere spor mødes</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spor ender ved en endeplade uden for endeprofilens spor</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Endeprofilens spor uden tilsluttet spor</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ende {0} har intet spor tilsluttet.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1} har intet spor tilsluttet.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>øverste spor</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>nederste spor</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>venstre spor</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>højre spor</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>midterste spor</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>spor {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spejl skruehuller</value></data>
+  <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
+  <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gør endeprofilen symmetrisk: midterlinjen lægges midt på pladen, og pladens kant, spor og skruehuller i venstre side spejles til højre side.</value></data>
+  <data name="SymmetricFromRight" xml:space="preserve"><value>Symmetrisk fra højre</value></data>
+  <data name="SymmetricFromRightHelp" xml:space="preserve"><value>Gør endeprofilen symmetrisk: midterlinjen lægges midt på pladen, og pladens kant, spor og skruehuller i højre side spejles til venstre side.</value></data>
   <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Huller fra</value></data>
   <data name="ReapplyScrewHoles" xml:space="preserve"><value>Erstat huller</value></data>
   <data name="Offset" xml:space="preserve"><value>Afstand fra midten (mm)</value></data>
@@ -276,7 +320,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>terrænlinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>omrids</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>huller til styrestifter</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Klik på endeprofilens hjørner; klik på det første hjørne for at lukke omridset. Det nye omrids erstatter det gamle.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Markér en linje for at sætte et hjørne eller en endeplade på den; træk et hjørne, eller skriv dets placering, for at forme modulet. En sektionsgrænse skal passe til det nye omrids.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klik på terrænets punkter fra venstre mod højre; tryk Enter for at afslutte. Den erstatter den gamle terrænlinje.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klik hvor et skruehul skal sidde; det fastgøres til kanter, andre huller og gitteret.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klik hvor et spor skal ligge; dets skinneoverkant ligger altid på referencelinjen.</value></data>
@@ -426,30 +470,30 @@
   <data name="SettingsFileInvalid" xml:space="preserve"><value>{0} er ikke en indstillingsfil til Modultegneren.</value></data>
   <data name="SettingsFileName" xml:space="preserve"><value>Modultegnerens indstillinger</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Markér</value></data>
-  <data name="ModTool_Joint" xml:space="preserve"><value>Sektionssamling</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klik på en sektionssamling eller et af dens punkter for at markere den; træk for at flytte den (Skift: lige, Alt: uden fastgørelse). Enderne bliver på modulets kant. Delete sletter det markerede. Klik på en endeplade for at give den en endeprofil i panelet Ender.</value></data>
-  <data name="ModuleJointHelp" xml:space="preserve"><value>Klik, hvor modulet er delt: der tilføjes en lige samling på tværs af sporet. Escape går tilbage til Markér.</value></data>
+  <data name="ModTool_Joint" xml:space="preserve"><value>Sektionsgrænse</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Klik på en sektionsgrænse eller et af dens punkter for at markere den; træk for at flytte den (Skift: lige, Alt: uden fastgørelse). Enderne bliver på modulets kant. Delete sletter det markerede. Klik på en endeplade for at give den en endeprofil i panelet Ender.</value></data>
+  <data name="ModuleJointHelp" xml:space="preserve"><value>Klik, hvor modulet er delt: der tilføjes en lige grænse på tværs af sporet. Escape går tilbage til Markér.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Sektioner</value></data>
   <data name="Section" xml:space="preserve"><value>Sektion</value></data>
   <data name="SectionLength" xml:space="preserve"><value>Længde langs sporet</value></data>
-  <data name="JointBetween" xml:space="preserve"><value>Samling mellem sektion {0} og {1}</value></data>
+  <data name="JointBetween" xml:space="preserve"><value>Grænse mellem sektion {0} og {1}</value></data>
   <data name="JointDistance" xml:space="preserve"><value>Afstand fra starten langs sporet</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Tilføj punkt</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Slet punkt</value></data>
-  <data name="JointPointsHelp" xml:space="preserve"><value>Skriv punkternes placering, eller træk dem i tegningen. Et nyt punkt tilføjes efter det markerede; flyt det for at få samlingen til at knække. Enderne bliver på modulets kant.</value></data>
-  <data name="SectionsHelp" xml:space="preserve"><value>Et modul med flere sektioner deles af sektionssamlinger. Vælg Sektionssamling og klik, hvor modulet er delt, og markér så samlingen for at angive dens nøjagtige placering. Samlinger mellem sektioner passer altid.</value></data>
+  <data name="JointPointsHelp" xml:space="preserve"><value>Skriv punkternes placering, eller træk dem i tegningen. Et nyt punkt tilføjes efter det markerede; flyt det for at få grænsen til at knække. Enderne bliver på modulets kant.</value></data>
+  <data name="SectionsHelp" xml:space="preserve"><value>Et modul med flere sektioner deles af sektionsgrænser. Vælg Sektionsgrænse og klik, hvor modulet er delt, og markér så grænsen for at angive dens nøjagtige placering. Grænser mellem sektioner passer altid.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Dette modul har ingen kontur at dele i sektioner.</value></data>
   <data name="AboutThisPage" xml:space="preserve"><value>Om denne side</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Der er endnu ingen hjælp til denne side.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Hvor langt ind i lokalet området foran døren skal holdes frit.</value></data>
   <data name="RotationHelp" xml:space="preserve"><value>Hvor meget søjlen er drejet mod uret, i grader.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>En ny længde flytter hjørnet, hvor væggen slutter.</value></data>
-  <data name="JointDistanceHelp" xml:space="preserve"><value>Hvor samlingen krydser sporet, målt langs sporet fra modulets første ende.</value></data>
+  <data name="JointDistanceHelp" xml:space="preserve"><value>Hvor grænsen krydser sporet, målt langs sporet fra modulets første ende.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Antal sektioner</value></data>
-  <data name="SectionCountHelp" xml:space="preserve"><value>Deler modulet i så mange lige lange sektioner langs sporet. De samlinger, der er nu, erstattes.</value></data>
+  <data name="SectionCountHelp" xml:space="preserve"><value>Deler modulet i så mange lige lange sektioner langs sporet. De grænser, der er nu, erstattes.</value></data>
   <data name="EqualSections" xml:space="preserve"><value>Gør lige lange</value></data>
   <data name="JointAngle" xml:space="preserve"><value>Vinkel fra kurvens start</value></data>
-  <data name="JointAngleHelp" xml:space="preserve"><value>Hvor samlingen krydser sporet, som vinklen fra der, hvor kurven starter. Samlingen står vinkelret på sporet, så vinklen er den samme ved sporet og ved begge kanter.</value></data>
+  <data name="JointAngleHelp" xml:space="preserve"><value>Hvor grænsen krydser sporet, som vinklen fra der, hvor kurven starter. Grænsen står vinkelret på sporet, så vinklen er den samme ved sporet og ved begge kanter.</value></data>
   <data name="EndProfileShortNameHelp" xml:space="preserve"><value>Skrives langs modulets ende i modultegninger, f.eks. B96. Uden det bruges betegnelsen.</value></data>
   <data name="EndsPane" xml:space="preserve"><value>Ender</value></data>
   <data name="ExitEnd" xml:space="preserve"><value>Ende {0}</value></data>
@@ -458,15 +502,17 @@
   <data name="NoEndProfileYet" xml:space="preserve"><value>Ingen endeprofil endnu</value></data>
   <data name="RemoveEndProfile" xml:space="preserve"><value>Ingen endeprofil</value></data>
   <data name="EndPlateNumber" xml:space="preserve"><value>Endeplade {0}</value></data>
-  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Midterlinje fra venstre hjørne</value></data>
-  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Hvor endeprofilens midterlinje ligger på endepladen, målt fra pladens venstre hjørne set udefra modulet. Den del af endeprofilen, der ligger uden for pladen, tegnes ikke og kontrolleres ikke, når moduler sættes sammen.</value></data>
+  <data name="ProfileFromUpperEdge" xml:space="preserve"><value>Fra øverste kant</value></data>
+  <data name="ProfileFromUpperEdgeHelp" xml:space="preserve"><value>Hvor langt endeprofilens øverste kant ligger fra modulets øverste kant, målt langs endepladen. Øverste kant er samme side af modulet i begge ender: overkanten, når modulet tegnes med sin første ende til venstre. Den del af endeprofilen, der ligger uden for pladen, tegnes ikke og kontrolleres ikke, når moduler sættes sammen.</value></data>
+  <data name="AddEndProfile" xml:space="preserve"><value>Tilføj endeprofil</value></data>
+  <data name="AddEndProfileHelp" xml:space="preserve"><value>Tilføj endnu en endeprofil til denne endeplade, under dem den har. Den begynder som en kopi af den sidste; vælg dens endeprofil og placér den.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Et spor ligger uden for endepladen.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen endnu: kun endeplader</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulet tegnes med endeplader lige så brede som bredden nedenfor. Giv dem endeprofiler i moduleditoren: klik på en endeplade, og vælg dens endeprofil i panelet Ender.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Angiv endepladernes bredde.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Vend kurven</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>Dette modul er ikke tegnet ud fra en skabelon, så dets endeprofiler og kurve kan ikke ændres her; enderne kan stadig vendes.</value></data>
-  <data name="BendsWillChange" xml:space="preserve"><value>Sporene i en endeprofil ligger ikke midt på endepladen, så sektionssamlingernes knæk flyttes i forhold til sporene. Kontrollér samlingerne bagefter. Fortsæt?</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>Dette modul er tegnet i hånden, eller blev ikke tegnet fra en skabelon, så det tegnes ikke igen: ændres en endeprofil, bevarer det sine spor og sit omrids, og dets kurve kan ikke vendes. Fortryd giver det tilbage.</value></data>
+  <data name="BendsWillChange" xml:space="preserve"><value>Sporene i en endeprofil ligger ikke midt på endepladen, så sektionsgrænsernes knæk flyttes i forhold til sporene. Kontrollér grænserne bagefter. Fortsæt?</value></data>
   <data name="Track" xml:space="preserve"><value>Spor</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Længde</value></data>
   <data name="TrackPlatform" xml:space="preserve"><value>Perron</value></data>
@@ -574,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog ikke din API-nøgle ({0}). Kontrollér den i Indstillinger: kopiér den igen fra dine brugerindstillinger i Modulregistret.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Indtast først din API-nøgle til Modulregistret i Indstillinger.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importeret fra Modulregistret: {0} standarder, {1} endeprofiler og {2} lokaler.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Fold {0} sammen</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Fold {0} ud</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Noget her skal rettes: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Indlæser dit arbejde…</value></data>
 </root>

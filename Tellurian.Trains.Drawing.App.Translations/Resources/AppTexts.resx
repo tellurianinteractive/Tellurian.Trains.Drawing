@@ -247,17 +247,61 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Used for</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Joint bolt</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Guide pin</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Rail system</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Two-rail</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Three-rail</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Two- and three-rail</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Two- and three-rail is a three-rail track that two-rail stock can also run on. A two-rail layout takes it only when it permits such modules; a three-rail layout always does.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Rail system</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>How this end is wired: two-rail, three-rail or both. It only decides which modules it can be joined to. A two-rail layout takes an end wired for both only when it permits such modules.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Optional (recommended)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>End profile outline</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Ground line</value></data>
   <data name="EndProfileProperties" xml:space="preserve"><value>End profile</value></data>
   <data name="PaneDivider" xml:space="preserve"><value>Divider between drawing and panes: drag, or use the arrow keys, to resize; double-click for the standard width</value></data>
+  <data name="DrawThroughTracks" xml:space="preserve"><value>Draw through tracks</value></data>
+  <data name="DrawThroughTracksHelp" xml:space="preserve"><value>Draw the tracks straight through between the end profiles. Untick it for a station, whose tracks you draw yourself; it stays so when end profiles change.</value></data>
+  <data name="NewModuleOperationLocation" xml:space="preserve"><value>Operation location (station)</value></data>
+  <data name="NewModuleOperationLocationHelp" xml:space="preserve"><value>The module is a station or another operation location. No tracks are drawn, not even between the end profiles: a station's tracks seldom run straight through, so you draw them yourself.</value></data>
+  <data name="EndTrackLength" xml:space="preserve"><value>Straight track from the ends</value></data>
+  <data name="EndTrackLengthHelp" xml:space="preserve"><value>How long the straight track is that each end profile's track gets from the end plate into the module, e.g. the piece soldered at the end plate. Its inner end, marked with a ring, is where the station's tracks are joined. Changing it moves that point, and tracks joined there follow.</value></data>
+  <data name="ModTool_Track" xml:space="preserve"><value>Track</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Click the track's points; they snap to the ends of tracks (the rings), to points and lines of tracks, and to the end profiles' track positions. Start or end on another track to branch off it. Double-click or Enter finishes the track, Backspace removes the last point, Escape abandons it.</value></data>
+  <data name="TrackPane" xml:space="preserve"><value>Track</value></data>
+  <data name="TrackPartLength" xml:space="preserve"><value>Length {0} mm</value></data>
+  <data name="TrackPointsHelp" xml:space="preserve"><value>Type the points' positions in mm from the corner chosen in Measure from, or drag them in the drawing. Tracks joined at a point follow it. Left and right are as seen going from point 1 to the last.</value></data>
+  <data name="DeleteTrack" xml:space="preserve"><value>Delete track</value></data>
+  <data name="ModuleCorner_LowerLeft" xml:space="preserve"><value>Lower left corner</value></data>
+  <data name="ModuleCorner_LowerRight" xml:space="preserve"><value>Lower right corner</value></data>
+  <data name="ModuleCorner_UpperLeft" xml:space="preserve"><value>Upper left corner</value></data>
+  <data name="ModuleCorner_UpperRight" xml:space="preserve"><value>Upper right corner</value></data>
+  <data name="ParallelTrack" xml:space="preserve"><value>Parallel track</value></data>
+  <data name="ParallelDistance" xml:space="preserve"><value>c/c distance</value></data>
+  <data name="ParallelDistanceHelp" xml:space="preserve"><value>The centre distance of the new track from this one. It is kept along every line, and at the bends too.</value></data>
+  <data name="ParallelLeft" xml:space="preserve"><value>Copy to the left</value></data>
+  <data name="ParallelRight" xml:space="preserve"><value>Copy to the right</value></data>
+  <data name="ModTool_Outline" xml:space="preserve"><value>Outline</value></data>
+  <data name="OutlineToolHelp" xml:space="preserve"><value>Click a line of the outline to select it, or a corner to drag it (Shift: straight, Alt: without snapping). Delete removes the selected corner.</value></data>
+  <data name="OutlinePane" xml:space="preserve"><value>Outline</value></data>
+  <data name="DeleteOutlineCorner" xml:space="preserve"><value>Delete corner</value></data>
+  <data name="AddOutlineCorner" xml:space="preserve"><value>Add corner</value></data>
+  <data name="AddEndPlate" xml:space="preserve"><value>Add end plate</value></data>
+  <data name="EndPlateAlong" xml:space="preserve"><value>Middle from the line's start</value></data>
+  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Where on the line the end plate's middle is, in mm from the line's start; its middle unless you give another.</value></data>
+  <data name="TrackPlanPane" xml:space="preserve"><value>Track plan</value></data>
+  <data name="TotalTrackLength" xml:space="preserve"><value>Total track length {0} mm</value></data>
+  <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Three tracks meet, but not as a turnout</value></data>
+  <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Four or more tracks meet</value></data>
+  <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Track ends at an end plate off the end profile's tracks</value></data>
+  <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>End profile track without a track</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>End {0} has no track connected.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>End {0}, {1} has no track connected.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>upper track</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>lower track</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>left track</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>right track</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>middle track</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>track {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
+  <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
+  <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>
+  <data name="SymmetricFromRight" xml:space="preserve"><value>Symmetric from right</value></data>
+  <data name="SymmetricFromRightHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the right side are mirrored to the left side.</value></data>
   <data name="ReapplyScrewHolesFrom" xml:space="preserve"><value>Holes from</value></data>
   <data name="ReapplyScrewHoles" xml:space="preserve"><value>Reapply holes</value></data>
   <data name="Offset" xml:space="preserve"><value>Offset from centre (mm)</value></data>
@@ -276,7 +320,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>ground line</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>outline</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>guide pin holes</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Click the corners of the end profile; click the first corner to close it. The new outline replaces the old one.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Select a line to put a corner or an end plate on it; drag a corner, or type its position, to shape the module. A section divider has to fit the new outline.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Click the points of the landscape surface from left to right; press Enter to finish. It replaces the old ground line.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Click where a screw hole goes; it snaps to edges, other holes and the grid.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Click where a track goes; its rail top is always at the rail-top line.</value></data>
@@ -426,30 +470,30 @@
   <data name="SettingsFileInvalid" xml:space="preserve"><value>{0} isn't a Module Draw settings file.</value></data>
   <data name="SettingsFileName" xml:space="preserve"><value>Module Draw settings</value></data>
   <data name="ModTool_Select" xml:space="preserve"><value>Select</value></data>
-  <data name="ModTool_Joint" xml:space="preserve"><value>Section joint</value></data>
-  <data name="ModuleSelectHelp" xml:space="preserve"><value>Click a section joint or one of its points to select it; drag to move it (Shift: straight, Alt: without snapping). The ends stay on the module's edge. Delete removes the selection. Click an end plate to give it an end profile in the Ends pane.</value></data>
-  <data name="ModuleJointHelp" xml:space="preserve"><value>Click where the module is divided: a straight joint is added across the track there. Escape returns to Select.</value></data>
+  <data name="ModTool_Joint" xml:space="preserve"><value>Section divider</value></data>
+  <data name="ModuleSelectHelp" xml:space="preserve"><value>Click a section divider or one of its points to select it; drag to move it (Shift: straight, Alt: without snapping). The ends stay on the module's edge. Delete removes the selection. Click an end plate to give it an end profile in the Ends pane.</value></data>
+  <data name="ModuleJointHelp" xml:space="preserve"><value>Click where the module is divided: a straight divider is added across the track there. Escape returns to Select.</value></data>
   <data name="SectionsPane" xml:space="preserve"><value>Sections</value></data>
   <data name="Section" xml:space="preserve"><value>Section</value></data>
   <data name="SectionLength" xml:space="preserve"><value>Length along the track</value></data>
-  <data name="JointBetween" xml:space="preserve"><value>Joint between sections {0} and {1}</value></data>
+  <data name="JointBetween" xml:space="preserve"><value>Divider between sections {0} and {1}</value></data>
   <data name="JointDistance" xml:space="preserve"><value>Distance from the start along the track</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Add point</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Delete point</value></data>
-  <data name="JointPointsHelp" xml:space="preserve"><value>Type the points' positions, or drag them in the drawing. A new point is added after the selected one; move it to make the joint bend. The ends stay on the module's edge.</value></data>
-  <data name="SectionsHelp" xml:space="preserve"><value>A module of several sections is divided by section joints. Choose Section joint and click where the module is divided, then select the joint to set its exact position. Joints between sections always fit.</value></data>
+  <data name="JointPointsHelp" xml:space="preserve"><value>Type the points' positions, or drag them in the drawing. A new point is added after the selected one; move it to make the divider bend. The ends stay on the module's edge.</value></data>
+  <data name="SectionsHelp" xml:space="preserve"><value>A module of several sections is divided by section dividers. Choose Section divider and click where the module is divided, then select the divider to set its exact position. Dividers between sections always fit.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>This module has no outline to divide into sections.</value></data>
   <data name="AboutThisPage" xml:space="preserve"><value>About this page</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>There is no help for this page yet.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>How far into the locality the area in front of the door must be kept free.</value></data>
   <data name="RotationHelp" xml:space="preserve"><value>How far the pillar is turned counter-clockwise, in degrees.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>A new length moves the corner where the wall ends.</value></data>
-  <data name="JointDistanceHelp" xml:space="preserve"><value>Where the joint crosses the track, measured along the track from the module's first end.</value></data>
+  <data name="JointDistanceHelp" xml:space="preserve"><value>Where the divider crosses the track, measured along the track from the module's first end.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Number of sections</value></data>
-  <data name="SectionCountHelp" xml:space="preserve"><value>Divides the module into this many sections of the same length along the track. The joints there are now are replaced.</value></data>
+  <data name="SectionCountHelp" xml:space="preserve"><value>Divides the module into this many sections of the same length along the track. The dividers it has now are replaced.</value></data>
   <data name="EqualSections" xml:space="preserve"><value>Make equal</value></data>
   <data name="JointAngle" xml:space="preserve"><value>Angle from the start of the curve</value></data>
-  <data name="JointAngleHelp" xml:space="preserve"><value>Where the joint crosses the track, as the angle from where the curve starts. The joint is at right angles to the track, so the angle is the same at the track and at both edges.</value></data>
+  <data name="JointAngleHelp" xml:space="preserve"><value>Where the divider crosses the track, as the angle from where the curve starts. The divider is at right angles to the track, so the angle is the same at the track and at both edges.</value></data>
   <data name="EndProfileShortNameHelp" xml:space="preserve"><value>Written along the module end in module drawings, e.g. B96. Without it, the designation is used.</value></data>
   <data name="EndsPane" xml:space="preserve"><value>Ends</value></data>
   <data name="ExitEnd" xml:space="preserve"><value>End {0}</value></data>
@@ -458,15 +502,17 @@
   <data name="NoEndProfileYet" xml:space="preserve"><value>No end profile yet</value></data>
   <data name="RemoveEndProfile" xml:space="preserve"><value>No end profile</value></data>
   <data name="EndPlateNumber" xml:space="preserve"><value>End plate {0}</value></data>
-  <data name="ProfileFromLeftCorner" xml:space="preserve"><value>Centre line from left corner</value></data>
-  <data name="ProfileFromLeftCornerHelp" xml:space="preserve"><value>Where the end profile's centre line is on the end plate, measured from the plate's left corner as seen from outside the module. The part of the end profile beyond the plate isn't drawn and isn't checked when modules are joined.</value></data>
+  <data name="ProfileFromUpperEdge" xml:space="preserve"><value>From upper edge</value></data>
+  <data name="ProfileFromUpperEdgeHelp" xml:space="preserve"><value>How far the end profile's upper edge is from the module's upper edge, measured along the end plate. The upper edge is the same side of the module at both ends: the top edge when the module is drawn with its first end to the left. The part of the end profile beyond the plate isn't drawn and isn't checked when modules are joined.</value></data>
+  <data name="AddEndProfile" xml:space="preserve"><value>Add end profile</value></data>
+  <data name="AddEndProfileHelp" xml:space="preserve"><value>Add another end profile to this end plate, below those it has. It starts as a copy of the last one; choose its end profile and place it.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>A track is outside the end plate.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>None yet: end plates only</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>The module is drawn with end plates as wide as the width below. Give them end profiles in the module editor: click an end plate and choose its end profile in the Ends pane.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Enter the width of the end plates.</value></data>
   <data name="FlipCurve" xml:space="preserve"><value>Flip curve</value></data>
-  <data name="CannotRedraw" xml:space="preserve"><value>This module wasn't drawn from a template, so its end profiles and curve can't be changed here; its ends can still be flipped.</value></data>
-  <data name="BendsWillChange" xml:space="preserve"><value>The tracks of an end profile are off the centre of the end plate, so the bends of the section joints will move relative to the tracks. Check the joints afterwards. Continue?</value></data>
+  <data name="CannotRedraw" xml:space="preserve"><value>This module is drawn by hand, or wasn't drawn from a template, so it isn't redrawn: changing an end profile leaves its tracks and outline as they are, and its curve can't be flipped. Undo brings that back.</value></data>
+  <data name="BendsWillChange" xml:space="preserve"><value>The tracks of an end profile are off the centre of the end plate, so the bends of the section dividers will move relative to the tracks. Check the dividers afterwards. Continue?</value></data>
   <data name="Track" xml:space="preserve"><value>Track</value></data>
   <data name="TrackLength" xml:space="preserve"><value>Length</value></data>
   <data name="TrackPlatform" xml:space="preserve"><value>Platform</value></data>
@@ -574,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>The Module Registry didn't accept your API key ({0}). Check it in Settings: copy it again from your user settings in the Module Registry.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Enter your Module Registry API key in Settings first.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Imported from the Module Registry: {0} standards, {1} end profiles and {2} localities.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Collapse {0}</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Expand {0}</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Something here needs fixing: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Loading your work…</value></data>
 </root>

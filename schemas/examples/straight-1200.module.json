@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
     "module": {
-      "id": "5fdc9455-6ed5-4d14-ae5c-1e6b1db57e20",
+      "id": "2404a26b-40f6-47f1-a01f-9ca93fa3ae58",
       "name": "Straight 1200",
       "hasFremoDesignation": false,
       "standard": {
@@ -34,6 +34,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 1,
             "pose": {
@@ -51,6 +54,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Mirrored",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 2,
             "pose": {

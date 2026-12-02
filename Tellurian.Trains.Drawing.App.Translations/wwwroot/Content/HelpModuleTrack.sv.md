@@ -1,0 +1,16 @@
+# Spår
+
+Panelen *Spår* visar det markerade spåret, ritat som en polylinje: dess längd och dess punkter.
+
+- **Punkter**: X och Y för varje punkt, i millimeter från hörnet som är valt i **Mät från** i panelen *Redigera*, det nedre vänstra om du inte väljer ett annat, räknat in i modulen. Skriv dem på bråkdelen av en millimeter, eller dra punkterna i ritningen. Klicka på ett nummer för att markera den punkten.
+- **Lägg till punkt** lägger till en punkt mitt på linjen efter den markerade punkten; flytta den för att få spåret att bryta. **Ta bort punkt** tar bort den markerade punkten; ett spår har alltid minst två.
+- **Parallellt spår**: ange **c/c-avstånd** och välj **Kopiera till vänster** eller **Kopiera till höger** för att lägga till ett spår parallellt med det här, sett från punkt 1 mot den sista. Avståndet hålls längs varje linje, även i brytpunkterna. Dess ändar är fria, så anslut dem efter behov.
+- **Ta bort spår** tar bort spåret.
+
+## Rita spår
+
+Välj verktyget *Spår* och klicka spårets punkter. De fästs mot spårens ändar, markerade med ringar, som den inre änden av det raka spåret från en ändplatta; mot andra spårs punkter och linjer; och mot ändprofilernas spårlägen. Ett dubbelklick, eller Enter, avslutar spåret, Backsteg tar bort den sista punkten och Escape överger det.
+
+Ett spår som börjar eller slutar på ett annat spår, i en av dess punkter eller mellan dem, grenar av från det där: det är en växel. När du flyttar en punkt följer ändarna på spår som är anslutna där med, och ett spår som grenar av mellan punkten och dess grannar behåller sin plats längs den linjen.
+
+När en modul har ett spår som ritats eller ändrats för hand ritas den inte längre om från sin mall, så dess ändprofiler och kurva kan inte ändras i panelen *Ändar*; ångra ger tillbaka det.

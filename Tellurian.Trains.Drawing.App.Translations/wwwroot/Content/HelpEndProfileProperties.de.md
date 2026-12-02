@@ -13,7 +13,7 @@ Ist nichts ausgewählt, zeigt der Bereich das Endprofil selbst:
 
 Wähle ein Gleis, ein Schraubenloch oder einen Passstift aus, um es zu ändern; der Bereich trägt dann dessen Namen.
 
-- **Gleis**: der Abstand von der Mitte oder von der linken Kante, je nach *Messen von* im Bereich *Umriss*; die Spurweite; das Schienensystem: *Zweileiter*, *Dreileiter* oder *Zwei- und Dreileiter*, ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können; und eine Beschriftung. Wo Module in einer Anlagenzeichnung aneinanderstoßen, passt ein Zwei- und Dreileitergleis zu beiden, aber eine Zweileiteranlage nimmt es nur, wenn sie solche Module zulässt.
+- **Gleis**: der Abstand von der Mitte oder von der linken Kante, je nach *Messen von* im Bereich *Umriss*; die Spurweite; und eine Beschriftung. Ob ein Gleis Zweileiter oder Dreileiter ist, gehört nicht zum Endprofil: Es wird für jedes Ende eines Moduls angegeben, im Bereich *Enden* des Moduleditors.
 - **Schraubenloch** und **Passstift**: die Lage des Mittelpunkts, X und Y, und der Durchmesser.
 
 Sind mehrere Elemente ausgewählt, zeigt der Bereich, wie viele.

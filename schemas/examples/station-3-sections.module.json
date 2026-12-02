@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
     "module": {
-      "id": "76cf92f0-e2f4-4693-9a75-84af7ba81aa1",
+      "id": "898c6c7c-b808-4874-ae25-9338d8bd7a47",
       "name": "Station",
       "prefix": "SFj\u00E4",
       "number": 12,
@@ -54,6 +54,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 1,
             "pose": {
@@ -71,6 +74,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Mirrored",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 2,
             "pose": {

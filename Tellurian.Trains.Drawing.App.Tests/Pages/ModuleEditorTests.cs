@@ -65,13 +65,16 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context, isStation: false);
 
         Assert.IsEmpty(page.FindComponent<ModuleEditor>().Instance.Current!.Module.Tracks);
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
     }
 
     private static Point OnTrack(IRenderedComponent<DrawingPage> page, double distance) =>
         page.FindComponent<ModuleEditor>().Instance.Current!.Module.Drawing.MainPath!.ToPath().PoseAt(distance).Position;
 
     /// <summary>A click in the drawing, as the canvas script reports it: in module millimetres.</summary>
+    /// <summary>The validation warnings of the open module, shown by the problems indicator.</summary>
+    private static IReadOnlyList<string> Warnings(AppTestContext context) => context.Services.GetRequiredService<DrawingProblems>().Warnings;
+
     private static void Click(IRenderedComponent<DrawingPage> page, Point at)
     {
         var canvas = page.FindComponent<DrawingCanvas>();
@@ -102,6 +105,25 @@ public sealed class ModuleEditorTests
     }
 
     [TestMethod]
+    public void AnEndCanBeWiredForBothTwoAndThreeRail()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        Assert.IsTrue(page.Find("#rail-system-W-TwoRail").HasAttribute("checked"));
+        Assert.IsTrue(page.Find("#rail-system-W-TwoRail").HasAttribute("disabled"), "The only rail system an end is wired for can't be taken away.");
+        Assert.IsFalse(page.Find("#rail-system-W-ThreeRail").HasAttribute("checked"));
+
+        page.Find("#rail-system-W-ThreeRail").Change(true);
+
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail, RailSystem.ThreeRail }, editor.Current!.Module.Drawing.Exit("W")!.RailSystems);
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail }, editor.Current!.Module.Drawing.Exit("E")!.RailSystems);
+        Assert.IsFalse(page.Find("#rail-system-W-TwoRail").HasAttribute("disabled"));
+        page.Find("#undo").Click();
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail }, editor.Current!.Module.Drawing.Exit("W")!.RailSystems, "Wiring can be undone.");
+    }
+
+    [TestMethod]
     public void AnEndCanBeFlippedAndTheEndewenderFollows()
     {
         using var context = new AppTestContext();
@@ -116,6 +138,208 @@ public sealed class ModuleEditorTests
         page.Find("#undo").Click();
         Assert.AreEqual(before, editor.Current!.Module.IsEndProfileSwitcher, "Flipping can be undone.");
     }
+
+    [TestMethod]
+    public void ThroughTracksCanBeTakenAwayForAStationAndBroughtBack()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        Assert.IsNotEmpty(editor.Current!.Module.Drawing.TrackElements);
+
+        page.Find("#draw-through-tracks").Change(false);
+
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < TestTolerance.Precision),
+            "Only the straight tracks from the ends are left.");
+        page.Find("#end-track-length").Change("35");
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - 35) < TestTolerance.Precision));
+        page.Find("#undo").Click();
+        Assert.IsFalse(page.Find("#draw-through-tracks").HasAttribute("checked"));
+        page.Find("#undo").Click();
+        Assert.IsTrue(ModuleRedraw.DrawsThroughTracks(editor.Current!), "Taking them away can be undone.");
+        Assert.IsTrue(editor.Current!.Module.Drawing.TrackElements.Any(t => t.TrackLength > ModuleAutoDraw.DefaultEndTrackLength), "The through tracks are back.");
+    }
+
+    // A station's track drawn with the track tool between the inner ends of the straight tracks from the end plates, then
+    // a point of it typed exactly, in millimetres from the module's lower left corner.
+    [TestMethod]
+    public void TrackIsDrawnBetweenTheStraightTracksFromTheEndsAndItsPointsTyped()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        page.Find("#draw-through-tracks").Change(false);
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        Assert.HasCount(2, ends, "The inner ends of the straight tracks from the end plates.");
+
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, new Point((ends[0].X + ends[1].X) / 2, ends[0].Y + 40));
+        Click(page, ends[1]);
+        Press(page, "Enter");
+
+        var drawing = editor.Current!.Module.Drawing;
+        var track = drawing.TrackElements[^1];
+        Assert.HasCount(3, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(track));
+        Assert.IsEmpty(ModuleGeometry.FreeTrackEnds(drawing, SampleCatalogue.Instance.FindEndProfile), "Joined to both straight tracks.");
+        Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn from its template.");
+
+        page.Find("#tool-select").Click();
+        Click(page, new Point((ends[0].X * 3 + ends[1].X) / 4, ends[0].Y + 20));
+        Assert.IsNotNull(page.Find(".track-pane"));
+        var origin = Tellurian.Trains.Drawing.Editing.Modules.ModuleCoordinates.Origin(editor.Current!);
+        page.Find("#track-point-1-y").Change("123.4");
+        Assert.AreEqual(origin.Y + 123.4, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1])[1].Y, TestTolerance.Precision);
+    }
+
+    // The view panned and zoomed is remembered at once, and the module opens with it again instead of fitted.
+    [TestMethod]
+    public void TheModuleOpensWithTheViewItHadLast()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var canvas = page.FindComponent<DrawingCanvas>();
+        canvas.InvokeAsync(() => canvas.Instance.ViewChanged(321, 54, 1.75, canvas.Instance.Viewport.Width, canvas.Instance.Viewport.Height)).Wait();
+        Assert.IsTrue(context.Workbench.Values.ContainsKey(EditorState.StorageKey(page.Instance.Id.ToString())), "Stored at once.");
+
+        var reopened = context.Render<DrawingPage>(p => p.Add(x => x.Id, page.Instance.Id));
+        reopened.WaitForElement(".sections-pane");
+
+        var view = reopened.FindComponent<ModuleView>().Instance.View;
+        Assert.AreEqual(new Point(321, 54), view.Center);
+        Assert.AreEqual(1.75, view.Scale, TestTolerance.Precision);
+    }
+
+    // A pane collapses to its heading with the button in its upper right corner, which is remembered, and expands again.
+    [TestMethod]
+    public void APaneCollapsesToItsHeadingAndExpandsAgain()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        Assert.IsNotNull(page.Find(".ends-pane #draw-through-tracks"));
+
+        page.Find("#pane-toggle-moduleends").Click();
+        Assert.IsEmpty(page.FindAll(".ends-pane #draw-through-tracks"), "Only the heading is shown.");
+        Assert.AreEqual("false", page.Find("#pane-toggle-moduleends").GetAttribute("aria-expanded"));
+        Assert.AreEqual("ModuleEnds", context.Workbench.Values[Tellurian.Trains.Drawing.App.Editors.PaneStates.Key], "It is remembered.");
+        Assert.IsNotNull(page.Find(".sections-pane h2 + *"), "The other panes stay as they are.");
+
+        page.Find("#pane-toggle-moduleends").Click();
+        Assert.IsNotNull(page.Find(".ends-pane #draw-through-tracks"));
+        Assert.AreEqual(string.Empty, context.Workbench.Values[Tellurian.Trains.Drawing.App.Editors.PaneStates.Key]);
+    }
+
+    // A track added to the list has no track elements: the Tracks pane gets a warning sign, which stays while it is collapsed.
+    [TestMethod]
+    public void APaneWithSomethingToFixHasAWarningSignAlsoWhenCollapsed()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduletracks"));
+
+        page.Find("#add-track").Click();
+        Assert.IsNotNull(page.Find("#pane-problems-moduletracks"));
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduleends"), "Only the pane where it is fixed.");
+
+        page.Find("#pane-toggle-moduletracks").Click();
+        Assert.IsNotNull(page.Find("#pane-problems-moduletracks"), "Also while collapsed.");
+    }
+
+    // The track plan pane shows the total track length, and no problems are reported; a track drawn at a right angle from
+    // the middle of another isn't a turnout: it is reported in the problems indicator, flagged on the pane and marked in the drawing.
+    [TestMethod]
+    public void TrackPlanPaneShowsTheLengthAndWhereTracksDoNotMeetAsATurnout()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        StringAssert.Contains(page.Find("#total-track-length").TextContent, "2000");
+        Assert.IsEmpty(Warnings(context));
+
+        page.Find("#draw-through-tracks").Change(false);
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, ends[1]);
+        Press(page, "Enter");
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduletrackplan"), "Joined end to end.");
+
+        var middle = Point.Lerp(ends[0], ends[1], 0.5);
+        Click(page, middle);
+        Click(page, new Point(middle.X, middle.Y + 150));
+        Press(page, "Enter");
+        Assert.HasCount(1, Warnings(context).Where(w => w.StartsWith("Three tracks meet, but not as a turnout", StringComparison.Ordinal)));
+        Assert.IsNotNull(page.Find("#pane-problems-moduletrackplan"));
+        Assert.HasCount(1, page.FindAll(".editor-problem"));
+    }
+
+    // Measured from the upper right corner, a point typed 100 mm in from it lies 100 mm left of and below that corner; a
+    // track copied parallel to the left lies the c/c distance from it; and the grid spacing and corner are remembered.
+    [TestMethod]
+    public void PointsAreTypedFromTheChosenCornerAndTracksCopiedParallel()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        page.Find("#draw-through-tracks").Change(false);
+        page.Find("#snap-grid").Change("1");
+        page.Find("#measure-corner").Change(nameof(Tellurian.Trains.Drawing.Editing.Modules.ModuleCorner.UpperRight));
+        Assert.AreEqual("1", context.Workbench.Values[ModuleEditor.GridSpacingKey]);
+        Assert.AreEqual("UpperRight", context.Workbench.Values[ModuleEditor.CornerKey]);
+
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        page.Find("#tool-track").Click();
+        Click(page, ends[0]);
+        Click(page, ends[1]);
+        Press(page, "Enter");
+        page.Find("#tool-select").Click();
+        Click(page, Point.Lerp(ends[0], ends[1], 0.5));
+
+        page.Find("#track-point-0-x").Change("100");
+        var corner = Tellurian.Trains.Drawing.Editing.Modules.ModuleCoordinates.Origin(editor.Current!, Tellurian.Trains.Drawing.Editing.Modules.ModuleCorner.UpperRight);
+        var points = () => Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1]);
+        Assert.AreEqual(corner.X - 100, points()[0].X, TestTolerance.Precision);
+
+        var before = points();
+        page.Find("#parallel-distance").Change("50");
+        page.Find("#parallel-left").Click();
+        var copy = points();
+        Assert.AreEqual(50, Measure.PointToSegment(copy[0], before[0], before[1]), 1e-6, "A new track 50 mm from it.");
+    }
+
+    // The outline drawn by hand: a corner put on the upper side and typed 50 mm higher, and an end plate put on the side,
+    // which gets an end profile in the Ends pane though the module, drawn by hand now, isn't redrawn.
+    [TestMethod]
+    public void OutlineGetsACornerAndAnEndPlateOnASide()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        var drawing = editor.Current!.Module.Drawing;
+        var side = Enumerable.Range(0, drawing.Sides.Count).MaxBy(i => Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, i).Average(p => p.Y));
+        var corners = Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, side);
+
+        page.Find("#tool-outline").Click();
+        Click(page, Point.Lerp(corners[0], corners[1], 0.3));
+        Assert.IsNotNull(page.Find(".outline-pane #add-outline-corner"), "The line is selected.");
+        page.Find("#add-end-plate").Click();
+        Assert.HasCount(3, editor.Current!.Module.Drawing.EndPlates, "An end plate in the middle of the side.");
+
+        var plateId = editor.Current!.Module.Drawing.EndPlates[^1].Id;
+        page.Find($"#end-profile-plate-{plateId}").Change(B96.Id.ToString());
+        Assert.AreEqual(B96.Id, editor.Current!.Module.Drawing.ExitsOn(plateId).Single().EndProfile.Id, "It gets an end profile without redrawing.");
+        Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn.");
+
+        Click(page, Point.Lerp(corners[0], corners[1], 0.1));
+        page.Find("#add-outline-corner").Click();
+        var y = page.Find("#outline-corner-y");
+        var shownY = double.Parse(y.GetAttribute("value")!, System.Globalization.CultureInfo.InvariantCulture);
+        y.Change((shownY + 50).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Assert.IsTrue(Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(editor.Current!.Module.Drawing, side).Max(p => p.Y) > corners.Max(p => p.Y) + 49,
+            "The corner is 50 mm higher.");
+    }
+
+    private static EndProfile B96 => SampleCatalogue.Instance.FindEndProfile("FREMO-H0-B96", "H0")!;
 
     [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
@@ -142,20 +366,20 @@ public sealed class ModuleEditorTests
         var through = editor.Current!.Module.Tracks.Single();
         Assert.AreEqual(("1", true, true, Length / 1000, false), (through.Designation, through.IsMain, through.IsScheduled, through.Length, through.IsStub), "The through track runs from end to end.");
         Assert.AreEqual("2 m", page.Find(".track-length").TextContent);
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
 
         page.Find("#add-track").Click();
 
         var added = editor.Current!.Module.Tracks[1];
         Assert.AreEqual(("2", true, 0d), (added.Designation, added.IsScheduled, added.Length));
         Assert.AreEqual("Track 2", page.Find("#track-title").TextContent);
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "Track 2 has no track elements");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "Track 2 has no track elements");
 
         Assert.AreEqual(2, added.Id, "A new track gets the lowest id that no track has.");
         page.Find(".element-track").Change(added.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
         Assert.AreEqual(Length / 1000, editor.Current!.Module.Tracks[1].Length, "The element now gives the added track its length.");
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "Track 1 has no track elements");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "Track 1 has no track elements");
 
         page.Find("#undo").Click();
         Assert.AreEqual(through.Id, editor.Current!.Module.Drawing.TrackElements[0].StationTrackId, "Each change can be undone.");
@@ -177,7 +401,7 @@ public sealed class ModuleEditorTests
 
         var track = page.FindComponent<ModuleEditor>().Instance.Current!.Module.Tracks.Single();
         Assert.AreEqual(("1", Length / 1000), (track.Designation, track.Length));
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
     }
 
     [TestMethod]
@@ -234,7 +458,7 @@ public sealed class ModuleEditorTests
 
         page.Find("#remove-track").Click();
 
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "An operation location has at least one");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "An operation location has at least one");
 
         Assert.IsEmpty(editor.Current!.Module.Tracks);
         Assert.HasCount(elements, editor.Current.Module.Drawing.TrackElements);
@@ -353,6 +577,24 @@ public sealed class ModuleEditorTests
         Assert.AreEqual("1300 mm", page.Find("#section-length-2").TextContent);
     }
 
+    // A joint's points are handles to drag only while working with joints, so they don't clutter the drawing otherwise.
+    [TestMethod]
+    public void JointHandlesShowOnlyWhileWorkingWithJoints()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        page.Find("#tool-joint").Click();
+        Click(page, OnTrack(page, 700));
+        Assert.HasCount(2, page.FindAll(".editor-handle"), "With the joint tool, the new joint's two ends.");
+
+        page.Find("#tool-select").Click();
+        Press(page, "Escape");
+        Assert.IsEmpty(page.FindAll(".editor-handle"), "Nothing selected, no handles.");
+
+        Click(page, OnTrack(page, 700));
+        Assert.HasCount(2, page.FindAll(".editor-handle"), "The selected joint's.");
+    }
+
     [TestMethod]
     public void SelectedJointsPositionIsTypedExactly()
     {
@@ -363,7 +605,7 @@ public sealed class ModuleEditorTests
         page.Find("#tool-select").Click();
 
         Click(page, OnTrack(page, 700));
-        Assert.AreEqual("Joint between sections 1 and 2", page.Find("#joint-title").TextContent);
+        Assert.AreEqual("Divider between sections 1 and 2", page.Find("#joint-title").TextContent);
         var distance = page.Find(".joint-position .number-field-input");
         distance.Input("1234");
         distance.Change("1234");
@@ -475,7 +717,7 @@ public sealed class ModuleEditorTests
 
         Press(page, "2");
         Assert.IsTrue(page.Find("#tool-joint").ClassList.Contains("primary"));
-        Assert.AreEqual("Section joint (2)", page.Find("#tool-joint").GetAttribute("title"));
+        Assert.AreEqual("Section divider (2)", page.Find("#tool-joint").GetAttribute("title"));
 
         Press(page, "1");
         Assert.IsTrue(page.Find("#tool-select").ClassList.Contains("primary"));

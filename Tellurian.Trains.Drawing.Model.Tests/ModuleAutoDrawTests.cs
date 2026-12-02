@@ -360,8 +360,20 @@ public sealed class ModuleAutoDrawTests
     }
 
     [TestMethod]
-    public void ZeroThroughTracksDrawsBaseboardOnly() =>
-        Assert.IsEmpty(Drawing(Draw(Parameters(straight: 1000, exits: [West, East]) with { NumberOfThroughTracks = 0 })).TrackElements);
+    public void ZeroThroughTracksDrawsOnlyTheStraightTracksFromTheEnds()
+    {
+        var tracks = Drawing(Draw(Parameters(straight: 1000, exits: [West, East]) with { NumberOfThroughTracks = 0 })).TrackElements;
+
+        Assert.HasCount(2, tracks, "One from each end plate, for the single-track end profiles.");
+        Assert.IsTrue(tracks.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < Precision));
+    }
+
+    [TestMethod]
+    public void StraightTracksFromTheEndsAreAsLongAsTheParametersSay()
+    {
+        var tracks = Drawing(Draw(Parameters(straight: 1000, exits: [West, East]) with { NumberOfThroughTracks = 0, EndTrackLength = 55 })).TrackElements;
+        Assert.IsTrue(tracks.All(t => Math.Abs(t.TrackLength - 55) < Precision));
+    }
 
     [TestMethod]
     public void UndefinedDirectionsUseRegisteredOrder()

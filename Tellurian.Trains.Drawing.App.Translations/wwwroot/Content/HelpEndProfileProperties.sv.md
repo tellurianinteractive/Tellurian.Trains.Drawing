@@ -13,7 +13,7 @@ När inget är markerat visar panelen själva ändprofilen:
 
 Markera ett spår, ett skruvhål eller en styrpinne för att ändra den; panelen får då dess namn.
 
-- **Spår**: avståndet från mitten, eller från vänsterkanten, enligt *Mät från* i panelen *Kontur*; spårvidden; rälssystemet: *Tvåräls*, *Treräls* eller *Två- och treräls*, ett trerälsspår som även tvårälsmateriel kan köra på; och en etikett. Där moduler möts i en banritning passar ett två- och trerälsspår mot båda, men en tvårälsbana tar det bara om den tillåter sådana moduler.
+- **Spår**: avståndet från mitten, eller från vänsterkanten, enligt *Mät från* i panelen *Kontur*; spårvidden; och en etikett. Om spåret är tvåräls eller treräls hör inte till ändprofilen: det anges för varje ände av en modul, i panelen *Ändar* i modulredigeraren.
 - **Skruvhål** och **styrpinne**: centrums läge, X och Y, och diametern.
 
 När flera föremål är markerade visar panelen hur många.

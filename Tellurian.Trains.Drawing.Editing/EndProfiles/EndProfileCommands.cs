@@ -181,6 +181,13 @@ public static class EndProfileCommands
             return profile.With(edited => { edited.ScrewHoles = [.. source.ScrewHoles.Where(h => plate is null || plate.Encloses(h.Center, h.Diameter / 2))]; });
         });
 
+    /// <summary>
+    /// Makes the end profile symmetric (<see cref="EndProfileSymmetry"/>): its centre line in the middle of the plate, and
+    /// the plate edge, tracks and screw holes of side <paramref name="keep"/> mirrored to the other. Without a plate nothing changes.
+    /// </summary>
+    public static IEditCommand<EndProfile> MakeSymmetric(ProfileSide keep) =>
+        new EditCommand<EndProfile>("Make symmetric", profile => EndProfileSymmetry.Symmetric(profile, keep) ?? profile);
+
     /// <summary>Mirrors the screw holes of one side to the other, making them symmetric; existing mirrored holes aren't duplicated.</summary>
     public static IEditCommand<EndProfile> MirrorScrewHoles(double tolerance = Tolerance.Length) =>
         new EditCommand<EndProfile>("Mirror screw holes", profile =>

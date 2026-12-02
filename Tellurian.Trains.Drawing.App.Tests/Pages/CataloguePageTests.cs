@@ -26,6 +26,19 @@ public sealed class CataloguePageTests
         Assert.IsLessThan(SampleCatalogue.Instance.EndProfiles.Count, endProfiles.FindAll(".end-profiles tbody tr").Count);
     }
 
+    // The catalogue opened without a tab, e.g. from the menu, shows the tab chosen last.
+    [TestMethod]
+    public void TheCatalogueOpensOnTheTabChosenLast()
+    {
+        using var context = new AppTestContext();
+        var navigation = context.Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
+        Assert.AreEqual("endprofiles", context.Workbench.Values[CataloguePage.TabKey]);
+
+        context.Render<CataloguePage>();
+        Assert.EndsWith("catalogue/endprofiles", navigation.Uri);
+    }
+
     [TestMethod]
     public void ListsTheBuiltInEndProfilesAndStandards()
     {
