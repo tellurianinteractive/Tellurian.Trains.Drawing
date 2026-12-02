@@ -1,5 +1,21 @@
 # Release Notes
 
+## Release 0.14.0
+Released 2026-12-02
+- Tracks of a module are drawn with the *Track* tool, point by point, as lines between points. Points snap to the ends of tracks, to points and lines of other tracks and to the end profiles' track positions; double-click or Enter finishes the track. A track that starts or ends on another track, also between its points, branches off it as a turnout.
+- The *Track* pane lists the selected track's points, to tenths of a millimetre, where points can be typed, added and deleted. Points can also be dragged in the drawing; tracks joined there follow.
+- *Parallel track* in the *Track* pane copies the selected track to the left or right at a given c/c distance, kept also at the bends.
+- *Snap grid* and *Measure from* in the *Edit* pane: points snap to a grid of the chosen spacing, and positions are typed and shown in millimetres from a corner of the module, the lower left one unless you choose another.
+- The outline of a module is drawn as any polygon with the *Outline* tool and pane: add corners, drag or type them, and delete them. *Add end plate* puts an end plate on any straight side, also an angled one.
+- In the *Ends* pane, end profiles are placed *From upper edge*, the same measure at both ends, and several end profiles can sit on one plate with *Add end profile*.
+- A station module can be made without through tracks: choose *Operation location* on the *New module* page, or untick *Draw through tracks* in the *Ends* pane. Each end profile track then gets a short *Straight track from the ends* (20 mm unless you change it), whose inner end is where the station's tracks are joined.
+- The *Track plan* pane shows the total length of the module's tracks. The tracks are checked: turnouts that can't be built, tracks that end at an end plate off the end profile's tracks, and end profile tracks with no track joined, e.g. *End B, upper track has no track connected*. Problems are listed in the problems list and marked in the drawing.
+- A module whose tracks or outline you have drawn by hand is no longer redrawn from its template.
+- The rail system belongs to each end of a module, not to the end profile: in the *Ends* pane, tick *Two-rail*, *Three-rail* or both for how the end is wired. Ends in older files keep what their end profile said.
+- The end profile editor can make a profile *Symmetric from left* or *Symmetric from right*.
+- Every pane can be collapsed to its heading with the arrow in its upper right corner, and stays collapsed, also in the other editors. A warning sign on a pane tells that there is something to fix in it.
+- A loading ring shows while your work is restored when the app starts.
+
 ## Release 0.13.1
 Released 2026-12-01
 - In the end profile editor, *Measure from* *Rail top and centre line* measures sideways from the middle of the plate as it is now, so the centre stays in the middle after one side of the plate is widened. Heights are still from rail top.

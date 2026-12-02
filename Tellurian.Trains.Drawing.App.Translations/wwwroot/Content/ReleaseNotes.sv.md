@@ -1,5 +1,21 @@
 # Versionsinformation
 
+## Version 0.14.0
+Utgiven 2026-12-02
+- En moduls spår ritas med verktyget *Spår*, punkt för punkt, som linjer mellan punkterna. Punkterna fäster mot spårens ändar, mot andra spårs punkter och linjer och mot ändprofilernas spårlägen; dubbelklick eller Enter avslutar spåret. Ett spår som börjar eller slutar på ett annat spår, även mellan dess punkter, grenar av från det som en växel.
+- Panelen *Spår* listar det valda spårets punkter, på tiondels millimeter, där punkter kan skrivas in, läggas till och tas bort. Punkterna kan också dras i ritningen; spår som är anslutna där följer med.
+- *Parallellt spår* i panelen *Spår* kopierar det valda spåret till vänster eller höger på ett angivet spåravstånd, som hålls även i brytpunkterna.
+- *Fästrutnät* och *Mät från* i panelen *Redigera*: punkter fäster mot ett rutnät med vald delning, och lägen skrivs in och visas i millimeter från ett hörn av modulen, det nedre vänstra om du inte väljer ett annat.
+- En moduls kontur ritas som en valfri polygon med verktyget och panelen *Kontur*: lägg till hörn, dra eller skriv in dem och ta bort dem. *Lägg till ändplatta* sätter en ändplatta på valfri rak sida, även en vinklad.
+- I panelen *Ändar* placeras ändprofiler *Från övre kanten*, samma mått i båda ändarna, och flera ändprofiler kan sitta på en platta med *Lägg till ändprofil*.
+- En stationsmodul kan göras utan genomgående spår: välj *Driftplats* på sidan *Ny modul*, eller bocka ur *Rita genomgående spår* i panelen *Ändar*. Varje spår i ändprofilen får då ett kort *Rakt spår från ändarna* (20 mm om du inte ändrar det), vars inre ände är där stationens spår ansluts.
+- Panelen *Spårplan* visar den totala längden på modulens spår. Spåren kontrolleras: växlar som inte kan byggas, spår som slutar vid en ändplatta utanför ändprofilens spår och spår i ändprofilen som inget spår ansluter till, t.ex. *Ände B, övre spåret har inget spår anslutet*. Problemen visas i problemlistan och markeras i ritningen.
+- En modul vars spår eller kontur du har ritat för hand ritas inte längre om från sin mall.
+- Rälssystemet hör till varje ände av en modul, inte till ändprofilen: bocka i *Tvåräls*, *Treräls* eller båda i panelen *Ändar* för hur änden är kopplad. Ändar i äldre filer behåller vad deras ändprofil angav.
+- Ändprofilredigeraren kan göra en profil *Symmetrisk från vänster* eller *Symmetrisk från höger*.
+- Varje panel kan fällas ihop till sin rubrik med pilen i dess övre högra hörn och förblir ihopfälld, även i de andra redigerarna. En varningsskylt på en panel visar att det finns något att rätta i den.
+- En laddningsring visas medan ditt arbete återställs när appen startar.
+
 ## Version 0.13.1
 Utgiven 2026-12-01
 - I ändprofilredigeraren mäter *Mät från* *RÖK och mittlinjen* i sidled från plattans mitt som den är nu, så mitten stannar i mitten när ena sidan av plattan har breddats. Höjder mäts fortfarande från RÖK.
