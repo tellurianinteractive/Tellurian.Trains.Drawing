@@ -247,11 +247,8 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Används för</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Skarvbult</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Styrpinne</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Rälssystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Tvåräls</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Treräls</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Två- och treräls</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Två- och treräls är ett trerälsspår som även tvårälsmateriel kan köra på. En tvårälsbana tar det bara om den tillåter sådana moduler; en trerälsbana gör det alltid.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Rälssystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Hur änden är kopplad: tvåräls, treräls eller båda. Det avgör bara vilka moduler den kan kopplas ihop med. En tvårälsbana tar en ände kopplad för båda bara om den tillåter sådana moduler.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Valfritt (rekommenderat)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Ändprofilens kontur</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Marklinje</value></data>
@@ -264,7 +261,7 @@
   <data name="EndTrackLength" xml:space="preserve"><value>Rakt spår från ändarna</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hur långt det raka spåret är som varje ändprofils spår får från ändplattan in i modulen, t.ex. biten som löds fast vid ändplattan. Dess inre ände, markerad med en ring, är där stationens spår ansluts. Ändras det flyttas den punkten, och spår som är anslutna där följer med.</value></data>
   <data name="ModTool_Track" xml:space="preserve"><value>Spår</value></data>
-  <data name="TrackToolHelp" xml:space="preserve"><value>Klicka spårets punkter; de fästs mot spårens ändar (ringarna), mot spårs punkter och linjer och mot ändprofilernas spårlägen. Börja eller sluta på ett annat spår för att grena av från det. Enter avslutar spåret, Backsteg tar bort den sista punkten, Escape överger det.</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicka spårets punkter; de fästs mot spårens ändar (ringarna), mot spårs punkter och linjer och mot ändprofilernas spårlägen. Börja eller sluta på ett annat spår för att grena av från det. Dubbelklick eller Enter avslutar spåret, Backsteg tar bort den sista punkten, Escape överger det.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Spår</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Längd {0} mm</value></data>
   <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen i mm från hörnet som är valt i Mät från, eller dra dem i ritningen. Spår som är anslutna i en punkt följer med den. Vänster och höger är sett från punkt 1 mot den sista.</value></data>
@@ -288,11 +285,18 @@
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Var på linjen ändplattans mitt är, i mm från linjens början; dess mitt om du inte anger något annat.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Spårplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Total spårlängd {0} mm</value></data>
-  <data name="NoTrackProblems" xml:space="preserve"><value>Inga problem: varje växel har ett spår in och två ut, och spåren möter ändprofilerna.</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spår möts, men inte som en växel</value></data>
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fyra eller fler spår möts</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spåret slutar vid en ändplatta utanför ändprofilens spår</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Ändprofilens spår utan anslutet spår</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ände {0} har inget spår anslutet.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ände {0}, {1} har inget spår anslutet.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>övre spåret</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>nedre spåret</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>vänstra spåret</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>högra spåret</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>mittersta spåret</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>spår {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Spegla skruvhål</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk från vänster</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gör ändprofilen symmetrisk: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på vänster sida speglas till höger sida.</value></data>
@@ -616,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog inte din API-nyckel ({0}). Kontrollera den i Inställningar: kopiera den igen från dina användarinställningar i Modulregistret.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Mata först in din API-nyckel till Modulregistret i Inställningar.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importerat från Modulregistret: {0} standarder, {1} ändprofiler och {2} lokaler.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Fäll ihop {0}</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Fäll ut {0}</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Något här behöver rättas: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Läser in ditt arbete…</value></data>
 </root>

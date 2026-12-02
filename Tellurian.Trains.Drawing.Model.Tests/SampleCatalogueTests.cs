@@ -37,7 +37,6 @@ public sealed class SampleCatalogueTests
         {
             Assert.IsNotEmpty(profile.Standards, $"{profile} belongs to no standard.");
             Assert.IsTrue(profile.Standards.All(r => Catalogue.FindStandard(r.Id)?.ShortName == r.Name), $"{profile} refers to an unknown standard.");
-            Assert.IsTrue(profile.Tracks.All(t => t.RailSystem == Catalogue.FindStandard(profile.Standards[0].Id)!.RailSystem), $"{profile} has tracks of another rail system than its standard.");
             Assert.IsNotNull(profile.Source, $"{profile} has no source document (CA-1).");
         }
         Assert.IsTrue(Catalogue.AddOns.All(a => Catalogue.FindStandard(a.BaseStandardId) is not null));
@@ -145,10 +144,12 @@ public sealed class SampleCatalogueTests
     }
 
     [TestMethod]
-    public void TwoRailAndThreeRailAreIncompatible()
+    // The rail system is the module end's, not the end profile's (decision 22 of the Models' CrossAppReview.md).
+    public void EndsWiredTwoRailAndThreeRailAreIncompatible()
     {
-        Assert.AreEqual(JointFit.Incompatible, Fit("MMM480", "MMM480-3R"));
-        var result = JointFitEvaluator.Evaluate(Profile("MMM480"), ProfileOrientation.Normal, Profile("MMM480-3R"), ProfileOrientation.Normal);
+        var result = JointFitEvaluator.Evaluate(Profile("MMM480"), ProfileOrientation.Normal, null, Profile("MMM480-3R"), ProfileOrientation.Normal, null,
+            railSystemsA: [RailSystem.TwoRail], railSystemsB: [RailSystem.ThreeRail]);
+        Assert.AreEqual(JointFit.Incompatible, result.Fit);
         Assert.IsTrue(result.Differences.HasFlag(FitDifferences.RailSystem));
     }
 

@@ -4,6 +4,7 @@ Panelen *Ändar* visar modulens ändar och deras ändprofiler.
 
 - **Ände A**, **Ände B**: välj en annan ändprofil i modulens skala, även av en annan standard, t.ex. FREMO i ena änden och MMM i den andra. Modulen ritas om med den nya ändprofilen; ändplattan behåller sin bredd.
 - **Vänd** vänder ändplattan andra sidan ut, så att en osymmetrisk ändprofils höga sida hamnar på andra sidan av spåret. Bara osymmetriska ändprofiler kan vändas.
+- **Rälssystem**: kryssa i *Tvåräls*, *Treräls* eller båda för hur änden är kopplad. Det avgör bara vilka moduler änden kan kopplas ihop med; inne i modulen är det bara spår. En ände kopplad för båda passar mot både en tvåräls- och en trerälsmodul, men en tvårälsbana tar den bara om den tillåter sådana moduler. En ny ände är tvåräls, eller som dess standard säger; en ände i en fil som sparades innan inställningen fanns visar vad dess ändprofil sa.
 - **Ändevändare**: ikryssad när den osymmetriska ändprofilen ligger på olika sidor av spåret i de två ändarna. Den följer med när du vänder en ände; att kryssa i den vänder ände B.
 
 ## Ändplattor utan ändprofiler

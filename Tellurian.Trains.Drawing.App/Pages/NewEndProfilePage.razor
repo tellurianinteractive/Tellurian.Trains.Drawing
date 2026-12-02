@@ -168,7 +168,6 @@
             PlateBottom = -(form.TrackHeight!.Value + form.HeightFromTrackBed!.Value),
             TrackOffsets = EndProfileTemplate.CentredOffsets(form.TrackCount ?? 0, form.CentreDistance ?? 0),
             Gauge = form.Gauge!.Value,
-            RailSystem = standard.RailSystem ?? default,
             ScrewHoles = holesFrom?.ScrewHoles.Select(h => h.Center).ToList() ?? [],
             ScrewHoleDiameter = holesFrom?.ScrewHoles.FirstOrDefault()?.Diameter ?? 8,
             ScrewHolePattern = holesFrom?.ScrewHolePattern,

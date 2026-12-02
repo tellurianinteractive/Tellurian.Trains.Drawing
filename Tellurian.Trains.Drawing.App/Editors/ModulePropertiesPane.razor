@@ -10,8 +10,8 @@
 @if (_content is { } content)
 {
     var module = content.Module;
-    <section class="pane module-properties" aria-label="@T["Properties"]">
-        <h2>@T["Properties"] <HelpButton For="ModuleProperties" Title="@T["Properties"]" AlignEnd="true" /></h2>
+    var problems = Problems(module).ToList();
+    <EditorPane Class="module-properties" Title="@T["Properties"]" Help="ModuleProperties" Problems="problems.Count">
         <div class="property-grid">
             <TextField Label="@T["ModulePrefix"]" Value="@module.Prefix" ValueChanged="v => ApplyAsync(module.WithPrefix(v))" />
             <TextField Label="@T["ModuleNumber"]" Value="@module.Number?.ToString(CultureInfo.CurrentCulture)" ValueChanged="SetNumberAsync" />
@@ -19,7 +19,6 @@
             <TextField Label="@T["ModuleOwners"]" Help="@T["ModuleOwnersHelp"]" Value="@module.ModuleOwners" ValueChanged="v => ApplyAsync(module.WithModuleOwners(v))" />
             <TextField Label="@T["PackageLabel"]" Help="@T["PackageLabelHelp"]" Value="@module.PackageLabel" ValueChanged="v => ApplyAsync(module.With(c => c.PackageLabel = string.IsNullOrWhiteSpace(v) ? null : v.Trim()))" />
         </div>
-        @{ var problems = Problems(module).ToList(); }
         @if (problems.Count > 0)
         {
             <ul class="error module-problems" role="alert">
@@ -35,7 +34,7 @@
         {
             <p class="error" role="alert">@_message</p>
         }
-    </section>
+    </EditorPane>
 }
 
 @code {

@@ -56,6 +56,15 @@ else if (draft is not null)
         <p class="pane-help">@T["EditorComing"]</p>
     </section>
 }
+else if (message is not null)
+{
+    <p class="error" role="alert">@message</p>
+}
+else
+{
+    @* The draft is being read, with the catalogue and settings it needs, which takes a moment at start. *@
+    <LoadingRing Text="@T["LoadingWork"]" />
+}
 
 @code {
     /// <summary>The IO action running, if any (BusyButton).</summary>

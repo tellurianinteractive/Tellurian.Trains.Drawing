@@ -54,9 +54,18 @@ public sealed class EditorSession<TDocument> : IAsyncDisposable where TDocument 
     public async Task<bool> FlushAsync(CancellationToken cancellationToken = default)
     {
         var saved = await Autosave.FlushAsync(cancellationToken);
+        await StoreStateAsync(cancellationToken);
+        return saved;
+    }
+
+    /// <summary>
+    /// Stores the editor state now, e.g. when the view has changed, so that the editor reopens with it also when the
+    /// browser was closed without the editor closing first.
+    /// </summary>
+    public async Task StoreStateAsync(CancellationToken cancellationToken = default)
+    {
         if (CaptureState is { } capture)
             await _workbench.SetValueAsync(EditorState.StorageKey(_key), JsonSerializer.Serialize(capture(), WorkbenchJsonContext.Default.EditorState), cancellationToken);
-        return saved;
     }
 
     public async ValueTask DisposeAsync()

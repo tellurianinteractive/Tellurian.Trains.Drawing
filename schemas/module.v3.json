@@ -861,6 +861,18 @@
             "Mirrored"
           ]
         },
+        "railSystems": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "TwoRail",
+              "ThreeRail"
+            ]
+          }
+        },
         "railTopOffset": {
           "type": "number"
         },

@@ -168,6 +168,9 @@ public static class ModuleEnds
     private static ModuleFileContent? Direct(ModuleFileContent content, Catalogue catalogue, Func<ModuleDrawing, ModuleDrawing?> change)
     {
         if (change(content.Module.Drawing) is not { } drawing) return null;
+        EndProfile? lookup(Guid id) => Profile(content, catalogue, id);
+        drawing = WithEndTracksFollowing(content.Module.Drawing, drawing, lookup);
+        drawing = WithEndTracks(drawing, lookup);
         var module = content.Module.With(m => m.Drawing = drawing.WithInferredExitDirections());
         try
         {
@@ -203,6 +206,8 @@ public static class ModuleEnds
             PlateId = plateId,
             PlateOffset = 0,
             Pose = plate.ExitPose(0),
+            // Wired as the module's first exit that says, else two-rail.
+            RailSystems = [.. drawing.Exits.FirstOrDefault(e => e.RailSystems is { Count: > 0 })?.RailSystems ?? [RailSystem.TwoRail]],
         };
         return drawing.With(d => d.Exits = [.. d.Exits, exit]);
     }
@@ -246,6 +251,11 @@ public static class ModuleEnds
     /// tracks. Its inner end is a track joint, which moves along the track (<see cref="TrackJoints.Moved"/>), so tracks drawn
     /// from it follow. Nothing changes for a module with through tracks or for a length that isn't positive.
     /// </summary>
+    /// <remarks>
+    /// The straight tracks are found where they are drawn: a track of one straight line, as long as the length set before,
+    /// from within the joint tolerance of an end profile track position into the module. So they are found also when the
+    /// end profile in the catalogue differs a little from the module's own copy, or an end plate was moved by hand.
+    /// </remarks>
     public static IEditCommand<ModuleFileContent> SetEndTrackLength(double length, Catalogue catalogue) =>
         new EditCommand<ModuleFileContent>("Change straight track from the ends", content =>
         {
@@ -253,19 +263,117 @@ public static class ModuleEnds
             if (drawing.AutoDraw is not { } record || record.Parameters.NumberOfThroughTracks != 0 || length <= 0) return content;
             var old = ModuleAutoDraw.EndTrackLength(record.Parameters);
             if (Math.Abs(length - old) <= Tolerance.Length) return content;
+            var tolerance = FitTolerances.Default.Joint;
             foreach (var exit in drawing.Exits)
             {
                 if (Profile(content, catalogue, exit.EndProfile.Id) is not { } profile) continue;
                 foreach (var position in ModuleGeometry.TrackPositions(exit, profile))
-                    drawing = TrackJoints.Moved(drawing, position.Position - position.Forward * old, position.Position - position.Forward * length);
+                {
+                    if (EndTrack(drawing, position, old, tolerance) is not var (outer, inner)) continue;
+                    var direction = inner - outer;
+                    drawing = TrackJoints.Moved(drawing, inner, outer + direction * (length / direction.Length));
+                }
             }
             drawing = drawing.With(edited => edited.AutoDraw = record with { Parameters = record.Parameters with { EndTrackLength = length } });
+            drawing = WithEndTracks(drawing, id => Profile(content, catalogue, id));
             return content with { Module = content.Module.With(m => m.Drawing = drawing) };
         });
+
+    /// <summary>
+    /// <paramref name="content"/> with a straight track from each end profile track that has none, for a module drawn without
+    /// through tracks: so that every end profile track has its track to join the module's tracks to, also in a module whose
+    /// end profiles were changed before the straight tracks followed them. Unchanged for a module with through tracks.
+    /// </summary>
+    public static ModuleFileContent WithEndTracks(ModuleFileContent content, Func<Guid, EndProfile?> endProfiles)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        var drawing = WithEndTracks(content.Module.Drawing, endProfiles);
+        return ReferenceEquals(drawing, content.Module.Drawing) ? content : content with { Module = content.Module.With(m => m.Drawing = drawing) };
+    }
+
+    /// <summary><paramref name="drawing"/> with a straight track from each end profile track that has none (<see cref="WithEndTracks(ModuleFileContent, Func{Guid, EndProfile?})"/>).</summary>
+    private static ModuleDrawing WithEndTracks(ModuleDrawing drawing, Func<Guid, EndProfile?> endProfiles)
+    {
+        ArgumentNullException.ThrowIfNull(endProfiles);
+        if (drawing.AutoDraw is not { } record || record.Parameters.NumberOfThroughTracks != 0) return drawing;
+        var length = ModuleAutoDraw.EndTrackLength(record.Parameters);
+        var open = ModuleGeometry.OpenTrackPositions(drawing, endProfiles);
+        if (open.Count == 0) return drawing;
+        IEnumerable<TrackElement> added = [.. open.Select(position => new FlexTrack
+        {
+            Path = PathDrawing.Polyline([position.Position, position.Position - position.Forward * length]),
+            IsGenerated = true,
+        })];
+        return drawing.With(d => d.TrackElements = [.. d.TrackElements, .. added]);
+    }
+
+    /// <summary>
+    /// <paramref name="after"/>, where exits were changed directly from <paramref name="before"/>, with each straight track from
+    /// an end profile track moved to where that track is now, its end profile moved along the plate or changed; tracks joined
+    /// at its inner end follow (<see cref="TrackJoints.Moved"/>).
+    /// </summary>
+    private static ModuleDrawing WithEndTracksFollowing(ModuleDrawing before, ModuleDrawing after, Func<Guid, EndProfile?> endProfiles)
+    {
+        if (after.AutoDraw is not { } record || record.Parameters.NumberOfThroughTracks != 0) return after;
+        var length = ModuleAutoDraw.EndTrackLength(record.Parameters);
+        var tolerance = FitTolerances.Default.Joint;
+        foreach (var exit in after.Exits)
+        {
+            if (before.Exit(exit.Label) is not { } old || endProfiles(old.EndProfile.Id) is not { } oldProfile || endProfiles(exit.EndProfile.Id) is not { } profile) continue;
+            var from = ModuleGeometry.TrackPositions(old, oldProfile);
+            var to = ModuleGeometry.TrackPositions(exit, profile);
+            for (var i = 0; i < Math.Min(from.Count, to.Count); i++)
+            {
+                if (EndTrack(after, from[i], length, tolerance) is not var (outer, inner)) continue;
+                var newOuter = to[i].Position;
+                var newInner = newOuter - to[i].Forward * length;
+                if (outer.IsCloseTo(newOuter) && inner.IsCloseTo(newInner)) continue;
+                after = TrackJoints.Moved(after, inner, newInner);
+                after = TrackJoints.Moved(after, outer, newOuter);
+            }
+        }
+        return after;
+    }
+
+    /// <summary>
+    /// The ends of the straight track from the end profile track at <paramref name="position"/>, <paramref name="length"/> mm
+    /// long into the module, both within <paramref name="tolerance"/>; null when there is none.
+    /// </summary>
+    private static (Point Outer, Point Inner)? EndTrack(ModuleDrawing drawing, Pose position, double length, double tolerance)
+    {
+        foreach (var track in drawing.TrackElements.OfType<FlexTrack>())
+        {
+            var segments = track.Path.ToPath().Segments;
+            if (segments is not [LineSegment line]) continue;
+            foreach (var (outer, inner) in new[] { (line.Start, line.End), (line.End, line.Start) })
+            {
+                if (!outer.IsCloseTo(position.Position, tolerance) || Math.Abs(outer.DistanceTo(inner) - length) > tolerance) continue;
+                if ((inner - outer).Dot(-position.Forward) <= 0) continue;
+                return (outer, inner);
+            }
+        }
+        return null;
+    }
 
     /// <summary>Turns the end plate at exit <paramref name="exitLabel"/> the other side out.</summary>
     public static IEditCommand<ModuleFileContent> FlipEnd(string exitLabel) =>
         new EditCommand<ModuleFileContent>("Flip end profile", content => ModuleRedraw.WithEndFlipped(content, exitLabel) ?? content);
+
+    /// <summary>
+    /// Wires exit <paramref name="exitLabel"/> for <paramref name="railSystem"/>, or not, beside what else it is wired for
+    /// (<see cref="ModuleExit.EffectiveRailSystems"/>, which for an exit of an older file are its end profile's). Nothing else
+    /// changes: the rail system is only data for joining modules. An end is wired for at least one rail system, so taking
+    /// away its last changes nothing.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetRailSystem(string exitLabel, RailSystem railSystem, bool isWired) =>
+        new EditCommand<ModuleFileContent>("Set rail system", content =>
+        {
+            if (content.Module.Drawing.Exit(exitLabel) is not { } exit) return content;
+            var current = exit.EffectiveRailSystems(content.FindEndProfile(exit.EndProfile.Id));
+            List<RailSystem> changed = [.. (isWired ? current.Append(railSystem) : current.Where(r => r != railSystem)).Distinct().Order()];
+            if (changed.Count == 0 || (exit.RailSystems is not null && changed.SequenceEqual(exit.RailSystems))) return content;
+            return content with { Module = content.Module.With(m => m.Drawing = WithExit(m.Drawing, exitLabel, e => e.RailSystems = changed)!) };
+        });
 
     /// <summary>Makes the curve turn the other way, redrawing the module.</summary>
     public static IEditCommand<ModuleFileContent> FlipCurve(Catalogue catalogue) =>

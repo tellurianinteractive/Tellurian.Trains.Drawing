@@ -65,13 +65,16 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context, isStation: false);
 
         Assert.IsEmpty(page.FindComponent<ModuleEditor>().Instance.Current!.Module.Tracks);
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
     }
 
     private static Point OnTrack(IRenderedComponent<DrawingPage> page, double distance) =>
         page.FindComponent<ModuleEditor>().Instance.Current!.Module.Drawing.MainPath!.ToPath().PoseAt(distance).Position;
 
     /// <summary>A click in the drawing, as the canvas script reports it: in module millimetres.</summary>
+    /// <summary>The validation warnings of the open module, shown by the problems indicator.</summary>
+    private static IReadOnlyList<string> Warnings(AppTestContext context) => context.Services.GetRequiredService<DrawingProblems>().Warnings;
+
     private static void Click(IRenderedComponent<DrawingPage> page, Point at)
     {
         var canvas = page.FindComponent<DrawingCanvas>();
@@ -99,6 +102,25 @@ public sealed class ModuleEditorTests
         var stored = context.Workbench.Drafts[draft.Id];
         Assert.IsTrue(stored.HasUnsavedChanges, "Saving the module puts the new end profile in its file.");
         Assert.AreEqual("CHANGED", DrawingFileSerializer.DeserializeModule(stored.Json).FindEndProfile(profile.Id)?.ShortName);
+    }
+
+    [TestMethod]
+    public void AnEndCanBeWiredForBothTwoAndThreeRail()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var editor = page.FindComponent<ModuleEditor>().Instance;
+        Assert.IsTrue(page.Find("#rail-system-W-TwoRail").HasAttribute("checked"));
+        Assert.IsTrue(page.Find("#rail-system-W-TwoRail").HasAttribute("disabled"), "The only rail system an end is wired for can't be taken away.");
+        Assert.IsFalse(page.Find("#rail-system-W-ThreeRail").HasAttribute("checked"));
+
+        page.Find("#rail-system-W-ThreeRail").Change(true);
+
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail, RailSystem.ThreeRail }, editor.Current!.Module.Drawing.Exit("W")!.RailSystems);
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail }, editor.Current!.Module.Drawing.Exit("E")!.RailSystems);
+        Assert.IsFalse(page.Find("#rail-system-W-TwoRail").HasAttribute("disabled"));
+        page.Find("#undo").Click();
+        CollectionAssert.AreEqual(new[] { RailSystem.TwoRail }, editor.Current!.Module.Drawing.Exit("W")!.RailSystems, "Wiring can be undone.");
     }
 
     [TestMethod]
@@ -170,8 +192,61 @@ public sealed class ModuleEditorTests
         Assert.AreEqual(origin.Y + 123.4, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1])[1].Y, TestTolerance.Precision);
     }
 
-    // The track plan pane shows the total track length and no problems; a track drawn at a right angle from the middle of
-    // another isn't a turnout, and is shown in the list and marked in the drawing.
+    // The view panned and zoomed is remembered at once, and the module opens with it again instead of fitted.
+    [TestMethod]
+    public void TheModuleOpensWithTheViewItHadLast()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var canvas = page.FindComponent<DrawingCanvas>();
+        canvas.InvokeAsync(() => canvas.Instance.ViewChanged(321, 54, 1.75, canvas.Instance.Viewport.Width, canvas.Instance.Viewport.Height)).Wait();
+        Assert.IsTrue(context.Workbench.Values.ContainsKey(EditorState.StorageKey(page.Instance.Id.ToString())), "Stored at once.");
+
+        var reopened = context.Render<DrawingPage>(p => p.Add(x => x.Id, page.Instance.Id));
+        reopened.WaitForElement(".sections-pane");
+
+        var view = reopened.FindComponent<ModuleView>().Instance.View;
+        Assert.AreEqual(new Point(321, 54), view.Center);
+        Assert.AreEqual(1.75, view.Scale, TestTolerance.Precision);
+    }
+
+    // A pane collapses to its heading with the button in its upper right corner, which is remembered, and expands again.
+    [TestMethod]
+    public void APaneCollapsesToItsHeadingAndExpandsAgain()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        Assert.IsNotNull(page.Find(".ends-pane #draw-through-tracks"));
+
+        page.Find("#pane-toggle-moduleends").Click();
+        Assert.IsEmpty(page.FindAll(".ends-pane #draw-through-tracks"), "Only the heading is shown.");
+        Assert.AreEqual("false", page.Find("#pane-toggle-moduleends").GetAttribute("aria-expanded"));
+        Assert.AreEqual("ModuleEnds", context.Workbench.Values[Tellurian.Trains.Drawing.App.Editors.PaneStates.Key], "It is remembered.");
+        Assert.IsNotNull(page.Find(".sections-pane h2 + *"), "The other panes stay as they are.");
+
+        page.Find("#pane-toggle-moduleends").Click();
+        Assert.IsNotNull(page.Find(".ends-pane #draw-through-tracks"));
+        Assert.AreEqual(string.Empty, context.Workbench.Values[Tellurian.Trains.Drawing.App.Editors.PaneStates.Key]);
+    }
+
+    // A track added to the list has no track elements: the Tracks pane gets a warning sign, which stays while it is collapsed.
+    [TestMethod]
+    public void APaneWithSomethingToFixHasAWarningSignAlsoWhenCollapsed()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduletracks"));
+
+        page.Find("#add-track").Click();
+        Assert.IsNotNull(page.Find("#pane-problems-moduletracks"));
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduleends"), "Only the pane where it is fixed.");
+
+        page.Find("#pane-toggle-moduletracks").Click();
+        Assert.IsNotNull(page.Find("#pane-problems-moduletracks"), "Also while collapsed.");
+    }
+
+    // The track plan pane shows the total track length, and no problems are reported; a track drawn at a right angle from
+    // the middle of another isn't a turnout: it is reported in the problems indicator, flagged on the pane and marked in the drawing.
     [TestMethod]
     public void TrackPlanPaneShowsTheLengthAndWhereTracksDoNotMeetAsATurnout()
     {
@@ -179,7 +254,7 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         StringAssert.Contains(page.Find("#total-track-length").TextContent, "2000");
-        Assert.IsNotNull(page.Find("#no-track-problems"));
+        Assert.IsEmpty(Warnings(context));
 
         page.Find("#draw-through-tracks").Change(false);
         var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
@@ -187,13 +262,14 @@ public sealed class ModuleEditorTests
         Click(page, ends[0]);
         Click(page, ends[1]);
         Press(page, "Enter");
-        Assert.IsNotNull(page.Find("#no-track-problems"), "Joined end to end.");
+        Assert.IsEmpty(page.FindAll("#pane-problems-moduletrackplan"), "Joined end to end.");
 
         var middle = Point.Lerp(ends[0], ends[1], 0.5);
         Click(page, middle);
         Click(page, new Point(middle.X, middle.Y + 150));
         Press(page, "Enter");
-        Assert.HasCount(1, page.FindAll("#track-problems li"));
+        Assert.HasCount(1, Warnings(context).Where(w => w.StartsWith("Three tracks meet, but not as a turnout", StringComparison.Ordinal)));
+        Assert.IsNotNull(page.Find("#pane-problems-moduletrackplan"));
         Assert.HasCount(1, page.FindAll(".editor-problem"));
     }
 
@@ -290,20 +366,20 @@ public sealed class ModuleEditorTests
         var through = editor.Current!.Module.Tracks.Single();
         Assert.AreEqual(("1", true, true, Length / 1000, false), (through.Designation, through.IsMain, through.IsScheduled, through.Length, through.IsStub), "The through track runs from end to end.");
         Assert.AreEqual("2 m", page.Find(".track-length").TextContent);
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
 
         page.Find("#add-track").Click();
 
         var added = editor.Current!.Module.Tracks[1];
         Assert.AreEqual(("2", true, 0d), (added.Designation, added.IsScheduled, added.Length));
         Assert.AreEqual("Track 2", page.Find("#track-title").TextContent);
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "Track 2 has no track elements");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "Track 2 has no track elements");
 
         Assert.AreEqual(2, added.Id, "A new track gets the lowest id that no track has.");
         page.Find(".element-track").Change(added.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
         Assert.AreEqual(Length / 1000, editor.Current!.Module.Tracks[1].Length, "The element now gives the added track its length.");
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "Track 1 has no track elements");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "Track 1 has no track elements");
 
         page.Find("#undo").Click();
         Assert.AreEqual(through.Id, editor.Current!.Module.Drawing.TrackElements[0].StationTrackId, "Each change can be undone.");
@@ -325,7 +401,7 @@ public sealed class ModuleEditorTests
 
         var track = page.FindComponent<ModuleEditor>().Instance.Current!.Module.Tracks.Single();
         Assert.AreEqual(("1", Length / 1000), (track.Designation, track.Length));
-        Assert.IsEmpty(page.FindAll(".track-problems"));
+        Assert.IsEmpty(Warnings(context));
     }
 
     [TestMethod]
@@ -382,7 +458,7 @@ public sealed class ModuleEditorTests
 
         page.Find("#remove-track").Click();
 
-        StringAssert.Contains(page.Find(".track-problems").TextContent, "An operation location has at least one");
+        StringAssert.Contains(string.Join(" | ", Warnings(context)), "An operation location has at least one");
 
         Assert.IsEmpty(editor.Current!.Module.Tracks);
         Assert.HasCount(elements, editor.Current.Module.Drawing.TrackElements);

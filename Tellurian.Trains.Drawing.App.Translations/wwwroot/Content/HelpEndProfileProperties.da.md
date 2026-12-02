@@ -13,7 +13,7 @@ Når intet er markeret, viser panelet selve endeprofilen:
 
 Markér et spor, et skruehul eller en styrestift for at ændre det; panelet får så dets navn.
 
-- **Spor**: afstanden fra midten eller fra venstre kant, efter *Mål fra* i panelet *Omrids*; sporvidden; skinnesystemet: *Toskinne*, *Treskinne* eller *To- og treskinne*, et treskinnespor, som toskinnemateriel også kan køre på; og en etiket. Hvor moduler mødes i en anlægstegning, passer et to- og treskinnespor til begge, men et toskinneanlæg tager det kun, hvis det tillader sådanne moduler.
+- **Spor**: afstanden fra midten eller fra venstre kant, efter *Mål fra* i panelet *Omrids*; sporvidden; og en etiket. Om sporet er toskinne eller treskinne, hører ikke til endeprofilen: det angives for hver ende af et modul, i panelet *Ender* i moduleditoren.
 - **Skruehul** og **styrestift**: centrums placering, X og Y, og diameteren.
 
 Når flere elementer er markeret, viser panelet hvor mange.

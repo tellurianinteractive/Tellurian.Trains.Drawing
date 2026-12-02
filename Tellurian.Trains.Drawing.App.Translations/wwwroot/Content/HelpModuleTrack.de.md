@@ -9,7 +9,7 @@ Der Bereich *Gleis* zeigt das ausgewählte Gleis, als Polylinie gezeichnet: sein
 
 ## Gleise zeichnen
 
-Wähle das Werkzeug *Gleis* und klicke die Punkte des Gleises. Sie rasten an den Enden von Gleisen ein, mit Ringen markiert, etwa am inneren Ende des geraden Gleises von einem Kopfstück; an den Punkten und Linien anderer Gleise; und an den Gleislagen der Endprofile. Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, und Escape verwirft es.
+Wähle das Werkzeug *Gleis* und klicke die Punkte des Gleises. Sie rasten an den Enden von Gleisen ein, mit Ringen markiert, etwa am inneren Ende des geraden Gleises von einem Kopfstück; an den Punkten und Linien anderer Gleise; und an den Gleislagen der Endprofile. Ein Doppelklick oder Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, und Escape verwirft es.
 
 Ein Gleis, das auf einem anderen Gleis beginnt oder endet, an einem seiner Punkte oder dazwischen, zweigt dort davon ab: Das ist eine Weiche. Verschiebst du einen Punkt, folgen die Enden der dort angeschlossenen Gleise, und ein Gleis, das zwischen dem Punkt und seinen Nachbarn abzweigt, behält seinen Platz entlang dieser Linie.
 

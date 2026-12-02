@@ -4,6 +4,7 @@ The *Ends* pane shows each end of the module and its end profile.
 
 - **End A**, **End B**: choose another end profile of the module's scale, also of another standard, e.g. FREMO at one end and MMM at the other. The module is drawn again with the new end profile; the end plate keeps its width.
 - **Flip** turns the end plate the other side out, so that an asymmetric end profile's high side is on the other side of the track. Only asymmetric end profiles can be flipped.
+- **Rail system**: tick *Two-rail*, *Three-rail* or both for how this end is wired. It only decides which modules the end can be joined to; inside the module it is just tracks. An end wired for both fits a two-rail and a three-rail module, but a two-rail layout takes it only when it permits such modules. A new end is two-rail, or as its standard says; an end in a file saved before this setting existed shows what its end profile said.
 - **Endewender**: ticked when the asymmetric end profile is on different sides of the track at the two ends. It follows when you flip an end; ticking it flips end B.
 
 ## End plates without end profiles

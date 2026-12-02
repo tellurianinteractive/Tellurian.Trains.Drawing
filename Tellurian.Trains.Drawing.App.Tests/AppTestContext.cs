@@ -36,6 +36,8 @@ internal sealed class AppTestContext : BunitContext
         Services.AddScoped<ContentDocuments>();
         Services.AddSingleton<TimeProvider>(Time);
         Services.AddSingleton<IWorkbench>(Workbench);
+        Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Editors.PaneStates>();
+        Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Editors.DrawingProblems>();
         Services.AddSingleton<IFileService>(Files);
         Services.AddSingleton<DrawingDocuments>();
         Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>();

@@ -39,6 +39,25 @@ public sealed class ProblemsIndicatorTests
         Assert.AreEqual("No problems found.", indicator.Find(".problems-panel .empty").TextContent);
     }
 
+    // The warnings of the drawing open in an editor are listed, and go when it closes.
+    [TestMethod]
+    public void TheOpenDrawingsWarningsAreListed()
+    {
+        using var context = new AppTestContext();
+        SetUserName(context, "Anna");
+        var drawing = context.Services.GetRequiredService<Tellurian.Trains.Drawing.App.Editors.DrawingProblems>();
+        var indicator = context.Render<ProblemsIndicator>();
+
+        indicator.InvokeAsync(() => drawing.Set(["Track 2 has no track elements, so its length isn't known."])).Wait();
+        Assert.IsNotNull(indicator.Find(".problems-indicator.has-warnings i.fa-triangle-exclamation"));
+        Assert.AreEqual("1", indicator.Find(".badge").TextContent);
+        indicator.Find("#problems-button").Click();
+        StringAssert.StartsWith(indicator.Find("li.drawing-warning").TextContent, "Track 2 has no track elements");
+
+        indicator.InvokeAsync(drawing.Clear).Wait();
+        Assert.IsNotNull(indicator.Find(".problems-indicator.no-problems"));
+    }
+
     [TestMethod]
     public void WithoutAUserNameThereIsAWarningThatLeadsToTheSettings()
     {

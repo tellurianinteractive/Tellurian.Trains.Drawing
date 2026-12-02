@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
     "module": {
-      "id": "9f8d2174-586b-439f-93db-79fa1606fcac",
+      "id": "0715e72c-39e7-49b9-a366-d057827fce7a",
       "name": "Terminus",
       "hasFremoDesignation": false,
       "standard": {
@@ -34,6 +34,9 @@
               "name": "FREMO-H0-2E96"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 1,
             "pose": {

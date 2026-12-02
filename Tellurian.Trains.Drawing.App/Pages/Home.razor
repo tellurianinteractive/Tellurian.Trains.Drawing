@@ -6,98 +6,106 @@
 
 <PageTitle>@T["AppName"]</PageTitle>
 
-<h1>@T["AppName"] <HelpButton For="Start" /></h1>
-<p>@T["AppDescription"]</p>
-
-<div class="toolbar">
-    <BusyButton Busy="busy" Key="open" Class="primary" OnClick="OpenAsync">@T["Open"]</BusyButton>
-    <a class="button" href="new/module">@T["NewModule"]</a>
-    <a class="button" href="new/endprofile">@T["NewEndProfile"]</a>
-    <a class="button" href="@NewLocalityDrawingPage.Url">@T["NewLocalityDrawing"]</a>
-</div>
-
-@if (message is not null)
+@* The page waits for the user's work to be read from the browser's storage, which takes a moment at start. *@
+@if (drafts is null && message is null)
 {
-    <p class="error" role="alert">@message</p>
+    <LoadingRing Text="@T["LoadingWork"]" />
 }
-@if (problems.Count > 0)
+else
 {
-    <div class="error" role="alert">
-        <p>@T["CouldNotOpen"]</p>
-        <ul>
-            @foreach (var problem in problems)
-            {
-                <li><b>@problem.Name</b>: @problem.Message</li>
-            }
-        </ul>
+    <h1>@T["AppName"] <HelpButton For="Start" /></h1>
+    <p>@T["AppDescription"]</p>
+
+    <div class="toolbar">
+        <BusyButton Busy="busy" Key="open" Class="primary" OnClick="OpenAsync">@T["Open"]</BusyButton>
+        <a class="button" href="new/module">@T["NewModule"]</a>
+        <a class="button" href="new/endprofile">@T["NewEndProfile"]</a>
+        <a class="button" href="@NewLocalityDrawingPage.Url">@T["NewLocalityDrawing"]</a>
     </div>
-}
 
-<section class="drafts">
-    <h2>@T["Drafts"]</h2>
-    @if (drafts is null)
+    @if (message is not null)
     {
+        <p class="error" role="alert">@message</p>
     }
-    else if (drafts.Count == 0)
+    @if (problems.Count > 0)
     {
-        <p class="empty">@T["NoDrafts"]</p>
+        <div class="error" role="alert">
+            <p>@T["CouldNotOpen"]</p>
+            <ul>
+                @foreach (var problem in problems)
+                {
+                    <li><b>@problem.Name</b>: @problem.Message</li>
+                }
+            </ul>
+        </div>
     }
-    else
-    {
-        @if (drafts.Any(d => d.HasUnsavedChanges))
+
+    <section class="drafts">
+        <h2>@T["Drafts"]</h2>
+        @if (drafts is null)
         {
-            <p class="reminder">@T["SaveReminder"]</p>
         }
-        <ul class="item-list">
-            @foreach (var draft in drafts)
+        else if (drafts.Count == 0)
+        {
+            <p class="empty">@T["NoDrafts"]</p>
+        }
+        else
+        {
+            @if (drafts.Any(d => d.HasUnsavedChanges))
             {
-                <li>
-                    <a href="@DrawingPage.Url(draft.Id)">@draft.Name</a>
-                    <span class="kind">@T[$"Kind_{draft.Kind}"]</span>
-                    @if (draft.HasUnsavedChanges)
-                    {
-                        <span class="badge unsaved">@T["UnsavedChanges"]</span>
-                    }
-                    <span class="detail">@(draft.FileName ?? T["NotSavedToFile"])</span>
-                    <time class="detail" datetime="@draft.Modified.ToString("o")">@draft.Modified.ToLocalTime().ToString("g")</time>
-                    <span class="actions">
+                <p class="reminder">@T["SaveReminder"]</p>
+            }
+            <ul class="item-list">
+                @foreach (var draft in drafts)
+                {
+                    <li>
+                        <a href="@DrawingPage.Url(draft.Id)">@draft.Name</a>
+                        <span class="kind">@T[$"Kind_{draft.Kind}"]</span>
                         @if (draft.HasUnsavedChanges)
                         {
-                            <BusyButton Busy="busy" Key="@($"save-{draft.Id}")" Class="primary save" OnClick="() => SaveAsync(draft)">@(Documents.CanSaveInPlace ? T["Save"] : T["SaveDownload"])</BusyButton>
+                            <span class="badge unsaved">@T["UnsavedChanges"]</span>
                         }
-                        <a class="button primary edit" href="@DrawingPage.Url(draft.Id)">@T["Edit"]</a>
-                        <BusyButton Busy="busy" Key="@($"discard-{draft.Id}")" Class="danger discard" OnClick="() => DiscardAsync(draft)">@T["Discard"]</BusyButton>
-                    </span>
-                </li>
-            }
-        </ul>
-    }
-</section>
+                        <span class="detail">@(draft.FileName ?? T["NotSavedToFile"])</span>
+                        <time class="detail" datetime="@draft.Modified.ToString("o")">@draft.Modified.ToLocalTime().ToString("g")</time>
+                        <span class="actions">
+                            @if (draft.HasUnsavedChanges)
+                            {
+                                <BusyButton Busy="busy" Key="@($"save-{draft.Id}")" Class="primary save" OnClick="() => SaveAsync(draft)">@(Documents.CanSaveInPlace ? T["Save"] : T["SaveDownload"])</BusyButton>
+                            }
+                            <a class="button primary edit" href="@DrawingPage.Url(draft.Id)">@T["Edit"]</a>
+                            <BusyButton Busy="busy" Key="@($"discard-{draft.Id}")" Class="danger discard" OnClick="() => DiscardAsync(draft)">@T["Discard"]</BusyButton>
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
 
-<section class="recent">
-    <h2>@T["RecentFiles"]</h2>
-    @if (recent is null)
-    {
-    }
-    else if (recent.Count == 0)
-    {
-        <p class="empty">@T["NoRecentFiles"]</p>
-    }
-    else
-    {
-        <ul class="item-list">
-            @foreach (var file in recent)
-            {
-                <li>
-                    <BusyButton Busy="busy" Key="@($"reopen-{file.Id}")" Class="link" OnClick="() => ReopenAsync(file)">@file.FileName</BusyButton>
-                    <span class="kind">@T[$"Kind_{file.Kind}"]</span>
-                    <span class="detail">@file.Name</span>
-                    <time class="detail" datetime="@file.Used.ToString("o")">@file.Used.ToLocalTime().ToString("g")</time>
-                </li>
-            }
-        </ul>
-    }
-</section>
+    <section class="recent">
+        <h2>@T["RecentFiles"]</h2>
+        @if (recent is null)
+        {
+        }
+        else if (recent.Count == 0)
+        {
+            <p class="empty">@T["NoRecentFiles"]</p>
+        }
+        else
+        {
+            <ul class="item-list">
+                @foreach (var file in recent)
+                {
+                    <li>
+                        <BusyButton Busy="busy" Key="@($"reopen-{file.Id}")" Class="link" OnClick="() => ReopenAsync(file)">@file.FileName</BusyButton>
+                        <span class="kind">@T[$"Kind_{file.Kind}"]</span>
+                        <span class="detail">@file.Name</span>
+                        <time class="detail" datetime="@file.Used.ToString("o")">@file.Used.ToLocalTime().ToString("g")</time>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}
 
 @code {
     /// <summary>The IO action running, if any (BusyButton).</summary>

@@ -247,11 +247,8 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Brukes til</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Skjøtebolt</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Styrepinne</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Skinnesystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Toskinne</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Treskinne</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>To- og treskinne</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>To- og treskinne er et treskinnespor som også toskinnemateriell kan kjøre på. Et toskinneanlegg tar det bare hvis det tillater slike moduler; et treskinneanlegg gjør det alltid.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Skinnesystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Hvordan enden er koblet: toskinne, treskinne eller begge. Det avgjør bare hvilke moduler den kan kobles sammen med. Et toskinneanlegg tar en ende koblet for begge bare hvis det tillater slike moduler.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Valgfritt (anbefalt)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Endeprofilens omriss</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Terrenglinje</value></data>
@@ -264,7 +261,7 @@
   <data name="EndTrackLength" xml:space="preserve"><value>Rett spor fra endene</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Hvor langt det rette sporet er som hvert av endeprofilens spor får fra endeplaten inn i modulen, f.eks. biten som loddes fast ved endeplaten. Den indre enden, merket med en ring, er der stasjonens spor kobles til. Endres det, flyttes det punktet, og spor som er koblet til der, følger med.</value></data>
   <data name="ModTool_Track" xml:space="preserve"><value>Spor</value></data>
-  <data name="TrackToolHelp" xml:space="preserve"><value>Klikk sporets punkter; de festes til sporendene (ringene), til punkter og linjer på spor og til endeprofilenes sporplasseringer. Start eller slutt på et annet spor for å grene av fra det. Enter avslutter sporet, Tilbake fjerner det siste punktet, Escape forkaster det.</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klikk sporets punkter; de festes til sporendene (ringene), til punkter og linjer på spor og til endeprofilenes sporplasseringer. Start eller slutt på et annet spor for å grene av fra det. Dobbeltklikk eller Enter avslutter sporet, Tilbake fjerner det siste punktet, Escape forkaster det.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Spor</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Lengde {0} mm</value></data>
   <data name="TrackPointsHelp" xml:space="preserve"><value>Skriv inn punktenes plassering i mm fra hjørnet som er valgt i Mål fra, eller dra dem i tegningen. Spor som er koblet til i et punkt, følger med det. Venstre og høyre er sett fra punkt 1 mot det siste.</value></data>
@@ -288,11 +285,18 @@
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Hvor på linjen endeplatens midte er, i mm fra linjens start; midten hvis du ikke angir noe annet.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Sporplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Samlet sporlengde {0} mm</value></data>
-  <data name="NoTrackProblems" xml:space="preserve"><value>Ingen problemer: hver sporveksel har ett spor inn og to ut, og sporene møter endeprofilene.</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spor møtes, men ikke som en sporveksel</value></data>
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fire eller flere spor møtes</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spor slutter ved en endeplate utenfor endeprofilens spor</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Endeprofilens spor uten tilkoblet spor</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ende {0} har ikke noe spor tilkoblet.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1} har ikke noe spor tilkoblet.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>øverste spor</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>nederste spor</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>venstre spor</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>høyre spor</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>midterste spor</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>spor {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Speil skruehull</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisk fra venstre</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Gjør endeprofilen symmetrisk: midtlinjen legges midt på platen, og platens kant, spor og skruehull på venstre side speiles til høyre side.</value></data>
@@ -616,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregisteret godtok ikke API-nøkkelen din ({0}). Sjekk den i Innstillinger: kopier den på nytt fra brukerinnstillingene dine i Modulregisteret.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Legg først inn API-nøkkelen din til Modulregisteret i Innstillinger.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importert fra Modulregisteret: {0} standarder, {1} endeprofiler og {2} lokaler.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Fold sammen {0}</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Fold ut {0}</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Noe her må rettes: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Laster inn arbeidet ditt…</value></data>
 </root>

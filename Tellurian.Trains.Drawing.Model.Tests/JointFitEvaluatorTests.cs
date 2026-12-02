@@ -163,9 +163,10 @@ public sealed class JointFitEvaluatorTests
     }
 
     [TestMethod]
-    public void TwoRailAndThreeRailAreIncompatible()
+    public void EndsWiredTwoRailAndThreeRailAreIncompatible()
     {
-        var result = Evaluate(TestProfiles.Double(45), TestProfiles.Double(45, RailSystem.ThreeRail));
+        var result = JointFitEvaluator.Evaluate(TestProfiles.Double(45), ProfileOrientation.Normal, null, TestProfiles.Double(45), ProfileOrientation.Normal, null,
+            railSystemsA: [RailSystem.TwoRail], railSystemsB: [RailSystem.ThreeRail]);
         Assert.AreEqual(JointFit.Incompatible, result.Fit);
         Assert.AreEqual(FitDifferences.RailSystem, result.Differences & FitDifferences.Tracks);
     }

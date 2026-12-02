@@ -36,3 +36,5 @@ Tasterne virker overalt på siden, undtagen mens du skriver i et felt.
 - **Piletasterne** flytter det markerede 1 mm, med **Skift** 10 mm.
 - **Escape** stopper det, du er i gang med: først en trækning eller en figur, du tegner, så værktøjet (tilbage til Markér), så markeringen.
 - **Ctrl**+klik føjer til markeringen.
+
+Pilen i øverste højre hjørne af hvert panel folder det sammen til sin overskrift, så du kan fokusere på det, du laver, og folder det ud igen. Sammenfoldede paneler forbliver det, også i de andre editorer.

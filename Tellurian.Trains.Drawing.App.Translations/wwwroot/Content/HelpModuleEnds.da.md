@@ -4,6 +4,7 @@ Panelet *Ender* viser modulets ender og deres endeprofiler.
 
 - **Ende A**, **Ende B**: vælg en anden endeprofil i modulets skala, også af en anden standard, f.eks. FREMO i den ene ende og MMM i den anden. Modulet tegnes igen med den nye endeprofil; endepladen beholder sin bredde.
 - **Vend** vender endepladen med den anden side udad, så en asymmetrisk endeprofils høje side kommer på den anden side af sporet. Kun asymmetriske endeprofiler kan vendes.
+- **Skinnesystem**: sæt kryds ved *Toskinne*, *Treskinne* eller begge efter, hvordan enden er forbundet. Det afgør kun, hvilke moduler enden kan sættes sammen med; inde i modulet er det bare spor. En ende forbundet til begge passer til både et toskinne- og et treskinnemodul, men et toskinneanlæg tager den kun, hvis det tillader sådanne moduler. En ny ende er toskinne eller som dens standard siger; en ende i en fil, der blev gemt, før indstillingen fandtes, viser, hvad dens endeprofil sagde.
 - **Endevender**: afkrydset, når den asymmetriske endeprofil ligger på hver sin side af sporet i de to ender. Den følger med, når du vender en ende; at sætte kryds vender ende B.
 
 ## Endeplader uden endeprofiler

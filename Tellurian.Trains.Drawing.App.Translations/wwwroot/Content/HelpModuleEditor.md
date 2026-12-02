@@ -35,3 +35,5 @@ The keys work wherever you are on the page, except while you type in a field.
 - **Arrow keys** move what is selected 1 mm, with **Shift** 10 mm.
 - **Escape** stops what you are doing: first a drag or a shape you draw, then the tool (back to Select), then the selection.
 - **Ctrl**+click adds to the selection.
+
+The arrow in the upper right corner of each pane collapses it to its heading, to focus on what you are doing, and expands it again. Collapsed panes stay so, also in the other editors.

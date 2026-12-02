@@ -22,7 +22,7 @@
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == LocalityDrawingTool.Select && !_selection.IsEmpty)" />
     <div class="editor-layout">
         <div class="editor-canvas">
-            <DrawingCanvas @ref="_canvas" @bind-Viewport="_view" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Name"
+            <DrawingCanvas @ref="_canvas" Viewport="_view" ViewportChanged="OnViewChanged" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Name"
                            OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <ChildContent>
                     <LocalityDrawingContent Drawing="Shown" TextSize="_view.ToWorld(12)" Selected="_selection.Items" ShowCorners="true" HandlesOf="owner => LocalityDrawingHandles.Of(Shown, owner)" HandleSize="_view.ToWorld(8)" />
@@ -70,13 +70,11 @@
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
             <div class="editor-panes">
-            <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
-                <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
+            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
                 @ArchiveContent
                 <p class="detail" id="autosave">@AutosaveText</p>
-            </section>
-            <section class="pane edit-pane" aria-label="@T["EditPane"]">
-                <h2>@T["EditPane"] <HelpButton For="LocalityDrawingEditor" Title="@T["EditPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="edit-pane" Title="@T["EditPane"]" Help="LocalityDrawingEditor">
                 <div class="pane-buttons" role="toolbar">
                     @foreach (var tool in Enum.GetValues<LocalityDrawingTool>())
                     {
@@ -104,9 +102,8 @@
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
                 <p class="pane-help" aria-live="polite">@Status</p>
-            </section>
-            <section class="pane walls-pane" aria-label="@T["WallsPane"]">
-                <h2>@T["WallsPane"] <HelpButton For="LocalityDrawingWalls" Title="@T["WallsPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="walls-pane" Title="@T["WallsPane"]" Help="LocalityDrawingWalls">
                 @{
                     var walls = Corners;
                 }
@@ -140,7 +137,7 @@
                     <button type="button" id="delete-corner" disabled="@(!_selection.Items.Any(i => i.Kind == LocalityDrawingItemKind.Corner) || walls.Corners.Count <= walls.MinimumCorners)" @onclick="DeleteSelection">@T["DeleteCorner"]</button>
                 </div>
                 <p class="pane-help">@T["WallsHelp"]</p>
-            </section>
+            </EditorPane>
             <PropertyPanel Title="@SelectionTitle" Class="pane">
                 <TitleContent><HelpButton For="LocalityDrawingProperties" Title="@T["LocalityDrawingProperties"]" AlignEnd="true" /></TitleContent>
                 <ChildContent>
@@ -233,8 +230,7 @@
                 </ChildContent>
             </PropertyPanel>
 
-            <section class="pane derived" aria-label="@T["Derived"]">
-                <h2>@T["Derived"] <HelpButton For="LocalityDrawingDerived" Title="@T["Derived"]" AlignEnd="true" /></h2>
+            <EditorPane Class="derived" Title="@T["Derived"]" Help="LocalityDrawingDerived">
                 @{
                     var bounds = _document.Current.Outline.ToPath().Bounds;
                 }
@@ -256,7 +252,7 @@
                     <dt>@T["LocalityDrawingNoGoZones"]</dt>
                     <dd id="no-go-count">@_document.Current.NoGoZones.Count</dd>
                 </dl>
-            </section>
+            </EditorPane>
             </div>
         </aside>
     </div>
@@ -292,6 +288,11 @@
             </g>
         </svg>
     </div>
+}
+else
+{
+    @* The drawing is being read, which takes a moment at start. *@
+    <LoadingRing Text="@T["LoadingWork"]" />
 }
 
 @code {
@@ -694,5 +695,20 @@
         Door,
         EmergencyExit,
         NoGoZone,
+    }
+
+    /// <summary>The view panned or zoomed: remembered for the drawing, so that it opens the same way again.</summary>
+    private async Task OnViewChanged(Viewport view)
+    {
+        _view = view;
+        if (_session is null) return;
+        try
+        {
+            await _session.StoreStateAsync();
+        }
+        catch (StorageException)
+        {
+            // The view is stored again when the editor closes.
+        }
     }
 }

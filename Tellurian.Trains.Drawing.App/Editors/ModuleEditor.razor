@@ -17,6 +17,7 @@
 @inject TimeProvider Time
 @inject IJSRuntime JS
 @inject BrowserDialogs Dialogs
+@inject DrawingProblems DrawingProblems
 
 @* The module editor (Phase 6): for now its sections (MD-4, MD-4a), defined by section joints, polylines across the
    module, and the module's identification. End profiles are only assigned here, never compared for fit. *@
@@ -26,7 +27,7 @@
     <div class="editor-layout">
         <div class="editor-canvas">
             <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="Shown.Module.Drawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
-                        FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="v => _view = v"
+                        FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="OnViewChanged" InitialView="_initialView"
                         ShowGrid="@(_gridSpacing > 0)" GridSpacing="@(_gridSpacing > 0 ? _gridSpacing : null)" GridOrigin="ModuleCoordinates.Origin(Shown, _corner)"
                         OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <Overlay>
@@ -105,9 +106,10 @@
                     {
                         <circle class="editor-snap" cx="@SvgPath.Number(trackSnap.Point.X)" cy="@SvgPath.Number(trackSnap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
                     }
-                    @foreach (var problem in _trackProblems)
+                    @* An end profile track with nothing joined is named in the Track plan pane instead: the ends are easy to find. *@
+                    @foreach (var problem in _trackProblems.Where(p => p.Code != TrackPlanProblemCode.EndProfileTrackNotJoined))
                     {
-                        <circle class="editor-problem" cx="@SvgPath.Number(problem.At.X)" cy="@SvgPath.Number(problem.At.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@ProblemText(problem.Code)</title></circle>
+                        <circle class="editor-problem" cx="@SvgPath.Number(problem.At.X)" cy="@SvgPath.Number(problem.At.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@ProblemText(problem)</title></circle>
                     }
                     @if (_select.RubberBand is { } band)
                     {
@@ -127,13 +129,11 @@
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
             <div class="editor-panes">
-            <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
-                <h2>@T["ArchivePane"] <HelpButton For="Archive" Title="@T["ArchivePane"]" AlignEnd="true" /></h2>
+            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
                 @ArchiveContent
                 <p class="detail" id="autosave">@AutosaveText</p>
-            </section>
-            <section class="pane edit-pane" aria-label="@T["EditPane"]">
-                <h2>@T["EditPane"] <HelpButton For="ModuleEditor" Title="@T["EditPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="edit-pane" Title="@T["EditPane"]" Help="ModuleEditor">
                 <div class="pane-buttons" role="toolbar">
                     @foreach (var tool in Enum.GetValues<ModuleTool>())
                     {
@@ -170,13 +170,25 @@
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
                 <p class="pane-help" aria-live="polite">@Status</p>
-            </section>
-            <section class="pane ends-pane" aria-label="@T["EndsPane"]">
-                <h2>@T["EndsPane"] <HelpButton For="ModuleEnds" Title="@T["EndsPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="ends-pane" Title="@T["EndsPane"]" Help="ModuleEnds" Problems="EndsProblems">
                 @{
                     var current = _document.Current;
                     var exits = current.Module.Drawing.Exits;
                     var canRedraw = Catalogue is not null && ModuleRedraw.CanRedraw(current);
+                }
+                @* What applies to all the ends first, then each end plate's end profiles. *@
+                @if (current.Module.Drawing.AutoDraw is not null)
+                {
+                    <label class="inline" title="@T["DrawThroughTracksHelp"]"><input type="checkbox" id="draw-through-tracks" checked="@ModuleRedraw.DrawsThroughTracks(current)"
+                           disabled="@(!canRedraw)" @onchange="e => DrawThroughTracks(e.Value is true)" /> @T["DrawThroughTracks"]</label>
+                    @if (!ModuleRedraw.DrawsThroughTracks(current))
+                    {
+                        <div class="property-grid">
+                            <NumberField Id="end-track-length" Label="@T["EndTrackLength"]" Help="@T.Help("EndTrackLength")" Value="ModuleEnds.EndTrackLength(current.Module.Drawing)"
+                                         Decimals="1" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="SetEndTrackLength" />
+                        </div>
+                    }
                 }
                 <div class="property-grid">
                     @foreach (var plate in ModuleGeometry.AvailablePlates(current.Module.Drawing, FindEndProfile))
@@ -215,6 +227,21 @@
                                     <button type="button" id="@($"flip-end-{key}")" disabled="@(!ModuleRedraw.CanFlip(profile))" title="@T["FlipEndHelp"]" @onclick="() => FlipEnd(label)">@T["FlipEnd"]</button>
                                 }
                             </div>
+                            @if (exit is not null)
+                            {
+                                var label = exit.Label;
+                                var railSystems = exit.EffectiveRailSystems(profile);
+                                <span class="property-label">@T["ExitRailSystems"]<FieldHelp Text="@T.Help("ExitRailSystems")" /></span>
+                                <div class="rail-systems">
+                                    @foreach (var railSystem in Enum.GetValues<RailSystem>())
+                                    {
+                                        var system = railSystem;
+                                        <label class="inline"><input type="checkbox" id="@($"rail-system-{key}-{system}")" checked="@railSystems.Contains(system)"
+                                               disabled="@(railSystems is [var only] && only == system)"
+                                               @onchange="e => Apply(ModuleEnds.SetRailSystem(label, system, e.Value is true))" /> @T[$"RailSystem_{system}"]</label>
+                                    }
+                                </div>
+                            }
                             @if (exit is not null && ModuleEnds.FromUpperEdge(current.Module.Drawing, exit, profile) is { } fromUpper)
                             {
                                 var label = exit.Label;
@@ -239,25 +266,12 @@
                     <label class="inline"><input type="checkbox" id="endewender" checked="@current.Module.IsEndProfileSwitcher"
                            disabled="@(!exits.All(e => ModuleRedraw.CanFlip(FindEndProfile(e.EndProfile.Id))))" @onchange="() => FlipEnd(second.Label)" /> @T["IsEndewender"]</label>
                 }
-                @if (current.Module.Drawing.AutoDraw is not null)
-                {
-                    <label class="inline" title="@T["DrawThroughTracksHelp"]"><input type="checkbox" id="draw-through-tracks" checked="@ModuleRedraw.DrawsThroughTracks(current)"
-                           disabled="@(!canRedraw)" @onchange="e => DrawThroughTracks(e.Value is true)" /> @T["DrawThroughTracks"]</label>
-                    @if (!ModuleRedraw.DrawsThroughTracks(current))
-                    {
-                        <div class="property-grid">
-                            <NumberField Id="end-track-length" Label="@T["EndTrackLength"]" Help="@T.Help("EndTrackLength")" Value="ModuleEnds.EndTrackLength(current.Module.Drawing)"
-                                         Decimals="1" Min="0.1" InvalidText="@T["InvalidNumber"]" ValueChanged="SetEndTrackLength" />
-                        </div>
-                    }
-                }
                 @if (!canRedraw)
                 {
                     <p class="pane-help" id="cannot-redraw">@T["CannotRedraw"]</p>
                 }
-            </section>
-            <section class="pane sections-pane" aria-label="@T["SectionsPane"]">
-                <h2>@T["SectionsPane"] <HelpButton For="ModuleSections" Title="@T["SectionsPane"]" AlignEnd="true" /></h2>
+            </EditorPane>
+            <EditorPane Class="sections-pane" Title="@T["SectionsPane"]" Help="ModuleSections">
                 @{
                     var drawing = _document.Current.Module.Drawing;
                     var main = drawing.MainPath;
@@ -333,12 +347,11 @@
                 {
                     <p class="pane-help">@T["SectionsHelp"]</p>
                 }
-            </section>
+            </EditorPane>
             @if (_activeTool == ModuleTool.Outline)
             {
                 var outlineDrawing = _document.Current.Module.Drawing;
-                <section class="pane outline-pane" aria-label="@T["OutlinePane"]">
-                    <h2>@T["OutlinePane"] <HelpButton For="ModuleOutline" Title="@T["OutlinePane"]" AlignEnd="true" /></h2>
+                <EditorPane Class="outline-pane" Title="@T["OutlinePane"]" Help="ModuleOutline">
                     @if (SelectedSideCorner is { } corner)
                     {
                         var at = ModuleCoordinates.ToShown(_document.Current, ModuleOutline.Corners(outlineDrawing, corner.Joint)[corner.Point], _corner);
@@ -368,14 +381,13 @@
                         </div>
                     }
                     <p class="pane-help">@T["OutlineHelp"]</p>
-                </section>
+                </EditorPane>
             }
             @if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
                 var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
-                <section class="pane track-pane" aria-label="@T["TrackPane"]">
-                    <h2>@T["TrackPane"] <HelpButton For="ModuleTrack" Title="@T["TrackPane"]" AlignEnd="true" /></h2>
+                <EditorPane Class="track-pane" Title="@T["TrackPane"]" Help="ModuleTrack">
                     <p class="detail" id="track-length">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
                     @if (shownPoints.Count > 0)
                     {
@@ -413,32 +425,22 @@
                     <div class="pane-buttons">
                         <button type="button" id="delete-track" @onclick="() => DeleteTrack(trackId)">@T["DeleteTrack"]</button>
                     </div>
-                </section>
+                </EditorPane>
             }
-            <section class="pane track-plan-pane" aria-label="@T["TrackPlanPane"]">
-                <h2>@T["TrackPlanPane"] <HelpButton For="ModuleTrackPlan" Title="@T["TrackPlanPane"]" AlignEnd="true" /></h2>
+            <EditorPane Class="track-plan-pane" Title="@T["TrackPlanPane"]" Help="ModuleTrackPlan" Problems="_trackProblems.Count">
                 <p class="detail" id="total-track-length">@T.Format("TotalTrackLength", Mm(_document.Current.Module.Drawing.TrackElements.Sum(t => t.TrackLength)))</p>
-                @if (_trackProblems.Count == 0)
-                {
-                    <p class="detail" id="no-track-problems">@T["NoTrackProblems"]</p>
-                }
-                else
-                {
-                    <ul class="track-plan-problems" id="track-problems">
-                        @foreach (var problem in _trackProblems)
-                        {
-                            var shown = ModuleCoordinates.ToShown(_document.Current, problem.At, _corner);
-                            <li>@ProblemText(problem.Code) (@Mm(shown.X); @Mm(shown.Y))</li>
-                        }
-                    </ul>
-                }
-            </section>
+            </EditorPane>
             <ModuleTracksPane Content="_document.Current" Commands="TrackCommands" EndProfiles="FindEndProfile" Changed="Apply" ElementHighlighted="id => _highlightedElement = id" />
             <ModuleLocationPane Content="_document.Current" ModuleChanged="ChangeModule" />
             <ModulePropertiesPane Draft="Draft" Content="_document.Current" ModuleChanged="ChangeModule" />
             </div>
         </aside>
     </div>
+}
+else
+{
+    @* The drawing is being read, which takes a moment at start. *@
+    <LoadingRing Text="@T["LoadingWork"]" />
 }
 
 @code {
@@ -511,7 +513,33 @@
     /// <summary>The problems of the track plan, where tracks meet and at the end plates (<see cref="TrackPlanCheck"/>).</summary>
     private IReadOnlyList<TrackPlanProblem> _trackProblems = [];
 
-    private string ProblemText(TrackPlanProblemCode code) => T[$"TrackProblem_{code}"];
+    /// <summary>The end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
+    private int EndsProblems => _document!.Current.Module.Drawing.Exits.Count(e =>
+        FindEndProfile(e.EndProfile.Id) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0);
+
+    /// <summary>
+    /// A problem of the track plan for the problems indicator: an end profile track named by its end, others with where they
+    /// are, from the corner chosen in Measure from.
+    /// </summary>
+    private string TrackPlanText(TrackPlanProblem problem)
+    {
+        if (EndTrack(problem) is { } place) return EndTrackText(place);
+        var shown = ModuleCoordinates.ToShown(_document!.Current, problem.At, _corner);
+        return $"{ProblemText(problem)} ({Mm(shown.X)}; {Mm(shown.Y)})";
+    }
+
+    private string ProblemText(TrackPlanProblem problem) => T[$"TrackProblem_{problem.Code}"];
+
+    /// <summary>The end profile track that <paramref name="problem"/> says has no track joined; null for other problems.</summary>
+    private EndTrackPlace? EndTrack(TrackPlanProblem problem) =>
+        problem.Code == TrackPlanProblemCode.EndProfileTrackNotJoined ? EndTrackPlace.Of(_document!.Current.Module.Drawing, FindEndProfile, problem.At) : null;
+
+    private string EndTrackText(EndTrackPlace place) => place.Position switch
+    {
+        EndTrackPosition.Only => T.Format("EndHasNoTrackJoined", place.End),
+        EndTrackPosition.Numbered => T.Format("EndTrackHasNoTrackJoined", place.End, T.Format("EndTrack_Numbered", place.Number)),
+        _ => T.Format("EndTrackHasNoTrackJoined", place.End, T[$"EndTrack_{place.Position}"]),
+    };
 
     /// <summary>The selected corner of the outline, if one is and it can be moved.</summary>
     private ModuleItem? SelectedSideCorner =>
@@ -663,6 +691,20 @@
         // A module drawn before every module had a list of tracks gets one for its generated tracks.
         if (content.Module.WithGeneratedTrackList() is var listed && !ReferenceEquals(listed, content.Module))
             content = TrackCommands.Measured(content with { Module = listed });
+        // A module drawn without through tracks whose end profiles moved before their straight tracks followed gets them back.
+        // The view and selection the editor had, read before the module is first drawn, so that it opens with that view.
+        EditorState? state = null;
+        try
+        {
+            state = await EditorSession<ModuleFileContent>.LoadStateAsync(Workbench, Draft.Id.ToString());
+        }
+        catch (StorageException)
+        {
+            // Opened fitted instead.
+        }
+        _initialView = state is null ? null : _view with { Center = new(state.CenterX, state.CenterY), Scale = state.Scale };
+        var embedded = content;
+        content = ModuleEnds.WithEndTracks(content, id => EndProfiles?.Invoke(id) ?? embedded.FindEndProfile(id));
         _document = new(content);
         _select = new(_document, _selection, _scene, _snap);
         _trackTool = new(_document, _snap, path => WithTracksMeasured(ModuleTrackPlan.Add(PathPoints(path)))) { AllowsClosed = false };
@@ -674,7 +716,7 @@
             if (await Workbench.GetValueAsync(GridSpacingKey) is { } storedGrid && double.TryParse(storedGrid, NumberStyles.Float, CultureInfo.InvariantCulture, out var grid) && GridSpacings.Contains(grid)) _gridSpacing = grid;
             if (await Workbench.GetValueAsync(CornerKey) is { } storedCorner && Enum.TryParse<ModuleCorner>(storedCorner, out var corner)) _corner = corner;
             Refresh();
-            if (await EditorSession<ModuleFileContent>.LoadStateAsync(Workbench, key) is { } state)
+            if (state is not null)
             {
                 var items = ModuleScene.Items(content).ToHashSet();
                 _selection.Set(state.Selection.Select(s => ModuleItem.TryParse(s, out var item) ? (ModuleItem?)item : null).OfType<ModuleItem>().Where(items.Contains));
@@ -916,19 +958,26 @@
         if (ModuleRedraw.BendsWillChange(_document!.Current) && !await Dialogs.ConfirmAsync(T["BendsWillChange"])) return;
         _selection.Clear();
         Apply(WithTracksMeasured(ModuleEnds.FlipCurve(Catalogue)));
-        _fitAfterRender = true;
     }
 
     private ModuleView? _moduleView;
 
-    /// <summary>True when the module has been drawn in another shape, so the view is fitted to it once it is rendered.</summary>
-    private bool _fitAfterRender;
+    /// <summary>The view the editor had when the module was last open; null to fit the module.</summary>
+    private Viewport? _initialView;
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    /// <summary>The view panned or zoomed: remembered for the drawing, so that it opens the same way again.</summary>
+    private async Task OnViewChanged(Viewport view)
     {
-        if (!_fitAfterRender || _moduleView is null) return;
-        _fitAfterRender = false;
-        await _moduleView.FitAsync();
+        _view = view;
+        if (_session is null) return;
+        try
+        {
+            await _session.StoreStateAsync();
+        }
+        catch (StorageException)
+        {
+            // The view is stored again when the editor closes.
+        }
     }
 
     private void FlipEnd(string exitLabel) => Apply(ModuleEnds.FlipEnd(exitLabel));
@@ -962,6 +1011,7 @@
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
         _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
+        DrawingProblems.Set([.. _trackProblems.Select(TrackPlanText), .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;
         _snap.GridOrigin = ModuleCoordinates.Origin(_document.Current, _corner);
     }
@@ -970,6 +1020,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        DrawingProblems.Clear();
         if (_document is not null) _document.Changed -= OnDocumentChanged;
         if (_session is not null)
         {

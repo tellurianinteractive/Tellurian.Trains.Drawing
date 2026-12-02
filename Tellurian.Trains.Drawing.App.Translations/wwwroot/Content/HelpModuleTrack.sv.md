@@ -9,7 +9,7 @@ Panelen *Spår* visar det markerade spåret, ritat som en polylinje: dess längd
 
 ## Rita spår
 
-Välj verktyget *Spår* och klicka spårets punkter. De fästs mot spårens ändar, markerade med ringar, som den inre änden av det raka spåret från en ändplatta; mot andra spårs punkter och linjer; och mot ändprofilernas spårlägen. Enter avslutar spåret, Backsteg tar bort den sista punkten och Escape överger det.
+Välj verktyget *Spår* och klicka spårets punkter. De fästs mot spårens ändar, markerade med ringar, som den inre änden av det raka spåret från en ändplatta; mot andra spårs punkter och linjer; och mot ändprofilernas spårlägen. Ett dubbelklick, eller Enter, avslutar spåret, Backsteg tar bort den sista punkten och Escape överger det.
 
 Ett spår som börjar eller slutar på ett annat spår, i en av dess punkter eller mellan dem, grenar av från det där: det är en växel. När du flyttar en punkt följer ändarna på spår som är anslutna där med, och ett spår som grenar av mellan punkten och dess grannar behåller sin plats längs den linjen.
 

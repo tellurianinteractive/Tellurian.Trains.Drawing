@@ -17,8 +17,7 @@
     var elements = drawing.TrackElements.Where(e => e is not BufferStop).ToList();
     var selected = tracks.FirstOrDefault(t => t.Id == _selected);
 }
-<section class="pane tracks-pane" aria-label="@T["Tracks"]">
-    <h2>@T["Tracks"] <HelpButton For="ModuleTracks" Title="@T["Tracks"]" AlignEnd="true" /></h2>
+<EditorPane Class="tracks-pane" Title="@T["Tracks"]" Help="ModuleTracks" Problems="Problems(T, module, EndProfiles).Count()">
     @if (tracks.Count > 0)
     {
         <table class="plate-points module-tracks">
@@ -78,16 +77,6 @@
             <p class="error" role="alert">@T["InvalidNumber"]</p>
         }
     }
-    @{ var problems = Problems(module, tracks, elements).ToList(); }
-    @if (problems.Count > 0)
-    {
-        <ul class="error track-problems" role="alert">
-            @foreach (var problem in problems)
-            {
-                <li>@problem</li>
-            }
-        </ul>
-    }
     @if (tracks.Count > 0)
     {
         <h3>@T["TrackElements"]</h3>
@@ -128,7 +117,7 @@
         }
     }
     <p class="pane-help">@T["TracksHelp"]</p>
-</section>
+</EditorPane>
 
 @code {
     private const double MillimetresPerMetre = 1000;
@@ -209,10 +198,18 @@
     private string ElementText(TrackElement element, int index) =>
         T.Format("TrackElementText", index + 1, T[$"TrackElement_{element.GetType().Name}"], NumberInput.Format(element.Routes().Max(r => r.Length), 0, CultureInfo.CurrentCulture));
 
-    private IEnumerable<string> Problems(Module module, IReadOnlyList<StationTrack> tracks, IReadOnlyList<TrackElement> elements)
+    /// <summary>
+    /// The problems of <paramref name="module"/>'s station tracks as texts, each once, for the problems indicator: tracks are
+    /// named by their designation, track elements by their number in this pane's list.
+    /// </summary>
+    public static IEnumerable<string> Problems(Texts T, Module module, Func<Guid, EndProfile?> endProfiles)
     {
+        ArgumentNullException.ThrowIfNull(T);
+        ArgumentNullException.ThrowIfNull(module);
+        var tracks = module.Tracks;
+        var elements = module.Drawing.TrackElements.Where(e => e is not BufferStop).ToList();
         var shown = new HashSet<string>();
-        foreach (var problem in StationTrackValidation.Validate(module, EndProfiles))
+        foreach (var problem in StationTrackValidation.Validate(module, endProfiles))
         {
             var track = tracks.FirstOrDefault(t => t.Id == problem.TrackId);
             var element = elements.Select((e, i) => (e.Id, Number: i + 1)).FirstOrDefault(e => e.Id == problem.ElementId).Number;

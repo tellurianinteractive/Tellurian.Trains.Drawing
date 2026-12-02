@@ -4,6 +4,17 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-02 (Models packages 1.1.4): the rail system is the module end's
+Addition only, in module and hall plan files; no new schema version.
+- **`railSystems`** on a module's exit: what the end is wired for, `TwoRail`, `ThreeRail` or both, which decides only which
+  modules it can be joined to (decision 22 of the Models repository's `CrossAppReview.md`). Module Draw writes it for every
+  new exit. Missing, as in older files, means what the exit's end-profile tracks say (`railSystem` and
+  `isTwoRailCompatible`), so older files keep their meaning. Older readers ignore it and still see the end profile's rail
+  system.
+- **`railSystem`** and **`isTwoRailCompatible`** on an end profile's track are kept and still read, but only for exits
+  without `railSystems`; Module Draw no longer edits them, and end profiles are compared without them. They are to be
+  removed with the next major schema version.
+
 ## 2026-12-01 (Models packages 1.1.4): straight track from the ends of a module drawn without through tracks
 Addition only, in module and hall plan files; no new schema version.
 - **`endTrackLength`** in a module's auto-draw parameters (`autoDraw.parameters`): with `numberOfThroughTracks` 0, how long

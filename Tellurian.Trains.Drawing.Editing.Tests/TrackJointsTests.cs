@@ -95,6 +95,58 @@ public sealed class TrackJointsTests
         Assert.AreEqual(ModuleAutoDraw.DefaultEndTrackLength, ModuleEnds.EndTrackLength(document.Current.Module.Drawing), Precision);
     }
 
+    // The straight tracks drawn 0.2 mm off the end profile's track positions, as when the catalogue's end profile differs a
+    // little from the one the module was drawn with: they are still found, and get the new length.
+    [TestMethod]
+    public void StraightTracksALittleOffTheTrackPositionsGetTheLength()
+    {
+        var content = Station();
+        var shift = new Vector(0, 0.2);
+        content = content with
+        {
+            Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.TrackElements =
+                [.. d.TrackElements.Select(t => t is FlexTrack flex ? flex.With(f => f.Path = PathDrawing.Polyline([.. Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(flex).Select(p => p + shift)])) : t)]))
+        };
+
+        var changed = ModuleEnds.SetEndTrackLength(5, Catalogue).Apply(content);
+
+        Assert.IsTrue(changed.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - 5) < Precision), "Both straight tracks are 5 mm.");
+    }
+
+    // With a track drawn by hand the module isn't redrawn, so the end profile is moved directly: its straight track goes
+    // with it, and the drawn track joined at its inner end follows.
+    [TestMethod]
+    public void TheStraightTrackFollowsItsEndProfileMovedOnAModuleDrawnByHand()
+    {
+        var content = Station();
+        var joint = InnerEnd(content, ModuleAutoDraw.DefaultEndTrackLength);
+        content = content with { Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.TrackElements = [.. d.TrackElements, Line(joint, new(500, 200))])) };
+        Assert.IsFalse(ModuleRedraw.CanRedraw(content));
+        var before = ModuleEnds.FromUpperEdge(content.Module.Drawing, content.Module.Drawing.Exit("W")!, Catalogue.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile.Id))!.Value;
+
+        content = ModuleEnds.SetFromUpperEdge("W", before + 30, Catalogue).Apply(content);
+
+        var drawing = content.Module.Drawing;
+        var moved = InnerEnd(content, ModuleAutoDraw.DefaultEndTrackLength);
+        Assert.IsFalse(moved.IsCloseTo(joint), "The end profile moved.");
+        Assert.IsEmpty(ModuleGeometry.OpenTrackPositions(drawing, Catalogue.FindEndProfile), "Every end profile track has its straight track.");
+        Assert.IsTrue(drawing.TrackElements[^1].Routes().Single().Start.IsCloseTo(moved), "The drawn track follows the inner end.");
+    }
+
+    // A module whose straight tracks are missing, e.g. one whose end profiles moved before the tracks followed, gets them.
+    [TestMethod]
+    public void MissingStraightTracksAreAdded()
+    {
+        var content = Station();
+        content = content with { Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.TrackElements = [])) };
+        Assert.HasCount(2, ModuleGeometry.OpenTrackPositions(content.Module.Drawing, Catalogue.FindEndProfile));
+
+        content = ModuleEnds.WithEndTracks(content, Catalogue.FindEndProfile);
+
+        Assert.IsEmpty(ModuleGeometry.OpenTrackPositions(content.Module.Drawing, Catalogue.FindEndProfile));
+        Assert.IsTrue(content.Module.Drawing.TrackElements.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < Precision));
+    }
+
     [TestMethod]
     public void ModuleWithThroughTracksIsNotChanged()
     {

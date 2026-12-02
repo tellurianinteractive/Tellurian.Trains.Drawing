@@ -36,3 +36,5 @@ Die Tasten wirken überall auf der Seite, außer während du in einem Feld schre
 - Die **Pfeiltasten** verschieben, was ausgewählt ist, um 1 mm, mit **Umschalt** um 10 mm.
 - **Escape** beendet, was du gerade tust: zuerst ein Ziehen oder eine Form, die du zeichnest, dann das Werkzeug (zurück zu Auswählen), dann die Auswahl.
 - **Strg**+Klick fügt zur Auswahl hinzu.
+
+Der Pfeil in der oberen rechten Ecke jedes Bereichs klappt ihn auf seine Überschrift ein, damit du dich auf deine Aufgabe konzentrieren kannst, und wieder aus. Eingeklappte Bereiche bleiben es, auch in den anderen Editoren.

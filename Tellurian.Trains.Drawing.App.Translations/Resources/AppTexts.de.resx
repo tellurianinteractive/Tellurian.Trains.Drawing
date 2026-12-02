@@ -247,11 +247,8 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Verwendung</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Verbindungsschraube</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Passstift</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Schienensystem</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Zweileiter</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Dreileiter</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Zwei- und Dreileiter</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Zwei- und Dreileiter ist ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können. Eine Zweileiteranlage nimmt es nur, wenn sie solche Module zulässt; eine Dreileiteranlage immer.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Stromsystem</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>Wie dieses Ende verdrahtet ist: Zweileiter, Dreileiter oder beides. Es entscheidet nur, an welche Module es angeschlossen werden kann. Eine Zweileiteranlage nimmt ein für beides verdrahtetes Ende nur, wenn sie solche Module zulässt.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Optional (empfohlen)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>Umriss des Endprofils</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
@@ -264,7 +261,7 @@
   <data name="EndTrackLength" xml:space="preserve"><value>Gerades Gleis ab den Enden</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>Wie lang das gerade Gleis ist, das jedes Gleis eines Endprofils vom Kopfstück ins Modul bekommt, z. B. das am Kopfstück angelötete Stück. Sein inneres Ende, mit einem Ring markiert, ist dort, wo die Gleise des Bahnhofs angeschlossen werden. Änderst du es, verschiebt sich dieser Punkt, und dort angeschlossene Gleise folgen.</value></data>
   <data name="ModTool_Track" xml:space="preserve"><value>Gleis</value></data>
-  <data name="TrackToolHelp" xml:space="preserve"><value>Klicke die Punkte des Gleises; sie rasten an den Enden von Gleisen (den Ringen), an Punkten und Linien von Gleisen und an den Gleislagen der Endprofile ein. Beginne oder ende auf einem anderen Gleis, um davon abzuzweigen. Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, Escape verwirft es.</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Klicke die Punkte des Gleises; sie rasten an den Enden von Gleisen (den Ringen), an Punkten und Linien von Gleisen und an den Gleislagen der Endprofile ein. Beginne oder ende auf einem anderen Gleis, um davon abzuzweigen. Doppelklick oder Enter beendet das Gleis, Rücktaste entfernt den letzten Punkt, Escape verwirft es.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Gleis</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Länge {0} mm</value></data>
   <data name="TrackPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte in mm von der in Messen von gewählten Ecke ein oder ziehe sie in der Zeichnung. Gleise, die an einem Punkt angeschlossen sind, folgen ihm. Links und rechts gelten von Punkt 1 zum letzten gesehen.</value></data>
@@ -288,11 +285,18 @@
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Wo auf der Linie die Mitte des Kopfstücks liegt, in mm vom Anfang der Linie; ihre Mitte, wenn du nichts anderes angibst.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Gleisplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Gesamte Gleislänge {0} mm</value></data>
-  <data name="NoTrackProblems" xml:space="preserve"><value>Keine Probleme: Jede Weiche hat ein Gleis hinein und zwei hinaus, und die Gleise treffen die Endprofile.</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Drei Gleise treffen sich, aber nicht als Weiche</value></data>
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Vier oder mehr Gleise treffen sich</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Gleis endet am Kopfstück neben den Gleisen des Endprofils</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Gleis des Endprofils ohne angeschlossenes Gleis</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>An Ende {0} ist kein Gleis angeschlossen.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1}: kein Gleis angeschlossen.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>oberes Gleis</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>unteres Gleis</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>linkes Gleis</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>rechtes Gleis</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>mittleres Gleis</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>Gleis {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Schraubenlöcher spiegeln</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetrisch von links</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Das Endprofil symmetrisch machen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und die Kante, die Gleise und die Schraubenlöcher der linken Seite werden auf die rechte Seite gespiegelt.</value></data>
@@ -616,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Das Modulregister hat deinen API-Schlüssel nicht akzeptiert ({0}). Prüfe ihn in den Einstellungen: Kopiere ihn erneut aus deinen Benutzereinstellungen im Modulregister.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Trage zuerst deinen API-Schlüssel für das Modulregister in den Einstellungen ein.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Aus dem Modulregister importiert: {0} Normen, {1} Endprofile und {2} Räume.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>{0} einklappen</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>{0} ausklappen</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Hier muss etwas korrigiert werden: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Deine Arbeit wird geladen…</value></data>
 </root>

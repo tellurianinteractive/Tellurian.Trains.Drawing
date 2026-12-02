@@ -35,3 +35,5 @@ Tastene virker overalt på siden, unntatt mens du skriver i et felt.
 - **Piltastene** flytter det merkede 1 mm, med **Shift** 10 mm.
 - **Escape** stopper det du holder på med: først en draging eller en figur du tegner, så verktøyet (tilbake til Merk), så merkingen.
 - **Ctrl**+klikk legger til i merkingen.
+
+Pilen i øvre høyre hjørne av hvert panel folder det sammen til overskriften, så du kan konsentrere deg om det du gjør, og folder det ut igjen. Sammenfoldede paneler forblir det, også i de andre redigeringsverktøyene.

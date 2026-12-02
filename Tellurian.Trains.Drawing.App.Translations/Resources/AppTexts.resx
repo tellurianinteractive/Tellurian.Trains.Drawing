@@ -247,11 +247,8 @@
   <data name="ScrewHoleKind" xml:space="preserve"><value>Used for</value></data>
   <data name="ScrewHoleKind_JointBolt" xml:space="preserve"><value>Joint bolt</value></data>
   <data name="ScrewHoleKind_GuidePin" xml:space="preserve"><value>Guide pin</value></data>
-  <data name="TrackRails" xml:space="preserve"><value>Rail system</value></data>
-  <data name="TrackRails_TwoRail" xml:space="preserve"><value>Two-rail</value></data>
-  <data name="TrackRails_ThreeRail" xml:space="preserve"><value>Three-rail</value></data>
-  <data name="TrackRails_TwoAndThreeRail" xml:space="preserve"><value>Two- and three-rail</value></data>
-  <data name="TrackRailsHelp" xml:space="preserve"><value>Two- and three-rail is a three-rail track that two-rail stock can also run on. A two-rail layout takes it only when it permits such modules; a three-rail layout always does.</value></data>
+  <data name="ExitRailSystems" xml:space="preserve"><value>Rail system</value></data>
+  <data name="ExitRailSystemsHelp" xml:space="preserve"><value>How this end is wired: two-rail, three-rail or both. It only decides which modules it can be joined to. A two-rail layout takes an end wired for both only when it permits such modules.</value></data>
   <data name="ScrewHoleOptional" xml:space="preserve"><value>Optional (recommended)</value></data>
   <data name="EpItem_Outline" xml:space="preserve"><value>End profile outline</value></data>
   <data name="EpItem_GroundLine" xml:space="preserve"><value>Ground line</value></data>
@@ -264,7 +261,7 @@
   <data name="EndTrackLength" xml:space="preserve"><value>Straight track from the ends</value></data>
   <data name="EndTrackLengthHelp" xml:space="preserve"><value>How long the straight track is that each end profile's track gets from the end plate into the module, e.g. the piece soldered at the end plate. Its inner end, marked with a ring, is where the station's tracks are joined. Changing it moves that point, and tracks joined there follow.</value></data>
   <data name="ModTool_Track" xml:space="preserve"><value>Track</value></data>
-  <data name="TrackToolHelp" xml:space="preserve"><value>Click the track's points; they snap to the ends of tracks (the rings), to points and lines of tracks, and to the end profiles' track positions. Start or end on another track to branch off it. Enter finishes the track, Backspace removes the last point, Escape abandons it.</value></data>
+  <data name="TrackToolHelp" xml:space="preserve"><value>Click the track's points; they snap to the ends of tracks (the rings), to points and lines of tracks, and to the end profiles' track positions. Start or end on another track to branch off it. Double-click or Enter finishes the track, Backspace removes the last point, Escape abandons it.</value></data>
   <data name="TrackPane" xml:space="preserve"><value>Track</value></data>
   <data name="TrackPartLength" xml:space="preserve"><value>Length {0} mm</value></data>
   <data name="TrackPointsHelp" xml:space="preserve"><value>Type the points' positions in mm from the corner chosen in Measure from, or drag them in the drawing. Tracks joined at a point follow it. Left and right are as seen going from point 1 to the last.</value></data>
@@ -288,11 +285,18 @@
   <data name="EndPlateAlongHelp" xml:space="preserve"><value>Where on the line the end plate's middle is, in mm from the line's start; its middle unless you give another.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Track plan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Total track length {0} mm</value></data>
-  <data name="NoTrackProblems" xml:space="preserve"><value>No problems: every turnout has one track in and two out, and the tracks meet the end profiles.</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Three tracks meet, but not as a turnout</value></data>
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Four or more tracks meet</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Track ends at an end plate off the end profile's tracks</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>End profile track without a track</value></data>
+  <data name="EndHasNoTrackJoined" xml:space="preserve"><value>End {0} has no track connected.</value></data>
+  <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>End {0}, {1} has no track connected.</value></data>
+  <data name="EndTrack_Upper" xml:space="preserve"><value>upper track</value></data>
+  <data name="EndTrack_Lower" xml:space="preserve"><value>lower track</value></data>
+  <data name="EndTrack_Left" xml:space="preserve"><value>left track</value></data>
+  <data name="EndTrack_Right" xml:space="preserve"><value>right track</value></data>
+  <data name="EndTrack_Middle" xml:space="preserve"><value>middle track</value></data>
+  <data name="EndTrack_Numbered" xml:space="preserve"><value>track {0}</value></data>
   <data name="MirrorScrewHoles" xml:space="preserve"><value>Mirror screw holes</value></data>
   <data name="SymmetricFromLeft" xml:space="preserve"><value>Symmetric from left</value></data>
   <data name="SymmetricFromLeftHelp" xml:space="preserve"><value>Make the end profile symmetric: its centre line is put in the middle of the plate, and the plate edge, tracks and screw holes of the left side are mirrored to the right side.</value></data>
@@ -616,4 +620,8 @@
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>The Module Registry didn't accept your API key ({0}). Check it in Settings: copy it again from your user settings in the Module Registry.</value></data>
   <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Enter your Module Registry API key in Settings first.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Imported from the Module Registry: {0} standards, {1} end profiles and {2} localities.</value></data>
+  <data name="CollapsePane" xml:space="preserve"><value>Collapse {0}</value></data>
+  <data name="ExpandPane" xml:space="preserve"><value>Expand {0}</value></data>
+  <data name="PaneProblems" xml:space="preserve"><value>Something here needs fixing: {0}</value></data>
+  <data name="LoadingWork" xml:space="preserve"><value>Loading your work…</value></data>
 </root>

@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
     "module": {
-      "id": "e183b21a-bae4-458c-8ff0-2707a7b2cfe5",
+      "id": "9a61ae2d-9949-49b0-ad8e-f1fd46ac6a94",
       "name": "Curve R2000 30\u00B0",
       "hasFremoDesignation": false,
       "standard": {
@@ -34,6 +34,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 1,
             "pose": {
@@ -51,6 +54,9 @@
               "name": "FREMO-H0-B96"
             },
             "orientation": "Mirrored",
+            "railSystems": [
+              "TwoRail"
+            ],
             "railTopOffset": 0,
             "plateId": 2,
             "pose": {

@@ -9,7 +9,7 @@ The *Track* pane shows the selected track, drawn as a polyline: its length and i
 
 ## Drawing tracks
 
-Choose the *Track* tool and click the track's points. They snap to the ends of tracks, marked with rings, such as the inner end of the straight track from an end plate; to the points and lines of other tracks; and to the end profiles' track positions. Enter finishes the track, Backspace removes the last point, and Escape abandons it.
+Choose the *Track* tool and click the track's points. They snap to the ends of tracks, marked with rings, such as the inner end of the straight track from an end plate; to the points and lines of other tracks; and to the end profiles' track positions. A double-click, or Enter, finishes the track, Backspace removes the last point, and Escape abandons it.
 
 A track that starts or ends on another track, at one of its points or between them, branches off it there: that is a turnout. When you move a point, the ends of tracks joined there follow, and a track branching off between the point and its neighbours keeps its place along that line.
 

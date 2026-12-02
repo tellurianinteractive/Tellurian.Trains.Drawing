@@ -260,8 +260,15 @@ public static class ModuleRedraw
         EndProfile? Lookup(Guid id) => catalogue.FindEndProfile(id) ?? content.FindEndProfile(id);
         var redrawn = drawn.Drawing;
         var (elements, tracks) = TracksOf(drawn, content.Module);
+        // An exit drawn again keeps what it is wired for, also when it says nothing (an older file, whose end profile tells).
         var exits = redrawn.Exits
-            .Select(e => keepOrientation(e.Label) && old.Exit(e.Label) is { } before ? e.With(edited => edited.Orientation = before.Orientation) : e)
+            .Select(e => old.Exit(e.Label) is { } before
+                ? e.With(edited =>
+                {
+                    if (keepOrientation(e.Label)) edited.Orientation = before.Orientation;
+                    edited.RailSystems = before.RailSystems is null ? null : [.. before.RailSystems];
+                })
+                : e)
             .ToList();
         var drawing = old.With(edited => { edited.EndPlates = redrawn.EndPlates; edited.Exits = exits; edited.MainPath = redrawn.MainPath; edited.Sides = redrawn.Sides; edited.Sections = redrawn.Sections; edited.InternalJoints = redrawn.InternalJoints; edited.TrackElements = [.. elements]; edited.OperatorSpaces = redrawn.OperatorSpaces; edited.PublicSides = redrawn.PublicSides; edited.DuckUnderAreas = redrawn.DuckUnderAreas; edited.Labels = redrawn.Labels; edited.RegistryMeasures = redrawn.RegistryMeasures; edited.AutoDraw = redrawn.AutoDraw; });
         drawing = WithJointsFrom(old, drawing, mirrored, Lookup);

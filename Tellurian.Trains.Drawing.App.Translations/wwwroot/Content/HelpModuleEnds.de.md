@@ -4,6 +4,7 @@ Der Bereich *Enden* zeigt die Enden des Moduls und ihre Endprofile.
 
 - **Ende A**, **Ende B**: Wähle ein anderes Endprofil im Maßstab des Moduls, auch einer anderen Norm, z. B. FREMO an einem Ende und MMM am anderen. Das Modul wird mit dem neuen Endprofil neu gezeichnet; das Kopfstück behält seine Breite.
 - **Wenden** dreht das Kopfstück mit der anderen Seite nach außen, sodass die hohe Seite eines asymmetrischen Endprofils auf der anderen Seite des Gleises liegt. Nur asymmetrische Endprofile lassen sich wenden.
+- **Stromsystem**: Hake *Zweileiter*, *Dreileiter* oder beides an, je nachdem, wie dieses Ende verdrahtet ist. Es entscheidet nur, an welche Module das Ende angeschlossen werden kann; im Modul selbst sind es einfach Gleise. Ein für beides verdrahtetes Ende passt an ein Zweileiter- und an ein Dreileitermodul, aber eine Zweileiteranlage nimmt es nur, wenn sie solche Module zulässt. Ein neues Ende ist Zweileiter oder so, wie seine Norm es angibt; ein Ende in einer Datei, die gespeichert wurde, bevor es diese Einstellung gab, zeigt, was sein Endprofil angab.
 - **Endewender**: angehakt, wenn das asymmetrische Endprofil an den beiden Enden auf verschiedenen Seiten des Gleises liegt. Es folgt, wenn du ein Ende wendest; Anhaken wendet Ende B.
 
 ## Kopfstücke ohne Endprofile

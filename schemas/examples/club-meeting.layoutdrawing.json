@@ -2,12 +2,12 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 3,
-  "appVersion": "0.13.0",
+  "appVersion": "0.13.1",
   "content": {
-    "id": "dcc173d5-df35-4817-90fa-e3657a7ff2a8",
+    "id": "8bf87354-d005-4cdd-b0e8-3ebea6c78c94",
     "name": "Club meeting",
     "hall": {
-      "id": "99adb170-6e18-4020-9fd9-9a20141afbc0",
+      "id": "a6815ef1-800d-44c9-a61a-0e2e4352fd79",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -243,7 +243,7 @@
       "operationLocations": [],
       "trackStretches": [],
       "stretchLines": [],
-      "sourceId": "dcc173d5-df35-4817-90fa-e3657a7ff2a8",
+      "sourceId": "8bf87354-d005-4cdd-b0e8-3ebea6c78c94",
       "preferredStandard": {
         "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
         "shortName": "FREMO/H0-RE",
@@ -265,7 +265,7 @@
         {
           "id": 1,
           "module": {
-            "id": "a906af63-f248-4bab-92c2-a4ef69d88916",
+            "id": "43c01401-44ae-40a9-8a97-8ed4f005de13",
             "name": "Straight",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -286,6 +286,9 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 1,
                   "pose": {
                     "x": 0,
@@ -301,6 +304,9 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 2,
                   "pose": {
                     "x": 1200,
@@ -499,7 +505,7 @@
         {
           "id": 2,
           "module": {
-            "id": "c3da0fcb-6b68-4f51-999d-e7b67983a520",
+            "id": "556bd668-eb34-48ba-b354-fcc3b6ff172e",
             "name": "Curve",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -520,6 +526,9 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 1,
                   "pose": {
                     "x": 1.2246467991473532E-13,
@@ -535,6 +544,9 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 2,
                   "pose": {
                     "x": 1000.0000000000002,
@@ -741,7 +753,7 @@
         {
           "id": 3,
           "module": {
-            "id": "0ad99c3c-517e-46b7-bc01-a27c9190dcfe",
+            "id": "ef350f5b-c1b2-448a-b847-922dd1c19072",
             "name": "Junction",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -762,6 +774,9 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
                     "name": "FREMO-H0-B96"
                   },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 1,
                   "pose": {
                     "x": 0,
@@ -777,6 +792,9 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 2,
                   "pose": {
                     "x": 1500,
@@ -792,6 +810,9 @@
                     "name": "FREMO-H0-B96"
                   },
                   "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 3,
                   "pose": {
                     "x": 1500,
@@ -1046,7 +1067,7 @@
         {
           "id": 4,
           "module": {
-            "id": "545bc338-d294-4dfd-b46f-1186db47efbd",
+            "id": "f2ff8541-fe9d-4d6b-895b-1f61cad38e37",
             "name": "Terminus",
             "standard": {
               "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
@@ -1068,6 +1089,9 @@
                     "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
                     "name": "FREMO-H0-2E96"
                   },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
                   "plateId": 1,
                   "pose": {
                     "x": 0,

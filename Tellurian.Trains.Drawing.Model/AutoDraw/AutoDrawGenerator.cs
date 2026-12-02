@@ -18,11 +18,14 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     private readonly Dictionary<Guid, EndProfile> _profiles = [];
     private readonly List<ResolvedExit> _shared = [];
     private AutoDrawStatus _status = AutoDrawStatus.Complete;
+    // What a drawn exit is wired for: its standard's rail system, else two-rail (decision 22 of the Models' CrossAppReview.md).
+    private RailSystem _railSystem = RailSystem.TwoRail;
 
     public AutoDrawResult Run()
     {
         var (standard, addOns) = ResolveStandard();
         if (standard is null) return Fail(AutoDrawNoteCode.UnknownStandard, $"The standard {_p.Standard} isn't in the catalogue.");
+        _railSystem = standard.RailSystem ?? RailSystem.TwoRail;
 
         var (exits, internalJoints) = ResolveExits(standard);
         if (exits is null) return Result(null);
@@ -498,13 +501,14 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     private static ModuleEndPlate Plate(ResolvedExit exit, Pose pose) => new() { Id = exit.PlateId, Pose = pose, Width = exit.PlateWidth };
 
     /// <summary>The exit on <paramref name="plate"/> at its offset; null when it has no end profile yet, so only the plate is drawn.</summary>
-    private static ModuleExit? Exit(ResolvedExit exit, ModuleEndPlate plate, ProfileOrientation orientation = ProfileOrientation.Normal, bool provisional = false) =>
+    private ModuleExit? Exit(ResolvedExit exit, ModuleEndPlate plate, ProfileOrientation orientation = ProfileOrientation.Normal, bool provisional = false) =>
         exit.Profile is not { } profile ? null : new()
         {
             Label = exit.Label,
             Direction = exit.Direction,
             EndProfile = new(profile.Id, profile.Designation),
             Orientation = orientation,
+            RailSystems = [_railSystem],
             PlateId = plate.Id,
             PlateOffset = exit.PlateOffset,
             Pose = plate.ExitPose(exit.PlateOffset),

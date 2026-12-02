@@ -9,7 +9,7 @@ Panelet *Spor* viser det merkede sporet, tegnet som en polylinje: lengden og pun
 
 ## Tegne spor
 
-Velg verktøyet *Spor* og klikk sporets punkter. De festes til sporendene, merket med ringer, som den indre enden av det rette sporet fra en endeplate; til punktene og linjene på andre spor; og til endeprofilenes sporplasseringer. Enter avslutter sporet, Tilbake fjerner det siste punktet, og Escape forkaster det.
+Velg verktøyet *Spor* og klikk sporets punkter. De festes til sporendene, merket med ringer, som den indre enden av det rette sporet fra en endeplate; til punktene og linjene på andre spor; og til endeprofilenes sporplasseringer. Et dobbeltklikk, eller Enter, avslutter sporet, Tilbake fjerner det siste punktet, og Escape forkaster det.
 
 Et spor som starter eller slutter på et annet spor, i et av punktene eller mellom dem, grener av fra det der: det er en sporveksel. Når du flytter et punkt, følger endene på spor som er koblet til der, med, og et spor som grener av mellom punktet og naboene, beholder plassen langs den linjen.
 

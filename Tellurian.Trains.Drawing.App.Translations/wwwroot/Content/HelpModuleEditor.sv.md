@@ -35,3 +35,5 @@ Tangenterna fungerar var du än är på sidan, utom medan du skriver i ett fält
 - **Piltangenterna** flyttar det markerade 1 mm, med **Skift** 10 mm.
 - **Escape** avbryter det du håller på med: först en dragning eller en form du ritar, sedan verktyget (tillbaka till Markera), sedan markeringen.
 - **Ctrl**+klick lägger till i markeringen.
+
+Pilen i det övre högra hörnet av varje panel fäller ihop den till sin rubrik, så att du kan fokusera på det du gör, och fäller ut den igen. Ihopfällda paneler förblir det, även i de andra redigerarna.
