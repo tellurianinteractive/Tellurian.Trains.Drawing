@@ -1,0 +1,349 @@
+@page "/new/module/import"
+@using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.Editing.Modules
+@using Tellurian.Trains.Drawing.Import
+@using Tellurian.Trains.Models.Drawings.Geometry
+@inject CatalogueService Catalogues
+@inject DrawingDocuments Documents
+@inject IFileService Files
+@inject NavigationManager Navigation
+
+<PageTitle>@T["ImportModuleTitle"]</PageTitle>
+
+<h1>@T["ImportModuleTitle"] <HelpButton For="ModuleImport" Title="@T["ImportModuleTitle"]" /></h1>
+<p>@T["ImportModuleIntro"]</p>
+
+@if (catalogue is null)
+{
+    @if (message is not null)
+    {
+        <p class="error" role="alert">@message</p>
+    }
+}
+else
+{
+    <div class="form">
+        <label>
+            <span>@T["Standard"]</span>
+            <select id="standard" value="@standardId" @onchange="SelectStandard">
+                @foreach (var item in catalogue.Standards.InCatalogueOrder())
+                {
+                    <option value="@item.Id">@item.ShortName</option>
+                }
+            </select>
+            <small class="note">@T["ImportModuleStandardHelp"]</small>
+        </label>
+        <div class="toolbar">
+            <BusyButton Busy="busy" Key="open" Class="@(content is null ? "primary" : null)" OnClick="ChooseFileAsync">@(content is null ? T["ChooseDxfFile"] : T["ChooseAnotherDxfFile"])</BusyButton>
+            <a class="button" href="@Home.Url">@T["Cancel"]</a>
+        </div>
+    </div>
+
+    @if (fileName is not null && content is null && importing is null)
+    {
+        <p class="error" role="alert">@T.Format("ImportFailed", fileName)</p>
+    }
+    @if (findings.Count > 0)
+    {
+        <div class="notes import-findings" role="status">
+            <p>@T["ImportFindings"]</p>
+            <ul>
+                @foreach (var finding in findings)
+                {
+                    <li>@FindingText(finding)</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (content is not null)
+    {
+        <p class="note" id="imported-file">@T.Format("ImportedFile", fileName)</p>
+        <div class="import-preview">
+            <ModuleView Module="content.Module" EndProfiles="FindEndProfile" Standard="Standard" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]">
+                <Overlay>
+                    @foreach (var plate in content.Module.Drawing.EndPlates)
+                    {
+                        var free = EndProfileFitting.FreeTrackEnds(content.Module.Drawing, plate.Id, FindEndProfile);
+                        var fits = Fits(plate.Id);
+                        var chosen = fits.Count > 0 ? fits[ChosenFit(plate.Id, fits.Count)].Tracks : [];
+                        <WorldText At="plate.Pose.Advanced(-2 * plateLabelSize).Position" Text="@plate.Id.ToString(System.Globalization.CultureInfo.CurrentCulture)" Size="plateLabelSize" FontWeight="bold" Class="import-plate-label" />
+                        @for (var i = 0; i < free.Count; i++)
+                        {
+                            var at = plate.Pose.Advanced(-TrackMarkerInset * trackMarkerSize).Position + plate.Pose.Left * free[i];
+                            <circle class="@(chosen.Contains(free[i]) ? "import-track-end chosen" : "import-track-end")" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(trackMarkerSize)" />
+                            <WorldText At="at" Text="@((i + 1).ToString(System.Globalization.CultureInfo.CurrentCulture))" Size="@(1.4 * trackMarkerSize)" Class="import-track-number" />
+                        }
+                    }
+                </Overlay>
+            </ModuleView>
+        </div>
+
+        <form class="form import-form" @onsubmit="@(() => busy.RunAsync("create", CreateAsync))" @onsubmit:preventDefault>
+            <fieldset class="identification">
+                <legend>@T["ModuleIdentification"]</legend>
+                <small class="note">@T["ModuleIdentificationHelp"]</small>
+                <label>
+                    <span>@T["ModulePrefix"]</span>
+                    <input id="prefix" @bind="form.Prefix" maxlength="10" autocomplete="off" />
+                </label>
+                <label>
+                    <span>@T["ModuleNumber"]</span>
+                    <input id="number" type="number" min="@ModuleValidation.MinFremoNumber" max="@ModuleValidation.MaxFremoNumber" step="1" @bind="form.Number" />
+                </label>
+                <label>
+                    <span>@T["Name"]</span>
+                    <input id="name" @bind="form.Name" />
+                </label>
+                <label>
+                    <span>@T["ModuleOwners"]</span>
+                    <input id="owners" @bind="form.ModuleOwners" autocomplete="off" />
+                    <small class="note">@T["ModuleOwnersHelp"]</small>
+                </label>
+            </fieldset>
+
+            <fieldset class="import-plates">
+                <legend>@T["ImportEndPlates"]</legend>
+                <small class="note">@T["ImportEndPlatesHelp"]</small>
+                @foreach (var plate in content.Module.Drawing.EndPlates)
+                {
+                    var plateId = plate.Id;
+                    var free = EndProfileFitting.FreeTrackEnds(content.Module.Drawing, plateId, FindEndProfile);
+                    <div class="import-plate" id="@($"plate-{plateId}")">
+                        <h3>@T.Format("EndPlateNumber", plateId) <small>@T.Format("EndPlateWidth", Math.Round(plate.Width))</small></h3>
+                        <ul class="import-plate-profiles">
+                            @foreach (var exit in content.Module.Drawing.ExitsOn(plateId))
+                            {
+                                var label = exit.Label;
+                                <li>
+                                    @exit.EndProfile.Name
+                                    <button type="button" class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" @onclick="() => Remove(label)"><i class="fa-solid fa-trash-can"></i></button>
+                                </li>
+                            }
+                        </ul>
+                        @if (free.Count > 0)
+                        {
+                            var fits = Fits(plateId);
+                            <p class="note">@T.Format("FreeTrackEnds", free.Count)</p>
+                            @if (fits.Count == 0)
+                            {
+                                <p class="note">@T["NoFittingEndProfile"]</p>
+                            }
+                            else
+                            {
+                                <div class="inline import-plate-add">
+                                    <select id="@($"fit-{plateId}")" value="@ChosenFit(plateId, fits.Count)" @onchange="e => Choose(plateId, e)">
+                                        @for (var i = 0; i < fits.Count; i++)
+                                        {
+                                            <option value="@i">@FitText(plateId, fits[i])</option>
+                                        }
+                                    </select>
+                                    <button type="button" id="@($"add-{plateId}")" @onclick="() => Add(plateId)">@T["AddEndProfile"]</button>
+                                </div>
+                            }
+                        }
+                    </div>
+                }
+            </fieldset>
+
+            @if (errors.Count > 0)
+            {
+                <ul class="error" role="alert">
+                    @foreach (var error in errors)
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            }
+            <div class="toolbar">
+                <BusyButton Busy="busy" Key="create" Type="submit" Class="primary">@T["Create"]</BusyButton>
+                <a class="button" href="@Home.Url">@T["Cancel"]</a>
+            </div>
+        </form>
+    }
+    @if (importing is not null)
+    {
+        <div class="busy-overlay">
+            <p class="busy-message" role="status" aria-live="polite">@T.Format("ImportingModule", importing)</p>
+        </div>
+    }
+}
+
+@code {
+    /// <summary>The URL of the page.</summary>
+    public const string Url = "new/module/import";
+
+    /// <summary>The DXF file's extension, for the open picker.</summary>
+    private static readonly IReadOnlyList<string> DxfExtensions = [".dxf"];
+
+    /// <summary>
+    /// The size of the end plates' numbers and of the markers of their track ends in the preview, mm, as parts of the
+    /// module's extent, so that they show alike on a short and a long module; within limits.
+    /// </summary>
+    private const double PlateLabelPart = 1.0 / 30;
+    private const double MinPlateLabel = 40;
+    private const double MaxPlateLabel = 250;
+    private const double TrackMarkerPart = 1.0 / 300;
+    private const double MinTrackMarker = 6;
+    private const double MaxTrackMarker = 20;
+
+    /// <summary>How far inside the end plate a track end's marker is, in marker radii.</summary>
+    private const double TrackMarkerInset = 2;
+
+    /// <summary>Long enough for the browser to show the wait message before the work starts.</summary>
+    private static readonly TimeSpan ShowMessageDelay = TimeSpan.FromMilliseconds(1);
+
+    private readonly BusyState busy = new();
+    private readonly Form form = new();
+    private readonly Dictionary<int, int> chosenFits = [];
+
+    private Catalogue? catalogue;
+    private Guid standardId;
+    private string? message;
+    private string? fileName;
+    /// <summary>The name of the file being imported, while it is.</summary>
+    private string? importing;
+    private IReadOnlyList<ImportFinding> findings = [];
+    private IReadOnlyList<string> errors = [];
+
+    /// <summary>The imported module with the end profiles given so far.</summary>
+    private ModuleFileContent? content;
+
+    private double plateLabelSize = MinPlateLabel;
+    private double trackMarkerSize = MinTrackMarker;
+
+    private ModuleStandard? Standard => catalogue?.FindStandard(standardId);
+
+    /// <summary>The end profiles that can be given: those of the standard's scale that are drawn.</summary>
+    private IEnumerable<EndProfile> Candidates =>
+        catalogue is null || Standard is not { } standard ? [] : catalogue.EndProfiles.WithOutline().Where(p => string.Equals(p.Scale, standard.ScaleName, StringComparison.Ordinal));
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            catalogue = await Catalogues.GetForChoicesAsync();
+            var standards = catalogue.Standards.InCatalogueOrder().ToList();
+            // Start with a standard that has drawn end profiles, so that there is something to choose from.
+            var standard = standards.FirstOrDefault(s => catalogue.EndProfilesOf(s.Id ?? Guid.Empty).WithOutline().Any()) ?? standards.FirstOrDefault();
+            standardId = standard?.Id ?? Guid.Empty;
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private EndProfile? FindEndProfile(Guid id) => content?.FindEndProfile(id) ?? catalogue?.FindEndProfile(id);
+
+    private IReadOnlyList<EndProfileFit> Fits(int plateId) =>
+        content is null ? [] : EndProfileFitting.Fits(content.Module.Drawing, plateId, Candidates, FindEndProfile);
+
+    private int ChosenFit(int plateId, int count) => Math.Min(chosenFits.GetValueOrDefault(plateId), count - 1);
+
+    private void Choose(int plateId, ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value as string, System.Globalization.CultureInfo.InvariantCulture, out var index)) chosenFits[plateId] = index;
+    }
+
+    private void SelectStandard(ChangeEventArgs e)
+    {
+        if (Guid.TryParse(e.Value as string, out var id)) standardId = id;
+        chosenFits.Clear();
+    }
+
+    private async Task ChooseFileAsync()
+    {
+        var files = await Files.OpenAsync(DxfExtensions, multiple: false);
+        if (files is not [var file]) return;
+        fileName = file.Name;
+        importing = file.Name;
+        content = null;
+        findings = [];
+        errors = [];
+        chosenFits.Clear();
+        StateHasChanged();
+        // Recognising a module takes a while in the browser; let it show the wait message first.
+        await Task.Delay(ShowMessageDelay);
+        try
+        {
+            var name = Path.GetFileNameWithoutExtension(file.Name);
+            var result = ModuleImporter.Import(file.Text, name);
+            findings = result.Findings;
+            if (result.Module is { } module)
+            {
+                content = new ModuleFileContent { Module = module };
+                form.Name = name;
+                var bounds = ModuleGeometry.Outline(module.Drawing, _ => null)?.Bounds ?? BoundingBox.Empty;
+                var extent = Math.Max(bounds.Width, bounds.Height);
+                plateLabelSize = Math.Clamp(extent * PlateLabelPart, MinPlateLabel, MaxPlateLabel);
+                trackMarkerSize = Math.Clamp(extent * TrackMarkerPart, MinTrackMarker, MaxTrackMarker);
+            }
+        }
+        finally
+        {
+            importing = null;
+        }
+    }
+
+    private void Add(int plateId)
+    {
+        if (content is null || catalogue is null) return;
+        var fits = Fits(plateId);
+        if (fits.Count == 0) return;
+        content = ModuleEnds.AddFittedEndProfile(plateId, fits[ChosenFit(plateId, fits.Count)], catalogue).Apply(content);
+        chosenFits.Remove(plateId);
+    }
+
+    private void Remove(string exitLabel)
+    {
+        if (content is null || catalogue is null) return;
+        content = ModuleEnds.RemoveEndProfile(exitLabel, catalogue).Apply(content);
+    }
+
+    /// <summary>The option of an end profile that fits, naming the tracks it meets by their numbers in the preview.</summary>
+    private string FitText(int plateId, EndProfileFit fit)
+    {
+        var free = content is null ? [] : EndProfileFitting.FreeTrackEnds(content.Module.Drawing, plateId, FindEndProfile);
+        var numbers = string.Join(", ", fit.Tracks.Select(t => free.ToList().IndexOf(t) + 1).Order());
+        var notes = new List<string> { fit.Tracks.Count == 1 ? T.Format("FitTrack", numbers) : T.Format("FitTracks", numbers) };
+        if (fit.Orientation == ProfileOrientation.Mirrored) notes.Add(T["FitMirrored"]);
+        if (!fit.IsWithinPlate) notes.Add(T["FitBeyondPlate"]);
+        return $"{fit.Profile.ShortNameOrDesignation} ({string.Join(", ", notes)})";
+    }
+
+    private string FindingText(ImportFinding finding) =>
+        finding.Count is { } count ? T.Format($"ImportFinding_{finding.Code}", count) : T[$"ImportFinding_{finding.Code}"];
+
+    private async Task CreateAsync()
+    {
+        errors = [.. ModuleValidation.Validate(form.Name, form.Prefix, form.Number).Select(p => T[$"ModuleProblem_{p.Code}"])];
+        if (errors.Count > 0 || content is null) return;
+        var module = content.Module.With(m =>
+        {
+            m.Name = form.Name.Trim();
+            m.Prefix = string.IsNullOrWhiteSpace(form.Prefix) ? null : form.Prefix.Trim();
+            m.Number = form.Number;
+            m.ModuleOwners = string.IsNullOrWhiteSpace(form.ModuleOwners) ? null : form.ModuleOwners.Trim();
+            m.Standard = Standard;
+        });
+        try
+        {
+            var json = ModuleDrawFiles.Serialize(ModuleFileContent.Create(module, FindEndProfile));
+            var created = await Documents.CreateAsync(json);
+            Navigation.NavigateTo(DrawingPage.Url(created.Id));
+        }
+        catch (StorageException ex)
+        {
+            errors = [T.Format("StorageError", ex.Message)];
+        }
+    }
+
+    private sealed class Form
+    {
+        public string Name { get; set; } = string.Empty;
+        public string? Prefix { get; set; }
+        public int? Number { get; set; }
+        public string? ModuleOwners { get; set; }
+    }
+}

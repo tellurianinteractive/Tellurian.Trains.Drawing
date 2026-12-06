@@ -1,3 +1,4 @@
+using System.Globalization;
 using static Tellurian.Trains.Models.Layouts.LayoutPartCopying;
 using Tellurian.Trains.Drawing.App.Catalogues;
 using Bunit;
@@ -80,6 +81,36 @@ public sealed class ModuleEditorTests
         var canvas = page.FindComponent<DrawingCanvas>();
         canvas.InvokeAsync(() => canvas.Instance.PointerDown(at.X, at.Y, 0, 0, 0, 1, 0, "mouse")).Wait();
         canvas.InvokeAsync(() => canvas.Instance.PointerUp(at.X, at.Y, 0, 0, 0, 0, 0, "mouse")).Wait();
+    }
+
+    [TestMethod]
+    public void ASlipFollowsItsCrossingWhileATrackIsDragged()
+    {
+        using var context = new AppTestContext();
+        var catalogue = SampleCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
+        // A track along the module and a diagonal crossing it at (1000, 0), marked as a single slip.
+        var (from, to) = (new Point(800, -100), new Point(1200, 100));
+        module = module.With(m => m.Drawing = m.Drawing.With(d =>
+        {
+            d.TrackElements = [new FlexTrack { Id = 1, Path = PathDrawing.Polyline([new Point(100, 0), new Point(1900, 0)]) }, new FlexTrack { Id = 2, Path = PathDrawing.Polyline([from, to]) }];
+            d.CrossingSlips = [new CrossingSlips { At = new Point(1000, 0), Toward = CrossingSlips.ObtuseAngles(Angle.Zero, (to - from).Direction)[0].Degrees }];
+        }));
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile))).Result;
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+        page.WaitForElement(".sections-pane");
+        double BarMiddle() => page.FindAll(".md-slip").Select(l => (double.Parse(l.GetAttribute("x1")!, CultureInfo.InvariantCulture) + double.Parse(l.GetAttribute("x2")!, CultureInfo.InvariantCulture)) / 2).First();
+        var before = BarMiddle();
+
+        // The diagonal's upper end dragged 60 mm down, not dropped: it now crosses the other track at about 1086 mm.
+        var canvas = page.FindComponent<DrawingCanvas>();
+        canvas.InvokeAsync(() => canvas.Instance.PointerDown(to.X, to.Y, 0, 0, 0, 1, 0, "mouse")).Wait();
+        canvas.InvokeAsync(() => canvas.Instance.PointerMove(to.X, to.Y - 60, 0, 0, 0, 1, 0, "mouse")).Wait();
+
+        var crossingNow = from.X + (to.X - from.X) * (0 - from.Y) / (to.Y - 60 - from.Y);
+        page.WaitForAssertion(() => Assert.AreEqual(crossingNow - 1000 + before, BarMiddle(), 2 * TestTolerance.SvgRounding, "the bar keeps its place beside the moving crossing"));
+        Assert.AreEqual(1000, page.FindComponent<ModuleEditor>().Instance.Current!.Module.Drawing.CrossingSlips.Single().At.X, TestTolerance.Precision, "nothing is changed until the drop");
     }
 
     [TestMethod]

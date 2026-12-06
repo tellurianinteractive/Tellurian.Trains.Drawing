@@ -378,6 +378,24 @@
         "diameter"
       ]
     },
+    "CrossingSlips": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Point"
+        },
+        "toward": {
+          "type": "number"
+        },
+        "isDouble": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "at",
+        "toward"
+      ]
+    },
     "DocumentReference": {
       "type": "object",
       "properties": {
@@ -1517,6 +1535,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/TrackElement"
+          }
+        },
+        "crossingSlips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CrossingSlips"
           }
         },
         "operatorSpaces": {

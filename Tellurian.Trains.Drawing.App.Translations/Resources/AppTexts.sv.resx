@@ -624,4 +624,41 @@
   <data name="ExpandPane" xml:space="preserve"><value>Fäll ut {0}</value></data>
   <data name="PaneProblems" xml:space="preserve"><value>Något här behöver rättas: {0}</value></data>
   <data name="LoadingWork" xml:space="preserve"><value>Läser in ditt arbete…</value></data>
+  <data name="ImportModule" xml:space="preserve"><value>Importera modul från DXF…</value></data>
+  <data name="ImportModuleTitle" xml:space="preserve"><value>Importera modul från DXF</value></data>
+  <data name="ImportModuleIntro" xml:space="preserve"><value>Gör en modulritning av en modul som är ritad i ett CAD-program, t.ex. SketchUp, och sparad som en DXF-fil. Hjälpen (?) berättar hur du förbereder ritningen för bästa resultat.</value></data>
+  <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Standarden avgör vilka ändprofiler ändplattorna kan få.</value></data>
+  <data name="ChooseDxfFile" xml:space="preserve"><value>Välj DXF-fil…</value></data>
+  <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Välj en annan DXF-fil…</value></data>
+  <data name="ImportingModule" xml:space="preserve"><value>Importerar {0}…</value></data>
+  <data name="ImportedFile" xml:space="preserve"><value>Importerad från {0}. Granska ritningen och ge sedan ändplattorna deras ändprofiler.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Ingen modul kunde göras av {0}.</value></data>
+  <data name="ImportFindings" xml:space="preserve"><value>Upptäckt vid importen:</value></data>
+  <data name="ImportFinding_UnreadableFile" xml:space="preserve"><value>Filen kan inte läsas som en DXF-ritning. Spara ritningen som en ASCII DXF-fil.</value></data>
+  <data name="ImportFinding_UnitsAssumed" xml:space="preserve"><value>Filen anger inte sina enheter; de antas vara millimeter.</value></data>
+  <data name="ImportFinding_EntitiesIgnored" xml:space="preserve"><value>{0} objekt som inte är linjer, t.ex. text och mått, utelämnades.</value></data>
+  <data name="ImportFinding_NoOutline" xml:space="preserve"><value>Ingen sluten kontur av en modul hittades.</value></data>
+  <data name="ImportFinding_NoTracks" xml:space="preserve"><value>Inga spår hittades innanför konturen.</value></data>
+  <data name="ImportFinding_NoTrackAtEdge" xml:space="preserve"><value>Inget spår når modulens kant, så den har ingen ändplatta.</value></data>
+  <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} slutna figurer, t.ex. bokstäver i text, utelämnades.</value></data>
+  <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Spår som doldes bakom text sammanfogades igen på {0} ställen.</value></data>
+  <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>En cirkel med ett spår genom sig utelämnades: den kan vara en vändskiva, som du ritar för hand.</value></data>
+  <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det finns spår i mer än en del av ritningen; bara delen med flest spår importerades.</value></data>
+  <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgräns kunde inte användas: den delar inte modulen från kant till kant.</value></data>
+  <data name="ImportEndPlates" xml:space="preserve"><value>Ändprofiler</value></data>
+  <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Ge varje ändplatta dess ändprofiler. Ritningen visar varje plattas nummer och numrerar spåren utan ändprofil där de når den; den valda ändprofilens spår är ifyllda. Bara ändprofiler vars spår möter spåren som är ritade till plattan erbjuds, placerade där de passar. En platta kan ha flera ändprofiler, och ett spår kan lämnas utan, t.ex. ett som fortsätter in i en modul som alltid står bredvid.</value></data>
+  <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm bred</value></data>
+  <data name="FreeTrackEnds" xml:space="preserve"><value>Spår utan ändprofil: {0}</value></data>
+  <data name="NoFittingEndProfile" xml:space="preserve"><value>Ingen ritad ändprofil i standardens skala passar spåren här.</value></data>
+  <data name="FitMirrored" xml:space="preserve"><value>spegelvänd</value></data>
+  <data name="FitBeyondPlate" xml:space="preserve"><value>bredare än ändplattan</value></data>
+  <data name="FitTrack" xml:space="preserve"><value>spår {0}</value></data>
+  <data name="FitTracks" xml:space="preserve"><value>spår {0}</value></data>
+  <data name="CrossingPane" xml:space="preserve"><value>Korsning</value></data>
+  <data name="CrossingDetails" xml:space="preserve"><value>Två spår korsar varandra i {0}°.</value></data>
+  <data name="CrossingHelp" xml:space="preserve"><value>Klicka nära punkten där två spår korsar varandra för att markera korsningen; längre bort markerar du spåret. En korsningsväxel visas som ett streck i den trubbiga vinkeln där tågen kan svänga.</value></data>
+  <data name="CrossingKind_Flat" xml:space="preserve"><value>Spårkorsning</value></data>
+  <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Enkel korsningsväxel</value></data>
+  <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Dubbel korsningsväxel</value></data>
+  <data name="SlipOtherSide" xml:space="preserve"><value>Andra sidan</value></data>
 </root>

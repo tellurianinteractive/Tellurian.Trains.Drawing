@@ -409,6 +409,79 @@ a.button {
     border-radius: 4px;
 }
 
+/* Importing a module from a DXF file: the preview is as wide as the page; the end plates are listed below it. */
+.import-findings, .import-preview, .import-form {
+    margin-top: 1rem;
+}
+
+.import-preview {
+    height: 24rem;
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.import-plate-label {
+    fill: var(--app-error);
+}
+
+.import-track-end {
+    fill: #fff;
+    stroke: var(--app-error);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+    .import-track-end.chosen {
+        fill: var(--app-error);
+    }
+
+.import-track-number {
+    fill: var(--app-error);
+}
+
+.import-track-end.chosen + .import-track-number {
+    fill: #fff;
+}
+
+.import-plate {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--app-border);
+}
+
+    .import-plate h3 {
+        font-size: 1rem;
+        margin: 0 0 0.3rem;
+    }
+
+        .import-plate h3 small {
+            color: var(--app-muted);
+            font-weight: normal;
+            margin-left: 0.5rem;
+        }
+
+    .import-plate p {
+        margin: 0.2rem 0;
+    }
+
+.import-plate-profiles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .import-plate-profiles li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.import-plate-add {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
 .table {
     border-collapse: collapse;
     width: 100%;
@@ -864,6 +937,12 @@ label.inline {
     fill: none;
     stroke: #c24b1b;
     stroke-width: 3;
+}
+
+.editor-selected-crossing {
+    fill: rgba(194, 75, 27, 0.15);
+    stroke: #c24b1b;
+    stroke-width: 1.5;
 }
 
 

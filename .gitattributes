@@ -41,3 +41,8 @@
 *.ldf binary
 *.db binary
 *.sqlite binary
+
+# CAD drawings (test data): stored as they are
+*.skp binary
+*.dwg binary
+*.dxf -text

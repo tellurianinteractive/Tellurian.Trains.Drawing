@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- skp2module: converts SketchUp files (.skp) to Module Draw module drawings (.module.json) on the user's PC, with the
+       SketchUp C API (Windows x64, not in the repository). The drawings are then checked and completed in Module Draw. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>skp2module</AssemblyName>
+    <RootNamespace>Tellurian.Trains.Drawing.SkpConverter</RootNamespace>
+    <!-- The SketchUp API is a Windows x64 library. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <!-- A tool for the few who convert the Registry's and their own SketchUp files: its texts are in English only. -->
+    <NoWarn>$(NoWarn);CA1303</NoWarn>
+  </PropertyGroup>
+
+  <!-- Published as one skp2module.exe for the user's own PC, which has the .NET runtime: dotnet publish -c Release.
+       SketchUpAPI.dll stays outside it and is found as when run from source (SketchUpLibrary.Find). -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Only the exe: no symbol files of the referenced projects beside it. -->
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import.Skp\Tellurian.Trains.Drawing.Import.Skp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.SkpConverter.Tests" />
+  </ItemGroup>
+
+</Project>

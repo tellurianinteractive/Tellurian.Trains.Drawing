@@ -46,6 +46,10 @@
                     {
                         <line class="editor-selected-joint editor-selected-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
                     }
+                    @if (SelectedCrossing is { } selectedCrossing)
+                    {
+                        <circle class="editor-selected-crossing" cx="@SvgPath.Number(selectedCrossing.At.X)" cy="@SvgPath.Number(selectedCrossing.At.Y)" r="@SvgPath.Number(2 * half)" />
+                    }
                     @for (var j = 0; j < joints.Count; j++)
                     {
                         if (!IsSelected(j)) continue;
@@ -64,7 +68,7 @@
                         }
                     }
                     @* The selected track, and its points as handles to drag. *@
-                    @if (SelectedTrack is { } selectedTrack)
+                    @if (SelectedTrack is { } selected && Shown.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == selected.Id) is { } selectedTrack)
                     {
                         foreach (var route in selectedTrack.Routes())
                         {
@@ -383,6 +387,31 @@
                     <p class="pane-help">@T["OutlineHelp"]</p>
                 </EditorPane>
             }
+            @if (SelectedCrossing is { } crossing)
+            {
+                var crossingIndex = _selection.Items.First(i => i.CrossingIndex is not null).Joint;
+                var kind = ModuleCrossings.KindOf(_document.Current.Module.Drawing, crossing);
+                <EditorPane Class="crossing-pane" Title="@T["CrossingPane"]" Help="ModuleCrossing">
+                    <p class="detail" id="crossing-angle">@T.Format("CrossingDetails", Math.Round(crossing.CrossingAngle, 1))</p>
+                    <fieldset class="crossing-kinds">
+                        @foreach (var choice in Enum.GetValues<CrossingKind>())
+                        {
+                            <label class="inline">
+                                <input type="radio" name="crossing-kind" id="@($"crossing-{choice}")" checked="@(kind == choice)"
+                                       @onchange="() => Apply(ModuleCrossings.SetKind(crossingIndex, choice))" />
+                                @T[$"CrossingKind_{choice}"]
+                            </label>
+                        }
+                    </fieldset>
+                    @if (kind == CrossingKind.SingleSlip)
+                    {
+                        <div class="pane-buttons">
+                            <button type="button" id="slip-other-side" @onclick="() => Apply(ModuleCrossings.OtherSide(crossingIndex))">@T["SlipOtherSide"]</button>
+                        </div>
+                    }
+                    <p class="pane-help">@T["CrossingHelp"]</p>
+                </EditorPane>
+            }
             @if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
@@ -502,8 +531,25 @@ else
         new EditCommand<ModuleFileContent>(command.Description, content => TrackCommands.Measured(command.Apply(content)));
 
     /// <summary>The module with a dragged selection shown where it is being moved.</summary>
-    private ModuleFileContent Shown =>
-        _select.DragOffset is { } offset ? ModuleJoints.Move([.. _selection.Items], offset).Apply(_document!.Current) : _document!.Current;
+    /// <summary>
+    /// The module as shown: while the selection is dragged, as it will be when it is dropped, with dividers, tracks and
+    /// outline corners moved and the crossings' slips following the tracks (<see cref="ModuleCrossings.Follow"/>).
+    /// </summary>
+    private ModuleFileContent Shown
+    {
+        get
+        {
+            var current = _document!.Current;
+            var offset = _select.DragOffset;
+            if (_shown is { } cached && ReferenceEquals(cached.Current, current) && cached.Offset == offset) return cached.Shown;
+            var shown = offset is { } moved ? ModuleCrossings.Follow(current, _scene.Move([.. _selection.Items], moved).Apply(current)) : current;
+            _shown = (current, offset, shown);
+            return shown;
+        }
+    }
+
+    /// <summary>The module last shown, worked out once for each change and drag step, as a render reads it many times.</summary>
+    private (ModuleFileContent Current, Vector? Offset, ModuleFileContent Shown)? _shown;
 
     private bool IsSelected(int joint) => _selection.Items.Any(i => i.IsDivider && i.Joint == joint);
 
@@ -586,6 +632,11 @@ else
             : null;
 
     /// <summary>The selected point of track <paramref name="trackId"/>, if one is.</summary>
+    /// <summary>The selected crossing of two tracks, when one is selected alone.</summary>
+    private TrackCrossing? SelectedCrossing =>
+        _selection.Items.Where(i => i.CrossingIndex is not null).Select(i => i.Joint).ToList() is [var index]
+        && TrackCrossings.Of(_document!.Current.Module.Drawing) is var crossings && index < crossings.Count ? crossings[index] : null;
+
     private int? SelectedTrackPoint(int trackId) =>
         _selection.Items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == trackId).Select(i => (int?)i.Point).FirstOrDefault();
 
@@ -705,7 +756,7 @@ else
         _initialView = state is null ? null : _view with { Center = new(state.CenterX, state.CenterY), Scale = state.Scale };
         var embedded = content;
         content = ModuleEnds.WithEndTracks(content, id => EndProfiles?.Invoke(id) ?? embedded.FindEndProfile(id));
-        _document = new(content);
+        _document = new(content, consequences: ModuleCrossings.Follow);
         _select = new(_document, _selection, _scene, _snap);
         _trackTool = new(_document, _snap, path => WithTracksMeasured(ModuleTrackPlan.Add(PathPoints(path)))) { AllowsClosed = false };
         _document.Changed += OnDocumentChanged;

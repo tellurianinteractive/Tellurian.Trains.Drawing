@@ -1,0 +1,18 @@
+<Project Sdk="MSTest.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import.Skp\Tellurian.Trains.Drawing.Import.Skp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same modules as SketchUp files and as their 2D DXF exports, to compare the two imports. -->
+    <None Include="..\TestData\*.skp;..\TestData\*.dxf" Link="TestData\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

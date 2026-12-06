@@ -23,12 +23,15 @@ public enum ModuleItemKind
 
     /// <summary>A line of a side of the outline, by the side's index and the line's.</summary>
     SideLine,
+
+    /// <summary>A point where two tracks cross, by its index among the drawing's crossings (<see cref="TrackCrossings.Of"/>).</summary>
+    Crossing,
 }
 
 /// <summary>
 /// An item of the module editor: a section divider by its index in the edited drawing, or one of its points, a drawn end
-/// plate by its id, or a track drawn as a polyline by its element id, or one of its points (the index or id in
-/// <see cref="Joint"/>). Indexes refer to the current document; a selection is cleared when items are added or removed.
+/// plate by its id, or a track drawn as a polyline by its element id, or one of its points, or a crossing of two tracks by
+/// its index (the index or id in <see cref="Joint"/>). Indexes refer to the current document; a selection is cleared when items are added or removed.
 /// </summary>
 public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Point = 0)
 {
@@ -39,6 +42,7 @@ public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Poi
     public static ModuleItem OfTrackPoint(int trackElementId, int point) => new(ModuleItemKind.TrackPoint, trackElementId, point);
     public static ModuleItem OfSideCorner(int side, int corner) => new(ModuleItemKind.SideCorner, side, corner);
     public static ModuleItem OfSideLine(int side, int line) => new(ModuleItemKind.SideLine, side, line);
+    public static ModuleItem OfCrossing(int crossing) => new(ModuleItemKind.Crossing, crossing);
 
     /// <summary>Whether the item is a part of the outline: a side's corner or line.</summary>
     public bool IsOutline => Kind is ModuleItemKind.SideCorner or ModuleItemKind.SideLine;
@@ -48,6 +52,9 @@ public readonly record struct ModuleItem(ModuleItemKind Kind, int Joint, int Poi
 
     /// <summary>The element id of the track, for a <see cref="ModuleItemKind.Track"/> or one of its points; null for other items.</summary>
     public int? TrackElementId => Kind is ModuleItemKind.Track or ModuleItemKind.TrackPoint ? Joint : null;
+
+    /// <summary>The index of the crossing, for a <see cref="ModuleItemKind.Crossing"/>; null for other items.</summary>
+    public int? CrossingIndex => Kind == ModuleItemKind.Crossing ? Joint : null;
 
     /// <summary>Whether the item is a section divider or one of its points.</summary>
     public bool IsDivider => Kind is ModuleItemKind.Joint or ModuleItemKind.JointPoint;

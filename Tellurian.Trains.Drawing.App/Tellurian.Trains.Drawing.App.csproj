@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Tellurian.Trains.Drawing.Components\Tellurian.Trains.Drawing.Components.csproj" />
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import\Tellurian.Trains.Drawing.Import.csproj" />
     <ProjectReference Include="..\Tellurian.Trains.Drawing.App.Translations\Tellurian.Trains.Drawing.App.Translations.csproj" />
   </ItemGroup>
 

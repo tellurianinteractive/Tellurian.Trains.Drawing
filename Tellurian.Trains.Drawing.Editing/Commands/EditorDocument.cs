@@ -12,6 +12,7 @@ public sealed class EditorDocument<TDocument> where TDocument : class
     private readonly Stack<HistoryEntry> _redo = new();
     private TDocument _saved;
     private readonly IEqualityComparer<TDocument> _comparer;
+    private readonly Func<TDocument, TDocument, TDocument>? _consequences;
 
     /// <param name="document">The document to edit.</param>
     /// <param name="historyLimit">How many commands can be undone.</param>
@@ -20,7 +21,11 @@ public sealed class EditorDocument<TDocument> where TDocument : class
     /// equality, which suits records. A document that is a mutable class of the shared model, copied by every command,
     /// needs a comparer by content.
     /// </param>
-    public EditorDocument(TDocument document, int historyLimit = DefaultHistoryLimit, IEqualityComparer<TDocument>? comparer = null)
+    /// <param name="consequences">
+    /// Makes what follows from each change hold, given the document before and after it, e.g. a module's crossing slips
+    /// following the crossings when the tracks are moved; part of the command, so one undo reverts both. None by default.
+    /// </param>
+    public EditorDocument(TDocument document, int historyLimit = DefaultHistoryLimit, IEqualityComparer<TDocument>? comparer = null, Func<TDocument, TDocument, TDocument>? consequences = null)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentOutOfRangeException.ThrowIfLessThan(historyLimit, 1);
@@ -28,6 +33,7 @@ public sealed class EditorDocument<TDocument> where TDocument : class
         _saved = document;
         HistoryLimit = historyLimit;
         _comparer = comparer ?? EqualityComparer<TDocument>.Default;
+        _consequences = consequences;
     }
 
     /// <summary>Raised after every change of <see cref="Current"/>: apply, undo, redo or replace.</summary>
@@ -53,6 +59,7 @@ public sealed class EditorDocument<TDocument> where TDocument : class
     {
         ArgumentNullException.ThrowIfNull(command);
         var changed = command.Apply(Current);
+        if (_consequences is not null && !ReferenceEquals(changed, Current)) changed = _consequences(Current, changed);
         if (ReferenceEquals(changed, Current) || _comparer.Equals(changed, Current)) return false;
         _undo.AddLast(new HistoryEntry(command.Description, Current, changed));
         if (_undo.Count > HistoryLimit) _undo.RemoveFirst();

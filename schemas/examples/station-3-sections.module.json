@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.1",
+  "appVersion": "0.14.0",
   "content": {
     "module": {
-      "id": "898c6c7c-b808-4874-ae25-9338d8bd7a47",
+      "id": "305045e7-8856-44ba-b024-8f14383eb2a9",
       "name": "Station",
       "prefix": "SFj\u00E4",
       "number": 12,
@@ -383,6 +383,7 @@
             "isGenerated": true
           }
         ],
+        "crossingSlips": [],
         "operatorSpaces": [
           {
             "attachment": {

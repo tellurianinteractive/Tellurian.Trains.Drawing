@@ -4,6 +4,13 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-04 (Models packages 1.1.6): slips at crossings of tracks drawn as lines
+Addition only, in module and hall plan files; no new schema version.
+- **`crossingSlips`** on a module's drawing: the crossings of tracks drawn as polylines that are slips, each with `at`
+  (where the tracks cross), `toward` (degrees, the direction into the obtuse angle of a single slip; for a double slip
+  into one of its two) and `isDouble`. The tracks stay as drawn, and a crossing without slips is a flat crossing. It is a
+  list of its own, not track elements, so older readers ignore it; Module Draw writes it, empty when there are none.
+
 ## 2026-12-02 (Models packages 1.1.4): the rail system is the module end's
 Addition only, in module and hall plan files; no new schema version.
 - **`railSystems`** on a module's exit: what the end is wired for, `TwoRail`, `ThreeRail` or both, which decides only which

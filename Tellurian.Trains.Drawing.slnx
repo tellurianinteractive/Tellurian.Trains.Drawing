@@ -26,6 +26,12 @@
   <Project Path="Tellurian.Trains.Drawing.Components/Tellurian.Trains.Drawing.Components.csproj" />
   <Project Path="Tellurian.Trains.Drawing.Editing.Tests/Tellurian.Trains.Drawing.Editing.Tests.csproj" />
   <Project Path="Tellurian.Trains.Drawing.Editing/Tellurian.Trains.Drawing.Editing.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.Import.Skp.Tests/Tellurian.Trains.Drawing.Import.Skp.Tests.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.Import.Skp/Tellurian.Trains.Drawing.Import.Skp.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.Import.Tests/Tellurian.Trains.Drawing.Import.Tests.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.Import/Tellurian.Trains.Drawing.Import.csproj" />
   <Project Path="Tellurian.Trains.Drawing.Model.Tests/Tellurian.Trains.Drawing.Model.Tests.csproj" />
   <Project Path="Tellurian.Trains.Drawing.Model/Tellurian.Trains.Drawing.Model.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.SkpConverter.Tests/Tellurian.Trains.Drawing.SkpConverter.Tests.csproj" />
+  <Project Path="Tellurian.Trains.Drawing.SkpConverter/Tellurian.Trains.Drawing.SkpConverter.csproj" />
 </Solution>

@@ -624,4 +624,41 @@
   <data name="ExpandPane" xml:space="preserve"><value>Fold ut {0}</value></data>
   <data name="PaneProblems" xml:space="preserve"><value>Noe her må rettes: {0}</value></data>
   <data name="LoadingWork" xml:space="preserve"><value>Laster inn arbeidet ditt…</value></data>
+  <data name="ImportModule" xml:space="preserve"><value>Importer modul fra DXF…</value></data>
+  <data name="ImportModuleTitle" xml:space="preserve"><value>Importer modul fra DXF</value></data>
+  <data name="ImportModuleIntro" xml:space="preserve"><value>Lag en modultegning av en modul som er tegnet i et CAD-program, f.eks. SketchUp, og lagret som en DXF-fil. Hjelpen (?) forteller hvordan du forbereder tegningen for best resultat.</value></data>
+  <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Standarden avgjør hvilke endeprofiler endeplatene kan få.</value></data>
+  <data name="ChooseDxfFile" xml:space="preserve"><value>Velg DXF-fil…</value></data>
+  <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Velg en annen DXF-fil…</value></data>
+  <data name="ImportingModule" xml:space="preserve"><value>Importerer {0}…</value></data>
+  <data name="ImportedFile" xml:space="preserve"><value>Importert fra {0}. Se over tegningen, og gi deretter endeplatene endeprofilene sine.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Det kunne ikke lages en modul av {0}.</value></data>
+  <data name="ImportFindings" xml:space="preserve"><value>Funnet under importen:</value></data>
+  <data name="ImportFinding_UnreadableFile" xml:space="preserve"><value>Filen kan ikke leses som en DXF-tegning. Lagre tegningen som en ASCII DXF-fil.</value></data>
+  <data name="ImportFinding_UnitsAssumed" xml:space="preserve"><value>Filen angir ikke enhetene sine; de antas å være millimeter.</value></data>
+  <data name="ImportFinding_EntitiesIgnored" xml:space="preserve"><value>{0} objekter som ikke er linjer, f.eks. tekst og mål, ble utelatt.</value></data>
+  <data name="ImportFinding_NoOutline" xml:space="preserve"><value>Det ble ikke funnet noe lukket omriss av en modul.</value></data>
+  <data name="ImportFinding_NoTracks" xml:space="preserve"><value>Det ble ikke funnet noen spor innenfor omrisset.</value></data>
+  <data name="ImportFinding_NoTrackAtEdge" xml:space="preserve"><value>Ingen spor når kanten av modulen, så den har ingen endeplate.</value></data>
+  <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} lukkede figurer, f.eks. bokstaver i tekst, ble utelatt.</value></data>
+  <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Spor som var skjult bak tekst, ble skjøtt sammen igjen på {0} steder.</value></data>
+  <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>En sirkel med et spor gjennom ble utelatt: den kan være en svingskive, som du tegner for hånd.</value></data>
+  <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det er spor i mer enn én del av tegningen; bare delen med flest spor ble importert.</value></data>
+  <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En seksjonsgrense kunne ikke brukes: den deler ikke modulen fra kant til kant.</value></data>
+  <data name="ImportEndPlates" xml:space="preserve"><value>Endeprofiler</value></data>
+  <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Gi hver endeplate endeprofilene sine. Tegningen viser nummeret på hver plate og nummererer sporene uten endeprofil der de når den; sporene til den valgte endeprofilen er fylt ut. Bare endeprofiler der sporene møter sporene som er tegnet til platen, tilbys, plassert der de passer. En plate kan ha flere endeprofiler, og et spor kan stå uten, f.eks. et som fortsetter inn i en modul som alltid står ved siden av.</value></data>
+  <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm bred</value></data>
+  <data name="FreeTrackEnds" xml:space="preserve"><value>Spor uten endeprofil: {0}</value></data>
+  <data name="NoFittingEndProfile" xml:space="preserve"><value>Ingen tegnet endeprofil i standardens skala passer til sporene her.</value></data>
+  <data name="FitMirrored" xml:space="preserve"><value>speilvendt</value></data>
+  <data name="FitBeyondPlate" xml:space="preserve"><value>bredere enn endeplaten</value></data>
+  <data name="FitTrack" xml:space="preserve"><value>spor {0}</value></data>
+  <data name="FitTracks" xml:space="preserve"><value>spor {0}</value></data>
+  <data name="CrossingPane" xml:space="preserve"><value>Kryssing</value></data>
+  <data name="CrossingDetails" xml:space="preserve"><value>To spor krysser hverandre i {0}°.</value></data>
+  <data name="CrossingHelp" xml:space="preserve"><value>Klikk nær punktet der to spor krysser hverandre, for å merke kryssingen; lenger unna merker du sporet. En kryssveksel vises som en strek i den stumpe vinkelen der togene kan svinge.</value></data>
+  <data name="CrossingKind_Flat" xml:space="preserve"><value>Sporkryss</value></data>
+  <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Enkel kryssveksel</value></data>
+  <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Dobbel kryssveksel</value></data>
+  <data name="SlipOtherSide" xml:space="preserve"><value>Andre siden</value></data>
 </root>

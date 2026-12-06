@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.1",
+  "appVersion": "0.14.0",
   "content": {
     "module": {
-      "id": "2404a26b-40f6-47f1-a01f-9ca93fa3ae58",
+      "id": "50b6ed77-03fd-4d80-ad06-bc856b6a9428",
       "name": "Straight 1200",
       "hasFremoDesignation": false,
       "standard": {
@@ -230,6 +230,7 @@
             "isGenerated": true
           }
         ],
+        "crossingSlips": [],
         "operatorSpaces": [],
         "publicSides": [],
         "duckUnderAreas": [],
