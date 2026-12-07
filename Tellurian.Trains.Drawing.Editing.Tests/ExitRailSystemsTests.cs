@@ -10,9 +10,31 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 [TestClass]
 public sealed class ExitRailSystemsTests
 {
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private const string ThreeRailStandard = "MMM-3R";
+    private const string ThreeRailProfile = "1F480-3R";
 
-    private static ModuleFileContent Straight(string standard = "FREMO/H0-RE", string profile = "FREMO-H0-B96")
+    /// <summary>
+    /// The test catalogue with what the Module Registry's lacks for three-rail: <see cref="ThreeRailStandard"/> stating its rail
+    /// system, and <see cref="ThreeRailProfile"/>, a copy of MMM's 1F480 belonging to it, its track wired for three-rail.
+    /// </summary>
+    private static readonly Catalogue Catalogue = WithThreeRail(TestCatalogue.Instance);
+
+    private static Catalogue WithThreeRail(Catalogue catalogue)
+    {
+        var standard = catalogue.FindStandard(ThreeRailStandard)!.With(s => s.RailSystem = RailSystem.ThreeRail);
+        var profile = TestCatalogue.H0("1F480").Copy(ThreeRailProfile).With(p =>
+        {
+            p.Standards = [new(standard.Id!.Value, standard.ShortName)];
+            p.Tracks = [.. p.Tracks.Select(t => t.With(track => track.RailSystem = RailSystem.ThreeRail))];
+        });
+        return catalogue with
+        {
+            Standards = [.. catalogue.Standards.Select(s => s.Id == standard.Id ? standard : s)],
+            EndProfiles = [.. catalogue.EndProfiles, profile],
+        };
+    }
+
+    private static ModuleFileContent Straight(string standard = TestCatalogue.FremoH0, string profile = TestCatalogue.FremoSingleTrack)
     {
         AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = profile };
         var module = ModuleAutoDraw.Create(new() { Name = "Rails", Standard = standard, Straight = 1000, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, Catalogue).Module!;
@@ -29,7 +51,7 @@ public sealed class ExitRailSystemsTests
     public void DrawnExitsAreWiredAsTheirStandard()
     {
         CollectionAssert.AreEqual(new[] { RailSystem.TwoRail }, Straight().Module.Drawing.Exit("W")!.RailSystems);
-        CollectionAssert.AreEqual(new[] { RailSystem.ThreeRail }, Straight("MMM-3R", "MMM480-3R").Module.Drawing.Exit("W")!.RailSystems);
+        CollectionAssert.AreEqual(new[] { RailSystem.ThreeRail }, Straight(ThreeRailStandard, ThreeRailProfile).Module.Drawing.Exit("W")!.RailSystems);
     }
 
     [TestMethod]
@@ -71,7 +93,7 @@ public sealed class ExitRailSystemsTests
     [TestMethod]
     public void OlderExitIsWiredAsItsEndProfile()
     {
-        var content = Straight("MMM-3R", "MMM480-3R");
+        var content = Straight(ThreeRailStandard, ThreeRailProfile);
         content = content with { Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.Exits = [.. d.Exits.Select(e => e.With(x => x.RailSystems = null))])) };
         CollectionAssert.AreEqual(new[] { RailSystem.ThreeRail }, RailSystems(content, "W").ToArray());
 

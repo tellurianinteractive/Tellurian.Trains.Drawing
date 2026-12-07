@@ -22,7 +22,7 @@ public sealed class StationTrackTests
     private static StationTrack Third(bool isScheduled = false) => new() { Id = Track3, Designation = "3", DisplayOrder = 3, IsScheduled = isScheduled };
 
     private static StationTrackProblemCode[] Codes(Module module) =>
-        [.. StationTrackValidation.Validate(module, TestCatalogue.Lookup).Select(p => p.Code)];
+        [.. StationTrackValidation.Validate(module, HandMadeCatalogue.Lookup).Select(p => p.Code)];
 
     // The loop is free where it is 40 mm or more above the main track. Its curves are arcs, so the angle of the
     // part of each curve that is free follows from how far the straight part is from the main track.
@@ -93,17 +93,17 @@ public sealed class StationTrackTests
     [TestMethod]
     public void TheFoulingDistanceComesFromTheStandardOrItsDoubleTrackEndProfile()
     {
-        var standard = TestCatalogue.Instance.FindStandard(TestCatalogue.FremoId)!;
-        Assert.AreEqual(45, StationTrackMeasurement.FoulingDistance(standard, TestCatalogue.Lookup)!.Value, Precision);
-        Assert.AreEqual(Clearance, StationTrackMeasurement.FoulingDistance(standard.With(edited => { edited.FoulingDistance = Clearance; }), TestCatalogue.Lookup));
-        Assert.IsNull(StationTrackMeasurement.FoulingDistance(standard.With(edited => { edited.DefaultDoubleTrackEndProfileId = null; }), TestCatalogue.Lookup));
+        var standard = HandMadeCatalogue.Instance.FindStandard(HandMadeCatalogue.FremoId)!;
+        Assert.AreEqual(45, StationTrackMeasurement.FoulingDistance(standard, HandMadeCatalogue.Lookup)!.Value, Precision);
+        Assert.AreEqual(Clearance, StationTrackMeasurement.FoulingDistance(standard.With(edited => { edited.FoulingDistance = Clearance; }), HandMadeCatalogue.Lookup));
+        Assert.IsNull(StationTrackMeasurement.FoulingDistance(standard.With(edited => { edited.DefaultDoubleTrackEndProfileId = null; }), HandMadeCatalogue.Lookup));
     }
 
     [TestMethod]
     public void TracksJoinedAtBothEndsOrEndingAtExitsAreNotStubs()
     {
-        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.Drawing, TestStation.Track1, TestCatalogue.Lookup));
-        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.Drawing, TestStation.Track2, TestCatalogue.Lookup));
+        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.Drawing, TestStation.Track1, HandMadeCatalogue.Lookup));
+        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.Drawing, TestStation.Track2, HandMadeCatalogue.Lookup));
     }
 
     [TestMethod]
@@ -114,11 +114,11 @@ public sealed class StationTrackTests
         var end = turnout.Routes()[1].EndPose;
         var siding = new StraightTrack { Start = end, Length = 200, StationTrackId = Track3 };
         var open = Station.WithTrack(Third(), turnout, siding).Drawing;
-        Assert.IsTrue(StationTrackMeasurement.IsStub(open, Track3, TestCatalogue.Lookup));
+        Assert.IsTrue(StationTrackMeasurement.IsStub(open, Track3, HandMadeCatalogue.Lookup));
 
         var withBuffer = open.With(edited => edited.TrackElements = [.. open.TrackElements, new BufferStop { Pose = end.Advanced(200).Reversed() }]);
-        Assert.IsTrue(StationTrackMeasurement.IsStub(withBuffer, Track3, TestCatalogue.Lookup));
-        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.WithTrack(Third()).Drawing, Track3, TestCatalogue.Lookup), "A track without elements has no ends.");
+        Assert.IsTrue(StationTrackMeasurement.IsStub(withBuffer, Track3, HandMadeCatalogue.Lookup));
+        Assert.IsFalse(StationTrackMeasurement.IsStub(Station.WithTrack(Third()).Drawing, Track3, HandMadeCatalogue.Lookup), "A track without elements has no ends.");
     }
 
     [TestMethod]
@@ -126,14 +126,14 @@ public sealed class StationTrackTests
     {
         var entered = Station.Module.With(copy => { copy.Tracks = [.. Station.Module.Tracks.Select(t => t.Id == TestStation.Track2 ? t.With(c => { c.Length = EnteredLength; c.IsStub = true; c.IsLengthEntered = true; c.IsStubEntered = true; }) : t)]; });
 
-        var measured = entered.WithMeasuredTracks(Clearance, TestCatalogue.Lookup);
+        var measured = entered.WithMeasuredTracks(Clearance, HandMadeCatalogue.Lookup);
 
         var main = measured.Tracks[0];
         Assert.AreEqual(StationTrackMeasurement.UsableLength(Station.Drawing, TestStation.Track1, Clearance) / MillimetresPerMetre, main.Length, 0.5 / MillimetresPerMetre);
         Assert.AreEqual(Math.Round(main.Length, 3), main.Length, "To the millimetre.");
         Assert.IsFalse(main.IsStub);
         Assert.AreEqual((EnteredLength, true), (measured.Tracks[1].Length, measured.Tracks[1].IsStub));
-        Assert.AreSame(measured, measured.WithMeasuredTracks(Clearance, TestCatalogue.Lookup), "Nothing differs the second time.");
+        Assert.AreSame(measured, measured.WithMeasuredTracks(Clearance, HandMadeCatalogue.Lookup), "Nothing differs the second time.");
     }
 
     [TestMethod]
@@ -141,7 +141,7 @@ public sealed class StationTrackTests
     {
         var notEntered = Station.Module.With(copy => copy.Tracks = [.. Station.Module.Tracks.Select(t => t.Id == TestStation.Track2 ? t.With(c => { c.Length = EnteredLength; c.IsStub = true; }) : t)]);
 
-        var loop = notEntered.WithMeasuredTracks(Clearance, TestCatalogue.Lookup).Tracks[1];
+        var loop = notEntered.WithMeasuredTracks(Clearance, HandMadeCatalogue.Lookup).Tracks[1];
 
         Assert.AreEqual(StationTrackMeasurement.Metres(StationTrackMeasurement.UsableLength(Station.Drawing, TestStation.Track2, Clearance)), loop.Length);
         Assert.IsFalse(loop.IsStub);
@@ -151,8 +151,8 @@ public sealed class StationTrackTests
     public void AModuleWithMeasuredTracksIsLeftAsItIs()
     {
         var module = TestModules.Straight();
-        var standard = TestCatalogue.Instance.FindStandard(TestCatalogue.FremoId)!;
-        Assert.AreSame(module, module.WithMeasuredTracks(StationTrackMeasurement.FoulingDistance(standard, TestCatalogue.Lookup), TestCatalogue.Lookup));
+        var standard = HandMadeCatalogue.Instance.FindStandard(HandMadeCatalogue.FremoId)!;
+        Assert.AreSame(module, module.WithMeasuredTracks(StationTrackMeasurement.FoulingDistance(standard, HandMadeCatalogue.Lookup), HandMadeCatalogue.Lookup));
         Assert.IsEmpty(Codes(module));
     }
 
@@ -160,7 +160,7 @@ public sealed class StationTrackTests
     public void AModuleWithoutStationTracksIsLeftAsItIsAndReportedOnlyAsAnOperationLocation()
     {
         var plainLine = TestModules.Straight().With(c => c.Tracks = []);
-        Assert.AreSame(plainLine, plainLine.WithMeasuredTracks(Clearance, TestCatalogue.Lookup));
+        Assert.AreSame(plainLine, plainLine.WithMeasuredTracks(Clearance, HandMadeCatalogue.Lookup));
         CollectionAssert.DoesNotContain(Codes(plainLine), StationTrackProblemCode.NoTracks, "The line between operation locations has no station tracks.");
         var station = plainLine.With(c => c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" });
         CollectionAssert.Contains(Codes(station), StationTrackProblemCode.NoTracks);
@@ -184,7 +184,7 @@ public sealed class StationTrackTests
     {
         var loose = new StraightTrack { Id = 101, Start = TestStation.At(400, 0, -100), Length = 100 };
         var unknown = new StraightTrack { Id = 102, Start = TestStation.At(400, 0, -200), Length = 100, StationTrackId = UnknownTrack };
-        var problems = StationTrackValidation.Validate(Station.With(loose, unknown, new BufferStop { Pose = TestStation.At(400, 180, -100) }), TestCatalogue.Lookup);
+        var problems = StationTrackValidation.Validate(Station.With(loose, unknown, new BufferStop { Pose = TestStation.At(400, 180, -100) }), HandMadeCatalogue.Lookup);
         CollectionAssert.AreEqual(
             new[] { (StationTrackProblemCode.ElementWithoutTrack, (int?)101), (StationTrackProblemCode.UnknownTrack, (int?)102) },
             problems.Select(p => (p.Code, p.ElementId)).ToArray());
@@ -214,8 +214,8 @@ public sealed class StationTrackTests
     public void TheStationRoundTripsAndMatchesTheSchema()
     {
         var module = Station.Module.With(c => c.Tracks = [.. Station.Module.Tracks.Select(t => t.With(e => { e.IsLengthEntered = t.Id == TestStation.Track2; e.IsStubEntered = t.Id == TestStation.Track1; }))])
-            .WithMeasuredTracks(Clearance, TestCatalogue.Lookup);
-        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, TestCatalogue.Lookup));
+            .WithMeasuredTracks(Clearance, HandMadeCatalogue.Lookup);
+        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, HandMadeCatalogue.Lookup));
         SchemaValidator.AssertValid(DrawingFileKind.Module, json);
         var read = DrawingFileSerializer.DeserializeModule(json).Module;
         CollectionAssert.AreEqual(module.Tracks.ToArray(), read.Tracks.ToArray());

@@ -27,4 +27,16 @@ public enum ImportFindingCode
     SeveralModules,
     /// <summary>A section divider couldn't be used, e.g. because it doesn't reach the edge of the module at both ends.</summary>
     DividerIgnored,
+    /// <summary>No closed outline of an end plate with a straight bottom was found.</summary>
+    NoEndPlate,
+    /// <summary>No tracks were found on an end plate: neither rails drawn above it nor a raised track bed.</summary>
+    NoTrackBed,
+    /// <summary>The rails of an end profile aren't drawn: rail top is taken to be the default track height above the track bed.</summary>
+    RailTopAssumed,
+    /// <summary>A track bed of an end profile is wide enough for several tracks, which are placed the usual distance apart.</summary>
+    TrackSpacingAssumed,
+    /// <summary>Openings in an end plate that aren't screw holes, such as for cables, were left out.</summary>
+    OpeningsIgnored,
+    /// <summary>The imported end profile has a problem the user should look at, e.g. a screw hole overlapping a track.</summary>
+    EndProfileProblem,
 }

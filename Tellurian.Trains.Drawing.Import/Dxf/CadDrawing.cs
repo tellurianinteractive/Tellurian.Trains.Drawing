@@ -6,6 +6,12 @@ internal sealed record CadDrawing
     /// <summary>The lines, with arcs and polylines as straight lines and blocks inserted where they are placed.</summary>
     public required IReadOnlyList<CadLine> Lines { get; init; }
 
+    /// <summary>
+    /// The same lines with arcs and circles as they are drawn, for drawings whose curves matter, such as end profiles;
+    /// empty when the reader doesn't keep them.
+    /// </summary>
+    public IReadOnlyList<CadShape> Shapes { get; init; } = [];
+
     /// <summary>The kinds of entities that were left out, such as text and dimensions, with how many of each.</summary>
     public IReadOnlyDictionary<string, int> IgnoredEntities { get; init; } = new Dictionary<string, int>(StringComparer.Ordinal);
 

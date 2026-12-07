@@ -10,12 +10,12 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 [TestClass]
 public sealed class TrackJointsTests
 {
-    private const string Profile = "FREMO-H0-B96";
+    private const string Profile = TestCatalogue.FremoSingleTrack;
 
     private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = Profile };
     private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = Profile };
 
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static Catalogue Catalogue => TestCatalogue.Instance;
 
     private static FlexTrack Line(params Point[] points) => new() { Path = PathDrawing.Polyline(points) };
 

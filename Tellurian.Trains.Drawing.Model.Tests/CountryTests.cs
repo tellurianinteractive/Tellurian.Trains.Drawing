@@ -3,18 +3,18 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 [TestClass]
 public sealed class CountryTests
 {
-    private static Catalogue BuiltIn => SampleCatalogue.Instance;
+    private static Catalogue BuiltIn => RegistryCatalogueWithUserEntries.Instance;
 
     private static bool IsMmm(string shortName) => shortName.StartsWith("MMM", StringComparison.OrdinalIgnoreCase);
 
+    // The Registry also gives some other standards for Sweden only, such as FREMO/SSM and SIH0.
     [TestMethod]
-    public void MmmStandardsApplyInSwedenAndFremoStandardsEverywhere()
+    public void MmmStandardsApplyInSwedenAndTheFremoRegularStandardsEverywhere()
     {
-        foreach (var standard in BuiltIn.Standards)
-        {
-            if (IsMmm(standard.ShortName)) CollectionAssert.AreEqual(new[] { "SE" }, (standard.Countries ?? []).ToArray(), standard.ShortName);
-            else Assert.IsEmpty(standard.Countries ?? [], standard.ShortName);
-        }
+        foreach (var standard in BuiltIn.Standards.Where(s => IsMmm(s.ShortName)))
+            CollectionAssert.AreEqual(new[] { "SE" }, (standard.Countries ?? []).ToArray(), standard.ShortName);
+        foreach (var shortName in new[] { "FREMO/H0-RE", "FREMO/N-RE", "FREMO 0-RE" })
+            Assert.IsEmpty(BuiltIn.FindStandard(shortName)!.Countries ?? [], shortName);
     }
 
     [TestMethod]
@@ -36,7 +36,8 @@ public sealed class CountryTests
             Assert.IsFalse(catalogue.Standards.Any(s => IsMmm(s.ShortName)), $"Standards for {country ?? "no country"}.");
             Assert.IsEmpty(catalogue.AddOns, "The MMM add-ons belong to MMM-2R.");
             Assert.IsFalse(catalogue.EndProfiles.Any(p => p.Standards.Count > 0 && p.Standards.All(s => IsMmm(s.Name))), "MMM end profiles.");
-            Assert.IsTrue(catalogue.Overrides.All(o => catalogue.FindEndProfile(o.FirstEndProfileId) is not null && catalogue.FindEndProfile(o.SecondEndProfileId) is not null));
+            Assert.IsNull(catalogue.FindEndProfile(RegistryCatalogueWithUserEntries.MmmEndProfile, "H0"));
+            Assert.IsEmpty(catalogue.Overrides, "The override is with an MMM end profile.");
         }
     }
 
@@ -47,7 +48,7 @@ public sealed class CountryTests
     [TestMethod]
     public void EndProfilesWithoutStandardAreAlwaysOffered()
     {
-        var loose = TestCatalogue.Mmm480.With(edited => { edited.Id = Guid.NewGuid(); edited.Standards = []; });
+        var loose = TestCatalogue.H0(RegistryCatalogueWithUserEntries.MmmEndProfile).With(edited => { edited.Id = Guid.NewGuid(); edited.Standards = []; });
         Assert.IsNotNull(BuiltIn.With(loose).ForCountry(null).FindEndProfile(loose.Id));
     }
 

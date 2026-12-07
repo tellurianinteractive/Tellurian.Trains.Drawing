@@ -59,7 +59,7 @@ public sealed class HelpTests
     public void EveryEndProfileEditorPaneHasItsOwnHelp()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("HELP-ME");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("HELP-ME");
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
         page.WaitForElement("#symmetry");

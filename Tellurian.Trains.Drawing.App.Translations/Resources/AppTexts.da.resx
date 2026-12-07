@@ -653,6 +653,22 @@
   <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>En cirkel på størrelse med en drejeskive, som spor møder, tegnes som drejeskive.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Der er spor i mere end én del af tegningen; kun delen med flest spor blev importeret.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgrænse kunne ikke bruges: den deler ikke modulet fra kant til kant.</value></data>
+  <data name="ImportEndProfile" xml:space="preserve"><value>Importér endeprofil fra DXF…</value></data>
+  <data name="ImportEndProfileTitle" xml:space="preserve"><value>Importér endeprofil fra DXF</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Tegn en endeprofil i dit katalog på ny ud fra standardens tegning, gemt som DXF-fil. Kontrollér den i editoren; derfra kan du uploade den til Modulregistret.</value></data>
+  <data name="EndProfileToUpdate" xml:space="preserve"><value>Endeprofil</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Tegningen erstatter dens form, spor og skruehuller; dens betegnelse, standard og reference i Modulregistret bevares.</value></data>
+  <data name="NotDrawnYet" xml:space="preserve"><value>ikke tegnet endnu</value></data>
+  <data name="OpenInEditor" xml:space="preserve"><value>Åbn i editoren</value></data>
+  <data name="ImportEndProfileFailed" xml:space="preserve"><value>Der kunne ikke laves nogen endeprofil af {0}.</value></data>
+  <data name="EndProfileFromDrawing" xml:space="preserve"><value>Fra tegningen</value></data>
+  <data name="EndProfileInCatalogue" xml:space="preserve"><value>Nu i dit katalog</value></data>
+  <data name="ImportFinding_NoEndPlate" xml:space="preserve"><value>Der blev ikke fundet noget lukket omrids af en endeplade med lige underkant.</value></data>
+  <data name="ImportFinding_NoTrackBed" xml:space="preserve"><value>Der blev ikke fundet nogen spor: hverken skinner tegnet over pladen eller et hævet sporleje.</value></data>
+  <data name="ImportFinding_RailTopAssumed" xml:space="preserve"><value>Skinnerne er ikke tegnet: skinneoverkanten antages at ligge 4 mm over sporlejet.</value></data>
+  <data name="ImportFinding_TrackSpacingAssumed" xml:space="preserve"><value>Et sporleje rummer {0} spor; de placeres med sædvanlig sporafstand. Kontrollér, hvor de ligger.</value></data>
+  <data name="ImportFinding_OpeningsIgnored" xml:space="preserve"><value>{0} åbninger i pladen, der ikke er skruehuller, fx til kabler, blev udeladt.</value></data>
+  <data name="ImportFinding_EndProfileProblem" xml:space="preserve"><value>Endeprofilen har et problem at se på i editoren, fx et skruehul, der overlapper et spor.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Endeprofiler</value></data>
   <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Giv hver endeplade dens endeprofiler. Tegningen viser hver plades nummer og nummererer sporene uden endeprofil, hvor de når den; den valgte endeprofils spor er udfyldt. Kun endeprofiler, hvis spor møder de spor, der er tegnet til pladen, tilbydes, placeret hvor de passer. En plade kan have flere endeprofiler, og et spor kan efterlades uden, fx et, der fortsætter ind i et modul, der altid står ved siden af.</value></data>
   <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm bred</value></data>

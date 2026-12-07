@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.16.0
+Utgiven 2026-12-07
+- *Importera ändprofil från DXF…* på startsidan ritar om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil: ändplattans form med dess bågar, dess spår och dess skruvhål. Ändprofilen behåller sin beteckning, standard och referens i Modulregistret, och sidan visar den bredvid ändprofilen som den är nu. Öppna den i redigeraren för att kontrollera den, och ladda upp den till Modulregistret därifrån, även för att ersätta en ritning som registret redan har.
+
 ## Version 0.15.0
 Utgiven 2026-12-07
 - *Importera modul från DXF…* på startsidan gör en modulritning av en modul som ritats i ett CAD-program, till exempel SketchUp, och sparats som DXF-fil: dess kontur, ändplattor, sektioner, arbetsytor och spår. Varje ändplatta får sedan sina ändprofiler, valda bland standardens ändprofiler som passar spåren som ritats fram till den.

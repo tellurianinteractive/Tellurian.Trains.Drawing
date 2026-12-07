@@ -2,65 +2,81 @@
   "format": "tellurian-drawing",
   "kind": "EndProfile",
   "schemaVersion": 2,
-  "appVersion": "0.14.0",
+  "appVersion": "0.16.0",
   "content": {
-    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d03",
-    "designation": "MMM480",
+    "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
+    "designation": "1F480",
     "scale": "H0",
     "standards": [
       {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b02",
-        "name": "MMM-2R"
+        "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
+        "name": "MMM"
       }
     ],
     "outline": {
       "start": {
         "x": -240,
-        "y": -120
+        "y": -106
       },
       "steps": [
         {
           "type": "line",
           "end": {
             "x": 240,
-            "y": -120
+            "y": -106
           }
         },
         {
           "type": "line",
           "end": {
             "x": 240,
-            "y": -40
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": -240,
-            "y": -40
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": -240,
-            "y": -120
+            "y": -106
           }
         }
       ],
       "isClosed": true
     },
+    "plate": {
+      "start": {
+        "x": -240,
+        "y": -4
+      },
+      "segments": [
+        {
+          "kind": "Line",
+          "end": {
+            "x": 240,
+            "y": -4
+          }
+        }
+      ],
+      "bottom": -106
+    },
     "groundLine": {
       "start": {
         "x": -240,
-        "y": -40
+        "y": -4
       },
       "steps": [
         {
           "type": "line",
           "end": {
             "x": 240,
-            "y": -40
+            "y": -4
           }
         }
       ],
@@ -68,7 +84,7 @@
     },
     "tracks": [
       {
-        "offset": 0,
+        "offset": -100,
         "gauges": [
           16.5
         ],
@@ -79,24 +95,65 @@
       {
         "center": {
           "x": -200,
-          "y": -80
+          "y": -56
         },
-        "diameter": 8
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -157,
+          "y": -56
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -100,
+          "y": -56
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": -44,
+          "y": -56
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 0,
+          "y": -56
+        },
+        "diameter": 12
+      },
+      {
+        "center": {
+          "x": 100,
+          "y": -56
+        },
+        "diameter": 12
       },
       {
         "center": {
           "x": 200,
-          "y": -80
+          "y": -56
         },
-        "diameter": 8
+        "diameter": 12
       }
     ],
-    "screwHolePattern": "MMM",
-    "source": {
-      "title": "MMM: MMM-2R end profile 480. Provisional values, to be drawn from the published MMM PDF.",
-      "revision": "provisional"
+    "screwHolePattern": "SINGLETRACK",
+    "externalReferences": {
+      "moduleRegistry": {
+        "endProfileId": 3
+      }
     },
-    "revision": 0,
-    "revisionLog": []
+    "revision": 3,
+    "revisionLog": [
+      {
+        "name": "Stefan",
+        "date": "2026-12-01"
+      }
+    ]
   }
 }

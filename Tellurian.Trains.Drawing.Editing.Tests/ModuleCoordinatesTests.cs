@@ -10,12 +10,12 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 [TestClass]
 public sealed class ModuleCoordinatesTests
 {
-    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
-    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = "FREMO-H0-B96" };
+    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
+    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = TestCatalogue.FremoSingleTrack };
 
     private static ModuleFileContent Module()
     {
-        var catalogue = SampleCatalogue.Instance;
+        var catalogue = TestCatalogue.Instance;
         var module = ModuleAutoDraw.Create(new() { Name = "Module", Standard = "FREMO/H0-RE", Straight = 1000, NumberOfThroughTracks = 0, Exits = [West, East] }, catalogue).Module!;
         return ModuleFileContent.Create(module, catalogue.FindEndProfile);
     }

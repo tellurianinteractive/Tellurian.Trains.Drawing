@@ -17,14 +17,14 @@ public sealed class ModuleEndPlatesTests
 {
     private const double PlateWidth = 600;
 
-    private static EndProfile B96 => SampleCatalogue.Instance.FindEndProfile("FREMO-H0-B96", "H0")!;
+    private static EndProfile B96 => TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
 
     /// <summary>A 1000 mm straight module with 600 mm end plates and no end profiles, open in the editor.</summary>
     private static IRenderedComponent<DrawingPage> OpenPlatesOnly(AppTestContext context)
     {
         AutoDrawExit a = new() { Label = "A", Direction = ExitSide.Left, EndProfile = string.Empty };
-        var module = ModuleAutoDraw.Create(new() { Name = "Plates", Standard = "FREMO/H0-RE", Straight = 1000, PlateWidth = PlateWidth, Exits = [a, a with { Label = "B", Direction = ExitSide.Right }] }, SampleCatalogue.Instance).Module!;
-        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, SampleCatalogue.Instance.FindEndProfile));
+        var module = ModuleAutoDraw.Create(new() { Name = "Plates", Standard = "FREMO/H0-RE", Straight = 1000, PlateWidth = PlateWidth, Exits = [a, a with { Label = "B", Direction = ExitSide.Right }] }, TestCatalogue.Instance).Module!;
+        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, TestCatalogue.Instance.FindEndProfile));
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(json).Result;
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
         page.WaitForElement(".ends-pane");
@@ -187,7 +187,7 @@ public sealed class ModuleEndPlatesTests
     {
         var drawing = Drawing(page);
         var exit = drawing.Exit(label)!;
-        return Tellurian.Trains.Drawing.Editing.Modules.ModuleEnds.FromUpperEdge(drawing, exit, SampleCatalogue.Instance.FindEndProfile(exit.EndProfile.Id))!.Value;
+        return Tellurian.Trains.Drawing.Editing.Modules.ModuleEnds.FromUpperEdge(drawing, exit, TestCatalogue.Instance.FindEndProfile(exit.EndProfile.Id))!.Value;
     }
 
     [TestMethod]

@@ -10,7 +10,7 @@ internal static class TestDrawings
     }
 
     public static string EndProfile() =>
-        DrawingFileSerializer.Serialize(SampleCatalogue.Instance.EndProfiles[0]);
+        DrawingFileSerializer.Serialize(TestCatalogue.H0(TestCatalogue.FremoSingleTrack));
 
     public static LocalityDrawing ReadLocalityDrawing(string json) => DrawingFileSerializer.DeserializeLocalityDrawing(json);
 }

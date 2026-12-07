@@ -7,7 +7,8 @@ namespace Tellurian.Trains.Drawing.Import.Dxf;
 /// <summary>
 /// Reads the lines of an ASCII DXF file in plan: lines, polylines, arcs and circles, also inside inserted blocks, as
 /// straight lines in millimetres. Text, dimensions, hatches, 3D faces and meshes are left out, and so is paper space.
-/// Arcs are drawn with straight lines within <see cref="ImportTolerances.ArcChord"/>.
+/// Arcs are drawn with straight lines within <see cref="ImportTolerances.ArcChord"/>; the drawing's
+/// <see cref="CadDrawing.Shapes"/> keep them as arcs.
 /// </summary>
 internal static class DxfReader
 {
@@ -64,6 +65,7 @@ internal static class DxfReader
         return new CadDrawing
         {
             Lines = output.Lines,
+            Shapes = output.Shapes,
             IgnoredEntities = output.Ignored,
             HasUnits = hasUnits,
             Version = header.GetValueOrDefault("$ACADVER"),
@@ -194,6 +196,8 @@ internal static class DxfReader
 
         public List<CadLine> Lines { get; } = [];
 
+        public List<CadShape> Shapes { get; } = [];
+
         public Dictionary<string, int> Ignored { get; } = new(StringComparer.Ordinal);
 
         public void Emit(Entity entity, Placement placement, int depth)
@@ -202,7 +206,7 @@ internal static class DxfReader
             switch (entity.Type)
             {
                 case "LINE":
-                    Add(placement.Apply(entity.Number(10), entity.Number(20)), placement.Apply(entity.Number(11), entity.Number(21)), entity.Layer);
+                    Straight(placement.Apply(entity.Number(10), entity.Number(20)), placement.Apply(entity.Number(11), entity.Number(21)), entity.Layer);
                     break;
                 case "LWPOLYLINE" when !entity.IsTilted:
                     Polyline(LightweightVertices(entity), (entity.Integer(70) & PolylineClosed) != 0, Mirrored(entity, placement), entity.Layer);
@@ -301,7 +305,7 @@ internal static class DxfReader
                 var (from, to) = (vertices[i], vertices[(i + 1) % vertices.Count]);
                 if (Math.Abs(from.Bulge) < Tolerance.Collinear)
                 {
-                    Add(placement.Apply(from.X, from.Y), placement.Apply(to.X, to.Y), layer);
+                    Straight(placement.Apply(from.X, from.Y), placement.Apply(to.X, to.Y), layer);
                     continue;
                 }
                 var sweep = 4 * Math.Atan(from.Bulge);
@@ -330,14 +334,30 @@ internal static class DxfReader
             if (radiusInMillimetres < Tolerance.Length) return;
             var step = 2 * Math.Acos(Math.Max(-1, 1 - ImportTolerances.ArcChord / radiusInMillimetres));
             var count = Math.Max(1, (int)Math.Ceiling(Math.Abs(sweep) / step));
-            var previous = placement.Apply(cx + radius * Math.Cos(start), cy + radius * Math.Sin(start));
+            var first = placement.Apply(cx + radius * Math.Cos(start), cy + radius * Math.Sin(start));
+            var previous = first;
+            var isArc = placement.IsSimilarity;
             for (var i = 1; i <= count; i++)
             {
                 var angle = start + sweep * i / count;
                 var next = placement.Apply(cx + radius * Math.Cos(angle), cy + radius * Math.Sin(angle));
-                Add(previous, next, layer);
+                if (isArc) Add(previous, next, layer);
+                else Straight(previous, next, layer);
                 previous = next;
             }
+            if (!isArc) return;
+            // Mirrored, the arc turns the other way.
+            var centre = placement.Apply(cx, cy);
+            var sweepDegrees = sweep * 180 / Math.PI * Math.Sign(placement.A * placement.D - placement.B * placement.C);
+            if (Math.Abs(sweepDegrees) >= Tolerance.Angle)
+                Shapes.Add(new CadShape(new ArcSegment(centre, radiusInMillimetres, (first - centre).Direction, sweepDegrees), layer));
+        }
+
+        /// <summary>A straight line, as a line and as a shape.</summary>
+        private void Straight(Point start, Point end, string layer)
+        {
+            Add(start, end, layer);
+            if (start.DistanceTo(end) > Tolerance.Length) Shapes.Add(new CadShape(new LineSegment(start, end), layer));
         }
 
         /// <summary>The placement of an entity in its own coordinate system, mirrored in X when its extrusion points down.</summary>

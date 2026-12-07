@@ -10,7 +10,7 @@ public sealed class SharedEndPlateTests
     private const double PlateWidth = 1100;
     private const double Length = 1000;
 
-    private static Catalogue Catalogue => TestCatalogue.Instance;
+    private static Catalogue Catalogue => HandMadeCatalogue.Instance;
 
     /// <summary>
     /// A 1000 mm straight module with 1100 mm end plates: a 500 mm FREMO profile at each end, its track 300 mm on the upper
@@ -23,18 +23,18 @@ public sealed class SharedEndPlateTests
         {
             Kind = ModuleTemplateKind.Straight,
             Name = "Shared",
-            Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
+            Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
             Straight = Length,
             Width = PlateWidth,
         }.Create(Catalogue);
         Assert.IsNotNull(plates.Module, string.Join("; ", plates.Notes));
         var content = ModuleFileContent.Create(plates.Module, Catalogue.FindEndProfile);
-        content = Redrawn(ModuleRedraw.WithPlateEndProfile(content, 1, TestCatalogue.FremoSingle, Catalogue));
-        content = Redrawn(ModuleRedraw.WithPlateEndProfile(content, 2, TestCatalogue.FremoSingle, Catalogue));
+        content = Redrawn(ModuleRedraw.WithPlateEndProfile(content, 1, HandMadeCatalogue.FremoSingle, Catalogue));
+        content = Redrawn(ModuleRedraw.WithPlateEndProfile(content, 2, HandMadeCatalogue.FremoSingle, Catalogue));
         content = Redrawn(ModuleRedraw.WithExitOffset(content, Label(content, 1), -300, Catalogue));
         content = Redrawn(ModuleRedraw.WithExitOffset(content, Label(content, 2), 300, Catalogue));
-        content = Redrawn(ModuleRedraw.WithAddedEndProfile(content, 1, TestCatalogue.Mmm480, 260, "C", Catalogue));
-        return Redrawn(ModuleRedraw.WithAddedEndProfile(content, 2, TestCatalogue.Mmm480, -260, "D", Catalogue));
+        content = Redrawn(ModuleRedraw.WithAddedEndProfile(content, 1, HandMadeCatalogue.Mmm480, 260, "C", Catalogue));
+        return Redrawn(ModuleRedraw.WithAddedEndProfile(content, 2, HandMadeCatalogue.Mmm480, -260, "D", Catalogue));
     }
 
     private static ModuleFileContent Redrawn(ModuleFileContent? content) => content ?? throw new AssertFailedException("Not redrawn.");
@@ -48,8 +48,8 @@ public sealed class SharedEndPlateTests
 
         Assert.HasCount(2, drawing.EndPlates);
         Assert.HasCount(4, drawing.Exits);
-        CollectionAssert.AreEqual(new[] { TestCatalogue.FremoSingle.Id, TestCatalogue.Mmm480.Id }, drawing.ExitsOn(1).Select(e => e.EndProfile.Id).ToArray());
-        CollectionAssert.AreEqual(new[] { TestCatalogue.FremoSingle.Id, TestCatalogue.Mmm480.Id }, drawing.ExitsOn(2).Select(e => e.EndProfile.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(1).Select(e => e.EndProfile.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(2).Select(e => e.EndProfile.Id).ToArray());
         Assert.IsTrue(drawing.EndPlates.All(p => Math.Abs(p.Width - PlateWidth) < Precision), "The plates keep their width.");
     }
 
@@ -92,7 +92,7 @@ public sealed class SharedEndPlateTests
         var drawing = content.Module.Drawing;
 
         Assert.HasCount(3, drawing.Exits);
-        Assert.AreEqual(TestCatalogue.FremoSingle.Id, drawing.ExitsOn(1).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, drawing.ExitsOn(1).Single().EndProfile.Id);
     }
 
     [TestMethod]
@@ -104,7 +104,7 @@ public sealed class SharedEndPlateTests
 
         var remaining = drawing.ExitsOn(1).Single();
         Assert.AreEqual("C", remaining.Label);
-        Assert.AreEqual(TestCatalogue.Mmm480.Id, remaining.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, remaining.EndProfile.Id);
         Assert.IsNull(drawing.AutoDraw!.Parameters.Exits.Single(e => e.Label == "C").OnPlateOf);
         Assert.HasCount(2, drawing.ExitsOn(2));
     }
@@ -116,20 +116,20 @@ public sealed class SharedEndPlateTests
         {
             Kind = ModuleTemplateKind.Straight,
             Name = "Plates",
-            Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
+            Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
             Straight = Length,
             Width = PlateWidth,
         }.Create(Catalogue).Module!;
         var content = ModuleFileContent.Create(plates, Catalogue.FindEndProfile);
 
-        Assert.IsNull(ModuleRedraw.WithAddedEndProfile(content, 1, TestCatalogue.Mmm480, 0, "C", Catalogue));
+        Assert.IsNull(ModuleRedraw.WithAddedEndProfile(content, 1, HandMadeCatalogue.Mmm480, 0, "C", Catalogue));
     }
 
     [TestMethod]
     public void TakenLabelIsRefused()
     {
         var content = TwoOnEachPlate();
-        Assert.IsNull(ModuleRedraw.WithAddedEndProfile(content, 1, TestCatalogue.Mmm480, 0, "C", Catalogue));
+        Assert.IsNull(ModuleRedraw.WithAddedEndProfile(content, 1, HandMadeCatalogue.Mmm480, 0, "C", Catalogue));
     }
 
     [TestMethod]

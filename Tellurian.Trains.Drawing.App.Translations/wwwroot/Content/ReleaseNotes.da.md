@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.16.0
+Udgivet 2026-12-07
+- *Importér endeprofil fra DXF…* på startsiden tegner en endeprofil i dit katalog på ny ud fra standardens tegning, gemt som DXF-fil: endepladens form med dens buer, dens spor og dens skruehuller. Endeprofilen bevarer sin betegnelse, standard og reference i Modulregistret, og siden viser den ved siden af endeprofilen, som den er nu. Åbn den i editoren for at kontrollere den, og upload den til Modulregistret derfra, også for at erstatte en tegning, som registret allerede har.
+
 ## Version 0.15.0
 Udgivet 2026-12-07
 - *Importér modul fra DXF…* på startsiden laver en modultegning ud fra et modul, der er tegnet i et CAD-program som SketchUp og gemt som DXF-fil: omrids, endeplader, sektioner, arbejdsområder og spor. Hver endeplade får derefter sine endeprofiler, valgt blandt standardens endeprofiler, der passer til sporene, der er tegnet frem til den.

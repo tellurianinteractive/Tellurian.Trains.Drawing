@@ -36,7 +36,7 @@ public sealed class ApiKeyTests
     public async Task WithoutAnApiKeyARegistryEndProfileCantBeUploaded()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("REGISTRY-42").With(p =>
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("REGISTRY-42").With(p =>
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42));
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));

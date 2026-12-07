@@ -9,7 +9,7 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 [TestClass]
 public sealed class LayoutDrawingTests
 {
-    private static LayoutDrawing Plan() => TestLocalityDrawings.Plan(TestCatalogue.Instance);
+    private static LayoutDrawing Plan() => TestLocalityDrawings.Plan(HandMadeCatalogue.Instance);
 
     [TestMethod]
     public void LocalityDrawingRoundTripsIdentically()

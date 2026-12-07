@@ -653,6 +653,22 @@
   <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>A circle of a turntable's size that tracks meet is drawn as a turntable.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>There are tracks in more than one part of the drawing; only the part with the most tracks was imported.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>A section divider couldn't be used: it doesn't divide the module from edge to edge.</value></data>
+  <data name="ImportEndProfile" xml:space="preserve"><value>Import end profile from DXF…</value></data>
+  <data name="ImportEndProfileTitle" xml:space="preserve"><value>Import end profile from DXF</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Draw an end profile of your catalogue anew from the standard's drawing, saved as a DXF file. Check it in the editor; from there you can upload it to the Module Registry.</value></data>
+  <data name="EndProfileToUpdate" xml:space="preserve"><value>End profile</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>The drawing replaces its shape, tracks and screw holes; its designation, standard and Module Registry reference are kept.</value></data>
+  <data name="NotDrawnYet" xml:space="preserve"><value>not drawn yet</value></data>
+  <data name="OpenInEditor" xml:space="preserve"><value>Open in the editor</value></data>
+  <data name="ImportEndProfileFailed" xml:space="preserve"><value>No end profile could be made from {0}.</value></data>
+  <data name="EndProfileFromDrawing" xml:space="preserve"><value>From the drawing</value></data>
+  <data name="EndProfileInCatalogue" xml:space="preserve"><value>Now in your catalogue</value></data>
+  <data name="ImportFinding_NoEndPlate" xml:space="preserve"><value>No closed outline of an end plate with a straight bottom was found.</value></data>
+  <data name="ImportFinding_NoTrackBed" xml:space="preserve"><value>No tracks were found: neither rails drawn above the plate nor a raised track bed.</value></data>
+  <data name="ImportFinding_RailTopAssumed" xml:space="preserve"><value>The rails aren't drawn: rail top is taken to be 4 mm above the track bed.</value></data>
+  <data name="ImportFinding_TrackSpacingAssumed" xml:space="preserve"><value>A track bed holds {0} tracks; they are placed the usual distance apart. Check their places.</value></data>
+  <data name="ImportFinding_OpeningsIgnored" xml:space="preserve"><value>{0} openings in the plate that aren't screw holes, such as for cables, were left out.</value></data>
+  <data name="ImportFinding_EndProfileProblem" xml:space="preserve"><value>The end profile has a problem to look at in the editor, such as a screw hole overlapping a track.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>End profiles</value></data>
   <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Give each end plate its end profiles. The drawing shows the number of each plate, and numbers the tracks without end profile where they reach it; the chosen end profile's tracks are filled. Only end profiles whose tracks meet the tracks drawn to the plate are offered, placed where they fit. A plate can have several end profiles, and a track can be left without one, e.g. one that continues into a module that always stands beside it.</value></data>
   <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm wide</value></data>

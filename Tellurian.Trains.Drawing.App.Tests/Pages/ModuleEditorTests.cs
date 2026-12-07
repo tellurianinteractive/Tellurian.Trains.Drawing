@@ -25,8 +25,8 @@ public sealed class ModuleEditorTests
 
     private static IRenderedComponent<DrawingPage> OpenModule(AppTestContext context, bool isStation, double straight, double? radius = null, double? angle = null)
     {
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = straight, Radius = radius, Angle = angle, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         // The editor gives a station without station tracks the list of its generated tracks, measured, when it is opened.
         if (isStation) module = module.With(c => c.OperationLocation = Tellby);
@@ -41,8 +41,8 @@ public sealed class ModuleEditorTests
     public void ADraftThatCantBeReadShowsWhyAndKeepsItsFileActions()
     {
         using var context = new AppTestContext();
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         var file = System.Text.Json.Nodes.JsonNode.Parse(DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile)))!;
         // As a development build wrote it: the drawing's exits in another shape.
@@ -87,8 +87,8 @@ public sealed class ModuleEditorTests
     public void ASlipFollowsItsCrossingWhileATrackIsDragged()
     {
         using var context = new AppTestContext();
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         // A track along the module and a diagonal crossing it at (1000, 0), marked as a single slip.
         var (from, to) = (new Point(800, -100), new Point(1200, 100));
@@ -117,8 +117,8 @@ public sealed class ModuleEditorTests
     public void EndProfilesChangedInTheCatalogueAreUpdatedWhenTheModuleOpens()
     {
         using var context = new AppTestContext();
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile));
         var documents = context.Services.GetRequiredService<DrawingDocuments>();
@@ -200,7 +200,7 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         page.Find("#draw-through-tracks").Change(false);
-        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, TestCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
         Assert.HasCount(2, ends, "The inner ends of the straight tracks from the end plates.");
 
         page.Find("#tool-track").Click();
@@ -212,7 +212,7 @@ public sealed class ModuleEditorTests
         var drawing = editor.Current!.Module.Drawing;
         var track = drawing.TrackElements[^1];
         Assert.HasCount(3, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(track));
-        Assert.IsEmpty(ModuleGeometry.FreeTrackEnds(drawing, SampleCatalogue.Instance.FindEndProfile), "Joined to both straight tracks.");
+        Assert.IsEmpty(ModuleGeometry.FreeTrackEnds(drawing, TestCatalogue.Instance.FindEndProfile), "Joined to both straight tracks.");
         Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn from its template.");
 
         page.Find("#tool-select").Click();
@@ -288,7 +288,7 @@ public sealed class ModuleEditorTests
         Assert.IsEmpty(Warnings(context));
 
         page.Find("#draw-through-tracks").Change(false);
-        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, TestCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
         page.Find("#tool-track").Click();
         Click(page, ends[0]);
         Click(page, ends[1]);
@@ -318,7 +318,7 @@ public sealed class ModuleEditorTests
         Assert.AreEqual("1", context.Workbench.Values[ModuleEditor.GridSpacingKey]);
         Assert.AreEqual("UpperRight", context.Workbench.Values[ModuleEditor.CornerKey]);
 
-        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, SampleCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
+        var ends = ModuleGeometry.FreeTrackEnds(editor.Current!.Module.Drawing, TestCatalogue.Instance.FindEndProfile).OrderBy(p => p.X).ToArray();
         page.Find("#tool-track").Click();
         Click(page, ends[0]);
         Click(page, ends[1]);
@@ -370,7 +370,7 @@ public sealed class ModuleEditorTests
             "The corner is 50 mm higher.");
     }
 
-    private static EndProfile B96 => SampleCatalogue.Instance.FindEndProfile("FREMO-H0-B96", "H0")!;
+    private static EndProfile B96 => TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
 
     [TestMethod]
     public void AnotherEndProfileRedrawsTheModule()
@@ -378,7 +378,8 @@ public sealed class ModuleEditorTests
         using var context = new AppTestContext();
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
-        var other = SampleCatalogue.Instance.EndProfiles.First(p => p.Scale == "H0" && p.Id != editor.Current!.Module.Drawing.Exit("W")!.EndProfile.Id);
+        var other = TestCatalogue.H0(TestCatalogue.FremoSingleTrackFlat);
+        Assert.AreNotEqual(other.Id, editor.Current!.Module.Drawing.Exit("W")!.EndProfile.Id);
 
         page.Find("#end-profile-W").Change(other.Id.ToString());
 
@@ -420,8 +421,8 @@ public sealed class ModuleEditorTests
     public void AStationWithoutStationTracksGetsItsListWhenOpened()
     {
         using var context = new AppTestContext();
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         var drawing = module.Drawing.With(edited => edited.TrackElements = [.. module.Drawing.TrackElements.Select(e => e.With(edited => edited.StationTrackId = null))]);
         var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module.With(c => { c.Tracks = []; c.Drawing = drawing; c.OperationLocation = Tellby; }), catalogue.FindEndProfile));
@@ -800,13 +801,13 @@ public sealed class ModuleEditorTests
         using var context = new AppTestContext(withCatalogue: false);
         var page = OpenStraightModule(context);
 
-        StringAssert.Contains(page.Find("#missing-end-profiles").TextContent, "FREMO-H0-B96");
+        StringAssert.Contains(page.Find("#missing-end-profiles").TextContent, TestCatalogue.FremoSingleTrack);
         page.Find("#save-missing-end-profiles").Click();
 
         Assert.IsEmpty(page.FindAll("#missing-end-profiles"));
-        StringAssert.Contains(page.Find(".status").TextContent, "FREMO-H0-B96");
+        StringAssert.Contains(page.Find(".status").TextContent, TestCatalogue.FremoSingleTrack);
         var user = context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Catalogues.CatalogueService>().GetUserAsync().Result;
-        Assert.IsNotNull(user.FindEndProfile("FREMO-H0-B96", "H0"));
+        Assert.IsNotNull(user.FindEndProfile(TestCatalogue.FremoSingleTrack, "H0"));
     }
 
     [TestMethod]

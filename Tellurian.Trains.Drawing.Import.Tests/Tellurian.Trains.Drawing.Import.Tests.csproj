@@ -27,4 +27,12 @@
     <EmbeddedResource Include="..\TestData\Kristineberg Västra.dxf" LogicalName="KristinebergVastra.dxf" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- FREMO end profile drawings, converted from DWG to DXF with the ODA File Converter. -->
+    <EmbeddedResource Include="..\TestData\EndProfiles\B96_NA.dxf" LogicalName="B96_NA.dxf" />
+    <EmbeddedResource Include="..\TestData\EndProfiles\2B00_HA.dxf" LogicalName="2B00_HA.dxf" />
+    <EmbeddedResource Include="..\TestData\EndProfiles\FREMO87 B02_HA.dxf" LogicalName="B02_HA.dxf" />
+    <EmbeddedResource Include="..\TestData\EndProfiles\Alp_10.dxf" LogicalName="Alp_10.dxf" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,192 @@
+@page "/new/endprofile/import"
+@using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.Editing.EndProfiles
+@using Tellurian.Trains.Drawing.Import
+@using Tellurian.Trains.Drawing.Import.EndProfiles
+@inject CatalogueService Catalogues
+@inject DrawingDocuments Documents
+@inject IFileService Files
+@inject NavigationManager Navigation
+
+<PageTitle>@T["ImportEndProfileTitle"]</PageTitle>
+
+<h1>@T["ImportEndProfileTitle"] <HelpButton For="EndProfileImport" Title="@T["ImportEndProfileTitle"]" /></h1>
+<p>@T["ImportEndProfileIntro"]</p>
+
+@if (catalogue is null)
+{
+    @if (message is not null)
+    {
+        <p class="error" role="alert">@message</p>
+    }
+}
+else
+{
+    <form class="form" @onsubmit="@(() => busy.RunAsync("create", CreateAsync))" @onsubmit:preventDefault>
+        <label>
+            <span>@T["EndProfileToUpdate"]</span>
+            <select id="end-profile" value="@selectedId" @onchange="SelectProfile">
+                @foreach (var profile in Profiles)
+                {
+                    <option value="@profile.Id">@ProfileText(profile)</option>
+                }
+            </select>
+            <small class="note">@T["EndProfileToUpdateHelp"]</small>
+        </label>
+        <div class="toolbar">
+            <BusyButton Busy="busy" Key="open" Class="@(imported is null ? "primary" : null)" OnClick="ChooseFileAsync" Disabled="@(Selected is null)">@(fileText is null ? T["ChooseDxfFile"] : T["ChooseAnotherDxfFile"])</BusyButton>
+            @if (imported is not null)
+            {
+                <BusyButton Busy="busy" Key="create" Type="submit" Class="primary">@T["OpenInEditor"]</BusyButton>
+            }
+            <a class="button" href="@Home.Url">@T["Cancel"]</a>
+        </div>
+
+        @if (fileName is not null && imported is null)
+        {
+            <p class="error" role="alert">@T.Format("ImportEndProfileFailed", fileName)</p>
+        }
+        @if (findings.Count > 0)
+        {
+            <div class="notes import-findings" role="status">
+                <p>@T["ImportFindings"]</p>
+                <ul>
+                    @foreach (var finding in findings)
+                    {
+                        <li>@FindingText(finding)</li>
+                    }
+                </ul>
+            </div>
+        }
+        @if (errors.Count > 0)
+        {
+            <ul class="error" role="alert">
+                @foreach (var error in errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        }
+    </form>
+
+    @if (imported is not null)
+    {
+        <p class="note" id="imported-file">@T.Format("ImportedFile", fileName)</p>
+        <div class="import-end-profiles">
+            <figure id="imported-profile">
+                <figcaption>@T["EndProfileFromDrawing"]</figcaption>
+                <div class="import-preview">
+                    <EndProfileView Profile="imported" RailTopText="@T["RailTop"]" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
+                </div>
+            </figure>
+            @if (Selected is { } current && current.HasOutline())
+            {
+                <figure id="current-profile">
+                    <figcaption>@T["EndProfileInCatalogue"]</figcaption>
+                    <div class="import-preview">
+                        <EndProfileView Profile="current" RailTopText="@T["RailTop"]" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
+                    </div>
+                </figure>
+            }
+        </div>
+    }
+}
+
+@code {
+    /// <summary>The URL of the page.</summary>
+    public const string Url = "new/endprofile/import";
+
+    /// <summary>The address of the page with the end profile <paramref name="endProfileId"/> of the catalogue chosen.</summary>
+    public static string UrlFor(Guid endProfileId) => $"{Url}?for={endProfileId}";
+
+    /// <summary>The DXF file's extension, for the open picker.</summary>
+    private static readonly IReadOnlyList<string> DxfExtensions = [".dxf"];
+
+    /// <summary>The end profile of the catalogue to choose first.</summary>
+    [SupplyParameterFromQuery(Name = "for")] public Guid? For { get; set; }
+
+    private readonly BusyState busy = new();
+    private Catalogue? catalogue;
+    private Guid selectedId;
+    private string? message;
+    private string? fileName;
+    private string? fileText;
+    private EndProfile? imported;
+    private IReadOnlyList<ImportFinding> findings = [];
+    private IReadOnlyList<string> errors = [];
+
+    private IEnumerable<EndProfile> Profiles =>
+        catalogue is null ? [] : catalogue.EndProfiles.OrderBy(p => p.Scale, StringComparer.Ordinal).ThenBy(p => p.Designation, StringComparer.CurrentCulture);
+
+    private EndProfile? Selected => catalogue?.FindEndProfile(selectedId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            catalogue = await Catalogues.GetAsync();
+            selectedId = (For is { } id && catalogue.FindEndProfile(id) is not null ? id : Profiles.FirstOrDefault()?.Id) ?? Guid.Empty;
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private string ProfileText(EndProfile profile)
+    {
+        var standards = string.Join(", ", profile.Standards.Select(s => s.Name));
+        var text = standards.Length == 0 ? $"{profile.Designation} ({profile.Scale})" : $"{profile.Designation} ({profile.Scale}, {standards})";
+        return profile.HasOutline() ? text : $"{text} – {T["NotDrawnYet"]}";
+    }
+
+    private void SelectProfile(ChangeEventArgs e)
+    {
+        if (!Guid.TryParse(e.Value as string, out var id)) return;
+        selectedId = id;
+        Import();
+    }
+
+    private async Task ChooseFileAsync()
+    {
+        var files = await Files.OpenAsync(DxfExtensions, multiple: false);
+        if (files is not [var file]) return;
+        fileName = file.Name;
+        fileText = file.Text;
+        Import();
+    }
+
+    /// <summary>Imports the file chosen as a drawing of the end profile chosen, in its scale and with its gauge.</summary>
+    private void Import()
+    {
+        errors = [];
+        if (fileText is null || Selected is not { } existing)
+        {
+            imported = null;
+            findings = [];
+            return;
+        }
+        var gauge = existing.Tracks.SelectMany(t => t.Gauges).FirstOrDefault(g => g > 0);
+        var options = new EndProfileImportOptions { Scale = existing.Scale, Gauge = gauge > 0 ? gauge : ImportTolerances.DefaultGauge };
+        var result = EndProfileDxfImporter.Import(fileText, existing.Designation, options);
+        findings = result.Findings;
+        imported = result.EndProfile is { } drawing ? EndProfileRedraw.Of(existing, drawing) : null;
+    }
+
+    private string FindingText(ImportFinding finding) =>
+        finding.Count is { } count ? T.Format($"ImportFinding_{finding.Code}", count) : T[$"ImportFinding_{finding.Code}"];
+
+    private async Task CreateAsync()
+    {
+        if (imported is null) return;
+        try
+        {
+            var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(imported));
+            Navigation.NavigateTo(DrawingPage.Url(draft.Id));
+        }
+        catch (StorageException ex)
+        {
+            errors = [T.Format("StorageError", ex.Message)];
+        }
+    }
+}

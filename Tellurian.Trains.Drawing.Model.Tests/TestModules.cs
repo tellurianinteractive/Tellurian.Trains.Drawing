@@ -4,7 +4,7 @@ using TrackDirection = Tellurian.Trains.Models.Layouts.TrackDirection;
 
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
-/// <summary>Modules for file format tests, auto-drawn from <see cref="TestCatalogue"/>.</summary>
+/// <summary>Modules for file format tests, auto-drawn from <see cref="HandMadeCatalogue"/>.</summary>
 internal static class TestModules
 {
     private const string Fremo = "FREMO/H0-RE";
@@ -78,5 +78,5 @@ internal static class TestModules
     }
 
     private static Module Draw(AutoDrawParameters parameters) =>
-        ModuleAutoDraw.Create(parameters, TestCatalogue.Instance).Module ?? throw new InvalidOperationException($"{parameters.Name} couldn't be drawn.");
+        ModuleAutoDraw.Create(parameters, HandMadeCatalogue.Instance).Module ?? throw new InvalidOperationException($"{parameters.Name} couldn't be drawn.");
 }

@@ -21,6 +21,7 @@ public sealed class CatalogueEditorPageTests
         var page = context.Render<StandardEditorPage>();
 
         page.Find("#shortName").Change("MY-H0");
+        page.Find("#scale").Change("H0");
         page.Find("#countries").Change("se, no");
         page.Find("form").Submit();
 
@@ -33,7 +34,7 @@ public sealed class CatalogueEditorPageTests
     public void AnEditedStandardKeepsItsRegistryId()
     {
         using var context = new AppTestContext();
-        var registry = SampleCatalogue.Instance.Standards[0].With(s =>
+        var registry = TestCatalogue.Instance.Standards[0].With(s =>
             s.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.StandardId, 2));
         context.Services.GetRequiredService<CatalogueService>().SaveUserAsync(User(context).With(registry)).Wait();
         var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, registry.Id));
@@ -49,7 +50,7 @@ public sealed class CatalogueEditorPageTests
     public void OnlyTheShortNameScaleAndCountriesAreShown()
     {
         using var context = new AppTestContext();
-        var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, SampleCatalogue.Instance.Standards[0].Id));
+        var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, TestCatalogue.Instance.Standards[0].Id));
 
         CollectionAssert.AreEquivalent(new[] { "shortName", "scale", "countries" }, page.FindAll("form input, form select").Select(e => e.Id).ToArray());
     }
@@ -66,14 +67,20 @@ public sealed class CatalogueEditorPageTests
         var problems = page.FindAll(".problems li").Select(e => e.TextContent).ToList();
         CollectionAssert.Contains(problems, "Short name: the name is already used.");
         Assert.IsFalse(problems.Any(p => p.Contains("gauge", StringComparison.OrdinalIgnoreCase)), "A gauge is given per track in the end profiles.");
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, User(context).Standards, "Nothing is saved.");
+        Assert.HasCount(TestCatalogue.Instance.Standards.Count, User(context).Standards, "Nothing is saved.");
     }
 
     [TestMethod]
-    public void AnEditedStandardIsSavedInItsPlace()
+    public async Task AnEditedStandardIsSavedInItsPlace()
     {
         using var context = new AppTestContext();
-        var standard = SampleCatalogue.Instance.Standards[0];
+        // The Registry's standards come without these values; the user's own may have them.
+        var standard = TestCatalogue.Instance.Standards.Single(s => string.Equals(s.ShortName, TestCatalogue.FremoH0, StringComparison.Ordinal)).With(s =>
+        {
+            s.RailTopHeight = 1250;
+            s.DefaultSingleTrackEndProfileId = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Id;
+        });
+        await context.Services.GetRequiredService<CatalogueService>().SaveUserAsync(User(context).With(standard));
         var page = context.Render<StandardEditorPage>(p => p.Add(x => x.Id, standard.Id));
         Assert.AreEqual(standard.ShortName, page.Find("#shortName").GetAttribute("value"));
 
@@ -83,7 +90,7 @@ public sealed class CatalogueEditorPageTests
         var saved = User(context).FindStandard(standard.Id!.Value)!;
         Assert.AreEqual("RENAMED", saved.ShortName);
         Assert.AreEqual((standard.RailTopHeight, standard.DefaultSingleTrackEndProfileId), (saved.RailTopHeight, saved.DefaultSingleTrackEndProfileId), "The values not shown are kept.");
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, User(context).Standards);
+        Assert.HasCount(TestCatalogue.Instance.Standards.Count, User(context).Standards);
     }
 
     [TestMethod]
@@ -136,7 +143,7 @@ public sealed class CatalogueEditorPageTests
         context.UseCountry("SE");
         var page = context.Render<CataloguePage>();
         Assert.AreEqual("catalogue/standard/new", page.Find("#new-standard").GetAttribute("href"));
-        Assert.HasCount(SampleCatalogue.Instance.AddOns.Count, page.FindAll(".standards tbody tr.add-on"));
+        Assert.HasCount(AppTestCatalogue.Instance.AddOns.Count, page.FindAll(".standards tbody tr.add-on"));
         Assert.IsTrue(page.FindAll(".standards tr.standard .actions a").All(a => a.GetAttribute("href")!.StartsWith("catalogue/standard/", StringComparison.Ordinal)));
         Assert.IsTrue(page.FindAll(".standards tr.add-on .actions a").All(a => a.GetAttribute("href")!.StartsWith("catalogue/addon/", StringComparison.Ordinal)));
     }

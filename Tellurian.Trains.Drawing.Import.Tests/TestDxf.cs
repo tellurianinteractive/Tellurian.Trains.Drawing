@@ -26,6 +26,9 @@ internal static class TestDxf
     public static string Polyline(bool isClosed, params (double X, double Y, double Bulge)[] points) =>
         Groups([(0, "LWPOLYLINE"), (8, "0"), (90, points.Length), (70, isClosed ? 1 : 0), .. points.SelectMany(p => new (int, object)[] { (10, p.X), (20, p.Y), (42, p.Bulge) })]);
 
+    public static string Circle(double x, double y, double radius) =>
+        Groups((0, "CIRCLE"), (8, "0"), (10, x), (20, y), (40, radius));
+
     public static string Text(string text) => Groups((0, "TEXT"), (8, "0"), (10, 0), (20, 0), (40, 10), (1, text));
 
     /// <summary>A line in paper space, which isn't part of the model.</summary>

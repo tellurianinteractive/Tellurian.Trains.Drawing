@@ -11,13 +11,13 @@ public sealed class OperationLocationDrawingTests
 {
     private const double Length = 2000;
 
-    private static Catalogue Catalogue => TestCatalogue.Instance;
+    private static Catalogue Catalogue => HandMadeCatalogue.Instance;
 
     private static ModuleTemplate Template(EndProfile? profile, bool isOperationLocation) => new()
     {
         Kind = ModuleTemplateKind.Straight,
         Name = "Tellby",
-        Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
+        Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
         EndProfile = profile,
         Straight = Length,
         Width = profile is null ? 600 : null,
@@ -47,7 +47,7 @@ public sealed class OperationLocationDrawingTests
     [TestMethod]
     public void OperationLocationIsDrawnWithOnlyTheStraightTracksFromTheEnds()
     {
-        var module = Content(Template(TestCatalogue.FremoDouble, isOperationLocation: true)).Module;
+        var module = Content(Template(HandMadeCatalogue.FremoDouble, isOperationLocation: true)).Module;
 
         AssertOnlyStraightTracksFromTheEnds(module.Drawing);
         Assert.IsEmpty(module.Tracks, "No list of tracks is made from them.");
@@ -58,7 +58,7 @@ public sealed class OperationLocationDrawingTests
     [TestMethod]
     public void OperationLocationIsAStationCalledAsTheModule()
     {
-        var station = Content(Template(TestCatalogue.FremoDouble, isOperationLocation: true)).Module.OperationLocation as Station;
+        var station = Content(Template(HandMadeCatalogue.FremoDouble, isOperationLocation: true)).Module.OperationLocation as Station;
 
         Assert.IsNotNull(station);
         Assert.AreEqual("Tellby", station.Name);
@@ -68,7 +68,7 @@ public sealed class OperationLocationDrawingTests
     [TestMethod]
     public void PlainLineIsDrawnWithItsThroughTracks()
     {
-        var module = Content(Template(TestCatalogue.FremoDouble, isOperationLocation: false)).Module;
+        var module = Content(Template(HandMadeCatalogue.FremoDouble, isOperationLocation: false)).Module;
 
         Assert.HasCount(2, module.Drawing.TrackElements);
         Assert.IsNull(module.OperationLocation);
@@ -79,8 +79,8 @@ public sealed class OperationLocationDrawingTests
     {
         var content = Content(Template(null, isOperationLocation: true));
 
-        content = ModuleRedraw.WithPlateEndProfile(content, 1, TestCatalogue.FremoDouble, Catalogue)!;
-        content = ModuleRedraw.WithPlateEndProfile(content, 2, TestCatalogue.FremoDouble, Catalogue)!;
+        content = ModuleRedraw.WithPlateEndProfile(content, 1, HandMadeCatalogue.FremoDouble, Catalogue)!;
+        content = ModuleRedraw.WithPlateEndProfile(content, 2, HandMadeCatalogue.FremoDouble, Catalogue)!;
 
         Assert.HasCount(2, content.Module.Drawing.Exits);
         AssertOnlyStraightTracksFromTheEnds(content.Module.Drawing);
@@ -90,7 +90,7 @@ public sealed class OperationLocationDrawingTests
     [TestMethod]
     public void ThroughTracksCanBeTakenAwayAndBroughtBack()
     {
-        var content = Content(Template(TestCatalogue.FremoDouble, isOperationLocation: false));
+        var content = Content(Template(HandMadeCatalogue.FremoDouble, isOperationLocation: false));
 
         var without = ModuleRedraw.WithThroughTracks(content, draw: false, Catalogue)!;
         AssertOnlyStraightTracksFromTheEnds(without.Module.Drawing);

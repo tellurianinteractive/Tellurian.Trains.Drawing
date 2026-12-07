@@ -11,12 +11,12 @@ public sealed class ModuleMeasurementTests
 
     private static ModuleDrawing Draw(AutoDrawParameters parameters)
     {
-        var result = ModuleAutoDraw.Create(parameters, TestCatalogue.Instance);
+        var result = ModuleAutoDraw.Create(parameters, HandMadeCatalogue.Instance);
         Assert.IsNotNull(result.Module, string.Join(" ", result.Notes));
         return result.Module.Drawing;
     }
 
-    private static ModuleMeasures Measure(ModuleDrawing drawing) => ModuleMeasurement.Derive(drawing, TestCatalogue.Lookup);
+    private static ModuleMeasures Measure(ModuleDrawing drawing) => ModuleMeasurement.Derive(drawing, HandMadeCatalogue.Lookup);
 
     private static AutoDrawParameters Parameters(double? straight = null, double? radius = null, double? angle = null) =>
         new() { Name = "Test", Standard = Fremo, Straight = straight, Radius = radius, Angle = angle, Exits = [West, East] };

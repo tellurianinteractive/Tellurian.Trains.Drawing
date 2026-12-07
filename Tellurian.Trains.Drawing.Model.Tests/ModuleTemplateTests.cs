@@ -3,14 +3,14 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 [TestClass]
 public sealed class ModuleTemplateTests
 {
-    private static Catalogue Catalogue => TestCatalogue.Instance;
+    private static Catalogue Catalogue => HandMadeCatalogue.Instance;
 
     private static ModuleTemplate Template(ModuleTemplateKind kind) => new()
     {
         Kind = kind,
         Name = "New module",
-        Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
-        EndProfile = TestCatalogue.FremoSingle,
+        Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
+        EndProfile = HandMadeCatalogue.FremoSingle,
         Straight = 1000,
         Radius = 2000,
         Angle = 30,
@@ -36,7 +36,7 @@ public sealed class ModuleTemplateTests
         Assert.AreEqual(AutoDrawStatus.Complete, result.Status, string.Join("; ", result.Notes));
         var drawing = result.Module!.Drawing;
         CollectionAssert.AreEqual(new[] { ModuleTemplate.FirstExit, ModuleTemplate.SecondExit }, drawing.Exits.Select(e => e.Label).ToArray());
-        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == TestCatalogue.FremoSingle.Id));
+        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == HandMadeCatalogue.FremoSingle.Id));
         Assert.AreEqual(1000, Measures(result).Length!.Value, Precision);
     }
 
@@ -61,7 +61,7 @@ public sealed class ModuleTemplateTests
 
     [TestMethod]
     public void DoubleTrackProfileGivesTwoThroughTracks() =>
-        Assert.AreEqual(2, (Template(ModuleTemplateKind.Straight) with { EndProfile = TestCatalogue.FremoDouble }).ToParameters().NumberOfThroughTracks);
+        Assert.AreEqual(2, (Template(ModuleTemplateKind.Straight) with { EndProfile = HandMadeCatalogue.FremoDouble }).ToParameters().NumberOfThroughTracks);
 
     [TestMethod]
     public void TemplateModuleCanBeSaved()
@@ -72,9 +72,9 @@ public sealed class ModuleTemplateTests
     }
 
     [TestMethod]
-    public void BuiltInStandardsCanUseTheTemplates()
+    public void TheRegistrysStandardsCanUseTheTemplates()
     {
-        var catalogue = SampleCatalogue.Instance;
+        var catalogue = TestCatalogue.Instance;
         foreach (var standard in catalogue.Standards)
         {
             var profile = catalogue.EndProfilesOf(standard.Id!.Value).FirstOrDefault(p => p.Tracks.Count == 1);

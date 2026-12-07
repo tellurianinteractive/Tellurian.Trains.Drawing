@@ -11,7 +11,7 @@ public sealed class ProblemsIndicatorTests
 {
     private static readonly Guid Missing = Guid.NewGuid();
 
-    private static EndProfile Known => SampleCatalogue.Instance.EndProfiles[0];
+    private static EndProfile Known => TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
 
     private static EndProfileCompatibilityOverride BrokenOverride => new()
     {
@@ -89,7 +89,7 @@ public sealed class ProblemsIndicatorTests
     {
         using var context = new AppTestContext();
         SetUserName(context, "Anna");
-        SaveUser(context, SampleCatalogue.Instance.With(BrokenOverride));
+        SaveUser(context, TestCatalogue.Instance.With(BrokenOverride));
         var indicator = context.Render<ProblemsIndicator>();
 
         Assert.IsNotNull(indicator.Find(".problems-indicator.has-problems i.fa-circle-exclamation"));
@@ -107,7 +107,7 @@ public sealed class ProblemsIndicatorTests
     public void ErrorsComeBeforeWarningsAndBothAreCounted()
     {
         using var context = new AppTestContext();
-        SaveUser(context, SampleCatalogue.Instance.With(BrokenOverride));
+        SaveUser(context, TestCatalogue.Instance.With(BrokenOverride));
         var indicator = context.Render<ProblemsIndicator>();
 
         Assert.IsNotNull(indicator.Find(".has-problems"));
@@ -123,7 +123,7 @@ public sealed class ProblemsIndicatorTests
         SetUserName(context, "Anna");
         var indicator = context.Render<ProblemsIndicator>();
 
-        SaveUser(context, SampleCatalogue.Instance.With(BrokenOverride));
+        SaveUser(context, TestCatalogue.Instance.With(BrokenOverride));
         indicator.WaitForAssertion(() => Assert.AreEqual("1", indicator.Find(".badge").TextContent));
 
         SaveUser(context, Catalogue.Empty);

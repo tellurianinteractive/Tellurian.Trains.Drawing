@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.16.0
+Released 2026-12-07
+- *Import end profile from DXF…* on the start page draws an end profile of your catalogue anew from the standard's drawing, saved as a DXF file: the shape of the end plate with its arcs, its tracks and its screw holes. The end profile keeps its designation, standard and Module Registry reference, and the page shows it beside the end profile as it is now. Open it in the editor to check it, and upload it to the Module Registry from there, also to replace a drawing the Registry already has.
+
 ## Release 0.15.0
 Released 2026-12-07
 - *Import module from DXF…* on the start page makes a module drawing from a module drawn in a CAD program, such as SketchUp, and saved as a DXF file: its outline, end plates, sections, work areas and tracks. Each end plate then gets its end profiles, chosen from those of the standard that fit the tracks drawn to it.
