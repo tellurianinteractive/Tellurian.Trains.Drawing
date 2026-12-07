@@ -2,14 +2,14 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.14.0",
+  "appVersion": "0.16.0",
   "content": {
     "module": {
-      "id": "8ca052b8-4134-41b1-8b55-d8f0e6cc2cac",
+      "id": "b7a583f6-2f2a-4a0b-8602-4e33f055fbca",
       "name": "Terminus",
       "hasFremoDesignation": false,
       "standard": {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+        "id": "68532471-8a48-5f33-a674-03775cb74904",
         "shortName": "FREMO/H0-RE",
         "scale": {
           "shortName": "H0"
@@ -30,8 +30,8 @@
             "label": "W",
             "direction": "Left",
             "endProfile": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-              "name": "FREMO-H0-2E96"
+              "id": "ca0ae2e1-a563-5fa1-b381-05c7fbf62e98",
+              "name": "2E99S"
             },
             "orientation": "Normal",
             "railSystems": [
@@ -55,7 +55,7 @@
               "y": 0,
               "heading": 180
             },
-            "width": 500
+            "width": 296
           }
         ],
         "mainPath": {
@@ -90,28 +90,28 @@
             "path": {
               "start": {
                 "x": 0,
-                "y": -250
+                "y": -148
               },
               "steps": [
                 {
                   "type": "line",
                   "end": {
                     "x": 1200,
-                    "y": -250
+                    "y": -148
                   }
                 },
                 {
                   "type": "line",
                   "end": {
                     "x": 1200,
-                    "y": 250
+                    "y": 148
                   }
                 },
                 {
                   "type": "line",
                   "end": {
                     "x": 0,
-                    "y": 250
+                    "y": 148
                   }
                 }
               ],
@@ -125,35 +125,35 @@
             "outline": {
               "start": {
                 "x": 0,
-                "y": -250
+                "y": -148
               },
               "steps": [
                 {
                   "type": "line",
                   "end": {
                     "x": 1200,
-                    "y": -250
+                    "y": -148
                   }
                 },
                 {
                   "type": "line",
                   "end": {
                     "x": 1200,
-                    "y": 250
+                    "y": 148
                   }
                 },
                 {
                   "type": "line",
                   "end": {
                     "x": 0,
-                    "y": 250
+                    "y": 148
                   }
                 },
                 {
                   "type": "line",
                   "end": {
                     "x": 0,
-                    "y": -250
+                    "y": -148
                   }
                 }
               ],
@@ -168,14 +168,14 @@
             "path": {
               "start": {
                 "x": 0,
-                "y": -25
+                "y": -23
               },
               "steps": [
                 {
                   "type": "line",
                   "end": {
                     "x": 1150,
-                    "y": -25
+                    "y": -23
                   }
                 }
               ],
@@ -189,7 +189,7 @@
             "type": "bufferStop",
             "pose": {
               "x": 1150,
-              "y": -25,
+              "y": -23,
               "heading": 180
             },
             "id": 2,
@@ -201,14 +201,14 @@
             "path": {
               "start": {
                 "x": 0,
-                "y": 25
+                "y": 23
               },
               "steps": [
                 {
                   "type": "line",
                   "end": {
                     "x": 1150,
-                    "y": 25
+                    "y": 23
                   }
                 }
               ],
@@ -222,7 +222,7 @@
             "type": "bufferStop",
             "pose": {
               "x": 1150,
-              "y": 25,
+              "y": 23,
               "heading": 180
             },
             "id": 4,
@@ -249,7 +249,7 @@
               {
                 "label": "W",
                 "direction": "Left",
-                "endProfile": "FREMO-H0-2E96"
+                "endProfile": "2E99S"
               }
             ],
             "isEndOfLine": true,
@@ -267,64 +267,352 @@
     },
     "endProfiles": [
       {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-        "designation": "FREMO-H0-2E96",
-        "shortName": "2E96",
+        "id": "ca0ae2e1-a563-5fa1-b381-05c7fbf62e98",
+        "designation": "2E99S",
         "scale": "H0",
         "standards": [
           {
-            "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+            "id": "68532471-8a48-5f33-a674-03775cb74904",
             "name": "FREMO/H0-RE"
           }
         ],
         "outline": {
           "start": {
-            "x": -250,
-            "y": -140
+            "x": -148,
+            "y": -108
           },
           "steps": [
             {
               "type": "line",
               "end": {
-                "x": 250,
-                "y": -140
+                "x": 148,
+                "y": -108
               }
             },
             {
               "type": "line",
               "end": {
-                "x": 250,
-                "y": -40
+                "x": 148,
+                "y": -24
               }
             },
             {
               "type": "line",
               "end": {
-                "x": -250,
-                "y": -40
+                "x": 99,
+                "y": -24
               }
             },
             {
               "type": "line",
               "end": {
-                "x": -250,
-                "y": -140
+                "x": 94,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 89,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 58,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 47,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 43,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 0,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -43,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -47,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -58,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -89,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -94,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -99,
+                "y": -24
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -148,
+                "y": -24
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -148,
+                "y": -108
               }
             }
           ],
           "isClosed": true
         },
+        "plate": {
+          "start": {
+            "x": -148,
+            "y": -24
+          },
+          "segments": [
+            {
+              "kind": "Line",
+              "end": {
+                "x": -99,
+                "y": -24
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": -94,
+                "y": -29
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": -89,
+                "y": -29
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": -58,
+                "y": -8
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": -47,
+                "y": -8
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": -43,
+                "y": -4
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 0,
+                "y": -4
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 43,
+                "y": -4
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 47,
+                "y": -8
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 58,
+                "y": -8
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 89,
+                "y": -29
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 94,
+                "y": -29
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 99,
+                "y": -24
+              }
+            },
+            {
+              "kind": "Line",
+              "end": {
+                "x": 148,
+                "y": -24
+              }
+            }
+          ],
+          "bottom": -108
+        },
         "groundLine": {
           "start": {
-            "x": -250,
-            "y": -40
+            "x": -148,
+            "y": -24
           },
           "steps": [
             {
               "type": "line",
               "end": {
-                "x": 250,
-                "y": -40
+                "x": -99,
+                "y": -24
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -94,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -89,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -58,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -47,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": -43,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 0,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 43,
+                "y": -4
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 47,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 58,
+                "y": -8
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 89,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 94,
+                "y": -29
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 99,
+                "y": -24
+              }
+            },
+            {
+              "type": "line",
+              "end": {
+                "x": 148,
+                "y": -24
               }
             }
           ],
@@ -332,14 +620,14 @@
         },
         "tracks": [
           {
-            "offset": -25,
+            "offset": -23,
             "gauges": [
               16.5
             ],
             "railSystem": "TwoRail"
           },
           {
-            "offset": 25,
+            "offset": 23,
             "gauges": [
               16.5
             ],
@@ -349,47 +637,52 @@
         "screwHoles": [
           {
             "center": {
-              "x": -150,
-              "y": -70
+              "x": -23,
+              "y": -69
             },
-            "diameter": 8
+            "diameter": 12
           },
           {
             "center": {
-              "x": 150,
-              "y": -70
+              "x": -113,
+              "y": -83
             },
-            "diameter": 8
+            "diameter": 12
           },
           {
             "center": {
-              "x": -150,
-              "y": -110
+              "x": 23,
+              "y": -69
             },
-            "diameter": 8
+            "diameter": 12
           },
           {
             "center": {
-              "x": 150,
-              "y": -110
+              "x": 113,
+              "y": -83
             },
-            "diameter": 8
+            "diameter": 12
           }
         ],
-        "screwHolePattern": "FREMO-H0",
-        "source": {
-          "title": "FREMO: H0 double-track end profile 2E96. Provisional values, to be drawn from the published FREMO PDF.",
-          "revision": "provisional"
+        "externalReferences": {
+          "moduleRegistry": {
+            "endProfileId": 42
+          }
         },
-        "revision": 0,
-        "revisionLog": []
+        "revision": 2,
+        "revisionLog": [
+          {
+            "name": "Stefan",
+            "date": "2026-12-01"
+          }
+        ]
       }
     ],
     "measures": {
       "length": 1200,
       "straight": 1200,
       "angle": 0,
-      "width": 500,
+      "width": 296,
       "trackLength": 2300,
       "numberOfSections": 1
     }

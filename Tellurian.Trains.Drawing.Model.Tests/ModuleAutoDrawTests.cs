@@ -13,7 +13,7 @@ public sealed class ModuleAutoDrawTests
 
     private static AutoDrawResult Draw(AutoDrawParameters parameters)
     {
-        var result = ModuleAutoDraw.Create(parameters, TestCatalogue.Instance);
+        var result = ModuleAutoDraw.Create(parameters, HandMadeCatalogue.Instance);
         if (result.Module is not null) AssertConsistent(result.Module.Drawing);
         return result;
     }
@@ -27,7 +27,7 @@ public sealed class ModuleAutoDrawTests
     /// <summary>Checks that hold for every generated drawing.</summary>
     private static void AssertConsistent(ModuleDrawing drawing)
     {
-        var outline = ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Tessellate(0.01);
+        var outline = ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Tessellate(0.01);
         Assert.IsTrue(outline.IsCounterClockwise, "The outline must be counter-clockwise.");
         var sectionArea = drawing.Sections.Sum(s => s.Outline.Tessellate(0.01).SignedArea);
         Assert.AreEqual(outline.SignedArea, sectionArea, outline.SignedArea * RelativeArea, "The sections must cover the outline.");
@@ -36,7 +36,7 @@ public sealed class ModuleAutoDrawTests
         Assert.IsTrue(areas.All(a => a.Tessellate().IsCounterClockwise), "All areas must be counter-clockwise.");
 
         // MD-7: generated tracks start and end on the end profile track positions of their exits.
-        var trackPositions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, TestCatalogue.Lookup(e.EndProfile.Id)!)).ToList();
+        var trackPositions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, HandMadeCatalogue.Lookup(e.EndProfile.Id)!)).ToList();
         foreach (var track in drawing.TrackElements.OfType<FlexTrack>())
         {
             var start = track.ConnectionPoints()[0].Position;
@@ -55,7 +55,7 @@ public sealed class ModuleAutoDrawTests
         Assert.AreEqual(ModuleKind.PassThrough, drawing.Kind);
         Assert.IsTrue(drawing.Exits[0].Pose.IsCloseTo(new(Point.Origin, Angle.Half)));
         Assert.IsTrue(drawing.Exits[1].Pose.IsCloseTo(new(new(1000, 0), Angle.Zero)));
-        Assert.AreEqual(1000 * 500, ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Tessellate().SignedArea, Tolerance.Length);
+        Assert.AreEqual(1000 * 500, ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Tessellate().SignedArea, Tolerance.Length);
         var track = (FlexTrack)drawing.TrackElements.Single();
         Assert.AreEqual(1000, track.TrackLength, Precision);
         Assert.IsTrue(track.IsGenerated);
@@ -165,7 +165,7 @@ public sealed class ModuleAutoDrawTests
         Assert.AreEqual(ModuleKind.EndOfLine, drawing.Kind);
         Assert.IsTrue(result.Module!.IsEndOfLine);
         Assert.HasCount(1, drawing.Sides);
-        Assert.AreEqual(1200 * 500, ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Tessellate().SignedArea, Tolerance.Length);
+        Assert.AreEqual(1200 * 500, ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Tessellate().SignedArea, Tolerance.Length);
         var tracks = drawing.TrackElements.OfType<FlexTrack>().ToList();
         var stops = drawing.TrackElements.OfType<BufferStop>().ToList();
         Assert.HasCount(2, tracks);
@@ -181,7 +181,7 @@ public sealed class ModuleAutoDrawTests
         var result = Draw(Parameters(straight: 3000, exits: [West, East]) with { Width = 600, IsOperationPlace = true, NumberOfSections = 3 });
         Assert.AreEqual(AutoDrawStatus.Complete, result.Status);
         var drawing = Drawing(result);
-        var outline = ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Tessellate();
+        var outline = ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Tessellate();
         // 500 wide at the plates, 600 in the middle, widening at 45° on the left (non-operator) side.
         Assert.AreEqual(600, outline.Bounds.Height, Precision);
         Assert.AreEqual(-250, outline.Bounds.Min.Y, Precision);
@@ -204,7 +204,7 @@ public sealed class ModuleAutoDrawTests
     public void WideningToTheRight()
     {
         var drawing = Drawing(Draw(Parameters(straight: 3000, exits: [West, East]) with { Width = 600, WideningSide = WideningSide.Right }));
-        var bounds = ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Bounds;
+        var bounds = ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Bounds;
         Assert.AreEqual(-350, bounds.Min.Y, Precision);
         Assert.AreEqual(250, bounds.Max.Y, Precision);
     }
@@ -214,14 +214,14 @@ public sealed class ModuleAutoDrawTests
     {
         var result = Draw(Parameters(straight: 150, exits: [West, East]) with { Width = 600 });
         Assert.IsTrue(result.Notes.Any(n => n.Code == AutoDrawNoteCode.WideningShortened));
-        Assert.AreEqual(250 + 250 + 75, ModuleGeometry.Outline(Drawing(result), TestCatalogue.Lookup)!.Bounds.Height, Precision);
+        Assert.AreEqual(250 + 250 + 75, ModuleGeometry.Outline(Drawing(result), HandMadeCatalogue.Lookup)!.Bounds.Height, Precision);
     }
 
     [TestMethod]
     public void WidenedTerminusKeepsItsWidthToTheBackEdge()
     {
         var drawing = Drawing(Draw(Parameters(straight: 1200, exits: [new() { Label = "A", EndProfile = "FREMO-H0-B96" }]) with { IsEndOfLine = true, Width = 700 }));
-        var outline = ModuleGeometry.Outline(drawing, TestCatalogue.Lookup)!.Tessellate();
+        var outline = ModuleGeometry.Outline(drawing, HandMadeCatalogue.Lookup)!.Tessellate();
         Assert.AreEqual(700, outline.Bounds.Height, Precision);
         Assert.AreEqual(1200 * 500 + 200 * (1200 - 200) + 200 * 200 / 2.0, outline.SignedArea, Tolerance.Length);
     }
@@ -292,7 +292,7 @@ public sealed class ModuleAutoDrawTests
     {
         var result = Draw(Parameters(straight: 1000, exits: [West, East]) with { Width = 100 });
         Assert.AreEqual(AutoDrawNoteCode.WidthBelowPlateIgnored, result.Notes.Single().Code);
-        Assert.AreEqual(500, ModuleGeometry.Outline(Drawing(result), TestCatalogue.Lookup)!.Bounds.Height, Precision);
+        Assert.AreEqual(500, ModuleGeometry.Outline(Drawing(result), HandMadeCatalogue.Lookup)!.Bounds.Height, Precision);
     }
 
     [TestMethod]
@@ -313,7 +313,7 @@ public sealed class ModuleAutoDrawTests
         Assert.IsTrue(result.Notes.Any(n => n.Code == AutoDrawNoteCode.StandardMapped));
         var module = result.Module!;
         Assert.AreEqual("MMM-2R", module.Standard!.ShortName);
-        Assert.AreEqual(TestCatalogue.Instance.FindStandard("MMM-2R")!.Id, module.Standard.Id);
+        Assert.AreEqual(HandMadeCatalogue.Instance.FindStandard("MMM-2R")!.Id, module.Standard.Id);
         Assert.AreEqual("H0", module.Scale?.ShortName);
         Assert.AreEqual("MMM-Summer", module.AddOns.Single().Name);
         Assert.IsTrue(module.Drawing.Exits.All(e => e.EndProfile.Name == "MMM480"));
@@ -330,8 +330,8 @@ public sealed class ModuleAutoDrawTests
     [TestMethod]
     public void EndProfileIdTakesPrecedence()
     {
-        var drawing = Drawing(Draw(Parameters(straight: 1000, exits: [West with { EndProfileId = TestCatalogue.FremoDouble.Id }, East with { EndProfileId = TestCatalogue.FremoDouble.Id }])));
-        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == TestCatalogue.FremoDouble.Id));
+        var drawing = Drawing(Draw(Parameters(straight: 1000, exits: [West with { EndProfileId = HandMadeCatalogue.FremoDouble.Id }, East with { EndProfileId = HandMadeCatalogue.FremoDouble.Id }])));
+        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == HandMadeCatalogue.FremoDouble.Id));
         Assert.HasCount(2, drawing.TrackElements);
     }
 
@@ -460,7 +460,7 @@ public sealed class ModuleAutoDrawTests
     [TestMethod]
     public void NullArgumentsAreRejected()
     {
-        Assert.ThrowsExactly<ArgumentNullException>(() => ModuleAutoDraw.Create(null!, TestCatalogue.Instance));
+        Assert.ThrowsExactly<ArgumentNullException>(() => ModuleAutoDraw.Create(null!, HandMadeCatalogue.Instance));
         Assert.ThrowsExactly<ArgumentNullException>(() => ModuleAutoDraw.Create(Parameters(straight: 1), null!));
     }
 }

@@ -21,7 +21,7 @@ public sealed class ModuleRedrawTests
         TrackOffsets = [40],
     });
 
-    private static readonly Catalogue Catalogue = TestCatalogue.Instance.With(Asymmetric).With(OffCentre);
+    private static readonly Catalogue Catalogue = HandMadeCatalogue.Instance.With(Asymmetric).With(OffCentre);
 
     /// <summary>A 30° left curve of radius 2000 mm with <paramref name="profile"/> at both ends.</summary>
     private static ModuleFileContent Curve(EndProfile profile, bool isEndProfileSwitcher = false)
@@ -80,14 +80,14 @@ public sealed class ModuleRedrawTests
     public void OnlyAsymmetricEndProfilesCanBeFlipped()
     {
         Assert.IsTrue(ModuleRedraw.CanFlip(Asymmetric));
-        Assert.IsFalse(ModuleRedraw.CanFlip(TestCatalogue.FremoSingle));
-        Assert.IsFalse(ModuleRedraw.IsEndProfileSwitcher(Curve(TestCatalogue.FremoSingle).Module.Drawing.Exits, Catalogue.FindEndProfile));
+        Assert.IsFalse(ModuleRedraw.CanFlip(HandMadeCatalogue.FremoSingle));
+        Assert.IsFalse(ModuleRedraw.IsEndProfileSwitcher(Curve(HandMadeCatalogue.FremoSingle).Module.Drawing.Exits, Catalogue.FindEndProfile));
     }
 
     [TestMethod]
     public void FlippingTheCurveMirrorsTheModuleAndItsJoints()
     {
-        var content = WithJoint(Curve(TestCatalogue.FremoSingle), bend: 30);
+        var content = WithJoint(Curve(HandMadeCatalogue.FremoSingle), bend: 30);
         var bend = content.Module.Drawing.InternalJoints.Single().Bends!.Single();
 
         var flipped = ModuleRedraw.WithCurveFlipped(content, Catalogue)!;
@@ -105,7 +105,7 @@ public sealed class ModuleRedrawTests
     [TestMethod]
     public void StraightModulesHaveNoCurveToFlip()
     {
-        AutoDrawExit a = new() { Label = "A", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingle.Designation };
+        AutoDrawExit a = new() { Label = "A", Direction = ExitSide.Left, EndProfile = HandMadeCatalogue.FremoSingle.Designation };
         var straight = ModuleAutoDraw.Create(new() { Standard = "FREMO/H0-RE", Straight = 1000, Exits = [a, a with { Label = "B", Direction = ExitSide.Right }] }, Catalogue).Module!;
         var content = ModuleFileContent.Create(straight, Catalogue.FindEndProfile);
 
@@ -120,24 +120,24 @@ public sealed class ModuleRedrawTests
         content = ModuleRedraw.WithEndFlipped(content, "B")!;
         content = content with { Module = content.Module.With(c => { c.Name = "Ny kurva"; c.Number = 12; }) };
 
-        var changed = ModuleRedraw.WithEndProfile(content, "A", TestCatalogue.Mmm480, Catalogue)!;
+        var changed = ModuleRedraw.WithEndProfile(content, "A", HandMadeCatalogue.Mmm480, Catalogue)!;
 
         var drawing = changed.Module.Drawing;
-        Assert.AreEqual(TestCatalogue.Mmm480.Id, drawing.Exit("A")!.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.Exit("A")!.EndProfile.Id);
         Assert.AreEqual(content.Module.Drawing.Exit("B")!.Orientation, drawing.Exit("B")!.Orientation, "The other end keeps its orientation.");
         Assert.AreEqual(("Ny kurva", 12), (changed.Module.Name, changed.Module.Number));
         Assert.HasCount(1, drawing.InternalJoints);
-        Assert.IsNotNull(changed.FindEndProfile(TestCatalogue.Mmm480.Id), "The new end profile is embedded.");
-        Assert.AreEqual(TestCatalogue.Mmm480.Id, drawing.AutoDraw!.Parameters.Exits.Single(e => e.Label == "A").EndProfileId);
+        Assert.IsNotNull(changed.FindEndProfile(HandMadeCatalogue.Mmm480.Id), "The new end profile is embedded.");
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.AutoDraw!.Parameters.Exits.Single(e => e.Label == "A").EndProfileId);
     }
 
     [TestMethod]
     public void BendsChangeOnlyWithTracksOffTheCentre()
     {
         Assert.IsFalse(ModuleRedraw.BendsWillChange(WithJoint(Curve(OffCentre))), "No bends.");
-        Assert.IsFalse(ModuleRedraw.BendsWillChange(WithJoint(Curve(TestCatalogue.FremoSingle), bend: 30)), "Centred track.");
-        Assert.IsFalse(ModuleRedraw.BendsWillChange(WithJoint(Curve(TestCatalogue.FremoDouble), bend: 30)), "Centred double track.");
+        Assert.IsFalse(ModuleRedraw.BendsWillChange(WithJoint(Curve(HandMadeCatalogue.FremoSingle), bend: 30)), "Centred track.");
+        Assert.IsFalse(ModuleRedraw.BendsWillChange(WithJoint(Curve(HandMadeCatalogue.FremoDouble), bend: 30)), "Centred double track.");
         Assert.IsTrue(ModuleRedraw.BendsWillChange(WithJoint(Curve(OffCentre), bend: 30)));
-        Assert.IsTrue(ModuleRedraw.BendsWillChange(WithJoint(Curve(TestCatalogue.FremoSingle), bend: 30), OffCentre), "The new end profile counts too.");
+        Assert.IsTrue(ModuleRedraw.BendsWillChange(WithJoint(Curve(HandMadeCatalogue.FremoSingle), bend: 30), OffCentre), "The new end profile counts too.");
     }
 }

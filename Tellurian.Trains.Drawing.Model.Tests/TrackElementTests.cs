@@ -142,7 +142,7 @@ public sealed class TrackElementTests
         var module = TestModules.WithEverything();
         Assert.IsTrue(module.Drawing.TrackElements.Any(e => e.Id == 0), "The test needs elements without ids.");
 
-        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, TestCatalogue.Lookup));
+        var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, HandMadeCatalogue.Lookup));
         var ids = DrawingFileSerializer.DeserializeModule(json).Module.Drawing.TrackElements.Select(e => e.Id).ToList();
 
         Assert.IsTrue(ids.All(id => id > 0));

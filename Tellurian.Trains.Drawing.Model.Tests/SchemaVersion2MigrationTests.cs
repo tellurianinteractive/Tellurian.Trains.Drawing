@@ -332,7 +332,7 @@ public sealed class SchemaVersion2MigrationTests
             ? TestModules.Straight().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.OperationLocation = new Tellurian.Trains.Models.Layouts.Station { Name = "Tellby", Signature = "Tby" }; }).WithGeneratedTrackList()
             : TestModules.WithEverything();
         if (isAutoDrawn) module = module.With(c => c.Drawing = module.Drawing.With(edited => edited.AutoDraw = module.Drawing.AutoDraw! with { Parameters = module.Drawing.AutoDraw.Parameters with { Number = 12, Prefix = "AOw", ModuleOwners = "A. Owner, Club" } }));
-        var content = ModuleFileContent.Create(module, TestCatalogue.Lookup);
+        var content = ModuleFileContent.Create(module, HandMadeCatalogue.Lookup);
         var development = DevelopmentVersion2(content);
         Assert.IsTrue(ModuleOf(development)["drawing"]!["stationTracks"]!.AsArray().Count > 0, "The test needs a module with tracks.");
 
@@ -351,7 +351,7 @@ public sealed class SchemaVersion2MigrationTests
         var station = new TestStation();
         // Ids that aren't 1 and 2 in the order of the list: the development file loses them, being GUIDs there.
         var module = station.Module.With(c => c.Tracks = [.. station.Module.Tracks.Reverse().Select(t => t.With(e => { e.IsLengthEntered = true; e.IsStubEntered = t.Id == TestStation.Track2; }))]);
-        var development = DevelopmentVersion2(ModuleFileContent.Create(module, TestCatalogue.Lookup));
+        var development = DevelopmentVersion2(ModuleFileContent.Create(module, HandMadeCatalogue.Lookup));
         var elements = ModuleOf(development)["drawing"]!["tracks"]!.AsArray();
         elements[0]!["stationTrackId"] = Guid.NewGuid().ToString();
 
@@ -368,14 +368,14 @@ public sealed class SchemaVersion2MigrationTests
     [TestMethod]
     public void AFileInTheShapeOfTodayIsReadAndWrittenBackUnchanged()
     {
-        var plan = TestLocalityDrawings.Plan(TestCatalogue.Instance);
+        var plan = TestLocalityDrawings.Plan(HandMadeCatalogue.Instance);
         var files = new (DrawingFileKind Kind, string Json, Func<string, string> ReadAndWrite)[]
         {
-            (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.WithEverything(), TestCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
-            (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.Junction().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.ConfigurationLabel = "Short"; }), TestCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
+            (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.WithEverything(), HandMadeCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
+            (DrawingFileKind.Module, DrawingFileSerializer.Serialize(ModuleFileContent.Create(TestModules.Junction().With(c => { c.Number = 12; c.Prefix = "AOw"; c.ModuleOwners = "A. Owner, Club"; c.ConfigurationLabel = "Short"; }), HandMadeCatalogue.Lookup)), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeModule(json))),
             (DrawingFileKind.Layout, DrawingFileSerializer.Serialize(plan), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeLayoutDrawing(json))),
             (DrawingFileKind.Locality, DrawingFileSerializer.Serialize(plan.Locality), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeLocalityDrawing(json))),
-            (DrawingFileKind.Catalogue, DrawingFileSerializer.Serialize(TestCatalogue.Instance), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeCatalogue(json))),
+            (DrawingFileKind.Catalogue, DrawingFileSerializer.Serialize(HandMadeCatalogue.Instance), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeCatalogue(json))),
             (DrawingFileKind.EndProfile, DrawingFileSerializer.Serialize(TestProfiles.Asymmetric()), json => DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeEndProfile(json))),
         };
         foreach (var (kind, json, readAndWrite) in files)
@@ -405,7 +405,7 @@ public sealed class SchemaVersion2MigrationTests
     [TestMethod]
     public void EnumValuesInCamelCaseAreStillRead()
     {
-        var content = ModuleFileContent.Create(TestModules.WithEverything(), TestCatalogue.Lookup);
+        var content = ModuleFileContent.Create(TestModules.WithEverything(), HandMadeCatalogue.Lookup);
         var json = DrawingFileSerializer.Serialize(content);
         var camelCase = json;
         foreach (var (written, earlier) in new[]
@@ -497,7 +497,7 @@ public sealed class SchemaVersion2MigrationTests
     [TestMethod]
     public void CatalogueRegistryIdsMoveToTheExternalReferences()
     {
-        var file = JsonNode.Parse(DrawingFileSerializer.Serialize(TestCatalogue.Instance))!.AsObject();
+        var file = JsonNode.Parse(DrawingFileSerializer.Serialize(HandMadeCatalogue.Instance))!.AsObject();
         file["schemaVersion"] = 1;
         file["content"]!["standards"]![0]!["registryId"] = 3;
         file["content"]!["endProfiles"]![0]!["registryId"] = 12;
@@ -527,9 +527,9 @@ public sealed class SchemaVersion2MigrationTests
     }
 
     [TestMethod]
-    public void TheSampleCatalogueIsAVersion2File()
+    public void TheTestCatalogueIsAVersion2File()
     {
-        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(SampleCatalogue.Json));
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(TestCatalogue.Json));
         Assert.AreEqual(DrawingFileFormat.CurrentSchemaVersion(DrawingFileKind.Catalogue), DrawingFileSerializer.ReadHeader(stream).SchemaVersion);
     }
 }

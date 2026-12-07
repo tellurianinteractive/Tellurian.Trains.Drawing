@@ -19,11 +19,11 @@ public sealed class ModuleDrawFilesTests
     [TestMethod]
     public void EveryKindIsWrittenWithModuleDrawsVersion()
     {
-        var catalogue = TestCatalogue.Instance;
+        var catalogue = HandMadeCatalogue.Instance;
         var files = new[]
         {
             ModuleDrawFiles.Serialize(TestProfiles.FremoSingle()),
-            ModuleDrawFiles.Serialize(ModuleFileContent.Create(TestModules.Station(), TestCatalogue.Lookup)),
+            ModuleDrawFiles.Serialize(ModuleFileContent.Create(TestModules.Station(), HandMadeCatalogue.Lookup)),
             ModuleDrawFiles.Serialize(catalogue),
             ModuleDrawFiles.Serialize(TestLocalityDrawings.Club()),
             ModuleDrawFiles.Serialize(TestLocalityDrawings.Plan(catalogue)),

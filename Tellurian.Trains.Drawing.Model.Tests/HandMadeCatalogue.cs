@@ -1,7 +1,10 @@
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
-/// <summary>A small catalogue for auto-draw tests, with hand-made end profiles (see <see cref="TestProfiles"/>).</summary>
-internal static class TestCatalogue
+/// <summary>
+/// A small catalogue for auto-draw tests, with hand-made end profiles (see <see cref="TestProfiles"/>), an add-on and
+/// a profile the Module Registry has not: unlike <see cref="TestData.TestCatalogue"/>, the catalogue downloaded from it.
+/// </summary>
+internal static class HandMadeCatalogue
 {
     public static readonly Guid FremoId = Guid.Parse("10000000-0000-0000-0000-000000000001");
     public static readonly Guid MmmId = Guid.Parse("10000000-0000-0000-0000-000000000002");

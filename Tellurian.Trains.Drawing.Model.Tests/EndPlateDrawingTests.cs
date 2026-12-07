@@ -12,7 +12,7 @@ public sealed class EndPlateDrawingTests
     private const double PlateWidth = 600;
     private const double Length = 1000;
 
-    private static Catalogue Catalogue => TestCatalogue.Instance;
+    private static Catalogue Catalogue => HandMadeCatalogue.Instance;
 
     /// <summary>A 1000 mm straight module with 600 mm end plates and no end profiles.</summary>
     private static ModuleFileContent PlatesOnly()
@@ -21,7 +21,7 @@ public sealed class EndPlateDrawingTests
         {
             Kind = ModuleTemplateKind.Straight,
             Name = "Plates",
-            Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
+            Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
             Straight = Length,
             Width = PlateWidth,
         }.Create(Catalogue);
@@ -65,12 +65,12 @@ public sealed class EndPlateDrawingTests
     [TestMethod]
     public void EndProfileGivenToAPlateKeepsThePlate()
     {
-        var content = WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle);
+        var content = WithProfile(PlatesOnly(), 1, HandMadeCatalogue.FremoSingle);
         var drawing = content.Module.Drawing;
 
         var exit = drawing.Exits.Single();
         Assert.AreEqual(1, exit.PlateId);
-        Assert.AreEqual(TestCatalogue.FremoSingle.Id, exit.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, exit.EndProfile.Id);
         Assert.AreEqual(PlateWidth, drawing.EndPlate(1)!.Width, Precision);
         Assert.HasCount(1, drawing.TrackElements);
         Assert.AreEqual(Length, drawing.TrackElements[0].Routes().Single().Length, Precision);
@@ -79,19 +79,19 @@ public sealed class EndPlateDrawingTests
     [TestMethod]
     public void BothPlatesCanGetEndProfiles()
     {
-        var content = WithProfile(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 2, TestCatalogue.Mmm480);
+        var content = WithProfile(WithProfile(PlatesOnly(), 1, HandMadeCatalogue.FremoSingle), 2, HandMadeCatalogue.Mmm480);
         var drawing = content.Module.Drawing;
 
         Assert.HasCount(2, drawing.Exits);
         Assert.AreEqual(ModuleKind.PassThrough, drawing.Kind);
-        Assert.AreEqual(TestCatalogue.Mmm480.Id, drawing.ExitsOn(2).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.ExitsOn(2).Single().EndProfile.Id);
         Assert.IsTrue(drawing.EndPlates.All(p => Math.Abs(p.Width - PlateWidth) < Precision));
     }
 
     [TestMethod]
     public void EndProfileCanBeTakenAway()
     {
-        var content = WithProfile(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 1, null);
+        var content = WithProfile(WithProfile(PlatesOnly(), 1, HandMadeCatalogue.FremoSingle), 1, null);
         Assert.IsEmpty(content.Module.Drawing.Exits);
         Assert.HasCount(2, content.Module.Drawing.EndPlates);
     }
@@ -100,7 +100,7 @@ public sealed class EndPlateDrawingTests
     [TestMethod]
     public void EndProfileIsPlacedAlongItsPlateToTheMillimetre()
     {
-        var content = WithProfile(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 2, TestCatalogue.FremoSingle);
+        var content = WithProfile(WithProfile(PlatesOnly(), 1, HandMadeCatalogue.FremoSingle), 2, HandMadeCatalogue.FremoSingle);
         var moved = Offset(content, 1, 100);
         var drawing = moved.Module.Drawing;
 
@@ -117,16 +117,16 @@ public sealed class EndPlateDrawingTests
     [TestMethod]
     public void PartOfTheProfileBeyondThePlateIsNotThere()
     {
-        var content = Offset(WithProfile(PlatesOnly(), 1, TestCatalogue.FremoSingle), 1, 100);
+        var content = Offset(WithProfile(PlatesOnly(), 1, HandMadeCatalogue.FremoSingle), 1, 100);
         var drawing = content.Module.Drawing;
         var exit = drawing.Exits.Single();
 
         var span = ModuleGeometry.PlateSpan(drawing, exit)!.Value;
         Assert.AreEqual(-400, span.From, Precision);
         Assert.AreEqual(200, span.To, Precision);
-        var shown = TestCatalogue.FremoSingle.ClippedTo(span);
+        var shown = HandMadeCatalogue.FremoSingle.ClippedTo(span);
         Assert.AreEqual(200, shown.Outline!.ToPath().Bounds.Max.X, Precision);
-        Assert.IsEmpty(ModuleGeometry.TracksBeyondPlate(drawing, exit, TestCatalogue.FremoSingle));
+        Assert.IsEmpty(ModuleGeometry.TracksBeyondPlate(drawing, exit, HandMadeCatalogue.FremoSingle));
     }
 
     [TestMethod]
@@ -136,8 +136,8 @@ public sealed class EndPlateDrawingTests
         {
             Kind = ModuleTemplateKind.Straight,
             Name = "Profiles",
-            Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
-            EndProfile = TestCatalogue.FremoSingle,
+            Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
+            EndProfile = HandMadeCatalogue.FremoSingle,
             Straight = Length,
         }.Create(Catalogue).Module!;
         var drawing = module.Drawing;
@@ -156,17 +156,17 @@ public sealed class EndPlateDrawingTests
         {
             Kind = ModuleTemplateKind.Straight,
             Name = "Profiles",
-            Standard = Catalogue.FindStandard(TestCatalogue.FremoId)!,
-            EndProfile = TestCatalogue.FremoSingle,
+            Standard = Catalogue.FindStandard(HandMadeCatalogue.FremoId)!,
+            EndProfile = HandMadeCatalogue.FremoSingle,
             Straight = Length,
         }.Create(Catalogue).Module!;
-        var content = WithProfile(ModuleFileContent.Create(module, Catalogue.FindEndProfile), 1, TestCatalogue.Mmm480);
+        var content = WithProfile(ModuleFileContent.Create(module, Catalogue.FindEndProfile), 1, HandMadeCatalogue.Mmm480);
 
         Assert.AreEqual(500, content.Module.Drawing.EndPlate(1)!.Width, Precision);
-        Assert.AreEqual(TestCatalogue.Mmm480.Id, content.Module.Drawing.ExitsOn(1).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, content.Module.Drawing.ExitsOn(1).Single().EndProfile.Id);
     }
 
     [TestMethod]
     public void UnknownPlateIsNotRedrawn() =>
-        Assert.IsNull(ModuleRedraw.WithPlateEndProfile(PlatesOnly(), 3, TestCatalogue.FremoSingle, Catalogue));
+        Assert.IsNull(ModuleRedraw.WithPlateEndProfile(PlatesOnly(), 3, HandMadeCatalogue.FremoSingle, Catalogue));
 }

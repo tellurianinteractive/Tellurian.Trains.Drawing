@@ -2,239 +2,341 @@
   "format": "tellurian-drawing",
   "kind": "EndProfile",
   "schemaVersion": 2,
-  "appVersion": "0.14.0",
+  "appVersion": "0.16.0",
   "content": {
-    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-    "designation": "FREMO-H0-B96",
+    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+    "designation": "B96L",
     "shortName": "B96",
     "scale": "H0",
     "standards": [
       {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+        "id": "68532471-8a48-5f33-a674-03775cb74904",
         "name": "FREMO/H0-RE"
       }
     ],
     "outline": {
       "start": {
         "x": -250,
-        "y": -195
+        "y": -108
       },
       "steps": [
         {
           "type": "line",
           "end": {
-            "x": 250,
-            "y": -195
+            "x": 250.00000000000009,
+            "y": -108
           }
         },
         {
           "type": "line",
           "end": {
-            "x": 250.00000000000023,
-            "y": 46.55332147444176
+            "x": 250.00000000000009,
+            "y": 42.99999999999994
           }
         },
         {
           "type": "arc",
           "center": {
-            "x": 327,
-            "y": -495
+            "x": 299.81342904290545,
+            "y": -411.80613703751555
           },
-          "sweep": 18.9734982539195
+          "sweep": 22.70473174447875
         },
         {
           "type": "arc",
           "center": {
-            "x": 73.55769887408297,
-            "y": 1
+            "x": 73,
+            "y": -3
           },
-          "sweep": -27.065777620219407
+          "sweep": -32.09431228447545
         },
         {
           "type": "line",
           "end": {
             "x": 60,
-            "y": -9
+            "y": -13
           }
         },
         {
           "type": "line",
           "end": {
             "x": 55,
-            "y": -14
+            "y": -18
           }
         },
         {
           "type": "line",
           "end": {
             "x": 45,
-            "y": -14
+            "y": -18
           }
         },
         {
           "type": "line",
           "end": {
             "x": 35,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": 24,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": 20,
-            "y": 0
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": -20,
-            "y": 0
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": -24,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": -35,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
-            "x": -61,
-            "y": -30
-          }
-        },
-        {
-          "type": "line",
-          "end": {
-            "x": -250,
-            "y": -58
+            "x": -60,
+            "y": -34
           }
         },
         {
           "type": "line",
           "end": {
             "x": -250,
-            "y": -195
+            "y": -62
+          }
+        },
+        {
+          "type": "line",
+          "end": {
+            "x": -250,
+            "y": -108
           }
         }
       ],
       "isClosed": true
     },
+    "plate": {
+      "start": {
+        "x": -250,
+        "y": -62
+      },
+      "segments": [
+        {
+          "kind": "Line",
+          "end": {
+            "x": -60,
+            "y": -34
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": -35,
+            "y": -8
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": -24,
+            "y": -8
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": -20,
+            "y": -4
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 20,
+            "y": -4
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 24,
+            "y": -8
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 35,
+            "y": -8
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 45,
+            "y": -18
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 55,
+            "y": -18
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 60,
+            "y": -13
+          }
+        },
+        {
+          "kind": "Line",
+          "end": {
+            "x": 73,
+            "y": -13
+          }
+        },
+        {
+          "kind": "Fillet",
+          "radius": 10,
+          "side": "Above"
+        },
+        {
+          "kind": "Arc",
+          "end": {
+            "x": 250.0000000000001,
+            "y": 43
+          },
+          "center": {
+            "x": 327,
+            "y": -408
+          }
+        }
+      ],
+      "bottom": -108
+    },
     "groundLine": {
       "start": {
         "x": -250,
-        "y": -58
+        "y": -62
       },
       "steps": [
         {
           "type": "line",
           "end": {
-            "x": -61,
-            "y": -30
+            "x": -60,
+            "y": -34
           }
         },
         {
           "type": "line",
           "end": {
             "x": -35,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": -24,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": -20,
-            "y": 0
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": 20,
-            "y": 0
+            "y": -4
           }
         },
         {
           "type": "line",
           "end": {
             "x": 24,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": 35,
-            "y": -4
+            "y": -8
           }
         },
         {
           "type": "line",
           "end": {
             "x": 45,
-            "y": -14
+            "y": -18
           }
         },
         {
           "type": "line",
           "end": {
             "x": 55,
-            "y": -14
+            "y": -18
           }
         },
         {
           "type": "line",
           "end": {
             "x": 60,
-            "y": -9
+            "y": -13
           }
         },
         {
           "type": "line",
           "end": {
-            "x": 73.55769887408297,
-            "y": -9
+            "x": 73,
+            "y": -13
           }
         },
         {
           "type": "arc",
           "center": {
-            "x": 73.55769887408297,
-            "y": 1
+            "x": 73,
+            "y": -3
           },
-          "sweep": 27.065777620219407
+          "sweep": 32.09431228447545
         },
         {
           "type": "arc",
           "center": {
-            "x": 327,
-            "y": -495
+            "x": 299.81342904290545,
+            "y": -411.80613703751555
           },
-          "sweep": -18.9734982539195
+          "sweep": -22.70473174447875
         }
       ],
       "isClosed": false
@@ -252,46 +354,37 @@
       {
         "center": {
           "x": -180,
-          "y": -145
+          "y": -83
         },
         "diameter": 12
       },
       {
         "center": {
           "x": 180,
-          "y": -145
-        },
-        "diameter": 12
-      },
-      {
-        "center": {
-          "x": -180,
-          "y": -79
-        },
-        "diameter": 12
-      },
-      {
-        "center": {
-          "x": 180,
-          "y": -79
+          "y": -83
         },
         "diameter": 12
       },
       {
         "center": {
           "x": 0,
-          "y": -65
+          "y": -69
         },
         "diameter": 12
       }
     ],
     "screwHolePattern": "FREMO-H0",
-    "source": {
-      "title": "FREMO H0-B96 dimensioned drawing, high and low profile (track at 195 / 104 mm above the plate bottom).",
-      "url": "https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/blob/master/end-profiles/FREMO%20H0%20B96.png",
-      "revision": "drawing-2026-11-14"
+    "externalReferences": {
+      "moduleRegistry": {
+        "endProfileId": 7
+      }
     },
     "revision": 0,
-    "revisionLog": []
+    "revisionLog": [
+      {
+        "name": "Stefan",
+        "date": "2026-11-21"
+      }
+    ]
   }
 }

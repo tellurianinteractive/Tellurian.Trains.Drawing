@@ -2,12 +2,12 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 3,
-  "appVersion": "0.14.0",
+  "appVersion": "0.16.0",
   "content": {
-    "id": "91bf1fa2-4963-4748-b00a-90aa63dc1091",
+    "id": "1f6cd475-a87d-40eb-9ab3-7b3f61f627cc",
     "name": "Club meeting",
     "hall": {
-      "id": "ff9727a1-01ff-4e9c-9189-21746d003b5d",
+      "id": "53dda8ec-01ca-42c3-84f4-8b9822331853",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -243,32 +243,31 @@
       "operationLocations": [],
       "trackStretches": [],
       "stretchLines": [],
-      "sourceId": "91bf1fa2-4963-4748-b00a-90aa63dc1091",
+      "sourceId": "1f6cd475-a87d-40eb-9ab3-7b3f61f627cc",
       "preferredStandard": {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+        "id": "68532471-8a48-5f33-a674-03775cb74904",
         "shortName": "FREMO/H0-RE",
         "scale": {
-          "shortName": "H0"
+          "shortName": "H0",
+          "denominator": 87
         },
-        "railSystem": "TwoRail",
-        "railTopHeight": 1300,
-        "minimumClearance": 0,
-        "operatorSpaceDepth": 800,
-        "trackColor": "#1f5fbf",
-        "defaultSingleTrackEndProfileId": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-        "defaultDoubleTrackEndProfileId": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-        "source": {
-          "title": "FREMO module standard H0-RE"
+        "trackSystem": "CODE 75-100",
+        "couplings": "FL6511, FL6515, OBK, Weinert hook",
+        "wheelset": "NEM310, RP25",
+        "externalReferences": {
+          "moduleRegistry": {
+            "standardId": 2
+          }
         }
       },
       "modules": [
         {
           "id": 1,
           "module": {
-            "id": "e98a9cc9-4897-4f77-a5e0-51e88faa7f87",
+            "id": "5e98a892-c266-4b37-8c43-002103f90174",
             "name": "Straight",
             "standard": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
                 "shortName": "H0"
@@ -283,8 +282,8 @@
                   "label": "W",
                   "direction": "Left",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "railSystems": [
                     "TwoRail"
@@ -300,8 +299,8 @@
                   "label": "E",
                   "direction": "Right",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "orientation": "Mirrored",
                   "railSystems": [
@@ -323,7 +322,7 @@
                     "y": 0,
                     "heading": 180
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 },
                 {
                   "id": 2,
@@ -332,7 +331,7 @@
                     "y": 0,
                     "heading": 0
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 }
               ],
               "mainPath": {
@@ -365,14 +364,14 @@
                   "path": {
                     "start": {
                       "x": 0,
-                      "y": -250.0000000000001
+                      "y": -250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": -250.0000000000001
+                          "y": -250.00000000000006
                         }
                       }
                     ]
@@ -392,14 +391,14 @@
                   "path": {
                     "start": {
                       "x": 1200,
-                      "y": 250.0000000000001
+                      "y": 250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": 250.0000000000001
+                          "y": 250.00000000000006
                         }
                       }
                     ]
@@ -412,35 +411,35 @@
                   "outline": {
                     "start": {
                       "x": 0,
-                      "y": -250.0000000000001
+                      "y": -250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": -250.0000000000001
+                          "y": -250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": 250.0000000000001
+                          "y": 250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": 250.0000000000001
+                          "y": 250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": -250.0000000000001
+                          "y": -250.00000000000006
                         }
                       }
                     ],
@@ -489,12 +488,12 @@
                     {
                       "label": "W",
                       "direction": "Left",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     },
                     {
                       "label": "E",
                       "direction": "Right",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     }
                   ],
                   "taperAngle": 45
@@ -506,10 +505,10 @@
         {
           "id": 2,
           "module": {
-            "id": "5979d112-b64b-4243-b0b4-461b1a2fe1af",
+            "id": "acb162df-c315-454d-a31b-1c47b8788d83",
             "name": "Curve",
             "standard": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
                 "shortName": "H0"
@@ -524,8 +523,8 @@
                   "label": "W",
                   "direction": "Left",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "railSystems": [
                     "TwoRail"
@@ -541,8 +540,8 @@
                   "label": "E",
                   "direction": "Right",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "orientation": "Mirrored",
                   "railSystems": [
@@ -564,7 +563,7 @@
                     "y": 0,
                     "heading": 180
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 },
                 {
                   "id": 2,
@@ -573,7 +572,7 @@
                     "y": 267.9491924311228,
                     "heading": 30
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 }
               ],
               "mainPath": {
@@ -738,12 +737,12 @@
                     {
                       "label": "W",
                       "direction": "Left",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     },
                     {
                       "label": "E",
                       "direction": "Right",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     }
                   ],
                   "taperAngle": 45
@@ -755,10 +754,10 @@
         {
           "id": 3,
           "module": {
-            "id": "574598d4-d803-4f9a-b443-a62231b3a0e2",
+            "id": "9ef09b0d-c8cc-466a-8926-357a2c0cc941",
             "name": "Junction",
             "standard": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
                 "shortName": "H0"
@@ -773,8 +772,8 @@
                   "label": "W",
                   "direction": "Left",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "railSystems": [
                     "TwoRail"
@@ -790,8 +789,8 @@
                   "label": "E",
                   "direction": "Right",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "orientation": "Mirrored",
                   "railSystems": [
@@ -808,8 +807,8 @@
                   "label": "E2",
                   "direction": "Right",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-                    "name": "FREMO-H0-B96"
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
                   },
                   "orientation": "Mirrored",
                   "railSystems": [
@@ -818,7 +817,7 @@
                   "plateId": 3,
                   "pose": {
                     "x": 1500,
-                    "y": 600.0000000000002,
+                    "y": 600.0000000000001,
                     "heading": 0
                   },
                   "isPositionProvisional": true
@@ -832,7 +831,7 @@
                     "y": 0,
                     "heading": 180
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 },
                 {
                   "id": 2,
@@ -841,16 +840,16 @@
                     "y": 0,
                     "heading": 0
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 },
                 {
                   "id": 3,
                   "pose": {
                     "x": 1500,
-                    "y": 600.0000000000002,
+                    "y": 600.0000000000001,
                     "heading": 0
                   },
-                  "width": 500.0000000000002
+                  "width": 500.0000000000001
                 }
               ],
               "mainPath": {
@@ -882,15 +881,15 @@
                   "toPlate": 2,
                   "path": {
                     "start": {
-                      "x": -3.0616169978683844E-14,
-                      "y": -250.0000000000001
+                      "x": -3.061616997868384E-14,
+                      "y": -250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": -250.0000000000001
+                          "y": -250.00000000000006
                         }
                       }
                     ]
@@ -910,14 +909,14 @@
                   "path": {
                     "start": {
                       "x": 1500,
-                      "y": 250.0000000000001
+                      "y": 250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": 350.0000000000001
+                          "y": 350.00000000000006
                         }
                       }
                     ]
@@ -937,14 +936,14 @@
                   "path": {
                     "start": {
                       "x": 1500,
-                      "y": 850.0000000000003
+                      "y": 850.0000000000002
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
-                          "x": 3.0616169978683844E-14,
-                          "y": 250.0000000000001
+                          "x": 3.061616997868384E-14,
+                          "y": 250.00000000000006
                         }
                       }
                     ]
@@ -956,50 +955,50 @@
                   "label": "1",
                   "outline": {
                     "start": {
-                      "x": 3.0616169978683844E-14,
-                      "y": 250.0000000000001
+                      "x": 3.061616997868384E-14,
+                      "y": 250.00000000000006
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
-                          "x": -3.0616169978683844E-14,
-                          "y": -250.0000000000001
+                          "x": -3.061616997868384E-14,
+                          "y": -250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": -250.0000000000001
+                          "y": -250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": 250.0000000000001
+                          "y": 250.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": 350.0000000000001
+                          "y": 350.00000000000006
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1500,
-                          "y": 850.0000000000003
+                          "y": 850.0000000000002
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 3.0616169978683844E-14,
-                          "y": 250.0000000000001
+                          "x": 3.061616997868384E-14,
+                          "y": 250.00000000000006
                         }
                       }
                     ],
@@ -1048,17 +1047,17 @@
                     {
                       "label": "W",
                       "direction": "Left",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     },
                     {
                       "label": "E",
                       "direction": "Right",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     },
                     {
                       "label": "E2",
                       "direction": "Right",
-                      "endProfile": "FREMO-H0-B96"
+                      "endProfile": "B96L"
                     }
                   ],
                   "taperAngle": 45
@@ -1070,10 +1069,10 @@
         {
           "id": 4,
           "module": {
-            "id": "071e8f70-03ba-4707-8572-bdc15caba0c6",
+            "id": "d42a2b50-6a08-4e1b-a1eb-e8b194cb3b82",
             "name": "Terminus",
             "standard": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
                 "shortName": "H0"
@@ -1089,8 +1088,8 @@
                   "label": "W",
                   "direction": "Left",
                   "endProfile": {
-                    "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-                    "name": "FREMO-H0-2E96"
+                    "id": "ca0ae2e1-a563-5fa1-b381-05c7fbf62e98",
+                    "name": "2E99S"
                   },
                   "railSystems": [
                     "TwoRail"
@@ -1111,7 +1110,7 @@
                     "y": 0,
                     "heading": 180
                   },
-                  "width": 500
+                  "width": 296
                 }
               ],
               "mainPath": {
@@ -1144,28 +1143,28 @@
                   "path": {
                     "start": {
                       "x": 0,
-                      "y": -250
+                      "y": -148
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": -250
+                          "y": -148
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": 250
+                          "y": 148
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": 250
+                          "y": 148
                         }
                       }
                     ]
@@ -1178,35 +1177,35 @@
                   "outline": {
                     "start": {
                       "x": 0,
-                      "y": -250
+                      "y": -148
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": -250
+                          "y": -148
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 1200,
-                          "y": 250
+                          "y": 148
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": 250
+                          "y": 148
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": -250
+                          "y": -148
                         }
                       }
                     ],
@@ -1221,14 +1220,14 @@
                   "path": {
                     "start": {
                       "x": 0,
-                      "y": -25
+                      "y": -23
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1150,
-                          "y": -25
+                          "y": -23
                         }
                       }
                     ]
@@ -1240,7 +1239,7 @@
                   "type": "bufferStop",
                   "pose": {
                     "x": 1150,
-                    "y": -25,
+                    "y": -23,
                     "heading": 180
                   },
                   "id": 2,
@@ -1251,14 +1250,14 @@
                   "path": {
                     "start": {
                       "x": 0,
-                      "y": 25
+                      "y": 23
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 1150,
-                          "y": 25
+                          "y": 23
                         }
                       }
                     ]
@@ -1270,7 +1269,7 @@
                   "type": "bufferStop",
                   "pose": {
                     "x": 1150,
-                    "y": 25,
+                    "y": 23,
                     "heading": 180
                   },
                   "id": 4,
@@ -1296,7 +1295,7 @@
                     {
                       "label": "W",
                       "direction": "Left",
-                      "endProfile": "FREMO-H0-2E96"
+                      "endProfile": "2E99S"
                     }
                   ],
                   "isEndOfLine": true,
@@ -1360,134 +1359,134 @@
       ],
       "endProfiles": [
         {
-          "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-          "designation": "FREMO-H0-B96",
+          "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+          "designation": "B96L",
           "shortName": "B96",
           "scale": "H0",
           "standards": [
             {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "name": "FREMO/H0-RE"
             }
           ],
           "outline": {
             "start": {
               "x": -250,
-              "y": -195
+              "y": -108
             },
             "steps": [
               {
                 "type": "line",
                 "end": {
-                  "x": 250,
-                  "y": -195
+                  "x": 250.00000000000009,
+                  "y": -108
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": 250.00000000000023,
-                  "y": 46.55332147444176
+                  "x": 250.00000000000009,
+                  "y": 42.99999999999994
                 }
               },
               {
                 "type": "arc",
                 "center": {
-                  "x": 327,
-                  "y": -495
+                  "x": 299.81342904290545,
+                  "y": -411.80613703751555
                 },
-                "sweep": 18.9734982539195
+                "sweep": 22.70473174447875
               },
               {
                 "type": "arc",
                 "center": {
-                  "x": 73.55769887408297,
-                  "y": 1
+                  "x": 73,
+                  "y": -3
                 },
-                "sweep": -27.065777620219407
+                "sweep": -32.09431228447545
               },
               {
                 "type": "line",
                 "end": {
                   "x": 60,
-                  "y": -9
+                  "y": -13
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 55,
-                  "y": -14
+                  "y": -18
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 45,
-                  "y": -14
+                  "y": -18
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 35,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 24,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 20,
-                  "y": 0
+                  "y": -4
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -20,
-                  "y": 0
+                  "y": -4
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -24,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -35,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": -61,
-                  "y": -30
-                }
-              },
-              {
-                "type": "line",
-                "end": {
-                  "x": -250,
-                  "y": -58
+                  "x": -60,
+                  "y": -34
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -250,
-                  "y": -195
+                  "y": -62
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -250,
+                  "y": -108
                 }
               }
             ],
@@ -1496,101 +1495,101 @@
           "groundLine": {
             "start": {
               "x": -250,
-              "y": -58
+              "y": -62
             },
             "steps": [
               {
                 "type": "line",
                 "end": {
-                  "x": -61,
-                  "y": -30
+                  "x": -60,
+                  "y": -34
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -35,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -24,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": -20,
-                  "y": 0
+                  "y": -4
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 20,
-                  "y": 0
+                  "y": -4
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 24,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 35,
-                  "y": -4
+                  "y": -8
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 45,
-                  "y": -14
+                  "y": -18
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 55,
-                  "y": -14
+                  "y": -18
                 }
               },
               {
                 "type": "line",
                 "end": {
                   "x": 60,
-                  "y": -9
+                  "y": -13
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": 73.55769887408297,
-                  "y": -9
+                  "x": 73,
+                  "y": -13
                 }
               },
               {
                 "type": "arc",
                 "center": {
-                  "x": 73.55769887408297,
-                  "y": 1
+                  "x": 73,
+                  "y": -3
                 },
-                "sweep": 27.065777620219407
+                "sweep": 32.09431228447545
               },
               {
                 "type": "arc",
                 "center": {
-                  "x": 327,
-                  "y": -495
+                  "x": 299.81342904290545,
+                  "y": -411.80613703751555
                 },
-                "sweep": -18.9734982539195
+                "sweep": -22.70473174447875
               }
             ]
           },
@@ -1606,90 +1605,171 @@
             {
               "center": {
                 "x": -180,
-                "y": -145
+                "y": -83
               },
               "diameter": 12
             },
             {
               "center": {
                 "x": 180,
-                "y": -145
-              },
-              "diameter": 12
-            },
-            {
-              "center": {
-                "x": -180,
-                "y": -79
-              },
-              "diameter": 12
-            },
-            {
-              "center": {
-                "x": 180,
-                "y": -79
+                "y": -83
               },
               "diameter": 12
             },
             {
               "center": {
                 "x": 0,
-                "y": -65
+                "y": -69
               },
               "diameter": 12
             }
           ],
           "screwHolePattern": "FREMO-H0",
-          "source": {
-            "title": "FREMO H0-B96 dimensioned drawing, high and low profile (track at 195 / 104 mm above the plate bottom).",
-            "url": "https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/blob/master/end-profiles/FREMO%20H0%20B96.png",
-            "revision": "drawing-2026-11-14"
+          "externalReferences": {
+            "moduleRegistry": {
+              "endProfileId": 7
+            }
           },
-          "revisionLog": []
+          "revisionLog": [
+            {
+              "name": "Stefan",
+              "date": "2026-11-21"
+            }
+          ]
         },
         {
-          "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-          "designation": "FREMO-H0-2E96",
-          "shortName": "2E96",
+          "id": "ca0ae2e1-a563-5fa1-b381-05c7fbf62e98",
+          "designation": "2E99S",
           "scale": "H0",
           "standards": [
             {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
               "name": "FREMO/H0-RE"
             }
           ],
           "outline": {
             "start": {
-              "x": -250,
-              "y": -140
+              "x": -148,
+              "y": -108
             },
             "steps": [
               {
                 "type": "line",
                 "end": {
-                  "x": 250,
-                  "y": -140
+                  "x": 148,
+                  "y": -108
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": 250,
-                  "y": -40
+                  "x": 148,
+                  "y": -24
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": -250,
-                  "y": -40
+                  "x": 99,
+                  "y": -24
                 }
               },
               {
                 "type": "line",
                 "end": {
-                  "x": -250,
-                  "y": -140
+                  "x": 94,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 89,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 58,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 47,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 43,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 0,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -43,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -47,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -58,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -89,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -94,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -99,
+                  "y": -24
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -148,
+                  "y": -24
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -148,
+                  "y": -108
                 }
               }
             ],
@@ -1697,28 +1777,119 @@
           },
           "groundLine": {
             "start": {
-              "x": -250,
-              "y": -40
+              "x": -148,
+              "y": -24
             },
             "steps": [
               {
                 "type": "line",
                 "end": {
-                  "x": 250,
-                  "y": -40
+                  "x": -99,
+                  "y": -24
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -94,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -89,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -58,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -47,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -43,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 0,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 43,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 47,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 58,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 89,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 94,
+                  "y": -29
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 99,
+                  "y": -24
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 148,
+                  "y": -24
                 }
               }
             ]
           },
           "tracks": [
             {
-              "offset": -25,
+              "offset": -23,
               "gauges": [
                 16.5
               ]
             },
             {
-              "offset": 25,
+              "offset": 23,
               "gauges": [
                 16.5
               ]
@@ -1727,57 +1898,62 @@
           "screwHoles": [
             {
               "center": {
-                "x": -150,
-                "y": -70
+                "x": -23,
+                "y": -69
               },
-              "diameter": 8
+              "diameter": 12
             },
             {
               "center": {
-                "x": 150,
-                "y": -70
+                "x": -113,
+                "y": -83
               },
-              "diameter": 8
+              "diameter": 12
             },
             {
               "center": {
-                "x": -150,
-                "y": -110
+                "x": 23,
+                "y": -69
               },
-              "diameter": 8
+              "diameter": 12
             },
             {
               "center": {
-                "x": 150,
-                "y": -110
+                "x": 113,
+                "y": -83
               },
-              "diameter": 8
+              "diameter": 12
             }
           ],
-          "screwHolePattern": "FREMO-H0",
-          "source": {
-            "title": "FREMO: H0 double-track end profile 2E96. Provisional values, to be drawn from the published FREMO PDF.",
-            "revision": "provisional"
+          "externalReferences": {
+            "moduleRegistry": {
+              "endProfileId": 42
+            }
           },
-          "revisionLog": []
+          "revision": 2,
+          "revisionLog": [
+            {
+              "name": "Stefan",
+              "date": "2026-12-01"
+            }
+          ]
         }
       ],
       "standards": [
         {
-          "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b01",
+          "id": "68532471-8a48-5f33-a674-03775cb74904",
           "shortName": "FREMO/H0-RE",
           "scale": {
-            "shortName": "H0"
+            "shortName": "H0",
+            "denominator": 87
           },
-          "railSystem": "TwoRail",
-          "railTopHeight": 1300,
-          "minimumClearance": 0,
-          "operatorSpaceDepth": 800,
-          "trackColor": "#1f5fbf",
-          "defaultSingleTrackEndProfileId": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d01",
-          "defaultDoubleTrackEndProfileId": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d02",
-          "source": {
-            "title": "FREMO module standard H0-RE"
+          "trackSystem": "CODE 75-100",
+          "couplings": "FL6511, FL6515, OBK, Weinert hook",
+          "wheelset": "NEM310, RP25",
+          "externalReferences": {
+            "moduleRegistry": {
+              "standardId": 2
+            }
           }
         }
       ],

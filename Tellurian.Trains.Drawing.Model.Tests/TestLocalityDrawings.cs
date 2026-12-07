@@ -12,9 +12,6 @@ internal static class TestLocalityDrawings
     private const string SingleTrack = "FREMO-H0-B96";
     private const string DoubleTrack = "FREMO-H0-2E96";
 
-    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = SingleTrack };
-    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = SingleTrack };
-
     /// <summary>A 12 × 8 m locality with two pillars, a door, an emergency exit and a no-go zone.</summary>
     public static LocalityDrawing Club() => LocalityDrawing.Rectangle("Club hall", Width, Depth).With(locality =>
     {
@@ -31,14 +28,17 @@ internal static class TestLocalityDrawings
     /// <summary>
     /// A plan with a main line (straight, turned curve, junction) anchored at the straight, a branch from the junction to
     /// a terminus, a joint override, a public area, a walking path and an acknowledgement. The modules are placed in the
-    /// layout in that order, so their ids are 1 to 4.
+    /// layout in that order, so their ids are 1 to 4. The end profiles are those of <see cref="HandMadeCatalogue"/>
+    /// unless <paramref name="singleTrack"/> and <paramref name="doubleTrack"/> name others in <paramref name="catalogue"/>.
     /// </summary>
-    public static LayoutDrawing Plan(Catalogue catalogue)
+    public static LayoutDrawing Plan(Catalogue catalogue, string singleTrack = SingleTrack, string doubleTrack = DoubleTrack)
     {
-        var straight = Draw(catalogue, new() { Name = "Straight", Standard = Fremo, Straight = 1200, Exits = [West, East] });
-        var curve = Draw(catalogue, new() { Name = "Curve", Standard = Fremo, Radius = 2000, Angle = 30, Exits = [West, East] });
-        var junction = Draw(catalogue, new() { Name = "Junction", Standard = Fremo, Straight = 1500, Exits = [West, East, East with { Label = "E2" }] });
-        var terminus = Draw(catalogue, new() { Name = "Terminus", Standard = Fremo, Straight = 1200, NumberOfThroughTracks = 2, IsEndOfLine = true, Exits = [West with { EndProfile = DoubleTrack }] });
+        var west = new AutoDrawExit { Label = "W", Direction = ExitSide.Left, EndProfile = singleTrack };
+        var east = new AutoDrawExit { Label = "E", Direction = ExitSide.Right, EndProfile = singleTrack };
+        var straight = Draw(catalogue, new() { Name = "Straight", Standard = Fremo, Straight = 1200, Exits = [west, east] });
+        var curve = Draw(catalogue, new() { Name = "Curve", Standard = Fremo, Radius = 2000, Angle = 30, Exits = [west, east] });
+        var junction = Draw(catalogue, new() { Name = "Junction", Standard = Fremo, Straight = 1500, Exits = [west, east, east with { Label = "E2" }] });
+        var terminus = Draw(catalogue, new() { Name = "Terminus", Standard = Fremo, Straight = 1200, NumberOfThroughTracks = 2, IsEndOfLine = true, Exits = [west with { EndProfile = doubleTrack }] });
         Module[] modules = [straight, curve, junction, terminus];
         var locality = Club();
         var standard = catalogue.FindStandard(Fremo)!;

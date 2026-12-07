@@ -54,10 +54,11 @@ public sealed class PlateShapeTests
         Assert.AreEqual(read.UpperEdge[0].Y, read.UpperEdge[1].Y, Precision);
     }
 
+    // Without its stored plate, the plate is read from the outline.
     [TestMethod]
-    public void BuiltInOutlineKeepsItsSize()
+    public void RegistryOutlineKeepsItsSize()
     {
-        var b96 = SampleCatalogue.Instance.FindEndProfile("FREMO-H0-B96", "H0")!;
+        var b96 = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).With(edited => { edited.Plate = null; });
         var read = PlateShape.From(b96);
         Assert.IsNotNull(read);
         Assert.AreEqual(b96.Outline!.ToPath().Bounds.Width, read.Width, Precision);

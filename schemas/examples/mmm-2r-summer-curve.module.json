@@ -2,26 +2,21 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.14.0",
+  "appVersion": "0.16.0",
   "content": {
     "module": {
-      "id": "ad5c7955-e684-45e2-8662-3c9caa74da71",
+      "id": "0ea9af56-fc67-4942-941e-ac29e7ca8c1f",
       "name": "Summer curve",
       "hasFremoDesignation": false,
       "standard": {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b02",
+        "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
         "shortName": "MMM-2R",
         "scale": {
           "shortName": "H0"
         }
       },
       "tracks": [],
-      "addOns": [
-        {
-          "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4c01",
-          "name": "MMM-Summer"
-        }
-      ],
+      "addOns": [],
       "isTurntable": false,
       "isEndProfileSwitcher": false,
       "isSignalModule": false,
@@ -34,8 +29,8 @@
             "label": "W",
             "direction": "Left",
             "endProfile": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d03",
-              "name": "MMM480"
+              "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
+              "name": "1F480"
             },
             "orientation": "Normal",
             "railSystems": [
@@ -54,10 +49,10 @@
             "label": "E",
             "direction": "Right",
             "endProfile": {
-              "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d03",
-              "name": "MMM480"
+              "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
+              "name": "1F480"
             },
-            "orientation": "Normal",
+            "orientation": "Mirrored",
             "railSystems": [
               "TwoRail"
             ],
@@ -291,14 +286,14 @@
             "path": {
               "start": {
                 "x": 0,
-                "y": 0
+                "y": 100
               },
               "steps": [
                 {
                   "type": "line",
                   "end": {
                     "x": 150,
-                    "y": 0
+                    "y": 100
                   }
                 },
                 {
@@ -312,8 +307,8 @@
                 {
                   "type": "line",
                   "end": {
-                    "x": 1316.7261889578035,
-                    "y": 545.4058453981606
+                    "x": 1246.0155108391486,
+                    "y": 616.1165235168154
                   }
                 }
               ],
@@ -342,7 +337,18 @@
             "straight": 300,
             "radius": 1500,
             "angle": 45,
-            "exits": [],
+            "exits": [
+              {
+                "label": "W",
+                "direction": "Left",
+                "endProfile": "1F480"
+              },
+              {
+                "label": "E",
+                "direction": "Right",
+                "endProfile": "1F480"
+              }
+            ],
             "isEndOfLine": false,
             "isDuckunder": false,
             "isTurntable": false,
@@ -358,63 +364,79 @@
     },
     "endProfiles": [
       {
-        "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4d03",
-        "designation": "MMM480",
+        "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
+        "designation": "1F480",
         "scale": "H0",
         "standards": [
           {
-            "id": "5b6f0c1e-2a41-4d8e-9c3a-0f1d2e3a4b02",
-            "name": "MMM-2R"
+            "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
+            "name": "MMM"
           }
         ],
         "outline": {
           "start": {
             "x": -240,
-            "y": -120
+            "y": -106
           },
           "steps": [
             {
               "type": "line",
               "end": {
                 "x": 240,
-                "y": -120
+                "y": -106
               }
             },
             {
               "type": "line",
               "end": {
                 "x": 240,
-                "y": -40
+                "y": -4
               }
             },
             {
               "type": "line",
               "end": {
                 "x": -240,
-                "y": -40
+                "y": -4
               }
             },
             {
               "type": "line",
               "end": {
                 "x": -240,
-                "y": -120
+                "y": -106
               }
             }
           ],
           "isClosed": true
         },
+        "plate": {
+          "start": {
+            "x": -240,
+            "y": -4
+          },
+          "segments": [
+            {
+              "kind": "Line",
+              "end": {
+                "x": 240,
+                "y": -4
+              }
+            }
+          ],
+          "bottom": -106
+        },
         "groundLine": {
           "start": {
             "x": -240,
-            "y": -40
+            "y": -4
           },
           "steps": [
             {
               "type": "line",
               "end": {
                 "x": 240,
-                "y": -40
+                "y": -4
               }
             }
           ],
@@ -422,7 +444,7 @@
         },
         "tracks": [
           {
-            "offset": 0,
+            "offset": -100,
             "gauges": [
               16.5
             ],
@@ -433,25 +455,66 @@
           {
             "center": {
               "x": -200,
-              "y": -80
+              "y": -56
             },
-            "diameter": 8
+            "diameter": 12
+          },
+          {
+            "center": {
+              "x": -157,
+              "y": -56
+            },
+            "diameter": 12
+          },
+          {
+            "center": {
+              "x": -100,
+              "y": -56
+            },
+            "diameter": 12
+          },
+          {
+            "center": {
+              "x": -44,
+              "y": -56
+            },
+            "diameter": 12
+          },
+          {
+            "center": {
+              "x": 0,
+              "y": -56
+            },
+            "diameter": 12
+          },
+          {
+            "center": {
+              "x": 100,
+              "y": -56
+            },
+            "diameter": 12
           },
           {
             "center": {
               "x": 200,
-              "y": -80
+              "y": -56
             },
-            "diameter": 8
+            "diameter": 12
           }
         ],
-        "screwHolePattern": "MMM",
-        "source": {
-          "title": "MMM: MMM-2R end profile 480. Provisional values, to be drawn from the published MMM PDF.",
-          "revision": "provisional"
+        "screwHolePattern": "SINGLETRACK",
+        "externalReferences": {
+          "moduleRegistry": {
+            "endProfileId": 3
+          }
         },
-        "revision": 0,
-        "revisionLog": []
+        "revision": 3,
+        "revisionLog": [
+          {
+            "name": "Stefan",
+            "date": "2026-12-01"
+          }
+        ]
       }
     ],
     "measures": {
@@ -460,7 +523,7 @@
       "radius": 1500,
       "angle": 45,
       "width": 480.0000000000002,
-      "trackLength": 1478.0972450961724,
+      "trackLength": 1399.5574287564273,
       "numberOfSections": 1
     }
   }
