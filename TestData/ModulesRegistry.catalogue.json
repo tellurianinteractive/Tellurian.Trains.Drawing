@@ -2,7 +2,7 @@
   "format": "tellurian-drawing",
   "kind": "Catalogue",
   "schemaVersion": 2,
-  "appVersion": "1.1.3",
+  "appVersion": "1.1.6",
   "content": {
     "scales": [
       {
@@ -4509,26 +4509,6 @@
         "externalReferences": {
           "moduleRegistry": {
             "endProfileId": 38
-          }
-        },
-        "revision": 0,
-        "revisionLog": []
-      },
-      {
-        "id": "44df3508-d3ee-580d-bd03-b2bee30f0d15",
-        "designation": "SSM G1",
-        "scale": "H0",
-        "standards": [
-          {
-            "id": "1f97b7c1-a0ff-54e1-b83d-65973f09c6af",
-            "name": "MMM-2R/SSM"
-          }
-        ],
-        "tracks": [],
-        "screwHoles": [],
-        "externalReferences": {
-          "moduleRegistry": {
-            "endProfileId": 18
           }
         },
         "revision": 0,
