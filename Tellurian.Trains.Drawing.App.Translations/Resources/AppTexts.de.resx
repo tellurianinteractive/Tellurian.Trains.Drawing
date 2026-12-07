@@ -653,6 +653,22 @@
   <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>Ein Kreis in der Größe einer Drehscheibe, auf den Gleise treffen, wird als Drehscheibe gezeichnet.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Es gibt Gleise in mehr als einem Teil der Zeichnung; nur der Teil mit den meisten Gleisen wurde importiert.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>Eine Segmentgrenze konnte nicht verwendet werden: Sie teilt das Modul nicht von Rand zu Rand.</value></data>
+  <data name="ImportEndProfile" xml:space="preserve"><value>Endprofil aus DXF importieren…</value></data>
+  <data name="ImportEndProfileTitle" xml:space="preserve"><value>Endprofil aus DXF importieren</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Zeichne ein Endprofil deines Katalogs neu nach der Zeichnung der Norm, als DXF-Datei gespeichert. Prüfe es im Editor; von dort kannst du es ins Modulregister hochladen.</value></data>
+  <data name="EndProfileToUpdate" xml:space="preserve"><value>Endprofil</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Die Zeichnung ersetzt Form, Gleise und Schraubenlöcher; Bezeichnung, Norm und Verweis ins Modulregister bleiben erhalten.</value></data>
+  <data name="NotDrawnYet" xml:space="preserve"><value>noch nicht gezeichnet</value></data>
+  <data name="OpenInEditor" xml:space="preserve"><value>Im Editor öffnen</value></data>
+  <data name="ImportEndProfileFailed" xml:space="preserve"><value>Aus {0} konnte kein Endprofil erstellt werden.</value></data>
+  <data name="EndProfileFromDrawing" xml:space="preserve"><value>Aus der Zeichnung</value></data>
+  <data name="EndProfileInCatalogue" xml:space="preserve"><value>Jetzt in deinem Katalog</value></data>
+  <data name="ImportFinding_NoEndPlate" xml:space="preserve"><value>Es wurde kein geschlossener Umriss eines Kopfstücks mit gerader Unterkante gefunden.</value></data>
+  <data name="ImportFinding_NoTrackBed" xml:space="preserve"><value>Es wurden keine Gleise gefunden: weder über der Platte gezeichnete Schienen noch ein erhöhtes Gleisbett.</value></data>
+  <data name="ImportFinding_RailTopAssumed" xml:space="preserve"><value>Die Schienen sind nicht gezeichnet: SOK wird 4 mm über dem Gleisbett angenommen.</value></data>
+  <data name="ImportFinding_TrackSpacingAssumed" xml:space="preserve"><value>Ein Gleisbett trägt {0} Gleise; sie werden im üblichen Abstand gesetzt. Prüfe ihre Lage.</value></data>
+  <data name="ImportFinding_OpeningsIgnored" xml:space="preserve"><value>{0} Öffnungen in der Platte, die keine Schraubenlöcher sind, etwa für Kabel, wurden weggelassen.</value></data>
+  <data name="ImportFinding_EndProfileProblem" xml:space="preserve"><value>Das Endprofil hat ein Problem, das du im Editor ansehen solltest, etwa ein Schraubenloch, das ein Gleis überlappt.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Endprofile</value></data>
   <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Gib jedem Kopfstück seine Endprofile. Die Zeichnung zeigt die Nummer jedes Kopfstücks und nummeriert die Gleise ohne Endprofil dort, wo sie es erreichen; die Gleise des gewählten Endprofils sind ausgefüllt. Angeboten werden nur Endprofile, deren Gleise auf die bis zum Kopfstück gezeichneten Gleise treffen, dort platziert, wo sie passen. Ein Kopfstück kann mehrere Endprofile haben, und ein Gleis kann ohne bleiben, z. B. eines, das in ein Modul weiterführt, das immer daneben steht.</value></data>
   <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm breit</value></data>

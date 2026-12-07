@@ -172,7 +172,7 @@
             ScrewHoleDiameter = holesFrom?.ScrewHoles.FirstOrDefault()?.Diameter ?? 8,
             ScrewHolePattern = holesFrom?.ScrewHolePattern,
         });
-        if (drawingFor is { } existing) profile = Drawn(existing, profile);
+        if (drawingFor is { } existing) profile = Tellurian.Trains.Drawing.Editing.EndProfiles.EndProfileRedraw.Of(existing, profile);
         try
         {
             var draft = await Documents.CreateAsync(ModuleDrawFiles.Serialize(profile));
@@ -183,22 +183,6 @@
             errors = [T.Format("StorageError", ex.Message)];
         }
     }
-
-    /// <summary>
-    /// The drawing as the end profile <paramref name="existing"/>: its id, names, scale, standards, source and external
-    /// references, so saving it in the catalogue replaces the profile without a shape, and the Module Registry knows it.
-    /// </summary>
-    private static EndProfile Drawn(EndProfile existing, EndProfile drawing) => drawing.With(p =>
-    {
-        p.Id = existing.Id;
-        p.Designation = existing.Designation;
-        p.ShortName = existing.ShortName;
-        p.Scale = existing.Scale;
-        if (existing.Standards.Count > 0) p.Standards = [.. existing.Standards];
-        p.Source = existing.Source ?? drawing.Source;
-        p.ExternalReferences = existing.ExternalReferences is null ? null : new(existing.ExternalReferences);
-        p.Revision = existing.Revision;
-    });
 
     private IEnumerable<string> Validate()
     {

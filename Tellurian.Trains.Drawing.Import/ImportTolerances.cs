@@ -87,4 +87,34 @@ public static class ImportTolerances
 
     /// <summary>The scale a drawing is taken to be in when none is given: 1:87, H0.</summary>
     public const double DefaultScale = 87;
+
+    /// <summary>The gauge of the tracks of an end profile drawn without rails, when none is given: 16.5 mm, H0.</summary>
+    public const double DefaultGauge = 16.5;
+
+    /// <summary>
+    /// The distance between the centres of tracks on one track bed of an end profile, relative to the gauge: 46 mm in H0,
+    /// the smallest on straight track (NEM 112), and 25 mm in N.
+    /// </summary>
+    public const double TrackSpacingPerGauge = 46 / DefaultGauge;
+
+    /// <summary>The largest circle in an end plate that is a screw hole; larger ones are openings, such as for cables, mm.</summary>
+    public const double MaxScrewHoleDiameter = 20;
+
+    /// <summary>A closed shape above an end plate no wider than this, relative to the gauge, is a rail.</summary>
+    public const double MaxRailWidthPerGauge = 0.25;
+
+    /// <summary>
+    /// Two drawn rails are one track when they are this close to the gauge, relative to it, apart; the track gets the gauge
+    /// they are drawn with.
+    /// </summary>
+    public const double RailPairGauge = 0.5;
+
+    /// <summary>
+    /// Rail top, gauges, track centres, screw holes and the middle of the plate measured in an end profile drawing are
+    /// rounded to this, mm.
+    /// </summary>
+    public const double EndProfileRounding = 0.1;
+
+    /// <summary>The corners and arc centres of an end plate are rounded to this, mm, to leave out the noise of the drawing's arithmetic.</summary>
+    public const double PlateRounding = 0.001;
 }

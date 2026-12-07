@@ -653,6 +653,22 @@
   <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>En cirkel av en vändskivas storlek som spår möter ritas som vändskiva.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det finns spår i mer än en del av ritningen; bara delen med flest spår importerades.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgräns kunde inte användas: den delar inte modulen från kant till kant.</value></data>
+  <data name="ImportEndProfile" xml:space="preserve"><value>Importera ändprofil från DXF…</value></data>
+  <data name="ImportEndProfileTitle" xml:space="preserve"><value>Importera ändprofil från DXF</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Rita om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil. Kontrollera den i redigeraren; därifrån kan du ladda upp den till Modulregistret.</value></data>
+  <data name="EndProfileToUpdate" xml:space="preserve"><value>Ändprofil</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Ritningen ersätter dess form, spår och skruvhål; dess beteckning, standard och referens i Modulregistret behålls.</value></data>
+  <data name="NotDrawnYet" xml:space="preserve"><value>inte ritad än</value></data>
+  <data name="OpenInEditor" xml:space="preserve"><value>Öppna i redigeraren</value></data>
+  <data name="ImportEndProfileFailed" xml:space="preserve"><value>Ingen ändprofil kunde göras av {0}.</value></data>
+  <data name="EndProfileFromDrawing" xml:space="preserve"><value>Från ritningen</value></data>
+  <data name="EndProfileInCatalogue" xml:space="preserve"><value>Nu i din katalog</value></data>
+  <data name="ImportFinding_NoEndPlate" xml:space="preserve"><value>Ingen sluten kontur av en ändplatta med rak underkant hittades.</value></data>
+  <data name="ImportFinding_NoTrackBed" xml:space="preserve"><value>Inga spår hittades: varken räler ritade ovanför plattan eller en upphöjd spårbädd.</value></data>
+  <data name="ImportFinding_RailTopAssumed" xml:space="preserve"><value>Rälerna är inte ritade: RÖK antas ligga 4 mm över spårbädden.</value></data>
+  <data name="ImportFinding_TrackSpacingAssumed" xml:space="preserve"><value>En spårbädd rymmer {0} spår; de placeras på vanligt spåravstånd. Kontrollera var de ligger.</value></data>
+  <data name="ImportFinding_OpeningsIgnored" xml:space="preserve"><value>{0} öppningar i plattan som inte är skruvhål, till exempel för kablar, utelämnades.</value></data>
+  <data name="ImportFinding_EndProfileProblem" xml:space="preserve"><value>Ändprofilen har ett problem att titta på i redigeraren, till exempel ett skruvhål som överlappar ett spår.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Ändprofiler</value></data>
   <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Ge varje ändplatta dess ändprofiler. Ritningen visar varje plattas nummer och numrerar spåren utan ändprofil där de når den; den valda ändprofilens spår är ifyllda. Bara ändprofiler vars spår möter spåren som är ritade till plattan erbjuds, placerade där de passar. En platta kan ha flera ändprofiler, och ett spår kan lämnas utan, t.ex. ett som fortsätter in i en modul som alltid står bredvid.</value></data>
   <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm bred</value></data>

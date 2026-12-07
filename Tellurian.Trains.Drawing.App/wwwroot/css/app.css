@@ -421,6 +421,18 @@ a.button {
     overflow: hidden;
 }
 
+/* Importing an end profile from a DXF file: the imported profile beside the one in the catalogue. */
+.import-end-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+    .import-end-profiles figure {
+        flex: 1 1 24rem;
+        margin: 0;
+    }
+
 .import-plate-label {
     fill: var(--app-error);
 }

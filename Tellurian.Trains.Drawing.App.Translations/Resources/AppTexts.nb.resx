@@ -653,6 +653,22 @@
   <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>En sirkel på størrelse med en svingskive, som spor møter, tegnes som svingskive.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det er spor i mer enn én del av tegningen; bare delen med flest spor ble importert.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En seksjonsgrense kunne ikke brukes: den deler ikke modulen fra kant til kant.</value></data>
+  <data name="ImportEndProfile" xml:space="preserve"><value>Importer endeprofil fra DXF…</value></data>
+  <data name="ImportEndProfileTitle" xml:space="preserve"><value>Importer endeprofil fra DXF</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Tegn en endeprofil i katalogen din på nytt fra standardens tegning, lagret som DXF-fil. Kontroller den i redigeringsprogrammet; derfra kan du laste den opp til Modulregisteret.</value></data>
+  <data name="EndProfileToUpdate" xml:space="preserve"><value>Endeprofil</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Tegningen erstatter formen, sporene og skruehullene; betegnelse, standard og referanse i Modulregisteret beholdes.</value></data>
+  <data name="NotDrawnYet" xml:space="preserve"><value>ikke tegnet ennå</value></data>
+  <data name="OpenInEditor" xml:space="preserve"><value>Åpne i redigeringsprogrammet</value></data>
+  <data name="ImportEndProfileFailed" xml:space="preserve"><value>Ingen endeprofil kunne lages av {0}.</value></data>
+  <data name="EndProfileFromDrawing" xml:space="preserve"><value>Fra tegningen</value></data>
+  <data name="EndProfileInCatalogue" xml:space="preserve"><value>Nå i katalogen din</value></data>
+  <data name="ImportFinding_NoEndPlate" xml:space="preserve"><value>Ingen lukket omriss av en endeplate med rett underkant ble funnet.</value></data>
+  <data name="ImportFinding_NoTrackBed" xml:space="preserve"><value>Ingen spor ble funnet: verken skinner tegnet over platen eller en hevet sporseng.</value></data>
+  <data name="ImportFinding_RailTopAssumed" xml:space="preserve"><value>Skinnene er ikke tegnet: skinnetoppen antas å ligge 4 mm over sporsengen.</value></data>
+  <data name="ImportFinding_TrackSpacingAssumed" xml:space="preserve"><value>En sporseng har plass til {0} spor; de plasseres med vanlig sporavstand. Kontroller hvor de ligger.</value></data>
+  <data name="ImportFinding_OpeningsIgnored" xml:space="preserve"><value>{0} åpninger i platen som ikke er skruehull, for eksempel for kabler, ble utelatt.</value></data>
+  <data name="ImportFinding_EndProfileProblem" xml:space="preserve"><value>Endeprofilen har et problem å se på i redigeringsprogrammet, for eksempel et skruehull som overlapper et spor.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Endeprofiler</value></data>
   <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Gi hver endeplate endeprofilene sine. Tegningen viser nummeret på hver plate og nummererer sporene uten endeprofil der de når den; sporene til den valgte endeprofilen er fylt ut. Bare endeprofiler der sporene møter sporene som er tegnet til platen, tilbys, plassert der de passer. En plate kan ha flere endeprofiler, og et spor kan stå uten, f.eks. et som fortsetter inn i en modul som alltid står ved siden av.</value></data>
   <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm bred</value></data>

@@ -53,13 +53,7 @@ public static class ModuleImporter
     {
         ArgumentNullException.ThrowIfNull(drawing);
         options ??= ImportOptions.Default;
-        var findings = new List<ImportFinding>();
-        if (!drawing.HasUnits) findings.Add(new(ImportFindingCode.UnitsAssumed, "The file doesn't state its units; they are taken to be millimetres."));
-        if (drawing.IgnoredEntities.Count > 0)
-        {
-            var ignored = string.Join(", ", drawing.IgnoredEntities.OrderBy(i => i.Key, StringComparer.Ordinal).Select(i => string.Create(CultureInfo.InvariantCulture, $"{i.Value} {i.Key}")));
-            findings.Add(new(ImportFindingCode.EntitiesIgnored, $"Left out: {ignored}.") { Count = drawing.IgnoredEntities.Values.Sum() });
-        }
+        var findings = DrawingFindings.Of(drawing);
 
         // Turntables first, before text removal takes their circles for letters.
         var (found, lines) = TurntableFinder.Find(LineNetwork.Build(drawing.Lines.Select(l => (l.Start, l.End))), options);

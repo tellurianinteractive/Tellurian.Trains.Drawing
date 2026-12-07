@@ -12,6 +12,19 @@ internal readonly record struct Placement(double A, double B, double C, double D
     /// <summary>No change of place, in millimetres from <paramref name="millimetresPerUnit"/>.</summary>
     public static Placement Scaled(double millimetresPerUnit) => new(millimetresPerUnit, 0, 0, millimetresPerUnit, 0, 0);
 
+    /// <summary>
+    /// Whether the placement keeps shapes, only scaling them the same along both axes, so that a circle stays a circle;
+    /// it may still be mirrored.
+    /// </summary>
+    public bool IsSimilarity
+    {
+        get
+        {
+            var (x, y) = (A * A + B * B, C * C + D * D);
+            return Math.Abs(x - y) <= Tolerance.Length * Math.Max(x, y) && Math.Abs(A * C + B * D) <= Tolerance.Length * Math.Max(x, y);
+        }
+    }
+
     /// <summary>The point in the drawing.</summary>
     public Point Apply(double x, double y) => new(A * x + C * y + E, B * x + D * y + F);
 

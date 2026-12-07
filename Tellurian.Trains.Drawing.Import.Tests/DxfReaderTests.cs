@@ -48,6 +48,33 @@ public sealed class DxfReaderTests
     }
 
     [TestMethod]
+    public void TheShapesKeepABulgeAsAnArcAndACircleAsACircle()
+    {
+        var drawing = DxfReader.Parse(TestDxf.Entities(TestDxf.Polyline(isClosed: false, (0, 0, 1), (100, 0, 0)), TestDxf.Circle(200, 0, 6)));
+
+        Assert.HasCount(2, drawing.Shapes);
+        var arc = (ArcSegment)drawing.Shapes[0].Geometry;
+        Assert.AreEqual(50, arc.Radius, Precision);
+        Assert.AreEqual(180, arc.SweepDegrees, Precision);
+        Assert.IsTrue(arc.End.IsCloseTo(new Point(100, 0), Precision));
+        Assert.IsFalse(drawing.Shapes[0].IsCircle);
+        Assert.IsTrue(drawing.Shapes[1].IsCircle);
+        Assert.AreEqual(6, ((ArcSegment)drawing.Shapes[1].Geometry).Radius, Precision);
+    }
+
+    [TestMethod]
+    public void AnArcInABlockScaledUnevenlyIsShapedAsLines()
+    {
+        var blocks = TestDxf.Block("Hole", 0, 0, TestDxf.Circle(0, 0, 10));
+        var insert = TestDxf.Insert("Hole", 0, 0, 1, 0).Replace(" 42\r\n1\r\n", " 42\r\n2\r\n", StringComparison.Ordinal);
+
+        var drawing = DxfReader.Parse(TestDxf.File(units: null, blocks, insert));
+
+        Assert.IsTrue(drawing.Shapes.All(s => s.Geometry is LineSegment));
+        Assert.HasCount(drawing.Lines.Count, drawing.Shapes);
+    }
+
+    [TestMethod]
     public void ABlockIsPlacedWhereItIsInsertedScaledAndTurned()
     {
         var blocks = TestDxf.Block("Track", 0, 0, TestDxf.Line(0, 0, 10, 0));

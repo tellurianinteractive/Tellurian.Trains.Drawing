@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.16.0
+Veröffentlicht am 2026-12-07
+- *Endprofil aus DXF importieren…* auf der Startseite zeichnet ein Endprofil deines Katalogs nach der Zeichnung der Norm neu, als DXF-Datei gespeichert: die Form des Kopfstücks mit ihren Bögen, seine Gleise und seine Schraubenlöcher. Das Endprofil behält Bezeichnung, Norm und Verweis ins Modulregister, und die Seite zeigt es neben dem Endprofil, wie es jetzt ist. Öffne es im Editor, um es zu prüfen, und lade es von dort ins Modulregister hoch, auch um eine Zeichnung zu ersetzen, die das Register schon hat.
+
 ## Version 0.15.0
 Veröffentlicht am 2026-12-07
 - *Modul aus DXF importieren…* auf der Startseite macht eine Modulzeichnung aus einem Modul, das in einem CAD-Programm wie SketchUp gezeichnet und als DXF-Datei gespeichert wurde: Umriss, Kopfstücke, Segmente, Arbeitsbereiche und Gleise. Jedes Kopfstück bekommt dann seine Endprofile, ausgewählt unter denen der Norm, die zu den bis dorthin gezeichneten Gleisen passen.
