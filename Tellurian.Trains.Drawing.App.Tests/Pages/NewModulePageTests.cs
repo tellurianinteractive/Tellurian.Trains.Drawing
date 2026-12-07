@@ -65,7 +65,7 @@ public sealed class NewModulePageTests
     {
         using var context = new AppTestContext();
         var empty = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "AAA-FIRST", Scale = new() { ShortName = "H0" } };
-        context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Catalogues.CatalogueService>().SaveUserAsync(SampleCatalogue.Instance with { Standards = [empty, .. SampleCatalogue.Instance.Standards] }).Wait();
+        context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Catalogues.CatalogueService>().SaveUserAsync(TestCatalogue.Instance with { Standards = [empty, .. TestCatalogue.Instance.Standards] }).Wait();
 
         var page = context.Render<NewModulePage>();
 

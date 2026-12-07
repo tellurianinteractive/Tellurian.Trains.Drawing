@@ -255,8 +255,8 @@ public sealed class DrawingDocumentsTests
     [TestMethod]
     public async Task AModuleSavedAsWithANewNameKeepsItsId()
     {
-        var catalogue = SampleCatalogue.Instance;
-        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
         var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = 1000, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
         var json = DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile));
         var files = new FakeFileService { FilesToOpen = [new("tellby.module.json", json, "h1")], SaveAsName = "other.module.json" };

@@ -11,13 +11,13 @@ namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 [TestClass]
 public sealed class ImportEndProfilePageTests
 {
-    private const string Designation = "FREMO-H0-B96";
+    private const string Designation = TestCatalogue.FremoSingleTrack;
 
     [TestMethod]
     public void TheDrawingReplacesTheShapeOfTheEndProfileChosenAndBecomesADraft()
     {
         using var context = new AppTestContext();
-        var existing = SampleCatalogue.Instance.EndProfiles.Single(p => p.Designation == Designation);
+        var existing = TestCatalogue.H0(Designation);
         context.Files.FilesToOpen = [new OpenedFile("B96.dxf", EndPlateDxf())];
         context.Services.GetRequiredService<NavigationManager>().NavigateTo(ImportEndProfilePage.UrlFor(existing.Id));
         var page = context.Render<ImportEndProfilePage>();

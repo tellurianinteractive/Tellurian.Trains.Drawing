@@ -16,7 +16,8 @@ namespace Tellurian.Trains.Drawing.App.Tests;
 
 /// <summary>
 /// A bUnit context with the app's services, an in-memory workbench and a fake file service. The user's catalogue is the
-/// sample catalogue, as if imported, unless <c>withCatalogue</c> is false: the app has no catalogue of its own.
+/// test catalogue (<see cref="AppTestCatalogue"/>), as if imported, unless <c>withCatalogue</c> is false: the app has no
+/// catalogue of its own.
 /// </summary>
 internal sealed class AppTestContext : BunitContext
 {
@@ -27,7 +28,7 @@ internal sealed class AppTestContext : BunitContext
     public AppTestContext(bool canSaveInPlace = true, bool withCatalogue = true)
     {
         Files = new(canSaveInPlace);
-        if (withCatalogue) Workbench.Values[CatalogueService.UserCatalogueKey] = SampleCatalogue.Json;
+        if (withCatalogue) Workbench.Values[CatalogueService.UserCatalogueKey] = AppTestCatalogue.Json;
         Services.AddLanguageService(AppLanguages.All);
         Services.AddResxResourceProviders([typeof(AppTexts)]);
         Services.AddSingleton<Texts>();

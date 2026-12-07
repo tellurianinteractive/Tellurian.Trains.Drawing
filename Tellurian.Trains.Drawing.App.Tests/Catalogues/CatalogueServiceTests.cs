@@ -16,12 +16,12 @@ public sealed class CatalogueServiceTests
 
     private CatalogueService Service() => new(_workbench, _files, new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench), new ModuleRegistryClient(new HttpClient(_registry)));
 
-    private static EndProfile SampleProfile => SampleCatalogue.Instance.EndProfiles[0];
+    private static EndProfile KnownProfile => TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
 
-    private static EndProfile NewProfile() => SampleProfile.Copy("REGISTRY-1");
+    private static EndProfile NewProfile() => KnownProfile.Copy("REGISTRY-1");
 
-    /// <summary>The user's catalogue is the sample catalogue, as if imported.</summary>
-    private void WithSampleCatalogue() => _workbench.Values[CatalogueService.UserCatalogueKey] = SampleCatalogue.Json;
+    /// <summary>The user's catalogue is the test catalogue, as if imported.</summary>
+    private void WithTestCatalogue() => _workbench.Values[CatalogueService.UserCatalogueKey] = TestCatalogue.Json;
 
     [TestMethod]
     public async Task ANewUsersCatalogueIsEmpty()
@@ -35,7 +35,7 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task AStandardNeedsOnlyANameAndAScale()
     {
-        WithSampleCatalogue();
+        WithTestCatalogue();
         var standard = new ModuleStandard { Id = Guid.NewGuid(), ShortName = "REGISTRY-STANDARD", Scale = new() { ShortName = "H0" }, OperatorSpaceDepth = -1 };
 
         var problems = await Service().SaveStandardAsync(standard);
@@ -49,7 +49,7 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task TheCatalogueIsTheUsersOwn()
     {
-        var standard = SampleCatalogue.Instance.Standards[0];
+        var standard = TestCatalogue.Instance.Standards[0];
         await Service().SaveUserAsync(Catalogue.Empty with { Standards = [standard.With(edited => { edited.MinimumClearance = 999; })] });
 
         var catalogue = await Service().GetAsync();
@@ -61,28 +61,28 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task ACatalogueFileBringsItsStandardsAddOnsAndOverrides()
     {
-        _files.FilesToOpen = [new OpenedFile("sample.catalogue.json", SampleCatalogue.Json)];
+        _files.FilesToOpen = [new OpenedFile("test.catalogue.json", AppTestCatalogue.Json)];
         var service = Service();
 
         var preview = await service.PickImportAsync(ImportSourceKind.Files);
         Assert.IsNotNull(preview);
         Assert.IsTrue(preview.HasEntries);
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, preview.Entries.Standards);
+        Assert.HasCount(AppTestCatalogue.Instance.Standards.Count, preview.Entries.Standards);
         await service.ApplyImportAsync(preview.Items, preview.Entries);
 
         var user = await Service().GetUserAsync();
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, user.Standards);
-        Assert.HasCount(SampleCatalogue.Instance.AddOns.Count, user.AddOns);
-        Assert.HasCount(SampleCatalogue.Instance.Overrides.Count, user.Overrides);
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, user.EndProfiles);
+        Assert.HasCount(AppTestCatalogue.Instance.Standards.Count, user.Standards);
+        Assert.HasCount(AppTestCatalogue.Instance.AddOns.Count, user.AddOns);
+        Assert.HasCount(AppTestCatalogue.Instance.Overrides.Count, user.Overrides);
+        Assert.HasCount(AppTestCatalogue.Instance.EndProfiles.Count, user.EndProfiles);
     }
 
     [TestMethod]
     public async Task AnImportedStandardReplacesTheOneWithItsId()
     {
-        WithSampleCatalogue();
-        var standard = SampleCatalogue.Instance.Standards[0];
-        var changed = SampleCatalogue.Instance with { Standards = [standard.With(edited => { edited.MinimumClearance = 999; })], EndProfiles = [], AddOns = [], Overrides = [] };
+        WithTestCatalogue();
+        var standard = TestCatalogue.Instance.Standards[0];
+        var changed = TestCatalogue.Instance with { Standards = [standard.With(edited => { edited.MinimumClearance = 999; })], EndProfiles = [], AddOns = [], Overrides = [] };
         _files.FilesToOpen = [new OpenedFile("changed.catalogue.json", DrawingFileSerializer.Serialize(changed))];
         var service = Service();
 
@@ -91,28 +91,28 @@ public sealed class CatalogueServiceTests
 
         var user = await Service().GetUserAsync();
         Assert.AreEqual(999, user.FindStandard(standard.Id!.Value)!.MinimumClearance);
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, user.Standards);
+        Assert.HasCount(TestCatalogue.Instance.Standards.Count, user.Standards);
     }
 
     [TestMethod]
     public async Task EndProfilesAreAddedToTheCatalogue()
     {
-        WithSampleCatalogue();
+        WithTestCatalogue();
         var service = Service();
 
         await service.AddEndProfilesAsync([NewProfile()]);
 
-        Assert.IsNotNull((await Service().GetUserAsync()).FindEndProfile("REGISTRY-1", SampleProfile.Scale));
+        Assert.IsNotNull((await Service().GetUserAsync()).FindEndProfile("REGISTRY-1", KnownProfile.Scale));
     }
 
     [TestMethod]
     public async Task ImportedFilesAreComparedWithTheCatalogue()
     {
-        WithSampleCatalogue();
+        WithTestCatalogue();
         _files.FilesToOpen =
         [
             new OpenedFile("new.tdendprofile", DrawingFileSerializer.Serialize(NewProfile())),
-            new OpenedFile("same.tdendprofile", DrawingFileSerializer.Serialize(SampleProfile)),
+            new OpenedFile("same.tdendprofile", DrawingFileSerializer.Serialize(KnownProfile)),
             new OpenedFile("bad.tdendprofile", "{"),
         ];
 
@@ -159,23 +159,23 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task CopyAndDeleteAUserProfile()
     {
-        WithSampleCatalogue();
+        WithTestCatalogue();
         var service = Service();
-        var copy = await service.CopyEndProfileAsync(SampleProfile.Id, "MY-PROFILE");
+        var copy = await service.CopyEndProfileAsync(KnownProfile.Id, "MY-PROFILE");
         Assert.IsNotNull((await service.GetAsync()).FindEndProfile(copy.Id));
 
         await service.DeleteEndProfileAsync(copy.Id);
 
         Assert.IsNull((await service.GetAsync()).FindEndProfile(copy.Id));
-        Assert.IsNotNull((await service.GetAsync()).FindEndProfile(SampleProfile.Id));
+        Assert.IsNotNull((await service.GetAsync()).FindEndProfile(KnownProfile.Id));
     }
 
     [TestMethod]
     public async Task ExportSavesTheUserCatalogueAsANewFile()
     {
-        WithSampleCatalogue();
+        WithTestCatalogue();
         var service = Service();
-        await service.CopyEndProfileAsync(SampleProfile.Id, "MY-PROFILE");
+        await service.CopyEndProfileAsync(KnownProfile.Id, "MY-PROFILE");
         _files.SaveAsName = "mine.tdcatalogue";
 
         var saved = await service.ExportAsync();
@@ -190,23 +190,23 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public void CopyNamesAreUnique()
     {
-        var name = string.Join(" ", SampleProfile.Designation, "copy");
-        var catalogue = SampleCatalogue.Instance with { EndProfiles = [.. SampleCatalogue.Instance.EndProfiles, SampleProfile.Copy(name)] };
-        Assert.AreEqual(string.Join(" ", name, "2"), CatalogueService.CopyName(SampleProfile.Designation, SampleProfile.Scale, catalogue, "copy"));
+        var name = string.Join(" ", KnownProfile.Designation, "copy");
+        var catalogue = TestCatalogue.Instance with { EndProfiles = [.. TestCatalogue.Instance.EndProfiles, KnownProfile.Copy(name)] };
+        Assert.AreEqual(string.Join(" ", name, "2"), CatalogueService.CopyName(KnownProfile.Designation, KnownProfile.Scale, catalogue, "copy"));
     }
 
     [TestMethod]
     public async Task TheModuleRegistrysCatalogueIsFetchedForTheScaleAndCountryInTheSettings()
     {
         await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { Scale = "H0", CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == "SE").Id, ApiKey = "secret-key" });
-        _registry.Json = SampleCatalogue.Json;
+        _registry.Json = TestCatalogue.Json;
 
         var preview = await Service().FetchFromModuleRegistryAsync();
 
         Assert.AreEqual(new Uri(ModuleRegistryClient.CatalogueUrl + "?scale=H0&country=SE"), _registry.Requested.Single());
         Assert.AreEqual("secret-key", _registry.Requests.Single().ApiKey, "The catalogue is fetched with the API key.");
         Assert.IsTrue(preview.HasEntries);
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, preview.Items);
+        Assert.HasCount(TestCatalogue.Instance.EndProfiles.Count, preview.Items);
         Assert.IsEmpty(preview.Problems);
     }
 
@@ -214,7 +214,7 @@ public sealed class CatalogueServiceTests
     public async Task WithoutScaleAndCountryTheWholeCatalogueIsFetched()
     {
         await WithApiKeyAsync();
-        _registry.Json = SampleCatalogue.Json;
+        _registry.Json = TestCatalogue.Json;
 
         await Service().FetchFromModuleRegistryAsync();
 
@@ -279,7 +279,7 @@ public sealed class CatalogueServiceTests
     /// <summary>A drawn profile that is the Registry's end profile 42, in the user's catalogue at <paramref name="revision"/>.</summary>
     private async Task<EndProfile> RegistryProfileAsync(int revision = 3)
     {
-        var profile = SampleProfile.Copy("REGISTRY-42").With(p =>
+        var profile = KnownProfile.Copy("REGISTRY-42").With(p =>
         {
             p.Revision = revision;
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42);
