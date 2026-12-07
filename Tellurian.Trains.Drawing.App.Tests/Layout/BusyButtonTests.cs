@@ -64,7 +64,7 @@ public sealed class BusyButtonTests
     public void TheCataloguePageFetchButtonIsABusyButton()
     {
         using var context = new AppTestContext();
-        context.Registry.Json = SampleCatalogue.Json;
+        context.Registry.Json = TestCatalogue.Json;
         context.UseApiKey();
         var page = context.Render<CataloguePage>();
 

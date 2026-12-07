@@ -79,7 +79,7 @@ public sealed class CatalogueTabsTests
         var page = Render(context, "endprofiles");
 
         var designations = page.FindAll(".end-profiles tbody tr td:nth-child(3)").Select(td => td.TextContent).ToArray();
-        CollectionAssert.AreEqual(SampleCatalogue.Instance.EndProfiles.InCatalogueOrder().Select(p => p.Designation).ToArray(), designations);
+        CollectionAssert.AreEqual(TestCatalogue.Instance.EndProfiles.InCatalogueOrder().Select(p => p.Designation).ToArray(), designations);
     }
 
     [TestMethod]
@@ -89,7 +89,7 @@ public sealed class CatalogueTabsTests
         context.UseApiKey();
         // The Registry's end profile with the same designation and scale as one of the user's, but other tracks: a file
         // import would leave the choice to the user; from the Registry it is taken.
-        var mine = SampleCatalogue.Instance.EndProfiles[0];
+        var mine = TestCatalogue.H0(TestCatalogue.FremoDoubleTrack);
         var registrys = mine.Copy(mine.Designation).With(p =>
         {
             p.Id = mine.Id;

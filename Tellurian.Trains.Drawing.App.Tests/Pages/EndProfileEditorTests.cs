@@ -54,7 +54,7 @@ public sealed class EndProfileEditorTests
     public void DrawingPageShowsTheEditorWithDerivedProperties()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("EDIT-ME");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("EDIT-ME");
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
 
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -69,7 +69,7 @@ public sealed class EndProfileEditorTests
     public void OverlappingTracksAreShownAsAProblem()
     {
         using var context = new AppTestContext();
-        var source = SampleCatalogue.Instance.EndProfiles[0];
+        var source = TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
         var profile = source.Copy("OVERLAPPING").With(edited => { edited.Tracks = [.. source.Tracks, source.Tracks[0].With(t => t.Label = "X")]; });
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
 
@@ -83,7 +83,7 @@ public sealed class EndProfileEditorTests
     public void ACatalogueProfileHasNoProblems()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("FINE");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("FINE");
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
 
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -96,7 +96,7 @@ public sealed class EndProfileEditorTests
     public void MirrorScrewHolesIsUndoable()
     {
         using var context = new AppTestContext();
-        var source = SampleCatalogue.Instance.EndProfiles[0];
+        var source = TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
         var profile = source.Copy("ONE-SIDED").With(edited => { edited.ScrewHoles = [.. source.ScrewHoles.Where(h => h.Center.X < -1)]; });
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -113,7 +113,7 @@ public sealed class EndProfileEditorTests
     public void HolesCanBeReappliedFromAnEndProfileOfTheSameStandard()
     {
         using var context = new AppTestContext();
-        var source = SampleCatalogue.Instance.EndProfiles.First(p => p.HasScrewHoles && p.HasOutline());
+        var source = TestCatalogue.Instance.EndProfiles.First(p => p.HasScrewHoles && p.HasOutline());
         var profile = source.Copy("NO-HOLES").With(edited => { edited.ScrewHoles = [new(new(0, -50), 8)]; });
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -132,7 +132,7 @@ public sealed class EndProfileEditorTests
     public void AScrewHoleCanBeMadeAnOptionalGuidePinHole()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("HOLES");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("HOLES");
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
         // The editor reopens with its stored selection (AP-7); a click on the canvas would need JS.
         var state = new EditorState(0, 0, 1, ["ScrewHole:0"]);
@@ -153,7 +153,7 @@ public sealed class EndProfileEditorTests
     public async Task SaveToCatalogueStoresTheProfile()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("TO-CATALOGUE");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("TO-CATALOGUE");
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
         page.WaitForElement("#save-to-catalogue").Click();
@@ -167,7 +167,7 @@ public sealed class EndProfileEditorTests
     {
         using var context = new AppTestContext();
         await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("REGISTRY-42").With(p =>
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("REGISTRY-42").With(p =>
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42));
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
@@ -184,7 +184,7 @@ public sealed class EndProfileEditorTests
     {
         using var context = new AppTestContext();
         await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
-        var profile = SampleCatalogue.Instance.EndProfiles[0].With(p =>
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).With(p =>
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 7));
         await context.Services.GetRequiredService<CatalogueService>().SaveEndProfileAsync(profile);
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().EditAsync(DrawingFileSerializer.Serialize(profile));
@@ -203,7 +203,7 @@ public sealed class EndProfileEditorTests
     public async Task AProfileThatIsntTheRegistrysHasNoUpload()
     {
         using var context = new AppTestContext();
-        var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(SampleCatalogue.Instance.EndProfiles[0].Copy("MINE")));
+        var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("MINE")));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
         page.WaitForElement("#save-to-catalogue");
@@ -215,7 +215,7 @@ public sealed class EndProfileEditorTests
     {
         using var context = new AppTestContext();
         var documents = context.Services.GetRequiredService<DrawingDocuments>();
-        var json = DrawingFileSerializer.Serialize(SampleCatalogue.Instance.EndProfiles[0].Copy("MINE"));
+        var json = DrawingFileSerializer.Serialize(TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("MINE"));
 
         var first = await documents.EditAsync(json);
         Assert.IsFalse(first.HasUnsavedChanges);
@@ -232,7 +232,7 @@ public sealed class EndProfileEditorTests
     {
         using var context = new AppTestContext();
         var documents = context.Services.GetRequiredService<DrawingDocuments>();
-        var json = DrawingFileSerializer.Serialize(SampleCatalogue.Instance.EndProfiles[0].Copy("SAVED"));
+        var json = DrawingFileSerializer.Serialize(TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("SAVED"));
         var stale = await documents.CreateAsync(json);
         context.Files.SaveAsName = "saved.tdendprofile";
         await documents.SaveAsync(stale.Id, saveAs: true);
@@ -246,7 +246,7 @@ public sealed class EndProfileEditorTests
     public void MeasuresFollowTheChosenOrigin()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("ORIGIN");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("ORIGIN");
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
         page.WaitForElement("#measure-origin");

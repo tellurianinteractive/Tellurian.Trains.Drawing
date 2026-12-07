@@ -23,7 +23,7 @@ public sealed class CataloguePageTests
         Assert.IsEmpty(page.FindAll(".standards tbody tr.add-on"));
         var endProfiles = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
         Assert.IsNotEmpty(endProfiles.FindAll(".end-profiles tbody tr"));
-        Assert.IsLessThan(SampleCatalogue.Instance.EndProfiles.Count, endProfiles.FindAll(".end-profiles tbody tr").Count);
+        Assert.IsLessThan(TestCatalogue.Instance.EndProfiles.Count, endProfiles.FindAll(".end-profiles tbody tr").Count);
     }
 
     // The catalogue opened without a tab, e.g. from the menu, shows the tab chosen last.
@@ -45,8 +45,8 @@ public sealed class CataloguePageTests
         using var context = new AppTestContext();
         context.UseCountry("SE");
         var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, page.FindAll(".end-profiles tbody tr"));
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, context.Render<CataloguePage>().FindAll(".standards tbody tr.standard"));
+        Assert.HasCount(TestCatalogue.Instance.EndProfiles.Count, page.FindAll(".end-profiles tbody tr"));
+        Assert.HasCount(TestCatalogue.Instance.Standards.Count, context.Render<CataloguePage>().FindAll(".standards tbody tr.standard"));
         Assert.IsTrue(page.FindAll(".end-profiles .badge").All(b => b.TextContent == "Built in"));
     }
 
@@ -54,7 +54,7 @@ public sealed class CataloguePageTests
     public void ImportPreviewSelectsNewProfilesAndImportsThem()
     {
         using var context = new AppTestContext();
-        var profile = SampleCatalogue.Instance.EndProfiles[0].Copy("REGISTRY-1");
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("REGISTRY-1");
         context.Files.FilesToOpen = [new OpenedFile("r.tdendprofile", DrawingFileSerializer.Serialize(profile))];
         var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
 
@@ -73,12 +73,13 @@ public sealed class CataloguePageTests
         using var context = new AppTestContext();
         context.UseCountry("SE");
         var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "endprofiles"));
-        var first = SampleCatalogue.Instance.EndProfiles.InCatalogueOrder().First();
+        // Only a drawn end profile can be copied; the first of the catalogue (scale 0) has no drawing.
+        var first = TestCatalogue.Instance.EndProfiles.InCatalogueOrder().First(p => p.HasOutline());
 
-        page.Find(".end-profiles tbody tr .actions button").Click();
+        page.FindAll(".end-profiles tbody tr").First(r => r.QuerySelector(".create-drawing") is null).QuerySelector(".actions button")!.Click();
 
         StringAssert.Contains(page.Find(".status").TextContent, string.Join(" ", first.Designation, "copy"));
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count + 1, page.FindAll(".end-profiles tbody tr"));
+        Assert.HasCount(TestCatalogue.Instance.EndProfiles.Count + 1, page.FindAll(".end-profiles tbody tr"));
     }
 
     [TestMethod]
@@ -95,11 +96,11 @@ public sealed class CataloguePageTests
     public void ImportingACatalogueFileFillsTheCatalogue()
     {
         using var context = new AppTestContext(withCatalogue: false);
-        context.Files.FilesToOpen = [new OpenedFile("sample.catalogue.json", SampleCatalogue.Json)];
+        context.Files.FilesToOpen = [new OpenedFile("test.catalogue.json", TestCatalogue.Json)];
         var page = context.Render<CataloguePage>();
 
         page.Find("#import-files").Click();
-        StringAssert.Contains(page.Find("#import-entries").TextContent, $"{SampleCatalogue.Instance.Standards.Count} standards");
+        StringAssert.Contains(page.Find("#import-entries").TextContent, $"{TestCatalogue.Instance.Standards.Count} standards");
         page.Find("#apply-import").Click();
 
         Assert.IsEmpty(page.FindAll("#catalogue-empty"));
@@ -109,7 +110,7 @@ public sealed class CataloguePageTests
     /// <summary>An end profile of the catalogue as the Module Registry gives one it has no drawing of.</summary>
     private static EndProfile Shapeless(AppTestContext context)
     {
-        var like = SampleCatalogue.Instance.EndProfiles[0];
+        var like = TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
         var profile = new EndProfile
         {
             Id = Guid.NewGuid(), Designation = "REGISTRY-SHAPELESS", Scale = like.Scale, Standards = [.. like.Standards],
@@ -136,7 +137,7 @@ public sealed class CataloguePageTests
     public void TheModuleRegistrysCatalogueIsImportedWithoutPreview()
     {
         using var context = new AppTestContext(withCatalogue: false);
-        context.Registry.Json = SampleCatalogue.Json;
+        context.Registry.Json = TestCatalogue.Json;
         context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
@@ -144,15 +145,15 @@ public sealed class CataloguePageTests
 
         page.WaitForAssertion(() => StringAssert.Contains(page.Find(".status").TextContent, "Imported from the Module Registry"));
         Assert.IsEmpty(page.FindAll(".import-preview"), "No preview: the Registry is the truth.");
-        Assert.HasCount(SampleCatalogue.Instance.EndProfiles.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.EndProfiles);
-        Assert.HasCount(SampleCatalogue.Instance.Standards.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.Standards);
+        Assert.HasCount(TestCatalogue.Instance.EndProfiles.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.EndProfiles);
+        Assert.HasCount(TestCatalogue.Instance.Standards.Count, context.Services.GetRequiredService<CatalogueService>().GetUserAsync().Result.Standards);
     }
 
     [TestMethod]
     public void TheImportIsConfirmedAboveTheListOfEndProfiles()
     {
         using var context = new AppTestContext(withCatalogue: false);
-        context.Files.FilesToOpen = [new OpenedFile("sample.catalogue.json", SampleCatalogue.Json)];
+        context.Files.FilesToOpen = [new OpenedFile("test.catalogue.json", TestCatalogue.Json)];
         context.UseApiKey();
         var page = context.Render<CataloguePage>();
 
