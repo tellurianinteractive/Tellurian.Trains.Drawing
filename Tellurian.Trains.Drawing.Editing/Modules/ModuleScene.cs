@@ -46,6 +46,9 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             if (Measure.PointToPolyline(point, new Polyline(joints[j].Points, isClosed: false)) <= tolerance) return Found(ModuleItem.OfJoint(j), out id);
         for (var t = tracks.Count - 1; t >= 0; t--)
             if (tracks[t] is not BufferStop && tracks[t].Routes().Any(r => Measure.PointToPolyline(point, r.Tessellate()) <= tolerance)) return Found(ModuleItem.OfTrack(tracks[t].Id), out id);
+        // A turntable by its rim, after the tracks that end on it.
+        for (var t = tracks.Count - 1; t >= 0; t--)
+            if (tracks[t] is Turntable turntable && turntable.IsOnRim(point, tolerance)) return Found(ModuleItem.OfTrack(turntable.Id), out id);
         foreach (var plate in document.Module.Drawing.EndPlates)
             if (Measure.PointToPolyline(point, new Polyline([plate.LeftCorner, plate.RightCorner], isClosed: false)) <= tolerance) return Found(ModuleItem.OfPlate(plate.Id), out id);
         id = default;
@@ -67,7 +70,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         if (id.TrackElementId is { } trackId)
         {
             if (document.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == trackId) is not { } element) return BoundingBox.Empty;
-            if (id.Kind == ModuleItemKind.Track) return element.Routes().Aggregate(BoundingBox.Empty, (box, r) => box.Union(r.Bounds));
+            if (id.Kind == ModuleItemKind.Track) return element is Turntable turntable ? turntable.Bounds : element.Routes().Aggregate(BoundingBox.Empty, (box, r) => box.Union(r.Bounds));
             var trackPoints = ModuleTrackPlan.Points(element);
             return id.Point < trackPoints.Count ? new(trackPoints[id.Point], trackPoints[id.Point]) : BoundingBox.Empty;
         }

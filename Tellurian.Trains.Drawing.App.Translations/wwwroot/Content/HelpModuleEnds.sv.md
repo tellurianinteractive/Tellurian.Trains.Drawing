@@ -14,6 +14,7 @@ En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen
 - Klicka på en ändplatta i ritningen för att markera den, och välj dess ändprofil här. Välj *Ingen ändprofil* för att ta bort den igen.
 - **Från övre kanten** placerar ändprofilen längs plattan, på bråkdelen av en millimeter: hur långt ändprofilens övre kant ligger från modulens övre kant. Övre kanten är samma sida av modulen i båda ändarna, överkanten när modulen ritas med sin första ände till vänster, så du mäter på samma sätt i varje ände. En plattas första ändprofil placeras vid övre kanten, på 0, och en annan ändprofil som väljs i dess ställe behåller sitt avstånd.
 - En ändprofil får vara smalare eller bredare än sin platta. Den del som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop i en banritning. Ett spår utanför plattan visas som ett fel.
+- En platta utan ändprofil visas bland ritningens problem tills den får en. En modul som konverterats från en SketchUp-fil med en katalog har redan de ändprofiler som passar dess plattor; plattor där ingen eller flera passar lämnas åt dig att ange här.
 
 ## Flera ändprofiler på en platta
 

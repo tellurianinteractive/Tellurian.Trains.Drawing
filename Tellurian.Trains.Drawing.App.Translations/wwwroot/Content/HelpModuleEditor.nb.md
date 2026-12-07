@@ -20,6 +20,7 @@ Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 - **Angre** og **Gjør om**, også med Ctrl+Z og Ctrl+Y.
 - **Slett** sletter den merkede grensen eller det merkede punktet, også med Delete-tasten.
 - **Skriv ut** skriver ut modultegningen alene med modulens navn, tilpasset en side i liggende format.
+- **Vis endeprofiler** tegner hver endeprofil ved siden av sin endeplate, sett utenfra modulen med skinnene mot platen, og et stiplet rektangel med teksten *Endeprofil mangler* ved siden av hver plate uten endeprofil. Det skrives også ut, slik at du kan sende tegningen til modulens eier for å bekrefte eller rette.
 
 ## Å bevege seg i tegningen
 

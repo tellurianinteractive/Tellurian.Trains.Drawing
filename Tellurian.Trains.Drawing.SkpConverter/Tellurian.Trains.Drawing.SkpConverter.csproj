@@ -29,6 +29,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Tellurian.Trains.Drawing.Import.Skp\Tellurian.Trains.Drawing.Import.Skp.csproj" />
+    <!-- The end profiles that fit an imported module's end plates (DefaultEndProfiles). -->
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Editing\Tellurian.Trains.Drawing.Editing.csproj" />
   </ItemGroup>
 
   <ItemGroup>

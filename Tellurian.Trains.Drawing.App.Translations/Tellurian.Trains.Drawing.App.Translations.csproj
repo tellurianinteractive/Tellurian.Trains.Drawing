@@ -6,8 +6,8 @@
        and cached by the service worker for offline use (ADR 0003). -->
 
   <ItemGroup>
-    <PackageReference Include="Tellurian.Localization" Version="1.5.0" />
-    <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
+    <PackageReference Include="Tellurian.Localization" Version="2.0.0" />
+    <PackageReference Include="Tellurian.Utilities" Version="3.0.1" />
   </ItemGroup>
 
 </Project>

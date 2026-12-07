@@ -40,7 +40,7 @@ public static class ModuleTrackPlan
             if (distinct.Count < 2) return content;
             return WithDrawing(content, content.Module.Drawing.With(edited =>
             {
-                edited.TrackElements = [.. edited.TrackElements, new FlexTrack { Path = PathDrawing.Polyline(distinct) }];
+                edited.TrackElements = [.. edited.TrackElements, new FlexTrack { Path = PathDrawing.Polyline(TurntableTracks.Radial(edited, distinct)) }];
                 edited.NumberTrackElements();
             }));
         });
@@ -89,6 +89,8 @@ public static class ModuleTrackPlan
             foreach (var id in whole)
             {
                 if (Track(drawing, id) is { } track) drawing = Replaced(drawing, track, [.. Points(track).Select(p => p + offset)]);
+                else if (drawing.TrackElements.FirstOrDefault(e => e.Id == id) is Turntable turntable)
+                    drawing = WithTurntable(drawing, turntable.Id, t => t.Center += offset);
             }
             foreach (var item in items.Where(i => i.Kind == ModuleItemKind.TrackPoint && !whole.Contains(i.Joint)))
             {
@@ -166,11 +168,43 @@ public static class ModuleTrackPlan
     private static IEnumerable<Point> OtherEnds(ModuleDrawing drawing, TrackElement track) =>
         drawing.TrackElements.Where(e => !ReferenceEquals(e, track)).SelectMany(e => e.Routes()).SelectMany(r => new[] { r.Start, r.End });
 
-    /// <summary><paramref name="drawing"/> with <paramref name="track"/> going through <paramref name="points"/>, drawn by hand now.</summary>
-    private static ModuleDrawing Replaced(ModuleDrawing drawing, FlexTrack track, IReadOnlyList<Point> points) =>
-        drawing.With(edited => edited.TrackElements = [.. edited.TrackElements.Select(e => e.Id == track.Id
-            ? e.With(changed => { ((FlexTrack)changed).Path = PathDrawing.Polyline(points); changed.IsGenerated = false; })
+    /// <summary>
+    /// Gives turntable <paramref name="id"/> the <paramref name="diameter"/>, mm, keeping its centre; a diameter that isn't
+    /// positive changes nothing.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetTurntableDiameter(int id, double diameter) =>
+        new EditCommand<ModuleFileContent>("Change turntable diameter", content =>
+            diameter > 0 && content.Module.Drawing.TrackElements.Any(e => e.Id == id && e is Turntable)
+                ? WithDrawing(content, WithTurntable(content.Module.Drawing, id, t => t.Diameter = diameter))
+                : content);
+
+    /// <summary>
+    /// Gives turntable <paramref name="id"/> the track angles, degrees (<see cref="Turntable.TrackAngles"/>); none, for tracks
+    /// anywhere round it.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetTurntableTrackAngles(int id, IReadOnlyList<double> angles) =>
+        new EditCommand<ModuleFileContent>("Change turntable track angles", content =>
+        {
+            ArgumentNullException.ThrowIfNull(angles);
+            if (!content.Module.Drawing.TrackElements.Any(e => e.Id == id && e is Turntable)) return content;
+            var normalized = TurntableTracks.Normalized(angles);
+            return WithDrawing(content, WithTurntable(content.Module.Drawing, id, t => t.TrackAngles = normalized.Count > 0 ? [.. normalized] : null));
+        });
+
+    private static ModuleDrawing WithTurntable(ModuleDrawing drawing, int id, Action<Turntable> change) =>
+        drawing.With(edited => edited.TrackElements = [.. edited.TrackElements.Select(e => e.Id == id && e is Turntable ? e.With(changed => change((Turntable)changed)) : e)]);
+
+    /// <summary>
+    /// <paramref name="drawing"/> with <paramref name="track"/> going through <paramref name="points"/>, drawn by hand now;
+    /// meeting a turntable's rim at right angles (<see cref="TurntableTracks"/>).
+    /// </summary>
+    private static ModuleDrawing Replaced(ModuleDrawing drawing, FlexTrack track, IReadOnlyList<Point> points)
+    {
+        var radial = TurntableTracks.Radial(drawing, points);
+        return drawing.With(edited => edited.TrackElements = [.. edited.TrackElements.Select(e => e.Id == track.Id
+            ? e.With(changed => { ((FlexTrack)changed).Path = PathDrawing.Polyline(radial); changed.IsGenerated = false; })
             : e)]);
+    }
 
     private static ModuleFileContent WithDrawing(ModuleFileContent content, ModuleDrawing drawing) =>
         content with { Module = content.Module.With(m => m.Drawing = drawing) };

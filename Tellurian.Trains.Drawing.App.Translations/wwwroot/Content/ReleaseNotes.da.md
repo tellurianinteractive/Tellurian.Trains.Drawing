@@ -1,5 +1,13 @@
 # Udgivelsesnoter
 
+## Version 0.15.0
+Udgivet 2026-12-07
+- *Importér modul fra DXF…* på startsiden laver en modultegning ud fra et modul, der er tegnet i et CAD-program som SketchUp og gemt som DXF-fil: omrids, endeplader, sektioner, arbejdsområder og spor. Hver endeplade får derefter sine endeprofiler, valgt blandt standardens endeprofiler, der passer til sporene, der er tegnet frem til den.
+- Hvor to spor krydser hinanden, markerer du krydsningen og vælger i panelet *Krydsning*, om den er en almindelig krydsning, et *Enkelt krydsningssporskifte* eller et *Dobbelt krydsningssporskifte*; *Anden side* flytter et enkelt krydsningssporskifte til den anden stumpe vinkel. Krydsningssporskifter tegnes som streger ved siden af sporene.
+- Drejeskiver: en importeret cirkel på størrelse med en drejeskive, som spor møder, tegnes som en drejeskive. Markér den for at ændre *Diameter* og *Sporvinkler*, eller træk i kanten for at flytte den; sporene ender vinkelret på kanten.
+- *Vis endeprofiler* i panelet *Redigér* tegner hver endeprofil ved siden af sin endeplade, set udefra modulet, og *Endeprofil mangler* ved hver plade uden endeprofil, også ved udskrift, så tegningen kan sendes til modulets ejer til bekræftelse eller rettelse.
+- En endeplade uden endeprofil står i problemlisten, indtil den får en.
+
 ## Version 0.14.0
 Udgivet 2026-12-02
 - Et moduls spor tegnes med værktøjet *Spor*, punkt for punkt, som linjer mellem punkterne. Punkterne fastgøres til sporenes ender, til andre spors punkter og linjer og til endeprofilernes sporplaceringer; dobbeltklik eller Enter afslutter sporet. Et spor, der begynder eller slutter på et andet spor, også mellem dets punkter, grener af fra det som et sporskifte.

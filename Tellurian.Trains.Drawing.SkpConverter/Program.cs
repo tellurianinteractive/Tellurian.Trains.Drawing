@@ -1,4 +1,5 @@
 using System.Text;
+using Tellurian.Trains.Drawing.Import;
 using Tellurian.Trains.Drawing.Import.Skp;
 using Tellurian.Trains.Drawing.Model;
 using Tellurian.Trains.Drawing.SkpConverter;
@@ -34,7 +35,22 @@ if (SketchUpLibrary.Find(options.Sdk) is not { } library)
     return NothingDone;
 }
 
-var report = new List<string> { $"SketchUp API: {library}", "" };
+Catalogue? catalogue = null;
+if (options.Catalogue is { } cataloguePath)
+{
+    try
+    {
+        catalogue = DrawingFileSerializer.DeserializeCatalogue(File.ReadAllText(cataloguePath));
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DrawingFileException)
+    {
+        Console.Error.WriteLine($"The catalogue {cataloguePath} can't be read: {ex.Message}");
+        return NothingDone;
+    }
+}
+
+var importOptions = new ImportOptions { Scale = options.Scale };
+var report = new List<string> { $"SketchUp API: {library}", $"Scale: 1:{options.Scale}", $"Catalogue: {(options.Catalogue is null ? "none, no end profiles given" : Path.GetFullPath(options.Catalogue))}", "" };
 void Write(string line)
 {
     Console.WriteLine(line);
@@ -53,18 +69,21 @@ using (var session = SketchUpSession.Open(library))
             skipped++;
             continue;
         }
-        var result = session.Import(conversion.Source, conversion.Name);
+        var result = session.Import(conversion.Source, conversion.Name, importOptions);
+        EndProfiling? endProfiles = null;
         if (result.Import.Module is { } module)
         {
+            var (content, given) = EndProfiling.Complete(module, catalogue, options.Scale);
+            endProfiles = given;
             Directory.CreateDirectory(Path.GetDirectoryName(conversion.Target)!);
-            File.WriteAllText(conversion.Target, ModuleDrawFiles.Serialize(ModuleFileContent.Create(module, _ => null)));
+            File.WriteAllText(conversion.Target, ModuleDrawFiles.Serialize(content));
             converted++;
         }
         else
         {
             failed++;
         }
-        foreach (var line in ConversionReport.Describe(conversion, result)) Write(line);
+        foreach (var line in ConversionReport.Describe(conversion, result, endProfiles)) Write(line);
     }
 }
 

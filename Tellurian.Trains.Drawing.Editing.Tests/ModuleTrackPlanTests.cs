@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tellurian.Trains.Drawing.Editing.Commands;
 using Tellurian.Trains.Drawing.Editing.Modules;
 using Tellurian.Trains.Drawing.Editing.Snapping;
@@ -40,6 +41,98 @@ public sealed class ModuleTrackPlanTests
     }
 
     private static FlexTrack Track(ModuleFileContent content, int id) => ModuleTrackPlan.Track(content.Module.Drawing, id)!;
+
+    /// <summary>The station with a turntable 200 mm across round (500, 300), as imported from a drawing.</summary>
+    private static (ModuleFileContent Content, int TurntableId) WithTurntable()
+    {
+        var content = Station();
+        var drawing = content.Module.Drawing.With(d =>
+        {
+            d.TrackElements = [.. d.TrackElements, new Turntable { Center = new(500, 300), Diameter = 200 }];
+            d.NumberTrackElements();
+        });
+        content = content with { Module = content.Module.With(m => m.Drawing = drawing) };
+        return (content, content.Module.Drawing.TrackElements.OfType<Turntable>().Single().Id);
+    }
+
+    [TestMethod]
+    public void ATurntableIsSelectedByItsRimAndGetsANewDiameter()
+    {
+        var (content, id) = WithTurntable();
+
+        Assert.IsTrue(Scene.TryHitTest(content, new(600, 300), 2, out var item), "The rim, 100 mm right of the centre.");
+        Assert.AreEqual(ModuleItem.OfTrack(id), item);
+        Assert.AreEqual(new BoundingBox(new(400, 200), new(600, 400)), Scene.BoundsOf(content, item));
+        Assert.IsFalse(Scene.TryHitTest(content, new(500, 300), 2, out _), "Not inside the pit.");
+
+        var changed = ModuleTrackPlan.SetTurntableDiameter(id, 250).Apply(content);
+        Assert.AreEqual(250, changed.Module.Drawing.TrackElements.OfType<Turntable>().Single().Diameter);
+        Assert.AreSame(content, ModuleTrackPlan.SetTurntableDiameter(id, 0).Apply(content), "A diameter must be positive.");
+    }
+
+    [TestMethod]
+    public void ATrackDrawnToTheRimMeetsItAtRightAngles()
+    {
+        var (content, _) = WithTurntable();
+
+        // From (900, 500) to a point 2 mm outside the rim due east of the centre, round the rim from where the track points at it.
+        var near = new Point(500, 300) + (Vector.FromAngle(new Angle(0), 102));
+        var added = ModuleTrackPlan.Add([new(900, 500), near]).Apply(content);
+
+        var points = ModuleTrackPlan.Points(added.Module.Drawing.TrackElements[^1]);
+        var expected = new Point(500, 300) + ((new Point(900, 500) - new Point(500, 300)).Normalized * 100);
+        Assert.IsTrue(points[^1].IsCloseTo(expected, 1e-9), $"The end moves round the rim to where the track points at the centre: {points[^1]}.");
+    }
+
+    [TestMethod]
+    public void ATrackDrawnToTheRimGoesToTheNearestTrackAngle()
+    {
+        var (content, id) = WithTurntable();
+        content = ModuleTrackPlan.SetTurntableTrackAngles(id, [0, 30, 60]).Apply(content);
+
+        // Towards the centre it would meet the rim at about 26.6°: the nearest track angle is 30°.
+        var added = ModuleTrackPlan.Add([new(900, 500), new Point(500, 300) + Vector.FromAngle(new Angle(0), 102)]).Apply(content);
+
+        var end = ModuleTrackPlan.Points(added.Module.Drawing.TrackElements[^1])[^1];
+        Assert.IsTrue(end.IsCloseTo(new Point(500, 300) + Vector.FromAngle(new Angle(30), 100), 1e-9), $"At 30° on the rim: {end}.");
+    }
+
+    [TestMethod]
+    public void TrackAnglesAreSetInOrderOnceEachAndClearedWhenEmpty()
+    {
+        var (content, id) = WithTurntable();
+
+        var set = ModuleTrackPlan.SetTurntableTrackAngles(id, [370, 20, 10, -20]).Apply(content);
+        var cleared = ModuleTrackPlan.SetTurntableTrackAngles(id, []).Apply(set);
+
+        CollectionAssert.AreEqual(new List<double> { 10, 20, 340 }, set.Module.Drawing.TrackElements.OfType<Turntable>().Single().TrackAngles);
+        Assert.IsNull(cleared.Module.Drawing.TrackElements.OfType<Turntable>().Single().TrackAngles, "Tracks may meet it anywhere.");
+    }
+
+    [TestMethod]
+    [DataRow("en", "0, 15, 30.5", new[] { 0.0, 15, 30.5 })]
+    [DataRow("sv", "0; 15; 30,5", new[] { 0.0, 15, 30.5 })]
+    [DataRow("en", "30 0 15", new[] { 0.0, 15, 30 })]
+    [DataRow("en", "", new double[0])]
+    public void TrackAnglesAreReadInTheLanguagesWay(string language, string text, double[] expected)
+    {
+        var culture = CultureInfo.GetCultureInfo(language);
+
+        Assert.IsTrue(TurntableTracks.TryParseAngles(text, culture, out var angles));
+        CollectionAssert.AreEqual(expected, angles.ToArray());
+        Assert.IsFalse(TurntableTracks.TryParseAngles("0, ten", CultureInfo.GetCultureInfo("en"), out _));
+        Assert.AreEqual(expected.Length == 0 ? "" : string.Join($"{culture.TextInfo.ListSeparator} ", expected.Select(a => a.ToString("0.#", culture))), TurntableTracks.FormatAngles(angles, culture));
+    }
+
+    [TestMethod]
+    public void MovingATurntableMovesItsCentre()
+    {
+        var (content, id) = WithTurntable();
+
+        var moved = ModuleTrackPlan.Move([ModuleItem.OfTrack(id)], new Vector(50, -20)).Apply(content);
+
+        Assert.AreEqual(new Point(550, 280), moved.Module.Drawing.TrackElements.OfType<Turntable>().Single().Center);
+    }
 
     [TestMethod]
     public void TrackIsAddedThroughItsPointsAndJoinsTheStraightTracks()

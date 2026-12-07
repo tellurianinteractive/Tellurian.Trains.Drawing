@@ -546,6 +546,13 @@
   <data name="TrackElement_Turnout" xml:space="preserve"><value>Sporveksel</value></data>
   <data name="TrackElement_Crossing" xml:space="preserve"><value>Sporkryss</value></data>
   <data name="TrackElement_DoubleSlip" xml:space="preserve"><value>Dobbel kryssveksel</value></data>
+  <data name="TrackElement_Turntable" xml:space="preserve"><value>Svingskive</value></data>
+  <data name="TurntableDiameter" xml:space="preserve"><value>Diameter</value></data>
+  <data name="TurntableHelp" xml:space="preserve"><value>Svingskiven tegnes som en sirkel som spor ender ved i rett vinkel. Endre diameteren og vinklene der spor møter den her; dra i kanten for å flytte den.</value></data>
+  <data name="TurntableTrackAngles" xml:space="preserve"><value>Sporvinkler</value></data>
+  <data name="TurntableTrackAnglesHelp" xml:space="preserve"><value>Retningene fra midten, i grader mot klokken, der spor møter kanten, f.eks. 0; 15; 30. Et spor du tegner til kanten, ender ved den nærmeste. La feltet stå tomt hvis spor kan møte kanten hvor som helst.</value></data>
+  <data name="TurntableTrackAnglesAnywhere" xml:space="preserve"><value>Hvor som helst</value></data>
+  <data name="TurntableTrackAnglesInvalid" xml:space="preserve"><value>Angi vinklene som tall, f.eks. 0; 15; 30.</value></data>
   <data name="TracksHelp" xml:space="preserve"><value>Legg til sporene som tog planlegges på, og angi hvilket spor hvert sporelement er en del av. Hver modul har minst ett spor: et gjennomgående spor eller et spor som ender.</value></data>
   <data name="NoTrackElements" xml:space="preserve"><value>Denne modulen har ingen sporelementer.</value></data>
   <data name="OperationLocation" xml:space="preserve"><value>Driftssted</value></data>
@@ -643,6 +650,7 @@
   <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} lukkede figurer, f.eks. bokstaver i tekst, ble utelatt.</value></data>
   <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Spor som var skjult bak tekst, ble skjøtt sammen igjen på {0} steder.</value></data>
   <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>En sirkel med et spor gjennom ble utelatt: den kan være en svingskive, som du tegner for hånd.</value></data>
+  <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>En sirkel på størrelse med en svingskive, som spor møter, tegnes som svingskive.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det er spor i mer enn én del av tegningen; bare delen med flest spor ble importert.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En seksjonsgrense kunne ikke brukes: den deler ikke modulen fra kant til kant.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Endeprofiler</value></data>
@@ -661,4 +669,9 @@
   <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Enkel kryssveksel</value></data>
   <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Dobbel kryssveksel</value></data>
   <data name="SlipOtherSide" xml:space="preserve"><value>Andre siden</value></data>
+  <data name="ShowEndProfiles" xml:space="preserve"><value>Vis endeprofiler</value></data>
+  <data name="ShowEndProfilesHelp" xml:space="preserve"><value>Tegner hver endeprofil ved siden av sin endeplate, også ved utskrift, slik at tegningen kan kontrolleres med sine endeprofiler, for eksempel av modulens eier.</value></data>
+  <data name="EndProfileMissing" xml:space="preserve"><value>Endeprofil mangler</value></data>
+  <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Endeplate {0} har ingen endeprofil: angi den under Ender.</value></data>
+  <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: en annen endeprofil med samme skala, bredde og antall spor er allerede standardvalget.</value></data>
 </root>

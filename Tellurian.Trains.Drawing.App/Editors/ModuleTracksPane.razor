@@ -14,7 +14,7 @@
     var module = Content.Module;
     var drawing = module.Drawing;
     var tracks = module.Tracks.OrderBy(t => t.DisplayOrder).ToList();
-    var elements = drawing.TrackElements.Where(e => e is not BufferStop).ToList();
+    var elements = drawing.TrackElements.Where(e => e is not (BufferStop or Turntable)).ToList();
     var selected = tracks.FirstOrDefault(t => t.Id == _selected);
 }
 <EditorPane Class="tracks-pane" Title="@T["Tracks"]" Help="ModuleTracks" Problems="Problems(T, module, EndProfiles).Count()">
@@ -207,7 +207,7 @@
         ArgumentNullException.ThrowIfNull(T);
         ArgumentNullException.ThrowIfNull(module);
         var tracks = module.Tracks;
-        var elements = module.Drawing.TrackElements.Where(e => e is not BufferStop).ToList();
+        var elements = module.Drawing.TrackElements.Where(e => e is not (BufferStop or Turntable)).ToList();
         var shown = new HashSet<string>();
         foreach (var problem in StationTrackValidation.Validate(module, endProfiles))
         {

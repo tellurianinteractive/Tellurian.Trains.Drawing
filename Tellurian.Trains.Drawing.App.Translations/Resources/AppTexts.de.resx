@@ -546,6 +546,13 @@
   <data name="TrackElement_Turnout" xml:space="preserve"><value>Weiche</value></data>
   <data name="TrackElement_Crossing" xml:space="preserve"><value>Kreuzung</value></data>
   <data name="TrackElement_DoubleSlip" xml:space="preserve"><value>Doppelkreuzungsweiche</value></data>
+  <data name="TrackElement_Turntable" xml:space="preserve"><value>Drehscheibe</value></data>
+  <data name="TurntableDiameter" xml:space="preserve"><value>Durchmesser</value></data>
+  <data name="TurntableHelp" xml:space="preserve"><value>Die Drehscheibe wird als Kreis gezeichnet, an dem Gleise rechtwinklig enden. Ändere hier ihren Durchmesser und die Winkel, in denen Gleise auf sie treffen; ziehe am Rand, um sie zu verschieben.</value></data>
+  <data name="TurntableTrackAngles" xml:space="preserve"><value>Gleiswinkel</value></data>
+  <data name="TurntableTrackAnglesHelp" xml:space="preserve"><value>Die Richtungen von der Mitte, in Grad gegen den Uhrzeigersinn, in denen Gleise auf den Rand treffen, z. B. 0; 15; 30. Ein Gleis, das du zum Rand zeichnest, endet beim nächsten. Lass das Feld leer, wenn Gleise überall auf den Rand treffen dürfen.</value></data>
+  <data name="TurntableTrackAnglesAnywhere" xml:space="preserve"><value>Überall</value></data>
+  <data name="TurntableTrackAnglesInvalid" xml:space="preserve"><value>Gib die Winkel als Zahlen an, z. B. 0; 15; 30.</value></data>
   <data name="TracksHelp" xml:space="preserve"><value>Füge die Gleise hinzu, auf denen Züge geplant werden, und gib an, zu welchem Gleis jedes Gleiselement gehört. Jedes Modul hat mindestens ein Gleis: ein durchgehendes Gleis oder ein endendes Gleis.</value></data>
   <data name="NoTrackElements" xml:space="preserve"><value>Dieses Modul hat keine Gleiselemente.</value></data>
   <data name="OperationLocation" xml:space="preserve"><value>Betriebsstelle</value></data>
@@ -643,6 +650,7 @@
   <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} geschlossene Formen, etwa Buchstaben von Text, wurden weggelassen.</value></data>
   <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Hinter Text verdeckte Gleise wurden an {0} Stellen wieder verbunden.</value></data>
   <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>Ein Kreis mit einem Gleis hindurch wurde weggelassen: Es kann eine Drehscheibe sein, die du von Hand zeichnest.</value></data>
+  <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>Ein Kreis in der Größe einer Drehscheibe, auf den Gleise treffen, wird als Drehscheibe gezeichnet.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Es gibt Gleise in mehr als einem Teil der Zeichnung; nur der Teil mit den meisten Gleisen wurde importiert.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>Eine Segmentgrenze konnte nicht verwendet werden: Sie teilt das Modul nicht von Rand zu Rand.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Endprofile</value></data>
@@ -661,4 +669,9 @@
   <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Einfache Kreuzungsweiche</value></data>
   <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Doppelte Kreuzungsweiche</value></data>
   <data name="SlipOtherSide" xml:space="preserve"><value>Andere Seite</value></data>
+  <data name="ShowEndProfiles" xml:space="preserve"><value>Endprofile zeigen</value></data>
+  <data name="ShowEndProfilesHelp" xml:space="preserve"><value>Zeichnet jedes Endprofil neben sein Kopfstück, auch beim Drucken, damit die Zeichnung mit ihren Endprofilen geprüft werden kann, zum Beispiel vom Besitzer des Moduls.</value></data>
+  <data name="EndProfileMissing" xml:space="preserve"><value>Endprofil fehlt</value></data>
+  <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Kopfstück {0} hat kein Endprofil: Gib es unter Enden an.</value></data>
+  <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: ein anderes Endprofil mit demselben Maßstab, derselben Breite und Gleiszahl ist schon die Vorgabe.</value></data>
 </root>

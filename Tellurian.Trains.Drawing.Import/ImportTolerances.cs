@@ -9,6 +9,12 @@ public static class ImportTolerances
     /// <summary>Two lines meeting in a point continue each other when they are this close to straight, degrees.</summary>
     public const double StraightAngle = 0.5;
 
+    /// <summary>
+    /// Where two lines cross, as a track and a section divider, each goes on through the point within this angle, degrees:
+    /// a curve drawn with straight segments may bend there, since SketchUp splits it where the divider meets it.
+    /// </summary>
+    public const double CrossingBend = 15;
+
     /// <summary>A track continues through a point, as along a curve or into a turnout's branch, within this angle, degrees.</summary>
     public const double BranchAngle = 30;
 
@@ -39,6 +45,13 @@ public static class ImportTolerances
     /// </summary>
     public const double MinWorkAreaWidth = 50;
 
+    /// <summary>
+    /// A line along at least this share of the perimeter of a narrow part without tracks is one of its long sides: a
+    /// strip between two such lines with tracks on both sides is a slot cut into the module, which modules never have, so
+    /// its long sides are tracks.
+    /// </summary>
+    public const double StripSideShare = 0.25;
+
     /// <summary>The largest distance between an arc and the straight lines it is drawn with.</summary>
     public const double ArcChord = 0.5;
 
@@ -47,4 +60,31 @@ public static class ImportTolerances
 
     /// <summary>The fewest corners of a polygon taken for a turntable's circle.</summary>
     public const int TurntableCorners = 12;
+
+    /// <summary>
+    /// The shortest locomotive, prototype millimetres, that a circle must hold to be a turntable: divided by the scale,
+    /// the smallest diameter.
+    /// </summary>
+    public const double MinTurntableLocomotive = 5000;
+
+    /// <summary>
+    /// The longest locomotive, prototype millimetres, that a turntable is taken to be built for: divided by the scale and
+    /// times <see cref="TurntablePitMargin"/>, the largest diameter.
+    /// </summary>
+    public const double MaxTurntableLocomotive = 25000;
+
+    /// <summary>
+    /// How much longer than the longest locomotive it turns a turntable's pit may be: Lokstationen's pit, 318 mm across,
+    /// is 27.6 m in H0.
+    /// </summary>
+    public const double TurntablePitMargin = 1.2;
+
+    /// <summary>
+    /// How far a track's angle round a turntable may be from the turntable's regular spacing of tracks and still be moved
+    /// onto it, degrees; one further off is rounded to a whole degree.
+    /// </summary>
+    public const double TrackAngleSnap = 1;
+
+    /// <summary>The scale a drawing is taken to be in when none is given: 1:87, H0.</summary>
+    public const double DefaultScale = 87;
 }

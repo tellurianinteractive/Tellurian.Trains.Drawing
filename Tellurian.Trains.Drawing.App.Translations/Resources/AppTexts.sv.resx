@@ -546,6 +546,13 @@
   <data name="TrackElement_Turnout" xml:space="preserve"><value>Växel</value></data>
   <data name="TrackElement_Crossing" xml:space="preserve"><value>Spårkors</value></data>
   <data name="TrackElement_DoubleSlip" xml:space="preserve"><value>Dubbel korsningsväxel</value></data>
+  <data name="TrackElement_Turntable" xml:space="preserve"><value>Vändskiva</value></data>
+  <data name="TurntableDiameter" xml:space="preserve"><value>Diameter</value></data>
+  <data name="TurntableHelp" xml:space="preserve"><value>Vändskivan ritas som en cirkel som spår slutar vid i rät vinkel. Ändra dess diameter och vinklarna där spår möter den här; dra i kanten för att flytta den.</value></data>
+  <data name="TurntableTrackAngles" xml:space="preserve"><value>Spårvinklar</value></data>
+  <data name="TurntableTrackAnglesHelp" xml:space="preserve"><value>Riktningarna från mitten, i grader moturs, där spår möter kanten, t.ex. 0; 15; 30. Ett spår som du ritar till kanten hamnar vid den närmaste. Lämna tomt om spår får möta kanten var som helst.</value></data>
+  <data name="TurntableTrackAnglesAnywhere" xml:space="preserve"><value>Var som helst</value></data>
+  <data name="TurntableTrackAnglesInvalid" xml:space="preserve"><value>Ange vinklarna som tal, t.ex. 0; 15; 30.</value></data>
   <data name="TracksHelp" xml:space="preserve"><value>Lägg till de spår som tåg planeras på, och ange vilket spår varje spårelement är en del av. Varje modul har minst ett spår: ett genomgående spår eller ett spår som slutar.</value></data>
   <data name="NoTrackElements" xml:space="preserve"><value>Den här modulen har inga spårelement.</value></data>
   <data name="OperationLocation" xml:space="preserve"><value>Driftplats</value></data>
@@ -643,6 +650,7 @@
   <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} slutna figurer, t.ex. bokstäver i text, utelämnades.</value></data>
   <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Spår som doldes bakom text sammanfogades igen på {0} ställen.</value></data>
   <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>En cirkel med ett spår genom sig utelämnades: den kan vara en vändskiva, som du ritar för hand.</value></data>
+  <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>En cirkel av en vändskivas storlek som spår möter ritas som vändskiva.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Det finns spår i mer än en del av ritningen; bara delen med flest spår importerades.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgräns kunde inte användas: den delar inte modulen från kant till kant.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>Ändprofiler</value></data>
@@ -661,4 +669,9 @@
   <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Enkel korsningsväxel</value></data>
   <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Dubbel korsningsväxel</value></data>
   <data name="SlipOtherSide" xml:space="preserve"><value>Andra sidan</value></data>
+  <data name="ShowEndProfiles" xml:space="preserve"><value>Visa ändprofiler</value></data>
+  <data name="ShowEndProfilesHelp" xml:space="preserve"><value>Ritar varje ändprofil bredvid sin ändplatta, även vid utskrift, så att ritningen kan kontrolleras med sina ändprofiler, till exempel av modulens ägare.</value></data>
+  <data name="EndProfileMissing" xml:space="preserve"><value>Ändprofil saknas</value></data>
+  <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Ändplatta {0} har ingen ändprofil: ange den under Ändar.</value></data>
+  <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: en annan ändprofil med samma skala, bredd och antal spår är redan standardval.</value></data>
 </root>

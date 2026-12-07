@@ -14,21 +14,27 @@ namespace Tellurian.Trains.Drawing.Import;
 /// </summary>
 public static class ModuleImporter
 {
-    /// <summary>Imports the module drawn in the DXF file in <paramref name="dxf"/>, naming it <paramref name="name"/>.</summary>
-    public static ModuleImportResult Import(Stream dxf, string name)
+    /// <summary>
+    /// Imports the module drawn in the DXF file in <paramref name="dxf"/>, naming it <paramref name="name"/>; in H0 unless
+    /// <paramref name="options"/> give another scale.
+    /// </summary>
+    public static ModuleImportResult Import(Stream dxf, string name, ImportOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(dxf);
-        return Read(() => DxfReader.Read(dxf), name);
+        return Read(() => DxfReader.Read(dxf), name, options ?? ImportOptions.Default);
     }
 
-    /// <summary>Imports the module drawn in <paramref name="dxfText"/>, the text of a DXF file, naming it <paramref name="name"/>.</summary>
-    public static ModuleImportResult Import(string dxfText, string name)
+    /// <summary>
+    /// Imports the module drawn in <paramref name="dxfText"/>, the text of a DXF file, naming it <paramref name="name"/>; in
+    /// H0 unless <paramref name="options"/> give another scale.
+    /// </summary>
+    public static ModuleImportResult Import(string dxfText, string name, ImportOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(dxfText);
-        return Read(() => DxfReader.Parse(dxfText), name);
+        return Read(() => DxfReader.Parse(dxfText), name, options ?? ImportOptions.Default);
     }
 
-    private static ModuleImportResult Read(Func<CadDrawing> read, string name)
+    private static ModuleImportResult Read(Func<CadDrawing> read, string name, ImportOptions options)
     {
         CadDrawing drawing;
         try
@@ -39,13 +45,14 @@ public static class ModuleImporter
         {
             return new() { Findings = [new(ImportFindingCode.UnreadableFile, ex.Message)] };
         }
-        return Import(drawing, name);
+        return Import(drawing, name, options);
     }
 
-    /// <summary>Imports the module drawn in <paramref name="drawing"/>, naming it <paramref name="name"/>.</summary>
-    internal static ModuleImportResult Import(CadDrawing drawing, string name)
+    /// <summary>Imports the module drawn in <paramref name="drawing"/>, naming it <paramref name="name"/>; in H0 unless <paramref name="options"/> give another scale.</summary>
+    internal static ModuleImportResult Import(CadDrawing drawing, string name, ImportOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(drawing);
+        options ??= ImportOptions.Default;
         var findings = new List<ImportFinding>();
         if (!drawing.HasUnits) findings.Add(new(ImportFindingCode.UnitsAssumed, "The file doesn't state its units; they are taken to be millimetres."));
         if (drawing.IgnoredEntities.Count > 0)
@@ -54,8 +61,12 @@ public static class ModuleImporter
             findings.Add(new(ImportFindingCode.EntitiesIgnored, $"Left out: {ignored}.") { Count = drawing.IgnoredEntities.Values.Sum() });
         }
 
-        var cleaned = TextRemoval.Clean(LineNetwork.Build(drawing.Lines.Select(l => (l.Start, l.End))));
-        if (ModuleRecognizer.Recognize(cleaned.Network, findings) is not { } recognized) return new() { Findings = findings };
+        // Turntables first, before text removal takes their circles for letters.
+        var (found, lines) = TurntableFinder.Find(LineNetwork.Build(drawing.Lines.Select(l => (l.Start, l.End))), options);
+        var cleaned = TextRemoval.Clean(lines);
+        if (ModuleRecognizer.Recognize(cleaned.Network, findings, found) is not { } recognized) return new() { Findings = findings };
+        var outlinePolygon = new Polyline([.. recognized.Outline], isClosed: true);
+        var turntables = found.Where(t => outlinePolygon.Contains(t.Center)).ToList();
 
         var plates = Plates(recognized);
         if (plates.Count == 0)
@@ -71,7 +82,7 @@ public static class ModuleImporter
         {
             EndPlates = [.. plates.Select((p, i) => new ModuleEndPlate { Id = i + 1, Pose = p.Pose with { Position = Moved(p.Pose.Position) }, Width = p.Width })],
             Sides = Sides(recognized.Outline, plates, Moved),
-            TrackElements = Tracks(recognized, Moved),
+            TrackElements = WithTurntables(Tracks(recognized, turntables, Moved), turntables, Moved),
             OperatorSpaces = [.. recognized.WorkAreas.Select(area => new OperatorSpace { Area = PathDrawing.Polyline(area.Select(Moved), isClosed: true) })],
         };
         moduleDrawing.NumberTrackElements();
@@ -81,6 +92,8 @@ public static class ModuleImporter
             findings.Add(new(ImportFindingCode.ShapesRemoved, string.Create(CultureInfo.InvariantCulture, $"{cleaned.RemovedShapes} closed shapes, such as letters of text, were left out.")) { Count = cleaned.RemovedShapes });
         if (cleaned.Joins > 0)
             findings.Add(new(ImportFindingCode.TracksJoinedAcrossText, string.Create(CultureInfo.InvariantCulture, $"Tracks hidden behind text were joined again in {cleaned.Joins} places.")) { Count = cleaned.Joins });
+        foreach (var turntable in turntables)
+            findings.Add(new(ImportFindingCode.TurntableDrawn, string.Create(CultureInfo.InvariantCulture, $"A circle {turntable.Diameter:0} mm across is drawn as a turntable.")) { At = Moved(turntable.Center) });
         foreach (var centre in cleaned.Turntables)
             findings.Add(new(ImportFindingCode.PossibleTurntable, "A circle with a track through it was left out: it may be a turntable, which is drawn by hand.") { At = Moved(centre) });
 
@@ -159,9 +172,9 @@ public static class ModuleImporter
     /// The tracks as the editor draws them (<c>ModuleTrackPlan</c>): each a polyline that goes on through the points where
     /// it continues within <see cref="ImportTolerances.BranchAngle"/>, the straightest way: through a crossing, along the
     /// main track of a turnout, round the bends of a curve. A turnout's branch ends on the track it leaves. A buffer stop
-    /// is where a track ends inside the module.
+    /// is where a track ends inside the module, but not on a turntable's rim.
     /// </summary>
-    private static List<TrackElement> Tracks(RecognizedModule module, Func<Point, Point> moved)
+    private static List<TrackElement> Tracks(RecognizedModule module, List<FoundTurntable> turntables, Func<Point, Point> moved)
     {
         var network = LineNetwork.Build(module.Tracks);
         var partners = NetworkAnalysis.Partners(network, _ => true, ImportTolerances.BranchAngle);
@@ -188,7 +201,8 @@ public static class ModuleImporter
             var forward = Onward(2 * edge + 1);
             backward.Reverse();
             IEnumerable<int> nodes = [.. backward, network.Edges[edge].A, network.Edges[edge].B, .. forward];
-            elements.Add(new FlexTrack { Path = PathDrawing.Polyline(WithoutStraightPoints([.. nodes.Select(n => moved(network.Nodes[n]))])) });
+            var points = WithoutStraightPoints([.. nodes.Select(n => network.Nodes[n])]);
+            elements.Add(new FlexTrack { Path = PathDrawing.Polyline(points.Select(moved)) });
         }
         for (var node = 0; node < network.Nodes.Count; node++)
         {
@@ -196,9 +210,49 @@ public static class ModuleImporter
             if (ends.Count != 1) continue;
             var point = network.Nodes[node];
             if (NetworkAnalysis.ToEdge(module.Outline, point).Distance <= ImportTolerances.Snap) continue;
+            if (turntables.Exists(t => t.IsOnRim(point, ImportTolerances.EdgeDistance))) continue;
             elements.Add(new BufferStop { Pose = new Pose(moved(point), network.Direction(ends[0])) });
         }
         return elements;
+    }
+
+    /// <summary>
+    /// The tracks with the turntables, each with its <see cref="Turntable.TrackAngles"/>: the directions of the tracks that
+    /// end on its rim, as the turntable is built (<see cref="TurntableAngles"/>), with those tracks' ends moved there.
+    /// </summary>
+    private static List<TrackElement> WithTurntables(List<TrackElement> tracks, List<FoundTurntable> turntables, Func<Point, Point> moved)
+    {
+        foreach (var found in turntables)
+        {
+            var turntable = new Turntable { Center = moved(found.Center), Diameter = found.Diameter };
+            var ends = tracks.OfType<FlexTrack>()
+                .SelectMany(t => new[] { (Track: t, Point: t.Path.ToPath().Start, IsStart: true), (Track: t, Point: t.Path.ToPath().End, IsStart: false) })
+                .Where(e => turntable.IsOnRim(e.Point, ImportTolerances.EdgeDistance))
+                .ToList();
+            var angles = TurntableAngles.Snapped([.. ends.Select(e => (turntable.AngleOf(e.Point), turntable.AngleOf(Next(e.Track, e.IsStart))))]);
+            for (var i = 0; i < ends.Count; i++)
+            {
+                var points = PathPoints(ends[i].Track);
+                points[ends[i].IsStart ? 0 : points.Count - 1] = turntable.RimPoint(angles[i]);
+                ends[i].Track.Path = PathDrawing.Polyline(points);
+            }
+            if (angles.Count > 0) turntable.TrackAngles = [.. angles.Distinct().Order()];
+            tracks.Add(turntable);
+        }
+        return tracks;
+    }
+
+    /// <summary>The point of the track next to its start, or to its end: where its last stretch comes from.</summary>
+    private static Point Next(FlexTrack track, bool isStart)
+    {
+        var points = PathPoints(track);
+        return isStart ? points[1] : points[^2];
+    }
+
+    private static List<Point> PathPoints(FlexTrack track)
+    {
+        var segments = track.Path.ToPath().Segments;
+        return [segments[0].Start, .. segments.Select(s => s.End)];
     }
 
     /// <summary>

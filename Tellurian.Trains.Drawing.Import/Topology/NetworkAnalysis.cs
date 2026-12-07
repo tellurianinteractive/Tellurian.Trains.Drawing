@@ -35,8 +35,26 @@ internal static class NetworkAnalysis
                 partners[a] = b;
                 partners[b] = a;
             }
+            if (ends.Count == 4) PairCrossing(network, ends, partners);
         }
         return partners;
+    }
+
+    /// <summary>
+    /// Pairs the four ends of two lines crossing in a point, each going on through it within
+    /// <see cref="ImportTolerances.CrossingBend"/>: the ends opposite each other in their order round the point.
+    /// </summary>
+    private static void PairCrossing(LineNetwork network, List<int> ends, int[] partners)
+    {
+        var around = ends.OrderBy(e => network.Direction(e).Normalized.Degrees).ToList();
+        for (var i = 0; i < 2; i++)
+        {
+            var (a, b) = (around[i], around[i + 2]);
+            if (partners[a] >= 0 || partners[b] >= 0) continue;
+            if (180 - LineNetwork.Between(network.Direction(a), network.Direction(b)) > ImportTolerances.CrossingBend) continue;
+            partners[a] = b;
+            partners[b] = a;
+        }
     }
 
     /// <summary>

@@ -357,6 +357,9 @@
             "$ref": "#/$defs/CatalogueReference"
           }
         },
+        "isDefault": {
+          "type": "boolean"
+        },
         "outline": {
           "anyOf": [
             {
@@ -2257,6 +2260,47 @@
           },
           "required": [
             "pose"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "turntable"
+            },
+            "center": {
+              "$ref": "#/$defs/Point"
+            },
+            "diameter": {
+              "type": "number"
+            },
+            "trackAngles": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
+            "id": {
+              "type": "integer"
+            },
+            "stationTrackId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isGenerated": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "center",
+            "diameter"
           ]
         }
       ]

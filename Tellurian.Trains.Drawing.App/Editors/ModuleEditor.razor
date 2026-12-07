@@ -27,6 +27,7 @@
     <div class="editor-layout">
         <div class="editor-canvas">
             <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="Shown.Module.Drawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
+                        ShowEndProfiles="_showEndProfiles" MissingEndProfileText="@T["EndProfileMissing"]"
                         FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="OnViewChanged" InitialView="_initialView"
                         ShowGrid="@(_gridSpacing > 0)" GridSpacing="@(_gridSpacing > 0 ? _gridSpacing : null)" GridOrigin="ModuleCoordinates.Origin(Shown, _corner)"
                         OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
@@ -37,6 +38,10 @@
                     }
                     @if (_highlightedElement is { } highlighted && Shown.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == highlighted) is { } element)
                     {
+                        if (element is Turntable highlightedTurntable)
+                        {
+                            <path class="editor-selected-joint editor-highlighted-track" d="@SvgPath.From(highlightedTurntable.Rim)" />
+                        }
                         foreach (var route in element.Routes())
                         {
                             <path class="editor-selected-joint editor-highlighted-track" d="@SvgPath.From(route)" />
@@ -70,6 +75,10 @@
                     @* The selected track, and its points as handles to drag. *@
                     @if (SelectedTrack is { } selected && Shown.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == selected.Id) is { } selectedTrack)
                     {
+                        if (selectedTrack is Turntable selectedTurntable)
+                        {
+                            <path class="editor-selected-joint editor-selected-track" d="@SvgPath.From(selectedTurntable.Rim)" />
+                        }
                         foreach (var route in selectedTrack.Routes())
                         {
                             <path class="editor-selected-joint editor-selected-track" d="@SvgPath.From(route)" />
@@ -173,6 +182,7 @@
                     <button type="button" id="delete" disabled="@_selection.IsEmpty" title="Delete" @onclick="DeleteSelection">@T["Delete"]</button>
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
+                <label class="inline" title="@T["ShowEndProfilesHelp"]"><input type="checkbox" id="show-end-profiles" checked="@_showEndProfiles" @onchange="e => _showEndProfiles = e.Value is true" /> @T["ShowEndProfiles"]</label>
                 <p class="pane-help" aria-live="polite">@Status</p>
             </EditorPane>
             <EditorPane Class="ends-pane" Title="@T["EndsPane"]" Help="ModuleEnds" Problems="EndsProblems">
@@ -412,7 +422,24 @@
                     <p class="pane-help">@T["CrossingHelp"]</p>
                 </EditorPane>
             }
-            @if (SelectedTrack is { } track)
+            @if (SelectedTrack is Turntable turntable)
+            {
+                var turntableId = turntable.Id;
+                <EditorPane Class="turntable-pane" Title="@T["TrackElement_Turntable"]" Help="ModuleTrack">
+                    <div class="property-grid">
+                        <NumberField Id="turntable-diameter" Label="@T["TurntableDiameter"]" Unit="mm" Value="turntable.Diameter" InvalidText="@T["InvalidNumber"]"
+                                     ValueChanged="v => Apply(ModuleTrackPlan.SetTurntableDiameter(turntableId, v))" />
+                        <TextField Label="@T["TurntableTrackAngles"]" Help="@T.Help("TurntableTrackAngles")" Value="@TurntableTracks.FormatAngles(turntable.TrackAngles, CultureInfo.CurrentCulture)"
+                                   Placeholder="@T["TurntableTrackAnglesAnywhere"]" ValueChanged="v => SetTurntableTrackAngles(turntableId, v)" />
+                    </div>
+                    @if (_turntableAnglesInvalid)
+                    {
+                        <p class="error" role="alert">@T["TurntableTrackAnglesInvalid"]</p>
+                    }
+                    <p class="pane-help">@T["TurntableHelp"]</p>
+                </EditorPane>
+            }
+            else if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
                 var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
@@ -559,8 +586,11 @@ else
     /// <summary>The problems of the track plan, where tracks meet and at the end plates (<see cref="TrackPlanCheck"/>).</summary>
     private IReadOnlyList<TrackPlanProblem> _trackProblems = [];
 
-    /// <summary>The end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
-    private int EndsProblems => _document!.Current.Module.Drawing.Exits.Count(e =>
+    /// <summary>Whether the end profiles are drawn beside their end plates, on screen and when printed (<see cref="ModuleView.ShowEndProfiles"/>).</summary>
+    private bool _showEndProfiles;
+
+    /// <summary>The end plates without an end profile and the end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
+    private int EndsProblems => _document!.Current.Module.Drawing.PlatesWithoutEndProfile().Count + _document.Current.Module.Drawing.Exits.Count(e =>
         FindEndProfile(e.EndProfile.Id) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0);
 
     /// <summary>
@@ -636,6 +666,15 @@ else
     private TrackCrossing? SelectedCrossing =>
         _selection.Items.Where(i => i.CrossingIndex is not null).Select(i => i.Joint).ToList() is [var index]
         && TrackCrossings.Of(_document!.Current.Module.Drawing) is var crossings && index < crossings.Count ? crossings[index] : null;
+
+    private bool _turntableAnglesInvalid;
+
+    /// <summary>Gives the turntable the track angles typed, when they are numbers.</summary>
+    private void SetTurntableTrackAngles(int id, string? text)
+    {
+        _turntableAnglesInvalid = !TurntableTracks.TryParseAngles(text, CultureInfo.CurrentCulture, out var angles);
+        if (!_turntableAnglesInvalid) Apply(ModuleTrackPlan.SetTurntableTrackAngles(id, angles));
+    }
 
     private int? SelectedTrackPoint(int trackId) =>
         _selection.Items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == trackId).Select(i => (int?)i.Point).FirstOrDefault();
@@ -1062,7 +1101,10 @@ else
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
         _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
-        DrawingProblems.Set([.. _trackProblems.Select(TrackPlanText), .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
+        DrawingProblems.Set([
+            .. _document.Current.Module.Drawing.PlatesWithoutEndProfile().Select(p => T.Format("PlateWithoutEndProfile", p.Id)),
+            .. _trackProblems.Select(TrackPlanText),
+            .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;
         _snap.GridOrigin = ModuleCoordinates.Origin(_document.Current, _corner);
     }

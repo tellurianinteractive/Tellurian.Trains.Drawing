@@ -25,9 +25,10 @@ public sealed class SketchUpSession : IDisposable
 
     /// <summary>
     /// Imports the module drawn in the SketchUp file at <paramref name="path"/>, naming it <paramref name="name"/>, with
-    /// the same recognition as a DXF file (<see cref="ModuleImporter"/>).
+    /// the same recognition as a DXF file (<see cref="ModuleImporter"/>); in H0 unless <paramref name="options"/> give
+    /// another scale.
     /// </summary>
-    public SkpImportResult Import(string path, string name)
+    public SkpImportResult Import(string path, string name, ImportOptions? options = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         lock (_sync)
@@ -44,7 +45,7 @@ public sealed class SketchUpSession : IDisposable
             }
             return new()
             {
-                Import = ModuleImporter.Import(drawing.Drawing, name),
+                Import = ModuleImporter.Import(drawing.Drawing, name, options),
                 SketchUpVersion = drawing.Drawing.Version,
                 Depth = drawing.Depth,
                 IsMoreRecentThanApi = drawing.IsMoreRecentThanApi,

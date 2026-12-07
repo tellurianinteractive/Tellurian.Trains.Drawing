@@ -20,6 +20,7 @@ The line at the bottom of the pane tells what the chosen tool does.
 - **Undo** and **Redo**, also with Ctrl+Z and Ctrl+Y.
 - **Delete** removes the selected divider or point, also with the Delete key.
 - **Print** prints the module drawing alone with the module's name, fitted to a landscape page.
+- **Show end profiles** draws each end profile beside its end plate, as seen from outside the module with its rails towards the plate, and a dashed rectangle saying *End profile missing* beside each plate without one. It is printed too, so you can send the drawing to the module's owner to confirm or correct.
 
 ## Moving around
 

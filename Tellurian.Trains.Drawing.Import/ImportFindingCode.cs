@@ -21,6 +21,8 @@ public enum ImportFindingCode
     TracksJoinedAcrossText,
     /// <summary>A circle with a track through it was left out: it may be a turntable, which is drawn by hand.</summary>
     PossibleTurntable,
+    /// <summary>A circle of a turntable's size that tracks meet is drawn as a turntable.</summary>
+    TurntableDrawn,
     /// <summary>There are tracks in more than one part of the drawing; only the part with the most tracks is the module.</summary>
     SeveralModules,
     /// <summary>A section divider couldn't be used, e.g. because it doesn't reach the edge of the module at both ends.</summary>

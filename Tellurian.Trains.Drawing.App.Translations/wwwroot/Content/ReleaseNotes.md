@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release 0.15.0
+Released 2026-12-07
+- *Import module from DXF…* on the start page makes a module drawing from a module drawn in a CAD program, such as SketchUp, and saved as a DXF file: its outline, end plates, sections, work areas and tracks. Each end plate then gets its end profiles, chosen from those of the standard that fit the tracks drawn to it.
+- Where two tracks cross, select the crossing and choose in the *Crossing* pane whether it is a flat crossing, a *Single slip* or a *Double slip*; *Other side* moves a single slip to the other obtuse angle. Slips are drawn as bars beside the tracks.
+- Turntables: an imported circle of a turntable's size that tracks meet is drawn as a turntable. Select it to change its *Diameter* and *Track angles*, or drag its rim to move it; tracks end on its rim at right angles.
+- *Show end profiles* in the *Edit* pane draws each end profile beside its end plate, as seen from outside the module, and *End profile missing* beside each plate without one, also when printed, so the drawing can be sent to the module's owner to confirm or correct.
+- An end plate without an end profile is listed in the problems list until it gets one.
+
 ## Release 0.14.0
 Released 2026-12-02
 - Tracks of a module are drawn with the *Track* tool, point by point, as lines between points. Points snap to the ends of tracks, to points and lines of other tracks and to the end profiles' track positions; double-click or Enter finishes the track. A track that starts or ends on another track, also between its points, branches off it as a turnout.

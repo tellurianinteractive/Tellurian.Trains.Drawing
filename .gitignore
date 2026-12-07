@@ -342,3 +342,6 @@ healthchecksdb
 # Personal notes
 /TODO
 /TODO.txt
+
+# SketchUp backup files
+*.skb

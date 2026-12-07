@@ -21,8 +21,11 @@ internal static class ModuleRecognizer
 {
     private const int ClassificationRounds = 8;
 
-    /// <summary>The module in <paramref name="network"/>; null when there is none, with the reason among <paramref name="findings"/>.</summary>
-    public static RecognizedModule? Recognize(LineNetwork network, List<ImportFinding> findings)
+    /// <summary>
+    /// The module in <paramref name="network"/>, with the <paramref name="turntables"/> found in it before; null when there
+    /// is none, with the reason among <paramref name="findings"/>.
+    /// </summary>
+    public static RecognizedModule? Recognize(LineNetwork network, List<ImportFinding> findings, IReadOnlyList<FoundTurntable>? turntables = null)
     {
         ArgumentNullException.ThrowIfNull(network);
         ArgumentNullException.ThrowIfNull(findings);
@@ -40,7 +43,8 @@ internal static class ModuleRecognizer
 
         var isTrack = new bool[network.Edges.Count];
         Spread(network, Seeds(network, interior, boxEdges, onBox, partners), interior, onBox, isTrack, partners);
-        var lines = Classify(network, interior, onBox, box, isTrack, partners);
+        var lines = Classify(network, interior, boxEdges, onBox, box, isTrack, partners);
+        var rimDividers = RimDividers(network, onBox, box, isTrack, turntables ?? []);
 
         // The box cut by the dividers and the edges of work areas: the parts with tracks are the module's sections, the
         // parts without are work areas.
@@ -66,7 +70,7 @@ internal static class ModuleRecognizer
         return new RecognizedModule(
             outline,
             [.. parts.Where(p => !p.HasTracks).Select(p => NetworkAnalysis.WithoutStraightCorners([.. p.Face.Select(n => network.Nodes[n])])).Where(IsWide)],
-            Joints(network, sections),
+            [.. Joints(network, sections), .. rimDividers],
             TrackLines(network, tracks, outline));
     }
 
@@ -225,7 +229,7 @@ internal static class ModuleRecognizer
     }
 
     /// <summary>The lines inside the box that aren't tracks, each with what it is; tracks found on the way are marked.</summary>
-    private static List<Line> Classify(LineNetwork network, HashSet<int> interior, HashSet<int> onBox, List<Point> box, bool[] isTrack, int[] partners)
+    private static List<Line> Classify(LineNetwork network, HashSet<int> interior, HashSet<int> boxEdges, HashSet<int> onBox, List<Point> box, bool[] isTrack, int[] partners)
     {
         var boxSides = NetworkAnalysis.WithoutStraightCorners(box);
         for (var round = 0; round < ClassificationRounds; round++)
@@ -233,6 +237,7 @@ internal static class ModuleRecognizer
             var lines = Lines(network, interior, onBox, isTrack, partners);
             var crossed = Crossings(network, lines, onBox, isTrack, partners);
             var plain = crossed.Count == 0 ? PlainTracks(network, lines, onBox, isTrack, boxSides) : crossed;
+            if (plain.Count == 0) plain = SlotSides(network, lines, boxEdges, isTrack);
             if (plain.Count == 0)
                 return [.. lines.Select(l => l with { Kind = TouchesTrack(network, l, onBox, isTrack) ? LineKind.Divider : LineKind.WorkAreaEdge })];
             Spread(network, plain.SelectMany(l => l.Edges), interior, onBox, isTrack, partners);
@@ -314,6 +319,138 @@ internal static class ModuleRecognizer
             if (ends.Count != 2 || !ends.TrueForAll(onBox.Contains) || !IsBare(network, line, ends)) return false;
             return isAnyTrackKnown ? ends.TrueForAll(n => trackSides.Contains(Side(n))) : Side(ends[0]) != Side(ends[1]);
         })];
+    }
+
+    /// <summary>
+    /// The section dividers through turntables: tracks as far as the lines tell, from a turntable's rim to a straight side
+    /// of the box that no other track reaches, since a track to an end plate would have others beside it. A divider goes on
+    /// straight through the turntable's centre, along the line from the opposite side of its rim when there is one, which
+    /// is no track either, and on to the box's edge: the sections apart, each has half the turntable (Lokstationen). Only
+    /// when other tracks still reach the box, so that the module keeps its ends: a turntable module with a single track to
+    /// each end keeps them.
+    /// </summary>
+    private static List<IReadOnlyList<Point>> RimDividers(LineNetwork network, HashSet<int> onBox, List<Point> box, bool[] isTrack, IReadOnlyList<FoundTurntable> turntables)
+    {
+        if (turntables.Count == 0) return [];
+        var boxSides = NetworkAnalysis.WithoutStraightCorners(box);
+        int Side(int node) => NetworkAnalysis.ToEdge(boxSides, network.Nodes[node]).Edge;
+        var trackEdges = Enumerable.Range(0, network.Edges.Count).Where(e => isTrack[e]).ToList();
+        var fromRims = FromRims(network, trackEdges, turntables);
+        var dividers = new List<(List<int> Edges, List<Point> Path)>();
+        foreach (var line in fromRims.Where(l => onBox.Contains(l.Far)))
+        {
+            // Each half of a divider drawn through the turntable from edge to edge qualifies: it is one divider.
+            if (dividers.Exists(d => d.Edges.Contains(line.Chain[0]))) continue;
+            var side = Side(line.Far);
+            var chainEdges = line.Chain.ToHashSet();
+            var othersOnSide = trackEdges.Where(e => !chainEdges.Contains(e))
+                .SelectMany(e => new[] { network.Edges[e].A, network.Edges[e].B })
+                .Any(n => onBox.Contains(n) && Side(n) == side);
+            if (othersOnSide) continue;
+            // On through the centre: along the line from the opposite side of the rim, if any, then to the box's edge.
+            var opposite = fromRims.FirstOrDefault(o => ReferenceEquals(o.Turntable, line.Turntable) && !ReferenceEquals(o.Chain, line.Chain)
+                && Math.Abs(LineNetwork.Between(new Angle(o.Angle), new Angle(line.Angle + 180))) <= 2 * ImportTolerances.TrackAngleSnap);
+            var onward = opposite.Points ?? [line.Turntable.Center + Vector.FromAngle(new Angle(line.Angle + 180), line.Turntable.Diameter / 2)];
+            List<Point> divider = [.. Enumerable.Reverse(line.Points), .. onward];
+            if (NetworkAnalysis.ToEdge(box, divider[^1]).Distance > ImportTolerances.Snap)
+            {
+                var from = divider.Count > 1 ? divider[^2] : line.Turntable.Center;
+                if (ToBox(divider[^1], (divider[^1] - from).Normalized, box) is not { } edge) continue;
+                divider.Add(edge);
+            }
+            dividers.Add(([.. line.Chain, .. opposite.Chain ?? []], divider));
+        }
+        var dividing = dividers.SelectMany(d => d.Edges).ToHashSet();
+        var keepsEnds = trackEdges.Where(e => !dividing.Contains(e)).Any(e => onBox.Contains(network.Edges[e].A) || onBox.Contains(network.Edges[e].B));
+        if (!keepsEnds) return [];
+        foreach (var edge in dividing) isTrack[edge] = false;
+        return [.. dividers.Select(d => (IReadOnlyList<Point>)d.Path)];
+    }
+
+    /// <summary>The tracks of <paramref name="trackEdges"/> that run from a turntable's rim without branching, each with its points from the rim outward.</summary>
+    private static List<(List<int> Chain, FoundTurntable Turntable, double Angle, List<Point> Points, int Far)> FromRims(LineNetwork network, List<int> trackEdges, IReadOnlyList<FoundTurntable> turntables)
+    {
+        var groups = new DisjointSet(network.Nodes.Count);
+        foreach (var edge in trackEdges) groups.Join(network.Edges[edge].A, network.Edges[edge].B);
+        var fromRims = new List<(List<int> Chain, FoundTurntable Turntable, double Angle, List<Point> Points, int Far)>();
+        foreach (var chain in trackEdges.GroupBy(e => groups.Find(network.Edges[e].A)).Select(g => g.ToList()))
+        {
+            var ends = Terminals(network, chain);
+            if (ends.Count != 2 || Path(network, chain) is not { } path) continue;
+            foreach (var (rimEnd, farEnd) in new[] { (ends[0], ends[1]), (ends[1], ends[0]) })
+            {
+                if (turntables.FirstOrDefault(t => t.IsOnRim(network.Nodes[rimEnd], ImportTolerances.EdgeDistance)) is not { } turntable) continue;
+                if (path[0].DistanceTo(network.Nodes[rimEnd]) > path[^1].DistanceTo(network.Nodes[rimEnd])) path.Reverse();
+                fromRims.Add((chain, turntable, (network.Nodes[rimEnd] - turntable.Center).Direction.Normalized.Degrees, path, farEnd));
+                break;
+            }
+        }
+        return fromRims;
+    }
+
+    /// <summary>Where the ray from <paramref name="from"/> in <paramref name="direction"/> first meets the box; null when it doesn't.</summary>
+    private static Point? ToBox(Point from, Vector direction, List<Point> box)
+    {
+        Point? nearest = null;
+        var best = double.MaxValue;
+        for (var i = 0; i < box.Count; i++)
+        {
+            var (a, b) = (box[i], box[(i + 1) % box.Count]);
+            var side = b - a;
+            var cross = (direction.X * side.Y) - (direction.Y * side.X);
+            if (Math.Abs(cross) < Tolerance.Length) continue;
+            var offset = a - from;
+            var t = ((offset.X * side.Y) - (offset.Y * side.X)) / cross;
+            var u = ((offset.X * direction.Y) - (offset.Y * direction.X)) / cross;
+            if (t <= ImportTolerances.Snap || u < 0 || u > 1 || t >= best) continue;
+            best = t;
+            nearest = from + (direction * t);
+        }
+        return nearest;
+    }
+
+    /// <summary>
+    /// The long sides of slots: narrow parts without tracks (not <see cref="IsWide"/>) between two lines, each along at
+    /// least <see cref="ImportTolerances.StripSideShare"/> of the part's perimeter, with tracks beyond both. A module never
+    /// has such a slot cut into it, so the lines are tracks drawn close together, such as two tracks to a turntable.
+    /// </summary>
+    private static List<Line> SlotSides(LineNetwork network, List<Line> lines, HashSet<int> boxEdges, bool[] isTrack)
+    {
+        var lineOf = new Dictionary<int, Line>();
+        foreach (var line in lines)
+            foreach (var edge in line.Edges) lineOf[edge] = line;
+        var index = Enumerable.Range(0, network.Edges.Count).ToDictionary(e => (Math.Min(network.Edges[e].A, network.Edges[e].B), Math.Max(network.Edges[e].A, network.Edges[e].B)));
+        int EdgeOf((int From, int To) step) => index[(Math.Min(step.From, step.To), Math.Max(step.From, step.To))];
+        var trackMiddles = Enumerable.Range(0, network.Edges.Count).Where(e => isTrack[e]).Select(network.Middle).ToList();
+        var faces = new List<(List<int> Face, List<Point>? Polygon, bool HasTracks)>();
+        foreach (var face in NetworkAnalysis.Faces(network, e => boxEdges.Contains(e) || lineOf.ContainsKey(e)).Where(face => face.Count >= 3))
+        {
+            List<Point> polygon = [.. face.Select(n => network.Nodes[n])];
+            // Only bounded faces, walked counter-clockwise, are parts of the box; the outside is walked clockwise.
+            faces.Add(NetworkAnalysis.SignedArea(polygon) > 0
+                ? (face, polygon, trackMiddles.Exists(new Polyline(polygon, isClosed: true).Contains))
+                : (face, null, false));
+        }
+        var faceOfStep = new Dictionary<(int, int), int>();
+        for (var i = 0; i < faces.Count; i++)
+            foreach (var step in Steps([faces[i].Face])) faceOfStep[step] = i;
+        var sides = new List<Line>();
+        foreach (var (face, polygon, hasTracks) in faces)
+        {
+            if (polygon is null || hasTracks || IsWide(polygon)) continue;
+            var perimeter = new Polyline(polygon, isClosed: true).Length;
+            var longSides = Steps([face])
+                .Where(step => lineOf.ContainsKey(EdgeOf(step)))
+                .GroupBy(step => lineOf[EdgeOf(step)])
+                .Where(g => g.Sum(step => network.Length(EdgeOf(step))) >= perimeter * ImportTolerances.StripSideShare)
+                .ToList();
+            if (longSides.Count < 2) continue;
+            bool HasTracksBeyond(IEnumerable<(int From, int To)> steps) =>
+                steps.Any(step => faceOfStep.TryGetValue((step.To, step.From), out var other) && faces[other].HasTracks);
+            if (!longSides.TrueForAll(HasTracksBeyond)) continue;
+            sides.AddRange(longSides.Select(g => g.Key).Where(line => !sides.Contains(line)));
+        }
+        return sides;
     }
 
     /// <summary>

@@ -20,6 +20,7 @@ Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 - **Rückgängig** und **Wiederholen**, auch mit Strg+Z und Strg+Y.
 - **Löschen** entfernt die ausgewählte Grenze oder den ausgewählten Punkt, auch mit der Entf-Taste.
 - **Drucken** druckt die Modulzeichnung allein mit dem Namen des Moduls, eingepasst in eine Seite im Querformat.
+- **Endprofile zeigen** zeichnet jedes Endprofil neben sein Kopfstück, von außerhalb des Moduls gesehen mit den Schienen zum Kopfstück hin, und ein gestricheltes Rechteck mit *Endprofil fehlt* neben jedes Kopfstück ohne Endprofil. Es wird mitgedruckt, sodass du die Zeichnung dem Besitzer des Moduls zum Bestätigen oder Korrigieren schicken kannst.
 
 ## In der Zeichnung bewegen
 

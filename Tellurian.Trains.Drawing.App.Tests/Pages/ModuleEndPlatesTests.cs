@@ -85,6 +85,32 @@ public sealed class ModuleEndPlatesTests
     }
 
     [TestMethod]
+    public void PlatesWithoutEndProfilesAreProblems()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+
+        var warnings = context.Services.GetRequiredService<DrawingProblems>().Warnings;
+
+        CollectionAssert.IsSubsetOf(new[] { "End plate 1 has no end profile: give it under Ends.", "End plate 2 has no end profile: give it under Ends." }, warnings.ToList());
+        Assert.AreEqual("Something here needs fixing: 2", page.Find("#pane-problems-moduleends").GetAttribute("title"));
+    }
+
+    [TestMethod]
+    public void EndProfilesAreShownBesideThePlatesWhenAsked()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        Assert.IsEmpty(page.FindAll(".md-missing-profile"));
+
+        page.Find("#show-end-profiles").Change(true);
+
+        // On screen and on the print sheet, a rectangle beside each plate without an end profile.
+        Assert.HasCount(4, page.FindAll(".md-missing-profile"));
+        StringAssert.Contains(page.Markup, "End profile missing");
+    }
+
+    [TestMethod]
     public void ClickingAnEndPlateSelectsIt()
     {
         using var context = new AppTestContext();

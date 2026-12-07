@@ -34,7 +34,7 @@ public sealed class ModuleImporterTests
         Assert.HasCount(drawing.EndPlates.Count, drawing.Sides);
         Assert.IsEmpty(drawing.Exits, "End profiles are given after the import.");
         Assert.IsNotEmpty(drawing.TrackElements.OfType<FlexTrack>());
-        Assert.IsTrue(drawing.TrackElements.Where(e => e is not BufferStop).All(ModuleTrackPlan.IsPolyline), "Tracks are polylines the editor can edit.");
+        Assert.IsTrue(drawing.TrackElements.Where(e => e is not (BufferStop or Turntable)).All(ModuleTrackPlan.IsPolyline), "Tracks are polylines the editor can edit.");
     }
 
     [TestMethod]
@@ -80,7 +80,7 @@ public sealed class ModuleImporterTests
     }
 
     [TestMethod]
-    public void TrangvikEndsTheLineAndMayHaveATurntable()
+    public void TrangvikEndsTheLineWithATurntable()
     {
         var result = SampleDrawings.Import(SampleDrawings.Trangvik);
         var drawing = result.Module!.Drawing;
@@ -89,8 +89,15 @@ public sealed class ModuleImporterTests
         Assert.HasCount(1, drawing.Sides);
         Assert.HasCount(2, drawing.Sections);
         Assert.HasCount(1, drawing.OperatorSpaces);
-        Assert.HasCount(8, drawing.TrackElements.OfType<BufferStop>(), "Every track but the one to the end plate ends inside the module.");
-        Assert.IsNotNull(result.Findings.Single(f => f.Code == ImportFindingCode.PossibleTurntable).At);
+        // A turntable for locomotives up to 16.7 m in H0, with a track through it: the track ends on its rim on both sides.
+        var turntable = drawing.TrackElements.OfType<Turntable>().Single();
+        Assert.AreEqual(192, turntable.Diameter, TurntableRounding);
+        Assert.IsNotNull(result.Findings.Single(f => f.Code == ImportFindingCode.TurntableDrawn).At);
+        Assert.DoesNotContain(ImportFindingCode.PossibleTurntable, result.Findings.Select(f => f.Code));
+        var onRim = drawing.TrackElements.OfType<FlexTrack>().SelectMany(t => ModuleTrackPlan.Points(t)).Count(p => turntable.IsOnRim(p, ImportTolerances.EdgeDistance));
+        Assert.AreEqual(2, onRim, "The track through the turntable ends on its rim on each side.");
+        Assert.DoesNotContain(b => turntable.IsOnRim(b.Pose.Position, ImportTolerances.EdgeDistance), drawing.TrackElements.OfType<BufferStop>(), "No buffer stops on the rim.");
+        Assert.HasCount(8, drawing.TrackElements.OfType<BufferStop>(), "Every other track end inside the module, but on the rim, has a buffer stop.");
     }
 
     [TestMethod]
@@ -226,6 +233,215 @@ public sealed class ModuleImporterTests
         Assert.HasCount(2, drawing.EndPlates);
         Assert.AreEqual(1000, drawing.TrackElements.OfType<FlexTrack>().Single().TrackLength, Precision);
         Assert.IsEmpty(drawing.OperatorSpaces);
+    }
+
+    [TestMethod]
+    public void ACurvedTrackBendingWhereADividerCrossesItIsStillATrack()
+    {
+        // A box cut in two sections by a divider, with a track that bends 2° where the divider crosses it, as a curve drawn
+        // with straight segments that SketchUp splits where the divider meets it (TP Kurva 1, Margarin, Kurvan).
+        var rise = 500 * Math.Tan(2 * Math.PI / 180);
+        var dxf = TestDxf.Entities(
+            TestDxf.Line(0, 0, 1000, 0), TestDxf.Line(1000, 0, 1000, 500), TestDxf.Line(1000, 500, 0, 500), TestDxf.Line(0, 500, 0, 0),
+            TestDxf.Line(0, 250, 500, 250), TestDxf.Line(500, 250, 1000, 250 + rise),
+            TestDxf.Line(500, 0, 500, 500));
+
+        var result = ModuleImporter.Import(DxfReader.Parse(dxf), "Curve");
+
+        Assert.IsTrue(result.IsImported, string.Join("; ", result.Findings));
+        var drawing = result.Module!.Drawing;
+        Assert.HasCount(2, drawing.EndPlates);
+        Assert.HasCount(2, drawing.Sections);
+        Assert.AreEqual(500 + Math.Sqrt((500 * 500) + (rise * rise)), drawing.TrackElements.OfType<FlexTrack>().Single().TrackLength, DrawingRounding);
+    }
+
+    /// <summary>
+    /// A box 1000 by 500 with a circle of <paramref name="diameter"/> drawn with 24 straight corners, as SketchUp draws
+    /// circles, round (400, 250), and tracks from both ends to the circle when <paramref name="isMet"/>; else the circle
+    /// stands alone, as a letter O, and two tracks pass it.
+    /// </summary>
+    private static string TurntableDrawing(double diameter, bool isMet = true)
+    {
+        const int Corners = 24;
+        var (cx, cy, r) = (400.0, 250.0, diameter / 2);
+        var circle = Enumerable.Range(0, Corners).Select(i => (X: cx + (r * Math.Cos(2 * Math.PI * i / Corners)), Y: cy + (r * Math.Sin(2 * Math.PI * i / Corners)), Bulge: 0.0)).ToArray();
+        return TestDxf.Entities(
+            TestDxf.Line(0, 0, 1000, 0), TestDxf.Line(1000, 0, 1000, 500), TestDxf.Line(1000, 500, 0, 500), TestDxf.Line(0, 500, 0, 0),
+            TestDxf.Polyline(isClosed: true, circle),
+            isMet ? TestDxf.Line(cx + r, cy, 1000, cy) : TestDxf.Line(0, 100, 1000, 100),
+            isMet ? TestDxf.Line(0, cy, cx - r, cy) : TestDxf.Line(0, 400, 1000, 400));
+    }
+
+    [TestMethod]
+    public void ACircleOfATurntablesSizeThatTracksMeetIsATurntable()
+    {
+        // 200 mm across: a 17 m turntable in H0.
+        var result = ModuleImporter.Import(DxfReader.Parse(TurntableDrawing(200)), "Turntable");
+
+        var drawing = result.Module!.Drawing;
+        var turntable = drawing.TrackElements.OfType<Turntable>().Single();
+        Assert.AreEqual(200, turntable.Diameter, TurntableRounding);
+        Assert.AreEqual(400, turntable.Center.X, DrawingRounding, "The centre, with the origin at the left end plate.");
+        Assert.AreEqual(0, turntable.Center.Y, DrawingRounding);
+        Assert.HasCount(2, drawing.TrackElements.OfType<FlexTrack>(), "Both tracks end on the rim.");
+        Assert.IsEmpty(drawing.TrackElements.OfType<BufferStop>(), "Tracks on the rim have no buffer stops.");
+        Assert.HasCount(2, drawing.EndPlates);
+    }
+
+    [TestMethod]
+    public void ATrackMeetingTheRimAtASlantIsTurnedToMeetItAtRightAngles()
+    {
+        // The track from the right end reaches the rim 30° round from where it would point at the centre.
+        const double R = 100;
+        var at = (X: 400 + (R * Math.Cos(Math.PI / 6)), Y: 250 + (R * Math.Sin(Math.PI / 6)));
+        var straight = TurntableDrawing(2 * R);
+        Assert.Contains(TestDxf.Line(400 + R, 250, 1000, 250), straight);
+        var dxf = straight.Replace(TestDxf.Line(400 + R, 250, 1000, 250), TestDxf.Line(at.X, at.Y, 1000, 250), StringComparison.Ordinal);
+
+        var drawing = ModuleImporter.Import(DxfReader.Parse(dxf), "Slant").Module!.Drawing;
+
+        var turntable = drawing.TrackElements.OfType<Turntable>().Single();
+        foreach (var track in drawing.TrackElements.OfType<FlexTrack>())
+        {
+            var points = ModuleTrackPlan.Points(track);
+            var (end, next) = turntable.IsOnRim(points[0], ImportTolerances.EdgeDistance) ? (points[0], points[1]) : (points[^1], points[^2]);
+            Assert.IsTrue(turntable.IsOnRim(end, Precision), "The end stays on the rim.");
+            var toCentre = (turntable.Center - end).Direction.Normalized.Degrees;
+            var along = (next - end).Direction.Normalized.Degrees;
+            Assert.AreEqual(180, Math.Abs(toCentre - along), TurntableTrackAngleRounding, "The track's last stretch points at the centre, to a whole degree.");
+        }
+    }
+
+    /// <summary>
+    /// A box 1600 by 1400 with a turntable 300 mm across in its middle, (800, 700), and a track from its rim at each of
+    /// <paramref name="angles"/> to <paramref name="reach"/> mm from the centre, or to the box's edge when null.
+    /// </summary>
+    private static string RadialDrawing(double[] angles, Func<double, double?> reach)
+    {
+        const int Corners = 36;
+        var (cx, cy, r) = (800.0, 700.0, 150.0);
+        var circle = Enumerable.Range(0, Corners).Select(i => (X: cx + (r * Math.Cos(2 * Math.PI * i / Corners)), Y: cy + (r * Math.Sin(2 * Math.PI * i / Corners)), Bulge: 0.0)).ToArray();
+        string Track(double degrees)
+        {
+            var (cos, sin) = (Math.Cos(degrees * Math.PI / 180), Math.Sin(degrees * Math.PI / 180));
+            // To the edge: as far as the box reaches in that direction.
+            var length = reach(degrees) ?? Math.Min(Math.Abs(cos) > 1e-9 ? (cos > 0 ? 1600 - cx : cx) / Math.Abs(cos) : double.MaxValue, Math.Abs(sin) > 1e-9 ? (sin > 0 ? 1400 - cy : cy) / Math.Abs(sin) : double.MaxValue);
+            return TestDxf.Line(cx + (r * cos), cy + (r * sin), cx + (length * cos), cy + (length * sin));
+        }
+        return TestDxf.Entities([
+            TestDxf.Line(0, 0, 1600, 0), TestDxf.Line(1600, 0, 1600, 1400), TestDxf.Line(1600, 1400, 0, 1400), TestDxf.Line(0, 1400, 0, 0),
+            TestDxf.Polyline(isClosed: true, circle), .. angles.Select(Track)]);
+    }
+
+    [TestMethod]
+    public void ALineFromTheTurntableToASideNoOtherTrackReachesIsADivider()
+    {
+        // Tracks every 10° round the left half, two of them to the right end; and at 90° a line to the top, alone there.
+        var angles = new[] { 90.0, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 0, 10 };
+        var dxf = RadialDrawing(angles, a => a is 90 or 0 or 10 ? null : 500);
+
+        var result = ModuleImporter.Import(DxfReader.Parse(dxf), "Divider");
+
+        var drawing = result.Module!.Drawing;
+        var turntable = drawing.TrackElements.OfType<Turntable>().Single();
+        Assert.DoesNotContain(90.0, turntable.TrackAngles!, "No track at the divider.");
+        Assert.HasCount(angles.Length - 1, turntable.TrackAngles!);
+        Assert.HasCount(1, drawing.EndPlates, "Only the right end, where two tracks reach it.");
+        Assert.DoesNotContain(ImportFindingCode.DividerIgnored, result.Findings.Select(f => f.Code));
+        Assert.HasCount(2, drawing.Sections, "The divider goes on through the turntable to the bottom: half the turntable in each section.");
+    }
+
+    [TestMethod]
+    public void ADividerThroughATurntableGoesOnAlongTheLineOppositeIt()
+    {
+        // As Lokstationen: the line at 90° to the top, alone there, and the one opposite, at 270°, stopping 58 mm short of
+        // the bottom edge, are a divider through the turntable; the tracks every 10° beside them leave a 20° gap at each.
+        var angles = new[] { 0.0, 10, 80, 90, 100, 170, 180, 190, 260, 270, 280 };
+        var dxf = RadialDrawing(angles, a => a switch { 0 or 10 or 90 => null, 270 => 700 - 58, _ => 400 });
+
+        var result = ModuleImporter.Import(DxfReader.Parse(dxf), "Lokstationen");
+
+        var drawing = result.Module!.Drawing;
+        CollectionAssert.AreEqual(new List<double> { 0, 10, 80, 100, 170, 180, 190, 260, 280 }, drawing.TrackElements.OfType<Turntable>().Single().TrackAngles);
+        Assert.HasCount(2, drawing.Sections);
+        Assert.HasCount(1, drawing.InternalJoints);
+        Assert.DoesNotContain(ImportFindingCode.DividerIgnored, result.Findings.Select(f => f.Code));
+    }
+
+    [TestMethod]
+    public void ADividerDrawnThroughATurntableFromEdgeToEdgeIsOneDivider()
+    {
+        // The divider at 90° and 270° reaches both the top and the bottom edge.
+        var angles = new[] { 0.0, 10, 80, 90, 100, 170, 180, 190, 260, 270, 280 };
+        var dxf = RadialDrawing(angles, a => a is 0 or 10 or 90 or 270 ? null : 400);
+
+        var result = ModuleImporter.Import(DxfReader.Parse(dxf), "Edge to edge");
+
+        var drawing = result.Module!.Drawing;
+        Assert.HasCount(1, drawing.InternalJoints);
+        Assert.HasCount(2, drawing.Sections);
+        Assert.DoesNotContain(ImportFindingCode.DividerIgnored, result.Findings.Select(f => f.Code));
+    }
+
+    [TestMethod]
+    public void ATurntableModuleWithASingleTrackToEachEndKeepsThem()
+    {
+        var result = ModuleImporter.Import(DxfReader.Parse(RadialDrawing([0, 180], _ => null)), "Turntable module");
+
+        var drawing = result.Module!.Drawing;
+        Assert.HasCount(2, drawing.EndPlates, "Each single track to an end is a track, not a divider: the module needs its ends.");
+        Assert.HasCount(2, drawing.TrackElements.OfType<FlexTrack>());
+    }
+
+    [TestMethod]
+    public void TrackAnglesFollowTheTurntablesSpacing()
+    {
+        // Every 10°, with the track at 50° drawn at 50.6°.
+        var angles = new[] { 0.0, 10, 20, 30, 40, 50.6, 60 };
+        var result = ModuleImporter.Import(DxfReader.Parse(RadialDrawing(angles, a => a is 0 ? null : 500)), "Spacing");
+
+        var turntable = result.Module!.Drawing.TrackElements.OfType<Turntable>().Single();
+        CollectionAssert.AreEqual(new List<double> { 0, 10, 20, 30, 40, 50, 60 }, turntable.TrackAngles);
+    }
+
+    [TestMethod]
+    public void TheSameCircleInNIsTooLargeForATurntable()
+    {
+        // 200 mm in N, 1:160, is a 32 m pit: larger than any turntable for locomotives up to 25 m.
+        var result = ModuleImporter.Import(DxfReader.Parse(TurntableDrawing(200)), "Circle", new ImportOptions { Scale = 160 });
+
+        Assert.IsEmpty((result.Module?.Drawing.TrackElements ?? []).OfType<Turntable>());
+        Assert.DoesNotContain(ImportFindingCode.TurntableDrawn, result.Findings.Select(f => f.Code));
+    }
+
+    [TestMethod]
+    public void ACircleThatNoTrackMeetsIsNoTurntable()
+    {
+        // A circle standing alone, as the letter O; the track goes past it.
+        var result = ModuleImporter.Import(DxfReader.Parse(TurntableDrawing(120, isMet: false)), "Letter");
+
+        Assert.IsEmpty((result.Module?.Drawing.TrackElements ?? []).OfType<Turntable>());
+    }
+
+    [TestMethod]
+    public void TwoLinesWithTracksOnBothSidesAreTracksAndCutNoSlotIntoTheModule()
+    {
+        // Two lines 30 mm apart from the right end to a divider, with a track from end to end on either side: drawn as
+        // lines that a divider ends, they could be taken for the edges of a strip that isn't part of the module, a slot
+        // that modules never have (Lokstationen's two tracks to its turntable).
+        var dxf = TestDxf.Entities(
+            TestDxf.Line(0, 0, 1000, 0), TestDxf.Line(1000, 0, 1000, 500), TestDxf.Line(1000, 500, 0, 500), TestDxf.Line(0, 500, 0, 0),
+            TestDxf.Line(0, 400, 1000, 400), TestDxf.Line(0, 40, 1000, 40),
+            TestDxf.Line(300, 0, 300, 500),
+            TestDxf.Line(300, 200, 1000, 200), TestDxf.Line(300, 230, 1000, 230));
+
+        var result = ModuleImporter.Import(DxfReader.Parse(dxf), "Slot");
+
+        Assert.IsTrue(result.IsImported, string.Join("; ", result.Findings));
+        var drawing = result.Module!.Drawing;
+        var outline = ModuleGeometry.Outline(drawing, _ => null)!;
+        Assert.AreEqual(1000 * 500, Math.Abs(outline.Tessellate().SignedArea), DrawingRounding * 1000, "The whole box is the module.");
+        Assert.HasCount(4, drawing.TrackElements.OfType<FlexTrack>());
     }
 
     [TestMethod]

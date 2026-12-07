@@ -546,6 +546,13 @@
   <data name="TrackElement_Turnout" xml:space="preserve"><value>Turnout</value></data>
   <data name="TrackElement_Crossing" xml:space="preserve"><value>Crossing</value></data>
   <data name="TrackElement_DoubleSlip" xml:space="preserve"><value>Double slip</value></data>
+  <data name="TrackElement_Turntable" xml:space="preserve"><value>Turntable</value></data>
+  <data name="TurntableDiameter" xml:space="preserve"><value>Diameter</value></data>
+  <data name="TurntableHelp" xml:space="preserve"><value>The turntable is drawn as a circle that tracks end on at right angles. Change its diameter and the angles where tracks meet it here; drag its rim to move it.</value></data>
+  <data name="TurntableTrackAngles" xml:space="preserve"><value>Track angles</value></data>
+  <data name="TurntableTrackAnglesHelp" xml:space="preserve"><value>The directions from the centre, in degrees counter-clockwise, where tracks meet the rim, e.g. 0, 15, 30. A track drawn to the rim goes to the nearest of them. Leave it empty if tracks may meet the rim anywhere.</value></data>
+  <data name="TurntableTrackAnglesAnywhere" xml:space="preserve"><value>Anywhere</value></data>
+  <data name="TurntableTrackAnglesInvalid" xml:space="preserve"><value>Give the angles as numbers, e.g. 0, 15, 30.</value></data>
   <data name="TracksHelp" xml:space="preserve"><value>Add the tracks that trains are planned on, and say which track each track element is part of. Every module has at least one track: a through track or a track ending.</value></data>
   <data name="NoTrackElements" xml:space="preserve"><value>This module has no track elements.</value></data>
   <data name="OperationLocation" xml:space="preserve"><value>Operation location</value></data>
@@ -643,6 +650,7 @@
   <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} closed shapes, such as letters of text, were left out.</value></data>
   <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Tracks hidden behind text were joined again in {0} places.</value></data>
   <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>A circle with a track through it was left out: it may be a turntable, which you draw by hand.</value></data>
+  <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>A circle of a turntable's size that tracks meet is drawn as a turntable.</value></data>
   <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>There are tracks in more than one part of the drawing; only the part with the most tracks was imported.</value></data>
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>A section divider couldn't be used: it doesn't divide the module from edge to edge.</value></data>
   <data name="ImportEndPlates" xml:space="preserve"><value>End profiles</value></data>
@@ -661,4 +669,9 @@
   <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Single slip</value></data>
   <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Double slip</value></data>
   <data name="SlipOtherSide" xml:space="preserve"><value>Other side</value></data>
+  <data name="ShowEndProfiles" xml:space="preserve"><value>Show end profiles</value></data>
+  <data name="ShowEndProfilesHelp" xml:space="preserve"><value>Draws each end profile beside its end plate, also when printed, so that the drawing can be checked with its end profiles, for instance by the module’s owner.</value></data>
+  <data name="EndProfileMissing" xml:space="preserve"><value>End profile missing</value></data>
+  <data name="PlateWithoutEndProfile" xml:space="preserve"><value>End plate {0} has no end profile: give it under Ends.</value></data>
+  <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: another end profile of the same scale, width and number of tracks is already the default.</value></data>
 </root>
