@@ -3,9 +3,9 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 [TestClass]
 public sealed class CatalogueValidationTests
 {
-    private static Catalogue Catalogue => TestCatalogue.Instance;
+    private static Catalogue Catalogue => HandMadeCatalogue.Instance;
 
-    private static ModuleStandard Fremo => Catalogue.FindStandard(TestCatalogue.FremoId)!;
+    private static ModuleStandard Fremo => Catalogue.FindStandard(HandMadeCatalogue.FremoId)!;
 
     private static ModuleStandard NewStandard() => new() { Id = Guid.NewGuid(), ShortName = "MY-H0", Scale = new() { ShortName = "H0" } };
 
@@ -15,21 +15,21 @@ public sealed class CatalogueValidationTests
     public void ValidStandardHasNoProblems()
     {
         Assert.IsEmpty(CatalogueValidation.Validate(NewStandard(), Catalogue));
-        foreach (var standard in SampleCatalogue.Instance.Standards)
-            Assert.IsEmpty(CatalogueValidation.Validate(standard, SampleCatalogue.Instance), $"{standard.ShortName} is valid as it is built in.");
+        foreach (var standard in TestCatalogue.Instance.Standards)
+            Assert.IsEmpty(CatalogueValidation.Validate(standard, TestCatalogue.Instance), $"{standard.ShortName} is valid as the Module Registry gives it.");
     }
 
     [TestMethod]
     public void EditedStandardMayKeepItsOwnName()
     {
-        var builtIn = SampleCatalogue.Instance.Standards[0];
-        Assert.IsEmpty(CatalogueValidation.Validate(builtIn.With(edited => { edited.MinimumClearance = 50; }), SampleCatalogue.Instance));
+        var fromRegistry = TestCatalogue.Instance.Standards[0];
+        Assert.IsEmpty(CatalogueValidation.Validate(fromRegistry.With(edited => { edited.MinimumClearance = 50; }), TestCatalogue.Instance));
     }
 
     [TestMethod]
     public void StandardProblemsAreListedPerProperty()
     {
-        var standard = NewStandard().With(edited => { edited.ShortName = " fremo/h0-re "; edited.Scale = new() { ShortName = "Z" }; edited.RailTopHeight = -1; edited.TrackColor = "blue"; edited.DefaultSingleTrackEndProfileId = TestCatalogue.Mmm480.Id; });
+        var standard = NewStandard().With(edited => { edited.ShortName = " fremo/h0-re "; edited.Scale = new() { ShortName = "Z" }; edited.RailTopHeight = -1; edited.TrackColor = "blue"; edited.DefaultSingleTrackEndProfileId = HandMadeCatalogue.Mmm480.Id; });
         var problems = CatalogueValidation.Validate(standard, Catalogue);
         CollectionAssert.AreEquivalent(
             new[] { "ShortName", "Scale", "RailTopHeight", "TrackColor", "DefaultSingleTrackEndProfileId" },
@@ -51,7 +51,7 @@ public sealed class CatalogueValidationTests
         var summer = Catalogue.AddOns.Single();
         var duplicate = new StandardAddOn { Id = Guid.NewGuid(), ShortName = "mmm-summer", BaseStandardId = summer.BaseStandardId };
         CollectionAssert.AreEqual(new[] { CatalogueProblemCode.ShortNameInUse }, Codes(CatalogueValidation.Validate(duplicate, Catalogue)));
-        Assert.IsEmpty(CatalogueValidation.Validate(duplicate.With(edited => { edited.BaseStandardId = TestCatalogue.FremoId; }), Catalogue));
+        Assert.IsEmpty(CatalogueValidation.Validate(duplicate.With(edited => { edited.BaseStandardId = HandMadeCatalogue.FremoId; }), Catalogue));
     }
 
     [TestMethod]
@@ -63,15 +63,15 @@ public sealed class CatalogueValidationTests
     public void OverrideNeedsTwoDifferentProfilesOfOneScale()
     {
         EndProfileCompatibilityOverride Entry(Guid a, Guid b) => new() { FirstEndProfileId = a, SecondEndProfileId = b, Fit = JointFit.FitsWithClamps };
-        Assert.IsEmpty(CatalogueValidation.Validate(Entry(TestCatalogue.FremoSingle.Id, TestCatalogue.Mmm480.Id), Catalogue));
-        CollectionAssert.AreEqual(new[] { CatalogueProblemCode.SameEndProfile }, Codes(CatalogueValidation.Validate(Entry(TestCatalogue.Mmm480.Id, TestCatalogue.Mmm480.Id), Catalogue)));
-        CollectionAssert.AreEqual(new[] { CatalogueProblemCode.EndProfileUnknown }, Codes(CatalogueValidation.Validate(Entry(Guid.NewGuid(), TestCatalogue.Mmm480.Id), Catalogue)));
+        Assert.IsEmpty(CatalogueValidation.Validate(Entry(HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id), Catalogue));
+        CollectionAssert.AreEqual(new[] { CatalogueProblemCode.SameEndProfile }, Codes(CatalogueValidation.Validate(Entry(HandMadeCatalogue.Mmm480.Id, HandMadeCatalogue.Mmm480.Id), Catalogue)));
+        CollectionAssert.AreEqual(new[] { CatalogueProblemCode.EndProfileUnknown }, Codes(CatalogueValidation.Validate(Entry(Guid.NewGuid(), HandMadeCatalogue.Mmm480.Id), Catalogue)));
     }
 
     [TestMethod]
     public void SecondOverrideForAPairIsRefusedUnlessItReplacesTheFirst()
     {
-        var existing = new EndProfileCompatibilityOverride { FirstEndProfileId = TestCatalogue.FremoSingle.Id, SecondEndProfileId = TestCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps };
+        var existing = new EndProfileCompatibilityOverride { FirstEndProfileId = HandMadeCatalogue.FremoSingle.Id, SecondEndProfileId = HandMadeCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps };
         var catalogue = Catalogue.With(existing);
         var reversed = existing with { FirstEndProfileId = existing.SecondEndProfileId, SecondEndProfileId = existing.FirstEndProfileId, Fit = JointFit.Fits };
         CollectionAssert.AreEqual(new[] { CatalogueProblemCode.OverrideExists }, Codes(CatalogueValidation.Validate(reversed, catalogue)));
@@ -99,7 +99,7 @@ public sealed class CatalogueValidationTests
         var user = Catalogue.Empty
             .With(NewStandard())
             .With(new StandardAddOn { Id = Guid.NewGuid(), ShortName = "X", BaseStandardId = Fremo.Id!.Value })
-            .With(new EndProfileCompatibilityOverride { FirstEndProfileId = TestCatalogue.FremoSingle.Id, SecondEndProfileId = TestCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps });
+            .With(new EndProfileCompatibilityOverride { FirstEndProfileId = HandMadeCatalogue.FremoSingle.Id, SecondEndProfileId = HandMadeCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps });
         Assert.IsEmpty(CatalogueValidation.ValidateUserEntries(user, Catalogue.Merge(Catalogue, user)));
     }
 
@@ -108,7 +108,7 @@ public sealed class CatalogueValidationTests
     {
         var standard = NewStandard().With(edited => { edited.DefaultSingleTrackEndProfileId = Guid.NewGuid(); });
         var addOn = new StandardAddOn { Id = Guid.NewGuid(), ShortName = "X", BaseStandardId = Guid.NewGuid() };
-        var entry = new EndProfileCompatibilityOverride { FirstEndProfileId = TestCatalogue.FremoSingle.Id, SecondEndProfileId = Guid.NewGuid(), Fit = JointFit.Fits };
+        var entry = new EndProfileCompatibilityOverride { FirstEndProfileId = HandMadeCatalogue.FremoSingle.Id, SecondEndProfileId = Guid.NewGuid(), Fit = JointFit.Fits };
         var user = Catalogue.Empty.With(standard).With(addOn).With(entry);
 
         var problems = CatalogueValidation.ValidateUserEntries(user, Catalogue.Merge(Catalogue, user));

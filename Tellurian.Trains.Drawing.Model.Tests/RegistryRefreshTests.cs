@@ -1,25 +1,31 @@
 namespace Tellurian.Trains.Drawing.Model.Tests;
 
 /// <summary>
-/// Fetching the Module Registry's catalogue again into a catalogue fetched from it before: what has the same id is
-/// updated, nothing is added. The user's catalogue was fetched before the Registry gave extended standards; the
-/// Registry's (H0, SE) is from after, when it also gave five end profiles more standards.
+/// Fetching the Module Registry's catalogue (<see cref="TestCatalogue"/>) again into a catalogue fetched from it before:
+/// what has the same id is updated, nothing is added. The user's catalogue is made from the Registry's as it was
+/// fetched before the Registry gave extended standards, and when it gave five MMM end profiles another standard.
 /// </summary>
 [TestClass]
 public sealed class RegistryRefreshTests
 {
-    private static readonly Catalogue User = DrawingFileSerializer.DeserializeCatalogue(Resource("user.catalogue.json"));
+    /// <summary>The MMM end profiles that had another standard when the user's catalogue was fetched.</summary>
+    private static readonly string[] Restandardised = ["1F280", "1F480", "1F680", "1S280", "1S480"];
 
-    private static string Resource(string name)
+    private static readonly Catalogue User = FetchedBefore(TestCatalogue.Instance);
+
+    private static Catalogue FetchedBefore(Catalogue registry)
     {
-        using var stream = typeof(RegistryRefreshTests).Assembly.GetManifestResourceStream(name) ?? throw new InvalidOperationException($"The embedded resource {name} is missing.");
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
+        var mmm2R = registry.FindStandard("MMM-2R")!;
+        return registry with
+        {
+            Standards = [.. registry.Standards.Select(s => s.With(edited => edited.ExtendsStandardId = null))],
+            EndProfiles = [.. registry.EndProfiles.Select(p => Restandardised.Contains(p.Designation) ? p.With(edited => edited.Standards = [new(mmm2R.Id!.Value, mmm2R.ShortName)]) : p)],
+        };
     }
 
     private static (IReadOnlyList<EndProfileImportItem> Items, Catalogue After) Refresh()
     {
-        var result = DrawingImport.FromFiles([ImportSource.FromText("Module Registry.catalogue.json", Resource("registry-H0-SE.catalogue.json"))], EndProfileImport.Kinds);
+        var result = DrawingImport.FromFiles([ImportSource.FromText("Module Registry.catalogue.json", TestCatalogue.Json)], EndProfileImport.Kinds);
         var items = EndProfileImport.Compare(EndProfileImport.Read(result.Files).Profiles, User);
         return (items, EndProfileImport.Apply(User, EndProfileImport.Entries(result.Files), items.Where(i => i.IsChosenByDefault)));
     }
@@ -40,7 +46,7 @@ public sealed class RegistryRefreshTests
         var (items, after) = Refresh();
 
         var updates = items.Where(i => i.Status == EndProfileImportStatus.Updated).ToList();
-        Assert.HasCount(5, updates);
+        Assert.HasCount(Restandardised.Length, updates);
         Assert.IsTrue(updates.All(i => i.IsAlwaysApplied && i.IsChosenByDefault));
         Assert.IsFalse(items.Any(i => i.Status == EndProfileImportStatus.Changed));
         foreach (var update in updates)

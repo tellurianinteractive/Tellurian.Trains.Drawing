@@ -8,7 +8,7 @@ namespace Tellurian.Trains.Drawing.Model.Tests;
 [TestClass]
 public sealed class DrawingFileTests
 {
-    private static ModuleFileContent ModuleFile(Module module) => ModuleFileContent.Create(module, TestCatalogue.Lookup);
+    private static ModuleFileContent ModuleFile(Module module) => ModuleFileContent.Create(module, HandMadeCatalogue.Lookup);
 
     private static JsonObject Envelope(string json) => JsonNode.Parse(json)!.AsObject();
 
@@ -35,7 +35,7 @@ public sealed class DrawingFileTests
     [TestMethod]
     public void EndProfileRoundTripsIdentically()
     {
-        var profile = TestProfiles.Asymmetric().With(edited => { edited.Standards = [new(TestCatalogue.FremoId, "FREMO/H0-RE")]; edited.ScrewHoles = [.. edited.ScrewHoles, new(new(-200, -90), 10) { Kind = ScrewHoleKind.GuidePin, IsOptional = true }]; edited.Source = new() { Title = "FREMO H0-RE", Url = "https://example.org/b96.pdf", Revision = "2009" }; edited.ExternalReferences = TestReferences.Registry("""{ "endProfileId": 12 }"""); edited.Revision = 3; });
+        var profile = TestProfiles.Asymmetric().With(edited => { edited.Standards = [new(HandMadeCatalogue.FremoId, "FREMO/H0-RE")]; edited.ScrewHoles = [.. edited.ScrewHoles, new(new(-200, -90), 10) { Kind = ScrewHoleKind.GuidePin, IsOptional = true }]; edited.Source = new() { Title = "FREMO H0-RE", Url = "https://example.org/b96.pdf", Revision = "2009" }; edited.ExternalReferences = TestReferences.Registry("""{ "endProfileId": 12 }"""); edited.Revision = 3; });
         var json = DrawingFileSerializer.Serialize(profile);
         var read = DrawingFileSerializer.DeserializeEndProfile(json);
         Assert.AreEqual(json, DrawingFileSerializer.Serialize(read));
@@ -70,7 +70,7 @@ public sealed class DrawingFileTests
         var exits = module.Drawing.Exits.Zip(read.Module.Drawing.Exits);
         Assert.IsTrue(exits.All(e => e.First.Pose.IsCloseTo(e.Second.Pose, Tolerance.Length, Tolerance.Angle)));
         var outline = ModuleGeometry.Outline(read.Module.Drawing, read.FindEndProfile)!;
-        Assert.AreEqual(ModuleGeometry.Outline(module.Drawing, TestCatalogue.Lookup)!.Length, outline.Length, Precision);
+        Assert.AreEqual(ModuleGeometry.Outline(module.Drawing, HandMadeCatalogue.Lookup)!.Length, outline.Length, Precision);
     }
 
     [TestMethod]
@@ -86,9 +86,9 @@ public sealed class DrawingFileTests
     [TestMethod]
     public void CatalogueRoundTripsIdentically()
     {
-        var catalogue = TestCatalogue.Instance with
+        var catalogue = HandMadeCatalogue.Instance with
         {
-            Overrides = [new() { FirstEndProfileId = TestCatalogue.FremoSingle.Id, SecondEndProfileId = TestCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps, Note = "Known." }],
+            Overrides = [new() { FirstEndProfileId = HandMadeCatalogue.FremoSingle.Id, SecondEndProfileId = HandMadeCatalogue.Mmm480.Id, Fit = JointFit.FitsWithClamps, Note = "Known." }],
         };
         var json = DrawingFileSerializer.Serialize(catalogue);
         Assert.AreEqual(json, DrawingFileSerializer.Serialize(DrawingFileSerializer.DeserializeCatalogue(json)));
@@ -98,7 +98,7 @@ public sealed class DrawingFileTests
     public void ModuleFileEmbedsItsEndProfilesOnce()
     {
         var content = ModuleFile(TestModules.Transition());
-        CollectionAssert.AreEquivalent(new[] { TestCatalogue.FremoDouble.Id, TestCatalogue.FremoDoubleWide.Id }, content.EndProfiles.Select(p => p.Id).ToArray());
+        CollectionAssert.AreEquivalent(new[] { HandMadeCatalogue.FremoDouble.Id, HandMadeCatalogue.FremoDoubleWide.Id }, content.EndProfiles.Select(p => p.Id).ToArray());
         Assert.HasCount(1, ModuleFile(TestModules.Straight()).EndProfiles);
     }
 
@@ -174,7 +174,7 @@ public sealed class DrawingFileTests
     [TestMethod]
     public void HeaderTellsTheKind()
     {
-        var header = DrawingFileSerializer.ReadHeader(DrawingFileSerializer.Serialize(TestCatalogue.Instance, "9.9"));
+        var header = DrawingFileSerializer.ReadHeader(DrawingFileSerializer.Serialize(HandMadeCatalogue.Instance, "9.9"));
         Assert.AreEqual(new DrawingFileHeader(DrawingFileKind.Catalogue, 2, "9.9"), header);
         Assert.IsTrue(header.IsSupported);
     }

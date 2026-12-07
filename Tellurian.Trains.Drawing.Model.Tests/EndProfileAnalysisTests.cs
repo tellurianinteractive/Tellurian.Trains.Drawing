@@ -20,10 +20,10 @@ public sealed class EndProfileAnalysisTests
     }
 
     [TestMethod]
-    public void TheSampleCatalogueProfilesHaveNoOverlaps()
+    public void TheTestCatalogueProfilesHaveNoOverlaps()
     {
-        // Some sample plates are drawn below their tracks (TrackNotOnPlate), which is a warning of its own.
-        foreach (var profile in SampleCatalogue.Instance.EndProfiles)
+        // Some plates may be drawn below their tracks (TrackNotOnPlate), which is a warning of its own.
+        foreach (var profile in TestCatalogue.Instance.EndProfiles)
             Assert.IsEmpty(EndProfileValidation.Validate(profile).Where(p => p.Code != EndProfileProblemCode.TrackNotOnPlate), profile.Designation);
     }
 
