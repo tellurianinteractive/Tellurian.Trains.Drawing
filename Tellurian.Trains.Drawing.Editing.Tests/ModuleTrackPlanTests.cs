@@ -12,13 +12,13 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 [TestClass]
 public sealed class ModuleTrackPlanTests
 {
-    private const string Profile = "FREMO-H0-B96";
+    private const string Profile = TestCatalogue.FremoSingleTrack;
     private const double Reach = 5;
 
     private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = Profile };
     private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = Profile };
 
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static Catalogue Catalogue => TestCatalogue.Instance;
     private static readonly ModuleScene Scene = new();
 
     private static ModuleFileContent Station()

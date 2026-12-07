@@ -89,11 +89,11 @@ public sealed class EndProfileFittingTests
     [TestMethod]
     public void AFittedProfileIsntAddedToAModuleDrawnFromATemplate()
     {
-        var sample = SampleCatalogue.Instance;
-        AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
-        AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = "FREMO-H0-B96" };
-        var module = ModuleAutoDraw.Create(new() { Name = "Template", Standard = "FREMO/H0-RE", Straight = 1000, Exits = [West, East] }, sample).Module!;
-        var content = ModuleFileContent.Create(module, sample.FindEndProfile);
+        var registry = TestCatalogue.Instance;
+        AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
+        AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = TestCatalogue.FremoSingleTrack };
+        var module = ModuleAutoDraw.Create(new() { Name = "Template", Standard = "FREMO/H0-RE", Straight = 1000, Exits = [West, East] }, registry).Module!;
+        var content = ModuleFileContent.Create(module, registry.FindEndProfile);
         var fit = new EndProfileFit(SingleTrack, ProfileOrientation.Normal, 0, [0], IsWithinPlate: true, 0);
 
         Assert.AreSame(content, ModuleEnds.AddFittedEndProfile(1, fit, Catalogue).Apply(content));

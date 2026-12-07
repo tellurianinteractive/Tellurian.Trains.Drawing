@@ -8,12 +8,12 @@ public sealed class ModuleJointsTests
     private const double Length = 2000;
     private const double Reach = 20;
 
-    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-B96" };
-    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = "FREMO-H0-B96" };
+    private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
+    private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = TestCatalogue.FremoSingleTrack };
 
     private static ModuleFileContent Straight()
     {
-        var catalogue = SampleCatalogue.Instance;
+        var catalogue = TestCatalogue.Instance;
         var module = ModuleAutoDraw.Create(new() { Name = "Straight", Standard = "FREMO/H0-RE", Straight = Length, Exits = [West, East] }, catalogue).Module!;
         return ModuleFileContent.Create(module, catalogue.FindEndProfile);
     }
@@ -21,7 +21,7 @@ public sealed class ModuleJointsTests
     /// <summary>A curve of 30° with radius 2000 mm, after 300 mm of straight track.</summary>
     private static ModuleFileContent Curve()
     {
-        var catalogue = SampleCatalogue.Instance;
+        var catalogue = TestCatalogue.Instance;
         var module = ModuleAutoDraw.Create(new() { Name = "Curve", Standard = "FREMO/H0-RE", Straight = 300, Radius = 2000, Angle = 30, Exits = [West, East] }, catalogue).Module!;
         return ModuleFileContent.Create(module, catalogue.FindEndProfile);
     }

@@ -17,9 +17,9 @@ public sealed class ModuleTracksTests
     private const int UnknownTrack = 99;
     private const double EnteredLength = 1.5;
 
-    private static readonly AutoDrawExit Left = new() { Label = "W", Direction = ExitSide.Left, EndProfile = "FREMO-H0-2E96" };
+    private static readonly AutoDrawExit Left = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoDoubleTrack };
 
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static Catalogue Catalogue => TestCatalogue.Instance;
 
     private static ModuleStandard Standard => Catalogue.FindStandard("FREMO/H0-RE")!;
 
@@ -101,10 +101,10 @@ public sealed class ModuleTracksTests
     [TestMethod]
     public void ARedrawnModuleWithMoreTracksGetsThemInItsList()
     {
-        var single = AsStation(AutoDrawn(new() { Name = "Single", Standard = Standard.ShortName, Straight = Length, Exits = [Left with { EndProfile = "FREMO-H0-B96" }, Right with { EndProfile = "FREMO-H0-B96" }] }));
+        var single = AsStation(AutoDrawn(new() { Name = "Single", Standard = Standard.ShortName, Straight = Length, Exits = [Left with { EndProfile = TestCatalogue.FremoSingleTrack }, Right with { EndProfile = TestCatalogue.FremoSingleTrack }] }));
         var first = TracksOf(single).Single();
         single = Tracks.Set(first.Id, t => t.With(c => { c.Designation = "2"; c.Usage = "Main line"; })).Apply(single);
-        var doubleTrack = Catalogue.FindEndProfile("FREMO-H0-2E96", "H0")!;
+        var doubleTrack = Catalogue.FindEndProfile(TestCatalogue.FremoDoubleTrack, "H0")!;
 
         var redrawn = ModuleEnds.SetEndProfile("W", doubleTrack, Catalogue).Apply(single);
         redrawn = Tracks.Measured(ModuleEnds.SetEndProfile("E", doubleTrack, Catalogue).Apply(redrawn));

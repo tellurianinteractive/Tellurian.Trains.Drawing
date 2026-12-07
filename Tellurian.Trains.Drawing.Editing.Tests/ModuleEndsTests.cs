@@ -10,12 +10,12 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 public sealed class ModuleEndsTests
 {
     private const double PlateWidth = 1100;
-    private const string Profile = "FREMO-H0-B96";
+    private const string Profile = TestCatalogue.FremoSingleTrack;
 
     private static readonly AutoDrawExit West = new() { Label = "W", Direction = ExitSide.Left, EndProfile = Profile };
     private static readonly AutoDrawExit East = new() { Label = "E", Direction = ExitSide.Right, EndProfile = Profile };
 
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static Catalogue Catalogue => TestCatalogue.Instance;
 
     /// <summary>A 1000 mm straight module with 1100 mm end plates and the profile centred on each.</summary>
     private static ModuleFileContent Straight()

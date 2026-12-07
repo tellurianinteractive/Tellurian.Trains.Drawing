@@ -4,15 +4,15 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 
 /// <summary>
 /// End profile tracks named for the reader: a 1000 mm station drawn without through tracks, with a double track end
-/// (FREMO-H0-2E96) at the west and a single track end (FREMO-H0-B96) at the east.
+/// (2E99S) at the west and a single track end (B96L) at the east.
 /// </summary>
 [TestClass]
 public sealed class EndTrackPlaceTests
 {
-    private static readonly AutoDrawExit West = new() { Label = "A", Direction = ExitSide.Left, EndProfile = "FREMO-H0-2E96" };
-    private static readonly AutoDrawExit East = new() { Label = "B", Direction = ExitSide.Right, EndProfile = "FREMO-H0-B96" };
+    private static readonly AutoDrawExit West = new() { Label = "A", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoDoubleTrack };
+    private static readonly AutoDrawExit East = new() { Label = "B", Direction = ExitSide.Right, EndProfile = TestCatalogue.FremoSingleTrack };
 
-    private static Catalogue Catalogue => SampleCatalogue.Instance;
+    private static Catalogue Catalogue => TestCatalogue.Instance;
 
     private static ModuleDrawing Station() =>
         ModuleAutoDraw.Create(new() { Name = "Station", Standard = "FREMO/H0-RE", Straight = 1000, NumberOfThroughTracks = 0, Exits = [West, East] }, Catalogue).Module!.Drawing;
