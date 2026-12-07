@@ -38,8 +38,9 @@ internal sealed record Conversion(string Source, string Target)
                 : Path.Combine(output, Path.GetRelativePath(input, Path.GetDirectoryName(file)!)))))];
     }
 
+    // Case-insensitive also on Linux and macOS, where a file may be named .SKP.
     private static IEnumerable<string> SketchUpFiles(string folder) =>
-        Directory.EnumerateFiles(folder, $"*{SketchUpExtension}")
+        Directory.EnumerateFiles(folder, $"*{SketchUpExtension}", new EnumerationOptions { MatchCasing = MatchCasing.CaseInsensitive })
             .Where(file => file.EndsWith(SketchUpExtension, StringComparison.OrdinalIgnoreCase))
             .Concat(Directory.EnumerateDirectories(folder)
                 .Where(subfolder => !Path.GetFileName(subfolder).StartsWith(IgnoredFolderMark, StringComparison.Ordinal))
