@@ -4,10 +4,10 @@
   "schemaVersion": 3,
   "appVersion": "0.16.0",
   "content": {
-    "id": "1f6cd475-a87d-40eb-9ab3-7b3f61f627cc",
+    "id": "a561ed1a-285e-4b82-a261-4c5eadda707a",
     "name": "Club meeting",
     "hall": {
-      "id": "53dda8ec-01ca-42c3-84f4-8b9822331853",
+      "id": "4fe8fbeb-1a1f-472f-887f-ed0e9002fff9",
       "name": "Club hall",
       "address": "Station Road 1",
       "outline": {
@@ -243,7 +243,7 @@
       "operationLocations": [],
       "trackStretches": [],
       "stretchLines": [],
-      "sourceId": "1f6cd475-a87d-40eb-9ab3-7b3f61f627cc",
+      "sourceId": "a561ed1a-285e-4b82-a261-4c5eadda707a",
       "preferredStandard": {
         "id": "68532471-8a48-5f33-a674-03775cb74904",
         "shortName": "FREMO/H0-RE",
@@ -264,7 +264,7 @@
         {
           "id": 1,
           "module": {
-            "id": "5e98a892-c266-4b37-8c43-002103f90174",
+            "id": "7ff5406d-47fc-4fef-9ef0-1b503db36079",
             "name": "Straight",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
@@ -505,7 +505,7 @@
         {
           "id": 2,
           "module": {
-            "id": "acb162df-c315-454d-a31b-1c47b8788d83",
+            "id": "0c3be207-3667-4c4c-92ae-d882a8749525",
             "name": "Curve",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
@@ -754,7 +754,7 @@
         {
           "id": 3,
           "module": {
-            "id": "9ef09b0d-c8cc-466a-8926-357a2c0cc941",
+            "id": "d42694de-6361-4b06-8bd9-ef1749baae21",
             "name": "Junction",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
@@ -1069,7 +1069,7 @@
         {
           "id": 4,
           "module": {
-            "id": "d42a2b50-6a08-4e1b-a1eb-e8b194cb3b82",
+            "id": "bf6ad136-cfac-417a-a138-7c1f50d90f9d",
             "name": "Terminus",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
@@ -1492,6 +1492,108 @@
             ],
             "isClosed": true
           },
+          "plate": {
+            "start": {
+              "x": -250,
+              "y": -62
+            },
+            "segments": [
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -60,
+                  "y": -34
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -35,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -24,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -20,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 20,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 24,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 35,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 45,
+                  "y": -18
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 55,
+                  "y": -18
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 60,
+                  "y": -13
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 73,
+                  "y": -13
+                }
+              },
+              {
+                "kind": "Fillet",
+                "radius": 10,
+                "side": "Above"
+              },
+              {
+                "kind": "Arc",
+                "end": {
+                  "x": 250.0000000000001,
+                  "y": 43
+                },
+                "center": {
+                  "x": 327,
+                  "y": -408
+                }
+              }
+            ],
+            "bottom": -108
+          },
           "groundLine": {
             "start": {
               "x": -250,
@@ -1774,6 +1876,113 @@
               }
             ],
             "isClosed": true
+          },
+          "plate": {
+            "start": {
+              "x": -148,
+              "y": -24
+            },
+            "segments": [
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -99,
+                  "y": -24
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -94,
+                  "y": -29
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -89,
+                  "y": -29
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -58,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -47,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -43,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 0,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 43,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 47,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 58,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 89,
+                  "y": -29
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 94,
+                  "y": -29
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 99,
+                  "y": -24
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 148,
+                  "y": -24
+                }
+              }
+            ],
+            "bottom": -108
           },
           "groundLine": {
             "start": {

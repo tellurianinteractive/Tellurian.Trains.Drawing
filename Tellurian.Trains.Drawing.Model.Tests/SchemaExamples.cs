@@ -30,15 +30,8 @@ internal static class SchemaExamples
         Module(directory, "terminus-double-track", new() { Name = "Terminus", Standard = TestCatalogue.FremoH0, Straight = 1200, NumberOfThroughTracks = 2, IsEndOfLine = true, Exits = [West with { EndProfile = TestCatalogue.FremoDoubleTrack }] });
         Module(directory, "mmm-2r-summer-curve", new() { Name = "Summer curve", Standard = "MMM-2R/SSM", Radius = 1500, Angle = 45, Straight = 300, StraightPosition = StraightPosition.Split, Exits = [West with { EndProfile = Mmm480 }, East with { EndProfile = Mmm480 }] });
         Save(directory, "club-hall", DrawingFileKind.Locality, ModuleDrawFiles.Serialize(TestLocalityDrawings.Club()));
-        Save(directory, "club-meeting", DrawingFileKind.Layout, ModuleDrawFiles.Serialize(TestLocalityDrawings.Plan(WithoutPlates(Catalogue), TestCatalogue.FremoSingleTrack, TestCatalogue.FremoDoubleTrack)));
+        Save(directory, "club-meeting", DrawingFileKind.Layout, ModuleDrawFiles.Serialize(TestLocalityDrawings.Plan(Catalogue, TestCatalogue.FremoSingleTrack, TestCatalogue.FremoDoubleTrack)));
     }
-
-    /// <summary>
-    /// The catalogue with its end profiles' stored plates left out (their outlines stay): the shared model can't yet
-    /// write a layout drawing with an end profile that has one (<see cref="RegistryCatalogueTests.ALayoutDrawingWithAnEndProfileWithAPlateCanBeWritten"/>).
-    /// </summary>
-    private static Catalogue WithoutPlates(Catalogue catalogue) =>
-        catalogue with { EndProfiles = [.. catalogue.EndProfiles.Select(p => p.Plate is null ? p : p.With(edited => { edited.Plate = null; }))] };
 
     private static void Module(string directory, string name, AutoDrawParameters parameters, Func<Module, Module>? change = null)
     {

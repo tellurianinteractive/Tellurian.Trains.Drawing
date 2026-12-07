@@ -197,7 +197,6 @@ public sealed class RegistryCatalogueTests
 
     // Every end profile drawn in the Registry has a stored plate.
     [TestMethod]
-    [Ignore("Tellurian.Trains.Models.Drawings 1.1.6: LayoutDrawingContent.Copy, when the layout drawing is written, throws in the PlateShape constructor (\"The bottom must be below the upper edge\") for an end profile with a stored plate.")]
     public void ALayoutDrawingWithAnEndProfileWithAPlateCanBeWritten()
     {
         var layout = new LayoutDrawingContent();
