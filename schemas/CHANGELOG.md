@@ -4,6 +4,30 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-07 (Models packages 1.1.6): default end profiles
+Addition only, in end profile files, catalogues, and the end profiles embedded in module and hall plan files; no new
+schema version.
+- **`isDefault`** on an end profile, written only when true: the end profile to choose when several of the same scale,
+  plate width and number of tracks fit, such as when a drawing is converted. At most one end profile is the default for
+  each scale, plate width and number of tracks. The Module Registry sets it; older readers ignore it.
+
+## 2026-12-06 (Models packages 1.1.6): turntables
+Addition only, in module and hall plan files; no new schema version.
+- **`turntable`**, a new kind of track element (`"type": "turntable"`): `center` (a point), `diameter` (mm) and, for a
+  turntable with fixed places for tracks, `trackAngles`: the directions from the centre where tracks meet its rim, degrees
+  counter-clockwise from the module's x axis. Without `trackAngles`, tracks may meet it anywhere. Tracks meet the rim at
+  right angles; it has no routes of its own and belongs to no station track. Module Draw makes it when it
+  imports a drawing with a circle of a turntable's size that tracks meet, and draws it as a circle. An older reader that
+  meets one doesn't know the kind and can't read the file, so such files need Models packages 1.1.6 or later; files
+  without turntables are unchanged.
+
+## 2026-12-04 (Models packages 1.1.6): slips at crossings of tracks drawn as lines
+Addition only, in module and hall plan files; no new schema version.
+- **`crossingSlips`** on a module's drawing: the crossings of tracks drawn as polylines that are slips, each with `at`
+  (where the tracks cross), `toward` (degrees, the direction into the obtuse angle of a single slip; for a double slip
+  into one of its two) and `isDouble`. The tracks stay as drawn, and a crossing without slips is a flat crossing. It is a
+  list of its own, not track elements, so older readers ignore it; Module Draw writes it, empty when there are none.
+
 ## 2026-12-02 (Models packages 1.1.4): the rail system is the module end's
 Addition only, in module and hall plan files; no new schema version.
 - **`railSystems`** on a module's exit: what the end is wired for, `TwoRail`, `ThreeRail` or both, which decides only which

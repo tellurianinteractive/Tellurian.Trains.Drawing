@@ -20,6 +20,7 @@ Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 - **Fortryd** og **Gentag**, også med Ctrl+Z og Ctrl+Y.
 - **Slet** sletter den markerede grænse eller det markerede punkt, også med Delete-tasten.
 - **Udskriv** udskriver modultegningen alene med modulets navn, tilpasset en side i liggende format.
+- **Vis endeprofiler** tegner hver endeprofil ved siden af sin endeplade, set udefra modulet med skinnerne mod pladen, og et stiplet rektangel med teksten *Endeprofil mangler* ved siden af hver plade uden endeprofil. Det udskrives også, så du kan sende tegningen til modulets ejer til bekræftelse eller rettelse.
 
 ## At bevæge sig i tegningen
 

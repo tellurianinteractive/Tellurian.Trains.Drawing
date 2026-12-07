@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Module drawings from SketchUp files (.skp), read with the SketchUp C API (SketchUpAPI.dll, Windows x64, from the
+       SketchUp C SDK or a SketchUp installation; not in the repository). Only for the console converter on the user's
+       PC: the browser app can't load native libraries. The lines go to the DXF import's recognition unchanged. -->
+
+  <PropertyGroup>
+    <!-- The source-generated P/Invoke marshalling of the SketchUp API's out parameters and arrays. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import\Tellurian.Trains.Drawing.Import.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.Import.Skp.Tests" />
+  </ItemGroup>
+
+</Project>

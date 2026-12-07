@@ -4,9 +4,9 @@
        format and view components are in Tellurian.Trains.Models.Drawings. -->
 
   <ItemGroup>
-    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="1.1.4" />
-    <PackageReference Include="Tellurian.Trains.Models.Layouts" Version="1.1.4" />
-    <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="1.1.6" />
+    <PackageReference Include="Tellurian.Trains.Models.Layouts" Version="1.1.6" />
+    <PackageReference Include="Tellurian.Utilities" Version="3.0.1" />
   </ItemGroup>
 
   <ItemGroup>

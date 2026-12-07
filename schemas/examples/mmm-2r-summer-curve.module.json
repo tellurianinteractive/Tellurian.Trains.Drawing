@@ -2,10 +2,10 @@
   "format": "tellurian-drawing",
   "kind": "Module",
   "schemaVersion": 3,
-  "appVersion": "0.13.1",
+  "appVersion": "0.14.0",
   "content": {
     "module": {
-      "id": "9384da7e-24b3-46e7-b20f-35773c6934d7",
+      "id": "ad5c7955-e684-45e2-8662-3c9caa74da71",
       "name": "Summer curve",
       "hasFremoDesignation": false,
       "standard": {
@@ -324,6 +324,7 @@
             "isGenerated": true
           }
         ],
+        "crossingSlips": [],
         "operatorSpaces": [],
         "publicSides": [],
         "duckUnderAreas": [],

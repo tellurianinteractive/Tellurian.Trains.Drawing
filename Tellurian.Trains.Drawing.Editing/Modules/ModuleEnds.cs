@@ -78,6 +78,28 @@ public static class ModuleEnds
         });
 
     /// <summary>
+    /// Adds the end profile of <paramref name="fit"/> to the end plate with <paramref name="plateId"/>, where and which way
+    /// round it fits the tracks drawn there (<see cref="EndProfileFitting"/>), as a new exit with the first label no exit
+    /// has. The tracks stay as drawn. Nothing changes for a module drawn from a template, whose tracks follow its end
+    /// profiles, or without such a plate.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> AddFittedEndProfile(int plateId, EndProfileFit fit, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>("Add end profile", content =>
+        {
+            ArgumentNullException.ThrowIfNull(fit);
+            if (ModuleRedraw.CanRedraw(content) || content.Module.Drawing.EndPlate(plateId) is not { } plate) return content;
+            var label = FreeLabel(content.Module.Drawing);
+            return Direct(content, catalogue, d => WithNewExit(d, plateId, fit.Profile, label) is { } added
+                ? WithExit(added, label, e =>
+                {
+                    e.Orientation = fit.Orientation;
+                    e.PlateOffset = fit.PlateOffset;
+                    e.Pose = plate.ExitPose(fit.PlateOffset);
+                })
+                : null) ?? content;
+        });
+
+    /// <summary>
     /// Takes away exit <paramref name="exitLabel"/> and its end profile, redrawing the module. On a plate with other end
     /// profiles they stay; the only end profile of a plate leaves the plate without one.
     /// </summary>

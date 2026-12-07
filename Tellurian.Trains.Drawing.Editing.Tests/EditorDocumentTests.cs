@@ -98,4 +98,17 @@ public sealed class EditorDocumentTests
         Assert.IsFalse(document.CanUndo);
         Assert.IsFalse(document.IsModified);
     }
+
+    [TestMethod]
+    public void ConsequencesArePartOfTheCommandAndUndoneWithIt()
+    {
+        // The consequence keeps the count at least the name's length.
+        var document = new EditorDocument<Sketch>(new("ab", 2), consequences: (_, after) => after.Count < after.Name.Length ? after with { Count = after.Name.Length } : after);
+
+        document.Apply(new EditCommand<Sketch>("Rename", s => s with { Name = "abcde" }));
+
+        Assert.AreEqual(new Sketch("abcde", 5), document.Current);
+        document.Undo();
+        Assert.AreEqual(new Sketch("ab", 2), document.Current);
+    }
 }

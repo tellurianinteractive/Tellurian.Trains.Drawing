@@ -14,6 +14,7 @@ Et modul kan tegnes med sine endeplader, før det har endeprofiler: vælg *Ingen
 - Klik på en endeplade i tegningen for at markere den, og vælg dens endeprofil her. Vælg *Ingen endeprofil* for at fjerne den igen.
 - **Fra øverste kant** placerer endeprofilen langs pladen, på brøkdele af en millimeter: hvor langt endeprofilens øverste kant ligger fra modulets øverste kant. Øverste kant er samme side af modulet i begge ender, overkanten når modulet tegnes med sin første ende til venstre, så du måler på samme måde i hver ende. En plades første endeprofil placeres ved øverste kant, på 0, og en anden endeprofil, der vælges i dens sted, beholder sin afstand.
 - En endeprofil må være smallere eller bredere end sin plade. Den del, der ligger uden for pladen, tegnes ikke og kontrolleres ikke, når moduler sættes sammen i en anlægstegning. Et spor uden for pladen vises som en fejl.
+- En plade uden endeprofil står blandt tegningens problemer, indtil den får en. Et modul, der er konverteret fra en SketchUp-fil med et katalog, har allerede de endeprofiler, der passer til dets plader; plader, hvor ingen eller flere passer, er overladt til dig at angive her.
 
 ## Flere endeprofiler på én plade
 

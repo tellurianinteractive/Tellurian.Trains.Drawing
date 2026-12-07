@@ -14,12 +14,13 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Gateway" Version="11.0.0" PrivateAssets="all" />
-    <PackageReference Include="Tellurian.Localization" Version="1.5.0" />
-    <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
+    <PackageReference Include="Tellurian.Localization" Version="2.0.0" />
+    <PackageReference Include="Tellurian.Utilities" Version="3.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Tellurian.Trains.Drawing.Components\Tellurian.Trains.Drawing.Components.csproj" />
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import\Tellurian.Trains.Drawing.Import.csproj" />
     <ProjectReference Include="..\Tellurian.Trains.Drawing.App.Translations\Tellurian.Trains.Drawing.App.Translations.csproj" />
   </ItemGroup>
 

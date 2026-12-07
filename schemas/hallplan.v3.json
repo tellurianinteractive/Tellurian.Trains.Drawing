@@ -378,6 +378,24 @@
         "diameter"
       ]
     },
+    "CrossingSlips": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Point"
+        },
+        "toward": {
+          "type": "number"
+        },
+        "isDouble": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "at",
+        "toward"
+      ]
+    },
     "DocumentReference": {
       "type": "object",
       "properties": {
@@ -577,6 +595,9 @@
           "items": {
             "$ref": "#/$defs/CatalogueReference"
           }
+        },
+        "isDefault": {
+          "type": "boolean"
         },
         "outline": {
           "anyOf": [
@@ -1517,6 +1538,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/TrackElement"
+          }
+        },
+        "crossingSlips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CrossingSlips"
           }
         },
         "operatorSpaces": {
@@ -3031,6 +3058,47 @@
           },
           "required": [
             "pose"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "turntable"
+            },
+            "center": {
+              "$ref": "#/$defs/Point"
+            },
+            "diameter": {
+              "type": "number"
+            },
+            "trackAngles": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
+            "id": {
+              "type": "integer"
+            },
+            "stationTrackId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isGenerated": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "center",
+            "diameter"
           ]
         }
       ]

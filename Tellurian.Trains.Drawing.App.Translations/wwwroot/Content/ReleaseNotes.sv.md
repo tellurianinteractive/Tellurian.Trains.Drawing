@@ -1,5 +1,13 @@
 # Versionsinformation
 
+## Version 0.15.0
+Utgiven 2026-12-07
+- *Importera modul från DXF…* på startsidan gör en modulritning av en modul som ritats i ett CAD-program, till exempel SketchUp, och sparats som DXF-fil: dess kontur, ändplattor, sektioner, arbetsytor och spår. Varje ändplatta får sedan sina ändprofiler, valda bland standardens ändprofiler som passar spåren som ritats fram till den.
+- Där två spår korsar varandra markerar du korsningen och väljer i panelen *Korsning* om den är en vanlig korsning, en *Enkel korsningsväxel* eller en *Dubbel korsningsväxel*; *Andra sidan* flyttar en enkel korsningsväxel till den andra trubbiga vinkeln. Korsningsväxlar ritas som streck bredvid spåren.
+- Vändskivor: en importerad cirkel av en vändskivas storlek som spår möter ritas som en vändskiva. Markera den för att ändra *Diameter* och *Spårvinklar*, eller dra i dess kant för att flytta den; spåren slutar vinkelrätt mot kanten.
+- *Visa ändprofiler* i panelen *Redigera* ritar varje ändprofil bredvid sin ändplatta, sedd utifrån modulen, och *Ändprofil saknas* bredvid varje platta utan ändprofil, även vid utskrift, så att ritningen kan skickas till modulens ägare för att bekräftas eller rättas.
+- En ändplatta utan ändprofil visas i problemlistan tills den får en.
+
 ## Version 0.14.0
 Utgiven 2026-12-02
 - En moduls spår ritas med verktyget *Spår*, punkt för punkt, som linjer mellan punkterna. Punkterna fäster mot spårens ändar, mot andra spårs punkter och linjer och mot ändprofilernas spårlägen; dubbelklick eller Enter avslutar spåret. Ett spår som börjar eller slutar på ett annat spår, även mellan dess punkter, grenar av från det som en växel.

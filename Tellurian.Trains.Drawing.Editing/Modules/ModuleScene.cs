@@ -8,8 +8,9 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>
 /// What the select and move tool needs for the module editor's section dividers (Phase 6), tracks drawn as polylines
-/// (Phase 7) and end plates: divider points on top, then track points, then the dividers' lines, then the tracks, then the
-/// drawn end plates; snap targets on those points, on the tracks' lines, on the end profiles' track positions and on the
+/// (Phase 7) and end plates: divider points on top, then the points where tracks cross, then track points, then the
+/// dividers' lines, then the tracks, then the drawn end plates. A click near a crossing selects it, to mark it as a slip;
+/// further away, the track. snap targets on those points, on the tracks' lines, on the end profiles' track positions and on the
 /// module's outline; and moves. An item's points move with it, so dragging doesn't snap it to itself. End plates are
 /// selected to give them end profiles; they aren't moved.
 /// </summary>
@@ -33,6 +34,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             for (var p = points.Count - 1; p >= 0; p--)
                 if (point.DistanceTo(points[p]) <= tolerance) return Found(ModuleItem.OfPoint(j, p), out id);
         }
+        if (TrackCrossings.Near(document.Module.Drawing, point, tolerance) is { } crossing) return Found(ModuleItem.OfCrossing(crossing), out id);
         var tracks = document.Module.Drawing.TrackElements;
         for (var t = tracks.Count - 1; t >= 0; t--)
         {
@@ -44,6 +46,9 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             if (Measure.PointToPolyline(point, new Polyline(joints[j].Points, isClosed: false)) <= tolerance) return Found(ModuleItem.OfJoint(j), out id);
         for (var t = tracks.Count - 1; t >= 0; t--)
             if (tracks[t] is not BufferStop && tracks[t].Routes().Any(r => Measure.PointToPolyline(point, r.Tessellate()) <= tolerance)) return Found(ModuleItem.OfTrack(tracks[t].Id), out id);
+        // A turntable by its rim, after the tracks that end on it.
+        for (var t = tracks.Count - 1; t >= 0; t--)
+            if (tracks[t] is Turntable turntable && turntable.IsOnRim(point, tolerance)) return Found(ModuleItem.OfTrack(turntable.Id), out id);
         foreach (var plate in document.Module.Drawing.EndPlates)
             if (Measure.PointToPolyline(point, new Polyline([plate.LeftCorner, plate.RightCorner], isClosed: false)) <= tolerance) return Found(ModuleItem.OfPlate(plate.Id), out id);
         id = default;
@@ -52,6 +57,8 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
 
     public BoundingBox BoundsOf(ModuleFileContent document, ModuleItem id)
     {
+        if (id.CrossingIndex is { } index)
+            return TrackCrossings.Of(document.Module.Drawing) is var crossings && index < crossings.Count ? new(crossings[index].At, crossings[index].At) : BoundingBox.Empty;
         if (id.PlateId is { } plateId)
             return document.Module.Drawing.EndPlate(plateId) is { } plate ? BoundingBox.FromPoints([plate.LeftCorner, plate.RightCorner]) : BoundingBox.Empty;
         if (id.IsOutline)
@@ -63,7 +70,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         if (id.TrackElementId is { } trackId)
         {
             if (document.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == trackId) is not { } element) return BoundingBox.Empty;
-            if (id.Kind == ModuleItemKind.Track) return element.Routes().Aggregate(BoundingBox.Empty, (box, r) => box.Union(r.Bounds));
+            if (id.Kind == ModuleItemKind.Track) return element is Turntable turntable ? turntable.Bounds : element.Routes().Aggregate(BoundingBox.Empty, (box, r) => box.Union(r.Bounds));
             var trackPoints = ModuleTrackPlan.Points(element);
             return id.Point < trackPoints.Count ? new(trackPoints[id.Point], trackPoints[id.Point]) : BoundingBox.Empty;
         }
@@ -94,7 +101,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             if (id.Point < corners.Count) yield return new PointTarget(corners[id.Point], id);
             yield break;
         }
-        if (id.IsOutline) yield break;
+        if (id.IsOutline || id.Kind == ModuleItemKind.Crossing) yield break;
         if (id.TrackElementId is { } trackId)
         {
             if (document.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == trackId) is not { } element) yield break;
@@ -173,6 +180,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             yield return ModuleItem.OfTrack(track.Id);
             for (var p = 0; p < ModuleTrackPlan.Points(track).Count; p++) yield return ModuleItem.OfTrackPoint(track.Id, p);
         }
+        for (var c = 0; c < TrackCrossings.Of(document.Module.Drawing).Count; c++) yield return ModuleItem.OfCrossing(c);
         var drawing = document.Module.Drawing;
         for (var side = 0; side < drawing.Sides.Count; side++)
         {

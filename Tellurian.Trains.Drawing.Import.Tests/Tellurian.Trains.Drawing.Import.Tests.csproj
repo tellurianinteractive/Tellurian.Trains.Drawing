@@ -1,0 +1,30 @@
+<Project Sdk="MSTest.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Import\Tellurian.Trains.Drawing.Import.csproj" />
+    <!-- End profiles fitted to imported modules, as the user gives them after an import. -->
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Editing\Tellurian.Trains.Drawing.Editing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- A catalogue downloaded from the Module Registry, with MMM end profiles drawn (2F337, 2S337, 2F480, …). -->
+    <EmbeddedResource Include="..\TestData\ModulesRegistry.catalogue.json" LogicalName="ModulesRegistry.catalogue.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Module drawings exported from SketchUp as 2D DXF, with plain names for the resources. -->
+    <EmbeddedResource Include="..\TestData\Munkeröd.dxf" LogicalName="Munkerod.dxf" />
+    <EmbeddedResource Include="..\TestData\Trangvik.dxf" LogicalName="Trangvik.dxf" />
+    <EmbeddedResource Include="..\TestData\Rotebro.dxf" LogicalName="Rotebro.dxf" />
+    <EmbeddedResource Include="..\TestData\Rotebro kombiterminal.dxf" LogicalName="RotebroKombiterminal.dxf" />
+    <EmbeddedResource Include="..\TestData\Kristineberg.dxf" LogicalName="Kristineberg.dxf" />
+    <EmbeddedResource Include="..\TestData\Kristineberg Västra.dxf" LogicalName="KristinebergVastra.dxf" />
+  </ItemGroup>
+
+</Project>

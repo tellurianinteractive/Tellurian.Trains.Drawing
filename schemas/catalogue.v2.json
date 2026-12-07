@@ -258,6 +258,9 @@
             "$ref": "#/$defs/CatalogueReference"
           }
         },
+        "isDefault": {
+          "type": "boolean"
+        },
         "outline": {
           "anyOf": [
             {

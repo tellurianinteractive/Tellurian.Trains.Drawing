@@ -14,6 +14,7 @@ Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile ha
 - Klicke in der Zeichnung auf ein Kopfstück, um es auszuwählen, und wähle hier sein Endprofil. Wähle *Kein Endprofil*, um es wieder zu entfernen.
 - **Ab oberer Kante** setzt das Endprofil auf Bruchteile eines Millimeters genau auf das Kopfstück: wie weit die obere Kante des Endprofils von der oberen Kante des Moduls entfernt ist. Die obere Kante ist an beiden Enden dieselbe Seite des Moduls, die Oberkante, wenn das Modul mit seinem ersten Ende links gezeichnet wird; du misst also an jedem Ende gleich. Das erste Endprofil eines Kopfstücks wird an die obere Kante gesetzt, auf 0, und ein anderes Endprofil, das an seiner Stelle gewählt wird, behält seinen Abstand.
 - Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein. Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden. Ein Gleis außerhalb des Kopfstücks wird gemeldet.
+- Ein Kopfstück ohne Endprofil steht unter den Problemen der Zeichnung, bis es eines bekommt. Ein Modul, das mit einem Katalog aus einer SketchUp-Datei umgewandelt wurde, hat schon die Endprofile, die zu seinen Kopfstücken passen; Kopfstücke, zu denen keines oder mehrere passen, bleiben dir hier überlassen.
 
 ## Mehrere Endprofile auf einem Kopfstück
 

@@ -1,5 +1,13 @@
 # Versionshinweise
 
+## Version 0.15.0
+Veröffentlicht am 2026-12-07
+- *Modul aus DXF importieren…* auf der Startseite macht eine Modulzeichnung aus einem Modul, das in einem CAD-Programm wie SketchUp gezeichnet und als DXF-Datei gespeichert wurde: Umriss, Kopfstücke, Segmente, Arbeitsbereiche und Gleise. Jedes Kopfstück bekommt dann seine Endprofile, ausgewählt unter denen der Norm, die zu den bis dorthin gezeichneten Gleisen passen.
+- Wo sich zwei Gleise kreuzen, wählst du die Kreuzung aus und legst im Bereich *Kreuzung* fest, ob sie eine einfache Kreuzung, eine *Einfache Kreuzungsweiche* oder eine *Doppelte Kreuzungsweiche* ist; *Andere Seite* setzt eine einfache Kreuzungsweiche in den anderen stumpfen Winkel. Kreuzungsweichen werden als Striche neben den Gleisen gezeichnet.
+- Drehscheiben: ein importierter Kreis in der Größe einer Drehscheibe, auf den Gleise treffen, wird als Drehscheibe gezeichnet. Wähle sie aus, um *Durchmesser* und *Gleiswinkel* zu ändern, oder ziehe am Rand, um sie zu verschieben; die Gleise enden rechtwinklig am Rand.
+- *Endprofile zeigen* im Bereich *Bearbeiten* zeichnet jedes Endprofil neben sein Kopfstück, von außerhalb des Moduls gesehen, und *Endprofil fehlt* neben jedes Kopfstück ohne Endprofil, auch beim Drucken, sodass die Zeichnung dem Besitzer des Moduls zum Bestätigen oder Korrigieren geschickt werden kann.
+- Ein Kopfstück ohne Endprofil steht in der Problemliste, bis es eines bekommt.
+
 ## Version 0.14.0
 Veröffentlicht am 2026-12-02
 - Die Gleise eines Moduls werden mit dem Werkzeug *Gleis* Punkt für Punkt gezeichnet, als Linien zwischen den Punkten. Die Punkte rasten an Gleisenden, an Punkten und Linien anderer Gleise und an den Gleislagen der Endprofile ein; Doppelklick oder Enter beendet das Gleis. Ein Gleis, das auf einem anderen Gleis beginnt oder endet, auch zwischen dessen Punkten, zweigt dort als Weiche ab.

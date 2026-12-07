@@ -14,6 +14,7 @@ A module can be drawn with its end plates before it has end profiles: on the *Ne
 - Click an end plate in the drawing to select it, and choose its end profile here. Choose *No end profile* to take it away again.
 - **From upper edge** places the end profile along its plate, to fractions of a millimetre: how far the end profile's upper edge is from the module's upper edge. The upper edge is the same side of the module at both ends, the top edge when the module is drawn with its first end to the left, so you measure the same way at every end. A plate's first end profile is placed at the upper edge, at 0, and another end profile chosen in its place keeps its distance.
 - An end profile may be narrower or wider than its plate. The part beyond the plate isn't drawn, and isn't checked when modules are joined in a layout drawing. A track outside the plate is reported.
+- A plate without an end profile is listed among the drawing's problems until it gets one. A module converted from a SketchUp file with a catalogue already has the end profiles that fit its plates; the plates where none or several fit are left for you to give here.
 
 ## Several end profiles on one plate
 

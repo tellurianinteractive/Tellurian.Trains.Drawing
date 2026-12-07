@@ -27,6 +27,7 @@
     <div class="editor-layout">
         <div class="editor-canvas">
             <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="Shown.Module.Drawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
+                        ShowEndProfiles="_showEndProfiles" MissingEndProfileText="@T["EndProfileMissing"]"
                         FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="OnViewChanged" InitialView="_initialView"
                         ShowGrid="@(_gridSpacing > 0)" GridSpacing="@(_gridSpacing > 0 ? _gridSpacing : null)" GridOrigin="ModuleCoordinates.Origin(Shown, _corner)"
                         OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
@@ -37,6 +38,10 @@
                     }
                     @if (_highlightedElement is { } highlighted && Shown.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == highlighted) is { } element)
                     {
+                        if (element is Turntable highlightedTurntable)
+                        {
+                            <path class="editor-selected-joint editor-highlighted-track" d="@SvgPath.From(highlightedTurntable.Rim)" />
+                        }
                         foreach (var route in element.Routes())
                         {
                             <path class="editor-selected-joint editor-highlighted-track" d="@SvgPath.From(route)" />
@@ -45,6 +50,10 @@
                     @foreach (var plate in Shown.Module.Drawing.EndPlates.Where(p => _selection.Contains(ModuleItem.OfPlate(p.Id))))
                     {
                         <line class="editor-selected-joint editor-selected-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
+                    }
+                    @if (SelectedCrossing is { } selectedCrossing)
+                    {
+                        <circle class="editor-selected-crossing" cx="@SvgPath.Number(selectedCrossing.At.X)" cy="@SvgPath.Number(selectedCrossing.At.Y)" r="@SvgPath.Number(2 * half)" />
                     }
                     @for (var j = 0; j < joints.Count; j++)
                     {
@@ -64,8 +73,12 @@
                         }
                     }
                     @* The selected track, and its points as handles to drag. *@
-                    @if (SelectedTrack is { } selectedTrack)
+                    @if (SelectedTrack is { } selected && Shown.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == selected.Id) is { } selectedTrack)
                     {
+                        if (selectedTrack is Turntable selectedTurntable)
+                        {
+                            <path class="editor-selected-joint editor-selected-track" d="@SvgPath.From(selectedTurntable.Rim)" />
+                        }
                         foreach (var route in selectedTrack.Routes())
                         {
                             <path class="editor-selected-joint editor-selected-track" d="@SvgPath.From(route)" />
@@ -169,6 +182,7 @@
                     <button type="button" id="delete" disabled="@_selection.IsEmpty" title="Delete" @onclick="DeleteSelection">@T["Delete"]</button>
                     <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
+                <label class="inline" title="@T["ShowEndProfilesHelp"]"><input type="checkbox" id="show-end-profiles" checked="@_showEndProfiles" @onchange="e => _showEndProfiles = e.Value is true" /> @T["ShowEndProfiles"]</label>
                 <p class="pane-help" aria-live="polite">@Status</p>
             </EditorPane>
             <EditorPane Class="ends-pane" Title="@T["EndsPane"]" Help="ModuleEnds" Problems="EndsProblems">
@@ -383,7 +397,49 @@
                     <p class="pane-help">@T["OutlineHelp"]</p>
                 </EditorPane>
             }
-            @if (SelectedTrack is { } track)
+            @if (SelectedCrossing is { } crossing)
+            {
+                var crossingIndex = _selection.Items.First(i => i.CrossingIndex is not null).Joint;
+                var kind = ModuleCrossings.KindOf(_document.Current.Module.Drawing, crossing);
+                <EditorPane Class="crossing-pane" Title="@T["CrossingPane"]" Help="ModuleCrossing">
+                    <p class="detail" id="crossing-angle">@T.Format("CrossingDetails", Math.Round(crossing.CrossingAngle, 1))</p>
+                    <fieldset class="crossing-kinds">
+                        @foreach (var choice in Enum.GetValues<CrossingKind>())
+                        {
+                            <label class="inline">
+                                <input type="radio" name="crossing-kind" id="@($"crossing-{choice}")" checked="@(kind == choice)"
+                                       @onchange="() => Apply(ModuleCrossings.SetKind(crossingIndex, choice))" />
+                                @T[$"CrossingKind_{choice}"]
+                            </label>
+                        }
+                    </fieldset>
+                    @if (kind == CrossingKind.SingleSlip)
+                    {
+                        <div class="pane-buttons">
+                            <button type="button" id="slip-other-side" @onclick="() => Apply(ModuleCrossings.OtherSide(crossingIndex))">@T["SlipOtherSide"]</button>
+                        </div>
+                    }
+                    <p class="pane-help">@T["CrossingHelp"]</p>
+                </EditorPane>
+            }
+            @if (SelectedTrack is Turntable turntable)
+            {
+                var turntableId = turntable.Id;
+                <EditorPane Class="turntable-pane" Title="@T["TrackElement_Turntable"]" Help="ModuleTrack">
+                    <div class="property-grid">
+                        <NumberField Id="turntable-diameter" Label="@T["TurntableDiameter"]" Unit="mm" Value="turntable.Diameter" InvalidText="@T["InvalidNumber"]"
+                                     ValueChanged="v => Apply(ModuleTrackPlan.SetTurntableDiameter(turntableId, v))" />
+                        <TextField Label="@T["TurntableTrackAngles"]" Help="@T.Help("TurntableTrackAngles")" Value="@TurntableTracks.FormatAngles(turntable.TrackAngles, CultureInfo.CurrentCulture)"
+                                   Placeholder="@T["TurntableTrackAnglesAnywhere"]" ValueChanged="v => SetTurntableTrackAngles(turntableId, v)" />
+                    </div>
+                    @if (_turntableAnglesInvalid)
+                    {
+                        <p class="error" role="alert">@T["TurntableTrackAnglesInvalid"]</p>
+                    }
+                    <p class="pane-help">@T["TurntableHelp"]</p>
+                </EditorPane>
+            }
+            else if (SelectedTrack is { } track)
             {
                 var trackId = track.Id;
                 var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
@@ -502,8 +558,25 @@ else
         new EditCommand<ModuleFileContent>(command.Description, content => TrackCommands.Measured(command.Apply(content)));
 
     /// <summary>The module with a dragged selection shown where it is being moved.</summary>
-    private ModuleFileContent Shown =>
-        _select.DragOffset is { } offset ? ModuleJoints.Move([.. _selection.Items], offset).Apply(_document!.Current) : _document!.Current;
+    /// <summary>
+    /// The module as shown: while the selection is dragged, as it will be when it is dropped, with dividers, tracks and
+    /// outline corners moved and the crossings' slips following the tracks (<see cref="ModuleCrossings.Follow"/>).
+    /// </summary>
+    private ModuleFileContent Shown
+    {
+        get
+        {
+            var current = _document!.Current;
+            var offset = _select.DragOffset;
+            if (_shown is { } cached && ReferenceEquals(cached.Current, current) && cached.Offset == offset) return cached.Shown;
+            var shown = offset is { } moved ? ModuleCrossings.Follow(current, _scene.Move([.. _selection.Items], moved).Apply(current)) : current;
+            _shown = (current, offset, shown);
+            return shown;
+        }
+    }
+
+    /// <summary>The module last shown, worked out once for each change and drag step, as a render reads it many times.</summary>
+    private (ModuleFileContent Current, Vector? Offset, ModuleFileContent Shown)? _shown;
 
     private bool IsSelected(int joint) => _selection.Items.Any(i => i.IsDivider && i.Joint == joint);
 
@@ -513,8 +586,11 @@ else
     /// <summary>The problems of the track plan, where tracks meet and at the end plates (<see cref="TrackPlanCheck"/>).</summary>
     private IReadOnlyList<TrackPlanProblem> _trackProblems = [];
 
-    /// <summary>The end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
-    private int EndsProblems => _document!.Current.Module.Drawing.Exits.Count(e =>
+    /// <summary>Whether the end profiles are drawn beside their end plates, on screen and when printed (<see cref="ModuleView.ShowEndProfiles"/>).</summary>
+    private bool _showEndProfiles;
+
+    /// <summary>The end plates without an end profile and the end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
+    private int EndsProblems => _document!.Current.Module.Drawing.PlatesWithoutEndProfile().Count + _document.Current.Module.Drawing.Exits.Count(e =>
         FindEndProfile(e.EndProfile.Id) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0);
 
     /// <summary>
@@ -586,6 +662,20 @@ else
             : null;
 
     /// <summary>The selected point of track <paramref name="trackId"/>, if one is.</summary>
+    /// <summary>The selected crossing of two tracks, when one is selected alone.</summary>
+    private TrackCrossing? SelectedCrossing =>
+        _selection.Items.Where(i => i.CrossingIndex is not null).Select(i => i.Joint).ToList() is [var index]
+        && TrackCrossings.Of(_document!.Current.Module.Drawing) is var crossings && index < crossings.Count ? crossings[index] : null;
+
+    private bool _turntableAnglesInvalid;
+
+    /// <summary>Gives the turntable the track angles typed, when they are numbers.</summary>
+    private void SetTurntableTrackAngles(int id, string? text)
+    {
+        _turntableAnglesInvalid = !TurntableTracks.TryParseAngles(text, CultureInfo.CurrentCulture, out var angles);
+        if (!_turntableAnglesInvalid) Apply(ModuleTrackPlan.SetTurntableTrackAngles(id, angles));
+    }
+
     private int? SelectedTrackPoint(int trackId) =>
         _selection.Items.Where(i => i.Kind == ModuleItemKind.TrackPoint && i.Joint == trackId).Select(i => (int?)i.Point).FirstOrDefault();
 
@@ -705,7 +795,7 @@ else
         _initialView = state is null ? null : _view with { Center = new(state.CenterX, state.CenterY), Scale = state.Scale };
         var embedded = content;
         content = ModuleEnds.WithEndTracks(content, id => EndProfiles?.Invoke(id) ?? embedded.FindEndProfile(id));
-        _document = new(content);
+        _document = new(content, consequences: ModuleCrossings.Follow);
         _select = new(_document, _selection, _scene, _snap);
         _trackTool = new(_document, _snap, path => WithTracksMeasured(ModuleTrackPlan.Add(PathPoints(path)))) { AllowsClosed = false };
         _document.Changed += OnDocumentChanged;
@@ -1011,7 +1101,10 @@ else
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
         _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
-        DrawingProblems.Set([.. _trackProblems.Select(TrackPlanText), .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
+        DrawingProblems.Set([
+            .. _document.Current.Module.Drawing.PlatesWithoutEndProfile().Select(p => T.Format("PlateWithoutEndProfile", p.Id)),
+            .. _trackProblems.Select(TrackPlanText),
+            .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;
         _snap.GridOrigin = ModuleCoordinates.Origin(_document.Current, _corner);
     }

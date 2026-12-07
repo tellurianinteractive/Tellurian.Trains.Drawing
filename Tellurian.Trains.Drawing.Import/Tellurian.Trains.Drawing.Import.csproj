@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Module drawings from CAD files: reads DXF and recognises a module's outline, work areas, section dividers and
+       tracks in its lines. Pure code, without UI, so that the app and tests use it alike. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tellurian.Trains.Drawing.Model\Tellurian.Trains.Drawing.Model.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.Import.Tests" />
+    <!-- The SKP reader gives its lines to the same recognition as the DXF reader (CadDrawing, ModuleImporter.Import). -->
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.Import.Skp" />
+    <InternalsVisibleTo Include="Tellurian.Trains.Drawing.Import.Skp.Tests" />
+  </ItemGroup>
+
+</Project>

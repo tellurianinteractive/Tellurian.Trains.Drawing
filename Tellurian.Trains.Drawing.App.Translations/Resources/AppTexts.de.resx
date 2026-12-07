@@ -546,6 +546,13 @@
   <data name="TrackElement_Turnout" xml:space="preserve"><value>Weiche</value></data>
   <data name="TrackElement_Crossing" xml:space="preserve"><value>Kreuzung</value></data>
   <data name="TrackElement_DoubleSlip" xml:space="preserve"><value>Doppelkreuzungsweiche</value></data>
+  <data name="TrackElement_Turntable" xml:space="preserve"><value>Drehscheibe</value></data>
+  <data name="TurntableDiameter" xml:space="preserve"><value>Durchmesser</value></data>
+  <data name="TurntableHelp" xml:space="preserve"><value>Die Drehscheibe wird als Kreis gezeichnet, an dem Gleise rechtwinklig enden. Ändere hier ihren Durchmesser und die Winkel, in denen Gleise auf sie treffen; ziehe am Rand, um sie zu verschieben.</value></data>
+  <data name="TurntableTrackAngles" xml:space="preserve"><value>Gleiswinkel</value></data>
+  <data name="TurntableTrackAnglesHelp" xml:space="preserve"><value>Die Richtungen von der Mitte, in Grad gegen den Uhrzeigersinn, in denen Gleise auf den Rand treffen, z. B. 0; 15; 30. Ein Gleis, das du zum Rand zeichnest, endet beim nächsten. Lass das Feld leer, wenn Gleise überall auf den Rand treffen dürfen.</value></data>
+  <data name="TurntableTrackAnglesAnywhere" xml:space="preserve"><value>Überall</value></data>
+  <data name="TurntableTrackAnglesInvalid" xml:space="preserve"><value>Gib die Winkel als Zahlen an, z. B. 0; 15; 30.</value></data>
   <data name="TracksHelp" xml:space="preserve"><value>Füge die Gleise hinzu, auf denen Züge geplant werden, und gib an, zu welchem Gleis jedes Gleiselement gehört. Jedes Modul hat mindestens ein Gleis: ein durchgehendes Gleis oder ein endendes Gleis.</value></data>
   <data name="NoTrackElements" xml:space="preserve"><value>Dieses Modul hat keine Gleiselemente.</value></data>
   <data name="OperationLocation" xml:space="preserve"><value>Betriebsstelle</value></data>
@@ -624,4 +631,47 @@
   <data name="ExpandPane" xml:space="preserve"><value>{0} ausklappen</value></data>
   <data name="PaneProblems" xml:space="preserve"><value>Hier muss etwas korrigiert werden: {0}</value></data>
   <data name="LoadingWork" xml:space="preserve"><value>Deine Arbeit wird geladen…</value></data>
+  <data name="ImportModule" xml:space="preserve"><value>Modul aus DXF importieren…</value></data>
+  <data name="ImportModuleTitle" xml:space="preserve"><value>Modul aus DXF importieren</value></data>
+  <data name="ImportModuleIntro" xml:space="preserve"><value>Erstelle eine Modulzeichnung aus einem Modul, das in einem CAD-Programm wie SketchUp gezeichnet und als DXF-Datei gespeichert wurde. Die Hilfe (?) erklärt, wie du die Zeichnung für das beste Ergebnis vorbereitest.</value></data>
+  <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Die Norm bestimmt, welche Endprofile die Kopfstücke bekommen können.</value></data>
+  <data name="ChooseDxfFile" xml:space="preserve"><value>DXF-Datei wählen…</value></data>
+  <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Andere DXF-Datei wählen…</value></data>
+  <data name="ImportingModule" xml:space="preserve"><value>{0} wird importiert…</value></data>
+  <data name="ImportedFile" xml:space="preserve"><value>Aus {0} importiert. Prüfe die Zeichnung und gib dann den Kopfstücken ihre Endprofile.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Aus {0} konnte kein Modul erstellt werden.</value></data>
+  <data name="ImportFindings" xml:space="preserve"><value>Beim Import festgestellt:</value></data>
+  <data name="ImportFinding_UnreadableFile" xml:space="preserve"><value>Die Datei kann nicht als DXF-Zeichnung gelesen werden. Speichere die Zeichnung als ASCII-DXF-Datei.</value></data>
+  <data name="ImportFinding_UnitsAssumed" xml:space="preserve"><value>Die Datei gibt ihre Einheiten nicht an; sie werden als Millimeter angenommen.</value></data>
+  <data name="ImportFinding_EntitiesIgnored" xml:space="preserve"><value>{0} Objekte, die keine Linien sind, etwa Text und Maße, wurden weggelassen.</value></data>
+  <data name="ImportFinding_NoOutline" xml:space="preserve"><value>Es wurde kein geschlossener Umriss eines Moduls gefunden.</value></data>
+  <data name="ImportFinding_NoTracks" xml:space="preserve"><value>Innerhalb des Umrisses wurden keine Gleise gefunden.</value></data>
+  <data name="ImportFinding_NoTrackAtEdge" xml:space="preserve"><value>Kein Gleis reicht bis an den Rand des Moduls, daher hat es kein Kopfstück.</value></data>
+  <data name="ImportFinding_ShapesRemoved" xml:space="preserve"><value>{0} geschlossene Formen, etwa Buchstaben von Text, wurden weggelassen.</value></data>
+  <data name="ImportFinding_TracksJoinedAcrossText" xml:space="preserve"><value>Hinter Text verdeckte Gleise wurden an {0} Stellen wieder verbunden.</value></data>
+  <data name="ImportFinding_PossibleTurntable" xml:space="preserve"><value>Ein Kreis mit einem Gleis hindurch wurde weggelassen: Es kann eine Drehscheibe sein, die du von Hand zeichnest.</value></data>
+  <data name="ImportFinding_TurntableDrawn" xml:space="preserve"><value>Ein Kreis in der Größe einer Drehscheibe, auf den Gleise treffen, wird als Drehscheibe gezeichnet.</value></data>
+  <data name="ImportFinding_SeveralModules" xml:space="preserve"><value>Es gibt Gleise in mehr als einem Teil der Zeichnung; nur der Teil mit den meisten Gleisen wurde importiert.</value></data>
+  <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>Eine Segmentgrenze konnte nicht verwendet werden: Sie teilt das Modul nicht von Rand zu Rand.</value></data>
+  <data name="ImportEndPlates" xml:space="preserve"><value>Endprofile</value></data>
+  <data name="ImportEndPlatesHelp" xml:space="preserve"><value>Gib jedem Kopfstück seine Endprofile. Die Zeichnung zeigt die Nummer jedes Kopfstücks und nummeriert die Gleise ohne Endprofil dort, wo sie es erreichen; die Gleise des gewählten Endprofils sind ausgefüllt. Angeboten werden nur Endprofile, deren Gleise auf die bis zum Kopfstück gezeichneten Gleise treffen, dort platziert, wo sie passen. Ein Kopfstück kann mehrere Endprofile haben, und ein Gleis kann ohne bleiben, z. B. eines, das in ein Modul weiterführt, das immer daneben steht.</value></data>
+  <data name="EndPlateWidth" xml:space="preserve"><value>{0} mm breit</value></data>
+  <data name="FreeTrackEnds" xml:space="preserve"><value>Gleise ohne Endprofil: {0}</value></data>
+  <data name="NoFittingEndProfile" xml:space="preserve"><value>Kein gezeichnetes Endprofil im Maßstab der Norm passt hier zu den Gleisen.</value></data>
+  <data name="FitMirrored" xml:space="preserve"><value>gespiegelt</value></data>
+  <data name="FitBeyondPlate" xml:space="preserve"><value>breiter als das Kopfstück</value></data>
+  <data name="FitTrack" xml:space="preserve"><value>Gleis {0}</value></data>
+  <data name="FitTracks" xml:space="preserve"><value>Gleise {0}</value></data>
+  <data name="CrossingPane" xml:space="preserve"><value>Kreuzung</value></data>
+  <data name="CrossingDetails" xml:space="preserve"><value>Zwei Gleise kreuzen sich unter {0}°.</value></data>
+  <data name="CrossingHelp" xml:space="preserve"><value>Klicke nahe an den Punkt, an dem sich zwei Gleise kreuzen, um die Kreuzung auszuwählen; weiter weg wählst du das Gleis. Eine Kreuzungsweiche wird als Strich im stumpfen Winkel gezeigt, in dem Züge abbiegen können.</value></data>
+  <data name="CrossingKind_Flat" xml:space="preserve"><value>Kreuzung</value></data>
+  <data name="CrossingKind_SingleSlip" xml:space="preserve"><value>Einfache Kreuzungsweiche</value></data>
+  <data name="CrossingKind_DoubleSlip" xml:space="preserve"><value>Doppelte Kreuzungsweiche</value></data>
+  <data name="SlipOtherSide" xml:space="preserve"><value>Andere Seite</value></data>
+  <data name="ShowEndProfiles" xml:space="preserve"><value>Endprofile zeigen</value></data>
+  <data name="ShowEndProfilesHelp" xml:space="preserve"><value>Zeichnet jedes Endprofil neben sein Kopfstück, auch beim Drucken, damit die Zeichnung mit ihren Endprofilen geprüft werden kann, zum Beispiel vom Besitzer des Moduls.</value></data>
+  <data name="EndProfileMissing" xml:space="preserve"><value>Endprofil fehlt</value></data>
+  <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Kopfstück {0} hat kein Endprofil: Gib es unter Enden an.</value></data>
+  <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: ein anderes Endprofil mit demselben Maßstab, derselben Breite und Gleiszahl ist schon die Vorgabe.</value></data>
 </root>
