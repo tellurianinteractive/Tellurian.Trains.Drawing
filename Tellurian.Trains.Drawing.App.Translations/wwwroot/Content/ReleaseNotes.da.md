@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.16.1
+Udgivet 2026-12-08
+- Radius og vinkel for et kurvemodul skrives under sporet, drejet som modulets navn, så de ikke længere dækker navn og ejer.
+- Tegninger gemmes med tal afrundet til fire decimaler, så 499,99999999999994 mm gemmes som 500. Filer åbnes som før, og en endeprofil, der importeres fra en fil gemt af denne version, opfattes ikke som en ændring af den i dit katalog.
+
 ## Version 0.16.0
 Udgivet 2026-12-07
 - *Importér endeprofil fra DXF…* på startsiden tegner en endeprofil i dit katalog på ny ud fra standardens tegning, gemt som DXF-fil: endepladens form med dens buer, dens spor og dens skruehuller. Endeprofilen bevarer sin betegnelse, standard og reference i Modulregistret, og siden viser den ved siden af endeprofilen, som den er nu. Åbn den i editoren for at kontrollere den, og upload den til Modulregistret derfra, også for at erstatte en tegning, som registret allerede har.

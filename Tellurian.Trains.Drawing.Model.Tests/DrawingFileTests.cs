@@ -61,16 +61,16 @@ public sealed class DrawingFileTests
         }
     }
 
-    // NF-8: exit poses are reproducible after save and load.
+    // NF-8: exit poses are reproducible to 0.01 mm after save and load; files have numbers rounded to four decimals.
     [TestMethod]
     public void ReadModuleHasTheSameGeometry()
     {
         var module = TestModules.Curve();
         var read = DrawingFileSerializer.DeserializeModule(DrawingFileSerializer.Serialize(ModuleFile(module)));
         var exits = module.Drawing.Exits.Zip(read.Module.Drawing.Exits);
-        Assert.IsTrue(exits.All(e => e.First.Pose.IsCloseTo(e.Second.Pose, Tolerance.Length, Tolerance.Angle)));
+        Assert.IsTrue(exits.All(e => e.First.Pose.IsCloseTo(e.Second.Pose, Tolerance.Written, Math.Pow(10, -RoundedNumberJsonConverter.Decimals))));
         var outline = ModuleGeometry.Outline(read.Module.Drawing, read.FindEndProfile)!;
-        Assert.AreEqual(ModuleGeometry.Outline(module.Drawing, HandMadeCatalogue.Lookup)!.Length, outline.Length, Precision);
+        Assert.AreEqual(ModuleGeometry.Outline(module.Drawing, HandMadeCatalogue.Lookup)!.Length, outline.Length, Tolerance.Written);
     }
 
     [TestMethod]
