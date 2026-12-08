@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.16.1
+Veröffentlicht am 2026-12-08
+- Radius und Winkel eines Bogenmoduls werden unter das Gleis geschrieben, gedreht wie der Name des Moduls, sodass sie Name und Besitzer nicht mehr verdecken.
+- Zeichnungen werden mit auf vier Dezimalstellen gerundeten Zahlen gespeichert, sodass 499,99999999999994 mm als 500 gespeichert wird. Dateien öffnen sich wie bisher, und ein Endprofil, das aus einer von dieser Version gespeicherten Datei importiert wird, gilt nicht als Änderung des Endprofils in deinem Katalog.
+
 ## Version 0.16.0
 Veröffentlicht am 2026-12-07
 - *Endprofil aus DXF importieren…* auf der Startseite zeichnet ein Endprofil deines Katalogs nach der Zeichnung der Norm neu, als DXF-Datei gespeichert: die Form des Kopfstücks mit ihren Bögen, seine Gleise und seine Schraubenlöcher. Das Endprofil behält Bezeichnung, Norm und Verweis ins Modulregister, und die Seite zeigt es neben dem Endprofil, wie es jetzt ist. Öffne es im Editor, um es zu prüfen, und lade es von dort ins Modulregister hoch, auch um eine Zeichnung zu ersetzen, die das Register schon hat.

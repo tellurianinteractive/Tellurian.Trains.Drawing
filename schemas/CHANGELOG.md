@@ -4,6 +4,12 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-08 (Models packages 1.1.8): numbers written rounded
+No change of the schemas. Numbers in every drawing file are written rounded to four decimals, a ten-thousandth of a
+millimetre or a degree, so the noise of floating-point arithmetic is left out (`250.00000000000006` is written as
+`250`); the examples are written again so. Readers read them as before; a drawing read back from a file is the same as
+the one written within 0.01 mm (spec NF-8).
+
 ## 2026-12-07 (Models packages 1.1.6): default end profiles
 Addition only, in end profile files, catalogues, and the end profiles embedded in module and hall plan files; no new
 schema version.

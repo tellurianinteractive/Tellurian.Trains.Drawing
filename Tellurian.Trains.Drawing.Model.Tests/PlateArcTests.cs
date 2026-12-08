@@ -142,7 +142,7 @@ public sealed class PlateArcTests
         Assert.AreEqual(PlateSegmentKind.Fillet, segments[^2].Kind, "The fillet is stored as a fillet, not as the arc it resolves to.");
         Assert.AreEqual(10, segments[^2].Radius);
         Assert.AreEqual(Low(577, -391), segments[^1].Center);
-        Assert.AreEqual(read.Outline!.ToPath().Length, profile.Outline!.ToPath().Length, Precision, "The outline is still written for other readers.");
+        Assert.AreEqual(read.Outline!.ToPath().Length, profile.Outline!.ToPath().Length, Tolerance.Written, "The outline is still written for other readers.");
     }
 
     [TestMethod]

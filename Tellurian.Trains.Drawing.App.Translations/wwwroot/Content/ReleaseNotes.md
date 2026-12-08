@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.16.1
+Released 2026-12-08
+- The radius and angle of a curved module are written under the track, turned like the module's name, so they no longer cover the name and owner.
+- Drawings are saved with numbers rounded to four decimals, so 499.99999999999994 mm is saved as 500. Files open as before, and an end profile imported from a file saved by this version is not taken for a change of the one in your catalogue.
+
 ## Release 0.16.0
 Released 2026-12-07
 - *Import end profile from DXF…* on the start page draws an end profile of your catalogue anew from the standard's drawing, saved as a DXF file: the shape of the end plate with its arcs, its tracks and its screw holes. The end profile keeps its designation, standard and Module Registry reference, and the page shows it beside the end profile as it is now. Open it in the editor to check it, and upload it to the Module Registry from there, also to replace a drawing the Registry already has.

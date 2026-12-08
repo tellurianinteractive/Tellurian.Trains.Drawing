@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.16.1
+Utgiven 2026-12-08
+- Radie och vinkel för en kurvmodul skrivs under spåret, vridna som modulens namn, så att de inte längre täcker namn och ägare.
+- Ritningar sparas med tal avrundade till fyra decimaler, så 499,99999999999994 mm sparas som 500. Filer öppnas som förut, och en ändprofil som importeras från en fil sparad av den här versionen tas inte för en ändring av den i din katalog.
+
 ## Version 0.16.0
 Utgiven 2026-12-07
 - *Importera ändprofil från DXF…* på startsidan ritar om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil: ändplattans form med dess bågar, dess spår och dess skruvhål. Ändprofilen behåller sin beteckning, standard och referens i Modulregistret, och sidan visar den bredvid ändprofilen som den är nu. Öppna den i redigeraren för att kontrollera den, och ladda upp den till Modulregistret därifrån, även för att ersätta en ritning som registret redan har.
