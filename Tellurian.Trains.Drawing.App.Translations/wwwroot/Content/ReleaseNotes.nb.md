@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.16.3
+Utgitt 2026-12-11
+- Å lagre en tegning der filen er endret på disken siden den ble åpnet, mislykkes ikke lenger: appen spør i stedet hvor den skal lagres. Feilmeldinger for filer slutter ikke lenger med "undefined".
+
 ## Versjon 0.16.2
 Utgitt 2026-12-11
 - Vedlikeholdsoppdatering.
