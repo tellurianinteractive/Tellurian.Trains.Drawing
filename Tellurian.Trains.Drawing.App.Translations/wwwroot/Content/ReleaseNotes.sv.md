@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.16.2
+Utgiven 2026-12-11
+- Underhållsuppdatering.
+
 ## Version 0.16.1
 Utgiven 2026-12-08
 - Radie och vinkel för en kurvmodul skrivs under spåret, vridna som modulens namn, så att de inte längre täcker namn och ägare.

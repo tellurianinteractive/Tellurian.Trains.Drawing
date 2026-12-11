@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.16.2
+Utgitt 2026-12-11
+- Vedlikeholdsoppdatering.
+
 ## Versjon 0.16.1
 Utgitt 2026-12-08
 - Radius og vinkel for en kurvemodul skrives under sporet, dreid som modulens navn, slik at de ikke lenger dekker navn og eier.

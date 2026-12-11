@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.16.2
+Veröffentlicht am 2026-12-11
+- Wartungsupdate.
+
 ## Version 0.16.1
 Veröffentlicht am 2026-12-08
 - Radius und Winkel eines Bogenmoduls werden unter das Gleis geschrieben, gedreht wie der Name des Moduls, sodass sie Name und Besitzer nicht mehr verdecken.
