@@ -79,20 +79,48 @@ export async function reopen(handleId) {
 
 export async function save(text, suggestedName, extension, handleId, saveAs) {
     try {
-        let handle = !saveAs && handleId ? await getHandle(handleId) : null;
-        if (!handle) {
-            handle = await window.showSaveFilePicker({ suggestedName, types: pickerTypes([extension]) });
-            handleId = await newHandleId(handle);
+        const stored = !saveAs && handleId ? await getHandle(handleId) : null;
+        if (stored) {
+            try {
+                await writeInPlace(stored, text);
+                return JSON.stringify({ name: stored.name, handleId });
+            } catch (e) {
+                // The file was moved or deleted on disk since it was opened, or still can't be written: save it anew instead.
+                if (!isStale(e)) throw e;
+                suggestedName = stored.name;
+            }
         }
-        if (!(await hasPermission(handle, 'readwrite'))) throw new Error('Permission to write the file was denied.');
-        const writable = await handle.createWritable();
-        await writable.write(text);
-        await writable.close();
-        return JSON.stringify({ name: handle.name, handleId });
+        const handle = await window.showSaveFilePicker({ suggestedName, types: pickerTypes([extension]) });
+        await write(handle, text);
+        return JSON.stringify({ name: handle.name, handleId: await newHandleId(handle) });
     } catch (e) {
         if (isAbort(e)) return null;
         throw e;
     }
+}
+
+function isStale(e) {
+    return e?.name === 'InvalidStateError' || e?.name === 'NotFoundError';
+}
+
+// The browser keeps the state of a file as it was when it was last read, and refuses to write it (InvalidStateError)
+// when the file has changed on disk since then, e.g. when a cloud folder such as OneDrive has synced it. Reading the
+// file again brings that state up to date, so the write is tried once more before giving up.
+async function writeInPlace(handle, text) {
+    try {
+        await write(handle, text);
+    } catch (e) {
+        if (e?.name !== 'InvalidStateError') throw e;
+        await handle.getFile();
+        await write(handle, text);
+    }
+}
+
+async function write(handle, text) {
+    if (!(await hasPermission(handle, 'readwrite'))) throw new Error('Permission to write the file was denied.');
+    const writable = await handle.createWritable();
+    await writable.write(text);
+    await writable.close();
 }
 
 export async function pickFolder(extensions) {
