@@ -79,20 +79,35 @@ export async function reopen(handleId) {
 
 export async function save(text, suggestedName, extension, handleId, saveAs) {
     try {
-        let handle = !saveAs && handleId ? await getHandle(handleId) : null;
-        if (!handle) {
-            handle = await window.showSaveFilePicker({ suggestedName, types: pickerTypes([extension]) });
-            handleId = await newHandleId(handle);
+        const stored = !saveAs && handleId ? await getHandle(handleId) : null;
+        if (stored) {
+            try {
+                await write(stored, text);
+                return JSON.stringify({ name: stored.name, handleId });
+            } catch (e) {
+                // The file was changed, moved or deleted on disk since it was opened: save it anew instead.
+                if (!isStale(e)) throw e;
+                suggestedName = stored.name;
+            }
         }
-        if (!(await hasPermission(handle, 'readwrite'))) throw new Error('Permission to write the file was denied.');
-        const writable = await handle.createWritable();
-        await writable.write(text);
-        await writable.close();
-        return JSON.stringify({ name: handle.name, handleId });
+        const handle = await window.showSaveFilePicker({ suggestedName, types: pickerTypes([extension]) });
+        await write(handle, text);
+        return JSON.stringify({ name: handle.name, handleId: await newHandleId(handle) });
     } catch (e) {
         if (isAbort(e)) return null;
         throw e;
     }
+}
+
+function isStale(e) {
+    return e?.name === 'InvalidStateError' || e?.name === 'NotFoundError';
+}
+
+async function write(handle, text) {
+    if (!(await hasPermission(handle, 'readwrite'))) throw new Error('Permission to write the file was denied.');
+    const writable = await handle.createWritable();
+    await writable.write(text);
+    await writable.close();
 }
 
 export async function pickFolder(extensions) {

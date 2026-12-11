@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Microsoft.JSInterop;
+using Tellurian.Trains.Drawing.App.Interop;
 using Tellurian.Trains.Drawing.App.Storage;
 
 namespace Tellurian.Trains.Drawing.App.Files;
@@ -39,7 +40,7 @@ public sealed class FilesInterop(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSException ex)
         {
-            throw new FileOperationException(ex.Message, ex);
+            throw new FileOperationException(BrowserErrors.Message(ex), ex);
         }
     }
 
@@ -61,7 +62,7 @@ public sealed class FilesInterop(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSException ex)
         {
-            throw new FileOperationException(ex.Message, ex);
+            throw new FileOperationException(BrowserErrors.Message(ex), ex);
         }
     }
 
@@ -85,7 +86,7 @@ public sealed class FilesInterop(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSException ex)
         {
-            throw new FileOperationException(ex.Message, ex);
+            throw new FileOperationException(BrowserErrors.Message(ex), ex);
         }
     }
 }

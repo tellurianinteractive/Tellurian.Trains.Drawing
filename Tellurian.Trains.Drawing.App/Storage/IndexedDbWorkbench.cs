@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Microsoft.JSInterop;
+using Tellurian.Trains.Drawing.App.Interop;
 
 namespace Tellurian.Trains.Drawing.App.Storage;
 
@@ -87,7 +88,7 @@ public sealed class IndexedDbWorkbench(IJSRuntime js) : IWorkbench, IAsyncDispos
         }
         catch (JSException ex)
         {
-            throw new StorageException(ex.Message, ex);
+            throw new StorageException(BrowserErrors.Message(ex), ex);
         }
     }
 
