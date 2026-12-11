@@ -513,6 +513,20 @@
   <data name="InternalEndPlateHelp" xml:space="preserve"><value>Wird an ein bestimmtes anderes Modul angeschlossen, etwa den nächsten Teil eines Bahnhofs aus mehreren Modulen, ohne Norm-Endprofil. Es braucht kein Endprofil, und in einer Anlagenzeichnung wird der Stoß daran geprüft, ob die Gleise fluchten.</value></data>
   <data name="TrackGauges" xml:space="preserve"><value>Spurweite</value></data>
   <data name="TrackGaugesHelp" xml:space="preserve"><value>Die Spurweiten des Gleises. Wähle zwei für ein Dreischienengleis mit gemischter Spurweite, etwa Normal- und Schmalspur. Schmalspur wird heller gezeichnet.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Etwas ist schiefgegangen</value></data>
+  <data name="ErrorText" xml:space="preserve"><value>Die Seite wurde wegen eines Fehlers in der App angehalten. Deine Zeichnung ist so erhalten, wie sie zuletzt automatisch gespeichert wurde. Melde das Problem, damit es behoben werden kann, und versuche es noch einmal oder gehe zu einer anderen Seite.</value></data>
+  <data name="ReportProblem" xml:space="preserve"><value>Problem melden</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Noch einmal versuchen</value></data>
+  <data name="ReportProblemTitle" xml:space="preserve"><value>Ein Problem melden</value></data>
+  <data name="ReportProblemIntro" xml:space="preserve"><value>Die App hat einen Bericht über den Fehler gespeichert. Schicke ihn den Entwicklern als Issue auf GitHub, damit der Fehler gefunden und behoben werden kann.</value></data>
+  <data name="ReportProblemWhen" xml:space="preserve"><value>{0}, Modulzeichner {1}</value></data>
+  <data name="ReportIncludeDrawing" xml:space="preserve"><value>Die Zeichnung {0} mitschicken</value></data>
+  <data name="ReportIncludeDrawingHelp" xml:space="preserve"><value>Die Zeichnung, wie sie zuletzt automatisch gespeichert wurde, zeigt oft, was den Fehler verursacht hat. Eine Datei, die an ein Issue auf GitHub angehängt wird, kann jeder sehen.</value></data>
+  <data name="DownloadReport" xml:space="preserve"><value>Bericht herunterladen</value></data>
+  <data name="ReportDownloaded" xml:space="preserve"><value>Gespeichert als {0}.</value></data>
+  <data name="CreateIssue" xml:space="preserve"><value>Issue auf GitHub erstellen</value></data>
+  <data name="CreateIssueHelp" xml:space="preserve"><value>Das Issue ist mit dem Fehler ausgefüllt. Beschreibe, was du kurz davor getan hast, und ziehe die heruntergeladene Berichtsdatei in das Issue. Du brauchst ein GitHub-Konto, das kostenlos ist.</value></data>
+  <data name="DeleteReport" xml:space="preserve"><value>Bericht löschen</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Künftige Erweiterung</value></data>
   <data name="FutureExtensionHelp" xml:space="preserve"><value>Gleis, das auf einem noch nicht gebauten Modul weitergehen soll: Wo es an einem Kopfstück endet, braucht es kein Endprofil, und Endprofile werden nicht daran angepasst. Gestrichelt gezeichnet.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: Das Endprofil hat ein Gleis außerhalb von Kopfstück {1}. Verschiebe das Endprofil oder verbreitere das Kopfstück unter Enden.</value></data>

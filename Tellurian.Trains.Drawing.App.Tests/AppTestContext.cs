@@ -49,6 +49,7 @@ internal sealed class AppTestContext : BunitContext
         Services.AddSingleton(new BrowserEnvironment(new FilesInterop(JSInterop.JSRuntime)));
         Services.AddSingleton<BrowserDialogs>();
         Services.AddSingleton<CatalogueProblems>();
+        Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Errors.ErrorReports>();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 

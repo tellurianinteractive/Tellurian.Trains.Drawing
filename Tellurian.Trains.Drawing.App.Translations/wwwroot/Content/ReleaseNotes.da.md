@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.17.1
+Udgivet 2026-12-11
+- En fejl på en side stopper ikke længere appen: siden viser *Noget gik galt* og tilbyder *Rapportér problemet*. Rapporten indeholder fejlen og, hvis du vil, tegningen, som den sidst blev gemt automatisk. Hent den, og opret en sag på GitHub, udfyldt med fejlen; træk rapportfilen ind i den. En rapport gemmes, også efter en genindlæsning, indtil du sletter den: fejlknappen i bjælken øverst åbner den.
+
 ## Version 0.17.0
 Udgivet 2026-12-11
 - Et modul, hvis endeprofil kun rører sin endeplade, fx to endeprofiler, der ikke begge kan være på én plade, åbner igen i stedet for at stoppe appen. Problemlisten viser, hvilken ende der har et spor uden for sin endeplade.

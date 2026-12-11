@@ -513,6 +513,20 @@
   <data name="InternalEndPlateHelp" xml:space="preserve"><value>Sættes sammen med et bestemt andet modul, fx næste del af en station bygget som flere moduler, uden standard-endeprofil. Den behøver ingen endeprofil, og i en anlægstegning kontrolleres samlingen ved, at sporene flugter.</value></data>
   <data name="TrackGauges" xml:space="preserve"><value>Sporvidde</value></data>
   <data name="TrackGaugesHelp" xml:space="preserve"><value>Sporets sporvidder. Vælg to for et spor med blandet sporvidde, fx normal- og smalspor på tre skinner. Smalspor tegnes i en lysere tone.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Noget gik galt</value></data>
+  <data name="ErrorText" xml:space="preserve"><value>Siden stoppede på grund af en fejl i appen. Din tegning er bevaret, som den sidst blev gemt automatisk. Rapportér problemet, så det kan rettes, og prøv igen eller gå til en anden side.</value></data>
+  <data name="ReportProblem" xml:space="preserve"><value>Rapportér problemet</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Prøv igen</value></data>
+  <data name="ReportProblemTitle" xml:space="preserve"><value>Rapportér et problem</value></data>
+  <data name="ReportProblemIntro" xml:space="preserve"><value>Appen har gemt en rapport om fejlen. Send den til udviklerne som en sag på GitHub, så fejlen kan findes og rettes.</value></data>
+  <data name="ReportProblemWhen" xml:space="preserve"><value>{0}, Modultegneren {1}</value></data>
+  <data name="ReportIncludeDrawing" xml:space="preserve"><value>Medtag tegningen {0}</value></data>
+  <data name="ReportIncludeDrawingHelp" xml:space="preserve"><value>Tegningen, som den sidst blev gemt automatisk, viser ofte, hvad der forårsagede fejlen. En fil, der vedhæftes en sag på GitHub, kan ses af alle.</value></data>
+  <data name="DownloadReport" xml:space="preserve"><value>Hent rapporten</value></data>
+  <data name="ReportDownloaded" xml:space="preserve"><value>Gemt som {0}.</value></data>
+  <data name="CreateIssue" xml:space="preserve"><value>Opret en sag på GitHub</value></data>
+  <data name="CreateIssueHelp" xml:space="preserve"><value>Sagen er udfyldt med fejlen. Beskriv, hvad du gjorde lige før, og træk den hentede rapportfil ind i sagen. Du skal have en GitHub-konto, som er gratis.</value></data>
+  <data name="DeleteReport" xml:space="preserve"><value>Slet rapporten</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Fremtidig udbygning</value></data>
   <data name="FutureExtensionHelp" xml:space="preserve"><value>Spor, der skal fortsætte på et modul, der endnu ikke er bygget: hvor det ender ved en endeplade, behøver det ingen endeprofil, og endeprofiler tilpasses ikke efter det. Tegnes stiplet.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: endeprofilen har et spor uden for endeplade {1}. Flyt endeprofilen eller gør pladen bredere under Ender.</value></data>

@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.17.1
+Utgitt 2026-12-11
+- En feil på en side stopper ikke lenger appen: siden viser *Noe gikk galt* og tilbyr *Rapporter problemet*. Rapporten inneholder feilen og, hvis du vil, tegningen slik den sist ble lagret automatisk. Last den ned og opprett en sak på GitHub, fylt ut med feilen; dra rapportfilen inn i den. En rapport lagres, også etter en ny innlasting, til du sletter den: feilknappen i linjen øverst åpner den.
+
 ## Versjon 0.17.0
 Utgitt 2026-12-11
 - En modul der endeprofilen bare berører endeplaten, for eksempel to endeprofiler som ikke begge får plass på én plate, åpnes igjen i stedet for å stoppe appen. Problemlisten viser hvilken ende som har et spor utenfor endeplaten.

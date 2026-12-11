@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.17.1
+Veröffentlicht am 2026-12-11
+- Ein Fehler auf einer Seite hält die App nicht mehr an: Die Seite zeigt *Etwas ist schiefgegangen* und bietet *Problem melden* an. Der Bericht enthält den Fehler und, wenn du willst, die Zeichnung, wie sie zuletzt automatisch gespeichert wurde. Lade ihn herunter und erstelle ein Issue auf GitHub, das mit dem Fehler ausgefüllt ist; ziehe die Berichtsdatei hinein. Ein Bericht bleibt erhalten, auch nach einem Neuladen, bis du ihn löschst: Der Fehler-Knopf in der oberen Leiste öffnet ihn.
+
 ## Version 0.17.0
 Veröffentlicht am 2026-12-11
 - Ein Modul, dessen Endprofil sein Kopfstück nur berührt, etwa zwei Endprofile, die nicht beide auf ein Kopfstück passen, öffnet sich wieder, statt die App anzuhalten. Die Problemliste zeigt, an welchem Ende ein Gleis außerhalb des Kopfstücks liegt.

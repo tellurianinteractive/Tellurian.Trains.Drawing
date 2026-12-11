@@ -513,6 +513,20 @@
   <data name="InternalEndPlateHelp" xml:space="preserve"><value>Kopplas till en viss annan modul, till exempel nästa del av en station byggd som flera moduler, utan standardändprofil. Den behöver ingen ändprofil, och i en banritning kontrolleras skarven genom att spåren ska linjera.</value></data>
   <data name="TrackGauges" xml:space="preserve"><value>Spårvidd</value></data>
   <data name="TrackGaugesHelp" xml:space="preserve"><value>Spårets spårvidder. Välj två för ett spår med blandad spårvidd, till exempel normal- och smalspår på tre räler. Smalspår ritas i en ljusare ton.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Något gick fel</value></data>
+  <data name="ErrorText" xml:space="preserve"><value>Sidan stannade på grund av ett fel i appen. Din ritning finns kvar som den senast sparades automatiskt. Rapportera problemet, så att det kan rättas, och försök igen eller gå till en annan sida.</value></data>
+  <data name="ReportProblem" xml:space="preserve"><value>Rapportera problemet</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="ReportProblemTitle" xml:space="preserve"><value>Rapportera ett problem</value></data>
+  <data name="ReportProblemIntro" xml:space="preserve"><value>Appen har sparat en rapport om felet. Skicka den till utvecklarna som ett ärende på GitHub, så att felet kan hittas och rättas.</value></data>
+  <data name="ReportProblemWhen" xml:space="preserve"><value>{0}, Modulritaren {1}</value></data>
+  <data name="ReportIncludeDrawing" xml:space="preserve"><value>Ta med ritningen {0}</value></data>
+  <data name="ReportIncludeDrawingHelp" xml:space="preserve"><value>Ritningen, som den senast sparades automatiskt, visar ofta vad som orsakade felet. En fil som bifogas ett ärende på GitHub kan ses av alla.</value></data>
+  <data name="DownloadReport" xml:space="preserve"><value>Ladda ner rapporten</value></data>
+  <data name="ReportDownloaded" xml:space="preserve"><value>Sparad som {0}.</value></data>
+  <data name="CreateIssue" xml:space="preserve"><value>Skapa ett ärende på GitHub</value></data>
+  <data name="CreateIssueHelp" xml:space="preserve"><value>Ärendet är ifyllt med felet. Beskriv vad du gjorde precis innan, och dra den nedladdade rapportfilen till ärendet. Du behöver ett GitHub-konto, som är gratis.</value></data>
+  <data name="DeleteReport" xml:space="preserve"><value>Ta bort rapporten</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Framtida utbyggnad</value></data>
   <data name="FutureExtensionHelp" xml:space="preserve"><value>Spår som ska fortsätta på en modul som inte är byggd än: där det slutar vid en ändplatta behövs ingen ändprofil, och ändprofiler passas inte mot det. Ritas streckat.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ände {0}: ändprofilen har ett spår utanför ändplatta {1}. Flytta ändprofilen eller gör plattan bredare under Ändar.</value></data>

@@ -513,6 +513,20 @@
   <data name="InternalEndPlateHelp" xml:space="preserve"><value>Joins a particular other module, such as the next part of a station built as several modules, without a standard end profile. It needs no end profile, and in a layout drawing its joint is checked by how the tracks line up.</value></data>
   <data name="TrackGauges" xml:space="preserve"><value>Gauge</value></data>
   <data name="TrackGaugesHelp" xml:space="preserve"><value>The gauges of the track. Choose two for a mixed-gauge track, such as standard and narrow gauge on three rails. Narrow gauge is drawn in a lighter tint.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="ErrorText" xml:space="preserve"><value>The page stopped because of an error in the app. Your drawing is kept as it was last saved automatically. Report the problem, so it can be fixed, and try again or go to another page.</value></data>
+  <data name="ReportProblem" xml:space="preserve"><value>Report the problem</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="ReportProblemTitle" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="ReportProblemIntro" xml:space="preserve"><value>The app has kept a report of the error. Send it to the developers as an issue on GitHub, so the error can be found and fixed.</value></data>
+  <data name="ReportProblemWhen" xml:space="preserve"><value>{0}, Module Draw {1}</value></data>
+  <data name="ReportIncludeDrawing" xml:space="preserve"><value>Include the drawing {0}</value></data>
+  <data name="ReportIncludeDrawingHelp" xml:space="preserve"><value>The drawing, as last saved automatically, often shows what caused the error. A file attached to an issue on GitHub can be seen by anyone.</value></data>
+  <data name="DownloadReport" xml:space="preserve"><value>Download the report</value></data>
+  <data name="ReportDownloaded" xml:space="preserve"><value>Saved as {0}.</value></data>
+  <data name="CreateIssue" xml:space="preserve"><value>Create an issue on GitHub</value></data>
+  <data name="CreateIssueHelp" xml:space="preserve"><value>The issue is filled in with the error. Describe what you did just before it, and drag the downloaded report file into the issue. You need a GitHub account, which is free.</value></data>
+  <data name="DeleteReport" xml:space="preserve"><value>Delete the report</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Future extension</value></data>
   <data name="FutureExtensionHelp" xml:space="preserve"><value>Track to be continued on a module not yet built: where it ends at an end plate it needs no end profile, and end profiles aren't matched to it. Drawn dashed.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>End {0}: its end profile has a track outside end plate {1}. Move the end profile or widen the plate under Ends.</value></data>
