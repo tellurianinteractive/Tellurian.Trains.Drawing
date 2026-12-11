@@ -1,6 +1,9 @@
 ﻿@inherits LayoutComponentBase
 @inject ContentDocuments Content
 @inject IWorkbench Workbench
+@inject Tellurian.Trains.Drawing.App.Errors.ErrorReports ErrorReports
+@implements IDisposable
+@using Tellurian.Trains.Drawing.App.Errors
 
 @* The title of a page that doesn't give its own; a page's own PageTitle, rendered after this, takes its place. *@
 <PageTitle>@T["AppName"]</PageTitle>
@@ -16,6 +19,10 @@
         <NavLink href="catalogue">@T["Catalogue"]</NavLink>
         <NavLink href="@Pages.SettingsPage.Url">@T["Settings"]</NavLink>
     </nav>
+    @if (ErrorReports.Last is not null)
+    {
+        <button type="button" class="error-report-button" id="error-report-button" title="@T["ReportProblem"]" aria-label="@T["ReportProblem"]" @onclick="ShowReport"><i class="fa-solid fa-bug"></i></button>
+    }
     <ProblemsIndicator />
     <LanguageSelector />
 </header>
@@ -32,8 +39,25 @@
 }
 
 <main class="app-main">
-    @Body
+    <ReportingErrorBoundary @ref="_errorBoundary">
+        <ChildContent>@Body</ChildContent>
+        <ErrorContent>
+            <section class="error-panel" id="error-panel" role="alert">
+                <h1>@T["ErrorTitle"]</h1>
+                <p>@T["ErrorText"]</p>
+                <div class="pane-buttons">
+                    <button type="button" class="primary" id="error-panel-report" @onclick="ShowReport">@T["ReportProblem"]</button>
+                    <button type="button" id="error-panel-try-again" @onclick="TryAgain">@T["TryAgain"]</button>
+                </div>
+            </section>
+        </ErrorContent>
+    </ReportingErrorBoundary>
 </main>
+
+@if (showReport && ErrorReports.Last is { } report)
+{
+    <ErrorReportDialog Report="report" Closed="() => showReport = false" />
+}
 
 <UpdatePrompt />
 
@@ -45,6 +69,8 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
+        ErrorReports.Changed += OnErrorReportsChanged;
+        await ErrorReports.LoadAsync();
         try
         {
             await Workbench.RequestPersistenceAsync();
@@ -54,6 +80,20 @@
             // The Settings page shows that the browser may clear the workbench.
         }
     }
+
+    private ErrorBoundary? _errorBoundary;
+    private bool showReport;
+
+    /// <summary>Another page is shown after an error: the boundary shows it again instead of the error.</summary>
+    protected override void OnParametersSet() => _errorBoundary?.Recover();
+
+    private void ShowReport() => showReport = true;
+
+    private void TryAgain() => _errorBoundary?.Recover();
+
+    private void OnErrorReportsChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => ErrorReports.Changed -= OnErrorReportsChanged;
 
     private bool showReleaseNotes;
     private string releaseNotesHtml = "";

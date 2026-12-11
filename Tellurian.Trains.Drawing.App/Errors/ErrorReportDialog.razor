@@ -1,0 +1,74 @@
+@using Tellurian.Trains.Drawing.App.Errors
+@inject ErrorReports Reports
+@inject IFileService Files
+
+@* The report of the last error: download it, and create an issue on GitHub with it. The drawing goes with it only when the user agrees. *@
+<div class="modal-backdrop" @onclick="CloseAsync">
+    <article class="modal-panel error-report" role="dialog" aria-labelledby="error-report-title" @onclick:stopPropagation>
+        <button type="button" class="close" title="@T["Close"]" aria-label="@T["Close"]" @onclick="CloseAsync"><i class="fa-solid fa-xmark"></i></button>
+        <h1 id="error-report-title">@T["ReportProblemTitle"]</h1>
+        <p>@T["ReportProblemIntro"]</p>
+        <p class="error-report-error"><code id="error-report-error">@ErrorReportFormat.IssueTitle(Report)</code></p>
+        <p class="detail">@T.Format("ReportProblemWhen", Report.At.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture), Report.AppVersion)</p>
+        @if (Report.DrawingName is { } name)
+        {
+            <label class="inline"><input type="checkbox" id="error-report-include-drawing" checked="@_includeDrawing" @onchange="e => _includeDrawing = e.Value is true" /> @T.Format("ReportIncludeDrawing", name)</label>
+            <p class="pane-help">@T["ReportIncludeDrawingHelp"]</p>
+        }
+        <ol class="error-report-steps">
+            <li>
+                <button type="button" class="primary" id="error-report-download" @onclick="DownloadAsync">@T["DownloadReport"]</button>
+                @if (_downloaded is { } file)
+                {
+                    <span class="detail" id="error-report-downloaded" role="status">@T.Format("ReportDownloaded", file)</span>
+                }
+            </li>
+            <li>
+                <a id="error-report-issue" href="@ErrorReportFormat.IssueAddress(Report)" target="_blank" rel="noopener noreferrer">@T["CreateIssue"]</a>
+                <p class="pane-help">@T["CreateIssueHelp"]</p>
+            </li>
+        </ol>
+        @if (_error is not null)
+        {
+            <p class="error" role="alert">@T.Format("FileError", _error)</p>
+        }
+        <div class="pane-buttons">
+            <button type="button" id="error-report-delete" @onclick="DeleteAsync">@T["DeleteReport"]</button>
+            <button type="button" id="error-report-close" @onclick="CloseAsync">@T["Close"]</button>
+        </div>
+    </article>
+</div>
+
+@code {
+    /// <summary>The report to send.</summary>
+    [Parameter, EditorRequired] public ErrorReport Report { get; set; } = null!;
+
+    /// <summary>Raised when the dialog closes, also after the report is deleted.</summary>
+    [Parameter] public EventCallback Closed { get; set; }
+
+    private bool _includeDrawing = true;
+    private string? _downloaded;
+    private string? _error;
+
+    private async Task DownloadAsync()
+    {
+        try
+        {
+            var saved = await Files.SaveAsync(ErrorReportFormat.FileContent(Report, _includeDrawing && Report.Drawing is not null), ErrorReportFormat.FileName(Report), handleId: null, saveAs: true);
+            if (saved is not null) _downloaded = saved.Name;
+            _error = null;
+        }
+        catch (FileOperationException e)
+        {
+            _error = e.Message;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        await Reports.DeleteAsync();
+        await CloseAsync();
+    }
+
+    private Task CloseAsync() => Closed.InvokeAsync();
+}

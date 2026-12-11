@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.17.1
+Utgiven 2026-12-11
+- Ett fel på en sida stoppar inte längre appen: sidan visar *Något gick fel* och erbjuder *Rapportera problemet*. Rapporten innehåller felet och, om du vill, ritningen som den senast sparades automatiskt. Ladda ner den och skapa ett ärende på GitHub, ifyllt med felet; dra rapportfilen till det. En rapport sparas, även efter en omladdning, tills du tar bort den: felknappen i fältet överst öppnar den.
+
 ## Version 0.17.0
 Utgiven 2026-12-11
 - En modul vars ändprofil bara nuddar sin ändplatta, till exempel två ändprofiler som inte båda får plats på en platta, öppnas igen i stället för att stoppa appen. Problemlistan visar vilken ände som har ett spår utanför sin ändplatta.

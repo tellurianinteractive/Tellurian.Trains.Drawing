@@ -52,6 +52,7 @@ builder.Services.AddSingleton<BrowserDialogs>();
 builder.Services.AddSingleton<CatalogueProblems>();
 builder.Services.AddSingleton<Tellurian.Trains.Drawing.App.Editors.PaneStates>();
 builder.Services.AddSingleton<Tellurian.Trains.Drawing.App.Editors.DrawingProblems>();
+builder.Services.AddSingleton<Tellurian.Trains.Drawing.App.Errors.ErrorReports>();
 
 var host = builder.Build();
 await host.Services.GetRequiredService<BrowserEnvironment>().InitializeAsync();

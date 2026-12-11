@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.17.1
+Released 2026-12-11
+- An error in a page no longer stops the app: the page says *Something went wrong* and offers *Report the problem*. The report has the error and, if you agree, the drawing as last saved automatically. Download it and create an issue on GitHub, filled in with the error; drag the report file into it. A report is kept, also after a reload, until you delete it: the bug button in the top bar opens it.
+
 ## Release 0.17.0
 Released 2026-12-11
 - A module whose end profile only touches its end plate, such as two end profiles that don't both fit on one plate, opens again instead of stopping the app. The problems list tells which end has a track outside its end plate.
