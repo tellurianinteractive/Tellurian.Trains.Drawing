@@ -3,8 +3,8 @@ using Tellurian.Trains.Drawing.Editing.Modules;
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 
 /// <summary>
-/// End profiles given to an imported module's end plates by their tracks and width, with the default of several that
-/// fit, and the standard told from the plates' widths.
+/// End profiles given to an imported module's end plates by their tracks and width, each plate on its own, with the
+/// default of several that fit, and the standards a plate points to by its width and track gaps.
 /// </summary>
 [TestClass]
 public sealed class DefaultEndProfilesTests
@@ -20,41 +20,104 @@ public sealed class DefaultEndProfilesTests
     private static readonly EndProfile Mmm280 = Profile("1F280", Mmm, 280, isDefault: false, 0);
     private static readonly EndProfile Mmm280Other = Profile("1S280", Mmm, 280, isDefault: false, 0);
     private static readonly EndProfile Mmm480 = Profile("1F480", Mmm, 480, isDefault: false, -100);
+    private static readonly EndProfile Mmm337 = Profile("2F337", Mmm, 337, isDefault: true, -28.5, 28.5);
 
     private static readonly Catalogue Catalogue = Catalogue.Empty with
     {
         Standards = [Fremo, Mmm],
-        EndProfiles = [Fremo500, Fremo500Other, Fremo296, Mmm280, Mmm280Other, Mmm480],
+        EndProfiles = [Fremo500, Fremo500Other, Fremo296, Mmm280, Mmm280Other, Mmm480, Mmm337],
     };
 
     [TestMethod]
-    public void TheStandardIsToldFromThePlateWidths()
+    public void APlatePointsToTheStandardOfItsWidth()
     {
-        Assert.AreSame(Fremo, DefaultEndProfiles.StandardOf(Drawing(500, 0), Catalogue, "H0"));
-        Assert.AreSame(Mmm, DefaultEndProfiles.StandardOf(Drawing(480, -100), Catalogue, "H0"));
-        Assert.AreSame(Mmm, DefaultEndProfiles.StandardOf(Drawing(480 + DefaultEndProfiles.WidthTolerance, -100), Catalogue, "H0"), "Within the width tolerance.");
+        Assert.AreSame(Fremo, PointedTo(Drawing(500, 0)).Single());
+        Assert.AreSame(Mmm, PointedTo(Drawing(480, -100)).Single());
+        Assert.AreSame(Mmm, PointedTo(Drawing(480 + DefaultEndProfiles.WidthTolerance, -100)).Single(), "Within the width tolerance.");
     }
 
     [TestMethod]
-    public void AWidthOfNoStandardOrAnotherScaleGivesNoStandard()
+    public void APlatePointsToTheStandardOfItsTrackGap()
     {
-        Assert.IsNull(DefaultEndProfiles.StandardOf(Drawing(600, 0), Catalogue, "H0"));
-        Assert.IsNull(DefaultEndProfiles.StandardOf(Drawing(500, 0), Catalogue, "N"));
+        Assert.AreSame(Fremo, PointedTo(Drawing(600, -23, 23)).Single(), "46 mm, as FREMO's double track end profiles.");
+        Assert.AreSame(Mmm, PointedTo(Drawing(600, -28.5, 28.5)).Single(), "57 mm, as MMM's.");
+        Assert.AreSame(Mmm, PointedTo(Drawing(337, -28.5, 28.5)).Single(), "Width and gap agree.");
     }
 
     [TestMethod]
-    public void PlatesOfTwoStandardsGiveNoStandard()
+    public void AWidthAndGapOfNoStandardOrAnotherScalePointToNone()
     {
-        var drawing = Drawing(500, 0);
-        drawing.EndPlates[1].Width = 480;
+        Assert.IsEmpty(PointedTo(Drawing(600, 0)));
+        Assert.IsEmpty(DefaultEndProfiles.StandardsOf(Drawing(500, 0), Drawing(500, 0).EndPlates[0], Catalogue, "N"));
+    }
 
-        Assert.IsNull(DefaultEndProfiles.StandardOf(drawing, Catalogue, "H0"));
+    [TestMethod]
+    public void EachPlateGetsAnEndProfileOfItsOwnStandard()
+    {
+        // A transition module: an MMM 280 mm plate at one end and a FREMO 500 mm plate at the other.
+        var content = Content(500, 0);
+        content.Module.Drawing.EndPlates[0].Width = 280;
+
+        var result = DefaultEndProfiles.Apply(content, Catalogue, "H0");
+
+        Assert.AreEqual(PlateEndProfileOutcome.SeveralFit, result.Plates[0].Outcome, "Two MMM 280 mm end profiles, none of them the default.");
+        Assert.AreSame(Mmm, result.Plates[0].Standards.Single());
+        Assert.AreSame(Fremo500, result.Plates[1].Profile);
+        Assert.IsNull(result.Content.Module.Standard, "MMM at one end and FREMO at the other.");
+    }
+
+    [TestMethod]
+    public void AModuleOfTwoStandardsGetsTheOneGiven()
+    {
+        var content = Content(480, -100);
+        content.Module.Drawing.EndPlates[1].Width = 500;
+
+        var unknown = DefaultEndProfiles.Apply(content, Catalogue, "H0");
+        var given = DefaultEndProfiles.Apply(content, Catalogue, "H0", Fremo);
+
+        Assert.AreSame(Mmm480, unknown.Plates[0].Profile);
+        Assert.IsNull(unknown.Content.Module.Standard, "MMM at one end and FREMO at the other.");
+        Assert.AreSame(Fremo, given.Content.Module.Standard);
+    }
+
+    [TestMethod]
+    [DataRow(-23.0, 23.0, "2E99S", DisplayName = "FREMO's 46 mm")]
+    [DataRow(-28.5, 28.5, "2F337", DisplayName = "MMM's 57 mm")]
+    public void APlateOfNoStandardWidthGetsTheEndProfileOfItsTrackGap(double first, double second, string expected)
+    {
+        var result = DefaultEndProfiles.Apply(Content(600, first, second), Catalogue, "H0");
+
+        Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.Given && p.Profile!.Designation == expected && p.IsByTrackGap));
+    }
+
+    [TestMethod]
+    public void AnEndProfileOfTheTrackGapWiderThanThePlateIsntGiven()
+    {
+        var result = DefaultEndProfiles.Apply(Content(320, -28.5, 28.5), Catalogue, "H0");
+
+        Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.NoneFits));
+    }
+
+    [TestMethod]
+    public void APlateOfNoStandardWidthWithMoreTracksThanTheEndProfileOfItsTrackGapGetsNone()
+    {
+        var result = DefaultEndProfiles.Apply(Content(600, -150, -23, 23), Catalogue, "H0");
+
+        Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.NoneFits));
+    }
+
+    [TestMethod]
+    public void ASingleTrackPlateOfNoStandardWidthGetsNone()
+    {
+        var result = DefaultEndProfiles.Apply(Content(600, 0), Catalogue, "H0");
+
+        Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.NoneFits));
     }
 
     [TestMethod]
     public void TheOnlyEndProfileThatFitsIsGiven()
     {
-        var result = DefaultEndProfiles.Apply(Content(480, -100), Catalogue, Mmm);
+        var result = DefaultEndProfiles.Apply(Content(480, -100), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.Given && p.Profile == Mmm480));
         Assert.HasCount(2, result.Content.Module.Drawing.Exits);
@@ -64,7 +127,7 @@ public sealed class DefaultEndProfilesTests
     [TestMethod]
     public void OfSeveralThatFitTheDefaultIsGiven()
     {
-        var result = DefaultEndProfiles.Apply(Content(500, 0), Catalogue, Fremo);
+        var result = DefaultEndProfiles.Apply(Content(500, 0), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Profile == Fremo500));
         Assert.IsTrue(result.Content.Module.Drawing.Exits.All(e => e.EndProfile.Id == Fremo500.Id));
@@ -73,7 +136,7 @@ public sealed class DefaultEndProfilesTests
     [TestMethod]
     public void OfSeveralThatFitWithoutADefaultNoneIsGiven()
     {
-        var result = DefaultEndProfiles.Apply(Content(280, 0), Catalogue, Mmm);
+        var result = DefaultEndProfiles.Apply(Content(280, 0), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.SeveralFit));
         CollectionAssert.AreEquivalent(new[] { Mmm280, Mmm280Other }, result.Plates[0].Fitting.ToList());
@@ -85,7 +148,7 @@ public sealed class DefaultEndProfilesTests
     public void AnEndProfileOfAnotherWidthIsntGiven()
     {
         // A 296 mm double track profile meets no single track, and 500 mm profiles are wider than a 400 mm plate.
-        var result = DefaultEndProfiles.Apply(Content(400, 0), Catalogue, Fremo);
+        var result = DefaultEndProfiles.Apply(Content(400, 0), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.NoneFits));
         Assert.IsEmpty(result.Content.Module.Drawing.Exits);
@@ -95,7 +158,7 @@ public sealed class DefaultEndProfilesTests
     public void TheEndProfilesMeetingTheMostTracksAreGivenAndTheOtherTracksCounted()
     {
         // MMM 480 meets the track at -100 on the left plate; the one at 150 goes on into a neighbouring module.
-        var result = DefaultEndProfiles.Apply(Content(480, -100, 150), Catalogue, Mmm);
+        var result = DefaultEndProfiles.Apply(Content(480, -100, 150), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Profile == Mmm480 && p.UnmetTracks == 1));
     }
@@ -104,7 +167,7 @@ public sealed class DefaultEndProfilesTests
     public void AnEndProfileBeyondThePlateIsntGiven()
     {
         // A single track 150 mm off the centre of a 500 mm plate: a 500 mm profile there would reach beyond the plate.
-        var result = DefaultEndProfiles.Apply(Content(500, 150), Catalogue, Fremo);
+        var result = DefaultEndProfiles.Apply(Content(500, 150), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Outcome == PlateEndProfileOutcome.NoneFits));
     }
@@ -112,13 +175,16 @@ public sealed class DefaultEndProfilesTests
     [TestMethod]
     public void APlateWithAnEndProfileKeepsIt()
     {
-        var once = DefaultEndProfiles.Apply(Content(500, 0), Catalogue, Fremo).Content;
+        var once = DefaultEndProfiles.Apply(Content(500, 0), Catalogue, "H0").Content;
 
-        var again = DefaultEndProfiles.Apply(once, Catalogue, Fremo);
+        var again = DefaultEndProfiles.Apply(once, Catalogue, "H0");
 
         Assert.IsTrue(again.Plates.All(p => p.Outcome == PlateEndProfileOutcome.AlreadyGiven));
         Assert.HasCount(2, again.Content.Module.Drawing.Exits);
     }
+
+    private static IReadOnlyList<ModuleStandard> PointedTo(ModuleDrawing drawing) =>
+        DefaultEndProfiles.StandardsOf(drawing, drawing.EndPlates[0], Catalogue, "H0");
 
     private static ModuleFileContent Content(double plateWidth, params double[] tracks) =>
         new() { Module = new Module { Name = "Imported", Drawing = Drawing(plateWidth, tracks) } };

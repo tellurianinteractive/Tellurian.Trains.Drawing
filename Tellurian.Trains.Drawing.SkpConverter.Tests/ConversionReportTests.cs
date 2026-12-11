@@ -50,22 +50,26 @@ public sealed class ConversionReportTests
         var profile = new EndProfile { Id = Guid.NewGuid(), Designation = "1F480", Scale = "H0" };
         var other = new EndProfile { Id = Guid.NewGuid(), Designation = "1S280", Scale = "H0" };
         var first = new EndProfile { Id = Guid.NewGuid(), Designation = "1F280", Scale = "H0" };
-        var endProfiles = new EndProfiling(new ModuleStandard { ShortName = "MMM" },
+        var gap = new EndProfile { Id = Guid.NewGuid(), Designation = "2F337", Scale = "H0" };
+        var mmm = new ModuleStandard { ShortName = "MMM" };
+        var endProfiles = new EndProfiling(mmm,
         [
-            new(1, 480, PlateEndProfileOutcome.Given, profile, [], UnmetTracks: 1),
+            new(1, 480, PlateEndProfileOutcome.Given, profile, [], UnmetTracks: 1, Standards: [mmm]),
             new(2, 280.4, PlateEndProfileOutcome.SeveralFit, null, [other, first]),
             new(3, 600, PlateEndProfileOutcome.NoneFits, null, []),
+            new(4, 600, PlateEndProfileOutcome.Given, gap, [], Standards: [mmm], IsByTrackGap: true),
         ]);
 
-        var lines = ConversionReport.Describe(Station, Imported(480, 280.4, 600), endProfiles);
+        var lines = ConversionReport.Describe(Station, Imported(480, 280.4, 600, 600), endProfiles);
 
         CollectionAssert.AreEqual(new[]
         {
-            "  Standard MMM, from the widths of the end plates.",
-            "  End plate 1, 480 mm: 1F480 (1 track on the plate is left without an end profile).",
+            "  Standard MMM.",
+            "  End plate 1, 480 mm (MMM): 1F480 (1 track on the plate is left without an end profile).",
             "  - End plate 2, 280 mm: 1F280, 1S280 fit, and not one of them is the default.",
-            "  - End plate 3, 600 mm: no end profile of MMM fits its tracks and width.",
-        }, lines.Skip(1).Take(4).ToArray());
+            "  - End plate 3, 600 mm: no end profile fits its tracks and width.",
+            "  End plate 4, 600 mm (MMM): 2F337, by the track gap: not as wide as the plate.",
+        }, lines.Skip(1).Take(5).ToArray());
         Assert.EndsWith("give the missing end profiles in Module Draw.", lines[^1]);
     }
 
@@ -81,11 +85,19 @@ public sealed class ConversionReportTests
     }
 
     [TestMethod]
-    public void WithoutAStandardThePlateWidthsAreGiven()
+    public void WithoutAStandardTheUserIsToGiveIt()
     {
-        var lines = ConversionReport.Describe(Station, Imported(765, 765), new EndProfiling(null, []));
+        var lines = ConversionReport.Describe(Station, Imported(765, 765), new EndProfiling(null, [new(1, 765, PlateEndProfileOutcome.NoneFits, null, [])]));
 
-        Assert.AreEqual("  - The standard couldn't be told from the widths of the end plates (765 mm), so they have no end profiles.", lines[1], StringComparer.Ordinal);
+        Assert.AreEqual("  - The module's standard isn't known: give it in Module Draw.", lines[1], StringComparer.Ordinal);
+    }
+
+    [TestMethod]
+    public void WithoutTheScaleInTheCatalogueNoEndProfilesAreGiven()
+    {
+        var lines = ConversionReport.Describe(Station, Imported(765), new EndProfiling(null, []));
+
+        Assert.AreEqual("  - The catalogue hasn't got the module's scale, so the end plates have no end profiles.", lines[1], StringComparer.Ordinal);
     }
 
     /// <summary>An imported module with end plates of <paramref name="widths"/>.</summary>

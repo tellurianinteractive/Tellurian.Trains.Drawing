@@ -73,6 +73,7 @@ public sealed class ModuleImporterTests
         Assert.Contains(p => p.Pose.Position.IsCloseTo(Point.Origin, DrawingRounding), drawing.EndPlates);
         Assert.Contains(p => p.Pose.Position.IsCloseTo(new Point(9000, 0), DrawingRounding), drawing.EndPlates);
         Assert.HasCount(10, drawing.Sections);
+        Assert.AreEqual(9000, drawing.MainPath!.ToPath().Length, DrawingRounding, "A straight main path from plate to plate.");
         Assert.HasCount(1, drawing.OperatorSpaces, "The work area beside the module.");
         Assert.HasCount(1, drawing.TrackElements.OfType<BufferStop>(), "The track that ends 25 mm before the edge.");
         Assert.AreEqual(3, result.Findings.Single(f => f.Code == ImportFindingCode.EntitiesIgnored).Count, "The measures' texts.");
@@ -233,6 +234,10 @@ public sealed class ModuleImporterTests
         Assert.HasCount(2, drawing.EndPlates);
         Assert.AreEqual(1000, drawing.TrackElements.OfType<FlexTrack>().Single().TrackLength, Precision);
         Assert.IsEmpty(drawing.OperatorSpaces);
+        var measures = ModuleMeasurement.Derive(drawing, _ => null);
+        Assert.AreEqual(1000, measures.Straight!.Value, Precision, "Measured along the main path from plate to plate.");
+        Assert.AreEqual(500, measures.Width!.Value, Precision);
+        Assert.IsNull(measures.Radius);
     }
 
     [TestMethod]
