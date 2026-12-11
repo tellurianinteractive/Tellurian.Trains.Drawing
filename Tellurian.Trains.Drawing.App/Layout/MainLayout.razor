@@ -2,6 +2,9 @@
 @inject ContentDocuments Content
 @inject IWorkbench Workbench
 
+@* The title of a page that doesn't give its own; a page's own PageTitle, rendered after this, takes its place. *@
+<PageTitle>@T["AppName"]</PageTitle>
+
 <header class="app-header">
     <span class="app-title">
         <a class="app-name" href="">@T["AppName"]</a>

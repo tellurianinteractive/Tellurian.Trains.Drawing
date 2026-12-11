@@ -70,7 +70,7 @@ public sealed class EndPlateDrawingTests
 
         var exit = drawing.Exits.Single();
         Assert.AreEqual(1, exit.PlateId);
-        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, exit.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, exit.EndProfile!.Id);
         Assert.AreEqual(PlateWidth, drawing.EndPlate(1)!.Width, Precision);
         Assert.HasCount(1, drawing.TrackElements);
         Assert.AreEqual(Length, drawing.TrackElements[0].Routes().Single().Length, Precision);
@@ -84,7 +84,7 @@ public sealed class EndPlateDrawingTests
 
         Assert.HasCount(2, drawing.Exits);
         Assert.AreEqual(ModuleKind.PassThrough, drawing.Kind);
-        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.ExitsOn(2).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.ExitsOn(2).Single().EndProfile!.Id);
         Assert.IsTrue(drawing.EndPlates.All(p => Math.Abs(p.Width - PlateWidth) < Precision));
     }
 
@@ -163,7 +163,7 @@ public sealed class EndPlateDrawingTests
         var content = WithProfile(ModuleFileContent.Create(module, Catalogue.FindEndProfile), 1, HandMadeCatalogue.Mmm480);
 
         Assert.AreEqual(500, content.Module.Drawing.EndPlate(1)!.Width, Precision);
-        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, content.Module.Drawing.ExitsOn(1).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, content.Module.Drawing.ExitsOn(1).Single().EndProfile!.Id);
     }
 
     [TestMethod]

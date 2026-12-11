@@ -358,7 +358,7 @@ public sealed class ModuleEditorTests
 
         var plateId = editor.Current!.Module.Drawing.EndPlates[^1].Id;
         page.Find($"#end-profile-plate-{plateId}").Change(B96.Id.ToString());
-        Assert.AreEqual(B96.Id, editor.Current!.Module.Drawing.ExitsOn(plateId).Single().EndProfile.Id, "It gets an end profile without redrawing.");
+        Assert.AreEqual(B96.Id, editor.Current!.Module.Drawing.ExitsOn(plateId).Single().EndProfile!.Id, "It gets an end profile without redrawing.");
         Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn.");
 
         Click(page, Point.Lerp(corners[0], corners[1], 0.1));
@@ -379,11 +379,11 @@ public sealed class ModuleEditorTests
         var page = OpenStraightModule(context);
         var editor = page.FindComponent<ModuleEditor>().Instance;
         var other = TestCatalogue.H0(TestCatalogue.FremoSingleTrackFlat);
-        Assert.AreNotEqual(other.Id, editor.Current!.Module.Drawing.Exit("W")!.EndProfile.Id);
+        Assert.AreNotEqual(other.Id, editor.Current!.Module.Drawing.Exit("W")!.EndProfile!.Id);
 
         page.Find("#end-profile-W").Change(other.Id.ToString());
 
-        Assert.AreEqual(other.Id, editor.Current!.Module.Drawing.Exit("W")!.EndProfile.Id);
+        Assert.AreEqual(other.Id, editor.Current!.Module.Drawing.Exit("W")!.EndProfile!.Id);
         Assert.AreEqual("Tellby", editor.Current.Module.Name);
         Assert.IsEmpty(page.FindAll("#flip-curve"), "A straight module has no curve to flip.");
     }

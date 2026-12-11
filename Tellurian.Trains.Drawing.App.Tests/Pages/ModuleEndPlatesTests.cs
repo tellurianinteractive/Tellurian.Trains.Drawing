@@ -150,7 +150,7 @@ public sealed class ModuleEndPlatesTests
         page.Find("#end-profile-plate-1").Change(B96.Id.ToString());
 
         var exit = Drawing(page).ExitsOn(1).Single();
-        Assert.AreEqual(B96.Id, exit.EndProfile.Id);
+        Assert.AreEqual(B96.Id, exit.EndProfile!.Id);
         Assert.AreEqual(PlateWidth, Drawing(page).EndPlate(1)!.Width, TestTolerance.Precision);
 
         var fromUpperEdge = page.Find("#from-upper-edge-A");
@@ -187,7 +187,7 @@ public sealed class ModuleEndPlatesTests
     {
         var drawing = Drawing(page);
         var exit = drawing.Exit(label)!;
-        return Tellurian.Trains.Drawing.Editing.Modules.ModuleEnds.FromUpperEdge(drawing, exit, TestCatalogue.Instance.FindEndProfile(exit.EndProfile.Id))!.Value;
+        return Tellurian.Trains.Drawing.Editing.Modules.ModuleEnds.FromUpperEdge(drawing, exit, TestCatalogue.Instance.FindEndProfile(exit.EndProfile!.Id))!.Value;
     }
 
     [TestMethod]
@@ -215,5 +215,23 @@ public sealed class ModuleEndPlatesTests
         fromUpperEdge.Change("-300");
 
         Assert.IsNotNull(page.Find("#track-beyond-A"));
+    }
+
+    // As in a drawing that crashed the editor: two end profiles that don't both fit on the plate, the second starting at
+    // the plate's lower corner, so nothing of it with a width is on the plate.
+    [TestMethod]
+    public void AnEndProfileBeyondThePlateIsAProblemAndTheModuleStillOpens()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        page.Find("#end-profile-plate-1").Change(B96.Id.ToString());
+
+        var fromUpperEdge = page.Find("#from-upper-edge-A");
+        fromUpperEdge.Input("600");
+        fromUpperEdge.Change("600");
+
+        Assert.IsNotNull(page.Find("#track-beyond-A"));
+        Assert.Contains("End A: its end profile has a track outside end plate 1. Move the end profile or widen the plate under Ends.",
+            context.Services.GetRequiredService<DrawingProblems>().Warnings);
     }
 }

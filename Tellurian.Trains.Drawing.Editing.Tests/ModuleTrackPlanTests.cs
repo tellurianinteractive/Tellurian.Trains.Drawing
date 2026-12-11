@@ -261,7 +261,7 @@ public sealed class ModuleTrackPlanTests
         Assert.IsTrue(targets.OfType<PointTarget>().Any(t => t.Source is ModuleItem { Kind: ModuleItemKind.TrackPoint } item && item.Joint == id));
         Assert.IsTrue(targets.OfType<EdgeTarget>().Any(t => t.Source is ModuleItem { Kind: ModuleItemKind.Track } item && item.Joint == id), "Its lines, to branch off between its points.");
         var exit = content.Module.Drawing.Exit("W")!;
-        var position = ModuleGeometry.TrackPositions(exit, Catalogue.FindEndProfile(exit.EndProfile.Id)!)[0].Position;
+        var position = ModuleGeometry.TrackPositions(exit, Catalogue.FindEndProfile(exit.EndProfile!.Id)!)[0].Position;
         Assert.IsTrue(targets.OfType<PointTarget>().Any(t => t.Point.IsCloseTo(position)));
     }
 }

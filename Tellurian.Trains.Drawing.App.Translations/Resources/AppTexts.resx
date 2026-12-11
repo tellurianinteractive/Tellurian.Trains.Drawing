@@ -507,6 +507,15 @@
   <data name="AddEndProfile" xml:space="preserve"><value>Add end profile</value></data>
   <data name="AddEndProfileHelp" xml:space="preserve"><value>Add another end profile to this end plate, below those it has. It starts as a copy of the last one; choose its end profile and place it.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>A track is outside the end plate.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Not found</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Sorry, what you are looking for does not exist.</value></data>
+  <data name="InternalEndPlate" xml:space="preserve"><value>Internal end plate</value></data>
+  <data name="InternalEndPlateHelp" xml:space="preserve"><value>Joins a particular other module, such as the next part of a station built as several modules, without a standard end profile. It needs no end profile, and in a layout drawing its joint is checked by how the tracks line up.</value></data>
+  <data name="TrackGauges" xml:space="preserve"><value>Gauge</value></data>
+  <data name="TrackGaugesHelp" xml:space="preserve"><value>The gauges of the track. Choose two for a mixed-gauge track, such as standard and narrow gauge on three rails. Narrow gauge is drawn in a lighter tint.</value></data>
+  <data name="FutureExtension" xml:space="preserve"><value>Future extension</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Track to be continued on a module not yet built: where it ends at an end plate it needs no end profile, and end profiles aren't matched to it. Drawn dashed.</value></data>
+  <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>End {0}: its end profile has a track outside end plate {1}. Move the end profile or widen the plate under Ends.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>None yet: end plates only</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>The module is drawn with end plates as wide as the width below. Give them end profiles in the module editor: click an end plate and choose its end profile in the Ends pane.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Enter the width of the end plates.</value></data>

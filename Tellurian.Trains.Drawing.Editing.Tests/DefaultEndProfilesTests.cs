@@ -130,7 +130,7 @@ public sealed class DefaultEndProfilesTests
         var result = DefaultEndProfiles.Apply(Content(500, 0), Catalogue, "H0");
 
         Assert.IsTrue(result.Plates.All(p => p.Profile == Fremo500));
-        Assert.IsTrue(result.Content.Module.Drawing.Exits.All(e => e.EndProfile.Id == Fremo500.Id));
+        Assert.IsTrue(result.Content.Module.Drawing.Exits.All(e => e.EndProfile!.Id == Fremo500.Id));
     }
 
     [TestMethod]

@@ -507,6 +507,15 @@
   <data name="AddEndProfile" xml:space="preserve"><value>Tilføj endeprofil</value></data>
   <data name="AddEndProfileHelp" xml:space="preserve"><value>Tilføj endnu en endeprofil til denne endeplade, under dem den har. Den begynder som en kopi af den sidste; vælg dens endeprofil og placér den.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Et spor ligger uden for endepladen.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Ikke fundet</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Det, du leder efter, findes desværre ikke.</value></data>
+  <data name="InternalEndPlate" xml:space="preserve"><value>Intern endeplade</value></data>
+  <data name="InternalEndPlateHelp" xml:space="preserve"><value>Sættes sammen med et bestemt andet modul, fx næste del af en station bygget som flere moduler, uden standard-endeprofil. Den behøver ingen endeprofil, og i en anlægstegning kontrolleres samlingen ved, at sporene flugter.</value></data>
+  <data name="TrackGauges" xml:space="preserve"><value>Sporvidde</value></data>
+  <data name="TrackGaugesHelp" xml:space="preserve"><value>Sporets sporvidder. Vælg to for et spor med blandet sporvidde, fx normal- og smalspor på tre skinner. Smalspor tegnes i en lysere tone.</value></data>
+  <data name="FutureExtension" xml:space="preserve"><value>Fremtidig udbygning</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spor, der skal fortsætte på et modul, der endnu ikke er bygget: hvor det ender ved en endeplade, behøver det ingen endeprofil, og endeprofiler tilpasses ikke efter det. Tegnes stiplet.</value></data>
+  <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: endeprofilen har et spor uden for endeplade {1}. Flyt endeprofilen eller gør pladen bredere under Ender.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen endnu: kun endeplader</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulet tegnes med endeplader lige så brede som bredden nedenfor. Giv dem endeprofiler i moduleditoren: klik på en endeplade, og vælg dens endeprofil i panelet Ender.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Angiv endepladernes bredde.</value></data>

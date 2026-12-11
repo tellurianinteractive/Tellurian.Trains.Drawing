@@ -507,6 +507,15 @@
   <data name="AddEndProfile" xml:space="preserve"><value>Lägg till ändprofil</value></data>
   <data name="AddEndProfileHelp" xml:space="preserve"><value>Lägg till ytterligare en ändprofil på den här ändplattan, nedanför dem den har. Den börjar som en kopia av den sista; välj dess ändprofil och placera den.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Ett spår ligger utanför ändplattan.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Hittades inte</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Det du letar efter finns tyvärr inte.</value></data>
+  <data name="InternalEndPlate" xml:space="preserve"><value>Intern ändplatta</value></data>
+  <data name="InternalEndPlateHelp" xml:space="preserve"><value>Kopplas till en viss annan modul, till exempel nästa del av en station byggd som flera moduler, utan standardändprofil. Den behöver ingen ändprofil, och i en banritning kontrolleras skarven genom att spåren ska linjera.</value></data>
+  <data name="TrackGauges" xml:space="preserve"><value>Spårvidd</value></data>
+  <data name="TrackGaugesHelp" xml:space="preserve"><value>Spårets spårvidder. Välj två för ett spår med blandad spårvidd, till exempel normal- och smalspår på tre räler. Smalspår ritas i en ljusare ton.</value></data>
+  <data name="FutureExtension" xml:space="preserve"><value>Framtida utbyggnad</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spår som ska fortsätta på en modul som inte är byggd än: där det slutar vid en ändplatta behövs ingen ändprofil, och ändprofiler passas inte mot det. Ritas streckat.</value></data>
+  <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ände {0}: ändprofilen har ett spår utanför ändplatta {1}. Flytta ändprofilen eller gör plattan bredare under Ändar.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen än: bara ändplattor</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen ritas med ändplattor lika breda som bredden nedan. Ge dem ändprofiler i modulredigeraren: klicka på en ändplatta och välj dess ändprofil i panelen Ändar.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Ange ändplattornas bredd.</value></data>

@@ -30,7 +30,7 @@ public sealed class TrackJointsTests
     private static Point InnerEnd(ModuleFileContent content, double length)
     {
         var exit = content.Module.Drawing.Exit("W")!;
-        var position = ModuleGeometry.TrackPositions(exit, Catalogue.FindEndProfile(exit.EndProfile.Id)!)[0];
+        var position = ModuleGeometry.TrackPositions(exit, Catalogue.FindEndProfile(exit.EndProfile!.Id)!)[0];
         return position.Position - position.Forward * length;
     }
 
@@ -122,7 +122,7 @@ public sealed class TrackJointsTests
         var joint = InnerEnd(content, ModuleAutoDraw.DefaultEndTrackLength);
         content = content with { Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.TrackElements = [.. d.TrackElements, Line(joint, new(500, 200))])) };
         Assert.IsFalse(ModuleRedraw.CanRedraw(content));
-        var before = ModuleEnds.FromUpperEdge(content.Module.Drawing, content.Module.Drawing.Exit("W")!, Catalogue.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile.Id))!.Value;
+        var before = ModuleEnds.FromUpperEdge(content.Module.Drawing, content.Module.Drawing.Exit("W")!, Catalogue.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile!.Id))!.Value;
 
         content = ModuleEnds.SetFromUpperEdge("W", before + 30, Catalogue).Apply(content);
 

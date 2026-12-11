@@ -48,8 +48,8 @@ public sealed class SharedEndPlateTests
 
         Assert.HasCount(2, drawing.EndPlates);
         Assert.HasCount(4, drawing.Exits);
-        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(1).Select(e => e.EndProfile.Id).ToArray());
-        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(2).Select(e => e.EndProfile.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(1).Select(e => e.EndProfile!.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { HandMadeCatalogue.FremoSingle.Id, HandMadeCatalogue.Mmm480.Id }, drawing.ExitsOn(2).Select(e => e.EndProfile!.Id).ToArray());
         Assert.IsTrue(drawing.EndPlates.All(p => Math.Abs(p.Width - PlateWidth) < Precision), "The plates keep their width.");
     }
 
@@ -92,7 +92,7 @@ public sealed class SharedEndPlateTests
         var drawing = content.Module.Drawing;
 
         Assert.HasCount(3, drawing.Exits);
-        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, drawing.ExitsOn(1).Single().EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.FremoSingle.Id, drawing.ExitsOn(1).Single().EndProfile!.Id);
     }
 
     [TestMethod]
@@ -104,7 +104,7 @@ public sealed class SharedEndPlateTests
 
         var remaining = drawing.ExitsOn(1).Single();
         Assert.AreEqual("C", remaining.Label);
-        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, remaining.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, remaining.EndProfile!.Id);
         Assert.IsNull(drawing.AutoDraw!.Parameters.Exits.Single(e => e.Label == "C").OnPlateOf);
         Assert.HasCount(2, drawing.ExitsOn(2));
     }

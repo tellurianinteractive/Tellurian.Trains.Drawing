@@ -131,7 +131,7 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         var drawing = document.Module.Drawing;
         foreach (var exit in drawing.Exits)
         {
-            if (document.FindEndProfile(exit.EndProfile.Id) is not { } profile) continue;
+            if (exit.EndProfileFrom(document.FindEndProfile) is not { } profile) continue;
             foreach (var position in ModuleGeometry.TrackPositions(exit, profile)) yield return new PointTarget(position.Position, ExitSource);
         }
         // The outline from its sides, so that a corner being dragged doesn't snap to itself or to the lines it moves.

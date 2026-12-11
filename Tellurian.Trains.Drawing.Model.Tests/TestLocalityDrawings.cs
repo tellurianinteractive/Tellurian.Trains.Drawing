@@ -45,7 +45,7 @@ internal static class TestLocalityDrawings
 
         var layout = new LayoutDrawingContent { PreferredStandard = standard };
         layout.Include(standard);
-        foreach (var id in modules.SelectMany(m => m.Drawing.Exits).Select(e => e.EndProfile.Id).Distinct()) layout.Include(catalogue.FindEndProfile(id)!);
+        foreach (var id in modules.SelectMany(m => m.Drawing.Exits).Select(e => e.EndProfile!.Id).Distinct()) layout.Include(catalogue.FindEndProfile(id)!);
         var placed = modules.Select(m => layout.Place(m)).ToArray();
         var main = layout.Add(new Line
         {

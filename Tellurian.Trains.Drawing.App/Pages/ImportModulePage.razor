@@ -117,7 +117,7 @@ else
                             {
                                 var label = exit.Label;
                                 <li>
-                                    @exit.EndProfile.Name
+                                    @exit.EndProfile?.Name
                                     <button type="button" class="icon danger" title="@T["Delete"]" aria-label="@T["Delete"]" @onclick="() => Remove(label)"><i class="fa-solid fa-trash-can"></i></button>
                                 </li>
                             }

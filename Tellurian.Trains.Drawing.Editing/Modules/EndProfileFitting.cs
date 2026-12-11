@@ -4,13 +4,14 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 /// Which end profiles fit an end plate of a module whose tracks are drawn, as an imported one: those whose tracks all
 /// meet tracks that end on the plate, within <see cref="FitTolerances.Joint"/>. A plate can carry several end profiles,
 /// and a track can end on it without one, as a track that continues into a neighbouring module the module always stands
-/// beside. The track ends that the plate's exits already meet aren't offered again.
+/// beside. The track ends that the plate's exits already meet aren't offered again, and tracks for a future extension
+/// (<see cref="TrackElement.IsFutureExtension"/>) aren't matched.
 /// </summary>
 public static class EndProfileFitting
 {
     /// <summary>
     /// The positions where tracks end on <paramref name="plate"/>, in end view X from its centre (positive towards its right
-    /// corner, as seen from outside), in order.
+    /// corner, as seen from outside), in order; not those of tracks for a future extension.
     /// </summary>
     public static IReadOnlyList<double> TrackEnds(ModuleDrawing drawing, ModuleEndPlate plate)
     {
@@ -18,7 +19,7 @@ public static class EndProfileFitting
         ArgumentNullException.ThrowIfNull(plate);
         var tolerance = FitTolerances.Default.Joint;
         var positions = new List<double>();
-        foreach (var point in drawing.TrackElements.Where(e => e is not BufferStop).SelectMany(e => e.ConnectionPoints()).Select(p => p.Position))
+        foreach (var point in drawing.TrackElements.Where(e => e is not BufferStop && !e.IsFutureExtension).SelectMany(e => e.ConnectionPoints()).Select(p => p.Position))
         {
             var fromCentre = point - plate.Pose.Position;
             var across = fromCentre.Dot(plate.Pose.Left);
@@ -35,7 +36,7 @@ public static class EndProfileFitting
         ArgumentNullException.ThrowIfNull(endProfiles);
         if (drawing.EndPlate(plateId) is not { } plate) return [];
         var taken = drawing.ExitsOn(plateId)
-            .SelectMany(exit => endProfiles(exit.EndProfile.Id)?.Oriented(exit.Orientation).Tracks.Select(t => exit.PlateOffset + t.Offset) ?? [])
+            .SelectMany(exit => exit.EndProfileFrom(endProfiles)?.Oriented(exit.Orientation).Tracks.Select(t => exit.PlateOffset + t.Offset) ?? [])
             .ToList();
         return [.. TrackEnds(drawing, plate).Where(p => taken.TrueForAll(t => Math.Abs(t - p) > FitTolerances.Default.Joint))];
     }

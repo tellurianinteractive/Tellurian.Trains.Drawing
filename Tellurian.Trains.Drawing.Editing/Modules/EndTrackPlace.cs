@@ -39,7 +39,7 @@ public sealed record EndTrackPlace(string End, EndTrackPosition Position, int Nu
         ArgumentNullException.ThrowIfNull(endProfiles);
         foreach (var exit in drawing.Exits)
         {
-            if (endProfiles(exit.EndProfile.Id) is not { } profile) continue;
+            if (exit.EndProfileFrom(endProfiles) is not { } profile) continue;
             var positions = ModuleGeometry.TrackPositions(exit, profile).Select(p => p.Position).ToList();
             if (!positions.Any(p => p.IsCloseTo(at, ModuleGeometry.CornerTolerance))) continue;
 

@@ -422,7 +422,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     {
         var pose = main.PoseAt(at);
         return [.. exits
-            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .SelectMany(e => e.EndProfileFrom(Lookup) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
             .Select(t => (t.Position - pose.Position).Dot(pose.Left))
             .Order()];
     }
@@ -489,7 +489,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     {
         var length = ModuleAutoDraw.EndTrackLength(_p);
         return [.. exits
-            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .SelectMany(e => e.EndProfileFrom(Lookup) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
             .Select(position => Generated(new PathBuilder(position.Reversed()).Straight(length).Build()))];
     }
 

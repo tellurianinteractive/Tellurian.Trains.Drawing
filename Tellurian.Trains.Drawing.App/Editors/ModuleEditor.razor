@@ -213,24 +213,24 @@
                         IReadOnlyList<ModuleExit?> onPlate = plate.Exits.Count > 0 ? [.. plate.Exits] : [null];
                         @foreach (var exit in onPlate)
                         {
-                            var profile = exit is null ? null : FindEndProfile(exit.EndProfile.Id);
+                            var profile = exit is null ? null : exit.EndProfileFrom(FindEndProfile);
                             var key = exit?.Label ?? $"plate-{plate.Id}";
                             <label class="@(isSelected ? "property-label selected" : "property-label")" for="@($"end-profile-{key}")">@(exit is null ? PlateText(plate) : T.Format("ExitEnd", exit.Label))</label>
                             <div class="@(isSelected ? "end-choice selected" : "end-choice")">
-                                <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile.Id.ToString() ?? string.Empty)" disabled="@(Catalogue is null)" @onchange="e => ChangeEndProfileAsync(plate, exit, e)">
-                                    @if (exit is null)
+                                <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile?.Id.ToString() ?? string.Empty)" disabled="@(Catalogue is null)" @onchange="e => ChangeEndProfileAsync(plate, exit, e)">
+                                    @if (exit?.EndProfile is not { } reference)
                                     {
-                                        <option value="">@T["NoEndProfileYet"]</option>
+                                        <option value="">@(IsInternal(plate) ? T["InternalEndPlate"] : T["NoEndProfileYet"])</option>
                                     }
-                                    else if (!EndProfileChoices.Any(p => p.Id == exit.EndProfile.Id))
+                                    else if (!EndProfileChoices.Any(p => p.Id == reference.Id))
                                     {
-                                        <option value="@exit.EndProfile.Id">@exit.EndProfile.Name</option>
+                                        <option value="@reference.Id">@reference.Name</option>
                                     }
                                     @foreach (var choice in EndProfileChoices)
                                     {
                                         <option value="@choice.Id">@ProfileText(choice)</option>
                                     }
-                                    @if (exit is not null && plate.IsDrawn)
+                                    @if (exit?.EndProfile is not null && plate.IsDrawn)
                                     {
                                         <option value="">@T["RemoveEndProfile"]</option>
                                     }
@@ -267,6 +267,11 @@
                                 }
                             }
                         }
+                        @if (plateId is { } internalId && Catalogue is not null)
+                        {
+                            <label class="inline grid-row"><input type="checkbox" id="@($"internal-plate-{internalId}")" checked="@IsInternal(plate)"
+                                   @onchange="e => SetInternalPlate(internalId, e.Value is true)" /> @T["InternalEndPlate"]<FieldHelp Text="@T.Help("InternalEndPlate")" /></label>
+                        }
                         @if (plateId is { } drawnId && plate.Exits.Count > 0 && Catalogue is not null)
                         {
                             <div class="grid-row">
@@ -278,7 +283,7 @@
                 @if (exits is [_, var second])
                 {
                     <label class="inline"><input type="checkbox" id="endewender" checked="@current.Module.IsEndProfileSwitcher"
-                           disabled="@(!exits.All(e => ModuleRedraw.CanFlip(FindEndProfile(e.EndProfile.Id))))" @onchange="() => FlipEnd(second.Label)" /> @T["IsEndewender"]</label>
+                           disabled="@(!exits.All(e => ModuleRedraw.CanFlip(e.EndProfileFrom(FindEndProfile))))" @onchange="() => FlipEnd(second.Label)" /> @T["IsEndewender"]</label>
                 }
                 @if (!canRedraw)
                 {
@@ -445,6 +450,23 @@
                 var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
                 <EditorPane Class="track-pane" Title="@T["TrackPane"]" Help="ModuleTrack">
                     <p class="detail" id="track-length">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
+                    @if (TrackGauges.Of(_document.Current.Module.Standard?.Scale) is { Count: > 0 } scaleGauges)
+                    {
+                        var hasGauges = TrackGauges.EffectiveGauges(track, _document.Current.Module.Standard?.Scale) is { Count: > 0 } stated ? stated : [scaleGauges[0].Millimetres];
+                        <span class="property-label">@T["TrackGauges"]<FieldHelp Text="@T.Help("TrackGauges")" /></span>
+                        <div class="track-gauges">
+                            @foreach (var gauge in scaleGauges)
+                            {
+                                var mm = gauge.Millimetres;
+                                var has = hasGauges.Any(g => Math.Abs(g - mm) <= Tolerance.Length);
+                                <label class="inline"><input type="checkbox" id="@($"track-gauge-{gauge.Name}")" checked="@has" disabled="@(has && hasGauges.Count == 1)"
+                                       @onchange="e => Apply(ModuleTrackPlan.SetGauge(trackId, mm, e.Value is true))" /> @gauge.Name (@mm.ToString("0.##", CultureInfo.CurrentCulture) mm)</label>
+                            }
+                        </div>
+                    }
+                    <label class="inline"><input type="checkbox" id="future-extension" checked="@track.IsFutureExtension"
+                           @onchange="e => Apply(ModuleTrackPlan.SetFutureExtension(trackId, e.Value is true))" /> @T["FutureExtension"]</label>
+                    <p class="pane-help">@T["FutureExtensionHelp"]</p>
                     @if (shownPoints.Count > 0)
                     {
                         <table class="plate-points track-points">
@@ -591,7 +613,7 @@ else
 
     /// <summary>The end plates without an end profile and the end profiles with tracks beyond their end plate, fixed in the Ends pane.</summary>
     private int EndsProblems => _document!.Current.Module.Drawing.PlatesWithoutEndProfile().Count + _document.Current.Module.Drawing.Exits.Count(e =>
-        FindEndProfile(e.EndProfile.Id) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0);
+        e.EndProfileFrom(FindEndProfile) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0);
 
     /// <summary>
     /// A problem of the track plan for the problems indicator: an end profile track named by its end, others with where they
@@ -978,6 +1000,18 @@ else
     private string ProfileText(EndProfile profile) =>
         $"{profile.Designation} ({(profile.Tracks.Count == 1 ? T["OneTrack"] : T.Format("TrackCount", profile.Tracks.Count))})";
 
+    /// <summary>Whether <paramref name="plate"/> is a drawn end plate marked internal (<see cref="ModuleEndPlate.IsInternal"/>).</summary>
+    private bool IsInternal(EndPlate plate) => plate.Id is { } id && _document!.Current.Module.Drawing.EndPlate(id) is { IsInternal: true };
+
+    /// <summary>Marks the end plate as internal, joining a particular other module without an end profile, or not.</summary>
+    private void SetInternalPlate(int plateId, bool isInternal)
+    {
+        if (Catalogue is null) return;
+        _selection.Clear();
+        Apply(WithTracksMeasured(ModuleEnds.SetInternalPlate(plateId, isInternal, Catalogue)));
+        _selection.Select(ModuleItem.OfPlate(plateId));
+    }
+
     /// <summary>The end plate as named in the Ends pane: by its exit's label, or by its number before it has an end profile.</summary>
     private string PlateText(EndPlate plate) =>
         plate.Exit is { } exit ? T.Format("ExitEnd", exit.Label) : T.Format("EndPlateNumber", plate.Id ?? 0);
@@ -992,7 +1026,7 @@ else
         if (Catalogue is null) return;
         var profile = Guid.TryParse(e.Value as string, out var id) ? Catalogue.FindEndProfile(id) : null;
         if (profile is null && (exit is null || !plate.IsDrawn)) return;
-        if (exit?.EndProfile.Id == profile?.Id) return;
+        if (exit?.EndProfile?.Id == profile?.Id) return;
         if (ModuleRedraw.BendsWillChange(_document!.Current, profile) && !await Dialogs.ConfirmAsync(T["BendsWillChange"]))
         {
             StateHasChanged();
@@ -1037,7 +1071,7 @@ else
     private void AddEndProfile(EndPlate plate)
     {
         if (Catalogue is null || plate.Id is not { } plateId || plate.Exits.Count == 0) return;
-        if (FindEndProfile(plate.Exits[^1].EndProfile.Id) is not { } profile) return;
+        if (plate.Exits[^1].EndProfileFrom(FindEndProfile) is not { } profile) return;
         Apply(WithTracksMeasured(ModuleEnds.AddEndProfile(plateId, profile, Catalogue)));
         _selection.Select(ModuleItem.OfPlate(plateId));
     }
@@ -1103,6 +1137,9 @@ else
         _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
         DrawingProblems.Set([
             .. _document.Current.Module.Drawing.PlatesWithoutEndProfile().Select(p => T.Format("PlateWithoutEndProfile", p.Id)),
+            .. _document.Current.Module.Drawing.Exits
+                .Where(e => e.EndProfileFrom(FindEndProfile) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0)
+                .Select(e => T.Format("ExitTrackBeyondPlate", e.Label, e.PlateId)),
             .. _trackProblems.Select(TrackPlanText),
             .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;

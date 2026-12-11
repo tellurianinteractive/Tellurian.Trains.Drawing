@@ -123,7 +123,7 @@ public sealed class ModuleRedrawTests
         var changed = ModuleRedraw.WithEndProfile(content, "A", HandMadeCatalogue.Mmm480, Catalogue)!;
 
         var drawing = changed.Module.Drawing;
-        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.Exit("A")!.EndProfile.Id);
+        Assert.AreEqual(HandMadeCatalogue.Mmm480.Id, drawing.Exit("A")!.EndProfile!.Id);
         Assert.AreEqual(content.Module.Drawing.Exit("B")!.Orientation, drawing.Exit("B")!.Orientation, "The other end keeps its orientation.");
         Assert.AreEqual(("Ny kurva", 12), (changed.Module.Name, changed.Module.Number));
         Assert.HasCount(1, drawing.InternalJoints);
