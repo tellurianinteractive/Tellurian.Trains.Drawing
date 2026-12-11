@@ -1,5 +1,16 @@
 # Release Notes
 
+## Release 0.17.0
+Released 2026-12-11
+- A module whose end profile only touches its end plate, such as two end profiles that don't both fit on one plate, opens again instead of stopping the app. The problems list tells which end has a track outside its end plate.
+- On a module with drawn tracks, such as one imported from a DXF or SketchUp file, an end profile you choose, add or change for an end plate is placed where its tracks meet the tracks drawn to the plate, also turned round when that is how it fits. A 46 mm and a 57 mm double track on the same plate each get their own end profile.
+- *Internal end plate* in the *Ends* pane: for a plate that joins a particular other module, such as the next part of a station built as several modules, without a standard end profile. It needs no end profile, and in a layout drawing its joint will be checked by how the tracks line up.
+- *Gauge* in the *Track* pane: the gauges of a track, e.g. H0, H0m or H0e, and two for mixed-gauge track on three rails. Narrow gauge is drawn in a lighter tint.
+- *Future extension* in the *Track* pane: a track to be continued on a module not yet built needs no end profile where it ends at an end plate. It is drawn dashed.
+- Saving a drawing whose file was changed on disk, e.g. by OneDrive, first tries again to save it in place, and asks where to save it only if that fails.
+- SketchUp users can download the *skp2module* tool from the *Import module from DXF* page and drop their SketchUp files on it to get module drawings.
+- The page title is in the language you have chosen, also on pages that had none, and the page for an unknown address is translated.
+
 ## Release 0.16.3
 Released 2026-12-11
 - Saving a drawing whose file was changed on disk since it was opened no longer fails: the app asks where to save it instead. File error messages no longer end with "undefined".
