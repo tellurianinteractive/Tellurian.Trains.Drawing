@@ -1,7 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Module Draw's own model: auto-drawing of modules and the app version written in files. The shared model, file
-       format and view components are in Tellurian.Trains.Models.Drawings. -->
+       format and view components are in Tellurian.Trains.Models.Drawings. Published as a package, so the Module Registry
+       auto-draws modules on its server with the same code (decided 2026-12-11). -->
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>Tellurian.Trains.Drawing.Model</PackageId>
+    <Description>Module Draw's auto-draw: draws a model railway module from the data the Module Registry has.</Description>
+    <Authors>Stefan Fjällemark</Authors>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://github.com/tellurianinteractive/Tellurian.Trains.Drawing</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tellurianinteractive/Tellurian.Trains.Drawing</RepositoryUrl>
+    <PackageTags>Model railway;Module;FREMO;Drawing</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="1.3.0" />

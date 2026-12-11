@@ -1,5 +1,13 @@
 # Versionshinweise
 
+## Version 0.16.3
+Veröffentlicht am 2026-12-11
+- Das Speichern einer Zeichnung, deren Datei seit dem Öffnen auf der Festplatte geändert wurde, schlägt nicht mehr fehl: Die App fragt dich stattdessen, wo sie gespeichert werden soll. Fehlermeldungen zu Dateien enden nicht mehr mit „undefined“.
+
+## Version 0.16.2
+Veröffentlicht am 2026-12-11
+- Wartungsupdate.
+
 ## Version 0.16.1
 Veröffentlicht am 2026-12-08
 - Radius und Winkel eines Bogenmoduls werden unter das Gleis geschrieben, gedreht wie der Name des Moduls, sodass sie Name und Besitzer nicht mehr verdecken.

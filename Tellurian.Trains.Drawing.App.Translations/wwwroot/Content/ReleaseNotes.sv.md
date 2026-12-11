@@ -1,5 +1,13 @@
 # Versionsinformation
 
+## Version 0.16.3
+Utgiven 2026-12-11
+- Att spara en ritning vars fil har ändrats på disken sedan den öppnades misslyckas inte längre: appen frågar i stället var den ska sparas. Felmeddelanden för filer slutar inte längre med "undefined".
+
+## Version 0.16.2
+Utgiven 2026-12-11
+- Underhållsuppdatering.
+
 ## Version 0.16.1
 Utgiven 2026-12-08
 - Radie och vinkel för en kurvmodul skrivs under spåret, vridna som modulens namn, så att de inte längre täcker namn och ägare.

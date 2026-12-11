@@ -1,5 +1,13 @@
 # Versjonsmerknader
 
+## Versjon 0.16.3
+Utgitt 2026-12-11
+- Å lagre en tegning der filen er endret på disken siden den ble åpnet, mislykkes ikke lenger: appen spør i stedet hvor den skal lagres. Feilmeldinger for filer slutter ikke lenger med "undefined".
+
+## Versjon 0.16.2
+Utgitt 2026-12-11
+- Vedlikeholdsoppdatering.
+
 ## Versjon 0.16.1
 Utgitt 2026-12-08
 - Radius og vinkel for en kurvemodul skrives under sporet, dreid som modulens navn, slik at de ikke lenger dekker navn og eier.

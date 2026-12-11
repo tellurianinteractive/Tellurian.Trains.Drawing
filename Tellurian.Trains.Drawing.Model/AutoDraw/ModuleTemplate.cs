@@ -18,7 +18,7 @@ public sealed record ModuleTemplate
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required ModuleTemplateKind Kind { get; init; }
 
-    /// <summary>The module's name; may be empty when it has a FREMO number (<see cref="Modules.ModuleValidation"/>).</summary>
+    /// <summary>The module's name; may be empty when it has a FREMO number (<see cref="Tellurian.Trains.Models.Drawings.ModuleValidation"/>).</summary>
     public string Name { get; init; } = string.Empty;
 
     /// <summary>The owner's number of the module, 1–9999.</summary>

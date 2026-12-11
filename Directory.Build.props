@@ -1,14 +1,14 @@
 <Project>
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Version>0.16.1</Version>
+    <Version>0.16.3</Version>
     <NeutralLanguage>en</NeutralLanguage>
     <Company>Stefan Fjällemark</Company>
     <Copyright>© Stefan Fjällemark 2026</Copyright>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
-  <!-- Nothing here is packed: the shared model, file format and view components are the Tellurian.Trains.Models
-       packages (repository Tellurian.Trains.Models). -->
+  <!-- Only Tellurian.Trains.Drawing.Model is packed (auto-draw, for the Module Registry, published by publish.yml); the shared
+       model, file format and view components are the Tellurian.Trains.Models packages (repository Tellurian.Trains.Models). -->
   <PropertyGroup>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>

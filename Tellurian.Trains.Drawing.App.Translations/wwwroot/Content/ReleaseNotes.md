@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release 0.16.3
+Released 2026-12-11
+- Saving a drawing whose file was changed on disk since it was opened no longer fails: the app asks where to save it instead. File error messages no longer end with "undefined".
+
+## Release 0.16.2
+Released 2026-12-11
+- Maintenance update.
+
 ## Release 0.16.1
 Released 2026-12-08
 - The radius and angle of a curved module are written under the track, turned like the module's name, so they no longer cover the name and owner.
