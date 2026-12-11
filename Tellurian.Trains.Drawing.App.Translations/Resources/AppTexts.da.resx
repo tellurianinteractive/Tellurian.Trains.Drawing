@@ -635,6 +635,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Importér modul fra DXF</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Lav en modultegning af et modul, der er tegnet i et CAD-program, fx SketchUp, og gemt som en DXF-fil. Hjælpen (?) fortæller, hvordan du forbereder tegningen for det bedste resultat.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Standarden afgør, hvilke endeprofiler endepladerne kan få.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>Tegnet i SketchUp? skp2module laver modultegninger af SketchUp-filer på din Windows-pc, en hel mappe ad gangen og uden at eksportere til DXF. Den kræver, at SketchUp er installeret. Åbn derefter tegningerne her for at kontrollere dem.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>Hent skp2module</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>Vælg DXF-fil…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Vælg en anden DXF-fil…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>Importerer {0}…</value></data>

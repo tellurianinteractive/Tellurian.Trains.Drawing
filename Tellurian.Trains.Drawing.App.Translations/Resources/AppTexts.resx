@@ -635,6 +635,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Import module from DXF</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Make a module drawing from a module drawn in a CAD program, such as SketchUp, and saved as a DXF file. The help (?) tells how to prepare the drawing for the best result.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>The standard decides which end profiles the end plates can get.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>Drawn in SketchUp? skp2module converts SketchUp files to module drawings on your Windows PC, a whole folder at a time and without exporting to DXF. It needs SketchUp installed. Then open the drawings here to check them.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>Download skp2module</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>Choose DXF file…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Choose another DXF file…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>Importing {0}…</value></data>

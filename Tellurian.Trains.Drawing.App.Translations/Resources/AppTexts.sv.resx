@@ -635,6 +635,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Importera modul från DXF</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Gör en modulritning av en modul som är ritad i ett CAD-program, t.ex. SketchUp, och sparad som en DXF-fil. Hjälpen (?) berättar hur du förbereder ritningen för bästa resultat.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Standarden avgör vilka ändprofiler ändplattorna kan få.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>Ritat i SketchUp? skp2module gör modulritningar av SketchUp-filer på din Windows-dator, en hel mapp åt gången och utan att exportera till DXF. Den behöver SketchUp installerat. Öppna sedan ritningarna här för att kontrollera dem.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>Ladda ner skp2module</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>Välj DXF-fil…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Välj en annan DXF-fil…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>Importerar {0}…</value></data>

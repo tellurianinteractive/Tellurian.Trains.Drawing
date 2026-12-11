@@ -2,6 +2,16 @@
 
 Et modul, der er tegnet i et CAD-program, kan gøres til en modultegning: vælg modulets **standard** og derefter **Vælg DXF-fil**. Tegningen læses kun ud fra sine linjer, så det betyder noget, hvordan den er tegnet. Gennemgå resultatet, giv endepladerne deres endeprofiler, og tryk på **Opret**; modulet åbnes så i editoren som ethvert andet.
 
+## SketchUp-filer uden eksport: skp2module
+
+På en Windows-pc med SketchUp installeret laver **skp2module** modultegninger direkte af SketchUp-filer, en hel mappe ad gangen, uden eksport til DXF. Hent det med linket på denne side; intet andet skal installeres.
+
+1. Pak `skp2module.exe` ud af den hentede fil.
+2. Slip en SketchUp-fil, eller en mappe med sådanne, på `skp2module.exe`, eller kør `skp2module "C:\Mine moduler"` i et kommandovindue. Hver SketchUp-fil i mappen og dens undermapper bliver til en modultegning (`.module.json`) ved siden af den, og `skp2module-report.txt` fortæller, hvad der blev fundet i hver. I et kommandovindue kan du tilføje `--catalogue` og en katalogfil, gemt med *Eksportér dit katalog…* under *Katalog*, så får endepladerne også deres endeprofiler. `skp2module --help` viser de andre valg.
+3. Åbn tegningerne her med *Åbn…*, kontrollér dem, og giv de endeprofiler, der mangler.
+
+Filerne læses som beskrevet nedenfor. Kun synlige linjer læses, så skjul det, der ikke er modulet, som i trin 4 nedenfor; kamera, fladestil og eksportindstillinger betyder ikke noget.
+
 ## Før du eksporterer fra SketchUp
 
 Disse trin giver det bedste resultat:

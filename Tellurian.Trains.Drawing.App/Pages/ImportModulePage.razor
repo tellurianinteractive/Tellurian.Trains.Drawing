@@ -12,6 +12,7 @@
 
 <h1>@T["ImportModuleTitle"] <HelpButton For="ModuleImport" Title="@T["ImportModuleTitle"]" /></h1>
 <p>@T["ImportModuleIntro"]</p>
+<p class="note" id="skp2module">@T["ImportModuleSkp"] <a href="@Skp2ModuleDownload" download>@T["DownloadSkp2Module"]</a></p>
 
 @if (catalogue is null)
 {
@@ -172,6 +173,12 @@ else
 @code {
     /// <summary>The URL of the page.</summary>
     public const string Url = "new/module/import";
+
+    /// <summary>
+    /// The download of skp2module, the SketchUp converter for Windows, on the app's own site; CI puts it there
+    /// (build-and-deploy.yml).
+    /// </summary>
+    public const string Skp2ModuleDownload = "downloads/skp2module-win-x64.zip";
 
     /// <summary>The DXF file's extension, for the open picker.</summary>
     private static readonly IReadOnlyList<string> DxfExtensions = [".dxf"];

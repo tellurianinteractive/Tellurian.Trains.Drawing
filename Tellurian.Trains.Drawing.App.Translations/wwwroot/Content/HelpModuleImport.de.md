@@ -2,6 +2,16 @@
 
 Ein in einem CAD-Programm gezeichnetes Modul kann zu einer Modulzeichnung gemacht werden: Wähle die **Norm** des Moduls und dann **DXF-Datei wählen**. Die Zeichnung wird nur aus ihren Linien gelesen, daher kommt es darauf an, wie sie gezeichnet ist. Prüfe das Ergebnis, gib den Kopfstücken ihre Endprofile und drücke **Erstellen**; das Modul öffnet sich dann im Editor wie jedes andere.
 
+## SketchUp-Dateien ohne Export: skp2module
+
+Auf einem Windows-PC mit installiertem SketchUp macht **skp2module** Modulzeichnungen direkt aus SketchUp-Dateien, einen ganzen Ordner auf einmal, ohne Export nach DXF. Lade es mit dem Link auf dieser Seite herunter; sonst muss nichts installiert werden.
+
+1. Entpacke `skp2module.exe` aus der heruntergeladenen Datei.
+2. Ziehe eine SketchUp-Datei oder einen Ordner mit solchen auf `skp2module.exe`, oder führe in einem Eingabeaufforderungsfenster `skp2module "C:\Meine Module"` aus. Jede SketchUp-Datei im Ordner und seinen Unterordnern wird zu einer Modulzeichnung (`.module.json`) daneben, und `skp2module-report.txt` sagt, was in jeder gefunden wurde. In einem Eingabeaufforderungsfenster kannst du `--catalogue` und eine Katalogdatei angeben, gespeichert mit *Deinen Katalog exportieren…* unter *Katalog*, damit die Kopfstücke auch ihre Endprofile bekommen. `skp2module --help` zeigt die anderen Optionen.
+3. Öffne die Zeichnungen hier mit *Öffnen…*, prüfe sie und gib die fehlenden Endprofile an.
+
+Die Dateien werden wie unten beschrieben gelesen. Nur sichtbare Linien werden gelesen, also blende aus, was nicht zum Modul gehört, wie in Schritt 4 unten; Kamera, Flächenstil und Exporteinstellungen spielen keine Rolle.
+
 ## Bevor du aus SketchUp exportierst
 
 Diese Schritte geben das beste Ergebnis:

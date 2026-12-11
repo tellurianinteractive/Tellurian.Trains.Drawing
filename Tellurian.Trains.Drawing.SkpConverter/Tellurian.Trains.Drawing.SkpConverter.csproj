@@ -11,16 +11,21 @@
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
-    <!-- A tool for the few who convert the Registry's and their own SketchUp files: its texts are in English only. -->
+    <!-- A tool for SketchUp users, downloaded from Module Draw's site: its texts are in English only. -->
     <NoWarn>$(NoWarn);CA1303</NoWarn>
+    <!-- The source-generated P/Invoke of OwnConsole. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
-  <!-- Published as one skp2module.exe for the user's own PC, which has the .NET runtime: dotnet publish -c Release.
-       SketchUpAPI.dll stays outside it and is found as when run from source (SketchUpLibrary.Find). -->
+  <!-- Published as one self-contained skp2module.exe that runs on any Windows x64 PC without .NET installed, trimmed and
+       compressed (about 13 MB): dotnet publish -c Release. CI publishes it into the app's downloads (build-and-deploy.yml).
+       SketchUpAPI.dll stays outside it and is found as when run from source (SketchUpLibrary.Find): a SketchUp installation has it. -->
   <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SelfContained>false</SelfContained>
+    <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>embedded</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- Only the exe: no symbol files of the referenced projects beside it. -->

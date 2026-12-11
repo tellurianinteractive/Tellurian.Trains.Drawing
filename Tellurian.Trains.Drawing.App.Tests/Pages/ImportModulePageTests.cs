@@ -42,6 +42,26 @@ public sealed class ImportModulePageTests
     }
 
     [TestMethod]
+    public void SketchUpUsersAreOfferedSkp2ModuleFromTheAppsOwnSite()
+    {
+        using var context = new AppTestContext();
+        var page = context.Render<ImportModulePage>();
+
+        var link = page.Find("#skp2module a");
+
+        Assert.AreEqual(ImportModulePage.Skp2ModuleDownload, link.GetAttribute("href"));
+        Assert.IsTrue(link.HasAttribute("download"), "A download, not a page of the app.");
+    }
+
+    [TestMethod]
+    public void TheDeployPutsSkp2ModuleWhereThePageLinks()
+    {
+        var workflow = File.ReadAllText(Path.Combine(RepositoryPaths.Root, ".github", "workflows", "build-and-deploy.yml"));
+
+        Assert.Contains($"publish/wwwroot/{ImportModulePage.Skp2ModuleDownload}", workflow, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
     public void AFileThatIsntAModuleIsReported()
     {
         using var context = new AppTestContext();

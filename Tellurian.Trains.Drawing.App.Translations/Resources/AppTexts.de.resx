@@ -635,6 +635,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Modul aus DXF importieren</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Erstelle eine Modulzeichnung aus einem Modul, das in einem CAD-Programm wie SketchUp gezeichnet und als DXF-Datei gespeichert wurde. Die Hilfe (?) erklärt, wie du die Zeichnung für das beste Ergebnis vorbereitest.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Die Norm bestimmt, welche Endprofile die Kopfstücke bekommen können.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>In SketchUp gezeichnet? skp2module macht auf deinem Windows-PC aus SketchUp-Dateien Modulzeichnungen, einen ganzen Ordner auf einmal und ohne Export nach DXF. Es braucht ein installiertes SketchUp. Öffne die Zeichnungen danach hier, um sie zu prüfen.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>skp2module herunterladen</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>DXF-Datei wählen…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Andere DXF-Datei wählen…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>{0} wird importiert…</value></data>

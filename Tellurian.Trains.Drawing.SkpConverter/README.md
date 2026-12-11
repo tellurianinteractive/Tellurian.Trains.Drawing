@@ -5,24 +5,33 @@ recognition as the DXF import in Module Draw: outline, end plates, section divid
 catalogue it also gives the end plates their end profiles where it can. Afterwards, open the drawings in Module Draw to
 check them and give the end profiles that are missing.
 
-SketchUp files can't be read in the browser, so this is a separate Windows x64 program. It needs the SketchUp C API,
-`SketchUpAPI.dll`, which isn't in the repository:
+SketchUp files can't be read in the browser, so this is a separate program for Windows x64 PCs. It reads the files with
+the SketchUp C API, `SketchUpAPI.dll`, which every **SketchUp installation** has
+(`C:\Program Files\SketchUp\SketchUp <year>\SketchUpAPI.dll` is found by itself); it isn't in the repository. Without
+SketchUp, the **SketchUp C SDK** for Windows (developer.sketchup.com, download with a Trimble ID) has it too. An API reads
+files of its own SketchUp version and earlier; from SDK 2021, later ones too.
 
-- the **SketchUp C SDK** for Windows (developer.sketchup.com, download with a Trimble ID), or
-- a **SketchUp installation**: `C:\Program Files\SketchUp\SketchUp <year>\SketchUpAPI.dll` is found by itself.
+## Download and use
 
-An API reads files of its own SketchUp version and earlier; from SDK 2021, later ones too. Use the latest SDK for files
-from recent SketchUp versions.
+Module Draw links to the download on its *Import module* page: `downloads/skp2module-win-x64.zip` on the app's own site,
+put there by CI (`.github/workflows/build-and-deploy.yml`) on every deploy, preview environments included. The zip holds
+one self-contained `skp2module.exe` (about 13 MB, trimmed) that needs no .NET installed. The import page's help
+(`HelpModuleImport.md` in the Translations project) is the users' guide.
 
-## Use
+- **Drop** a SketchUp file, or a folder of them, on `skp2module.exe`. It converts them, beside each file, and its window
+  stays open until a key is pressed. Started with nothing, as by a double-click, it tells how to use it.
+- Or run it in a command window, with the options below: `skp2module <file.skp | root folder> [options]`.
+
+## Build from source
 
 ```
 dotnet run --project Tellurian.Trains.Drawing.SkpConverter -- <file.skp | root folder> [options]
 dotnet publish Tellurian.Trains.Drawing.SkpConverter -c Release
 ```
 
-The publish gives one `skp2module.exe` (about 4 MB) in `bin/Release/net11.0/win-x64/publish/`. It needs the .NET 11
-runtime, as on the PC where the conversion is done; copy it anywhere and run `skp2module <file.skp | root folder>`.
+The publish gives the self-contained `skp2module.exe` in `bin/Release/net11.0/win-x64/publish/`, as CI does.
+
+## Options
 
 | Option | |
 |---|---|
