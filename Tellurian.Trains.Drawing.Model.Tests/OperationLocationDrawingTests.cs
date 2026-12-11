@@ -30,7 +30,7 @@ public sealed class OperationLocationDrawingTests
     /// </summary>
     private static void AssertOnlyStraightTracksFromTheEnds(ModuleDrawing drawing)
     {
-        var positions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, Catalogue.FindEndProfile(e.EndProfile.Id)!)).ToList();
+        var positions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, Catalogue.FindEndProfile(e.EndProfile!.Id)!)).ToList();
         Assert.HasCount(positions.Count, drawing.TrackElements);
         Assert.IsTrue(drawing.TrackElements.All(t => Math.Abs(t.TrackLength - ModuleAutoDraw.DefaultEndTrackLength) < Precision));
         Assert.IsTrue(positions.All(p => drawing.TrackElements.Any(t => t.Routes()[0].Start.IsCloseTo(p.Position))));

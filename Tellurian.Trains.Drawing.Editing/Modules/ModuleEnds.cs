@@ -13,37 +13,58 @@ public static class ModuleEnds
 {
     /// <summary>
     /// Gives exit <paramref name="exitLabel"/> the end profile <paramref name="profile"/>, redrawing the module. On a drawn
-    /// plate the new end profile keeps the old one's distance from the module's upper edge (<see cref="FromUpperEdge"/>).
+    /// plate the new end profile is placed where its tracks meet tracks drawn to the plate (<see cref="Fitted"/>), or else
+    /// keeps the old one's distance from the module's upper edge (<see cref="FromUpperEdge"/>).
     /// </summary>
     public static IEditCommand<ModuleFileContent> SetEndProfile(string exitLabel, EndProfile profile, Catalogue catalogue) =>
         new EditCommand<ModuleFileContent>("Change end profile", content =>
         {
-            var before = content.Module.Drawing.Exit(exitLabel) is { } exit ? FromUpperEdge(content.Module.Drawing, exit, Profile(content, catalogue, exit.EndProfile.Id)) : null;
+            var before = content.Module.Drawing.Exit(exitLabel) is { } exit ? FromUpperEdge(content.Module.Drawing, exit, Profile(content, catalogue, exit)) : null;
             var changed = ModuleRedraw.CanRedraw(content)
                 ? ModuleRedraw.WithEndProfile(content, exitLabel, profile, catalogue)
                 : Direct(content, catalogue, drawing => WithExit(drawing, exitLabel, e => e.EndProfile = new(profile.Id, profile.Designation)));
             if (changed is null) return content;
-            return before is { } distance ? MovedTo(changed, exitLabel, distance, catalogue) ?? changed : changed;
+            return Fitted(changed, exitLabel, catalogue)
+                ?? (before is { } distance ? MovedTo(changed, exitLabel, distance, catalogue) ?? changed : changed);
         });
 
     /// <summary>
     /// Gives the end plate with <paramref name="plateId"/> the end profile <paramref name="profile"/>, or takes its end profile
-    /// away when it is null, redrawing the module. The plate keeps its width. A plate's first end profile is placed at the
-    /// module's upper edge; another end profile in its place keeps its distance from the upper edge.
+    /// away when it is null, redrawing the module. The plate keeps its width. The end profile is placed where its tracks meet
+    /// tracks drawn to the plate (<see cref="Fitted"/>); else a plate's first end profile is placed at the module's upper
+    /// edge, and another end profile in its place keeps its distance from the upper edge.
     /// </summary>
     public static IEditCommand<ModuleFileContent> SetPlateEndProfile(int plateId, EndProfile? profile, Catalogue catalogue) =>
         new EditCommand<ModuleFileContent>(profile is null ? "Remove end profile" : "Change end profile", content =>
         {
             var drawing = content.Module.Drawing;
             var first = drawing.ExitsOn(plateId).FirstOrDefault();
-            var before = first is null ? 0 : FromUpperEdge(drawing, first, Profile(content, catalogue, first.EndProfile.Id)) ?? 0;
+            var before = first is null ? 0 : FromUpperEdge(drawing, first, Profile(content, catalogue, first)) ?? 0;
             var changed = ModuleRedraw.CanRedraw(content) ? ModuleRedraw.WithPlateEndProfile(content, plateId, profile, catalogue)
                 : profile is null ? (first is null ? null : Direct(content, catalogue, d => d.With(edited => edited.Exits = [.. d.Exits.Where(e => e.Label != first.Label)])))
                 : first is not null ? Direct(content, catalogue, d => WithExit(d, first.Label, e => e.EndProfile = new(profile.Id, profile.Designation)))
                 : Direct(content, catalogue, d => WithNewExit(d, plateId, profile, FreeLabel(d)));
             if (changed is null) return content;
             if (profile is null || changed.Module.Drawing.ExitsOn(plateId).FirstOrDefault() is not { } placed) return changed;
-            return MovedTo(changed, placed.Label, before, catalogue) ?? changed;
+            return Fitted(changed, placed.Label, catalogue) ?? MovedTo(changed, placed.Label, before, catalogue) ?? changed;
+        });
+
+    /// <summary>
+    /// Marks the end plate with <paramref name="plateId"/> as internal, joining a particular other module without a standard
+    /// end profile (<see cref="ModuleEndPlate.IsInternal"/>), or not. A plate marked internal without an exit gets one
+    /// without an end profile, centred on it, so it can be joined in a layout drawing; unmarked, the exits without an end
+    /// profile on it are taken away. The tracks stay as drawn.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetInternalPlate(int plateId, bool isInternal, Catalogue catalogue) =>
+        new EditCommand<ModuleFileContent>(isInternal ? "Mark internal end plate" : "Unmark internal end plate", content =>
+        {
+            if (content.Module.Drawing.EndPlate(plateId) is not { } plate || plate.IsInternal == isInternal) return content;
+            return Direct(content, catalogue, d =>
+            {
+                var marked = d.With(edited => edited.EndPlates = [.. edited.EndPlates.Select(p => p.Id == plateId ? p.With(changed => changed.IsInternal = isInternal) : p)]);
+                if (!isInternal) return marked.With(edited => edited.Exits = [.. edited.Exits.Where(e => e.PlateId != plateId || e.EndProfile is not null)]);
+                return marked.ExitsOn(plateId).Count == 0 ? WithNewExit(marked, plateId, null, FreeLabel(marked)) : marked;
+            }) ?? content;
         });
 
     /// <summary>
@@ -55,8 +76,9 @@ public static class ModuleEnds
 
     /// <summary>
     /// Adds <paramref name="profile"/> to the end plate with <paramref name="plateId"/>, beside the end profiles it has: as a
-    /// new exit, with the first label no exit has, and with its upper edge where the lowest of them ends, redrawing the
-    /// module. Nothing changes when the plate has no end profile yet.
+    /// new exit, with the first label no exit has, where its tracks meet tracks drawn to the plate that the others don't
+    /// (<see cref="Fitted"/>), or else with its upper edge where the lowest of them ends, redrawing the module. Nothing
+    /// changes when the plate has no end profile yet.
     /// </summary>
     public static IEditCommand<ModuleFileContent> AddEndProfile(int plateId, EndProfile profile, Catalogue catalogue) =>
         new EditCommand<ModuleFileContent>("Add end profile", content =>
@@ -65,7 +87,7 @@ public static class ModuleEnds
             if (drawing.EndPlate(plateId) is null) return content;
             var onPlate = drawing.ExitsOn(plateId);
             var below = onPlate
-                .Select(e => FromUpperEdge(drawing, e, Profile(content, catalogue, e.EndProfile.Id)) + Width(Profile(content, catalogue, e.EndProfile.Id)))
+                .Select(e => FromUpperEdge(drawing, e, Profile(content, catalogue, e)) + Width(Profile(content, catalogue, e)))
                 .OfType<double>()
                 .DefaultIfEmpty()
                 .Max();
@@ -74,7 +96,7 @@ public static class ModuleEnds
             var added = ModuleRedraw.CanRedraw(content)
                 ? ModuleRedraw.WithAddedEndProfile(content, plateId, profile, 0, label, catalogue)
                 : onPlate.Count == 0 ? null : Direct(content, catalogue, d => WithNewExit(d, plateId, profile, label));
-            return added is null ? content : MovedTo(added, label, below, catalogue) ?? added;
+            return added is null ? content : Fitted(added, label, catalogue) ?? MovedTo(added, label, below, catalogue) ?? added;
         });
 
     /// <summary>
@@ -173,10 +195,32 @@ public static class ModuleEnds
         }
     }
 
+    /// <summary>
+    /// The content with exit <paramref name="exitLabel"/> placed, along its drawn end plate and which way round, where all
+    /// the tracks of its end profile meet tracks drawn to the plate that the plate's other end profiles don't meet
+    /// (<see cref="EndProfileFitting"/>), preferring a place within the plate; null when there is no such place, or for a
+    /// module drawn from a template, whose tracks follow its end profiles. The tracks stay as drawn.
+    /// </summary>
+    private static ModuleFileContent? Fitted(ModuleFileContent content, string exitLabel, Catalogue catalogue)
+    {
+        if (ModuleRedraw.CanRedraw(content)) return null;
+        var drawing = content.Module.Drawing;
+        if (drawing.Exit(exitLabel) is not { PlateId: { } plateId } exit || drawing.EndPlate(plateId) is not { } plate
+            || Profile(content, catalogue, exit) is not { } profile) return null;
+        var others = drawing.With(d => d.Exits = [.. d.Exits.Where(e => e.Label != exitLabel)]);
+        if (EndProfileFitting.Fits(others, plateId, [profile], id => Profile(content, catalogue, id)).FirstOrDefault() is not { } fit) return null;
+        return Direct(content, catalogue, d => WithExit(d, exitLabel, e =>
+        {
+            e.Orientation = fit.Orientation;
+            e.PlateOffset = fit.PlateOffset;
+            e.Pose = plate.ExitPose(fit.PlateOffset);
+        }));
+    }
+
     private static ModuleFileContent? MovedTo(ModuleFileContent content, string exitLabel, double fromUpperEdge, Catalogue catalogue)
     {
         var drawing = content.Module.Drawing;
-        if (drawing.Exit(exitLabel) is not { } exit || PlateOffset(drawing, exit, Profile(content, catalogue, exit.EndProfile.Id), fromUpperEdge) is not { } offset) return null;
+        if (drawing.Exit(exitLabel) is not { } exit || PlateOffset(drawing, exit, Profile(content, catalogue, exit), fromUpperEdge) is not { } offset) return null;
         if (ModuleRedraw.CanRedraw(content)) return ModuleRedraw.WithExitOffset(content, exitLabel, offset, catalogue);
         return Direct(content, catalogue, d => d.EndPlate(exit.PlateId!.Value) is { } plate
             ? WithExit(d, exitLabel, e => { e.PlateOffset = offset; e.Pose = plate.ExitPose(offset); })
@@ -210,10 +254,10 @@ public static class ModuleEnds
 
     /// <summary>
     /// <paramref name="drawing"/> with a new exit labelled <paramref name="label"/> on the end plate <paramref name="plateId"/>,
-    /// with <paramref name="profile"/> centred on the plate: on the side of the plate's other exits, or else the first side
+    /// with <paramref name="profile"/>, or none, centred on the plate: on the side of the plate's other exits, or else the first side
     /// no exit is on, left then right; it is placed where it should be afterwards.
     /// </summary>
-    private static ModuleDrawing? WithNewExit(ModuleDrawing drawing, int plateId, EndProfile profile, string label)
+    private static ModuleDrawing? WithNewExit(ModuleDrawing drawing, int plateId, EndProfile? profile, string label)
     {
         if (drawing.EndPlate(plateId) is not { } plate) return null;
         var direction = drawing.ExitsOn(plateId).FirstOrDefault()?.Direction
@@ -224,7 +268,7 @@ public static class ModuleEnds
         {
             Label = label,
             Direction = direction,
-            EndProfile = new(profile.Id, profile.Designation),
+            EndProfile = profile is null ? null : new(profile.Id, profile.Designation),
             PlateId = plateId,
             PlateOffset = 0,
             Pose = plate.ExitPose(0),
@@ -248,6 +292,10 @@ public static class ModuleEnds
     /// </summary>
     private static EndProfile? Profile(ModuleFileContent content, Catalogue catalogue, Guid id) =>
         catalogue.FindEndProfile(id) ?? content.FindEndProfile(id);
+
+    /// <summary>The end profile of <paramref name="exit"/> (<see cref="Profile(ModuleFileContent, Catalogue, Guid)"/>); null when it has none.</summary>
+    private static EndProfile? Profile(ModuleFileContent content, Catalogue catalogue, ModuleExit exit) =>
+        exit.EndProfileFrom(id => Profile(content, catalogue, id));
 
     private static double Width(EndProfile? profile) => profile is null ? 0 : EndProfileAnalysis.PlateWidth(profile);
 
@@ -288,7 +336,7 @@ public static class ModuleEnds
             var tolerance = FitTolerances.Default.Joint;
             foreach (var exit in drawing.Exits)
             {
-                if (Profile(content, catalogue, exit.EndProfile.Id) is not { } profile) continue;
+                if (Profile(content, catalogue, exit) is not { } profile) continue;
                 foreach (var position in ModuleGeometry.TrackPositions(exit, profile))
                 {
                     if (EndTrack(drawing, position, old, tolerance) is not var (outer, inner)) continue;
@@ -341,7 +389,7 @@ public static class ModuleEnds
         var tolerance = FitTolerances.Default.Joint;
         foreach (var exit in after.Exits)
         {
-            if (before.Exit(exit.Label) is not { } old || endProfiles(old.EndProfile.Id) is not { } oldProfile || endProfiles(exit.EndProfile.Id) is not { } profile) continue;
+            if (before.Exit(exit.Label) is not { } old || old.EndProfileFrom(endProfiles) is not { } oldProfile || exit.EndProfileFrom(endProfiles) is not { } profile) continue;
             var from = ModuleGeometry.TrackPositions(old, oldProfile);
             var to = ModuleGeometry.TrackPositions(exit, profile);
             for (var i = 0; i < Math.Min(from.Count, to.Count); i++)
@@ -391,7 +439,7 @@ public static class ModuleEnds
         new EditCommand<ModuleFileContent>("Set rail system", content =>
         {
             if (content.Module.Drawing.Exit(exitLabel) is not { } exit) return content;
-            var current = exit.EffectiveRailSystems(content.FindEndProfile(exit.EndProfile.Id));
+            var current = exit.EffectiveRailSystems(exit.EndProfileFrom(content.FindEndProfile));
             List<RailSystem> changed = [.. (isWired ? current.Append(railSystem) : current.Where(r => r != railSystem)).Distinct().Order()];
             if (changed.Count == 0 || (exit.RailSystems is not null && changed.SequenceEqual(exit.RailSystems))) return content;
             return content with { Module = content.Module.With(m => m.Drawing = WithExit(m.Drawing, exitLabel, e => e.RailSystems = changed)!) };

@@ -18,7 +18,7 @@ public sealed class EndTrackPlaceTests
         ModuleAutoDraw.Create(new() { Name = "Station", Standard = "FREMO/H0-RE", Straight = 1000, NumberOfThroughTracks = 0, Exits = [West, East] }, Catalogue).Module!.Drawing;
 
     private static Point[] TrackPositions(ModuleDrawing drawing, string label) =>
-        [.. ModuleGeometry.TrackPositions(drawing.Exits.Single(e => e.Label == label), Catalogue.FindEndProfile(drawing.Exits.Single(e => e.Label == label).EndProfile.Id)!).Select(p => p.Position)];
+        [.. ModuleGeometry.TrackPositions(drawing.Exits.Single(e => e.Label == label), Catalogue.FindEndProfile(drawing.Exits.Single(e => e.Label == label).EndProfile!.Id)!).Select(p => p.Position)];
 
     [TestMethod]
     public void TheTracksOfAnEndAcrossTheModuleAreUpperAndLower()

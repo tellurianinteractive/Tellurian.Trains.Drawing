@@ -44,7 +44,7 @@ public sealed class ExitRailSystemsTests
     private static IReadOnlyList<RailSystem> RailSystems(ModuleFileContent content, string label)
     {
         var exit = content.Module.Drawing.Exit(label)!;
-        return exit.EffectiveRailSystems(content.FindEndProfile(exit.EndProfile.Id));
+        return exit.EffectiveRailSystems(content.FindEndProfile(exit.EndProfile!.Id));
     }
 
     [TestMethod]

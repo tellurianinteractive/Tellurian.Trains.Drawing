@@ -36,7 +36,7 @@ public sealed class ModuleAutoDrawTests
         Assert.IsTrue(areas.All(a => a.Tessellate().IsCounterClockwise), "All areas must be counter-clockwise.");
 
         // MD-7: generated tracks start and end on the end profile track positions of their exits.
-        var trackPositions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, HandMadeCatalogue.Lookup(e.EndProfile.Id)!)).ToList();
+        var trackPositions = drawing.Exits.SelectMany(e => ModuleGeometry.TrackPositions(e, HandMadeCatalogue.Lookup(e.EndProfile!.Id)!)).ToList();
         foreach (var track in drawing.TrackElements.OfType<FlexTrack>())
         {
             var start = track.ConnectionPoints()[0].Position;
@@ -316,7 +316,7 @@ public sealed class ModuleAutoDrawTests
         Assert.AreEqual(HandMadeCatalogue.Instance.FindStandard("MMM-2R")!.Id, module.Standard.Id);
         Assert.AreEqual("H0", module.Scale?.ShortName);
         Assert.AreEqual("MMM-Summer", module.AddOns.Single().Name);
-        Assert.IsTrue(module.Drawing.Exits.All(e => e.EndProfile.Name == "MMM480"));
+        Assert.IsTrue(module.Drawing.Exits.All(e => e.EndProfile!.Name == "MMM480"));
     }
 
     [TestMethod]
@@ -324,14 +324,14 @@ public sealed class ModuleAutoDrawTests
     {
         var result = Draw(Parameters(straight: 1000, exits: [West with { EndProfile = "FREMO-H0-XYZ" }, East]));
         Assert.AreEqual(AutoDrawNoteCode.EndProfileNotFound, result.Notes.Single().Code);
-        Assert.AreEqual("FREMO-H0-B96", Drawing(result).Exits[0].EndProfile.Name);
+        Assert.AreEqual("FREMO-H0-B96", Drawing(result).Exits[0].EndProfile!.Name);
     }
 
     [TestMethod]
     public void EndProfileIdTakesPrecedence()
     {
         var drawing = Drawing(Draw(Parameters(straight: 1000, exits: [West with { EndProfileId = HandMadeCatalogue.FremoDouble.Id }, East with { EndProfileId = HandMadeCatalogue.FremoDouble.Id }])));
-        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == HandMadeCatalogue.FremoDouble.Id));
+        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile!.Id == HandMadeCatalogue.FremoDouble.Id));
         Assert.HasCount(2, drawing.TrackElements);
     }
 

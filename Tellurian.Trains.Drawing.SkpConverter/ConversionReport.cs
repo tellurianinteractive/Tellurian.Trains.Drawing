@@ -39,25 +39,27 @@ internal static class ConversionReport
         return lines;
     }
 
-    /// <summary>The module's standard and the end profile of each end plate.</summary>
+    /// <summary>The module's standard and the end profile of each end plate, with the standards its width and track gaps point to.</summary>
     private static IEnumerable<string> Describe(EndProfiling endProfiles, ModuleDrawing drawing)
     {
-        if (endProfiles.Standard is not { } standard)
+        if (endProfiles.Plates.Count == 0)
         {
-            var widths = string.Join(", ", drawing.EndPlates.Select(p => Millimetres(p.Width)).Distinct());
-            yield return $"  - The standard couldn't be told from the widths of the end plates ({widths} mm), so they have no end profiles.";
+            if (drawing.EndPlates.Count > 0) yield return "  - The catalogue hasn't got the module's scale, so the end plates have no end profiles.";
             yield break;
         }
-        yield return $"  Standard {standard.ShortName}, from the widths of the end plates.";
+        yield return endProfiles.Standard is { } standard
+            ? $"  Standard {standard.ShortName}."
+            : "  - The module's standard isn't known: give it in Module Draw.";
         foreach (var plate in endProfiles.Plates)
         {
-            var name = $"End plate {plate.PlateId}, {Millimetres(plate.Width)} mm";
+            var pointedTo = plate.Standards.Count == 0 ? "" : $" ({string.Join(" or ", plate.Standards.Select(s => s.ShortName))})";
+            var name = $"End plate {plate.PlateId}, {Millimetres(plate.Width)} mm{pointedTo}";
             yield return plate.Outcome switch
             {
-                PlateEndProfileOutcome.Given => $"  {name}: {plate.Profile!.Designation}{Unmet(plate)}.",
+                PlateEndProfileOutcome.Given => $"  {name}: {plate.Profile!.Designation}{Unmet(plate)}{ByGap(plate)}.",
                 PlateEndProfileOutcome.AlreadyGiven => $"  {name}: has an end profile.",
-                PlateEndProfileOutcome.SeveralFit => $"  - {name}: {string.Join(", ", plate.Fitting.Select(p => p.Designation).Order(StringComparer.Ordinal))} fit{Unmet(plate)}, and not one of them is the default.",
-                _ => $"  - {name}: no end profile of {standard.ShortName} fits its tracks and width.",
+                PlateEndProfileOutcome.SeveralFit => $"  - {name}: {string.Join(", ", plate.Fitting.Select(p => p.Designation).Order(StringComparer.Ordinal))} fit{Unmet(plate)}{ByGap(plate)}, and not one of them is the default.",
+                _ => $"  - {name}: no end profile fits its tracks and width.",
             };
         }
     }
@@ -69,6 +71,9 @@ internal static class ConversionReport
         1 => " (1 track on the plate is left without an end profile)",
         var n => $" ({n} tracks on the plate are left without an end profile)",
     };
+
+    /// <summary>That the end profiles aren't as wide as the plate, but have the gap between its tracks.</summary>
+    private static string ByGap(PlateEndProfile plate) => plate.IsByTrackGap ? ", by the track gap: not as wide as the plate" : "";
 
     private static string Millimetres(double value) => value.ToString("0", CultureInfo.InvariantCulture);
 

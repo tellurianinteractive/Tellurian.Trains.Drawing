@@ -132,7 +132,7 @@ public sealed class NewModulePageTests
 
         var module = DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts.Values.Single().Json).Module;
         Assert.IsTrue(module.IsEndProfileSwitcher);
-        CollectionAssert.AreEqual(new[] { first, second }, module.Drawing.Exits.Select(e => e.EndProfile.Id.ToString()).ToArray());
+        CollectionAssert.AreEqual(new[] { first, second }, module.Drawing.Exits.Select(e => e.EndProfile!.Id.ToString()).ToArray());
     }
 
     // The module drawing fills the window beside the file actions, and can be printed with its name as title.

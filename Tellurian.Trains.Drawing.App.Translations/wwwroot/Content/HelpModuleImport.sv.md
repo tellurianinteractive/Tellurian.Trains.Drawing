@@ -2,6 +2,16 @@
 
 En modul som är ritad i ett CAD-program kan göras till en modulritning: välj modulens **standard** och sedan **Välj DXF-fil**. Ritningen läses bara utifrån sina linjer, så hur den är ritad spelar roll. Granska resultatet, ge ändplattorna deras ändprofiler och tryck på **Skapa**; modulen öppnas då i redigeraren som vilken annan modul som helst.
 
+## SketchUp-filer utan export: skp2module
+
+På en Windows-dator med SketchUp installerat gör **skp2module** modulritningar direkt av SketchUp-filer, en hel mapp åt gången, utan export till DXF. Ladda ner det med länken på den här sidan; inget annat behöver installeras.
+
+1. Packa upp `skp2module.exe` ur den nedladdade filen.
+2. Släpp en SketchUp-fil, eller en mapp med sådana, på `skp2module.exe`, eller kör `skp2module "C:\Mina moduler"` i ett kommandofönster. Varje SketchUp-fil i mappen och dess undermappar blir en modulritning (`.module.json`) bredvid den, och `skp2module-report.txt` berättar vad som hittades i var och en. I ett kommandofönster kan du lägga till `--catalogue` och en katalogfil, sparad med *Exportera din katalog…* under *Katalog*, så får ändplattorna också sina ändprofiler. `skp2module --help` visar de andra valen.
+3. Öppna ritningarna här med *Öppna…*, kontrollera dem och ge de ändprofiler som saknas.
+
+Filerna läses så som beskrivs nedan. Bara synliga linjer läses, så dölj det som inte är modulen, som i steg 4 nedan; kamera, ytstil och exportinställningar spelar ingen roll.
+
 ## Innan du exporterar från SketchUp
 
 De här stegen ger bäst resultat:

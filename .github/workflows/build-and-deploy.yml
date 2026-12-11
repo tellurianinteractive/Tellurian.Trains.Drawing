@@ -101,10 +101,20 @@ jobs:
       - name: Publish (AOT)
         run: dotnet publish Tellurian.Trains.Drawing.App/Tellurian.Trains.Drawing.App.csproj --configuration Release --output publish
 
+      # skp2module, the SketchUp converter for Windows x64 (self-contained, see its README), is downloaded from the app's own
+      # site: Module Draw links to downloads/skp2module-win-x64.zip. Added after the app's publish, so the service worker
+      # doesn't cache it.
+      - name: Publish skp2module
+        run: |
+          dotnet publish Tellurian.Trains.Drawing.SkpConverter/Tellurian.Trains.Drawing.SkpConverter.csproj --configuration Release --output skp2module
+          mkdir -p publish/wwwroot/downloads
+          (cd skp2module && zip -9 ../publish/wwwroot/downloads/skp2module-win-x64.zip skp2module.exe)
+
       - name: Report size
         run: |
           echo "### Published size" >> "$GITHUB_STEP_SUMMARY"
           echo "- wwwroot: $(du -sh publish/wwwroot | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- skp2module download: $(du -sh publish/wwwroot/downloads/skp2module-win-x64.zip | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
           echo "- _framework, Brotli files only: $(find publish/wwwroot/_framework -name '*.br' -print0 | du -ch --files0-from=- | tail -1 | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7

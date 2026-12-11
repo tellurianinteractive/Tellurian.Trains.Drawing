@@ -136,7 +136,7 @@ public sealed class ModuleOutlineTests
         content = ModuleEnds.SetPlateEndProfile(plateId, profile, Catalogue).Apply(content);
 
         var exit = content.Module.Drawing.ExitsOn(plateId).Single();
-        Assert.AreEqual(profile.Id, exit.EndProfile.Id);
+        Assert.AreEqual(profile.Id, exit.EndProfile!.Id);
         Assert.AreEqual(0, ModuleEnds.FromUpperEdge(content.Module.Drawing, exit, profile)!.Value, Precision);
         Assert.HasCount(3, content.Module.Drawing.Exits);
         Assert.IsNotNull(content.FindEndProfile(profile.Id), "The module carries the end profile.");

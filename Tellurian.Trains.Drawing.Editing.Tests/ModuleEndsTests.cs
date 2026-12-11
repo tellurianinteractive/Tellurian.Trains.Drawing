@@ -27,7 +27,7 @@ public sealed class ModuleEndsTests
     private static double? FromUpperEdge(ModuleFileContent content, string label)
     {
         var exit = content.Module.Drawing.Exit(label)!;
-        return ModuleEnds.FromUpperEdge(content.Module.Drawing, exit, content.FindEndProfile(exit.EndProfile.Id));
+        return ModuleEnds.FromUpperEdge(content.Module.Drawing, exit, content.FindEndProfile(exit.EndProfile!.Id));
     }
 
     private static double ProfileWidth => EndProfileAnalysis.PlateWidth(Catalogue.FindEndProfile(Profile, "H0")!);
@@ -64,7 +64,7 @@ public sealed class ModuleEndsTests
     {
         var content = ModuleEnds.SetFromUpperEdge("W", 0, Catalogue).Apply(Straight());
         var plateId = content.Module.Drawing.Exit("W")!.PlateId!.Value;
-        var profile = content.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile.Id)!;
+        var profile = content.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile!.Id)!;
 
         content = ModuleEnds.AddEndProfile(plateId, profile, Catalogue).Apply(content);
 
@@ -80,7 +80,7 @@ public sealed class ModuleEndsTests
     {
         var content = Straight();
         var plateId = content.Module.Drawing.Exit("W")!.PlateId!.Value;
-        content = ModuleEnds.AddEndProfile(plateId, content.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile.Id)!, Catalogue).Apply(content);
+        content = ModuleEnds.AddEndProfile(plateId, content.FindEndProfile(content.Module.Drawing.Exit("W")!.EndProfile!.Id)!, Catalogue).Apply(content);
 
         content = ModuleEnds.RemoveEndProfile("A", Catalogue).Apply(content);
 
@@ -104,11 +104,11 @@ public sealed class ModuleEndsTests
     public void AnotherEndProfileKeepsTheDistanceFromTheUpperEdge()
     {
         var content = ModuleEnds.SetFromUpperEdge("W", 10, Catalogue).Apply(Straight());
-        var other = Catalogue.EndProfiles.First(p => p.HasOutline() && p.Id != content.Module.Drawing.Exit("W")!.EndProfile.Id && p.Scale == "H0");
+        var other = Catalogue.EndProfiles.First(p => p.HasOutline() && p.Id != content.Module.Drawing.Exit("W")!.EndProfile!.Id && p.Scale == "H0");
 
         content = ModuleEnds.SetEndProfile("W", other, Catalogue).Apply(content);
 
-        Assert.AreEqual(other.Id, content.Module.Drawing.Exit("W")!.EndProfile.Id);
+        Assert.AreEqual(other.Id, content.Module.Drawing.Exit("W")!.EndProfile!.Id);
         Assert.AreEqual(10, FromUpperEdge(content, "W")!.Value, Precision);
     }
 
@@ -119,7 +119,7 @@ public sealed class ModuleEndsTests
     {
         var content = Straight();
         var exit = content.Module.Drawing.Exit("W")!;
-        var profile = content.FindEndProfile(exit.EndProfile.Id)!;
+        var profile = content.FindEndProfile(exit.EndProfile!.Id)!;
         var outline = profile.Outline!.ToPath().Bounds;
         var wider = profile.With(edited => edited.Plate = new PlateShape([new(outline.Min.X - 100, -10), new(outline.Max.X + 100, -10)], outline.Min.Y));
 

@@ -1,5 +1,16 @@
 # Versionsinformation
 
+## Version 0.17.0
+Utgiven 2026-12-11
+- En modul vars ändprofil bara nuddar sin ändplatta, till exempel två ändprofiler som inte båda får plats på en platta, öppnas igen i stället för att stoppa appen. Problemlistan visar vilken ände som har ett spår utanför sin ändplatta.
+- På en modul med ritade spår, till exempel en importerad från en DXF- eller SketchUp-fil, placeras en ändprofil du väljer, lägger till eller byter för en ändplatta där dess spår möter spåren som är ritade till plattan, även vänd om det är så den passar. Ett dubbelspår med 46 mm och ett med 57 mm på samma platta får var sin ändprofil.
+- *Intern ändplatta* i panelen *Ändar*: för en platta som kopplas till en viss annan modul, till exempel nästa del av en station byggd som flera moduler, utan standardändprofil. Den behöver ingen ändprofil, och i en banritning kommer skarven att kontrolleras genom att spåren ska linjera.
+- *Spårvidd* i panelen *Spår*: spårets spårvidder, till exempel H0, H0m eller H0e, och två för spår med blandad spårvidd på tre räler. Smalspår ritas i en ljusare ton.
+- *Framtida utbyggnad* i panelen *Spår*: ett spår som ska fortsätta på en modul som inte är byggd än behöver ingen ändprofil där det slutar vid en ändplatta. Det ritas streckat.
+- Att spara en ritning vars fil har ändrats på disken, till exempel av OneDrive, försöker först spara den på samma ställe igen och frågar var den ska sparas bara om det misslyckas.
+- SketchUp-användare kan ladda ner verktyget *skp2module* från sidan *Importera modul från DXF* och släppa sina SketchUp-filer på det för att få modulritningar.
+- Sidans titel är på det språk du har valt, även på sidor som saknade titel, och sidan för en okänd adress är översatt.
+
 ## Version 0.16.3
 Utgiven 2026-12-11
 - Att spara en ritning vars fil har ändrats på disken sedan den öppnades misslyckas inte längre: appen frågar i stället var den ska sparas. Felmeddelanden för filer slutar inte längre med "undefined".

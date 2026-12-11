@@ -4,6 +4,22 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-11 (Models packages 1.2.3): future extensions, gauges, internal end plates
+In module and hall plan files; no new schema version.
+- **`isFutureExtension`** on a track element, written only when true: track to be continued on a module not yet built.
+  Where it ends at an end plate it needs no end profile, it isn't reported as ending off the end profile's tracks, end
+  profiles aren't matched to it, and it is drawn dashed. Older readers ignore it.
+- **`gauges`** on a track element, written only when given: the distances between its rails, mm, one or more for a
+  mixed-gauge track sharing a rail (decision 13 of the Models repository's `CrossAppReview.md`). Without it the track is of
+  the module's standard gauge. `isNarrowGauge` is still read, as the scale's first narrow gauge, and no longer set where
+  gauges are given. Older readers ignore it.
+- **`isInternal`** on an end plate, written only when true: the plate joins a particular other module without a standard
+  end profile, such as the next part of a station built as several modules.
+- **`endProfile`** of an exit is **no longer required**, and not written for an exit without one: on an internal end
+  plate, or where the end profile isn't known yet. In a layout drawing such a joint is checked by how the tracks line up
+  (purple when they do). This relaxes the schema: every file valid before is still valid, but a reader older than Models
+  1.2.3 can't read a file with an exit without an end profile.
+
 ## 2026-12-08 (Models packages 1.1.8): numbers written rounded
 No change of the schemas. Numbers in every drawing file are written rounded to four decimals, a ten-thousandth of a
 millimetre or a degree, so the noise of floating-point arithmetic is left out (`250.00000000000006` is written as

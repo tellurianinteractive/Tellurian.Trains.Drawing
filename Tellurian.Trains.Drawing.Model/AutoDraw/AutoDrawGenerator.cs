@@ -5,8 +5,6 @@ namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 /// <summary>One run of <see cref="ModuleAutoDraw.Create"/>.</summary>
 internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue catalogue)
 {
-    private const string SummerSuffix = "/SSM";
-    private const string SummerBaseStandard = "MMM-2R";
     private const string SummerAddOn = "MMM-Summer";
     private const double MinimumTaperAngle = 1;
     private const double MaximumTaperAngle = 89;
@@ -49,12 +47,10 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     private (ModuleStandard? Standard, IReadOnlyList<CatalogueReference> AddOns) ResolveStandard()
     {
         var name = _p.Standard.Trim();
-        if (!name.EndsWith(SummerSuffix, StringComparison.OrdinalIgnoreCase)) return (catalogue.FindStandard(name), []);
-
-        var standard = catalogue.FindStandard(SummerBaseStandard);
-        if (standard is null) return (null, []);
+        var standard = ModuleAutoDraw.DrawnStandard(name, catalogue);
+        if (!ModuleAutoDraw.IsMappedSummerStandard(name, catalogue) || standard is null) return (standard, []);
         var addOn = catalogue.FindAddOn(standard.Id ?? Guid.Empty, SummerAddOn);
-        Note(AutoDrawNoteCode.StandardMapped, $"{name} is drawn as {SummerBaseStandard} with the add-on {SummerAddOn}.");
+        Note(AutoDrawNoteCode.StandardMapped, $"{name} is drawn as {ModuleAutoDraw.SummerBaseStandard} with the add-on {SummerAddOn}.");
         return (standard, addOn is null ? [] : [new(addOn.Id, addOn.ShortName)]);
     }
 
@@ -426,7 +422,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     {
         var pose = main.PoseAt(at);
         return [.. exits
-            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .SelectMany(e => e.EndProfileFrom(Lookup) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
             .Select(t => (t.Position - pose.Position).Dot(pose.Left))
             .Order()];
     }
@@ -493,7 +489,7 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
     {
         var length = ModuleAutoDraw.EndTrackLength(_p);
         return [.. exits
-            .SelectMany(e => Lookup(e.EndProfile.Id) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
+            .SelectMany(e => e.EndProfileFrom(Lookup) is { } profile ? ModuleGeometry.TrackPositions(e, profile) : [])
             .Select(position => Generated(new PathBuilder(position.Reversed()).Straight(length).Build()))];
     }
 

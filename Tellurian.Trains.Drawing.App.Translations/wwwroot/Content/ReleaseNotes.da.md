@@ -1,5 +1,16 @@
 # Udgivelsesnoter
 
+## Version 0.17.0
+Udgivet 2026-12-11
+- Et modul, hvis endeprofil kun rører sin endeplade, fx to endeprofiler, der ikke begge kan være på én plade, åbner igen i stedet for at stoppe appen. Problemlisten viser, hvilken ende der har et spor uden for sin endeplade.
+- På et modul med tegnede spor, fx et importeret fra en DXF- eller SketchUp-fil, placeres en endeprofil, du vælger, tilføjer eller skifter for en endeplade, hvor dens spor møder sporene tegnet til pladen, også vendt, hvis det er sådan, den passer. Et dobbeltspor med 46 mm og et med 57 mm på samme plade får hver deres endeprofil.
+- *Intern endeplade* i panelet *Ender*: til en plade, der sættes sammen med et bestemt andet modul, fx næste del af en station bygget som flere moduler, uden standard-endeprofil. Den behøver ingen endeprofil, og i en anlægstegning vil samlingen blive kontrolleret ved, at sporene flugter.
+- *Sporvidde* i panelet *Spor*: sporets sporvidder, fx H0, H0m eller H0e, og to for spor med blandet sporvidde på tre skinner. Smalspor tegnes i en lysere tone.
+- *Fremtidig udbygning* i panelet *Spor*: et spor, der skal fortsætte på et modul, der endnu ikke er bygget, behøver ingen endeprofil, hvor det ender ved en endeplade. Det tegnes stiplet.
+- At gemme en tegning, hvis fil er ændret på disken, fx af OneDrive, prøver først at gemme den samme sted igen og spørger kun, hvor den skal gemmes, hvis det mislykkes.
+- SketchUp-brugere kan hente værktøjet *skp2module* fra siden *Importér modul fra DXF* og slippe deres SketchUp-filer på det for at få modultegninger.
+- Sidens titel er på det sprog, du har valgt, også på sider, der ikke havde nogen, og siden for en ukendt adresse er oversat.
+
 ## Version 0.16.3
 Udgivet 2026-12-11
 - At gemme en tegning, hvis fil er ændret på disken, siden den blev åbnet, mislykkes ikke længere: appen spørger i stedet, hvor den skal gemmes. Fejlmeddelelser for filer slutter ikke længere med "undefined".

@@ -191,6 +191,43 @@ public static class ModuleTrackPlan
             return WithDrawing(content, WithTurntable(content.Module.Drawing, id, t => t.TrackAngles = normalized.Count > 0 ? [.. normalized] : null));
         });
 
+    /// <summary>
+    /// Marks track <paramref name="id"/> as track for a future extension of the module, or not (<see cref="TrackElement.IsFutureExtension"/>):
+    /// where it ends at an end plate it needs no end profile, and end profiles aren't matched to it.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetFutureExtension(int id, bool isFutureExtension) =>
+        new EditCommand<ModuleFileContent>("Mark future extension", content =>
+            content.Module.Drawing.TrackElements.Any(e => e.Id == id && e.IsFutureExtension != isFutureExtension)
+                ? WithDrawing(content, content.Module.Drawing.With(edited => edited.TrackElements =
+                    [.. edited.TrackElements.Select(e => e.Id == id ? e.With(changed => changed.IsFutureExtension = isFutureExtension) : e)]))
+                : content);
+
+    /// <summary>
+    /// Gives track <paramref name="id"/> the <paramref name="gauge"/>, mm, or takes it away, among the gauges it has
+    /// (<see cref="TrackGauges.EffectiveGauges"/>, its scale's standard gauge when it states none): several make a
+    /// mixed-gauge track. A track left with only the standard gauge states none, as before gauges were given, and one left
+    /// with none keeps the gauge it had. The legacy narrow-gauge mark is replaced by the gauges.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> SetGauge(int id, double gauge, bool hasIt) =>
+        new EditCommand<ModuleFileContent>("Change gauge", content =>
+        {
+            if (content.Module.Drawing.TrackElements.FirstOrDefault(e => e.Id == id) is not { } track) return content;
+            var scale = content.Module.Standard?.Scale;
+            var standard = TrackGauges.Standard(scale);
+            var current = TrackGauges.EffectiveGauges(track, scale) is { Count: > 0 } stated ? stated : standard is { } s ? [s] : [];
+            List<double> gauges = hasIt
+                ? [.. current.Append(gauge).Distinct().Order()]
+                : [.. current.Where(g => Math.Abs(g - gauge) > Tolerance.Length)];
+            if (gauges.Count == 0) return content;
+            var stateless = standard is { } only && gauges is [var single] && Math.Abs(single - only) <= Tolerance.Length;
+            return WithDrawing(content, content.Module.Drawing.With(edited => edited.TrackElements =
+                [.. edited.TrackElements.Select(e => e.Id == id ? e.With(changed =>
+                {
+                    changed.Gauges = stateless ? null : gauges;
+                    changed.IsNarrowGauge = false;
+                }) : e)]));
+        });
+
     private static ModuleDrawing WithTurntable(ModuleDrawing drawing, int id, Action<Turntable> change) =>
         drawing.With(edited => edited.TrackElements = [.. edited.TrackElements.Select(e => e.Id == id && e is Turntable ? e.With(changed => change((Turntable)changed)) : e)]);
 

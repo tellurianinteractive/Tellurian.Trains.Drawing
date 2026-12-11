@@ -77,7 +77,7 @@ public sealed class EndProfileFittingTests
         content = ModuleEnds.AddFittedEndProfile(1, fit, Catalogue).Apply(content);
 
         var exit = content.Module.Drawing.ExitsOn(1).Single();
-        Assert.AreEqual(DoubleTrack337.Id, exit.EndProfile.Id);
+        Assert.AreEqual(DoubleTrack337.Id, exit.EndProfile!.Id);
         Assert.AreEqual(71.5, exit.PlateOffset, Precision);
         Assert.IsTrue(exit.Pose.IsCloseTo(content.Module.Drawing.EndPlate(1)!.ExitPose(71.5)));
         Assert.HasCount(4, content.Module.Drawing.TrackElements, "The tracks stay as drawn.");
@@ -98,6 +98,74 @@ public sealed class EndProfileFittingTests
 
         Assert.AreSame(content, ModuleEnds.AddFittedEndProfile(1, fit, Catalogue).Apply(content));
     }
+
+    // Munkeröd's left end: a double track at 46 mm c/c and another at 57 mm c/c, each to get an end profile of its own.
+    private static readonly double[] TwoDoubleTracks = [-150, -104, 120, 177];
+
+    [TestMethod]
+    public void AChosenEndProfileIsPlacedWhereItsTracksMeetTheDrawnTracks()
+    {
+        var content = new ModuleFileContent { Module = new Module { Name = "Munkeröd", Drawing = Drawing(TwoDoubleTracks) } };
+
+        content = ModuleEnds.SetPlateEndProfile(1, DoubleTrack46, Catalogue).Apply(content);
+
+        var exit = content.Module.Drawing.ExitsOn(1).Single();
+        CollectionAssert.AreEqual(new[] { -150.0, -104 }, TrackPositions(exit, DoubleTrack46));
+        CollectionAssert.AreEqual(new[] { 120.0, 177 }, EndProfileFitting.FreeTrackEnds(content.Module.Drawing, 1, content.FindEndProfile).ToArray());
+        Assert.HasCount(5, content.Module.Drawing.TrackElements, "The tracks stay as drawn.");
+    }
+
+    [TestMethod]
+    public void AnotherEndProfileIsPlacedOnTheTracksTheFirstDoesntMeet()
+    {
+        var content = new ModuleFileContent { Module = new Module { Name = "Munkeröd", Drawing = Drawing(TwoDoubleTracks) } };
+        content = ModuleEnds.SetPlateEndProfile(1, DoubleTrack46, Catalogue).Apply(content);
+
+        // The added end profile is a copy of the first, which fits no other tracks; changed to 57 mm c/c it moves to its tracks.
+        content = ModuleEnds.AddEndProfile(1, DoubleTrack46, Catalogue).Apply(content);
+        var added = content.Module.Drawing.ExitsOn(1)[1];
+        content = ModuleEnds.SetEndProfile(added.Label, DoubleTrack337, Catalogue).Apply(content);
+
+        var exits = content.Module.Drawing.ExitsOn(1);
+        CollectionAssert.AreEqual(new[] { -150.0, -104 }, TrackPositions(exits[0], DoubleTrack46));
+        CollectionAssert.AreEqual(new[] { 120.0, 177 }, TrackPositions(exits[1], DoubleTrack337));
+        Assert.IsEmpty(EndProfileFitting.FreeTrackEnds(content.Module.Drawing, 1, content.FindEndProfile));
+    }
+
+    [TestMethod]
+    public void AnEndProfileThatFitsNoTracksIsPlacedAsBefore()
+    {
+        var triple = Profile("3T", 400, -60, 0, 60);
+        var content = new ModuleFileContent { Module = new Module { Name = "Munkeröd", Drawing = Drawing(TwoDoubleTracks) } };
+
+        content = ModuleEnds.SetPlateEndProfile(1, triple, Catalogue with { EndProfiles = [.. Candidates, triple] }).Apply(content);
+
+        Assert.AreEqual(0, ModuleEnds.FromUpperEdge(content.Module.Drawing, content.Module.Drawing.ExitsOn(1).Single(), triple)!.Value, Precision,
+            "Placed at the module's upper edge, as a plate's first end profile is when nothing fits.");
+    }
+
+    // A track at the edge of the plate to be continued on a module not yet built: no end profile is matched to it.
+    [TestMethod]
+    public void ATrackForAFutureExtensionIsntMatched()
+    {
+        var drawing = Drawing(RotebroLeft);
+        drawing.NumberTrackElements();
+        var content = new ModuleFileContent { Module = new Module { Name = "Rotebro", Drawing = drawing } };
+        var single = drawing.TrackElements.Single(t => t.ConnectionPoints().Any(p => p.Position.IsCloseTo(drawing.EndPlate(1)!.ExitPose(-90).Position)));
+
+        content = ModuleTrackPlan.SetFutureExtension(single.Id, true).Apply(content);
+
+        Assert.IsTrue(content.Module.Drawing.TrackElements.Single(t => t.Id == single.Id).IsFutureExtension);
+        CollectionAssert.AreEqual(new[] { 43.0, 100 }, EndProfileFitting.TrackEnds(content.Module.Drawing, content.Module.Drawing.EndPlate(1)!).ToArray());
+        Assert.DoesNotContain(f => f.Tracks.Contains(-90), EndProfileFitting.Fits(content.Module.Drawing, 1, [SingleTrack], Catalogue.FindEndProfile));
+
+        content = ModuleTrackPlan.SetFutureExtension(single.Id, false).Apply(content);
+        CollectionAssert.AreEqual(new[] { -90.0, 43, 100 }, EndProfileFitting.TrackEnds(content.Module.Drawing, content.Module.Drawing.EndPlate(1)!).ToArray());
+    }
+
+    /// <summary>Where the tracks of <paramref name="profile"/> at <paramref name="exit"/> are on its plate, in end view X from its centre, in order.</summary>
+    private static double[] TrackPositions(ModuleExit exit, EndProfile profile) =>
+        [.. profile.Oriented(exit.Orientation).Tracks.Select(t => Math.Round(exit.PlateOffset + t.Offset, 6)).Order()];
 
     /// <summary>
     /// A straight module <see cref="Length"/> long between two end plates without end profiles, with straight tracks from

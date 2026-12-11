@@ -53,9 +53,11 @@ public sealed class PlateArcTests
         var b96 = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).With(edited => { edited.Plate = null; });
         var plate = PlateShape.From(b96)!;
         var arcs = plate.Segments.Where(s => s.Kind == PlateSegmentKind.Arc).ToList();
-        var drawnArcs = b96.GroundLine!.ToPath().Segments.OfType<ArcSegment>().Select(a => Math.Round(a.Radius, 6)).ToArray();
+        var drawnArcs = b96.GroundLine!.ToPath().Segments.OfType<ArcSegment>().Select(a => a.Radius).ToArray();
         Assert.HasCount(2, drawnArcs);
-        CollectionAssert.AreEqual(drawnArcs, arcs.Select(a => Math.Round(a.EffectiveRadius, 6)).ToArray());
+        Assert.HasCount(2, arcs);
+        // The catalogue's numbers are rounded, so a radius worked out from them is the drawn one only within that rounding.
+        for (var i = 0; i < drawnArcs.Length; i++) Assert.AreEqual(drawnArcs[i], arcs[i].EffectiveRadius, Tolerance.Written);
         Assert.IsTrue(plate.Outline().ToPath().Length - b96.Outline!.ToPath().Length is > -Precision and < Precision, "The same outline comes back.");
     }
 

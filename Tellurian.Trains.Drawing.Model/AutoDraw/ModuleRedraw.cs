@@ -47,7 +47,7 @@ public static class ModuleRedraw
         ArgumentNullException.ThrowIfNull(content);
         var drawing = content.Module.Drawing;
         if (!drawing.InternalJoints.Any(j => j.Bends is { Count: > 0 })) return false;
-        var profiles = drawing.Exits.Select(e => content.FindEndProfile(e.EndProfile.Id)).Append(newProfile).OfType<EndProfile>();
+        var profiles = drawing.Exits.Select(e => e.EndProfileFrom(content.FindEndProfile)).Append(newProfile).OfType<EndProfile>();
         return profiles.Any(p => EndProfileAnalysis.AsymmetricElements(p).HasFlag(FitDifferences.TrackPositions));
     }
 
@@ -240,7 +240,7 @@ public static class ModuleRedraw
         ArgumentNullException.ThrowIfNull(exits);
         ArgumentNullException.ThrowIfNull(endProfiles);
         return exits is [var first, var second]
-            && CanFlip(endProfiles(first.EndProfile.Id)) && CanFlip(endProfiles(second.EndProfile.Id))
+            && CanFlip(first.EndProfileFrom(endProfiles)) && CanFlip(second.EndProfileFrom(endProfiles))
             && first.Orientation == second.Orientation;
     }
 
@@ -272,7 +272,7 @@ public static class ModuleRedraw
             .ToList();
         var drawing = old.With(edited => { edited.EndPlates = redrawn.EndPlates; edited.Exits = exits; edited.MainPath = redrawn.MainPath; edited.Sides = redrawn.Sides; edited.Sections = redrawn.Sections; edited.InternalJoints = redrawn.InternalJoints; edited.TrackElements = [.. elements]; edited.OperatorSpaces = redrawn.OperatorSpaces; edited.PublicSides = redrawn.PublicSides; edited.DuckUnderAreas = redrawn.DuckUnderAreas; edited.Labels = redrawn.Labels; edited.RegistryMeasures = redrawn.RegistryMeasures; edited.AutoDraw = redrawn.AutoDraw; });
         drawing = WithJointsFrom(old, drawing, mirrored, Lookup);
-        var profiles = drawing.Exits.Select(e => e.EndProfile.Id).Distinct().Select(Lookup).OfType<EndProfile>().ToList();
+        var profiles = drawing.Exits.Select(e => e.EndProfile).OfType<CatalogueReference>().Select(r => r.Id).Distinct().Select(Lookup).OfType<EndProfile>().ToList();
         return WithDrawing(content, drawing, profiles, tracks);
     }
 

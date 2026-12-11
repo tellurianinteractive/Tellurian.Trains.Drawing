@@ -507,6 +507,15 @@
   <data name="AddEndProfile" xml:space="preserve"><value>Endprofil hinzufügen</value></data>
   <data name="AddEndProfileHelp" xml:space="preserve"><value>Füge diesem Kopfstück ein weiteres Endprofil hinzu, unterhalb der vorhandenen. Es beginnt als Kopie des letzten; wähle sein Endprofil und platziere es.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Ein Gleis liegt außerhalb des Kopfstücks.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Nicht gefunden</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Was du suchst, gibt es leider nicht.</value></data>
+  <data name="InternalEndPlate" xml:space="preserve"><value>Internes Kopfstück</value></data>
+  <data name="InternalEndPlateHelp" xml:space="preserve"><value>Wird an ein bestimmtes anderes Modul angeschlossen, etwa den nächsten Teil eines Bahnhofs aus mehreren Modulen, ohne Norm-Endprofil. Es braucht kein Endprofil, und in einer Anlagenzeichnung wird der Stoß daran geprüft, ob die Gleise fluchten.</value></data>
+  <data name="TrackGauges" xml:space="preserve"><value>Spurweite</value></data>
+  <data name="TrackGaugesHelp" xml:space="preserve"><value>Die Spurweiten des Gleises. Wähle zwei für ein Dreischienengleis mit gemischter Spurweite, etwa Normal- und Schmalspur. Schmalspur wird heller gezeichnet.</value></data>
+  <data name="FutureExtension" xml:space="preserve"><value>Künftige Erweiterung</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Gleis, das auf einem noch nicht gebauten Modul weitergehen soll: Wo es an einem Kopfstück endet, braucht es kein Endprofil, und Endprofile werden nicht daran angepasst. Gestrichelt gezeichnet.</value></data>
+  <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: Das Endprofil hat ein Gleis außerhalb von Kopfstück {1}. Verschiebe das Endprofil oder verbreitere das Kopfstück unter Enden.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Noch keins: nur Kopfstücke</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Das Modul wird mit Kopfstücken so breit wie die Breite unten gezeichnet. Gib ihnen im Moduleditor Endprofile: Klicke auf ein Kopfstück und wähle sein Endprofil im Bereich Enden.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Gib die Breite der Kopfstücke ein.</value></data>
@@ -635,6 +644,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Modul aus DXF importieren</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Erstelle eine Modulzeichnung aus einem Modul, das in einem CAD-Programm wie SketchUp gezeichnet und als DXF-Datei gespeichert wurde. Die Hilfe (?) erklärt, wie du die Zeichnung für das beste Ergebnis vorbereitest.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Die Norm bestimmt, welche Endprofile die Kopfstücke bekommen können.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>In SketchUp gezeichnet? skp2module macht auf deinem Windows-PC aus SketchUp-Dateien Modulzeichnungen, einen ganzen Ordner auf einmal und ohne Export nach DXF. Es braucht ein installiertes SketchUp. Öffne die Zeichnungen danach hier, um sie zu prüfen.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>skp2module herunterladen</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>DXF-Datei wählen…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Andere DXF-Datei wählen…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>{0} wird importiert…</value></data>

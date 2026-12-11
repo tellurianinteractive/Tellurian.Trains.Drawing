@@ -5,6 +5,8 @@ Panelet *Spor* viser det markerede spor, tegnet som en polylinje: dets længde o
 - **Punkter**: X og Y for hvert punkt, i millimeter fra det hjørne, der er valgt i **Mål fra** i panelet *Redigér*, det nederste venstre, hvis du ikke vælger et andet, regnet ind i modulet. Skriv dem på brøkdele af en millimeter, eller træk punkterne i tegningen. Klik på et nummer for at markere det punkt.
 - **Tilføj punkt** tilføjer et punkt midt på linjen efter det markerede punkt; flyt det for at få sporet til at knække. **Slet punkt** sletter det markerede punkt; et spor har altid mindst to.
 - **Parallelt spor**: angiv **c/c-afstand**, og vælg **Kopiér til venstre** eller **Kopiér til højre** for at tilføje et spor parallelt med dette, set fra punkt 1 mod det sidste. Afstanden holdes langs hver linje, også i knækkene. Dets ender er frie, så tilslut dem efter behov.
+- **Sporvidde**: sporets sporvidder, blandt dem der er almindelige i modulets skala, fx H0, H0m og H0e. Sæt kryds ved to for et spor med blandet sporvidde, normal- og smalspor på tre skinner. Smalspor tegnes i en lysere tone, og et spor med blandet sporvidde med en lys linje langs det.
+- **Fremtidig udbygning** markerer spor, der skal fortsætte på et modul, der endnu ikke er bygget. Hvor det ender ved en endeplade, behøver det ingen endeprofil, det meldes ikke som uden for endeprofilens spor, og endeprofiler tilpasses ikke efter det, når du vælger dem. Det tegnes stiplet.
 - **Slet spor** sletter sporet.
 
 ## Tegn spor

@@ -79,6 +79,7 @@ public static class ModuleImporter
             TrackElements = WithTurntables(Tracks(recognized, turntables, Moved), turntables, Moved),
             OperatorSpaces = [.. recognized.WorkAreas.Select(area => new OperatorSpace { Area = PathDrawing.Polyline(area.Select(Moved), isClosed: true) })],
         };
+        if (MainPathFinder.Find(moduleDrawing.EndPlates) is { } main) moduleDrawing.MainPath = PathDrawing.From(main);
         moduleDrawing.NumberTrackElements();
         moduleDrawing = WithSections(moduleDrawing, recognized.Dividers.Select(d => d.Select(Moved).ToList()), findings);
 

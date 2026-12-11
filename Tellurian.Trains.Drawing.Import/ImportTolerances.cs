@@ -6,8 +6,20 @@ public static class ImportTolerances
     /// <summary>Line ends closer than this are the same point, and a line end this close to another line touches it.</summary>
     public const double Snap = 0.05;
 
-    /// <summary>Two lines meeting in a point continue each other when they are this close to straight, degrees.</summary>
+    /// <summary>
+    /// Two lines meeting in a point continue each other when they are this close to straight, degrees; also how close to
+    /// facing each other the two end plates of a straight module are.
+    /// </summary>
     public const double StraightAngle = 0.5;
+
+    /// <summary>
+    /// How far the centres of a module's two end plates may be from where a straight or a single curve between them
+    /// would put them, mm: to the side of each other for a straight, unequally far from the corner a curve turns round.
+    /// </summary>
+    public const double MainPathMismatch = 3;
+
+    /// <summary>The most a module's main path turns between its two end plates, degrees: more, and its curve can't be told.</summary>
+    public const double MaxMainPathTurn = 170;
 
     /// <summary>
     /// Where two lines cross, as a track and a section divider, each goes on through the point within this angle, degrees:

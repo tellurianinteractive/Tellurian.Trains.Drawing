@@ -86,7 +86,7 @@ public sealed class RegistryCatalogueTests
         }, Catalogue).Module!.Drawing;
 
     private static JointFit Joint(ModuleExit a, ModuleExit b) =>
-        JointFitEvaluator.Evaluate(Profile(a.EndProfile.Name), a.Orientation, Profile(b.EndProfile.Name), b.Orientation, Catalogue.Overrides).Fit;
+        JointFitEvaluator.Evaluate(Profile(a.EndProfile!.Name), a.Orientation, Profile(b.EndProfile!.Name), b.Orientation, Catalogue.Overrides).Fit;
 
     // ModuleDrawing §4.3: the far end of an asymmetric profile is mirrored, so the high side of B96 stays on
     // the same side of the track and two such modules join without mismatch.
@@ -125,7 +125,7 @@ public sealed class RegistryCatalogueTests
             Straight = 1000,
         }.Create(Catalogue);
         Assert.IsTrue(result.IsDrawn, string.Join("; ", result.Notes));
-        CollectionAssert.AreEqual(new[] { TestCatalogue.FremoSingleTrack, MmmCentred }, result.Module!.Drawing.Exits.Select(e => e.EndProfile.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { TestCatalogue.FremoSingleTrack, MmmCentred }, result.Module!.Drawing.Exits.Select(e => e.EndProfile!.Name).ToArray());
     }
 
     // Exit criterion of Phase 2: FREMO and MMM single track are classified as expected.
@@ -159,11 +159,12 @@ public sealed class RegistryCatalogueTests
 
     // The Registry's 2A00H is asymmetric too, by its track positions and screw holes, but its ground line is symmetric.
     [TestMethod]
-    public void OfTheFremoProfilesOnlyTheMountainProfileHasAnAsymmetricGroundLine()
+    public void OfTheFremoProfilesOnlyTheMountainProfilesHaveAnAsymmetricGroundLine()
     {
         var fremo = Catalogue.FindStandard(TestCatalogue.FremoH0)!.Id!.Value;
         var asymmetric = Catalogue.EndProfilesOf(fremo).Where(p => p.HasOutline() && EndProfileAnalysis.AsymmetricElements(p).HasFlag(FitDifferences.GroundLine)).Select(p => p.Designation).ToArray();
-        Assert.AreEqual(TestCatalogue.FremoSingleTrack, Assert.ContainsSingle(asymmetric), StringComparer.Ordinal);
+        // The mountain (Berg, Alp) profiles drawn in the Registry by 2026-12-10, with their slope on one side.
+        CollectionAssert.AreEquivalent(new[] { "2B00L", "Alp10", "B02", "B02H", "B02L", "B09H", "B09L", "B96H", TestCatalogue.FremoSingleTrack }, asymmetric);
         Assert.AreEqual(FitDifferences.GroundLine, EndProfileAnalysis.AsymmetricElements(Profile(TestCatalogue.FremoSingleTrack)) & ~FitDifferences.Outline);
     }
 
@@ -183,7 +184,7 @@ public sealed class RegistryCatalogueTests
         var result = ModuleAutoDraw.Create(new() { Name = "Test", Standard = standard, Straight = 1000, NumberOfThroughTracks = tracks }, catalogue);
 
         Assert.AreEqual(AutoDrawStatus.Complete, result.Status, string.Join(" ", result.Notes));
-        Assert.IsTrue(result.Module!.Drawing.Exits.All(e => e.EndProfile.Name == expectedProfile));
+        Assert.IsTrue(result.Module!.Drawing.Exits.All(e => e.EndProfile!.Name == expectedProfile));
         Assert.HasCount(tracks, result.Module.Drawing.TrackElements);
     }
 

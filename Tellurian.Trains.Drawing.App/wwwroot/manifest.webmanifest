@@ -1,6 +1,8 @@
 {
   "name": "Module Draw",
   "short_name": "Module Draw",
+  "name_localized": { "sv": "Modulritaren", "de": "Modulzeichner", "da": "Modultegneren", "nb": "Modultegneren" },
+  "short_name_localized": { "sv": "Modulritaren", "de": "Modulzeichner", "da": "Modultegneren", "nb": "Modultegneren" },
   "id": "./",
   "start_url": "./",
   "display": "standalone",

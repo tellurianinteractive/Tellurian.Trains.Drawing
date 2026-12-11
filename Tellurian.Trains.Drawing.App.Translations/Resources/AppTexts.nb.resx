@@ -507,6 +507,15 @@
   <data name="AddEndProfile" xml:space="preserve"><value>Legg til endeprofil</value></data>
   <data name="AddEndProfileHelp" xml:space="preserve"><value>Legg til enda en endeprofil på denne endeplaten, under dem den har. Den begynner som en kopi av den siste; velg endeprofilen og plasser den.</value></data>
   <data name="TrackBeyondPlate" xml:space="preserve"><value>Et spor ligger utenfor endeplaten.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Ikke funnet</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Det du leter etter, finnes dessverre ikke.</value></data>
+  <data name="InternalEndPlate" xml:space="preserve"><value>Intern endeplate</value></data>
+  <data name="InternalEndPlateHelp" xml:space="preserve"><value>Kobles til en bestemt annen modul, for eksempel neste del av en stasjon bygget som flere moduler, uten standard endeprofil. Den trenger ingen endeprofil, og i en anleggstegning kontrolleres skjøten ved at sporene flukter.</value></data>
+  <data name="TrackGauges" xml:space="preserve"><value>Sporvidde</value></data>
+  <data name="TrackGaugesHelp" xml:space="preserve"><value>Sporets sporvidder. Velg to for et spor med blandet sporvidde, for eksempel normal- og smalspor på tre skinner. Smalspor tegnes i en lysere tone.</value></data>
+  <data name="FutureExtension" xml:space="preserve"><value>Framtidig utbygging</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spor som skal fortsette på en modul som ikke er bygget ennå: der det slutter ved en endeplate, trengs ingen endeprofil, og endeprofiler tilpasses ikke etter det. Tegnes stiplet.</value></data>
+  <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: endeprofilen har et spor utenfor endeplate {1}. Flytt endeprofilen eller gjør platen bredere under Ender.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen ennå: bare endeplater</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen tegnes med endeplater like brede som bredden nedenfor. Gi dem endeprofiler i moduleditoren: klikk på en endeplate og velg endeprofilen i panelet Ender.</value></data>
   <data name="PlateWidthRequired" xml:space="preserve"><value>Angi endeplatenes bredde.</value></data>
@@ -635,6 +644,8 @@
   <data name="ImportModuleTitle" xml:space="preserve"><value>Importer modul fra DXF</value></data>
   <data name="ImportModuleIntro" xml:space="preserve"><value>Lag en modultegning av en modul som er tegnet i et CAD-program, f.eks. SketchUp, og lagret som en DXF-fil. Hjelpen (?) forteller hvordan du forbereder tegningen for best resultat.</value></data>
   <data name="ImportModuleStandardHelp" xml:space="preserve"><value>Standarden avgjør hvilke endeprofiler endeplatene kan få.</value></data>
+  <data name="ImportModuleSkp" xml:space="preserve"><value>Tegnet i SketchUp? skp2module lager modultegninger av SketchUp-filer på din Windows-PC, en hel mappe om gangen og uten å eksportere til DXF. Den trenger SketchUp installert. Åpne deretter tegningene her for å kontrollere dem.</value></data>
+  <data name="DownloadSkp2Module" xml:space="preserve"><value>Last ned skp2module</value></data>
   <data name="ChooseDxfFile" xml:space="preserve"><value>Velg DXF-fil…</value></data>
   <data name="ChooseAnotherDxfFile" xml:space="preserve"><value>Velg en annen DXF-fil…</value></data>
   <data name="ImportingModule" xml:space="preserve"><value>Importerer {0}…</value></data>

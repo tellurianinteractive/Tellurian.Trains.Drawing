@@ -5,6 +5,7 @@
       "/_framework/*",
       "/Content/*",
       "/css/*",
+      "/downloads/*",
       "/js/*",
       "/schema/*",
       "*.{png,ico,svg,json,webmanifest,wasm,dat,blat,js,css,md,zip,pdf,tdmodule,tdendprofile,tdhall,tdhallplan,tdcatalogue}"
@@ -16,6 +17,7 @@
     ".blat": "application/octet-stream",
     ".webmanifest": "application/manifest+json",
     ".md": "text/markdown; charset=utf-8",
+    ".zip": "application/zip",
     ".tdmodule": "application/vnd.tellurian.drawing+json",
     ".tdendprofile": "application/vnd.tellurian.drawing+json",
     ".tdhall": "application/vnd.tellurian.drawing+json",

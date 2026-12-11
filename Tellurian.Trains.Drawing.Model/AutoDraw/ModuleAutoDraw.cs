@@ -82,6 +82,39 @@ public static class ModuleAutoDraw
         return exit.EndProfileId is null && string.Equals(exit.EndProfile.Trim(), InternalEndProfile, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>The suffix of the Registry's summer standards, drawn as <see cref="SummerBaseStandard"/> with an add-on when the catalogue hasn't got them.</summary>
+    public const string SummerSuffix = "/SSM";
+
+    /// <summary>The standard a summer standard (<see cref="SummerSuffix"/>) is drawn as.</summary>
+    public const string SummerBaseStandard = "MMM-2R";
+
+    /// <summary>Whether the standard <paramref name="name"/> is a summer standard, drawn as <see cref="SummerBaseStandard"/>.</summary>
+    public static bool IsSummerStandard(string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        return name.Trim().EndsWith(SummerSuffix, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// The standard of <paramref name="catalogue"/> a module of the standard <paramref name="name"/> is drawn in: the one of
+    /// that name, or for a summer standard the catalogue hasn't got (<see cref="IsSummerStandard"/>), <see cref="SummerBaseStandard"/>;
+    /// null when it has none of them.
+    /// </summary>
+    public static ModuleStandard? DrawnStandard(string name, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        return catalogue.FindStandard(name.Trim()) ?? (IsSummerStandard(name) ? catalogue.FindStandard(SummerBaseStandard) : null);
+    }
+
+    /// <summary>Whether a module of the standard <paramref name="name"/> is drawn as <see cref="SummerBaseStandard"/> with an add-on: a summer standard <paramref name="catalogue"/> hasn't got.</summary>
+    public static bool IsMappedSummerStandard(string name, Catalogue catalogue)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(catalogue);
+        return IsSummerStandard(name) && catalogue.FindStandard(name.Trim()) is null;
+    }
+
     /// <summary>Draws a module from <paramref name="parameters"/>, with end profiles and standards from <paramref name="catalogue"/>.</summary>
     /// <returns>The drawn module, if any, its status and notes about assumptions and problems.</returns>
     public static AutoDrawResult Create(AutoDrawParameters parameters, Catalogue catalogue)

@@ -1,5 +1,16 @@
 # Versionshinweise
 
+## Version 0.17.0
+Veröffentlicht am 2026-12-11
+- Ein Modul, dessen Endprofil sein Kopfstück nur berührt, etwa zwei Endprofile, die nicht beide auf ein Kopfstück passen, öffnet sich wieder, statt die App anzuhalten. Die Problemliste zeigt, an welchem Ende ein Gleis außerhalb des Kopfstücks liegt.
+- Auf einem Modul mit gezeichneten Gleisen, etwa einem aus einer DXF- oder SketchUp-Datei importierten, wird ein Endprofil, das du für ein Kopfstück wählst, hinzufügst oder änderst, dort platziert, wo seine Gleise auf die zum Kopfstück gezeichneten Gleise treffen, auch umgedreht, wenn es so passt. Ein Doppelgleis mit 46 mm und eines mit 57 mm auf demselben Kopfstück bekommen je ihr eigenes Endprofil.
+- *Internes Kopfstück* im Bereich *Enden*: für ein Kopfstück, das an ein bestimmtes anderes Modul angeschlossen wird, etwa den nächsten Teil eines Bahnhofs aus mehreren Modulen, ohne Norm-Endprofil. Es braucht kein Endprofil, und in einer Anlagenzeichnung wird der Stoß daran geprüft werden, ob die Gleise fluchten.
+- *Spurweite* im Bereich *Gleis*: die Spurweiten eines Gleises, etwa H0, H0m oder H0e, und zwei für ein Gleis mit gemischter Spurweite auf drei Schienen. Schmalspur wird heller gezeichnet.
+- *Künftige Erweiterung* im Bereich *Gleis*: Ein Gleis, das auf einem noch nicht gebauten Modul weitergehen soll, braucht dort, wo es an einem Kopfstück endet, kein Endprofil. Es wird gestrichelt gezeichnet.
+- Beim Speichern einer Zeichnung, deren Datei auf der Festplatte geändert wurde, etwa von OneDrive, versucht die App zuerst noch einmal, sie an derselben Stelle zu speichern, und fragt nur dann, wo sie gespeichert werden soll, wenn das nicht gelingt.
+- SketchUp-Nutzer können das Werkzeug *skp2module* von der Seite *Modul aus DXF importieren* herunterladen und ihre SketchUp-Dateien darauf ziehen, um Modulzeichnungen zu bekommen.
+- Der Seitentitel ist in der Sprache, die du gewählt hast, auch auf Seiten, die keinen hatten, und die Seite für eine unbekannte Adresse ist übersetzt.
+
 ## Version 0.16.3
 Veröffentlicht am 2026-12-11
 - Das Speichern einer Zeichnung, deren Datei seit dem Öffnen auf der Festplatte geändert wurde, schlägt nicht mehr fehl: Die App fragt dich stattdessen, wo sie gespeichert werden soll. Fehlermeldungen zu Dateien enden nicht mehr mit „undefined“.

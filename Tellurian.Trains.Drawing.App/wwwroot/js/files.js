@@ -82,10 +82,10 @@ export async function save(text, suggestedName, extension, handleId, saveAs) {
         const stored = !saveAs && handleId ? await getHandle(handleId) : null;
         if (stored) {
             try {
-                await write(stored, text);
+                await writeInPlace(stored, text);
                 return JSON.stringify({ name: stored.name, handleId });
             } catch (e) {
-                // The file was changed, moved or deleted on disk since it was opened: save it anew instead.
+                // The file was moved or deleted on disk since it was opened, or still can't be written: save it anew instead.
                 if (!isStale(e)) throw e;
                 suggestedName = stored.name;
             }
@@ -101,6 +101,19 @@ export async function save(text, suggestedName, extension, handleId, saveAs) {
 
 function isStale(e) {
     return e?.name === 'InvalidStateError' || e?.name === 'NotFoundError';
+}
+
+// The browser keeps the state of a file as it was when it was last read, and refuses to write it (InvalidStateError)
+// when the file has changed on disk since then, e.g. when a cloud folder such as OneDrive has synced it. Reading the
+// file again brings that state up to date, so the write is tried once more before giving up.
+async function writeInPlace(handle, text) {
+    try {
+        await write(handle, text);
+    } catch (e) {
+        if (e?.name !== 'InvalidStateError') throw e;
+        await handle.getFile();
+        await write(handle, text);
+    }
 }
 
 async function write(handle, text) {

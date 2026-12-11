@@ -858,6 +858,9 @@
         },
         "width": {
           "type": "number"
+        },
+        "isInternal": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -880,7 +883,14 @@
           ]
         },
         "endProfile": {
-          "$ref": "#/$defs/CatalogueReference"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalogueReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "orientation": {
           "enum": [
@@ -921,7 +931,6 @@
       },
       "required": [
         "label",
-        "endProfile",
         "pose"
       ]
     },
@@ -2023,7 +2032,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2058,7 +2079,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2088,7 +2121,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2147,7 +2192,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2185,7 +2242,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2221,7 +2290,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2251,7 +2332,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {
@@ -2291,7 +2384,19 @@
                 "null"
               ]
             },
+            "gauges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              }
+            },
             "isNarrowGauge": {
+              "type": "boolean"
+            },
+            "isFutureExtension": {
               "type": "boolean"
             },
             "isGenerated": {

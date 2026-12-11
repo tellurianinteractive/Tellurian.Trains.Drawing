@@ -36,7 +36,7 @@ public sealed class ModuleTemplateTests
         Assert.AreEqual(AutoDrawStatus.Complete, result.Status, string.Join("; ", result.Notes));
         var drawing = result.Module!.Drawing;
         CollectionAssert.AreEqual(new[] { ModuleTemplate.FirstExit, ModuleTemplate.SecondExit }, drawing.Exits.Select(e => e.Label).ToArray());
-        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile.Id == HandMadeCatalogue.FremoSingle.Id));
+        Assert.IsTrue(drawing.Exits.All(e => e.EndProfile!.Id == HandMadeCatalogue.FremoSingle.Id));
         Assert.AreEqual(1000, Measures(result).Length!.Value, Precision);
     }
 

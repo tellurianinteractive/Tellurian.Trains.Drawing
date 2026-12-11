@@ -2,6 +2,16 @@
 
 A module drawn in a CAD program can be made into a module drawing: choose the module's **standard**, then **Choose DXF file**. The drawing is read only from its lines, so how it is drawn matters. Check the result, give the end plates their end profiles and press **Create**; the module then opens in the editor like any other.
 
+## SketchUp files without exporting: skp2module
+
+On a Windows PC with SketchUp installed, **skp2module** makes module drawings straight from SketchUp files, a whole folder at a time, without exporting to DXF. Download it with the link on this page; it needs nothing else installed.
+
+1. Unpack `skp2module.exe` from the downloaded file.
+2. Drop a SketchUp file, or a folder of them, on `skp2module.exe`, or run `skp2module "C:\My modules"` in a command window. Every SketchUp file in the folder and its subfolders becomes a module drawing (`.module.json`) beside it, and `skp2module-report.txt` tells what was found in each. In a command window, add `--catalogue` and a catalogue file, saved with *Export your catalogue…* under *Catalogue*, to also give the end plates their end profiles. `skp2module --help` lists the other options.
+3. Open the drawings here with *Open…*, check them and give the end profiles that are missing.
+
+The files are read as described below. Only shown lines are read, so hide what isn't the module, as in step 4 below; the camera, face style and export settings don't matter.
+
 ## Before you export from SketchUp
 
 These steps give the best result:
