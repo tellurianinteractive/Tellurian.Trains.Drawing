@@ -13,6 +13,11 @@ public static class LocalityDrawingCommands
     public const double DefaultPillarDiameter = 400;
     public const double DefaultPillarSide = 400;
     public const double DefaultDoorWidth = 1000;
+
+    /// <summary>The size of furniture and no-go zones added to be measured rather than drawn, mm.</summary>
+    public const double DefaultAreaWidth = 2000;
+    public const double DefaultAreaDepth = 1000;
+
     public const double DefaultEmergencyExitWidth = 1200;
 
     /// <summary>Replaces the walls, e.g. with a newly drawn outline; refused unless the path is closed.</summary>
@@ -93,6 +98,16 @@ public static class LocalityDrawingCommands
 
     public static IEditCommand<LocalityDrawing> AddNoGoZone(PathDrawing area, string reason) =>
         new EditCommand<LocalityDrawing>("Add no-go zone", locality => area.IsClosed ? locality.With(h => h.Add(new NoGoZone { Area = area, Reason = reason })) : locality);
+
+    /// <summary>Replaces the area of an obstacle or no-go zone, e.g. with one of typed measures (<see cref="AreaMeasures"/>); any other item is left as it is.</summary>
+    public static IEditCommand<LocalityDrawing> SetArea(LocalityDrawingItem item, PathDrawing area) =>
+        new EditCommand<LocalityDrawing>("Change area", locality => item switch
+        {
+            _ when !area.IsClosed => locality,
+            { Kind: LocalityDrawingItemKind.Obstacle } when item.Index < locality.Obstacles.Count => locality.With(h => h.Obstacles[item.Index] = h.Obstacles[item.Index].With(o => o.Area = area)),
+            { Kind: LocalityDrawingItemKind.NoGoZone } when item.Index < locality.NoGoZones.Count => locality.With(h => h.NoGoZones[item.Index] = h.NoGoZones[item.Index].With(z => z.Area = area)),
+            _ => locality,
+        });
 
     /// <summary>Adds a door or emergency exit in the wall closest to <paramref name="point"/>, heading into the locality.</summary>
     public static IEditCommand<LocalityDrawing> AddDoor(Point point, DoorKind kind) =>

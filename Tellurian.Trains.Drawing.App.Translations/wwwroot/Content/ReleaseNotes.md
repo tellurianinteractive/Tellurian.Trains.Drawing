@@ -1,5 +1,11 @@
 # Release Notes
 
+## Release 0.19.0
+Released 2026-12-12
+- In a locality drawing, pillars, furniture and no-go zones of any shape are placed and sized exactly by typing their measures. A rectangle has a width, depth and rotation, and is placed by its centre or by the corner you have measured from the walls; any other shape has a table of its corners. Corners are numbered in the drawing.
+- *Add by measures* adds a pillar, furniture or a no-go zone without clicking in the drawing.
+- The table of walls shows all digits of X and Y.
+
 ## Release 0.18.0
 Released 2026-12-12
 - *New layout drawing…* on the start page: choose a locality drawing, and add modules from files, a ZIP archive or a folder. Select a module to correct it in the module editor, and take the changes back to the layout drawing with *Update the layout drawing*. Placing the modules in the locality comes in a later version.

@@ -492,7 +492,7 @@
   <data name="AboutThisPage" xml:space="preserve"><value>Om denne siden</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Det finnes ingen hjelp for denne siden ennå.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Hvor langt inn i lokalet området foran døren skal holdes fritt.</value></data>
-  <data name="RotationHelp" xml:space="preserve"><value>Hvor mye søylen er dreid mot klokken, i grader.</value></data>
+  <data name="RotationHelp" xml:space="preserve"><value>Hvor mye det er dreid mot klokken, i grader.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>En ny lengde flytter hjørnet der veggen slutter.</value></data>
   <data name="JointDistanceHelp" xml:space="preserve"><value>Der grensen krysser sporet, målt langs sporet fra modulens første ende.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Antall seksjoner</value></data>
@@ -810,4 +810,11 @@
   <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Nøkkelen er ikke komplett. Kopier hele fra brukerinnstillingene dine i Modulregisteret.</value></data>
   <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Modulregisteret godtar ikke nøkkelen. Kopier den på nytt fra brukerinnstillingene dine der, og sørg for at du har fått API-tilgang. Kontroller den igjen først når noe er endret: to forsøk med feil nøkkel sperrer deg i en uke.</value></data>
   <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} modul(er) i anlegget vedlikeholdes i Modulregisteret. For å lagre endringer av dem der trenger du en gyldig API-nøkkel i Innstillinger. Uten en lagrer du en endret modul i en fil og laster den opp på Modulregisterets nettsted.</value></data>
+  <data name="PositionOf" xml:space="preserve"><value>Posisjon for</value></data>
+  <data name="PositionOfHelp" xml:space="preserve"><value>Punktet som X og Y gjelder for. Det blir der det er når du endrer bredde, dybde eller dreining. Hjørnene er nummerert i tegningen.</value></data>
+  <data name="AreaCentre" xml:space="preserve"><value>Midten</value></data>
+  <data name="CornerNumber" xml:space="preserve"><value>Hjørne {0}</value></data>
+  <data name="AreaMeasuresHelp" xml:space="preserve"><value>X og Y angis i de samme koordinatene som hjørnene på veggene.</value></data>
+  <data name="AddByMeasures" xml:space="preserve"><value>Legg til etter mål</value></data>
+  <data name="AddByMeasuresHelp" xml:space="preserve"><value>Legger det til midt i lokalet, og du skriver inn plassering og størrelse i stedet for å klikke.</value></data>
 </root>

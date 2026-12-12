@@ -12,6 +12,8 @@ Rita lokalen där modulerna ska ställas upp: väggar, pelare, inredning, dörra
 
 Medan du klickar på hörn tar Backsteg bort det senaste och Escape avbryter. Med **Bågar** ikryssat blir de följande delarna bågar som fortsätter mjukt från delen före. Raden längst ner i panelen berättar vad det valda verktyget gör.
 
+Vill du skriva måtten i stället för att klicka väljer du en pelare, *Inredning* eller *Spärrad yta* och trycker på **Lägg till med mått**: den läggs till mitt i lokalen och väljs, och du skriver in läge och storlek i egenskaperna.
+
 ## Fästrutnät
 
 Punkter fästs mot ett rutnät av vald storlek, 0,1 m om du inte väljer något annat, vilket gör det lätt att rita rektanglar. Med *Av* följer rutnätet zoomen, och punkter fästs bara när de är nära det.

@@ -12,6 +12,8 @@ Tegn lokalet der modulene skal settes opp: vegger, søyler, inventar, dører og 
 
 Mens du klikker på hjørner, fjerner Backspace det siste og Escape avbryter. Med **Buer** krysset av blir de neste delene buer som fortsetter jevnt fra delen før. Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 
+Vil du skrive inn målene i stedet for å klikke, velger du en søyle, *Inventar* eller *Sperret område* og trykker på **Legg til etter mål**: det legges til midt i lokalet og velges, og du skriver inn plassering og størrelse i egenskapene.
+
 ## Festerutenett
 
 Punkter festes til et rutenett med valgt størrelse, 0,1 m hvis du ikke velger noe annet; det gjør det lett å tegne rektangler. Med *Av* følger rutenettet zoomen, og punkter festes bare når de er nær det.

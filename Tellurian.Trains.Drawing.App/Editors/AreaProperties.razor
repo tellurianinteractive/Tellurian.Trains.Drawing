@@ -1,0 +1,108 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.Editing.LocalityDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+
+@* The measures of an obstacle's or no-go zone's area (HA-9), in the locality's coordinates as in the table of walls: where a
+   reference point of it is, the size and rotation of a rectangle, the diameter of a circle, and the corners of any other shape.
+   Key it by the item, so that the reference point is chosen anew for another item. *@
+@if (AreaMeasures.TryGetCircle(Area, out var centre, out var diameter))
+{
+    <NumberField Id="area-x" Label="@T["CentreX"]" Value="centre.X" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(PathDrawing.Circle(new(v, centre.Y), diameter))" />
+    <NumberField Id="area-y" Label="@T["CentreY"]" Value="centre.Y" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(PathDrawing.Circle(new(centre.X, v), diameter))" />
+    <NumberField Id="area-diameter" Label="@T["LocalityDrawingDiameter"]" Value="diameter" Min="AreaMeasures.MinimumSize" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(PathDrawing.Circle(centre, v))" />
+}
+else
+{
+    var corners = PathCorners.From(Area);
+    var isRectangle = Area.TryGetRectangle(out _, out var width, out var depth, out var turn);
+    var reference = Reference(corners, isRectangle);
+    var position = AreaMeasures.PositionOf(Area, reference);
+    <label class="property-label" for="area-reference">@T["PositionOf"]<FieldHelp Text="@T.Help("PositionOf")" /></label>
+    <select id="area-reference" value="@reference.ToString(CultureInfo.InvariantCulture)" @onchange="ChooseReference">
+        @if (isRectangle)
+        {
+            <option value="@AreaMeasures.Centre.ToString(CultureInfo.InvariantCulture)">@T["AreaCentre"]</option>
+        }
+        @for (var i = 0; i < corners.Corners.Count; i++)
+        {
+            <option value="@i.ToString(CultureInfo.InvariantCulture)">@T.Format("CornerNumber", i + 1)</option>
+        }
+    </select>
+    <NumberField Id="area-x" Label="X" Value="position.X" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(AreaMeasures.MovedTo(Area, reference, new(v, position.Y)))" />
+    <NumberField Id="area-y" Label="Y" Value="position.Y" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(AreaMeasures.MovedTo(Area, reference, new(position.X, v)))" />
+    @if (isRectangle)
+    {
+        <NumberField Id="area-width" Label="@T["LocalityDrawingWidth"]" Value="width" Min="AreaMeasures.MinimumSize" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(AreaMeasures.Resized(Area, reference, v, depth))" />
+        <NumberField Id="area-depth" Label="@T["LocalityDrawingDepth"]" Value="depth" Min="AreaMeasures.MinimumSize" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(AreaMeasures.Resized(Area, reference, width, v))" />
+        <NumberField Id="area-rotation" Label="@T["Rotation"]" Help="@T.Help("Rotation")" Value="turn.Signed.Degrees" Unit="°" Quantity="Quantity.Angle" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(AreaMeasures.Turned(Area, reference, new(v)))" />
+    }
+    else
+    {
+        <div class="area-corners">
+            <table class="plate-points corner-table" id="area-corners">
+                <thead><tr><th>#</th><th>X (m)</th><th>Y (m)</th><th>@T["WallLength"] (m)</th><th>@T["WallArc"]</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < corners.Corners.Count; i++)
+                    {
+                        var index = i;
+                        var corner = corners.Corners[i];
+                        var sweep = corners.Sweeps[i];
+                        <tr class="@(index == reference ? "selected" : null)">
+                            <td><button type="button" class="link" title="@T["PositionOf"]" @onclick="() => _reference = index">@(index + 1)</button></td>
+                            <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corner.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithCorner(index, new(v, corner.Y)))" /></td>
+                            <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corner.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithCorner(index, new(corner.X, v)))" /></td>
+                            <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corners.LengthOf(index)" Min="AreaMeasures.MinimumSize" ReadOnly="@(sweep != 0)" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithLength(index, v))" /></td>
+                            <td><NumberField Label="" Unit="°" Quantity="Quantity.Angle" Decimals="1" Value="sweep" Min="-359" Max="359" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithSweep(index, v))" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <div class="area-corners pane-buttons">
+        <button type="button" id="area-add-corner" @onclick="() => AddCornerAsync(corners, reference)">@T["AddCorner"]</button>
+        @if (!isRectangle)
+        {
+            <button type="button" id="area-delete-corner" disabled="@(corners.Corners.Count <= corners.MinimumCorners)" @onclick="() => ChangeAsync(corners.WithoutCorner(reference))">@T["DeleteCorner"]</button>
+        }
+    </div>
+    <p class="area-corners pane-help">@T["AreaMeasuresHelp"]</p>
+}
+
+@code {
+    private int? _reference;
+
+    /// <summary>The area, a closed path in the locality's coordinates.</summary>
+    [Parameter, EditorRequired] public PathDrawing Area { get; set; } = default!;
+
+    /// <summary>Raised with the changed area.</summary>
+    [Parameter] public EventCallback<PathDrawing> AreaChanged { get; set; }
+
+    /// <summary>Whether a rectangle's position is that of its centre until the user chooses, as for a pillar; otherwise that of its first corner.</summary>
+    [Parameter] public bool IsCentreFirst { get; set; }
+
+    /// <summary>The point that the position is of: the one chosen, while the area has it.</summary>
+    private int Reference(PathCorners corners, bool isRectangle)
+    {
+        var chosen = _reference ?? (IsCentreFirst ? AreaMeasures.Centre : 0);
+        return chosen == AreaMeasures.Centre && !isRectangle ? 0 : Math.Min(chosen, corners.Corners.Count - 1);
+    }
+
+    private void ChooseReference(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value as string, NumberStyles.Integer, CultureInfo.InvariantCulture, out var reference)) _reference = reference;
+    }
+
+    /// <summary>Adds a corner in the middle of the side after the reference corner, which makes a rectangle a shape with corners of its own.</summary>
+    private Task AddCornerAsync(PathCorners corners, int reference)
+    {
+        var side = Math.Max(0, reference);
+        _reference = side + 1;
+        return ChangeAsync(corners.WithCornerInserted(side));
+    }
+
+    private Task ChangeAsync(PathCorners? corners) => ChangeAsync(corners?.ToDrawing());
+
+    /// <summary>Raises the change; nothing for a measure that the shape can't have.</summary>
+    private Task ChangeAsync(PathDrawing? area) => area is null ? Task.CompletedTask : AreaChanged.InvokeAsync(area);
+}

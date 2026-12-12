@@ -61,6 +61,17 @@
                                 break;
                         }
                     }
+                    @* The numbers of the selected area's corners, as in its properties. *@
+                    @if (SelectedArea is { } area && !AreaMeasures.TryGetCircle(area, out _, out _))
+                    {
+                        var middle = area.ToPath().Bounds.Center;
+                        var areaCorners = PathCorners.From(area).Corners;
+                        @for (var i = 0; i < areaCorners.Count; i++)
+                        {
+                            var outwards = areaCorners[i] - middle;
+                            <WorldText At="@(outwards.Length < Tolerance.Length ? areaCorners[i] : areaCorners[i] + outwards.Normalized * _view.ToWorld(CornerNumberPixels))" Text="@((i + 1).ToString(CultureInfo.CurrentCulture))" Size="_view.ToWorld(DimensionTextPixels)" Class="area-corner-number" />
+                        }
+                    }
                     @if (Snapped is { } snap)
                     {
                         <circle class="editor-snap" cx="@SvgPath.Number(snap.Point.X)" cy="@SvgPath.Number(snap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
@@ -92,6 +103,12 @@
                 {
                     <label class="inline"><input type="checkbox" id="arc-mode" checked="@(path.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
                 }
+                @if (_activeTool is LocalityDrawingTool.RoundPillar or LocalityDrawingTool.SquarePillar or LocalityDrawingTool.Furniture or LocalityDrawingTool.NoGoZone)
+                {
+                    <div class="pane-buttons">
+                        <button type="button" id="add-by-measures" title="@T["AddByMeasuresHelp"]" @onclick="AddByMeasures">@T["AddByMeasures"]</button>
+                    </div>
+                }
                 <label class="stacked">
                     <span>@T["SnapGrid"]</span>
                     <select id="snap-grid" value="@_gridSpacing.ToString(CultureInfo.InvariantCulture)" @onchange="ChooseGridAsync">
@@ -120,7 +137,7 @@
                         <NumberField Label="@T["LocalityDrawingDepth"]" Value="localityDepth" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetRectangle(localityWidth, v))" />
                     </div>
                 }
-                <table class="plate-points wall-corners">
+                <table class="plate-points corner-table wall-corners">
                     <thead><tr><th>#</th><th>X (m)</th><th>Y (m)</th><th>@T["WallLength"] (m)</th><th>@T["WallArc"]</th></tr></thead>
                     <tbody>
                         @for (var i = 0; i < walls.Corners.Count; i++)
@@ -162,20 +179,7 @@
                             }
                         </select>
                         <TextField Label="@T["Label"]" Value="@obstacle.Label" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Label = Trimmed(v))))" />
-                        @if (obstacle.TryGetCircle(out var circleCenter, out var diameter))
-                        {
-                            <NumberField Label="@T["CentreX"]" Value="circleCenter.X" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Circle(new(v, circleCenter.Y), diameter))))" />
-                            <NumberField Label="@T["CentreY"]" Value="circleCenter.Y" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Circle(new(circleCenter.X, v), diameter))))" />
-                            <NumberField Label="@T["LocalityDrawingDiameter"]" Value="diameter" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Circle(circleCenter, v))))" />
-                        }
-                        else if (obstacle.TryGetRectangle(out var center, out var width, out var depth, out var turn))
-                        {
-                            <NumberField Label="@T["CentreX"]" Value="center.X" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Rectangle(new(v, center.Y), width, depth, turn))))" />
-                            <NumberField Label="@T["CentreY"]" Value="center.Y" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Rectangle(new(center.X, v), width, depth, turn))))" />
-                            <NumberField Label="@T["LocalityDrawingWidth"]" Value="width" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Rectangle(center, v, depth, turn))))" />
-                            <NumberField Label="@T["LocalityDrawingDepth"]" Value="depth" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Rectangle(center, width, v, turn))))" />
-                            <NumberField Label="@T["Rotation"]" Help="@T.Help("Rotation")" Value="turn.Signed.Degrees" Unit="°" Quantity="Quantity.Angle" InvalidText="@T["InvalidNumber"]" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Area = PathDrawing.Rectangle(center, width, depth, new(v)))))" />
-                        }
+                        <AreaProperties @key="item" Area="obstacle.Area" IsCentreFirst="@(obstacle.Kind == ObstacleKind.Pillar)" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
                         break;
                     case { Kind: LocalityDrawingItemKind.Door } item when item.Index < locality.Doors.Count:
                         var door = locality.Doors[item.Index];
@@ -211,6 +215,7 @@
                     case { Kind: LocalityDrawingItemKind.NoGoZone } item when item.Index < locality.NoGoZones.Count:
                         var zone = locality.NoGoZones[item.Index];
                         <TextField Label="@T["NoGoReason"]" Value="@zone.Reason" ValueChanged="v => { if (!string.IsNullOrWhiteSpace(v)) Apply(LocalityDrawingCommands.SetNoGoZone(item.Index, zone.With(edited => edited.Reason = v.Trim()))); }" />
+                        <AreaProperties @key="item" Area="zone.Area" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
                         break;
                     case { Kind: LocalityDrawingItemKind.Corner } item when item.Index < Corners.Corners.Count:
                         var point = Corners.Corners[item.Index];
@@ -421,6 +426,16 @@ else
     /// <summary>The one selected item, or the item of the one selected handle.</summary>
     private LocalityDrawingItem? SingleSelected => _selection.Count == 1 ? _selection.Items[0].Owner : null;
 
+    /// <summary>The area, as shown, of the one selected obstacle or no-go zone.</summary>
+    private PathDrawing? SelectedArea => SingleSelected switch
+    {
+        { Kind: LocalityDrawingItemKind.Obstacle } item when item.Index < Shown.Obstacles.Count => Shown.Obstacles[item.Index].Area,
+        { Kind: LocalityDrawingItemKind.NoGoZone } item when item.Index < Shown.NoGoZones.Count => Shown.NoGoZones[item.Index].Area,
+        _ => null,
+    };
+
+    private const double CornerNumberPixels = 14;
+
     private string SelectionTitle => SingleSelected is { } item ? T[$"LocalityDrawingItem_{item.Kind}"] : T["LocalityDrawingProperties"];
 
     private string Status => _activeTool switch
@@ -561,6 +576,26 @@ else
     {
         Active.Cancel();
         _document!.Redo();
+    }
+
+    /// <summary>
+    /// Adds what the chosen tool draws, of a usual size in the middle of the locality, and selects it, so that its place and
+    /// size can be typed instead of clicked.
+    /// </summary>
+    private void AddByMeasures()
+    {
+        var middle = _document!.Current.Outline.ToPath().Bounds.Center;
+        var area = PathDrawing.Rectangle(middle, LocalityDrawingCommands.DefaultAreaWidth, LocalityDrawingCommands.DefaultAreaDepth, Angle.Zero);
+        Apply(_activeTool switch
+        {
+            LocalityDrawingTool.RoundPillar => LocalityDrawingCommands.AddRoundPillar(middle),
+            LocalityDrawingTool.SquarePillar => LocalityDrawingCommands.AddRectangularPillar(middle),
+            LocalityDrawingTool.NoGoZone => LocalityDrawingCommands.AddNoGoZone(area, T["NoGoDefaultReason"]),
+            _ => LocalityDrawingCommands.AddFurniture(area),
+        });
+        var isZone = _activeTool == LocalityDrawingTool.NoGoZone;
+        Choose(LocalityDrawingTool.Select);
+        _selection.Select(isZone ? LocalityDrawingItem.NoGoZone(_document.Current.NoGoZones.Count - 1) : LocalityDrawingItem.Obstacle(_document.Current.Obstacles.Count - 1));
     }
 
     private void DeleteSelection()

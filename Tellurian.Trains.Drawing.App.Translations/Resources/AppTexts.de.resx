@@ -492,7 +492,7 @@
   <data name="AboutThisPage" xml:space="preserve"><value>Über diese Seite</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Für diese Seite gibt es noch keine Hilfe.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Wie weit in den Raum hinein die Fläche vor der Tür frei bleiben muss.</value></data>
-  <data name="RotationHelp" xml:space="preserve"><value>Wie weit die Säule gegen den Uhrzeigersinn gedreht ist, in Grad.</value></data>
+  <data name="RotationHelp" xml:space="preserve"><value>Wie weit es gegen den Uhrzeigersinn gedreht ist, in Grad.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>Eine neue Länge verschiebt die Ecke, an der die Wand endet.</value></data>
   <data name="JointDistanceHelp" xml:space="preserve"><value>Wo die Grenze das Gleis kreuzt, entlang des Gleises vom ersten Ende des Moduls gemessen.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Anzahl Segmente</value></data>
@@ -810,4 +810,11 @@
   <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Der Schlüssel ist nicht vollständig. Kopiere ihn ganz aus deinen Benutzereinstellungen im Modulregister.</value></data>
   <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Das Modulregister akzeptiert den Schlüssel nicht. Kopiere ihn erneut aus deinen Benutzereinstellungen dort und stelle sicher, dass du API-Zugriff bekommen hast. Prüfe ihn erst wieder, wenn sich etwas geändert hat: Zwei Versuche mit einem falschen Schlüssel sperren dich für eine Woche.</value></data>
   <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} Modul(e) der Anlage werden im Modulregister gepflegt. Um Änderungen an ihnen dort zu speichern, brauchst du einen gültigen API-Schlüssel in den Einstellungen. Ohne ihn speicherst du ein geändertes Modul in einer Datei und lädst sie auf der Website des Modulregisters hoch.</value></data>
+  <data name="PositionOf" xml:space="preserve"><value>Position von</value></data>
+  <data name="PositionOfHelp" xml:space="preserve"><value>Der Punkt, für den X und Y gelten. Er bleibt, wo er ist, wenn du Breite, Tiefe oder Drehung änderst. Die Ecken sind in der Zeichnung nummeriert.</value></data>
+  <data name="AreaCentre" xml:space="preserve"><value>Mitte</value></data>
+  <data name="CornerNumber" xml:space="preserve"><value>Ecke {0}</value></data>
+  <data name="AreaMeasuresHelp" xml:space="preserve"><value>X und Y haben dieselben Koordinaten wie die Ecken der Wände.</value></data>
+  <data name="AddByMeasures" xml:space="preserve"><value>Nach Maß hinzufügen</value></data>
+  <data name="AddByMeasuresHelp" xml:space="preserve"><value>Fügt es in der Mitte des Raums hinzu, und du gibst Position und Größe ein, statt sie zu klicken.</value></data>
 </root>
