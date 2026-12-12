@@ -52,6 +52,7 @@ public sealed class CatalogueLocalityTests
     public void WithoutLocalitiesThePageSaysHowToGetThem()
     {
         using var context = new AppTestContext();
+        context.UseApiKey();
         var page = context.Render<CataloguePage>(p => p.Add(x => x.Section, "localities"));
 
         StringAssert.Contains(page.Find("#no-localities").TextContent, "Fetch from the Module Registry");
@@ -94,7 +95,7 @@ public sealed class CatalogueLocalityTests
     public async Task ADrawingOfAVenueIsSavedInTheCatalogueAndUploaded()
     {
         using var context = new AppTestContext();
-        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
+        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key", AcceptedApiKey = "secret-key" });
         var venue = Venue();
         Add(context, venue);
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(ModuleDrawFiles.Serialize(venue.NewDrawing(20000, 12000)));

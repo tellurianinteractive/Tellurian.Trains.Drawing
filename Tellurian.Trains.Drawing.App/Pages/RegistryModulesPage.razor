@@ -1,0 +1,129 @@
+@page "/registry/modules"
+@using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.App.Settings
+@inject RegistryDrawingService Drawings
+@inject SettingsService Settings
+@inject NavigationManager Navigation
+
+@* The modules in the Module Registry that the user may edit, by owner: a drawing is opened in the module editor and saved
+   there again, and a missing one is drawn (EX-11). Only with a valid API key. *@
+<PageTitle>@T["RegistryModulesTitle"]</PageTitle>
+<ApiKeyWatch OnChanged="() => { }" />
+
+<h1>@T["RegistryModulesTitle"] <HelpButton For="RegistryModules" /></h1>
+<ApiKeyNote />
+
+@if (Settings.HasValidApiKey)
+{
+    <p class="note">@T["RegistryModulesIntro"]</p>
+    <div class="form">
+        <OwnerSearch Scale="@_scale" OnSelected="LoadAsync" />
+    </div>
+    @if (_error is not null)
+    {
+        <p class="error" role="alert">@_error</p>
+    }
+    @if (_owner is not null)
+    {
+        <h2 id="modules-owner">@_owner.Name</h2>
+        @if (_modules is null)
+        {
+            <LoadingRing Text="@T["LoadingModules"]" />
+        }
+        else if (_modules.Count == 0)
+        {
+            <p class="empty" id="no-registry-modules">@T["NoRegistryTargets_Module"]</p>
+        }
+        else
+        {
+            <ul class="item-list" id="registry-modules">
+                @foreach (var module in _modules)
+                {
+                    <li @key="module.Id">
+                        <b>@module.Title</b>
+                        @if (!module.HasDrawing)
+                        {
+                            <span class="badge unsaved">@T["NoDrawing"]</span>
+                        }
+                        <span class="actions">
+                            @if (module.HasDrawing)
+                            {
+                                <BusyButton Busy="_busy" Key="@($"open-{module.Id}")" Class="primary" id="@($"open-{module.Id}")" OnClick="() => OpenAsync(module)">@T["OpenDrawing"]</BusyButton>
+                            }
+                            else
+                            {
+                                <a class="button primary" id="@($"draw-{module.Id}")" href="@NewModulePage.UrlFor(module)">@T["CreateDrawing"]</a>
+                            }
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+    }
+}
+
+@code {
+    public const string Url = "registry/modules";
+
+    private readonly BusyState _busy = new();
+    private RegistryModuleOwner? _owner;
+    private IReadOnlyList<RegistryChoice>? _modules;
+    private string? _scale;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _scale = await Settings.ScaleAsync();
+        }
+        catch (StorageException ex)
+        {
+            _error = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private Task LoadAsync(RegistryModuleOwner owner) => RunAsync(async () =>
+    {
+        _owner = owner;
+        _modules = null;
+        StateHasChanged();
+        IReadOnlyList<RegistryChoice> modules = [];
+        try
+        {
+            modules = await Drawings.ModulesAsync(owner, _scale);
+        }
+        finally
+        {
+            // Another owner may have been chosen meanwhile.
+            if (_owner == owner) _modules = modules;
+        }
+    });
+
+    private Task OpenAsync(RegistryChoice module) => RunAsync(async () =>
+    {
+        if (await Drawings.OpenModuleAsync(module) is { } draft) Navigation.NavigateTo(DrawingPage.Url(draft.Id));
+        else _error = T.Format("RegistryDrawingNotFound", module.Title);
+    });
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        _error = null;
+        try
+        {
+            await action();
+        }
+        catch (ModuleRegistryException ex)
+        {
+            _error = T.Format(ex.TextKey, ex.Message);
+        }
+        catch (DrawingFileException ex)
+        {
+            _error = ex.Message;
+        }
+        catch (StorageException ex)
+        {
+            _error = T.Format("StorageError", ex.Message);
+        }
+    }
+}

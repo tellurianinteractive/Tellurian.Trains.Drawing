@@ -80,6 +80,24 @@ public sealed class EndProfileEditorTests
     }
 
     [TestMethod]
+    public void PlatePointsInTheSamePlaceAreShownAsAProblem()
+    {
+        using var context = new AppTestContext();
+        var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("DOUBLE POINT").With(edited =>
+        {
+            edited.Plate = new PlateShape([new(-100, -10), new(0, -10), new(0, -10), new(100, -10)], -80);
+            edited.Tracks = [];
+            edited.ScrewHoles = [];
+        });
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile)).Result;
+
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.WaitForElement("#symmetry");
+        StringAssert.Contains(page.Find(".end-profile-problems").TextContent, "Points 2 and 3 of the plate's top edge are in the same place");
+    }
+
+    [TestMethod]
     public void ACatalogueProfileHasNoProblems()
     {
         using var context = new AppTestContext();
@@ -166,7 +184,7 @@ public sealed class EndProfileEditorTests
     public async Task ARegistryProfileIsUploadedToTheRegistry()
     {
         using var context = new AppTestContext();
-        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
+        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key", AcceptedApiKey = "secret-key" });
         var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).Copy("REGISTRY-42").With(p =>
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 42));
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
@@ -183,7 +201,7 @@ public sealed class EndProfileEditorTests
     public async Task ARegistryProfileEditedFromTheCatalogueKeepsItsRegistryId()
     {
         using var context = new AppTestContext();
-        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key" });
+        await context.Services.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().SaveAsync(new() { ApiKey = "secret-key", AcceptedApiKey = "secret-key" });
         var profile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack).With(p =>
             p.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId, 7));
         await context.Services.GetRequiredService<CatalogueService>().SaveEndProfileAsync(profile);

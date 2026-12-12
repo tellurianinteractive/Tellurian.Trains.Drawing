@@ -11,3 +11,5 @@ Hver række er et hjørne og væggen derfra til næste hjørne; den sidste væg 
 - **Bue**: 0° for en lige væg. En anden vinkel gør væggen buet; positive og negative vinkler buer den til hver sin side.
 
 **Tilføj hjørne** tilføjer et hjørne i den markerede væg, eller i den sidste væg, når ingen er markeret. **Slet hjørne** sletter det markerede hjørne; et lokale har altid mindst tre.
+
+To hjørner kan ligge samme sted, f.eks. mens du skriver **X** og derefter **Y** for et nyt hjørne. Væggen mellem dem har ingen længde, hvilket står i problemlisten i bjælken øverst og markeres med en stiplet cirkel, indtil du flytter eller sletter et af hjørnerne.

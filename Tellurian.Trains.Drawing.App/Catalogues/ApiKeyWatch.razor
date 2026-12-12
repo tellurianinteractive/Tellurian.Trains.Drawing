@@ -1,0 +1,29 @@
+@using Tellurian.Trains.Drawing.App.Settings
+@implements IDisposable
+@inject SettingsService Settings
+
+@* Put on a page that uses the Module Registry: reads the settings, and renders the page again when the API key turns out to
+   be valid or not (SettingsService.HasValidApiKey), e.g. when it is checked while the page is shown. *@
+
+@code {
+    /// <summary>Raised when the settings have been read or changed; being an event of the page, it renders the page.</summary>
+    [Parameter, EditorRequired] public EventCallback OnChanged { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Settings.Changed += Notify;
+        try
+        {
+            await Settings.GetAsync();
+            await OnChanged.InvokeAsync();
+        }
+        catch (StorageException)
+        {
+            // Without settings there is no API key; the page tells about the storage itself.
+        }
+    }
+
+    private void Notify() => _ = InvokeAsync(() => OnChanged.InvokeAsync());
+
+    public void Dispose() => Settings.Changed -= Notify;
+}

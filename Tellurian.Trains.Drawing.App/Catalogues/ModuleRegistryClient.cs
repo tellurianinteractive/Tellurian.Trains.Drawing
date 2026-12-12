@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Microsoft.AspNetCore.Components.WebAssembly.Http;
 
 namespace Tellurian.Trains.Drawing.App.Catalogues;
@@ -12,7 +13,9 @@ namespace Tellurian.Trains.Drawing.App.Catalogues;
 /// <item>its catalogue (CA-5), the module standards and end profiles, and the meeting venues of the user's country, as a catalogue file, imported as any catalogue file
 /// is (CA-3), with the user's API key (AP-8);</item>
 /// <item>saving an end profile drawing (EX-11), with the user's API key (AP-8), for users who may manage end profiles;</item>
-/// <item>saving the locality drawing of a meeting venue (EX-11), with the user's API key, for users who may edit the locality.</item>
+/// <item>saving the locality drawing of a meeting venue (EX-11), with the user's API key, for users who may edit the locality;</item>
+/// <item>the meeting layouts with registered modules, and all modules of one with their drawings (HP-2), for any user with an API key;</item>
+/// <item>saving the drawing of a module (EX-11), and what a module without one can be drawn from, for users who may edit the module.</item>
 /// </list>
 /// A browser doesn't tell why a request failed (CORS, server down, offline and so on all give the same error), so
 /// the client works it out when one does (<see cref="ModuleRegistryFailure"/>).
@@ -26,6 +29,25 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
 
     /// <summary>The Registry's catalogue, <c>GET /api/catalogue</c>, with the optional filters <c>scale</c> and <c>country</c>.</summary>
     public const string CatalogueUrl = ApiUrl + "/catalogue";
+
+    /// <summary>
+    /// The Registry's start page, for finding out whether it answers at all. Not under <see cref="ApiUrl"/>: a call there
+    /// without an API key counts towards blocking the user's address.
+    /// The Registry lets only its own pages read it (Cross-Origin-Resource-Policy), so a blocked answer can look as if the Registry
+    /// were unreachable; the text of <see cref="ModuleRegistryFailure.Unreachable"/> covers both.
+    /// </summary>
+    public const string SiteUrl = "https://moduleregistry.azurewebsites.net/";
+
+    /// <summary>Raised with the API key when the Registry answers that it isn't valid, so that it isn't sent again.</summary>
+    public event Func<string, Task>? KeyRejected;
+
+    /// <summary>
+    /// Asks the Registry for something small that every user may have, to find out whether it accepts <paramref name="apiKey"/>:
+    /// the owners in a country that doesn't exist, which are only the user.
+    /// </summary>
+    /// <exception cref="ModuleRegistryException">It doesn't accept the key (<see cref="KeyRejected"/> is raised too), or couldn't be reached.</exception>
+    public virtual async Task CheckKeyAsync(string apiKey, CancellationToken cancellationToken = default) =>
+        _ = await GetAsync(new($"{ApiUrl}/modules/owners?country=none"), RegistryJsonContext.Default.ListRegistryModuleOwner, apiKey, cancellationToken);
 
     /// <summary>The header with the user's API key.</summary>
     public const string ApiKeyHeader = "X-API-Key";
@@ -52,6 +74,99 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     /// <summary>Where the drawing of the Registry's locality <paramref name="localityId"/> is saved: <c>POST /api/localities/{id}/drawing</c>.</summary>
     public static Uri LocalityDrawingAddress(int localityId) => new($"{ApiUrl}/localities/{localityId}/drawing");
 
+    /// <summary>Where the drawing of the Registry's module <paramref name="moduleId"/> is saved: <c>POST /api/modules/{id}/drawing</c>.</summary>
+    public static Uri ModuleDrawingAddress(int moduleId) => new($"{ApiUrl}/modules/{moduleId}/drawing");
+
+    /// <summary>The measures and exits that the Registry's module <paramref name="moduleId"/> can be drawn from: <c>GET /api/modules/{id}/autodraw</c>.</summary>
+    public static Uri AutoDrawAddress(int moduleId) => new($"{ApiUrl}/modules/{moduleId}/autodraw");
+
+    /// <summary>The meeting layouts with registered modules, <c>GET /api/layouts</c>, limited to <paramref name="scale"/> (a short name) when given.</summary>
+    public static Uri LayoutsAddress(string? scale) =>
+        new(string.IsNullOrWhiteSpace(scale) ? $"{ApiUrl}/layouts" : $"{ApiUrl}/layouts?scale={Uri.EscapeDataString(scale.Trim())}");
+
+    /// <summary>All modules registered for the meeting layout <paramref name="layoutId"/>: <c>GET /api/layouts/{id}/modules</c>.</summary>
+    public static Uri LayoutModulesAddress(int layoutId) => new($"{ApiUrl}/layouts/{layoutId}/modules");
+
+    /// <summary>The meeting layouts with registered modules, from when registration opens until the meeting has ended.</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with layouts.</exception>
+    public virtual async Task<IReadOnlyList<RegistryLayout>> LayoutsAsync(string? scale, string apiKey, CancellationToken cancellationToken = default) =>
+        await GetAsync(LayoutsAddress(scale), RegistryJsonContext.Default.ListRegistryLayout, apiKey, cancellationToken) ?? [];
+
+    /// <summary>All modules registered for the meeting layout <paramref name="layoutId"/>, also those without a drawing; null when there is no such layout (any more).</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with modules.</exception>
+    public virtual Task<RegistryLayoutModules?> LayoutModulesAsync(int layoutId, string apiKey, CancellationToken cancellationToken = default) =>
+        GetAsync(LayoutModulesAddress(layoutId), RegistryJsonContext.Default.RegistryLayoutModules, apiKey, cancellationToken);
+
+    /// <summary>
+    /// Whose modules the user may edit, <c>GET /api/modules/owners</c>: the user first, then those the Registry gives the user, with
+    /// modules in <paramref name="scale"/> when given; administrators find others by <paramref name="query"/>.
+    /// </summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with owners.</exception>
+    public virtual async Task<IReadOnlyList<RegistryModuleOwner>> ModuleOwnersAsync(string? query, string? scale, string apiKey, CancellationToken cancellationToken = default) =>
+        await GetAsync(WithQuery($"{ApiUrl}/modules/owners", ("query", query), ("scale", scale)), RegistryJsonContext.Default.ListRegistryModuleOwner, apiKey, cancellationToken) ?? [];
+
+    /// <summary>The modules of <paramref name="owner"/> that the user may edit, in <paramref name="scale"/> when given: <c>GET /api/modules</c>.</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with modules.</exception>
+    public virtual async Task<IReadOnlyList<RegistryModule>> ModulesAsync(RegistryModuleOwner owner, string? scale, string apiKey, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        var id = owner.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return await GetAsync(WithQuery($"{ApiUrl}/modules", (owner.IsGroup ? "groupId" : "personId", id), ("scale", scale)), RegistryJsonContext.Default.ListRegistryModule, apiKey, cancellationToken) ?? [];
+    }
+
+    /// <summary>The drawing of the Registry's module <paramref name="moduleId"/>, with what the Registry owns written into it: <c>GET /api/modules/{id}/drawing</c>; null when it has none.</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, or the user may not edit the module.</exception>
+    /// <exception cref="DrawingFileException">The answer isn't a module file that this version of the app reads.</exception>
+    public virtual async Task<ModuleFileContent?> ModuleDrawingAsync(int moduleId, string apiKey, CancellationToken cancellationToken = default) =>
+        await GetAsync(ModuleDrawingAddress(moduleId), RegistryJsonContext.Default.JsonDocument, apiKey, cancellationToken) is { } file
+            ? DrawingFileSerializer.DeserializeModule(file.RootElement.GetRawText())
+            : null;
+
+    private static Uri WithQuery(string address, params (string Name, string? Value)[] parameters)
+    {
+        var query = string.Join('&', parameters.Where(p => !string.IsNullOrWhiteSpace(p.Value)).Select(p => $"{p.Name}={Uri.EscapeDataString(p.Value!.Trim())}"));
+        return new(query.Length == 0 ? address : $"{address}?{query}");
+    }
+
+    /// <summary>The measures and exits that the Registry's module <paramref name="moduleId"/> can be drawn from; null when there is no such module.</summary>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, or the user may not edit the module.</exception>
+    public virtual Task<AutoDrawParameters?> AutoDrawParametersAsync(int moduleId, string apiKey, CancellationToken cancellationToken = default) =>
+        GetAsync(AutoDrawAddress(moduleId), DrawingJsonContext.Default.AutoDrawParameters, apiKey, cancellationToken);
+
+    /// <summary>
+    /// Saves a module file (<paramref name="json"/>) as the drawing of the Registry's module <paramref name="moduleId"/>, for
+    /// the user of <paramref name="apiKey"/>. The Registry writes what it owns, such as the owners, into the drawing, so what
+    /// it has afterwards is to be read from it again.
+    /// </summary>
+    /// <returns>How it went; the Registry refuses a drawing whose revision isn't higher than the one it has.</returns>
+    /// <exception cref="ModuleRegistryException">The Registry couldn't be reached.</exception>
+    public virtual Task<DrawingUploadResult> UploadModuleDrawingAsync(int moduleId, string json, string apiKey, CancellationToken cancellationToken = default) =>
+        UploadDrawingAsync(ModuleDrawingAddress(moduleId), json, apiKey, cancellationToken);
+
+    /// <summary>The answer at <paramref name="address"/>; null when the Registry has nothing there (404).</summary>
+    private async Task<T?> GetAsync<T>(Uri address, JsonTypeInfo<T> typeInfo, string apiKey, CancellationToken cancellationToken) where T : class
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, address);
+        request.Headers.Add(ApiKeyHeader, apiKey);
+        using var response = await SendAsync(request, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        EnsureSuccess(response);
+        try
+        {
+            return JsonSerializer.Deserialize(await response.Content.ReadAsStringAsync(cancellationToken), typeInfo);
+        }
+        catch (JsonException ex)
+        {
+            throw new ModuleRegistryException(ModuleRegistryFailure.ErrorAnswer, ex.Message, ex);
+        }
+    }
+
+    private static void EnsureSuccess(HttpResponseMessage response)
+    {
+        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden) throw new ModuleRegistryException(ModuleRegistryFailure.NotAllowed, $"{(int)response.StatusCode} {response.ReasonPhrase}");
+        if (!response.IsSuccessStatusCode) throw new ModuleRegistryException(ModuleRegistryFailure.ErrorAnswer, $"{(int)response.StatusCode} {response.ReasonPhrase}");
+    }
+
     /// <summary>The catalogue file's text, fetched for the user of <paramref name="apiKey"/>.</summary>
     /// <exception cref="ModuleRegistryException">The Registry couldn't be reached, didn't accept the API key or didn't answer with the catalogue.</exception>
     public virtual async Task<string> FetchAsync(string? scale, string? country, string apiKey, CancellationToken cancellationToken = default)
@@ -59,8 +174,7 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
         var request = new HttpRequestMessage(HttpMethod.Get, Address(scale, country));
         request.Headers.Add(ApiKeyHeader, apiKey);
         using var response = await SendAsync(request, cancellationToken);
-        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden) throw new ModuleRegistryException(ModuleRegistryFailure.NotAllowed, $"{(int)response.StatusCode} {response.ReasonPhrase}");
-        if (!response.IsSuccessStatusCode) throw new ModuleRegistryException(ModuleRegistryFailure.ErrorAnswer, $"{(int)response.StatusCode} {response.ReasonPhrase}");
+        EnsureSuccess(response);
         return await response.Content.ReadAsStringAsync(cancellationToken);
     }
 
@@ -108,7 +222,11 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
         {
             try
             {
-                return await http.SendAsync(request, cancellationToken);
+                var response = await http.SendAsync(request, cancellationToken);
+                // Only 401 is about the key: 403 also tells that the user may not do something, or that the address is blocked.
+                if (response.StatusCode == HttpStatusCode.Unauthorized && KeyRejected is { } rejected && request.Headers.TryGetValues(ApiKeyHeader, out var keys))
+                    await rejected(keys.Single());
+                return response;
             }
             catch (HttpRequestException ex)
             {
@@ -129,7 +247,7 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     private async Task<ModuleRegistryFailure> DiagnoseAsync(CancellationToken cancellationToken)
     {
         if (!await IsOnlineAsync()) return ModuleRegistryFailure.Offline;
-        using var probe = new HttpRequestMessage(HttpMethod.Head, CatalogueUrl);
+        using var probe = new HttpRequestMessage(HttpMethod.Head, SiteUrl);
         probe.SetBrowserRequestMode(BrowserRequestMode.NoCors);
         try
         {
@@ -176,18 +294,18 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     }
 }
 
-/// <summary>How saving an end profile or locality drawing in the Module Registry went.</summary>
+/// <summary>How saving an end profile, locality or module drawing in the Module Registry went.</summary>
 public enum DrawingUploadStatus
 {
     Saved,
-    /// <summary>The API key is missing or wrong, or its user may not manage end profiles or edit the locality.</summary>
+    /// <summary>The API key is missing or wrong, or its user may not manage end profiles, or edit the locality or module.</summary>
     NotAllowed,
-    /// <summary>The Registry has no end profile, or meeting venue, with the id.</summary>
+    /// <summary>The Registry has no end profile, meeting venue or module with the id.</summary>
     NotFound,
     /// <summary>The Registry has a drawing with the same or a higher revision, perhaps saved by someone else.</summary>
     Conflict,
     TooLarge,
-    /// <summary>The Registry didn't accept the file, e.g. it refers to another end profile or locality.</summary>
+    /// <summary>The Registry didn't accept the file, e.g. it refers to another end profile, locality or module.</summary>
     Refused,
     /// <summary>Not sent: the end profile or locality has no Registry id in its external references.</summary>
     NotInRegistry,

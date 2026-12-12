@@ -11,3 +11,5 @@ Hver rad er et hjørne og veggen derfra til neste hjørne; den siste veggen går
 - **Bue**: 0° for en rett vegg. En annen vinkel gjør veggen buet; positive og negative vinkler buer den til hver sin side.
 
 **Legg til hjørne** legger til et hjørne i den merkede veggen, eller i den siste veggen når ingen er merket. **Slett hjørne** sletter det merkede hjørnet; et lokale har alltid minst tre.
+
+To hjørner kan ligge på samme sted, f.eks. mens du skriver inn **X** og deretter **Y** for et nytt hjørne. Veggen mellom dem har ingen lengde, noe som står i problemlisten i linjen øverst og merkes med en stiplet sirkel til du flytter eller sletter et av hjørnene.

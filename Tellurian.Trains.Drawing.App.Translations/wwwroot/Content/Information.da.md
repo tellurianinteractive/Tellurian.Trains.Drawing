@@ -17,9 +17,9 @@ Kladder gemmes automatisk i denne browser, mens du arbejder. Gem dine tegninger 
 
 Modultegneren virker offline og kan installeres som en app.
 
-## Med eller uden Modulregistret
+## <registry>Med eller uden Modulregistret</registry>
 
-[Modulregistret](https://moduleregistry.azurewebsites.net) er frivilligt. Det gør samarbejde lettere: standarder, endeprofiler, moduler og lokaler med deres tegninger, som deles der, er ved hånden for alle. Men alt i Modultegneren virker uden det. Hver slags tegning, og dit katalog, gemmes som en fil, som du kan dele, som du vil, med e-mail, på et delt drev eller på en webside, og som andre kan åbne eller importere i Modultegneren. Filformaterne er åbne: deres [specifikationer](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er frit tilgængelige, så også andre programmer kan læse og skrive dem.
+<registry>[Modulregistret](https://moduleregistry.azurewebsites.net) er frivilligt. Det gør samarbejde lettere: standarder, endeprofiler, moduler og lokaler med deres tegninger, som deles der, er ved hånden for alle. Men alt i Modultegneren virker uden det.</registry> Hver slags tegning, og dit katalog, gemmes som en fil, som du kan dele, som du vil, med e-mail, på et delt drev eller på en webside, og som andre kan åbne eller importere i Modultegneren. Filformaterne er åbne: deres [specifikationer](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er frit tilgængelige, så også andre programmer kan læse og skrive dem.
 
 ## Understøttede browsere
 

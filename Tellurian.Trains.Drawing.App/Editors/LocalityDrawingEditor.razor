@@ -13,6 +13,7 @@
 @inject DrawingDocuments Documents
 @inject IWorkbench Workbench
 @inject SafeReload Reload
+@inject DrawingProblems DrawingProblems
 @inject TimeProvider Time
 @inject IJSRuntime JS
 
@@ -64,6 +65,11 @@
                     {
                         <circle class="editor-snap" cx="@SvgPath.Number(snap.Point.X)" cy="@SvgPath.Number(snap.Point.Y)" r="@SvgPath.Number(_view.ToWorld(5))" />
                     }
+                    @foreach (var problem in _problems)
+                    {
+                        var at = AreaOf(problem).ToPath().Segments[problem.Side].Start;
+                        <circle class="editor-problem" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@ProblemText(problem)</title></circle>
+                    }
                 </Overlay>
             </DrawingCanvas>
         </div>
@@ -103,7 +109,7 @@
                 </div>
                 <p class="pane-help" aria-live="polite">@Status</p>
             </EditorPane>
-            <EditorPane Class="walls-pane" Title="@T["WallsPane"]" Help="LocalityDrawingWalls">
+            <EditorPane Class="walls-pane" Title="@T["WallsPane"]" Help="LocalityDrawingWalls" Problems="_problems.Count(p => p.Code == LocalityDrawingProblemCode.WallWithoutLength)">
                 @{
                     var walls = Corners;
                 }
@@ -322,6 +328,9 @@ else
     private string? _revisionLogJson;
     private IReadOnlyList<DrawingRevision> _revisionLog = [];
     private PathCorners? _corners;
+
+    /// <summary>What should be put right in the drawing, shown in the problems list.</summary>
+    private IReadOnlyList<LocalityDrawingProblem> _problems = [];
     private LocalityDrawing? _cornersOf;
 
     /// <summary>The draft being edited.</summary>
@@ -587,7 +596,22 @@ else
     {
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document!.Current));
+        _problems = LocalityDrawingValidation.Validate(_document.Current);
+        DrawingProblems.Set(_problems.Select(ProblemText));
     }
+
+    /// <summary>The walls, or the obstacle's or no-go zone's outline, that <paramref name="problem"/> is about.</summary>
+    private PathDrawing AreaOf(LocalityDrawingProblem problem) => problem.Code switch
+    {
+        LocalityDrawingProblemCode.ObstacleSideWithoutLength => _document!.Current.Obstacles[problem.Item].Area,
+        LocalityDrawingProblemCode.NoGoZoneSideWithoutLength => _document!.Current.NoGoZones[problem.Item].Area,
+        _ => _document!.Current.Outline,
+    };
+
+    /// <summary>The problem's text, naming a wall by its corners, and an obstacle or no-go zone by its number.</summary>
+    private string ProblemText(LocalityDrawingProblem problem) => problem.Code == LocalityDrawingProblemCode.WallWithoutLength
+        ? T.Format("LocalityDrawingProblem_WallWithoutLength", T.Format("WallBetweenCorners", problem.Side + 1, problem.Side + 1, (problem.Side + 1) % _document!.Current.WallCount + 1))
+        : T.Format($"LocalityDrawingProblem_{problem.Code}", problem.Item + 1, problem.Side + 1);
 
     /// <summary>The doors marked as module entrances (HA-7), by label or kind and number, or a dash.</summary>
     private string ModuleEntrancesText
@@ -675,6 +699,7 @@ else
 
     public async ValueTask DisposeAsync()
     {
+        DrawingProblems.Clear();
         if (_document is not null) _document.Changed -= OnDocumentChanged;
         _selection.Changed -= OnSelectionChanged;
         if (_session is not null)

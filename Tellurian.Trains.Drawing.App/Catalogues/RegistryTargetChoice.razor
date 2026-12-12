@@ -1,0 +1,93 @@
+@inject RegistryDrawingService Drawings
+
+@* Chooses what in the Module Registry a drawing is of, when it doesn't say (EX-11): an end profile or meeting venue in the
+   catalogue, or a module that the user may edit there, by its owner. *@
+<div class="registry-target" id="registry-target">
+    @if (_choices is null && _error is null && (_owner is not null || Draft.Kind != DrawingFileKind.Module))
+    {
+        <p class="pane-help">@T["LoadingWork"]</p>
+    }
+    @if (Draft.Kind == DrawingFileKind.Module)
+    {
+        <OwnerSearch Scale="@_scale" OnSelected="LoadModulesAsync" />
+    }
+    @if (_choices is { Count: 0 })
+    {
+        <p class="empty" id="no-registry-targets">@T[$"NoRegistryTargets_{Draft.Kind}"]</p>
+    }
+    else if (_choices is not null)
+    {
+        <label class="stacked">
+            <span>@T["DrawingIsOf"]</span>
+            <select id="registry-choice" @bind="_chosenId">
+                <option value="0">@T["ChooseLocalityDrawing"]</option>
+                @foreach (var choice in _choices)
+                {
+                    <option value="@choice.Id">@(choice.HasDrawing ? choice.Title : $"{choice.Title} ({T["NoDrawing"]})")</option>
+                }
+            </select>
+        </label>
+    }
+    @if (_error is not null)
+    {
+        <p class="error" role="alert">@_error</p>
+    }
+    <div class="pane-buttons">
+        <BusyButton Busy="Busy" Key="save-to-registry" Class="primary" id="save-to-registry" Disabled="@(Chosen is null)" OnClick="() => OnChosen.InvokeAsync(Chosen)">@T[Chosen is { HasDrawing: true } ? "ReplaceRegistryDrawing" : "AddRegistryDrawing"]</BusyButton>
+        <button type="button" id="cancel-registry-target" @onclick="OnCancelled">@T["Cancel"]</button>
+    </div>
+</div>
+
+@code {
+    private IReadOnlyList<RegistryChoice>? _choices;
+    private RegistryModuleOwner? _owner;
+    private string? _scale;
+    private int _chosenId;
+    private string? _error;
+
+    /// <summary>The drawing to save in the Registry.</summary>
+    [Parameter, EditorRequired] public Draft Draft { get; set; } = default!;
+
+    /// <summary>The page's busy state.</summary>
+    [Parameter, EditorRequired] public BusyState Busy { get; set; } = default!;
+
+    /// <summary>Raised with what the drawing is to be saved as the drawing of.</summary>
+    [Parameter] public EventCallback<RegistryChoice> OnChosen { get; set; }
+
+    [Parameter] public EventCallback OnCancelled { get; set; }
+
+    private RegistryChoice? Chosen => _choices?.FirstOrDefault(c => c.Id == _chosenId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        // The modules come when the search has given an owner.
+        if (Draft.Kind == DrawingFileKind.Module) _scale = RegistryDrawingService.ScaleOf(Draft);
+        else await RunAsync(async () => _choices = await Drawings.CatalogueChoicesAsync(Draft));
+    }
+
+    private Task LoadModulesAsync(RegistryModuleOwner owner) => RunAsync(async () =>
+    {
+        _chosenId = 0;
+        _owner = owner;
+        _choices = null;
+        var modules = await Drawings.ModulesAsync(owner, _scale);
+        if (_owner == owner) _choices = modules;
+    });
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        _error = null;
+        try
+        {
+            await action();
+        }
+        catch (ModuleRegistryException ex)
+        {
+            _error = T.Format(ex.TextKey, ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            _error = T.Format("StorageError", ex.Message);
+        }
+    }
+}

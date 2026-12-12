@@ -7,3 +7,5 @@ Med værktøjet *Omrids* tegnes modulets omrids som en polygon, med hjørnerne s
 - **Tilføj endeplade** sætter en endeplade på den markerede lige linje, også en skrå: angiv, hvor dens midte er langs linjen, og dens **bredde**. Den vender ud af modulet og har endnu ingen endeprofil: vælg en i panelet *Ender*, hvor den placeres med sin afstand fra øverste kant som på enhver plade.
 
 Sektionerne skæres igen ud fra det nye omrids. En ændring, som en sektionsgrænse ikke passer til, laves ikke: flyt grænsen først. Når omridset er tegnet i hånden, tegnes modulet ikke længere igen fra sin skabelon; fortryd giver det tilbage.
+
+To hjørner kan ligge samme sted, mens du tegner. Linjen mellem dem har ingen længde, hvilket står i problemlisten i bjælken øverst og markeres med en stiplet cirkel, indtil du flytter eller sletter et af hjørnerne.

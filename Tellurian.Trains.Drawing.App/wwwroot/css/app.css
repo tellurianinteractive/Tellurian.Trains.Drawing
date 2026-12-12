@@ -1282,6 +1282,51 @@ button.danger, a.button.danger {
     color: #fff;
 }
 
+/* The modules of a layout drawing, many of them, in the side pane. */
+.layout-modules {
+    max-height: 24rem;
+    overflow-y: auto;
+    margin: 0.3rem 0;
+}
+
+    .layout-modules li {
+        gap: 0.2rem 0.5rem;
+        padding: 0.2rem 0.3rem;
+        font-size: 0.9rem;
+    }
+
+        .layout-modules li.selected {
+            background: #e6eefb;
+        }
+
+/* The search for whose modules to work with. */
+.owner-matches {
+    list-style: none;
+    margin: 0.2rem 0;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    background: #fff;
+}
+
+    .owner-matches li {
+        padding: 0.15rem 0;
+    }
+
+.owner-search input {
+    width: 100%;
+}
+
+.layout-meetings, .layout-link, .registry-target {
+    padding: 0.4rem 0.6rem;
+    border-left: 4px solid var(--app-primary);
+    background: #f5f7fa;
+}
+
+    .layout-meetings select, .registry-target select {
+        width: 100%;
+    }
+
 /* The buttons of a list row, at its right end. */
 .item-list .actions {
     display: flex;
@@ -1355,6 +1400,14 @@ button.danger, a.button.danger {
         background: #d9a406;
     }
 
+    .problems-indicator.has-information .indicator-button {
+        color: #8ec5ff;
+    }
+
+    .problems-indicator.has-information .badge {
+        background: #1b6ec2;
+    }
+
     .problems-indicator .badge {
         position: absolute;
         top: -0.35rem;
@@ -1419,6 +1472,15 @@ button.danger, a.button.danger {
 
     .problems-panel li + li {
         border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* Something to know, when nothing is wrong. */
+    .app-header .problems-panel li.information a, .problems-panel li.information:not(:has(a)) {
+        display: block;
+        padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+        border-left: 0.25rem solid #1b6ec2;
+        font-size: 0.9rem;
+        line-height: 1.35;
     }
 
     .app-header .problems-panel a {

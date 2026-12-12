@@ -6,7 +6,7 @@
 @implements IDisposable
 
 @* The problems indicator in the top bar, as in the Planning app: a green check when all is well, a yellow sign
-   for warnings, a red sign for errors, with the count. Clicking it lists them, errors first; clicking one opens
+   for warnings, a red sign for errors, with the count; a blue sign when there only is something to know. Clicking it lists them, errors first; clicking one opens
    the place to correct it. The drawing open in an editor adds its validation warnings (VA). *@
 <div class="problems-indicator @StateClass">
     <button type="button" class="indicator-button" id="problems-button" title="@T["Problems"]" aria-label="@T["Problems"]" @onclick="Toggle">
@@ -44,6 +44,19 @@
                     {
                         <li class="warning" id="no-user-name"><a href="@Pages.SettingsPage.Url" @onclick="Close">@T["Warning_NoUserName"]</a></li>
                     }
+                    @foreach (var information in Drawing.Information)
+                    {
+                        <li class="information drawing-information">
+                            @if (information.Href is { } href)
+                            {
+                                <a href="@href" @onclick="Close">@information.Text</a>
+                            }
+                            else
+                            {
+                                @information.Text
+                            }
+                        </li>
+                    }
                 </ul>
             }
         </div>
@@ -58,15 +71,15 @@
     /// <summary>Saves aren't recorded in the revision log without a user name (EX-10).</summary>
     private bool NoUserName => settingsRead && userName is null;
 
-    private int Count => Catalogue.Problems.Count + Drawing.Warnings.Count + (NoUserName ? 1 : 0);
+    private int Count => Catalogue.Problems.Count + Drawing.Warnings.Count + (NoUserName ? 1 : 0) + Drawing.Information.Count;
 
     private bool HasWarnings => NoUserName || Drawing.Warnings.Count > 0;
 
     private string StateClass =>
-        Catalogue.Problems.Count > 0 ? "has-problems" : HasWarnings ? "has-warnings" : "no-problems";
+        Catalogue.Problems.Count > 0 ? "has-problems" : HasWarnings ? "has-warnings" : Drawing.Information.Count > 0 ? "has-information" : "no-problems";
 
     private string IconClass =>
-        Catalogue.Problems.Count > 0 ? "fa-circle-exclamation" : HasWarnings ? "fa-triangle-exclamation" : "fa-circle-check";
+        Catalogue.Problems.Count > 0 ? "fa-circle-exclamation" : HasWarnings ? "fa-triangle-exclamation" : Drawing.Information.Count > 0 ? "fa-circle-info" : "fa-circle-check";
 
     protected override async Task OnInitializedAsync()
     {

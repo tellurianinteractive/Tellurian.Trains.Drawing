@@ -70,6 +70,19 @@ public sealed class ModuleJointsTests
     }
 
     [TestMethod]
+    public void BendCanBePlacedOnTheEnd()
+    {
+        var content = ModuleJoints.InsertPoint(0, 0).Apply(WithJointAt(1000));
+        var start = Drawing(content).InternalJoints[0].Start;
+
+        content = ModuleJoints.SetPoint(0, 1, start).Apply(content);
+
+        Assert.IsTrue(Drawing(content).InternalJoints[0].Points[1].IsCloseTo(start, Precision));
+        Assert.AreEqual(start, ModuleJoints.LinesWithoutLength(Drawing(content)).Single());
+        CollectionAssert.AreEqual(new[] { 1000.0, 1000.0 }, SectionLengths(content));
+    }
+
+    [TestMethod]
     public void MovedEndStaysOnTheEdge()
     {
         var content = WithJointAt(1000);

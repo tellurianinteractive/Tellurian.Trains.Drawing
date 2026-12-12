@@ -41,6 +41,7 @@ public sealed class HelpTests
     public async Task EveryHelpTopicHasADocument()
     {
         using var context = new AppTestContext();
+        context.UseApiKey();
         var content = context.Services.GetRequiredService<ContentDocuments>();
         foreach (var topic in ContentDocuments.HelpTopics)
             foreach (var language in new[] { "en", "sv", "de", "da", "nb" })

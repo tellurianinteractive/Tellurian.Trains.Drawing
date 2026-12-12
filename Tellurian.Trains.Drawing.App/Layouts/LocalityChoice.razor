@@ -1,0 +1,92 @@
+@using Tellurian.Trains.Drawing.App.Catalogues
+@inject CatalogueService Catalogues
+@inject IWorkbench Workbench
+@inject IFileService Files
+
+@* Chooses the locality drawing of a layout drawing (HP-1): one in the catalogue, one being drawn, or a file. The layout
+   drawing gets a copy of it (HA-5). *@
+<div class="locality-choice">
+    <label>
+        <span>@T["Kind_Locality"]</span>
+        @* Made anew after each choice, since the first option, what is chosen now, is then the one to show. *@
+        <select id="layout-locality" @key="timesChosen" @onchange="ChooseAsync">
+            <option value="" selected>@(Value?.Name ?? T["ChooseLocalityDrawing"])</option>
+            @for (var i = 0; i < choices.Count; i++)
+            {
+                <option value="@i">@(choices[i].IsDraft ? $"{choices[i].Drawing.Name} ({T["DraftMark"]})" : choices[i].Drawing.Name)</option>
+            }
+        </select>
+    </label>
+    <BusyButton Busy="Busy" Key="open-locality" id="open-locality" OnClick="OpenAsync">@T["Open"]</BusyButton>
+    @if (message is not null)
+    {
+        <p class="error" role="alert">@message</p>
+    }
+</div>
+
+@code {
+    private List<(LocalityDrawing Drawing, bool IsDraft)> choices = [];
+    private int timesChosen;
+    private string? message;
+
+    /// <summary>The page's busy state.</summary>
+    [Parameter, EditorRequired] public BusyState Busy { get; set; } = default!;
+
+    /// <summary>The chosen locality drawing.</summary>
+    [Parameter] public LocalityDrawing? Value { get; set; }
+
+    [Parameter] public EventCallback<LocalityDrawing> ValueChanged { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var drafts = (await Workbench.GetDraftsAsync()).Where(d => d.Kind == DrawingFileKind.Locality).Select(d => Read(d.Json)).OfType<LocalityDrawing>();
+            var known = (await Catalogues.GetForChoicesAsync()).Localities.Select(l => l.Drawing).OfType<LocalityDrawing>();
+            choices = [.. drafts.Select(l => (l, true)).Concat(known.Select(l => (l, false))).OrderBy(l => l.Item1.Name, StringComparer.CurrentCultureIgnoreCase)];
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private async Task ChooseAsync(ChangeEventArgs e)
+    {
+        message = null;
+        if (!int.TryParse(e.Value as string, System.Globalization.CultureInfo.InvariantCulture, out var index) || index < 0 || index >= choices.Count) return;
+        timesChosen++;
+        await ValueChanged.InvokeAsync(choices[index].Drawing);
+    }
+
+    private async Task OpenAsync()
+    {
+        message = null;
+        try
+        {
+            if (await Files.OpenAsync(FileTypes.Of(DrawingFileKind.Locality), multiple: false) is not [var file, ..]) return;
+            await ValueChanged.InvokeAsync(DrawingFileSerializer.DeserializeLocalityDrawing(file.Text));
+        }
+        catch (DrawingFileException ex)
+        {
+            message = ex.Message;
+        }
+        catch (FileOperationException ex)
+        {
+            message = T.Format("FileError", ex.Message);
+        }
+    }
+
+    /// <summary>The locality drawing in a draft; null when it can't be read, which its own page tells about.</summary>
+    private static LocalityDrawing? Read(string json)
+    {
+        try
+        {
+            return DrawingFileSerializer.DeserializeLocalityDrawing(json);
+        }
+        catch (DrawingFileException)
+        {
+            return null;
+        }
+    }
+}

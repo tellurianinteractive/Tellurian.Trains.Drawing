@@ -6,6 +6,7 @@
    Its text is the localised Markdown document Content/Information.md in the Translations project. Below it, whether
    the browser keeps the app's data (StorageStatus), which every user should know before starting. *@
 <PageTitle>@T["AppName"]</PageTitle>
+<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="LoadAsync" />
 
 <article class="information">
     <h1>@T["InformationTitle"]</h1>
@@ -24,6 +25,9 @@
 
     private string html = "";
 
-    protected override async Task OnInitializedAsync() =>
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    /// <summary>Reads the text, again when the settings have been read: it depends on whether the user uses the Module Registry.</summary>
+    private async Task LoadAsync() =>
         html = await Content.HtmlAsync(ContentDocuments.Information, System.Globalization.CultureInfo.CurrentUICulture);
 }

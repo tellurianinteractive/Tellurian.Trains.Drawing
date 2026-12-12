@@ -1,5 +1,8 @@
 @page "/new/module/import"
 @using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.App.Layouts
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
+@inject LayoutModuleService LayoutModules
 @using Tellurian.Trains.Drawing.Editing.Modules
 @using Tellurian.Trains.Drawing.Import
 @using Tellurian.Trains.Models.Drawings.Geometry
@@ -12,6 +15,10 @@
 
 <h1>@T["ImportModuleTitle"] <HelpButton For="ModuleImport" Title="@T["ImportModuleTitle"]" /></h1>
 <p>@T["ImportModuleIntro"]</p>
+@if (target is not null)
+{
+    <p class="note" id="drawing-for">@T.Format("DrawingForLayoutModule", target.Placed.Module.Title, target.Plan.Name)</p>
+}
 <p class="note" id="skp2module">@T["ImportModuleSkp"] <a href="@Skp2ModuleDownload" download>@T["DownloadSkp2Module"]</a></p>
 
 @if (catalogue is null)
@@ -36,7 +43,7 @@ else
         </label>
         <div class="toolbar">
             <BusyButton Busy="busy" Key="open" Class="@(content is null ? "primary" : null)" OnClick="ChooseFileAsync">@(content is null ? T["ChooseDxfFile"] : T["ChooseAnotherDxfFile"])</BusyButton>
-            <a class="button" href="@Home.Url">@T["Cancel"]</a>
+            <a class="button" href="@(target is null ? Home.Url : DrawingPage.Url(target.Plan.Id))">@T["Cancel"]</a>
         </div>
     </div>
 
@@ -86,19 +93,19 @@ else
                 <small class="note">@T["ModuleIdentificationHelp"]</small>
                 <label>
                     <span>@T["ModulePrefix"]</span>
-                    <input id="prefix" @bind="form.Prefix" maxlength="10" autocomplete="off" />
+                    <input id="prefix" @bind="form.Prefix" readonly="@(target is not null)" maxlength="10" autocomplete="off" />
                 </label>
                 <label>
                     <span>@T["ModuleNumber"]</span>
-                    <input id="number" type="number" min="@ModuleValidation.MinFremoNumber" max="@ModuleValidation.MaxFremoNumber" step="1" @bind="form.Number" />
+                    <input id="number" type="number" min="@ModuleValidation.MinFremoNumber" max="@ModuleValidation.MaxFremoNumber" step="1" @bind="form.Number" readonly="@(target is not null)" />
                 </label>
                 <label>
                     <span>@T["Name"]</span>
-                    <input id="name" @bind="form.Name" />
+                    <input id="name" @bind="form.Name" readonly="@(target is not null)" />
                 </label>
                 <label>
                     <span>@T["ModuleOwners"]</span>
-                    <input id="owners" @bind="form.ModuleOwners" autocomplete="off" />
+                    <input id="owners" @bind="form.ModuleOwners" readonly="@(target is not null)" autocomplete="off" />
                     <small class="note">@T["ModuleOwnersHelp"]</small>
                 </label>
             </fieldset>
@@ -158,7 +165,7 @@ else
             }
             <div class="toolbar">
                 <BusyButton Busy="busy" Key="create" Type="submit" Class="primary">@T["Create"]</BusyButton>
-                <a class="button" href="@Home.Url">@T["Cancel"]</a>
+                <a class="button" href="@(target is null ? Home.Url : DrawingPage.Url(target.Plan.Id))">@T["Cancel"]</a>
             </div>
         </form>
     }
@@ -173,6 +180,15 @@ else
 @code {
     /// <summary>The URL of the page.</summary>
     public const string Url = "new/module/import";
+
+    /// <summary>The address for importing the drawing of the module <paramref name="moduleId"/> of a layout drawing, which has no drawing yet.</summary>
+    public static string UrlFor(Guid layoutDrawingId, int moduleId) => $"{Url}?layout={layoutDrawingId}&module={moduleId}";
+
+    [SupplyParameterFromQuery(Name = "layout")] public Guid? LayoutDrawingId { get; set; }
+    [SupplyParameterFromQuery(Name = "module")] public int? LayoutModuleId { get; set; }
+
+    /// <summary>The module of a layout drawing that the drawing is imported for, which stays what it is called and registered as.</summary>
+    private LayoutModuleTarget? target;
 
     /// <summary>
     /// The download of skp2module, the SketchUp converter for Windows, on the app's own site; CI puts it there
@@ -229,10 +245,17 @@ else
     {
         try
         {
-            catalogue = await Catalogues.GetForChoicesAsync();
+            target = LayoutDrawingId is { } layoutId && LayoutModuleId is { } moduleId ? await LayoutModules.FindAsync(layoutId, moduleId) : null;
+            catalogue = target is null ? await Catalogues.GetForChoicesAsync() : await Catalogues.GetAsync();
             var standards = catalogue.Standards.InCatalogueOrder().ToList();
             // Start with a standard that has drawn end profiles, so that there is something to choose from.
             var standard = standards.FirstOrDefault(s => catalogue.EndProfilesOf(s.Id ?? Guid.Empty).WithOutline().Any()) ?? standards.FirstOrDefault();
+            if (target is not null)
+            {
+                var module = target.Placed.Module;
+                (form.Name, form.Prefix, form.Number, form.ModuleOwners) = (module.Name, module.Prefix, module.Number, module.ModuleOwners);
+            }
+            if (target?.Placed.Module.Standard is { } own) standard = (own.Id is { } id ? catalogue.FindStandard(id) : null) ?? catalogue.FindStandard(own.ShortName) ?? standard;
             standardId = standard?.Id ?? Guid.Empty;
         }
         catch (StorageException ex)
@@ -280,7 +303,7 @@ else
             if (result.Module is { } module)
             {
                 content = new ModuleFileContent { Module = module };
-                form.Name = name;
+                if (target is null) form.Name = name;
                 var bounds = ModuleGeometry.Outline(module.Drawing, _ => null)?.Bounds ?? BoundingBox.Empty;
                 var extent = Math.Max(bounds.Width, bounds.Height);
                 plateLabelSize = Math.Clamp(extent * PlateLabelPart, MinPlateLabel, MaxPlateLabel);
@@ -324,7 +347,7 @@ else
 
     private async Task CreateAsync()
     {
-        errors = [.. ModuleValidation.Validate(form.Name, form.Prefix, form.Number).Select(p => T[$"ModuleProblem_{p.Code}"])];
+        errors = target is not null ? [] : [.. ModuleValidation.Validate(form.Name, form.Prefix, form.Number).Select(p => T[$"ModuleProblem_{p.Code}"])];
         if (errors.Count > 0 || content is null) return;
         var module = content.Module.With(m =>
         {
@@ -336,8 +359,8 @@ else
         });
         try
         {
-            var json = ModuleDrawFiles.Serialize(ModuleFileContent.Create(module, FindEndProfile));
-            var created = await Documents.CreateAsync(json);
+            var file = ModuleFileContent.Create(module, FindEndProfile);
+            var created = target is null ? await Documents.CreateAsync(ModuleDrawFiles.Serialize(file)) : await LayoutModules.DrawAsync(target, file);
             Navigation.NavigateTo(DrawingPage.Url(created.Id));
         }
         catch (StorageException ex)

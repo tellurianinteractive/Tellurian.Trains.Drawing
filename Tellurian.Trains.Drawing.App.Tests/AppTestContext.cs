@@ -32,6 +32,7 @@ internal sealed class AppTestContext : BunitContext
         Services.AddLanguageService(AppLanguages.All);
         Services.AddResxResourceProviders([typeof(AppTexts)]);
         Services.AddSingleton<Texts>();
+        Services.AddSingleton(sp => new RegistryTexts(() => sp.GetRequiredService<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>().HasValidApiKey));
         // The app fetches the Markdown documents over HTTP; the tests read the same files from the source folder.
         Services.AddKeyedSingleton<IResourceProvider>(ContentDocuments.MarkdownProvider, new MarkdownResourceProvider(RepositoryPaths.Content, AppLanguages.Neutral));
         Services.AddScoped<ContentDocuments>();
@@ -44,6 +45,9 @@ internal sealed class AppTestContext : BunitContext
         Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>();
         Services.AddSingleton(new ModuleRegistryClient(new HttpClient(Registry)));
         Services.AddSingleton<CatalogueService>();
+        Services.AddSingleton<RegistryDrawingService>();
+        Services.AddSingleton<ApiKeyChecker>();
+        Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Layouts.LayoutModuleService>();
         Services.AddSingleton<SafeReload>();
         // An instance, which the container doesn't dispose: the interop it uses can only be disposed asynchronously.
         Services.AddSingleton(new BrowserEnvironment(new FilesInterop(JSInterop.JSRuntime)));
@@ -57,8 +61,8 @@ internal sealed class AppTestContext : BunitContext
     public void UseCountry(string code) =>
         UseSettings(s => s with { CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == code).Id });
 
-    /// <summary>A Module Registry API key in the settings, which fetching from and uploading to the Registry need.</summary>
-    public void UseApiKey(string apiKey = "secret-key") => UseSettings(s => s with { ApiKey = apiKey });
+    /// <summary>A Module Registry API key in the settings that the Registry has accepted, which fetching from and uploading to the Registry need.</summary>
+    public void UseApiKey(string apiKey = "secret-key") => UseSettings(s => s with { ApiKey = apiKey, AcceptedApiKey = apiKey });
 
     private void UseSettings(Func<global::Tellurian.Trains.Drawing.App.Settings.UserSettings, global::Tellurian.Trains.Drawing.App.Settings.UserSettings> change)
     {

@@ -14,17 +14,17 @@
 <p>@T["CatalogueIntro"]</p>
 
 <div class="toolbar">
-    <BusyButton Busy="busy" Key="fetch" id="fetch-registry" Disabled="@(!hasApiKey)" title="@(hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="FetchFromRegistryAsync">@T["FetchFromRegistry"]</BusyButton>
+    @if (Settings.HasValidApiKey)
+    {
+        <BusyButton Busy="busy" Key="fetch" id="fetch-registry" OnClick="FetchFromRegistryAsync">@T["FetchFromRegistry"]</BusyButton>
+    }
     <BusyButton Busy="busy" Key="import-files" id="import-files" OnClick="() => ImportAsync(ImportSourceKind.Files)">@T["ImportFiles"]</BusyButton>
     <BusyButton Busy="busy" Key="import-archive" id="import-archive" OnClick="() => ImportAsync(ImportSourceKind.Archive)">@T["ImportArchive"]</BusyButton>
     <BusyButton Busy="busy" Key="import-folder" id="import-folder" OnClick="() => ImportAsync(ImportSourceKind.Folder)">@T["ImportFolder"]</BusyButton>
     <BusyButton Busy="busy" Key="export" id="export" OnClick="ExportAsync">@T["ExportCatalogue"]</BusyButton>
 </div>
 
-@if (!hasApiKey)
-{
-    <p class="note" id="api-key-needed">@T["ApiKeyNeeded"] <a href="@SettingsPage.Url">@T["Settings"]</a> <HelpButton For="Settings" Title="@T["HowToGetApiKey"]" /></p>
-}
+<ApiKeyWatch OnChanged="() => { }" />
 @if (message is not null)
 {
     <p class="error" role="alert">@message</p>
@@ -279,8 +279,6 @@
 
     private Catalogue? catalogue;
     private Catalogue? user;
-    /// <summary>Whether there is a Module Registry API key in the settings, which fetching from the Registry needs.</summary>
-    private bool hasApiKey;
     private CatalogueImportPreview? preview;
     private HashSet<EndProfileImportItem> chosen = [];
     private string? message;
@@ -339,7 +337,6 @@
     {
         try
         {
-            hasApiKey = await Settings.ApiKeyAsync() is not null;
             user = await Catalogues.GetUserAsync();
             catalogue = await Catalogues.GetForChoicesAsync();
         }

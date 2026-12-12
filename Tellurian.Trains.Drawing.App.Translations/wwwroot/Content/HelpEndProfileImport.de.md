@@ -1,6 +1,6 @@
 # Endprofil aus DXF importieren
 
-Ein Endprofil deines Katalogs kann nach der Zeichnung der Norm neu gezeichnet werden: Wähle das **Endprofil** und dann **DXF-Datei wählen**. Die Zeichnung gibt die Form des Kopfstücks, seine Gleise und seine Schraubenlöcher; das Endprofil behält Bezeichnung, Norm und Verweis ins Modulregister. Vergleiche das Ergebnis mit dem Endprofil, wie es jetzt ist, und drücke dann **Im Editor öffnen**. Prüfe es dort, speichere es und lade es ins Modulregister hoch, wenn es eines aus dem Register ist.
+Ein Endprofil deines Katalogs kann nach der Zeichnung der Norm neu gezeichnet werden: Wähle das **Endprofil** und dann **DXF-Datei wählen**. Die Zeichnung gibt die Form des Kopfstücks, seine Gleise und seine Schraubenlöcher; das Endprofil behält Bezeichnung und Norm<registry> und den Verweis ins Modulregister</registry>. Vergleiche das Ergebnis mit dem Endprofil, wie es jetzt ist, und drücke dann **Im Editor öffnen**. Prüfe es dort und speichere es. <registry>Lade es ins Modulregister hoch, wenn es eines aus dem Register ist.</registry>
 
 Eine Zeichnung im DWG-Format wird zuerst als DXF gespeichert, z. B. mit dem kostenlosen ODA File Converter.
 

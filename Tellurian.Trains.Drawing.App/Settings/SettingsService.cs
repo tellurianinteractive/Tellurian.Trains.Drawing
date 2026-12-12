@@ -39,11 +39,26 @@ public sealed class SettingsService(IWorkbench workbench)
         Countries.Find((await GetAsync(cancellationToken)).CountryId)?.Code;
 
     /// <summary>
-    /// The user's Module Registry API key, or null when none is entered. Fetching from and uploading to the Registry
-    /// need it (AP-8); a user gets one from a country administrator of the Registry.
+    /// The user's Module Registry API key, or null when there is none that the Registry has accepted. Fetching from and
+    /// uploading to the Registry need it (AP-8); a user gets one from a country administrator of the Registry.
     /// </summary>
     public async Task<string?> ApiKeyAsync(CancellationToken cancellationToken = default) =>
-        Clean((await GetAsync(cancellationToken)).ApiKey);
+        await GetAsync(cancellationToken) is { ApiKeyState: ApiKeyState.Valid } settings ? Clean(settings.ApiKey) : null;
+
+    /// <summary>What is known of the API key, as of the settings last read; <see cref="ApiKeyState.None"/> until they have been.</summary>
+    public ApiKeyState ApiKeyState => _settings?.ApiKeyState ?? ApiKeyState.None;
+
+    /// <summary>Whether the Module Registry can be used: the settings have an API key that it has accepted. False until they have been read.</summary>
+    public bool HasValidApiKey => ApiKeyState == ApiKeyState.Valid;
+
+    /// <summary>Remembers whether the Registry accepted <paramref name="apiKey"/>.</summary>
+    public async Task SetApiKeyAcceptedAsync(string apiKey, bool isAccepted, CancellationToken cancellationToken = default)
+    {
+        var settings = await GetAsync(cancellationToken);
+        await SaveAsync(isAccepted
+            ? settings with { AcceptedApiKey = apiKey, RejectedApiKey = settings.RejectedApiKey == apiKey ? null : settings.RejectedApiKey }
+            : settings with { RejectedApiKey = apiKey, AcceptedApiKey = settings.AcceptedApiKey == apiKey ? null : settings.AcceptedApiKey }, cancellationToken);
+    }
 
     /// <summary>The short name of the user's scale, or null for all scales.</summary>
     public async Task<string?> ScaleAsync(CancellationToken cancellationToken = default) =>

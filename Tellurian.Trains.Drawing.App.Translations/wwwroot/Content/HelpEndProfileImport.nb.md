@@ -1,6 +1,6 @@
 # Importer endeprofil fra DXF
 
-En endeprofil i katalogen din kan tegnes på nytt fra standardens egen tegning: velg **endeprofil** og deretter **Velg DXF-fil**. Tegningen gir endeplatens form, sporene og skruehullene; endeprofilen beholder betegnelse, standard og referanse i Modulregisteret. Sammenlign resultatet med endeprofilen slik den er nå, og trykk så på **Åpne i redigeringsprogrammet**. Kontroller den der og lagre den, og last den opp til Modulregisteret hvis den er registerets.
+En endeprofil i katalogen din kan tegnes på nytt fra standardens egen tegning: velg **endeprofil** og deretter **Velg DXF-fil**. Tegningen gir endeplatens form, sporene og skruehullene; endeprofilen beholder betegnelse og standard<registry> og referansen i Modulregisteret</registry>. Sammenlign resultatet med endeprofilen slik den er nå, og trykk så på **Åpne i redigeringsprogrammet**. Kontroller den der og lagre den<registry>, og last den opp til Modulregisteret hvis den er registerets</registry>.
 
 En tegning i DWG-format lagres først som DXF, for eksempel med det gratis programmet ODA File Converter.
 

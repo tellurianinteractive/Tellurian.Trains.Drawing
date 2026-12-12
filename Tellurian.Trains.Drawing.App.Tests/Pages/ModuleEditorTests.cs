@@ -370,6 +370,26 @@ public sealed class ModuleEditorTests
             "The corner is 50 mm higher.");
     }
 
+    [TestMethod]
+    public void OutlineCornerTypedOntoTheSidesEndIsListedAsAProblem()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context);
+        var drawing = page.FindComponent<ModuleEditor>().Instance.Current!.Module.Drawing;
+        var side = Enumerable.Range(0, drawing.Sides.Count).MaxBy(i => Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, i).Average(p => p.Y));
+        var corners = Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(drawing, side);
+        var before = Warnings(context).Count;
+
+        page.Find("#tool-outline").Click();
+        Click(page, Point.Lerp(corners[0], corners[1], 0.3));
+        page.Find("#add-outline-corner").Click();
+        page.Find("#outline-corner-x").Change("0");
+
+        Assert.HasCount(before + 1, Warnings(context));
+        Assert.HasCount(1, Warnings(context).Where(w => w.StartsWith("A line of the outline has no length (0; ", StringComparison.Ordinal)));
+        Assert.IsNotNull(page.Find("#pane-problems-moduleoutline"));
+    }
+
     private static EndProfile B96 => TestCatalogue.H0(TestCatalogue.FremoSingleTrack);
 
     [TestMethod]
