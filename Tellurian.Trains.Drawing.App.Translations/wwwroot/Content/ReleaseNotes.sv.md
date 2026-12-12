@@ -30,7 +30,7 @@ Utgiven 2026-12-08
 
 ## Version 0.16.0
 Utgiven 2026-12-07
-- *Importera ändprofil från DXF…* på startsidan ritar om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil: ändplattans form med dess bågar, dess spår och dess skruvhål. Ändprofilen behåller sin beteckning, standard och referens i Modulregistret, och sidan visar den bredvid ändprofilen som den är nu. Öppna den i redigeraren för att kontrollera den, och ladda upp den till Modulregistret därifrån, även för att ersätta en ritning som registret redan har.
+- *Importera ändprofil från DXF…* på startsidan ritar om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil: ändplattans form med dess bågar, dess spår och dess skruvhål. <registry>Ändprofilen behåller sin beteckning, standard och referens i Modulregistret, och sidan visar den bredvid ändprofilen som den är nu. Öppna den i redigeraren för att kontrollera den, och ladda upp den till Modulregistret därifrån, även för att ersätta en ritning som registret redan har.</registry>
 
 ## Version 0.15.0
 Utgiven 2026-12-07
@@ -66,18 +66,18 @@ Utgiven 2026-12-01
 ## Version 0.13.0
 Utgiven 2026-11-30
 - Sidan *Katalog* har flikar för *Standarder* (var och en med sina tillägg under sig), *Ändprofiler* (med undantag) och *Lokaler*, och listar allt efter skala (den största först), sedan standard, sedan ändprofil eller lokal, liksom listorna att välja i på andra ställen.
-- *Hämta från Modulregistret* importerar direkt, utan förhandsvisning att välja i: registret är sanningen, och fel rättas där.
+- <registry>*Hämta från Modulregistret* importerar direkt, utan förhandsvisning att välja i: registret är sanningen, och fel rättas där.</registry>
 - *Lagring i den här webbläsaren* finns nu på välkomstsidan i stället för i *Inställningar*, eftersom den gäller alla dina data i webbläsaren: utkast, senaste filer, katalog och inställningar.
-- *Hämta från Modulregistret* och *Ladda upp till Modulregistret* kräver din API-nyckel till Modulregistret i *Inställningar*, och är inaktiva utan den. Hjälpen för *Inställningar* berättar hur du får en nyckel: en landsadministratör för registret ger ditt konto API-åtkomst, och nyckeln visas i dina användarinställningar där.
-- Katalogen har *Lokaler*: *Hämta från Modulregistret* tar också in möteslokalerna i landet i *Inställningar*, med deras lokalritningar. *Skapa ritning* ritar en lokal som saknar ritning, med dess namn, adress och referens i registret.
-- En lokalritning kan sparas i din katalog med *Spara i min katalog*, och en ritning av en av registrets lokaler laddas upp med *Ladda upp till Modulregistret*, om registret tillåter dig att redigera lokalen.
+- <registry>*Hämta från Modulregistret* och *Ladda upp till Modulregistret* kräver din API-nyckel till Modulregistret i *Inställningar*, och är inaktiva utan den. Hjälpen för *Inställningar* berättar hur du får en nyckel: en landsadministratör för registret ger ditt konto API-åtkomst, och nyckeln visas i dina användarinställningar där.</registry>
+- <registry>Katalogen har *Lokaler*: *Hämta från Modulregistret* tar också in möteslokalerna i landet i *Inställningar*, med deras lokalritningar. *Skapa ritning* ritar en lokal som saknar ritning, med dess namn, adress och referens i registret.</registry>
+- <registry>En lokalritning kan sparas i din katalog med *Spara i min katalog*, och en ritning av en av registrets lokaler laddas upp med *Ladda upp till Modulregistret*, om registret tillåter dig att redigera lokalen.</registry>
 - Ett skruvhål i en ändprofil är för en *skarvbult* eller en *styrpinne*, och kan markeras som *valfritt* när standarden rekommenderar men inte kräver det. Hål för styrpinnar fylls med grått och valfria hål ritas prickade. Styrpinnar i tidigare filer öppnas som hål för styrpinnar.
 - En banritning räknar bara obligatoriska hål för skarvbultar när den kontrollerar om två ändar kan skruvas ihop, och nu räcker det att två hål stämmer (tidigare tre).
 - En hall heter nu *lokalritning* och en hallplan *banritning*, med samma ord som i de andra Tellurian Trains-apparna.
 - Lokalritningar sparas som *.locality.json* och banritningar som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (till och med version 0.12) öppnas fortfarande och sparas under det nya namnet.
 - Varje fil som Modulritaren sparar innehåller versionen av Modulritaren som sparade den.
 - Den gemensamma modellen, filformatet och ritningsvyerna kommer nu från paketen Tellurian.Trains.Models, gemensamma med de andra Tellurian Trains-apparna. Filer läses och skrivs som förut.
-- En ändprofil eller lokalritning som sparas med *Spara som…* med en ny beteckning eller ett nytt namn blir en ny ändprofil eller lokalritning med ett eget id, och båda visas bland de senaste filerna. Originalfilen lämnas orörd, och Modulregistret får den nya som en ny ändprofil eller lokalritning. Moduler behåller sitt id.
+- En ändprofil eller lokalritning som sparas med *Spara som…* med en ny beteckning eller ett nytt namn blir en ny ändprofil eller lokalritning med ett eget id, och båda visas bland de senaste filerna. <registry>Originalfilen lämnas orörd, och Modulregistret får den nya som en ny ändprofil eller lokalritning.</registry> Moduler behåller sitt id.
 - En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. Klicka i modulredigeraren på en ändplatta och välj dess ändprofil i panelen *Ändar*, och placera den längs plattan på millimetern med *Mittlinje från vänster hörn*. En ändprofil får vara smalare eller bredare än sin platta: den del som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop i en banritning.
 - En annan ändprofil i en ände behåller ändplattans bredd; tidigare fick modulen den nya ändprofilens bredd.
 - Ett spår i en ändprofil är *Tvåräls*, *Treräls* eller *Två- och treräls*: ett trerälsspår som även tvårälsmateriel kan köra på. En banritning är tvåräls om den inte säger treräls, och en tvårälsbana tar två- och trerälsmoduler bara om den tillåter dem. Skarvar kontrolleras mot banans rälssystem i båda ändarna, och moduler som inte passar banans rälssystem rapporteras.
@@ -87,24 +87,24 @@ Utgiven 2026-11-30
 Utgiven 2026-11-28
 - Ändprofilsredigeraren anger *Spårhöjd* och för varje spår dess *Höjd från spårets underkant*, i stället för plattans kanter under rälsöverkant. När spårhöjden ändras flyttas den del av plattan som spåret vilar på.
 - Ändprofilsredigeraren varnar för spår som överlappar varandra (utom ett spår med dubbel spårvidd som delar en räl), skruvhål som överlappar varandra eller ett spår, och ett spår som inte vilar på plattan.
-- När Modulregistret inte kan nås berättar meddelandet varför: inget nätverk, webbläsaren blockerade svaret, inget svar i tid eller ett fel från registret.
-- När ändprofiler importeras är en nyare version av en profil du redan har förbockad, och profiler från Modulregistret uppdateras alltid från det.
+- <registry>När Modulregistret inte kan nås berättar meddelandet varför: inget nätverk, webbläsaren blockerade svaret, inget svar i tid eller ett fel från registret.</registry>
+- <registry>När ändprofiler importeras är en nyare version av en profil du redan har förbockad, och profiler från Modulregistret uppdateras alltid från det.</registry>
 - En ny version av filformatet, gemensam med de andra Tellurian Trains-apparna: om en modul har en duck-under, är en ändstation och vilka spårvidder den har räknas fram ur ritningen i stället för att sparas. Filer från tidigare versioner läses som förut.
 
 ## Version 0.11.1
 Utgiven 2026-11-26
 - Knappar som läser eller sparar data visar en snurra medan de arbetar, och sidans övriga sådana knappar väntar tills de är klara.
-- Standarder från Modulregistret slås ihop med dina med samma namn, så att katalogen aldrig har två standarder med samma namn. Registrets uppgifter gäller i första hand.
-- En standard som utökar en annan, t.ex. från Modulregistret, erbjuder ändprofilerna för den standard den utökar.
-- En standard i din katalog har bara ett kortnamn, en skala och länder; spårvidden anges för varje spår i ändprofilerna. Efter hämtning från Modulregistret visas dess standarder inte längre som problem.
+- <registry>Standarder från Modulregistret slås ihop med dina med samma namn, så att katalogen aldrig har två standarder med samma namn. Registrets uppgifter gäller i första hand.</registry>
+- <registry>En standard som utökar en annan, t.ex. från Modulregistret, erbjuder ändprofilerna för den standard den utökar.</registry>
+- En standard i din katalog har bara ett kortnamn, en skala och länder; spårvidden anges för varje spår i ändprofilerna. <registry>Efter hämtning från Modulregistret visas dess standarder inte längre som problem.</registry>
 - En ny ändprofil föreslår spårvidden från standardens befintliga ändprofiler.
 
 ## Version 0.11.0
 Utgiven 2026-11-26
-- *Hämta från Modulregistret* på sidan *Katalog* hämtar in registrets standarder och ändprofiler för din skala och ditt land, att välja bland som när du importerar en katalogfil.
-- Ändprofiler som registret saknar ritning av märks *ingen ritning*. *Skapa ritning* ritar en från mallen och behåller dess beteckning och referens i registret; till dess kan den inte användas på en modul.
-- En ändprofil som du har ritat själv, med samma beteckning, standard och skala som en som registret saknar ritning av, blir registrets när du hämtar: den behåller din ritning, och moduler som använder den flyttas till den när du öppnar dem.
-- *Ladda upp till Modulregistret* i panelen *Arkiv* sparar en ändprofilsritning i registret som en ny revision. Det kräver din API-nyckel i *Inställningar*, och registret måste tillåta dig att hantera ändprofiler.
+- <registry>*Hämta från Modulregistret* på sidan *Katalog* hämtar in registrets standarder och ändprofiler för din skala och ditt land, att välja bland som när du importerar en katalogfil.</registry>
+- <registry>Ändprofiler som registret saknar ritning av märks *ingen ritning*. *Skapa ritning* ritar en från mallen och behåller dess beteckning och referens i registret; till dess kan den inte användas på en modul.</registry>
+- <registry>En ändprofil som du har ritat själv, med samma beteckning, standard och skala som en som registret saknar ritning av, blir registrets när du hämtar: den behåller din ritning, och moduler som använder den flyttas till den när du öppnar dem.</registry>
+- <registry>*Ladda upp till Modulregistret* i panelen *Arkiv* sparar en ändprofilsritning i registret som en ny revision. Det kräver din API-nyckel i *Inställningar*, och registret måste tillåta dig att hantera ändprofiler.</registry>
 
 ## Version 0.10.0
 Utgiven 2026-11-24
@@ -173,7 +173,7 @@ Utgiven 2026-11-15
 
 ## Version 0.4.0
 Utgiven 2026-11-15
-- Sidan Inställningar, under Inställningar i toppmenyn: ditt användarnamn, landet du arbetar i och din API-nyckel för Modulregistret. Inställningarna sparas i webbläsaren, även efter uppdateringar, och sparas aldrig i filer.
+- <registry>Sidan Inställningar, under Inställningar i toppmenyn: ditt användarnamn, landet du arbetar i och din API-nyckel för Modulregistret. Inställningarna sparas i webbläsaren, även efter uppdateringar, och sparas aldrig i filer.</registry>
 - Ändringslogg: när du sparar en ritning registreras ditt användarnamn och datumet i den, en rad per person med det senaste datumet. Loggen visas i egenskapspanelen. Utan användarnamn registreras ingenting, och problemindikatorn visar en varning.
 - Standarder som bara gäller i vissa länder, som MMM i Sverige, visas bara när du väljer ett av dessa länder i inställningarna; likaså deras tillägg och ändprofiler. Ritningar som använder dem öppnas som vanligt. Dina egna standarder kan ange sina länder.
 - Startsidan visar inte längre versionsnumret; det finns i toppmenyn.

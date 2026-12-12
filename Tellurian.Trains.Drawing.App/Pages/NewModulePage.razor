@@ -1,6 +1,9 @@
 @page "/new/module"
 @using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.App.Layouts
 @using static Tellurian.Trains.Models.Drawings.ModuleExtensions
+@inject LayoutModuleService LayoutModules
+@inject RegistryDrawingService RegistryDrawings
 @inject CatalogueService Catalogues
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
@@ -8,6 +11,14 @@
 <PageTitle>@T["NewModuleTitle"]</PageTitle>
 
 <h1>@T["NewModuleTitle"]</h1>
+@if (registered is not null)
+{
+    <p class="note" id="drawing-for">@T.Format("DrawingForRegistryModule", registered.Title)</p>
+}
+@if (target is not null)
+{
+    <p class="note" id="drawing-for">@T.Format("DrawingForLayoutModule", target.Placed.Module.Title, target.Plan.Name)</p>
+}
 
 @if (catalogue is null)
 {
@@ -35,19 +46,19 @@ else
             <small class="note">@T["ModuleIdentificationHelp"]</small>
             <label>
                 <span>@T["ModulePrefix"]</span>
-                <input id="prefix" @bind="form.Prefix" maxlength="10" autocomplete="off" />
+                <input id="prefix" @bind="form.Prefix" readonly="@IsIdentified" maxlength="10" autocomplete="off" />
             </label>
             <label>
                 <span>@T["ModuleNumber"]</span>
-                <input id="number" type="number" min="@ModuleValidation.MinFremoNumber" max="@ModuleValidation.MaxFremoNumber" step="1" @bind="form.Number" />
+                <input id="number" type="number" min="@ModuleValidation.MinFremoNumber" max="@ModuleValidation.MaxFremoNumber" step="1" @bind="form.Number" readonly="@IsIdentified" />
             </label>
             <label>
                 <span>@T["Name"]</span>
-                <input id="name" @bind="form.Name" />
+                <input id="name" @bind="form.Name" readonly="@IsIdentified" />
             </label>
             <label>
                 <span>@T["ModuleOwners"]</span>
-                <input id="owners" @bind="form.ModuleOwners" autocomplete="off" />
+                <input id="owners" @bind="form.ModuleOwners" readonly="@IsIdentified" autocomplete="off" />
                 <small class="note">@T["ModuleOwnersHelp"]</small>
             </label>
         </fieldset>
@@ -171,7 +182,7 @@ else
             {
                 <a class="button primary" href="@DrawingPage.Url(created.Id)">@T["OpenDrawing"]</a>
             }
-            <a class="button" href="@Home.Url">@T["Cancel"]</a>
+            <a class="button" href="@(target is not null ? DrawingPage.Url(target.Plan.Id) : registered is not null ? RegistryModulesPage.Url : Home.Url)">@T["Cancel"]</a>
         </div>
     </form>
     @if (creating is not null)
@@ -185,6 +196,29 @@ else
 @code {
     /// <summary>The IO action running, if any (BusyButton).</summary>
     private readonly BusyState busy = new();
+
+    /// <summary>The address of the form for drawing the module <paramref name="moduleId"/> of a layout drawing, which has no drawing yet.</summary>
+    public static string UrlFor(Guid layoutDrawingId, int moduleId) => $"new/module?layout={layoutDrawingId}&module={moduleId}";
+
+    /// <summary>The address of the form for drawing a module registered in the Module Registry that has no drawing yet.</summary>
+    public static string UrlFor(RegistryChoice module) =>
+        $"new/module?registered={module.Id}&name={Uri.EscapeDataString(module.Name)}&configuration={Uri.EscapeDataString(module.ConfigurationLabel ?? string.Empty)}";
+
+    [SupplyParameterFromQuery(Name = "registered")] public int? RegisteredId { get; set; }
+    [SupplyParameterFromQuery(Name = "name")] public string? RegisteredName { get; set; }
+    [SupplyParameterFromQuery(Name = "configuration")] public string? RegisteredConfiguration { get; set; }
+
+    /// <summary>The module in the Module Registry that the drawing is made for.</summary>
+    private RegistryChoice? registered;
+
+    /// <summary>The drawing is made for a module that is already called something, which isn't changed here.</summary>
+    private bool IsIdentified => target is not null || registered is not null;
+
+    [SupplyParameterFromQuery(Name = "layout")] public Guid? LayoutDrawingId { get; set; }
+    [SupplyParameterFromQuery(Name = "module")] public int? LayoutModuleId { get; set; }
+
+    /// <summary>The module of a layout drawing that the drawing is made for, which stays what it is called and registered as.</summary>
+    private LayoutModuleTarget? target;
 
     private Catalogue? catalogue;
     private readonly Form form = new();
@@ -214,17 +248,63 @@ else
     {
         try
         {
-            catalogue = await Catalogues.GetForChoicesAsync();
+            target = LayoutDrawingId is { } layoutId && LayoutModuleId is { } moduleId ? await LayoutModules.FindAsync(layoutId, moduleId) : null;
+            registered = target is null && RegisteredId is int id ? new(id, RegisteredName ?? string.Empty, HasDrawing: false, string.IsNullOrWhiteSpace(RegisteredConfiguration) ? null : RegisteredConfiguration) : null;
+            var parameters = target is not null ? await LayoutModules.AutoDrawParametersAsync(target.Placed)
+                : registered is not null ? await RegistryDrawings.AutoDrawParametersAsync(registered.Id)
+                : null;
+            // A module of a layout drawing can be of a standard that the settings leave out of the choices.
+            catalogue = !IsIdentified ? await Catalogues.GetForChoicesAsync() : await Catalogues.GetAsync();
             form.Name = T["NewModuleName"];
             // Start with a standard that has end profiles, so the form can be submitted as it is.
             var standards = catalogue.Standards.InCatalogueOrder().ToList();
             var standard = standards.FirstOrDefault(s => catalogue.EndProfilesOf(s.Id ?? Guid.Empty).WithOutline().Any()) ?? standards.FirstOrDefault();
             if (standard is not null) UseStandard(standard);
+            if (target is not null) UseTarget(target.Placed.Module, parameters, catalogue);
+            else if (registered is not null) UseTarget(ModuleOf(registered, parameters, catalogue), parameters, catalogue);
         }
         catch (StorageException ex)
         {
             message = T.Format("StorageError", ex.Message);
         }
+    }
+
+    /// <summary>What the Registry tells of a registered module, as far as it does.</summary>
+    private static Module ModuleOf(RegistryChoice registered, AutoDrawParameters? parameters, Catalogue all) => new()
+    {
+        Name = registered.Name,
+        Prefix = parameters?.Prefix,
+        Number = parameters?.Number,
+        ModuleOwners = parameters?.ModuleOwners,
+        Standard = parameters is null ? null : all.FindStandard(parameters.Standard),
+        IsEndProfileSwitcher = parameters?.IsEndProfileSwitcher ?? false,
+        OperationLocation = parameters is { IsOperationPlace: true } ? new Tellurian.Trains.Models.Layouts.Station { Name = registered.Name } : null,
+    };
+
+    /// <summary>
+    /// Fills in what is known of the module the drawing is made for: what it is called, its standard, and the measures and
+    /// end profiles that the Module Registry has, if any. What can't be told is left for the user.
+    /// </summary>
+    private void UseTarget(Module module, AutoDrawParameters? parameters, Catalogue all)
+    {
+        form.Name = module.Name;
+        form.Prefix = module.Prefix;
+        form.Number = module.Number;
+        form.ModuleOwners = module.ModuleOwners;
+        form.IsOperationLocation = module.OperationLocation is not null;
+        form.IsEndewender = module.IsEndProfileSwitcher;
+        if (module.Standard is { } own && ((own.Id is { } id ? all.FindStandard(id) : null) ?? all.FindStandard(own.ShortName)) is { } standard) UseStandard(standard);
+        if (parameters is null) return;
+        var hasCurve = parameters.Radius is > 0 && parameters.Angle is > 0;
+        var hasStraight = parameters.Straight is > 0 || parameters.Length is > 0 && !hasCurve;
+        form.Kind = hasCurve && hasStraight ? ModuleTemplateKind.StraightAndCurve : hasCurve ? ModuleTemplateKind.Curve : ModuleTemplateKind.Straight;
+        if (hasStraight) form.Straight = parameters.Straight is > 0 ? parameters.Straight : parameters.Length;
+        if (hasCurve) (form.Radius, form.Angle) = (parameters.Radius, parameters.Angle);
+        form.Width = parameters.Width;
+        if (AutoDrawEndProfiles.Deduce(parameters, all) is not { IsDeduced: true, Parameters.Exits: var exits }) return;
+        var profiles = exits.Where(e => !ModuleAutoDraw.IsInternal(e)).Select(e => e.EndProfileId).OfType<Guid>().ToList();
+        if (profiles.Count > 0 && EndProfiles.Any(p => p.Id == profiles[0])) form.EndProfileId = profiles[0];
+        if (profiles.Count > 1 && profiles[1] != form.EndProfileId && EndProfilesOfScale.Any(p => p.Id == profiles[1])) form.SecondEndProfileId = profiles[1];
     }
 
     private void SelectStandard(ChangeEventArgs e)
@@ -291,8 +371,13 @@ else
         }
         try
         {
-            var json = ModuleDrawFiles.Serialize(ModuleFileContent.Create(result.Module, catalogue.FindEndProfile));
-            created = await Documents.CreateAsync(json);
+            var content = ModuleFileContent.Create(result.Module, catalogue.FindEndProfile);
+            if (registered is not null)
+            {
+                content.Module.ConfigurationLabel = registered.ConfigurationLabel;
+                content.Module.ExternalReferences = Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(content.Module.ExternalReferences, Tellurian.Trains.Models.Layouts.ExternalReferences.ModuleId, registered.Id);
+            }
+            created = target is null ? await Documents.CreateAsync(ModuleDrawFiles.Serialize(content)) : await LayoutModules.DrawAsync(target, content);
             if (notes.Count == 0) Navigation.NavigateTo(DrawingPage.Url(created.Id));
         }
         catch (StorageException ex)
@@ -303,7 +388,8 @@ else
 
     private IEnumerable<string> Validate()
     {
-        foreach (var problem in ModuleValidation.Validate(form.Name, form.Prefix, form.Number)) yield return T[$"ModuleProblem_{problem.Code}"];
+        if (!IsIdentified)
+            foreach (var problem in ModuleValidation.Validate(form.Name, form.Prefix, form.Number)) yield return T[$"ModuleProblem_{problem.Code}"];
         if (form.HasEndProfiles && catalogue?.FindEndProfile(form.EndProfileId) is null) yield return T["EndProfileRequired"];
         if (!form.HasEndProfiles && form.Width is not > 0) yield return T["PlateWidthRequired"];
         if (form.Kind != ModuleTemplateKind.Curve && form.Straight is not > 0) yield return T.Format("MustBePositive", T["StraightLength"]);

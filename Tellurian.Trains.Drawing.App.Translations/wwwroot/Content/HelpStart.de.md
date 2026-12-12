@@ -4,8 +4,9 @@ Hier beginnst du neue Zeichnungen und arbeitest an deinen Zeichnungen weiter.
 
 ## Beginnen
 
-- **Öffnen…** öffnet Zeichnungsdateien: Endprofile, Module und Raumzeichnungen. Es sind einfache JSON-Dateien, z. B. *Vereinshalle.locality.json*.
+- **Öffnen…** öffnet Zeichnungsdateien: Endprofile, Module, Raumzeichnungen und Anlagenzeichnungen. Es sind einfache JSON-Dateien, z. B. *Vereinshalle.locality.json*.
 - **Neues Modul…**, **Neues Endprofil…** und **Neue Raumzeichnung…** beginnen eine neue Zeichnung.
+- **Neue Anlagenzeichnung…** beginnt die Zeichnung einer Anlage in einem Raum, der du Module hinzufügst.
 
 ## Weiterarbeiten
 

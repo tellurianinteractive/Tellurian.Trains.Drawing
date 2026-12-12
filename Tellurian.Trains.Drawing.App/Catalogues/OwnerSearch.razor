@@ -1,0 +1,141 @@
+@implements IDisposable
+@inject RegistryDrawingService Drawings
+@inject TimeProvider Time
+
+@* Searches whose modules to work with: the user, and the persons and groups that the Module Registry gives the user, which
+   depends on what the user may do there. The list narrows while typing. *@
+<div class="owner-search">
+    <label class="stacked">
+        <span>@T["SearchOwner"]</span>
+        <input type="search" id="owner-search" value="@_text" placeholder="@T["SearchOwnerHint"]" autocomplete="off" role="combobox"
+               aria-expanded="@(_isOpen ? "true" : "false")" aria-controls="owner-matches" @oninput="TypeAsync" @onfocus="() => _isOpen = true" @onkeydown="OnKeyAsync" />
+    </label>
+    @if (_isOpen)
+    {
+        <ul class="owner-matches" id="owner-matches" role="listbox" aria-label="@T["SearchOwner"]">
+            @foreach (var owner in _matches.Take(MaxShown))
+            {
+                <li role="option" aria-selected="@(owner == _selected ? "true" : "false")">
+                    <button type="button" class="link" @onclick="() => SelectAsync(owner)">@owner.Name</button>
+                    @if (owner.IsGroup)
+                    {
+                        <span class="kind">@T["OwnerIsGroup"]</span>
+                    }
+                </li>
+            }
+        </ul>
+        @if (_isSearching)
+        {
+            <p class="pane-help" role="status">@T["Searching"]</p>
+        }
+        else if (_matches.Count == 0)
+        {
+            <p class="empty" id="no-owners">@T["NoOwnersFound"]</p>
+        }
+        else if (_matches.Count > MaxShown)
+        {
+            <p class="pane-help" id="more-owners">@T.Format("MoreOwners", _matches.Count - MaxShown)</p>
+        }
+    }
+    @if (_error is not null)
+    {
+        <p class="error" role="alert">@_error</p>
+    }
+</div>
+
+@code {
+    /// <summary>The most owners shown at a time; more are found by typing more.</summary>
+    public const int MaxShown = 10;
+
+    /// <summary>How long the user pauses before the Registry is asked, so that not every letter does.</summary>
+    public static readonly TimeSpan Pause = TimeSpan.FromMilliseconds(350);
+
+    private IReadOnlyList<RegistryModuleOwner> _own = [];
+    private IReadOnlyList<RegistryModuleOwner> _matches = [];
+    private RegistryModuleOwner? _selected;
+    private string _text = string.Empty;
+    private bool _isOpen;
+    private bool _isSearching;
+    private string? _error;
+    private CancellationTokenSource? _search;
+
+    /// <summary>The short name of the scale that the owners have modules in; null for any.</summary>
+    [Parameter] public string? Scale { get; set; }
+
+    /// <summary>Raised with the owner chosen; with the user when the list has been read.</summary>
+    [Parameter] public EventCallback<RegistryModuleOwner> OnSelected { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RunAsync(async () => _matches = _own = await Drawings.OwnersAsync(null, Scale));
+        // The Registry gives the user first.
+        if (_own.Count > 0) await SelectAsync(_own[0]);
+    }
+
+    private async Task TypeAsync(ChangeEventArgs e)
+    {
+        _text = e.Value as string ?? string.Empty;
+        _isOpen = true;
+        _search?.Cancel();
+        _search?.Dispose();
+        _search = new();
+        var token = _search.Token;
+        _matches = OwnerMatches.Of(_own, _text);
+        if (_text.Trim().Length < RegistryDrawingService.MinimumQueryLength)
+        {
+            _isSearching = false;
+            return;
+        }
+        _isSearching = true;
+        try
+        {
+            await Task.Delay(Pause, Time, token);
+            await RunAsync(async () =>
+            {
+                var found = await Drawings.OwnersAsync(_text, Scale, token);
+                if (!token.IsCancellationRequested) _matches = OwnerMatches.Of(_own, _text, found);
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            return; // The user typed on; that search takes over.
+        }
+        _isSearching = false;
+    }
+
+    private async Task OnKeyAsync(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") _isOpen = false;
+        else if (e.Key == "Enter" && _isOpen && _matches.Count > 0) await SelectAsync(_matches[0]);
+    }
+
+    private async Task SelectAsync(RegistryModuleOwner owner)
+    {
+        _search?.Cancel();
+        _isSearching = false;
+        _selected = owner;
+        _text = owner.Name;
+        _isOpen = false;
+        _matches = _own;
+        await OnSelected.InvokeAsync(owner);
+    }
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        _error = null;
+        try
+        {
+            await action();
+        }
+        catch (ModuleRegistryException ex)
+        {
+            _error = T.Format(ex.TextKey, ex.Message);
+        }
+    }
+
+    public void Dispose()
+    {
+        _search?.Cancel();
+        _search?.Dispose();
+    }
+}

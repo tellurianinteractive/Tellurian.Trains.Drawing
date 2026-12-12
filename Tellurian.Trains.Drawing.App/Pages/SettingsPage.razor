@@ -6,10 +6,12 @@
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
 @inject IFileService Files
 @inject SafeReload Reload
+@inject ApiKeyChecker ApiKeyChecker
 
 @* The user's settings (AP-8): kept in this browser, never written to drawing or catalogue files. They can be exported
    to a settings file of their own and imported again, e.g. when the browser has forgotten them. *@
 <PageTitle>@T["Settings"]</PageTitle>
+<ApiKeyWatch OnChanged="() => { }" />
 
 <h1>@T["Settings"] <HelpButton For="Settings" /></h1>
 
@@ -55,6 +57,21 @@
             </span>
             <small class="note">@T["ApiKeyHelp"]</small>
         </label>
+        @* About the key that is saved; one being typed is checked when it is saved. *@
+        @if (Settings.ApiKeyState is var state && state != ApiKeyState.None && form.ApiKey?.Trim() == savedApiKey)
+        {
+            <p class="@(state switch { ApiKeyState.Valid => "status", ApiKeyState.NotChecked => "note", _ => "error" })" id="api-key-state" role="status">@T[$"ApiKeyState_{state}"]</p>
+            @if (keyProblem is not null && state == ApiKeyState.NotChecked)
+            {
+                <p class="error" role="alert" id="api-key-problem">@T.Format(keyProblem.TextKey, keyProblem.Message)</p>
+            }
+            @if (state is ApiKeyState.NotChecked or ApiKeyState.Rejected)
+            {
+                <div class="toolbar">
+                    <BusyButton Busy="busy" Key="check-key" id="check-api-key" OnClick="() => CheckKeyAsync(again: true)">@T["CheckApiKey"]</BusyButton>
+                </div>
+            }
+        }
 
         <div class="toolbar">
             <BusyButton Busy="busy" Key="save" Type="submit" Class="primary" id="save-settings">@T["Save"]</BusyButton>
@@ -85,6 +102,23 @@
     private bool showApiKey;
     private string? status;
     private string? message;
+    /// <summary>The API key in the saved settings, which what is said of the key is about.</summary>
+    private string? savedApiKey;
+    /// <summary>Why the Registry couldn't be asked about the key.</summary>
+    private ModuleRegistryException? keyProblem;
+
+    /// <summary>Finds out whether the Registry accepts the key; a rejected one is only tried again when the user asks.</summary>
+    private async Task CheckKeyAsync(bool again = false)
+    {
+        try
+        {
+            keyProblem = (await ApiKeyChecker.CheckAsync(again)).Problem;
+        }
+        catch (StorageException ex)
+        {
+            message = T.Format("StorageError", ex.Message);
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -99,12 +133,17 @@
         }
     }
 
-    private void ShowInForm(UserSettings settings) =>
+    private void ShowInForm(UserSettings settings)
+    {
+        savedApiKey = settings.ApiKey;
         form = new() { UserName = settings.UserName, CountryId = settings.CountryId, Scale = settings.Scale, ApiKey = settings.ApiKey };
+    }
 
     private async Task SaveAsync()
     {
-        if (await SaveFormAsync()) status = T["SettingsSaved"];
+        if (!await SaveFormAsync()) return;
+        status = T["SettingsSaved"];
+        await CheckKeyAsync();
     }
 
     /// <summary>Saves the settings as shown; false if they couldn't be saved.</summary>
@@ -113,7 +152,9 @@
         if (form is null) return false;
         try
         {
-            await Settings.SaveAsync(new() { UserName = form.UserName, CountryId = form.CountryId, Scale = form.Scale, ApiKey = form.ApiKey });
+            await Settings.SaveAsync(await Settings.GetAsync() with { UserName = form.UserName, CountryId = form.CountryId, Scale = form.Scale, ApiKey = form.ApiKey });
+            savedApiKey = (await Settings.GetAsync()).ApiKey;
+            keyProblem = null;
             message = null;
             return true;
         }
@@ -153,10 +194,13 @@
                 message = T.Format("SettingsFileInvalid", opened.Name);
                 return;
             }
-            await Settings.SaveAsync(file.Settings);
+            // What is known of the keys here is kept; a file doesn't tell whether its key is valid.
+            var known = await Settings.GetAsync();
+            await Settings.SaveAsync(file.Settings with { AcceptedApiKey = known.AcceptedApiKey, RejectedApiKey = known.RejectedApiKey });
             ShowInForm(await Settings.GetAsync());
             message = null;
             status = T["SettingsImported"];
+            await CheckKeyAsync();
             if (file.Culture is { } culture && culture != CultureInfo.CurrentUICulture.Name && AppLanguages.All.Select(AppLanguages.CultureOf).Contains(culture))
                 message = (await Reload.ReloadAsync(culture))?.Message;
         }

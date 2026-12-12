@@ -30,7 +30,7 @@ Veröffentlicht am 2026-12-08
 
 ## Version 0.16.0
 Veröffentlicht am 2026-12-07
-- *Endprofil aus DXF importieren…* auf der Startseite zeichnet ein Endprofil deines Katalogs nach der Zeichnung der Norm neu, als DXF-Datei gespeichert: die Form des Kopfstücks mit ihren Bögen, seine Gleise und seine Schraubenlöcher. Das Endprofil behält Bezeichnung, Norm und Verweis ins Modulregister, und die Seite zeigt es neben dem Endprofil, wie es jetzt ist. Öffne es im Editor, um es zu prüfen, und lade es von dort ins Modulregister hoch, auch um eine Zeichnung zu ersetzen, die das Register schon hat.
+- *Endprofil aus DXF importieren…* auf der Startseite zeichnet ein Endprofil deines Katalogs nach der Zeichnung der Norm neu, als DXF-Datei gespeichert: die Form des Kopfstücks mit ihren Bögen, seine Gleise und seine Schraubenlöcher. <registry>Das Endprofil behält Bezeichnung, Norm und Verweis ins Modulregister, und die Seite zeigt es neben dem Endprofil, wie es jetzt ist. Öffne es im Editor, um es zu prüfen, und lade es von dort ins Modulregister hoch, auch um eine Zeichnung zu ersetzen, die das Register schon hat.</registry>
 
 ## Version 0.15.0
 Veröffentlicht am 2026-12-07
@@ -66,18 +66,18 @@ Veröffentlicht am 2026-12-01
 ## Version 0.13.0
 Veröffentlicht am 2026-11-30
 - Die Seite *Katalog* hat Reiter für *Normen* (jede mit ihren Zusätzen darunter), *Endprofile* (mit Ausnahmen) und *Räume* und ordnet alles nach Maßstab (der größte zuerst), dann Norm, dann Endprofil oder Raum, wie auch die Auswahllisten an anderen Stellen.
-- *Aus dem Modulregister holen* importiert sofort, ohne Vorschau zum Auswählen: Das Register ist die Wahrheit, und Fehler werden dort korrigiert.
+- <registry>*Aus dem Modulregister holen* importiert sofort, ohne Vorschau zum Auswählen: Das Register ist die Wahrheit, und Fehler werden dort korrigiert.</registry>
 - *Speicher in diesem Browser* steht jetzt auf der Willkommensseite statt in den *Einstellungen*, weil er alle deine Daten im Browser betrifft: Entwürfe, zuletzt verwendete Dateien, Katalog und Einstellungen.
-- *Aus dem Modulregister holen* und *Ins Modulregister hochladen* brauchen deinen API-Schlüssel für das Modulregister in den *Einstellungen* und sind ohne ihn deaktiviert. Die Hilfe zu den *Einstellungen* erklärt, wie du einen Schlüssel bekommst: Ein Länderadministrator des Registers gibt deinem Konto API-Zugriff, und der Schlüssel steht dann in deinen Benutzereinstellungen dort.
-- Der Katalog hat *Räume*: *Aus dem Modulregister holen* bringt auch die Treffpunkte im Land aus den *Einstellungen* mit ihren Raumzeichnungen. *Zeichnung erstellen* zeichnet einen Raum, der noch keine Zeichnung hat, mit seinem Namen, seiner Adresse und seinem Verweis ins Register.
-- Eine Raumzeichnung kann mit *In meinem Katalog speichern* in deinem Katalog gespeichert werden, und die Zeichnung eines Treffpunkts des Registers mit *Ins Modulregister hochladen* hochgeladen werden, wenn das Register dir erlaubt, den Raum zu bearbeiten.
+- <registry>*Aus dem Modulregister holen* und *Ins Modulregister hochladen* brauchen deinen API-Schlüssel für das Modulregister in den *Einstellungen* und sind ohne ihn deaktiviert. Die Hilfe zu den *Einstellungen* erklärt, wie du einen Schlüssel bekommst: Ein Länderadministrator des Registers gibt deinem Konto API-Zugriff, und der Schlüssel steht dann in deinen Benutzereinstellungen dort.</registry>
+- <registry>Der Katalog hat *Räume*: *Aus dem Modulregister holen* bringt auch die Treffpunkte im Land aus den *Einstellungen* mit ihren Raumzeichnungen. *Zeichnung erstellen* zeichnet einen Raum, der noch keine Zeichnung hat, mit seinem Namen, seiner Adresse und seinem Verweis ins Register.</registry>
+- <registry>Eine Raumzeichnung kann mit *In meinem Katalog speichern* in deinem Katalog gespeichert werden, und die Zeichnung eines Treffpunkts des Registers mit *Ins Modulregister hochladen* hochgeladen werden, wenn das Register dir erlaubt, den Raum zu bearbeiten.</registry>
 - Ein Schraubenloch in einem Endprofil ist für eine *Verbindungsschraube* oder einen *Passstift* und kann als *optional* markiert werden, wenn die Norm es empfiehlt, aber nicht verlangt. Passstiftlöcher sind grau gefüllt, optionale Löcher gepunktet. Passstifte in früheren Dateien öffnen sich als Passstiftlöcher.
 - Eine Anlagenzeichnung zählt nur vorgeschriebene Löcher für Verbindungsschrauben, wenn sie prüft, ob zwei Enden verschraubt werden können, und jetzt reichen zwei übereinstimmende Löcher (bisher drei).
 - Eine Halle heißt jetzt *Raumzeichnung* und ein Hallenplan *Anlagenzeichnung*, mit denselben Begriffen wie in den anderen Tellurian-Trains-Apps.
 - Raumzeichnungen werden als *.locality.json* und Anlagenzeichnungen als *.layoutdrawing.json* gespeichert. Dateien mit dem Namen *.hall.json* oder *.hallplan.json* (bis Version 0.12) öffnen sich weiterhin und werden unter dem neuen Namen gespeichert.
 - Jede Datei, die der Modulzeichner speichert, enthält die Version des Modulzeichners, die sie gespeichert hat.
 - Das gemeinsame Modell, das Dateiformat und die Zeichnungsansichten kommen jetzt aus den Paketen Tellurian.Trains.Models, gemeinsam mit den anderen Tellurian-Trains-Apps. Dateien werden wie bisher gelesen und geschrieben.
-- Ein Endprofil oder eine Raumzeichnung, das bzw. die mit *Speichern unter…* unter einer neuen Bezeichnung oder einem neuen Namen gespeichert wird, wird ein neues Endprofil bzw. eine neue Raumzeichnung mit eigener Id, und beide erscheinen unter den zuletzt verwendeten Dateien. Die ursprüngliche Datei bleibt unverändert, und das Modulregister erhält das neue als neues Endprofil bzw. neue Raumzeichnung. Module behalten ihre Id.
+- Ein Endprofil oder eine Raumzeichnung, das bzw. die mit *Speichern unter…* unter einer neuen Bezeichnung oder einem neuen Namen gespeichert wird, wird ein neues Endprofil bzw. eine neue Raumzeichnung mit eigener Id, und beide erscheinen unter den zuletzt verwendeten Dateien. <registry>Die ursprüngliche Datei bleibt unverändert, und das Modulregister erhält das neue als neues Endprofil bzw. neue Raumzeichnung.</registry> Module behalten ihre Id.
 - Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Klicke im Moduleditor auf ein Kopfstück, wähle sein Endprofil im Bereich *Enden* und setze es mit *Mittellinie ab linker Ecke* millimetergenau auf das Kopfstück. Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein: Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden.
 - Ein anderes Endprofil an einem Ende behält die Breite des Kopfstücks; früher bekam das Modul die Breite des neuen Endprofils.
 - Ein Gleis eines Endprofils ist *Zweileiter*, *Dreileiter* oder *Zwei- und Dreileiter*: ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können. Eine Anlagenzeichnung ist Zweileiter, wenn sie nicht Dreileiter angibt, und eine Zweileiteranlage nimmt Zwei- und Dreileitermodule nur, wenn sie sie zulässt. Stöße werden an beiden Enden gegen das Schienensystem der Anlage geprüft, und Module, die nicht zum Schienensystem der Anlage passen, werden gemeldet.
@@ -87,24 +87,24 @@ Veröffentlicht am 2026-11-30
 Veröffentlicht am 2026-11-28
 - Der Endprofil-Editor gibt die *Gleishöhe* und für jedes Gleis seine *Höhe ab Gleisunterkante* an, statt der Kanten der Platte unter Schienenoberkante. Eine geänderte Gleishöhe verschiebt den Teil der Platte, auf dem das Gleis liegt.
 - Der Endprofil-Editor warnt vor Gleisen, die sich überlappen (außer einem Dreischienengleis, das eine Schiene teilt), vor Schraublöchern, die sich oder ein Gleis überlappen, und vor einem Gleis, das nicht auf der Platte liegt.
-- Ist das Modulregister nicht erreichbar, sagt die Meldung, warum: kein Netz, der Browser hat die Antwort blockiert, keine Antwort in der Zeit oder ein Fehler des Registers.
-- Beim Import von Endprofilen ist eine neuere Version eines Profils, das Sie schon haben, von Anfang an angehakt, und Profile aus dem Modulregister werden immer von dort aktualisiert.
+- <registry>Ist das Modulregister nicht erreichbar, sagt die Meldung, warum: kein Netz, der Browser hat die Antwort blockiert, keine Antwort in der Zeit oder ein Fehler des Registers.</registry>
+- <registry>Beim Import von Endprofilen ist eine neuere Version eines Profils, das Sie schon haben, von Anfang an angehakt, und Profile aus dem Modulregister werden immer von dort aktualisiert.</registry>
 - Eine neue Version des Dateiformats, gemeinsam mit den anderen Tellurian-Trains-Apps: ob ein Modul eine Durchkriechstelle hat, ein Streckenende ist und welche Spurweiten es hat, wird aus der Zeichnung ermittelt statt gespeichert. Dateien früherer Versionen werden wie bisher gelesen.
 
 ## Version 0.11.1
 Veröffentlicht am 2026-11-26
 - Schaltflächen, die Daten lesen oder speichern, zeigen während der Arbeit ein Drehsymbol, und die übrigen solchen Schaltflächen der Seite warten, bis sie fertig sind.
-- Normen aus dem Modulregister werden mit deinen gleichnamigen zusammengeführt, sodass der Katalog nie zwei Normen mit demselben Namen hat. Die Angaben des Registers haben Vorrang.
-- Eine Norm, die eine andere erweitert, z. B. aus dem Modulregister, bietet die Endprofile der erweiterten Norm an.
-- Eine Norm in deinem Katalog hat nur einen Kurznamen, einen Maßstab und Länder; die Spurweite wird für jedes Gleis in den Endprofilen angegeben. Nach dem Holen aus dem Modulregister werden dessen Normen nicht mehr als Probleme aufgeführt.
+- <registry>Normen aus dem Modulregister werden mit deinen gleichnamigen zusammengeführt, sodass der Katalog nie zwei Normen mit demselben Namen hat. Die Angaben des Registers haben Vorrang.</registry>
+- <registry>Eine Norm, die eine andere erweitert, z. B. aus dem Modulregister, bietet die Endprofile der erweiterten Norm an.</registry>
+- Eine Norm in deinem Katalog hat nur einen Kurznamen, einen Maßstab und Länder; die Spurweite wird für jedes Gleis in den Endprofilen angegeben. <registry>Nach dem Holen aus dem Modulregister werden dessen Normen nicht mehr als Probleme aufgeführt.</registry>
 - Ein neues Endprofil schlägt die Spurweite der vorhandenen Endprofile der Norm vor.
 
 ## Version 0.11.0
 Veröffentlicht am 2026-11-26
-- *Aus dem Modulregister holen* auf der Seite *Katalog* holt die Normen und Endprofile des Registers für deinen Maßstab und dein Land herein, zur Auswahl wie beim Import einer Katalogdatei.
-- Endprofile, von denen das Register keine Zeichnung hat, sind mit *keine Zeichnung* markiert. *Zeichnung erstellen* zeichnet eine aus der Vorlage und behält Bezeichnung und Verweis ins Register; bis dahin kann es nicht an einem Modul verwendet werden.
-- Ein Endprofil, das du selbst gezeichnet hast, mit derselben Bezeichnung, Norm und demselben Maßstab wie eines, von dem das Register keine Zeichnung hat, wird beim Holen das des Registers: Es behält deine Zeichnung, und Module, die es verwenden, werden beim Öffnen darauf umgestellt.
-- *Ins Modulregister hochladen* im Bereich *Archiv* speichert eine Endprofilzeichnung als neue Revision im Register. Dafür braucht es deinen API-Schlüssel in den *Einstellungen*, und das Register muss dir erlauben, Endprofile zu verwalten.
+- <registry>*Aus dem Modulregister holen* auf der Seite *Katalog* holt die Normen und Endprofile des Registers für deinen Maßstab und dein Land herein, zur Auswahl wie beim Import einer Katalogdatei.</registry>
+- <registry>Endprofile, von denen das Register keine Zeichnung hat, sind mit *keine Zeichnung* markiert. *Zeichnung erstellen* zeichnet eine aus der Vorlage und behält Bezeichnung und Verweis ins Register; bis dahin kann es nicht an einem Modul verwendet werden.</registry>
+- <registry>Ein Endprofil, das du selbst gezeichnet hast, mit derselben Bezeichnung, Norm und demselben Maßstab wie eines, von dem das Register keine Zeichnung hat, wird beim Holen das des Registers: Es behält deine Zeichnung, und Module, die es verwenden, werden beim Öffnen darauf umgestellt.</registry>
+- <registry>*Ins Modulregister hochladen* im Bereich *Archiv* speichert eine Endprofilzeichnung als neue Revision im Register. Dafür braucht es deinen API-Schlüssel in den *Einstellungen*, und das Register muss dir erlauben, Endprofile zu verwalten.</registry>
 
 ## Version 0.10.0
 Veröffentlicht am 2026-11-24
@@ -173,7 +173,7 @@ Veröffentlicht am 2026-11-15
 
 ## Version 0.4.0
 Veröffentlicht am 2026-11-15
-- Seite Einstellungen, unter Einstellungen im oberen Menü: dein Benutzername, das Land, in dem du arbeitest, und dein API-Schlüssel für das Modulregister. Die Einstellungen bleiben in deinem Browser, auch nach Updates, und werden nie in Dateien gespeichert.
+- <registry>Seite Einstellungen, unter Einstellungen im oberen Menü: dein Benutzername, das Land, in dem du arbeitest, und dein API-Schlüssel für das Modulregister. Die Einstellungen bleiben in deinem Browser, auch nach Updates, und werden nie in Dateien gespeichert.</registry>
 - Änderungsprotokoll: Wenn du eine Zeichnung speicherst, werden dein Benutzername und das Datum darin festgehalten, ein Eintrag pro Person mit dem letzten Datum. Das Protokoll wird im Eigenschaftenbereich angezeigt. Ohne Benutzernamen wird nichts festgehalten, und die Problemanzeige zeigt eine Warnung.
 - Normen, die nur in einigen Ländern gelten, wie MMM in Schweden, werden nur angeboten, wenn du eines dieser Länder in den Einstellungen wählst; ebenso ihre Zusätze und Endprofile. Zeichnungen, die sie verwenden, öffnen sich wie gewohnt. Deine eigenen Normen können ihre Länder angeben.
 - Die Startseite zeigt die Versionsnummer nicht mehr; sie steht im oberen Menü.

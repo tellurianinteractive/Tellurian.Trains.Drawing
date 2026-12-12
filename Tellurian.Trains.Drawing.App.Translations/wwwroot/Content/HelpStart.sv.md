@@ -4,8 +4,9 @@ Här börjar du nya ritningar och fortsätter ditt arbete.
 
 ## Börja
 
-- **Öppna…** öppnar ritningsfiler: ändprofiler, moduler och lokalritningar. De är vanliga JSON-filer, t.ex. *Klubbhallen.locality.json*.
+- **Öppna…** öppnar ritningsfiler: ändprofiler, moduler, lokalritningar och banritningar. De är vanliga JSON-filer, t.ex. *Klubbhallen.locality.json*.
 - **Ny modul…**, **Ny ändprofil…** och **Ny lokalritning…** börjar en ny ritning.
+- **Ny banritning…** börjar ritningen av en bana i en lokal, som du lägger till moduler i.
 
 ## Fortsätt arbeta
 

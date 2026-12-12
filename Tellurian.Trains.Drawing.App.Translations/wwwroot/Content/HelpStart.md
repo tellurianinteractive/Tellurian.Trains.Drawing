@@ -4,8 +4,9 @@ Here you begin new drawings and continue your work.
 
 ## Begin
 
-- **Open…** opens drawing files: end profiles, modules and locality drawings. They are plain JSON files, e.g. *Club hall.locality.json*.
+- **Open…** opens drawing files: end profiles, modules, locality drawings and layout drawings. They are plain JSON files, e.g. *Club hall.locality.json*.
 - **New module…**, **New end profile…** and **New locality drawing…** start a new drawing.
+- **New layout drawing…** starts the drawing of a layout in a locality, which you add modules to.
 
 ## Resume work
 

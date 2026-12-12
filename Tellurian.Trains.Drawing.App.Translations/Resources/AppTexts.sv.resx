@@ -78,7 +78,7 @@
   <data name="PackageLabel" xml:space="preserve"><value>Paket</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Lådan som modulen transporteras i. Ge modulerna i samma låda samma beteckning.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Ägare</value></data>
-  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Valfritt: ägarnas namn, åtskilda med kommatecken. Uppladdning till Modulregistret fyller i eller ersätter dem.</value></data>
+  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Valfritt: ägarnas namn, åtskilda med kommatecken. &lt;registry&gt;Uppladdning till Modulregistret fyller i eller ersätter dem.&lt;/registry&gt;</value></data>
   <data name="ModuleProblem_NameMissing" xml:space="preserve"><value>Ange ett namn, eller ett nummer med prefix.</value></data>
   <data name="ModuleProblem_PrefixMissing" xml:space="preserve"><value>Ange prefixet till numret.</value></data>
   <data name="ModuleProblem_FremoNumberOutOfRange" xml:space="preserve"><value>Numret måste vara 1–9999.</value></data>
@@ -87,7 +87,7 @@
   <data name="AngleRange" xml:space="preserve"><value>{0} måste vara större än 0 och högst 360.</value></data>
   <data name="Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="CatalogueIntro" xml:space="preserve"><value>Standarder, tillägg och ändprofiler. Din katalog sparas i den här webbläsaren: importera katalogfiler för att fylla den, lägg till egna poster och exportera den som en fil.</value></data>
-  <data name="CatalogueEmpty" xml:space="preserve"><value>Din katalog är tom. Importera en katalogfil (.catalogue.json) med Importera filer, t.ex. en från din klubb eller din standard. Om du använder Modulregistret kan du också hämta standarder och ändprofiler därifrån.</value></data>
+  <data name="CatalogueEmpty" xml:space="preserve"><value>Din katalog är tom. Importera en katalogfil (.catalogue.json) med Importera filer, t.ex. en från din klubb eller din standard. &lt;registry&gt;Om du använder Modulregistret kan du också hämta standarder och ändprofiler därifrån.&lt;/registry&gt;</value></data>
   <data name="ImportEntries" xml:space="preserve"><value>Filerna har också {0} standarder, {1} tillägg och {2} kompatibilitetsundantag. De läggs till med de ändprofiler du väljer; en post med samma id som en post i din katalog ersätter den.</value></data>
   <data name="ImportFiles" xml:space="preserve"><value>Importera filer…</value></data>
   <data name="ImportArchive" xml:space="preserve"><value>Importera ZIP…</value></data>
@@ -100,13 +100,13 @@
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Modulregistret svarade med ett fel: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Ladda upp till Modulregistret</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} är sparad i Modulregistret och i din katalog, som revision {1}.</value></data>
-  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Ange din API-nyckel till Modulregistret i Inställningar för att ladda upp ritningar.</value></data>
+  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Ange en giltig API-nyckel till Modulregistret i Inställningar för att ladda upp ritningar.</value></data>
   <data name="UploadNotAllowed" xml:space="preserve"><value>Modulregistret tillät inte uppladdningen ({0}). Kontrollera din API-nyckel; du måste få hantera ändprofiler där.</value></data>
   <data name="UploadConflict" xml:space="preserve"><value>Modulregistret har en nyare ritning av den här ändprofilen, kanske sparad av någon annan ({0}). Hämta från Modulregistret på sidan Katalog och jämför först.</value></data>
   <data name="UploadRefused" xml:space="preserve"><value>Modulregistret sparade inte ritningen: {0}</value></data>
   <data name="NoDrawing" xml:space="preserve"><value>ingen ritning</value></data>
   <data name="CreateDrawing" xml:space="preserve"><value>Skapa ritning</value></data>
-  <data name="NewEndProfileFrom" xml:space="preserve"><value>Ritningen görs för ändprofilen {0} i din katalog: dess beteckning, skala, standard och referens i Modulregistret behålls.</value></data>
+  <data name="NewEndProfileFrom" xml:space="preserve"><value>Ritningen görs för ändprofilen {0} i din katalog: dess beteckning, skala och standard&lt;registry&gt; och dess referens i Modulregistret&lt;/registry&gt; behålls.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Exportera din katalog…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>Ändprofiler att importera</value></data>
   <data name="ImportConfirmHelp" xml:space="preserve"><value>Inget är importerat än. Gå igenom listan nedan och tryck sedan på importknappen för att ta in de markerade profilerna i din katalog.</value></data>
@@ -119,7 +119,7 @@
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Skiljer sig från katalogen</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Blir Modulregistrets, med din ritning</value></data>
   <data name="ImportStatus_Updated" xml:space="preserve"><value>Uppdateras från Modulregistret</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Markerade profiler läggs till i din katalog. En profil som skiljer sig ersätter den i katalogen och behåller dess id, så moduler som använder den får den importerade ritningen. En nyare version av en profil du redan har, med samma id, är markerad från början. Profiler från Modulregistret uppdateras alltid därifrån, eftersom registret är deras original.</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Markerade profiler läggs till i din katalog. En profil som skiljer sig ersätter den i katalogen och behåller dess id, så moduler som använder den får den importerade ritningen. En nyare version av en profil du redan har, med samma id, är markerad från början. &lt;registry&gt;Profiler från Modulregistret uppdateras alltid därifrån, eftersom registret är deras original.&lt;/registry&gt;</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>Importera {0} markerade</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} ändprofil(er) importerades.</value></data>
   <data name="Exported" xml:space="preserve"><value>Din katalog sparades som {0}.</value></data>
@@ -384,7 +384,7 @@
   <data name="NoRevisions" xml:space="preserve"><value>Inte sparad av någon med användarnamn än.</value></data>
   <data name="Warning_NoUserName" xml:space="preserve"><value>Inget användarnamn i inställningarna: när du sparar en ritning registreras det inte i ändringsloggen.</value></data>
   <data name="AllScales" xml:space="preserve"><value>(alla skalor)</value></data>
-  <data name="ScaleHelp" xml:space="preserve"><value>Bara standarder och ändprofiler i den här skalan visas, med deras tillägg. Frågor till Modulregistret gäller också den här skalan.</value></data>
+  <data name="ScaleHelp" xml:space="preserve"><value>Bara standarder och ändprofiler i den här skalan visas, med deras tillägg. &lt;registry&gt;Frågor till Modulregistret gäller också den här skalan.&lt;/registry&gt;</value></data>
   <data name="NewLocalityDrawing" xml:space="preserve"><value>Ny lokalritning…</value></data>
   <data name="NewLocalityDrawingTitle" xml:space="preserve"><value>Ny lokalritning</value></data>
   <data name="NewLocalityDrawingIntro" xml:space="preserve"><value>Börja med en rektangulär lokal; lägg sedan till pelare, inredning, dörrar, nödutgångar och spärrade ytor i redigeraren, eller rita andra väggar.</value></data>
@@ -639,16 +639,16 @@
   <data name="Localities" xml:space="preserve"><value>Lokaler</value></data>
   <data name="Locality" xml:space="preserve"><value>Lokal</value></data>
   <data name="Address" xml:space="preserve"><value>Adress</value></data>
-  <data name="LocalitiesIntro" xml:space="preserve"><value>De lokalritningar du har sparat här och, om du använder Modulregistret, träfflokalerna i ditt land därifrån. En lokal utan ritning kan ritas; dela ritningen som fil eller ladda upp den till registret så att andra kan använda den.</value></data>
-  <data name="NoLocalities" xml:space="preserve"><value>Inga lokaler ännu. Hämta från Modulregistret för att få möteslokalerna i landet i dina inställningar.</value></data>
+  <data name="LocalitiesIntro" xml:space="preserve"><value>De lokalritningar du har sparat här&lt;registry&gt; och Modulregistrets träfflokaler i ditt land&lt;/registry&gt;. En lokal utan ritning kan ritas; dela ritningen som fil&lt;registry&gt; eller ladda upp den till registret&lt;/registry&gt; så att andra kan använda den.</value></data>
+  <data name="NoLocalities" xml:space="preserve"><value>Inga lokaler ännu. &lt;registry&gt;Hämta från Modulregistret för att få möteslokalerna i landet i dina inställningar.&lt;/registry&gt;</value></data>
   <data name="ImportLocalities" xml:space="preserve"><value>Filerna har också {0} lokaler. De läggs till; en lokal som redan är ritad i din katalog behåller sin ritning om inte den importerade ritningen är nyare.</value></data>
-  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Ritningen görs för lokalen {0} i din katalog: dess namn, adress och referens i Modulregistret behålls.</value></data>
+  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Ritningen görs för lokalen {0} i din katalog: dess namn och adress&lt;registry&gt; och dess referens i Modulregistret&lt;/registry&gt; behålls.</value></data>
   <data name="LocalityUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillät inte uppladdningen ({0}). Kontrollera din API-nyckel; du måste få redigera lokalen där.</value></data>
   <data name="LocalityUploadConflict" xml:space="preserve"><value>Modulregistret har en nyare ritning av den här lokalen, kanske sparad av någon annan ({0}). Hämta från Modulregistret på sidan Katalog och jämför först.</value></data>
-  <data name="ApiKeyNeeded" xml:space="preserve"><value>Kräver din API-nyckel till Modulregistret, inmatad i Inställningar.</value></data>
+  <data name="ApiKeyNeeded" xml:space="preserve"><value>Kräver en giltig API-nyckel till Modulregistret, inmatad i Inställningar.</value></data>
   <data name="HowToGetApiKey" xml:space="preserve"><value>Så får du en API-nyckel</value></data>
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog inte din API-nyckel ({0}). Kontrollera den i Inställningar: kopiera den igen från dina användarinställningar i Modulregistret.</value></data>
-  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Mata först in din API-nyckel till Modulregistret i Inställningar.</value></data>
+  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Mata först in en giltig API-nyckel till Modulregistret i Inställningar.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importerat från Modulregistret: {0} standarder, {1} ändprofiler och {2} lokaler.</value></data>
   <data name="CollapsePane" xml:space="preserve"><value>Fäll ihop {0}</value></data>
   <data name="ExpandPane" xml:space="preserve"><value>Fäll ut {0}</value></data>
@@ -680,9 +680,9 @@
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgräns kunde inte användas: den delar inte modulen från kant till kant.</value></data>
   <data name="ImportEndProfile" xml:space="preserve"><value>Importera ändprofil från DXF…</value></data>
   <data name="ImportEndProfileTitle" xml:space="preserve"><value>Importera ändprofil från DXF</value></data>
-  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Rita om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil. Kontrollera den i redigeraren; därifrån kan du ladda upp den till Modulregistret.</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Rita om en ändprofil i din katalog från standardens ritning, sparad som DXF-fil. Kontrollera den i redigeraren&lt;registry&gt;; därifrån kan du ladda upp den till Modulregistret&lt;/registry&gt;.</value></data>
   <data name="EndProfileToUpdate" xml:space="preserve"><value>Ändprofil</value></data>
-  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Ritningen ersätter dess form, spår och skruvhål; dess beteckning, standard och referens i Modulregistret behålls.</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Ritningen ersätter dess form, spår och skruvhål; dess beteckning och standard&lt;registry&gt; och dess referens i Modulregistret&lt;/registry&gt; behålls.</value></data>
   <data name="NotDrawnYet" xml:space="preserve"><value>inte ritad än</value></data>
   <data name="OpenInEditor" xml:space="preserve"><value>Öppna i redigeraren</value></data>
   <data name="ImportEndProfileFailed" xml:space="preserve"><value>Ingen ändprofil kunde göras av {0}.</value></data>
@@ -715,4 +715,92 @@
   <data name="EndProfileMissing" xml:space="preserve"><value>Ändprofil saknas</value></data>
   <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Ändplatta {0} har ingen ändprofil: ange den under Ändar.</value></data>
   <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: en annan ändprofil med samma skala, bredd och antal spår är redan standardval.</value></data>
+  <data name="NewLayoutDrawing" xml:space="preserve"><value>Ny banritning…</value></data>
+  <data name="NewLayoutDrawingTitle" xml:space="preserve"><value>Ny banritning</value></data>
+  <data name="NewLayoutDrawingIntro" xml:space="preserve"><value>Välj ritningen av lokalen som banan byggs upp i. Lägg sedan till modulerna i redigeraren, från filer&lt;registry&gt; eller från en träff i Modulregistret&lt;/registry&gt;.</value></data>
+  <data name="ChooseLocalityDrawing" xml:space="preserve"><value>Välj…</value></data>
+  <data name="DraftMark" xml:space="preserve"><value>utkast</value></data>
+  <data name="LayoutStandardHelp" xml:space="preserve"><value>Den standard som banan är gjord för, som också anger skalan. Moduler av andra standarder i samma skala kan läggas till.</value></data>
+  <data name="LayoutNameRequired" xml:space="preserve"><value>Ange ett namn, t.ex. träffens.</value></data>
+  <data name="LayoutLocalityRequired" xml:space="preserve"><value>Välj en lokalritning, eller öppna en fil med en.</value></data>
+  <data name="LayoutStandardRequired" xml:space="preserve"><value>Välj en standard. Finns det ingen, importera först en katalog.</value></data>
+  <data name="LayoutModulesPane" xml:space="preserve"><value>Moduler</value></data>
+  <data name="LayoutModulePane" xml:space="preserve"><value>Vald modul</value></data>
+  <data name="LayoutPropertiesPane" xml:space="preserve"><value>Bana</value></data>
+  <data name="AddModuleFiles" xml:space="preserve"><value>Lägg till filer…</value></data>
+  <data name="AddModuleArchive" xml:space="preserve"><value>Lägg till ZIP…</value></data>
+  <data name="AddModuleFolder" xml:space="preserve"><value>Lägg till mapp…</value></data>
+  <data name="GetFromMeeting" xml:space="preserve"><value>Hämta från en träff…</value></data>
+  <data name="NoMeetings" xml:space="preserve"><value>Modulregistret har ingen kommande träff med anmälda moduler i banans skala.</value></data>
+  <data name="ChooseMeeting" xml:space="preserve"><value>Träff</value></data>
+  <data name="MeetingModules" xml:space="preserve"><value>{0} anmälda moduler, varav {1} med ritning.</value></data>
+  <data name="MeetingIsOpen" xml:space="preserve"><value>Anmälan är öppen, så det kan bli ändringar.</value></data>
+  <data name="MeetingNotFound" xml:space="preserve"><value>Modulregistret lämnar inte längre ut modulerna till den här träffen, t.ex. för att den är avslutad. Modulerna du har behålls.</value></data>
+  <data name="DownloadModules" xml:space="preserve"><value>Hämta modulerna</value></data>
+  <data name="ModulesAdded" xml:space="preserve"><value>{0} moduler tillagda, {1} uppdaterade.</value></data>
+  <data name="ModulesWithdrawn" xml:space="preserve"><value>Inte längre anmälda till träffen: {0}.</value></data>
+  <data name="ModulesNotAdded" xml:space="preserve"><value>De här lades inte till:</value></data>
+  <data name="LayoutModuleChange_OtherScale" xml:space="preserve"><value>Modulen har en annan skala än banan.</value></data>
+  <data name="LayoutModuleChange_IsFromRegistry" xml:space="preserve"><value>Modulen finns redan här från Modulregistret. Välj den och redigera den i stället, så att ändringen sparas även där.</value></data>
+  <data name="NoLayoutModules" xml:space="preserve"><value>Det finns inga moduler än. Lägg till modulfiler&lt;registry&gt;, eller hämta dem från en träff&lt;/registry&gt;.</value></data>
+  <data name="LayoutModuleCount" xml:space="preserve"><value>{0} moduler, {1} utan ritning</value></data>
+  <data name="LayoutModuleUpdated" xml:space="preserve"><value>{0} är uppdaterad i banritningen.</value></data>
+  <data name="ModuleHasChanges" xml:space="preserve"><value>redigeras</value></data>
+  <data name="ModuleHasChangesHelp" xml:space="preserve"><value>Modulen har ändringar i modulredigeraren som banritningen inte har än.</value></data>
+  <data name="RefreshModules" xml:space="preserve"><value>Uppdatera från Modulregistret</value></data>
+  <data name="RefreshModulesHelp" xml:space="preserve"><value>Hämtar moduler som anmälts och ritningar som ändrats sedan du gjorde det senast.</value></data>
+  <data name="ModuleSource" xml:space="preserve"><value>Från</value></data>
+  <data name="ModuleSource_Registry" xml:space="preserve"><value>Modulregistret</value></data>
+  <data name="ModuleSource_File" xml:space="preserve"><value>en fil</value></data>
+  <data name="ModuleRevision" xml:space="preserve"><value>Revision</value></data>
+  <data name="EditModule" xml:space="preserve"><value>Redigera modulen</value></data>
+  <data name="DrawModule" xml:space="preserve"><value>Rita modulen…</value></data>
+  <data name="OpenModuleDrawing" xml:space="preserve"><value>Använd en modulfil…</value></data>
+  <data name="RemoveModule" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="ConfirmRemoveModule" xml:space="preserve"><value>Ta bort {0} från banritningen? Själva modulen påverkas inte.</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulen ingår i en linje och kan inte tas bort.</value></data>
+  <data name="ShowLocality" xml:space="preserve"><value>Visa lokalen</value></data>
+  <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Ritningen sparas i Modulregistret, om du får redigera modulen där, och läses sedan tillbaka till banritningen.</value></data>
+  <data name="EditFileModuleHelp" xml:space="preserve"><value>Ändringar görs i kopian i banritningen. Spara modulen i dess fil också om de ska behållas där.</value></data>
+  <data name="FileHasNoDrawing" xml:space="preserve"><value>Filen har ingen modulritning.</value></data>
+  <data name="DrawingForLayoutModule" xml:space="preserve"><value>Ritningen görs för {0} i banritningen {1}. Vad modulen heter och vem som äger den behålls.</value></data>
+  <data name="ModuleInLayout" xml:space="preserve"><value>Den här modulen ingår i banritningen {0}.</value></data>
+  <data name="ModuleInLayoutFromRegistry" xml:space="preserve"><value>Den här modulen ingår i banritningen {0} och kommer från Modulregistret.</value></data>
+  <data name="SaveToLayout" xml:space="preserve"><value>Uppdatera banritningen</value></data>
+  <data name="SaveToRegistryAndLayout" xml:space="preserve"><value>Spara i Modulregistret och uppdatera banritningen</value></data>
+  <data name="BackToLayout" xml:space="preserve"><value>Tillbaka till banritningen</value></data>
+  <data name="LayoutNotFound" xml:space="preserve"><value>Banritningen {0}, eller modulen i den, finns inte längre i den här webbläsaren. Dina ändringar finns kvar i det här utkastet.</value></data>
+  <data name="ModuleNotReadBack" xml:space="preserve"><value>Ritningen är sparad i Modulregistret, men den kunde inte läsas tillbaka, så banritningen är inte uppdaterad än. Gå tillbaka till banritningen och välj Uppdatera från Modulregistret.</value></data>
+  <data name="ModuleUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillät inte uppladdningen ({0}), så banritningen är inte ändrad. Kontrollera din API-nyckel; du måste få redigera modulen där. Be annars ägaren att rätta den.</value></data>
+  <data name="ModuleUploadConflict" xml:space="preserve"><value>Modulregistret har en nyare ritning av den här modulen, kanske sparad av någon annan ({0}). Gå tillbaka till banritningen, välj Uppdatera från Modulregistret och jämför innan du sparar igen: sparar du efter det ersätts den nyare ritningen.</value></data>
+  <data name="SaveAsRegistryDrawing" xml:space="preserve"><value>Spara i Modulregistret som…</value></data>
+  <data name="DrawingIsOf" xml:space="preserve"><value>Ritningen är av</value></data>
+  <data name="AddRegistryDrawing" xml:space="preserve"><value>Spara ritningen</value></data>
+  <data name="ReplaceRegistryDrawing" xml:space="preserve"><value>Ersätt ritningen</value></data>
+  <data name="ConfirmReplaceRegistryDrawing" xml:space="preserve"><value>{0} har redan en ritning i Modulregistret. Ersätta den med den här?</value></data>
+  <data name="NoRegistryTargets_EndProfile" xml:space="preserve"><value>Din katalog har inga av Modulregistrets ändprofiler i den här skalan. Hämta dem på sidan Katalog.</value></data>
+  <data name="NoRegistryTargets_Locality" xml:space="preserve"><value>Din katalog har inga av Modulregistrets möteslokaler. Välj ditt land i Inställningar och hämta dem på sidan Katalog.</value></data>
+  <data name="NoRegistryTargets_Module" xml:space="preserve"><value>Det finns inga moduler i den här skalan som du får redigera i Modulregistret.</value></data>
+  <data name="ModuleUploadedToRegistry" xml:space="preserve"><value>{0} är sparad i Modulregistret, som revision {1}.</value></data>
+  <data name="RegistryModuleUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillät inte uppladdningen ({0}). Kontrollera din API-nyckel; du måste få redigera modulen där.</value></data>
+  <data name="RegistryModuleUploadConflict" xml:space="preserve"><value>Modulregistret har en ritning av den här modulen med samma eller senare revision, kanske sparad av någon annan ({0}), så ingenting är ersatt. Jämför med den på modulens sida i Modulregistret; är din den rätta sparar du den i en fil och laddar upp den där.</value></data>
+  <data name="SearchOwner" xml:space="preserve"><value>Vems moduler</value></data>
+  <data name="SearchOwnerHint" xml:space="preserve"><value>Sök på namn eller ort</value></data>
+  <data name="OwnerIsGroup" xml:space="preserve"><value>grupp</value></data>
+  <data name="Searching" xml:space="preserve"><value>Söker…</value></data>
+  <data name="NoOwnersFound" xml:space="preserve"><value>Hittade ingen vars moduler du får redigera.</value></data>
+  <data name="MoreOwners" xml:space="preserve"><value>{0} till. Skriv mer för att begränsa listan.</value></data>
+  <data name="OpenFromRegistry" xml:space="preserve"><value>Moduler i Modulregistret…</value></data>
+  <data name="RegistryModulesTitle" xml:space="preserve"><value>Moduler i Modulregistret</value></data>
+  <data name="RegistryModulesIntro" xml:space="preserve"><value>Öppna en ritning för att ändra den, eller skapa en för en modul som saknar. Tryck sedan på Ladda upp till Modulregistret i panelen Arkiv.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Hämtar modulerna…</value></data>
+  <data name="RegistryDrawingNotFound" xml:space="preserve"><value>Modulregistret lämnade ingen ritning av {0}.</value></data>
+  <data name="DrawingForRegistryModule" xml:space="preserve"><value>Ritningen görs för {0} i Modulregistret.</value></data>
+  <data name="ConfirmReplaceNewerDrawing" xml:space="preserve"><value>Modulregistret har revision {1} av {0}, kanske sparad av någon annan sedan du öppnade den. Ersätta den med din?</value></data>
+  <data name="CheckApiKey" xml:space="preserve"><value>Kontrollera nyckeln</value></data>
+  <data name="ApiKeyState_Valid" xml:space="preserve"><value>Modulregistret godtar nyckeln.</value></data>
+  <data name="ApiKeyState_NotChecked" xml:space="preserve"><value>Nyckeln har inte kontrollerats med Modulregistret än.</value></data>
+  <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Nyckeln är inte komplett. Kopiera hela från dina användarinställningar i Modulregistret.</value></data>
+  <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Modulregistret godtar inte nyckeln. Kopiera den på nytt från dina användarinställningar där, och se till att du har fått API-åtkomst. Kontrollera den igen först när något har ändrats: två försök med fel nyckel spärrar dig i en vecka.</value></data>
+  <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} modul(er) i banan underhålls i Modulregistret. För att spara ändringar av dem där behöver du en giltig API-nyckel i Inställningar. Utan en sådan sparar du en ändrad modul i en fil och laddar upp den på Modulregistrets webbplats.</value></data>
 </root>

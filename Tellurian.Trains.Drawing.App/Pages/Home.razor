@@ -3,8 +3,10 @@
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
 @inject BrowserDialogs Dialogs
+@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
 
 <PageTitle>@T["AppName"]</PageTitle>
+<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="() => { }" />
 
 @* The page waits for the user's work to be read from the browser's storage, which takes a moment at start. *@
 @if (drafts is null && message is null)
@@ -23,6 +25,11 @@ else
         <a class="button" href="new/endprofile">@T["NewEndProfile"]</a>
         <a class="button" href="@ImportEndProfilePage.Url">@T["ImportEndProfile"]</a>
         <a class="button" href="@NewLocalityDrawingPage.Url">@T["NewLocalityDrawing"]</a>
+        <a class="button" href="@NewLayoutDrawingPage.Url">@T["NewLayoutDrawing"]</a>
+        @if (Settings.HasValidApiKey)
+        {
+            <a class="button" id="registry-modules-link" href="@RegistryModulesPage.Url">@T["OpenFromRegistry"]</a>
+        }
     </div>
 
     @if (message is not null)

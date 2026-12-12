@@ -55,7 +55,8 @@
             return;
         }
         _open = true;
-        _html ??= await Content.HtmlAsync(ContentDocuments.Help(For), CultureInfo.CurrentUICulture);
+        // Read each time, since it depends on whether the user uses the Module Registry; the documents are cached.
+        _html = await Content.HtmlAsync(ContentDocuments.Help(For), CultureInfo.CurrentUICulture);
     }
 
     private void Close() => _open = false;

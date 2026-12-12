@@ -115,7 +115,7 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
         var draft = await workbench.GetDraftAsync(draftId, cancellationToken) ?? throw new KeyNotFoundException($"There is no draft {draftId}.");
         var identity = DrawingIdentity.Read(json);
         json = DrawingRevisionLog.KeepLog(json, draft.Json);
-        var updated = draft with { Json = json, Name = identity.Name, HasUnsavedChanges = true, Modified = time.GetUtcNow() };
+        var updated = draft with { Json = json, Name = identity.Name, HasUnsavedChanges = true, Modified = time.GetUtcNow(), Layout = draft.Layout is { } layout ? layout with { HasChanges = true } : null };
         await workbench.SaveDraftAsync(updated, cancellationToken);
         return updated;
     }

@@ -17,9 +17,9 @@ Utkast sparas automatiskt i den här webbläsaren medan du arbetar. Spara dina r
 
 Modulritaren fungerar utan uppkoppling och kan installeras som en app.
 
-## Med eller utan Modulregistret
+## <registry>Med eller utan Modulregistret</registry>
 
-[Modulregistret](https://moduleregistry.azurewebsites.net) är frivilligt. Det gör samarbete enklare: standarder, ändprofiler, moduler och lokaler med sina ritningar som delas där finns till hands för alla. Men allt i Modulritaren fungerar utan det. Varje slags ritning, och din katalog, sparas som en fil som du kan dela på vilket sätt du vill, med e-post, på en delad disk eller på en webbsida, och som andra kan öppna eller importera i Modulritaren. Filformaten är öppna: deras [specifikationer](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) är fritt tillgängliga, så att även andra program kan läsa och skriva dem.
+<registry>[Modulregistret](https://moduleregistry.azurewebsites.net) är frivilligt. Det gör samarbete enklare: standarder, ändprofiler, moduler och lokaler med sina ritningar som delas där finns till hands för alla. Men allt i Modulritaren fungerar utan det.</registry> Varje slags ritning, och din katalog, sparas som en fil som du kan dela på vilket sätt du vill, med e-post, på en delad disk eller på en webbsida, och som andra kan öppna eller importera i Modulritaren. Filformaten är öppna: deras [specifikationer](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) är fritt tillgängliga, så att även andra program kan läsa och skriva dem.
 
 ## Webbläsare som stöds
 
