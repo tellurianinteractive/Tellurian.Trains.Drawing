@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.17.2
+Utgiven 2026-12-12
+- Två hörn eller punkter i en ritning kan ligga på samma ställe, till exempel medan du skriver X och Y för ett nytt hörn ett i taget; tidigare stoppade det sidan. En linje utan längd listas i problemlistan, eller för en ändprofil under *Härledda egenskaper*, tills du flyttar eller tar bort en av dess punkter.
+
 ## Version 0.17.1
 Utgiven 2026-12-11
 - Ett fel på en sida stoppar inte längre appen: sidan visar *Något gick fel* och erbjuder *Rapportera problemet*. Rapporten innehåller felet och, om du vill, ritningen som den senast sparades automatiskt. Ladda ner den och skapa ett ärende på GitHub, ifyllt med felet; dra rapportfilen till det. En rapport sparas, även efter en omladdning, tills du tar bort den: felknappen i fältet överst öppnar den.

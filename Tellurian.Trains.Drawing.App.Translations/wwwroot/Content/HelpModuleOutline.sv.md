@@ -7,3 +7,5 @@ Med verktyget *Kontur* ritas modulens kontur som en polygon, med hörnen som kva
 - **Lägg till ändplatta** lägger en ändplatta på den markerade raka linjen, även en sned: ange var dess mitt är längs linjen och dess **bredd**. Den vetter ut från modulen och har ännu ingen ändprofil: välj en i panelen *Ändar*, där den placeras med sitt avstånd från övre kanten som på vilken platta som helst.
 
 Sektionerna skärs om från den nya konturen. En ändring som en sektionsgräns inte passar görs inte: flytta gränsen först. När konturen är ritad för hand ritas modulen inte längre om från sin mall; ångra ger tillbaka det.
+
+Två hörn kan ligga på samma ställe medan du ritar. Linjen mellan dem har ingen längd, vilket listas i problemlistan i det övre fältet och markeras med en streckad cirkel tills du flyttar eller tar bort ett av hörnen.

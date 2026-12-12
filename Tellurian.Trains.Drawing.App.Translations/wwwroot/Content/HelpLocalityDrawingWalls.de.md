@@ -11,3 +11,5 @@ Jede Zeile ist eine Ecke und die Wand von ihr zur nächsten Ecke; die letzte Wan
 - **Bogen**: 0° für eine gerade Wand. Ein anderer Winkel macht die Wand gebogen; positive und negative Winkel biegen sie zu verschiedenen Seiten.
 
 **Ecke hinzufügen** fügt eine Ecke in der ausgewählten Wand hinzu, oder in der letzten Wand, wenn keine ausgewählt ist. **Ecke löschen** entfernt die ausgewählte Ecke; ein Raum behält immer mindestens drei.
+
+Zwei Ecken können an derselben Stelle liegen, z. B. während du **X** und dann **Y** einer neuen Ecke eingibst. Die Wand zwischen ihnen hat keine Länge; das steht in der Problemliste in der oberen Leiste und ist mit einem gestrichelten Kreis markiert, bis du eine der Ecken verschiebst oder löschst.

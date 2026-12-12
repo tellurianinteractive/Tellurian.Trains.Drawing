@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.17.2
+Veröffentlicht am 2026-12-12
+- Zwei Ecken oder Punkte einer Zeichnung können an derselben Stelle liegen, etwa während du X und Y einer neuen Ecke nacheinander eingibst; bisher hielt das die Seite an. Eine Linie ohne Länge steht in der Problemliste, bei einem Endprofil unter *Abgeleitete Eigenschaften*, bis du einen ihrer Punkte verschiebst oder löschst.
+
 ## Version 0.17.1
 Veröffentlicht am 2026-12-11
 - Ein Fehler auf einer Seite hält die App nicht mehr an: Die Seite zeigt *Etwas ist schiefgegangen* und bietet *Problem melden* an. Der Bericht enthält den Fehler und, wenn du willst, die Zeichnung, wie sie zuletzt automatisch gespeichert wurde. Lade ihn herunter und erstelle ein Issue auf GitHub, das mit dem Fehler ausgefüllt ist; ziehe die Berichtsdatei hinein. Ein Bericht bleibt erhalten, auch nach einem Neuladen, bis du ihn löschst: Der Fehler-Knopf in der oberen Leiste öffnet ihn.

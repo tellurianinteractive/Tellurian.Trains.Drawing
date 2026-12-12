@@ -124,6 +124,14 @@
                     {
                         <circle class="editor-problem" cx="@SvgPath.Number(problem.At.X)" cy="@SvgPath.Number(problem.At.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@ProblemText(problem)</title></circle>
                     }
+                    @foreach (var at in _outlineProblems)
+                    {
+                        <circle class="editor-problem" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@T["OutlineLineWithoutLength"]</title></circle>
+                    }
+                    @foreach (var at in _dividerProblems)
+                    {
+                        <circle class="editor-problem" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(_view.ToWorld(9))"><title>@T["SectionDividerLineWithoutLength"]</title></circle>
+                    }
                     @if (_select.RubberBand is { } band)
                     {
                         <rect class="editor-rubber-band" x="@SvgPath.Number(band.Min.X)" y="@SvgPath.Number(band.Min.Y)" width="@SvgPath.Number(band.Width)" height="@SvgPath.Number(band.Height)" />
@@ -290,7 +298,7 @@
                     <p class="pane-help" id="cannot-redraw">@T["CannotRedraw"]</p>
                 }
             </EditorPane>
-            <EditorPane Class="sections-pane" Title="@T["SectionsPane"]" Help="ModuleSections">
+            <EditorPane Class="sections-pane" Title="@T["SectionsPane"]" Help="ModuleSections" Problems="_dividerProblems.Count">
                 @{
                     var drawing = _document.Current.Module.Drawing;
                     var main = drawing.MainPath;
@@ -370,7 +378,7 @@
             @if (_activeTool == ModuleTool.Outline)
             {
                 var outlineDrawing = _document.Current.Module.Drawing;
-                <EditorPane Class="outline-pane" Title="@T["OutlinePane"]" Help="ModuleOutline">
+                <EditorPane Class="outline-pane" Title="@T["OutlinePane"]" Help="ModuleOutline" Problems="_outlineProblems.Count">
                     @if (SelectedSideCorner is { } corner)
                     {
                         var at = ModuleCoordinates.ToShown(_document.Current, ModuleOutline.Corners(outlineDrawing, corner.Joint)[corner.Point], _corner);
@@ -608,6 +616,12 @@ else
     /// <summary>The problems of the track plan, where tracks meet and at the end plates (<see cref="TrackPlanCheck"/>).</summary>
     private IReadOnlyList<TrackPlanProblem> _trackProblems = [];
 
+    /// <summary>Where lines of the outline have no length, as two corners are in the same place.</summary>
+    private IReadOnlyList<Point> _outlineProblems = [];
+
+    /// <summary>Where lines of section dividers have no length, as two of their points are in the same place.</summary>
+    private IReadOnlyList<Point> _dividerProblems = [];
+
     /// <summary>Whether the end profiles are drawn beside their end plates, on screen and when printed (<see cref="ModuleView.ShowEndProfiles"/>).</summary>
     private bool _showEndProfiles;
 
@@ -622,8 +636,14 @@ else
     private string TrackPlanText(TrackPlanProblem problem)
     {
         if (EndTrack(problem) is { } place) return EndTrackText(place);
-        var shown = ModuleCoordinates.ToShown(_document!.Current, problem.At, _corner);
-        return $"{ProblemText(problem)} ({Mm(shown.X)}; {Mm(shown.Y)})";
+        return AtPlace(ProblemText(problem), problem.At);
+    }
+
+    /// <summary><paramref name="text"/> with where <paramref name="at"/> is, from the corner chosen in Measure from.</summary>
+    private string AtPlace(string text, Point at)
+    {
+        var shown = ModuleCoordinates.ToShown(_document!.Current, at, _corner);
+        return $"{text} ({Mm(shown.X)}; {Mm(shown.Y)})";
     }
 
     private string ProblemText(TrackPlanProblem problem) => T[$"TrackProblem_{problem.Code}"];
@@ -1135,11 +1155,15 @@ else
         _snap.Clear();
         _snap.AddRange(_scene.AllSnapTargets(_document.Current));
         _trackProblems = TrackPlanCheck.Problems(_document.Current.Module.Drawing, FindEndProfile, FitTolerances.Default.Joint);
+        _outlineProblems = ModuleGeometry.OutlineLinesWithoutLength(_document.Current.Module.Drawing);
+        _dividerProblems = ModuleJoints.LinesWithoutLength(_document.Current.Module.Drawing);
         DrawingProblems.Set([
             .. _document.Current.Module.Drawing.PlatesWithoutEndProfile().Select(p => T.Format("PlateWithoutEndProfile", p.Id)),
             .. _document.Current.Module.Drawing.Exits
                 .Where(e => e.EndProfileFrom(FindEndProfile) is { } profile && ModuleGeometry.TracksBeyondPlate(_document.Current.Module.Drawing, e, profile).Count > 0)
                 .Select(e => T.Format("ExitTrackBeyondPlate", e.Label, e.PlateId)),
+            .. _outlineProblems.Select(at => AtPlace(T["OutlineLineWithoutLength"], at)),
+            .. _dividerProblems.Select(at => AtPlace(T["SectionDividerLineWithoutLength"], at)),
             .. _trackProblems.Select(TrackPlanText),
             .. ModuleTracksPane.Problems(T, _document.Current.Module, FindEndProfile)]);
         _snap.GridSpacing = _gridSpacing > 0 ? _gridSpacing : null;

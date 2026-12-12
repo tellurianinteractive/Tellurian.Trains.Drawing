@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.17.2
+Released 2026-12-12
+- Two corners or points of a drawing can be in the same place, for example while you type the X and Y of a new corner one at a time; this stopped the page before. A line without length is listed in the problems list, or for an end profile under *Derived properties*, until you move or delete one of its points.
+
 ## Release 0.17.1
 Released 2026-12-11
 - An error in a page no longer stops the app: the page says *Something went wrong* and offers *Report the problem*. The report has the error and, if you agree, the drawing as last saved automatically. Download it and create an issue on GitHub, filled in with the error; drag the report file into it. A report is kept, also after a reload, until you delete it: the bug button in the top bar opens it.

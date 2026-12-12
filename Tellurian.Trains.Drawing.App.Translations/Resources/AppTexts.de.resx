@@ -289,6 +289,9 @@
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Vier oder mehr Gleise treffen sich</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Gleis endet am Kopfstück neben den Gleisen des Endprofils</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Gleis des Endprofils ohne angeschlossenes Gleis</value></data>
+  <data name="TrackProblem_LineWithoutLength" xml:space="preserve"><value>Eine Linie eines Gleises hat keine Länge</value></data>
+  <data name="OutlineLineWithoutLength" xml:space="preserve"><value>Eine Linie des Umrisses hat keine Länge</value></data>
+  <data name="SectionDividerLineWithoutLength" xml:space="preserve"><value>Eine Linie einer Segmentgrenze hat keine Länge</value></data>
   <data name="EndHasNoTrackJoined" xml:space="preserve"><value>An Ende {0} ist kein Gleis angeschlossen.</value></data>
   <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1}: kein Gleis angeschlossen.</value></data>
   <data name="EndTrack_Upper" xml:space="preserve"><value>oberes Gleis</value></data>
@@ -447,6 +450,9 @@
   <data name="LocalityDrawingDepthMetres" xml:space="preserve"><value>Tiefe (m)</value></data>
   <data name="DoorWall" xml:space="preserve"><value>Wand</value></data>
   <data name="WallBetweenCorners" xml:space="preserve"><value>Wand {0} (Ecken {1}–{2})</value></data>
+  <data name="LocalityDrawingProblem_WallWithoutLength" xml:space="preserve"><value>{0} hat keine Länge: Ihre Ecken liegen an derselben Stelle.</value></data>
+  <data name="LocalityDrawingProblem_ObstacleSideWithoutLength" xml:space="preserve"><value>Hindernis {0}: Seite {1} hat keine Länge, weil zwei Ecken an derselben Stelle liegen.</value></data>
+  <data name="LocalityDrawingProblem_NoGoZoneSideWithoutLength" xml:space="preserve"><value>Sperrfläche {0}: Seite {1} hat keine Länge, weil zwei Ecken an derselben Stelle liegen.</value></data>
   <data name="DoorFromCorner" xml:space="preserve"><value>Ecke {0} bis zur Öffnung</value></data>
   <data name="DoorToCorner" xml:space="preserve"><value>Öffnung bis Ecke {0}</value></data>
   <data name="DoorPositionHelp" xml:space="preserve"><value>Gemessen entlang der Wand bis zu den Kanten der Öffnung, wie in der Zeichnung.</value></data>
@@ -635,6 +641,7 @@
   <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Schraubenlöcher {0} und {1} überlappen sich.</value></data>
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Schraubenloch {0} überlappt Gleis {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Gleis {0} liegt nicht auf der Platte: Die Oberkante der Platte darunter liegt nicht an der Gleisunterkante. Passe den Umriss an.</value></data>
+  <data name="EndProfileProblem_EdgeSegmentWithoutLength" xml:space="preserve"><value>Die Punkte {0} und {1} der Plattenoberkante liegen an derselben Stelle, daher hat die Linie zwischen ihnen keine Länge.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Gleisabstand, bei dem Züge frei vorbeifahren (mm)</value></data>
   <data name="Localities" xml:space="preserve"><value>Räume</value></data>
   <data name="Locality" xml:space="preserve"><value>Raum</value></data>

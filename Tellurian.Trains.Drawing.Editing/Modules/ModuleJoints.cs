@@ -12,6 +12,13 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 /// </summary>
 public static class ModuleJoints
 {
+    /// <summary>Where a line of a section divider starts and ends at the same point, as two of its points are in the same place.</summary>
+    public static IReadOnlyList<Point> LinesWithoutLength(ModuleDrawing drawing)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        return [.. drawing.InternalJoints.SelectMany(j => j.Points.Zip(j.Points.Skip(1))).Where(line => line.First.IsCloseTo(line.Second)).Select(line => line.First)];
+    }
+
     /// <summary>The whole outline of the edited drawing: its end plates and sides, or its only section; null if it has none.</summary>
     public static SegmentPath? Outline(ModuleFileContent content)
     {

@@ -289,6 +289,9 @@
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Four or more tracks meet</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Track ends at an end plate off the end profile's tracks</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>End profile track without a track</value></data>
+  <data name="TrackProblem_LineWithoutLength" xml:space="preserve"><value>A line of a track has no length</value></data>
+  <data name="OutlineLineWithoutLength" xml:space="preserve"><value>A line of the outline has no length</value></data>
+  <data name="SectionDividerLineWithoutLength" xml:space="preserve"><value>A line of a section divider has no length</value></data>
   <data name="EndHasNoTrackJoined" xml:space="preserve"><value>End {0} has no track connected.</value></data>
   <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>End {0}, {1} has no track connected.</value></data>
   <data name="EndTrack_Upper" xml:space="preserve"><value>upper track</value></data>
@@ -447,6 +450,9 @@
   <data name="LocalityDrawingDepthMetres" xml:space="preserve"><value>Depth (m)</value></data>
   <data name="DoorWall" xml:space="preserve"><value>Wall</value></data>
   <data name="WallBetweenCorners" xml:space="preserve"><value>Wall {0} (corners {1}–{2})</value></data>
+  <data name="LocalityDrawingProblem_WallWithoutLength" xml:space="preserve"><value>{0} has no length: its corners are in the same place.</value></data>
+  <data name="LocalityDrawingProblem_ObstacleSideWithoutLength" xml:space="preserve"><value>Obstacle {0}: side {1} has no length, as two corners are in the same place.</value></data>
+  <data name="LocalityDrawingProblem_NoGoZoneSideWithoutLength" xml:space="preserve"><value>No-go zone {0}: side {1} has no length, as two corners are in the same place.</value></data>
   <data name="DoorFromCorner" xml:space="preserve"><value>Corner {0} to the opening</value></data>
   <data name="DoorToCorner" xml:space="preserve"><value>Opening to corner {0}</value></data>
   <data name="DoorPositionHelp" xml:space="preserve"><value>Measured along the wall to the edges of the opening, as shown in the drawing.</value></data>
@@ -635,6 +641,7 @@
   <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Screw holes {0} and {1} overlap.</value></data>
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Screw hole {0} overlaps track {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Track {0} doesn't rest on the plate: the plate's top edge under it isn't at the underside of the track. Adjust the outline.</value></data>
+  <data name="EndProfileProblem_EdgeSegmentWithoutLength" xml:space="preserve"><value>Points {0} and {1} of the plate's top edge are in the same place, so the line between them has no length.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Track distance where trains pass freely (mm)</value></data>
   <data name="Localities" xml:space="preserve"><value>Localities</value></data>
   <data name="Locality" xml:space="preserve"><value>Locality</value></data>

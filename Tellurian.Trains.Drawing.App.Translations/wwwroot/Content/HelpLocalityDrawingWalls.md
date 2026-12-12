@@ -11,3 +11,5 @@ Each row is a corner and the wall from it to the next corner; the last wall goes
 - **Arc**: 0° for a straight wall. Another angle makes the wall curved; positive and negative angles curve it to opposite sides.
 
 **Add corner** adds a corner in the selected wall, or in the last wall when none is selected. **Delete corner** removes the selected corner; a locality always keeps at least three.
+
+Two corners can be in the same place, e.g. while you type **X** and then **Y** of a new corner. The wall between them has no length, which is listed in the problems list in the top bar and marked with a dashed circle until you move or delete one of the corners.

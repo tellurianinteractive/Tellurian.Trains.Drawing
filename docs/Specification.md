@@ -255,6 +255,7 @@ Validation runs continuously and its results appear in a **problems list** and a
 | VA-13 | M | **Walking paths**: a walking path (with its width) that crosses a module baseboard **outside a duck-under area** is an **error**. If it passes a wall, obstacle, door zone or no-go zone, or is narrower than its width because of a module or obstacle, it's a **warning**. Passages under duck-under areas are listed as **info** ("duck-under passage"), with the clear height if known. Warnings are acknowledgeable (HP-15). |
 | VA-10 | M | **Height at joints**: the effective rail-top offsets of two joined exits must be equal within the height tolerance (default 1 mm). Otherwise it is an **error** ("height step N mm") with the suggested leg adjustment. Covers ramp modules and standards with different rail-top heights. |
 | VA-9 | S | Track continuity across joints: track counts at both sides match. A track ending at an exit without a counterpart on the other side is a warning. |
+| VA-16 | M | **Lines without length**: two corners or points of a drawing may be in the same place, e.g. while the X and Y of a new one are typed, in end profiles, modules (outline, section dividers and tracks) and locality drawings. The drawing is accepted and saved, and each line without length is a **warning** in the editor until one of its points is moved or deleted (decided 2026-12-12). |
 
 ### 5.7 Statistics and reports (RP)
 | ID | Pri | Requirement |

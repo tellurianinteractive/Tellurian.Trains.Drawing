@@ -289,6 +289,9 @@
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fyra eller fler spår möts</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spåret slutar vid en ändplatta utanför ändprofilens spår</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Ändprofilens spår utan anslutet spår</value></data>
+  <data name="TrackProblem_LineWithoutLength" xml:space="preserve"><value>En linje i ett spår har ingen längd</value></data>
+  <data name="OutlineLineWithoutLength" xml:space="preserve"><value>En linje i konturen har ingen längd</value></data>
+  <data name="SectionDividerLineWithoutLength" xml:space="preserve"><value>En linje i en sektionsgräns har ingen längd</value></data>
   <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ände {0} har inget spår anslutet.</value></data>
   <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ände {0}, {1} har inget spår anslutet.</value></data>
   <data name="EndTrack_Upper" xml:space="preserve"><value>övre spåret</value></data>
@@ -447,6 +450,9 @@
   <data name="LocalityDrawingDepthMetres" xml:space="preserve"><value>Djup (m)</value></data>
   <data name="DoorWall" xml:space="preserve"><value>Vägg</value></data>
   <data name="WallBetweenCorners" xml:space="preserve"><value>Vägg {0} (hörn {1}–{2})</value></data>
+  <data name="LocalityDrawingProblem_WallWithoutLength" xml:space="preserve"><value>{0} har ingen längd: dess hörn ligger på samma ställe.</value></data>
+  <data name="LocalityDrawingProblem_ObstacleSideWithoutLength" xml:space="preserve"><value>Hinder {0}: sida {1} har ingen längd, eftersom två hörn ligger på samma ställe.</value></data>
+  <data name="LocalityDrawingProblem_NoGoZoneSideWithoutLength" xml:space="preserve"><value>Spärrad yta {0}: sida {1} har ingen längd, eftersom två hörn ligger på samma ställe.</value></data>
   <data name="DoorFromCorner" xml:space="preserve"><value>Hörn {0} till öppningen</value></data>
   <data name="DoorToCorner" xml:space="preserve"><value>Öppningen till hörn {0}</value></data>
   <data name="DoorPositionHelp" xml:space="preserve"><value>Mäts längs väggen till öppningens kanter, som i ritningen.</value></data>
@@ -635,6 +641,7 @@
   <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Skruvhål {0} och {1} överlappar.</value></data>
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Skruvhål {0} överlappar spår {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Spår {0} vilar inte på plattan: plattans överkant under spåret ligger inte vid spårets underkant. Justera konturen.</value></data>
+  <data name="EndProfileProblem_EdgeSegmentWithoutLength" xml:space="preserve"><value>Punkterna {0} och {1} på plattans överkant ligger på samma ställe, så linjen mellan dem har ingen längd.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Spåravstånd där tåg passerar fritt (mm)</value></data>
   <data name="Localities" xml:space="preserve"><value>Lokaler</value></data>
   <data name="Locality" xml:space="preserve"><value>Lokal</value></data>

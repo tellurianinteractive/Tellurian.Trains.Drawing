@@ -662,6 +662,8 @@ else
         EndProfileProblemCode.TracksOverlap => T.Format("EndProfileProblem_TracksOverlap", TrackName(problem.First), TrackName(problem.Second)),
         EndProfileProblemCode.ScrewHoleOverlapsTrack => T.Format("EndProfileProblem_ScrewHoleOverlapsTrack", problem.First + 1, TrackName(problem.Second)),
         EndProfileProblemCode.TrackNotOnPlate => T.Format("EndProfileProblem_TrackNotOnPlate", TrackName(problem.First)),
+        // Segment i runs from point i + 1 to point i + 2 in the table of the outline.
+        EndProfileProblemCode.EdgeSegmentWithoutLength => T.Format("EndProfileProblem_EdgeSegmentWithoutLength", problem.First + 1, problem.First + 2),
         _ => T.Format($"EndProfileProblem_{problem.Code}", problem.First + 1, problem.Second + 1),
     };
 

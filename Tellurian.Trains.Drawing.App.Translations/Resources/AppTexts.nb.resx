@@ -289,6 +289,9 @@
   <data name="TrackProblem_TooManyTracksMeet" xml:space="preserve"><value>Fire eller flere spor møtes</value></data>
   <data name="TrackProblem_TrackOffEndProfile" xml:space="preserve"><value>Spor slutter ved en endeplate utenfor endeprofilens spor</value></data>
   <data name="TrackProblem_EndProfileTrackNotJoined" xml:space="preserve"><value>Endeprofilens spor uten tilkoblet spor</value></data>
+  <data name="TrackProblem_LineWithoutLength" xml:space="preserve"><value>En linje i et spor har ingen lengde</value></data>
+  <data name="OutlineLineWithoutLength" xml:space="preserve"><value>En linje i omrisset har ingen lengde</value></data>
+  <data name="SectionDividerLineWithoutLength" xml:space="preserve"><value>En linje i en seksjonsgrense har ingen lengde</value></data>
   <data name="EndHasNoTrackJoined" xml:space="preserve"><value>Ende {0} har ikke noe spor tilkoblet.</value></data>
   <data name="EndTrackHasNoTrackJoined" xml:space="preserve"><value>Ende {0}, {1} har ikke noe spor tilkoblet.</value></data>
   <data name="EndTrack_Upper" xml:space="preserve"><value>øverste spor</value></data>
@@ -447,6 +450,9 @@
   <data name="LocalityDrawingDepthMetres" xml:space="preserve"><value>Dybde (m)</value></data>
   <data name="DoorWall" xml:space="preserve"><value>Vegg</value></data>
   <data name="WallBetweenCorners" xml:space="preserve"><value>Vegg {0} (hjørne {1}–{2})</value></data>
+  <data name="LocalityDrawingProblem_WallWithoutLength" xml:space="preserve"><value>{0} har ingen lengde: hjørnene ligger på samme sted.</value></data>
+  <data name="LocalityDrawingProblem_ObstacleSideWithoutLength" xml:space="preserve"><value>Hindring {0}: side {1} har ingen lengde, fordi to hjørner ligger på samme sted.</value></data>
+  <data name="LocalityDrawingProblem_NoGoZoneSideWithoutLength" xml:space="preserve"><value>Sperret område {0}: side {1} har ingen lengde, fordi to hjørner ligger på samme sted.</value></data>
   <data name="DoorFromCorner" xml:space="preserve"><value>Hjørne {0} til åpningen</value></data>
   <data name="DoorToCorner" xml:space="preserve"><value>Åpningen til hjørne {0}</value></data>
   <data name="DoorPositionHelp" xml:space="preserve"><value>Måles langs veggen til åpningens kanter, som på tegningen.</value></data>
@@ -635,6 +641,7 @@
   <data name="EndProfileProblem_ScrewHolesOverlap" xml:space="preserve"><value>Skruehull {0} og {1} overlapper.</value></data>
   <data name="EndProfileProblem_ScrewHoleOverlapsTrack" xml:space="preserve"><value>Skruehull {0} overlapper spor {1}.</value></data>
   <data name="EndProfileProblem_TrackNotOnPlate" xml:space="preserve"><value>Spor {0} hviler ikke på platen: platens overkant under sporet ligger ikke ved sporets underkant. Juster omrisset.</value></data>
+  <data name="EndProfileProblem_EdgeSegmentWithoutLength" xml:space="preserve"><value>Punktene {0} og {1} på platens overkant ligger på samme sted, så linjen mellom dem har ingen lengde.</value></data>
   <data name="Field_FoulingDistance" xml:space="preserve"><value>Sporavstand der tog passerer fritt (mm)</value></data>
   <data name="Localities" xml:space="preserve"><value>Lokaler</value></data>
   <data name="Locality" xml:space="preserve"><value>Lokale</value></data>

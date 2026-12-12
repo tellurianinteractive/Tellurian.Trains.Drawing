@@ -210,6 +210,21 @@ public sealed class ModuleTrackPlanTests
     }
 
     [TestMethod]
+    public void PointCanBePlacedOnAnother()
+    {
+        var (content, id) = WithMainTrack();
+        content = ModuleTrackPlan.InsertPoint(id, 0).Apply(content);
+        var before = ModuleTrackPlan.Points(Track(content, id));
+
+        content = ModuleTrackPlan.SetPoint(id, 1, before[0]).Apply(content);
+
+        Assert.AreEqual(before[0], ModuleTrackPlan.Points(Track(content, id))[1]);
+        Assert.AreEqual(TrackPlanProblemCode.LineWithoutLength, TrackPlanCheck.Problems(content.Module.Drawing, content.FindEndProfile, 0.5).Single(p => p.At == before[0]).Code);
+        content = ModuleTrackPlan.SetPoint(id, 1, before[1]).Apply(content);
+        CollectionAssert.AreEqual(before.ToArray(), ModuleTrackPlan.Points(Track(content, id)).ToArray(), "The point is moved away again and the track's end stays.");
+    }
+
+    [TestMethod]
     public void TrackKeepsTwoPointsOrIsDeleted()
     {
         var (content, id) = WithMainTrack();

@@ -45,6 +45,24 @@ public sealed class ModuleOutlineTests
     }
 
     [TestMethod]
+    public void CornerCanBePlacedOnAnother()
+    {
+        var content = Straight();
+        var side = UpperSide(content);
+        content = ModuleOutline.InsertCorner(side, 0).Apply(content);
+        var area = Area(content);
+
+        content = ModuleOutline.MoveCorner(side, 1, ModuleOutline.Corners(content.Module.Drawing, side)[2]).Apply(content);
+
+        var corners = ModuleOutline.Corners(content.Module.Drawing, side);
+        Assert.AreEqual(corners[2], corners[1]);
+        Assert.AreEqual(area, Area(content), 1e-6);
+        Assert.AreEqual(corners[1], ModuleGeometry.OutlineLinesWithoutLength(content.Module.Drawing).Single());
+        content = ModuleOutline.MoveCorner(side, 1, Point.Lerp(corners[0], corners[2], 0.5)).Apply(content);
+        Assert.IsEmpty(ModuleGeometry.OutlineLinesWithoutLength(content.Module.Drawing));
+    }
+
+    [TestMethod]
     public void MovingACornerOutwardsWidensTheModuleAndItsSection()
     {
         var content = ModuleOutline.InsertCorner(UpperSide(Straight()), 0).Apply(Straight());

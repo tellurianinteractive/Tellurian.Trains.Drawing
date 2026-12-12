@@ -6,3 +6,4 @@ Panelet *Sporplan* viser den samlede længde af modulets spor, og sporene kontro
 - **Fire eller flere spor mødes**: mere end et sporskifte i ét punkt. Flyt sporene fra hinanden, så hvert grener af i sit eget punkt.
 - **Spor ender ved en endeplade uden for endeprofilens spor**: et spor når en endeplade, hvor dets endeprofil ikke har noget spor, mere end en halv millimeter fra det nærmeste. Flyt dets ende til endeprofilens sporplacering.
 - **Ende B, øverste spor har intet spor tilsluttet**, eller **Ende A har intet spor tilsluttet** for en ende med ét spor: der er ikke tilsluttet noget spor til det spor i endeprofilen, så tog ikke kan køre videre fra det næste modul. Tegn et spor fra det, eller tilslut et til ringen ved den indre ende af det lige spor fra endepladen.
+- **En linje i et spor har ingen længde**: to af sporets punkter ligger samme sted. Flyt eller slet et af dem.

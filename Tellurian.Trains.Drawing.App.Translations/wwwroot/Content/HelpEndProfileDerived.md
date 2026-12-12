@@ -8,3 +8,5 @@ These values are calculated from the drawing and change as you draw; they can't 
 - **Symmetry**: whether the end profile is the same as its mirror image. If it isn't, it tells what differs: tracks, screw holes, ground line, outline or dowels.
 
 An asymmetric end profile is mirrored at a module's end B, so that its high side stays on the same side of the track.
+
+Two points of the plate's top edge can be in the same place while you draw. The line between them has no length, which is listed here until you move or delete one of the points.

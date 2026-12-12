@@ -183,6 +183,35 @@ public sealed class LocalityDrawingEditorTests
         Layout.HelpTests.AssertPaneHelp(page, ("archive", "Archive"), ("localitydrawingeditor", "Edit"), ("localitydrawingwalls", "Walls"), ("localitydrawingproperties", "Locality"), ("localitydrawingderived", "Derived properties"));
     }
 
+    /// <summary>
+    /// The corners of a locality reported in an error report of 0.17.1: a corner was added in the wall x = 42.5 m and typed
+    /// onto the next one, so the wall between them has no length.
+    /// </summary>
+    [TestMethod]
+    public void CornerTypedOntoTheNextOneIsAcceptedAndListedAsAProblem()
+    {
+        using var context = new AppTestContext();
+        var locality = LocalityDrawing.Rectangle("Hall", 42500, 21900);
+        locality.Outline = PathDrawing.Polyline([new(0, 0), new(10500, 0), new(42500, 0), new(42500, 10000), new(42500, 21900), new(0, 21900)], isClosed: true);
+        locality.Add(new Door { Position = new(new(0, 7100), Angle.Zero), Width = 1000 });
+        var page = RenderLocalityDrawing(context, locality);
+        var problems = context.Services.GetRequiredService<DrawingProblems>();
+        Assert.IsEmpty(problems.Warnings);
+
+        page.FindAll(".wall-corners tbody tr")[3].QuerySelectorAll("input")[1].Change("21.9");
+
+        var current = page.FindComponent<LocalityDrawingEditor>().Instance.Current!;
+        Assert.AreEqual(42500.0 * 21900, current.FloorArea, Tolerance.Length);
+        Assert.AreEqual("Wall 4 (corners 4–5) has no length: its corners are in the same place.", problems.Warnings.Single());
+        Assert.HasCount(1, page.FindAll("circle.editor-problem"));
+        Assert.IsNotNull(page.Find("#pane-problems-localitydrawingwalls"));
+        Assert.AreEqual(3, DrawingFileSerializer.DeserializeLocalityDrawing(DrawingFileSerializer.Serialize(current)).Outline.StepsWithoutLength().Single(), "It is saved and opened again.");
+
+        page.FindAll(".wall-corners tbody tr")[3].QuerySelectorAll("input")[0].Change("40");
+
+        Assert.IsEmpty(problems.Warnings);
+    }
+
     private static IRenderedComponent<DrawingPage> RenderLocalityDrawing(AppTestContext context, LocalityDrawing locality, string? selection = null)
     {
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(locality)).Result;

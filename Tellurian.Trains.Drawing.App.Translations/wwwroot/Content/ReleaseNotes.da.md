@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.17.2
+Udgivet 2026-12-12
+- To hjørner eller punkter i en tegning kan ligge samme sted, fx mens du skriver X og Y for et nyt hjørne ét ad gangen; før stoppede det siden. En linje uden længde står i problemlisten, eller for en endeprofil under *Afledte egenskaber*, indtil du flytter eller sletter et af dens punkter.
+
 ## Version 0.17.1
 Udgivet 2026-12-11
 - En fejl på en side stopper ikke længere appen: siden viser *Noget gik galt* og tilbyder *Rapportér problemet*. Rapporten indeholder fejlen og, hvis du vil, tegningen, som den sidst blev gemt automatisk. Hent den, og opret en sag på GitHub, udfyldt med fejlen; træk rapportfilen ind i den. En rapport gemmes, også efter en genindlæsning, indtil du sletter den: fejlknappen i bjælken øverst åbner den.
