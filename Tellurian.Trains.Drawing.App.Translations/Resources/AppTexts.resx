@@ -492,7 +492,7 @@
   <data name="AboutThisPage" xml:space="preserve"><value>About this page</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>There is no help for this page yet.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>How far into the locality the area in front of the door must be kept free.</value></data>
-  <data name="RotationHelp" xml:space="preserve"><value>How far the pillar is turned counter-clockwise, in degrees.</value></data>
+  <data name="RotationHelp" xml:space="preserve"><value>How far it is turned counter-clockwise, in degrees.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>A new length moves the corner where the wall ends.</value></data>
   <data name="JointDistanceHelp" xml:space="preserve"><value>Where the divider crosses the track, measured along the track from the module's first end.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Number of sections</value></data>
@@ -810,4 +810,11 @@
   <data name="ApiKeyState_Malformed" xml:space="preserve"><value>The key isn't complete. Copy all of it from your user settings in the Module Registry.</value></data>
   <data name="ApiKeyState_Rejected" xml:space="preserve"><value>The Module Registry doesn't accept the key. Copy it again from your user settings there, and make sure that you have been given API access. Check it again only when something has changed: two attempts with a wrong key block you for a week.</value></data>
   <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} module(s) in the layout are maintained in the Module Registry. To save changes to them there, you need a valid API key in Settings. Without one, save a changed module to a file and upload it on the Module Registry’s website.</value></data>
+  <data name="PositionOf" xml:space="preserve"><value>Position of</value></data>
+  <data name="PositionOfHelp" xml:space="preserve"><value>The point that X and Y are of. It stays where it is when you change the width, depth or rotation. The corners are numbered in the drawing.</value></data>
+  <data name="AreaCentre" xml:space="preserve"><value>Centre</value></data>
+  <data name="CornerNumber" xml:space="preserve"><value>Corner {0}</value></data>
+  <data name="AreaMeasuresHelp" xml:space="preserve"><value>X and Y are in the same coordinates as the corners of the walls.</value></data>
+  <data name="AddByMeasures" xml:space="preserve"><value>Add by measures</value></data>
+  <data name="AddByMeasuresHelp" xml:space="preserve"><value>Adds it in the middle of the locality, and you type its place and size instead of clicking them.</value></data>
 </root>

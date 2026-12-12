@@ -12,6 +12,8 @@ Draw the locality where the modules will be set up: its walls, pillars, furnitur
 
 While you click corners, Backspace removes the last one and Escape cancels. With **Arcs** ticked, the next parts are arcs that continue smoothly from the part before. The line at the bottom of the pane tells what the chosen tool does.
 
+To type the measures instead of clicking, choose a pillar, *Furniture* or *No-go zone*, and press **Add by measures**: it is added in the middle of the locality and selected, and you type its place and size in the properties.
+
 ## Snap grid
 
 Points snap to a grid of the chosen size, 0.1 m unless you choose another, which makes rectangles easy to draw. With *Off*, the grid follows the zoom, and points snap to it only when they are close.

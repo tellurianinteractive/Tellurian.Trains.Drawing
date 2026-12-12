@@ -206,6 +206,7 @@ The structure of a module drawing (exits → end plates → sides → sections �
 | HA-5 | M | Locality drawings are stored separately and can be reused by several layout drawings. A layout drawing keeps an embedded copy (§6). |
 | HA-7 | M | **Module entrances**: mark the doors and emergency exits through which modules can be carried in and out of the locality. They are shown with their own symbol in the locality drawing and in layout drawings, and listed in the locality's properties. |
 | HA-8 | M | **Effective floor area**: besides the floor area inside the walls, show the floor area that can be used: without pillars, furniture, the keep-free zones of doors and emergency exits, and no-go zones. Overlaps are counted once. |
+| HA-9 | M | **Obstacles and no-go zones by measures** (decided 2026-12-12): pillars, furniture and no-go zones of any shape can be placed and sized by typing, to the millimetre, in the coordinates of the walls. A rectangle has its width, depth and rotation, and the position of its centre or of a chosen corner, which stays where it is when the rectangle is resized or turned; any other shape has a table of its corners with side lengths and arcs. One can be added without clicking in the drawing. |
 | HA-6 | – | *Replaced by HP-17 (public areas belong to the layout drawing, since they depend on how the modules are placed).* |
 
 ### 5.5 Layout drawing (HP)

@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## Version 0.19.0
+Veröffentlicht am 2026-12-12
+- In einer Raumzeichnung werden Säulen, Einbauten und Sperrflächen jeder Form genau platziert und bemessen, indem du ihre Maße eingibst. Ein Rechteck hat Breite, Tiefe und Drehung und wird mit seiner Mitte oder mit der Ecke platziert, die du von den Wänden aus gemessen hast; jede andere Form hat eine Tabelle ihrer Ecken. Die Ecken sind in der Zeichnung nummeriert.
+- *Nach Maß hinzufügen* fügt eine Säule, Einbauten oder eine Sperrfläche hinzu, ohne in die Zeichnung zu klicken.
+- Die Tabelle der Wände zeigt alle Ziffern von X und Y.
+
 ## Version 0.18.0
 Veröffentlicht am 2026-12-12
 - *Neue Anlagenzeichnung…* auf der Startseite: Wähle eine Raumzeichnung und füge Module aus Dateien, einem ZIP-Archiv oder einem Ordner hinzu. Wähle ein Modul aus, um es im Moduleditor zu korrigieren, und übernimm die Änderungen mit *Anlagenzeichnung aktualisieren*. Das Platzieren der Module im Raum kommt in einer späteren Version.

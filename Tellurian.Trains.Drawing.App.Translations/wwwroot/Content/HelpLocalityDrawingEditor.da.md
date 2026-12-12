@@ -12,6 +12,8 @@ Tegn lokalet, hvor modulerne skal stilles op: vægge, søjler, inventar, døre o
 
 Mens du klikker på hjørner, fjerner Backspace det seneste, og Escape annullerer. Med **Buer** afkrydset bliver de næste dele buer, der fortsætter blødt fra delen før. Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 
+Vil du skrive målene i stedet for at klikke, vælger du en søjle, *Inventar* eller *Spærret område* og trykker på **Tilføj efter mål**: det tilføjes midt i lokalet og vælges, og du skriver placering og størrelse i egenskaberne.
+
 ## Fastgørelsesgitter
 
 Punkter fastgøres til et gitter af den valgte størrelse, 0,1 m, hvis du ikke vælger noget andet; det gør det let at tegne rektangler. Med *Fra* følger gitteret zoomen, og punkter fastgøres kun, når de er tæt på det.

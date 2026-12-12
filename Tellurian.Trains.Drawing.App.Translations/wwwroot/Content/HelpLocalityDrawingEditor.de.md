@@ -12,6 +12,8 @@ Zeichne den Raum, in dem die Module aufgebaut werden: Wände, Säulen, Einbauten
 
 Während du Ecken anklickst, entfernt die Rücktaste die letzte und Escape bricht ab. Mit **Bögen** angehakt werden die nächsten Teile Bögen, die glatt an den vorigen Teil anschließen. Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 
+Um die Maße einzugeben, statt zu klicken, wähle eine Säule, *Einbauten* oder *Sperrfläche* und drücke **Nach Maß hinzufügen**: Es wird in der Mitte des Raums hinzugefügt und ausgewählt, und du gibst Position und Größe in den Eigenschaften ein.
+
 ## Fangraster
 
 Punkte rasten an einem Raster der gewählten Größe ein, 0,1 m, wenn du nichts anderes wählst; so lassen sich Rechtecke leicht zeichnen. Mit *Aus* folgt das Raster dem Zoom, und Punkte rasten nur ein, wenn sie nahe daran sind.

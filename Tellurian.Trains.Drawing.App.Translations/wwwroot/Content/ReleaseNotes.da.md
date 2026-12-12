@@ -1,5 +1,11 @@
 # Udgivelsesnoter
 
+## Version 0.19.0
+Udgivet 2026-12-12
+- I en lokaletegning placeres og dimensioneres søjler, inventar og spærrede områder af enhver form nøjagtigt ved at skrive deres mål. Et rektangel har bredde, dybde og drejning og placeres med sin midte eller med det hjørne, du har målt fra væggene; alle andre former har en tabel over deres hjørner. Hjørnerne er nummereret i tegningen.
+- *Tilføj efter mål* tilføjer en søjle, inventar eller et spærret område uden at klikke i tegningen.
+- Tabellen over vægge viser alle cifre i X og Y.
+
 ## Version 0.18.0
 Udgivet 2026-12-12
 - *Ny anlægstegning…* på startsiden: vælg en lokaletegning, og tilføj moduler fra filer, et ZIP-arkiv eller en mappe. Vælg et modul for at rette det i moduleditoren, og tag ændringerne tilbage til anlægstegningen med *Opdatér anlægstegningen*. At placere modulerne i lokalet kommer i en senere version.

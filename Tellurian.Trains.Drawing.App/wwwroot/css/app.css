@@ -987,6 +987,38 @@ label.inline {
         background: #fbe9e1;
     }
 
+/* Corners in a locality, X and Y in metres with their millimetres: the three lengths get the width there is. */
+.corner-table {
+    table-layout: fixed;
+}
+
+    .corner-table th:first-child {
+        width: 1.3rem;
+    }
+
+    .corner-table th:last-child {
+        width: 4.2rem;
+    }
+
+    .corner-table td .number-field-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding-left: 0.1rem;
+        padding-right: 0.2rem;
+        font-size: 0.85rem;
+    }
+
+/* The corners of an obstacle or no-go zone, across both columns of the properties. */
+.property-grid .area-corners {
+    grid-column: 1 / -1;
+}
+
+.area-corner-number {
+    fill: var(--app-primary);
+    font-weight: 600;
+}
+
 label.stacked {
     display: grid;
     gap: 0.15rem;

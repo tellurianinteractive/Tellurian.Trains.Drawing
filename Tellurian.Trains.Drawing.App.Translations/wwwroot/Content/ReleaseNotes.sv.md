@@ -1,5 +1,11 @@
 # Versionsinformation
 
+## Version 0.19.0
+Utgiven 2026-12-12
+- I en lokalritning placeras och storleksbestäms pelare, inredning och spärrade ytor av alla former exakt genom att du skriver in deras mått. En rektangel har bredd, djup och vridning, och placeras med sin mitt eller med hörnet som du har mätt från väggarna; alla andra former har en tabell med sina hörn. Hörnen är numrerade i ritningen.
+- *Lägg till med mått* lägger till en pelare, inredning eller spärrad yta utan att du klickar i ritningen.
+- Tabellen över väggar visar alla siffror i X och Y.
+
 ## Version 0.18.0
 Utgiven 2026-12-12
 - *Ny banritning…* på startsidan: välj en lokalritning och lägg till moduler från filer, ett ZIP-arkiv eller en mapp. Välj en modul för att rätta den i modulredigeraren, och ta tillbaka ändringarna till banritningen med *Uppdatera banritningen*. Att placera modulerna i lokalen kommer i en senare version.

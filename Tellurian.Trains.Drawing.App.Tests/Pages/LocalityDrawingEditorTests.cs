@@ -212,6 +212,87 @@ public sealed class LocalityDrawingEditorTests
         Assert.IsEmpty(problems.Warnings);
     }
 
+    private static LocalityDrawing Current(IRenderedComponent<DrawingPage> page) => page.FindComponent<LocalityDrawingEditor>().Instance.Current!;
+
+    [TestMethod]
+    public void FurnitureIsAddedPlacedAndSizedByTyping()
+    {
+        using var context = new AppTestContext();
+        var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000));
+        Assert.IsEmpty(page.FindAll("#add-by-measures"));
+        page.Find("#tool-furniture").Click();
+
+        page.Find("#add-by-measures").Click();
+        page.Find("#area-x").Change("1.234");
+        page.Find("#area-y").Change("0.5");
+        page.Find("#area-width").Change("2.345");
+        page.Find("#area-depth").Change("750 mm");
+
+        var stage = Current(page).Obstacles.Single();
+        Assert.AreEqual(ObstacleKind.Furniture, stage.Kind);
+        Assert.IsTrue(new Point(1234, 500).IsCloseTo(stage.Area.Start), "furniture is measured from its first corner, which stays when it is resized");
+        Assert.IsTrue(stage.TryGetRectangle(out _, out var width, out var depth, out _));
+        Assert.AreEqual(2345, width, Tolerance.Length);
+        Assert.AreEqual(750, depth, Tolerance.Length);
+        CollectionAssert.AreEqual(new[] { "1", "2", "3", "4" }, page.FindAll(".area-corner-number").Select(t => t.TextContent.Trim()).ToArray());
+    }
+
+    [TestMethod]
+    public void ARectangleIsPlacedByTheCornerThatWasMeasured()
+    {
+        using var context = new AppTestContext();
+        var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000).With(l => l.Add(Obstacle.RectangularPillar(new(5000, 5000), 400, 600))), selection: "Obstacle:0");
+        Assert.AreEqual("5", page.Find("#area-x").GetAttribute("value"), "a pillar by its centre at first");
+
+        page.Find("#area-reference").Change("2");
+        page.Find("#area-x").Change("12");
+        page.Find("#area-y").Change("8");
+        page.Find("#area-width").Change("1");
+
+        var corners = PathCorners.From(Current(page).Obstacles[0].Area).Corners;
+        Assert.IsTrue(new Point(12000, 8000).IsCloseTo(corners[2]));
+        Assert.IsTrue(new Point(11000, 7400).IsCloseTo(corners[0]));
+    }
+
+    [TestMethod]
+    public void FurnitureOfAnyShapeHasItsCorners()
+    {
+        using var context = new AppTestContext();
+        var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000)
+            .With(l => l.Add(new Obstacle { Kind = ObstacleKind.Furniture, Area = PathDrawing.Rectangle(new(2000, 1000), 2000, 1000, Angle.Zero) })), selection: "Obstacle:0");
+        Assert.IsEmpty(page.FindAll("#area-corners"));
+
+        page.Find("#area-add-corner").Click();
+        Assert.HasCount(5, page.FindAll("#area-corners tbody tr"));
+        page.FindAll("#area-corners tbody tr")[1].QuerySelectorAll("input")[1].Change("0.25");
+        Assert.IsTrue(new Point(2000, 250).IsCloseTo(PathCorners.From(Current(page).Obstacles[0].Area).Corners[1]));
+
+        page.Find("#area-x").Change("3");
+        var corners = PathCorners.From(Current(page).Obstacles[0].Area).Corners;
+        Assert.IsTrue(new Point(3000, 250).IsCloseTo(corners[1]) && new Point(2000, 500).IsCloseTo(corners[0]), "X above the table moves the whole shape");
+
+        page.Find("#area-delete-corner").Click();
+        Assert.IsTrue(Current(page).Obstacles[0].TryGetRectangle(out _, out _, out _, out _));
+        page.Find("#undo").Click();
+        Assert.HasCount(5, page.FindAll("#area-corners tbody tr"));
+    }
+
+    [TestMethod]
+    public void ANoGoZoneHasMeasuresToo()
+    {
+        using var context = new AppTestContext();
+        var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000)
+            .With(l => l.Add(new NoGoZone { Reason = "Fire hose", Area = PathDrawing.Rectangle(new(2000, 1000), 2000, 1000, Angle.Zero) })), selection: "NoGoZone:0");
+
+        page.Find("#area-depth").Change("1.5");
+        page.Find("#area-rotation").Change("90");
+
+        var zone = Current(page).NoGoZones[0];
+        Assert.AreEqual("Fire hose", zone.Reason);
+        Assert.IsTrue(new Point(1000, 500).IsCloseTo(zone.Area.Start));
+        Assert.IsTrue(new Point(1000, 2500).IsCloseTo(PathCorners.From(zone.Area).Corners[1]));
+    }
+
     private static IRenderedComponent<DrawingPage> RenderLocalityDrawing(AppTestContext context, LocalityDrawing locality, string? selection = null)
     {
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(locality)).Result;

@@ -492,7 +492,7 @@
   <data name="AboutThisPage" xml:space="preserve"><value>Om den här sidan</value></data>
   <data name="NoHelpYet" xml:space="preserve"><value>Det finns ingen hjälp för den här sidan ännu.</value></data>
   <data name="KeepFreeDepthHelp" xml:space="preserve"><value>Hur långt in i lokalen ytan framför dörren ska hållas fri.</value></data>
-  <data name="RotationHelp" xml:space="preserve"><value>Hur mycket pelaren är vriden moturs, i grader.</value></data>
+  <data name="RotationHelp" xml:space="preserve"><value>Hur mycket den är vriden moturs, i grader.</value></data>
   <data name="WallLengthHelp" xml:space="preserve"><value>En ny längd flyttar hörnet där väggen slutar.</value></data>
   <data name="JointDistanceHelp" xml:space="preserve"><value>Där gränsen korsar spåret, mätt längs spåret från modulens första ände.</value></data>
   <data name="SectionCount" xml:space="preserve"><value>Antal sektioner</value></data>
@@ -810,4 +810,11 @@
   <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Nyckeln är inte komplett. Kopiera hela från dina användarinställningar i Modulregistret.</value></data>
   <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Modulregistret godtar inte nyckeln. Kopiera den på nytt från dina användarinställningar där, och se till att du har fått API-åtkomst. Kontrollera den igen först när något har ändrats: två försök med fel nyckel spärrar dig i en vecka.</value></data>
   <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} modul(er) i banan underhålls i Modulregistret. För att spara ändringar av dem där behöver du en giltig API-nyckel i Inställningar. Utan en sådan sparar du en ändrad modul i en fil och laddar upp den på Modulregistrets webbplats.</value></data>
+  <data name="PositionOf" xml:space="preserve"><value>Läge för</value></data>
+  <data name="PositionOfHelp" xml:space="preserve"><value>Punkten som X och Y gäller för. Den ligger kvar när du ändrar bredd, djup eller vridning. Hörnen är numrerade i ritningen.</value></data>
+  <data name="AreaCentre" xml:space="preserve"><value>Mitten</value></data>
+  <data name="CornerNumber" xml:space="preserve"><value>Hörn {0}</value></data>
+  <data name="AreaMeasuresHelp" xml:space="preserve"><value>X och Y anges i samma koordinater som väggarnas hörn.</value></data>
+  <data name="AddByMeasures" xml:space="preserve"><value>Lägg till med mått</value></data>
+  <data name="AddByMeasuresHelp" xml:space="preserve"><value>Lägger till den mitt i lokalen, och du skriver in läge och storlek i stället för att klicka.</value></data>
 </root>
