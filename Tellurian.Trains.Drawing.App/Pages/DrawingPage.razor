@@ -5,10 +5,14 @@
 @inject BrowserDialogs Dialogs
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
 @inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
+@inject Tellurian.Trains.Drawing.App.Layouts.LayoutModuleService LayoutModules
+@inject Tellurian.Trains.Drawing.App.Catalogues.RegistryDrawingService RegistryDrawings
+@using Tellurian.Trains.Drawing.App.Layouts
 @using Tellurian.Trains.Drawing.Components.Properties
 @using Tellurian.Trains.Drawing.App.Editors
 
 <PageTitle>@(draft?.Name ?? T["AppName"])</PageTitle>
+<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="() => { }" />
 
 @if (notFound)
 {
@@ -25,7 +29,7 @@ else if (draft is not null && _unreadable is not null)
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.EndProfile)
 {
-    <EndProfileEditor @ref="_endProfileEditor" @key="draft.Id" Draft="draft" TrackColor="@_trackColor" DraftChanged="d => draft = d">
+    <EndProfileEditor @ref="_endProfileEditor" @key="(draft.Id, _editorVersion)" Draft="draft" TrackColor="@_trackColor" DraftChanged="d => draft = d">
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
@@ -33,7 +37,7 @@ else if (draft is not null && draft.Kind == DrawingFileKind.EndProfile)
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Locality)
 {
-    <LocalityDrawingEditor @ref="_localityDrawingEditor" @key="draft.Id" Draft="draft" DraftChanged="d => draft = d">
+    <LocalityDrawingEditor @ref="_localityDrawingEditor" @key="(draft.Id, _editorVersion)" Draft="draft" DraftChanged="d => draft = d">
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
@@ -41,11 +45,19 @@ else if (draft is not null && draft.Kind == DrawingFileKind.Locality)
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Module)
 {
-    <ModuleEditor @ref="_moduleEditor" @key="draft.Id" Draft="draft" Standard="@_standard" EndProfiles="FindEndProfile" Catalogue="_catalogue" DraftChanged="d => draft = d">
+    <ModuleEditor @ref="_moduleEditor" @key="(draft.Id, _editorVersion)" Draft="draft" Standard="@_standard" EndProfiles="FindEndProfile" Catalogue="_catalogue" DraftChanged="d => draft = d">
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
     </ModuleEditor>
+}
+else if (draft is not null && draft.Kind == DrawingFileKind.Layout)
+{
+    <LayoutDrawingEditor @ref="_layoutDrawingEditor" @key="draft.Id" Draft="draft" UpdatedModule="UpdatedModule" DraftChanged="d => draft = d">
+        <ArchiveContent>
+            @ArchiveFragment(draft)
+        </ArchiveContent>
+    </LayoutDrawingEditor>
 }
 else if (draft is not null)
 {
@@ -72,12 +84,26 @@ else
 
     [Parameter] public Guid Id { get; set; }
 
+    /// <summary>For a layout drawing: the module in it that has just been changed in the module editor.</summary>
+    [SupplyParameterFromQuery(Name = "updated")] public int? UpdatedModule { get; set; }
+
     /// <summary>The file actions and status in the editors' Archive pane.</summary>
     private RenderFragment ArchiveFragment(Draft current) => @<text>
     <p class="archive-name"><b>@current.Name</b> <span class="kind">@T[$"Kind_{current.Kind}"]</span></p>
     <p class="detail">@(current.FileName ?? T["NotSavedToFile"])</p>
+    @if (current.Layout is { } link)
+    {
+        @* A module opened from a layout drawing: its changes go back there, through the Module Registry when it is from there. *@
+        <div class="layout-link">
+            <p class="note" id="layout-link">@T.Format(link.IsFromRegistry && HasApiKey ? "ModuleInLayoutFromRegistry" : "ModuleInLayout", link.LayoutName)</p>
+            <div class="pane-buttons">
+                <BusyButton Busy="busy" Key="save-to-layout" Class="primary" id="save-to-layout" OnClick="SaveToLayoutAsync">@T[link.IsFromRegistry && HasApiKey ? "SaveToRegistryAndLayout" : "SaveToLayout"]</BusyButton>
+                <a class="button" id="back-to-layout" href="@Url(link.LayoutDrawingId)">@T["BackToLayout"]</a>
+            </div>
+        </div>
+    }
     <div class="pane-buttons">
-        <BusyButton Busy="busy" Key="save" Class="primary" id="save" OnClick="() => SaveAsync(saveAs: false)">@(Documents.CanSaveInPlace ? T["Save"] : T["SaveDownload"])</BusyButton>
+        <BusyButton Busy="busy" Key="save" Class="@(current.Layout is null ? "primary" : null)" id="save" OnClick="() => SaveAsync(saveAs: false)">@(Documents.CanSaveInPlace ? T["Save"] : T["SaveDownload"])</BusyButton>
         @if (Documents.CanSaveInPlace)
         {
             <BusyButton Busy="busy" Key="save-as" id="save-as" OnClick="() => SaveAsync(saveAs: true)">@T["SaveAs"]</BusyButton>
@@ -85,24 +111,24 @@ else
         @if (current.Kind == DrawingFileKind.EndProfile)
         {
             <BusyButton Busy="busy" Key="save-to-catalogue" id="save-to-catalogue" OnClick="SaveToCatalogueAsync">@T["SaveToCatalogue"]</BusyButton>
-            @if (CanUpload(current))
-            {
-                <BusyButton Busy="busy" Key="upload" id="upload-to-registry" Disabled="@(!_hasApiKey)" title="@(_hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="UploadToRegistryAsync">@T["UploadToRegistry"]</BusyButton>
-            }
         }
         @if (current.Kind == DrawingFileKind.Locality)
         {
             <BusyButton Busy="busy" Key="save-to-catalogue" id="save-to-catalogue" OnClick="SaveLocalityToCatalogueAsync">@T["SaveToCatalogue"]</BusyButton>
-            @if (CanUpload(current))
-            {
-                <BusyButton Busy="busy" Key="upload" id="upload-to-registry" Disabled="@(!_hasApiKey)" title="@(_hasApiKey ? null : T["ApiKeyNeeded"])" OnClick="UploadLocalityToRegistryAsync">@T["UploadToRegistry"]</BusyButton>
-            }
+        }
+        @if (CanUpload(current))
+        {
+            <BusyButton Busy="busy" Key="upload" id="upload-to-registry" OnClick="() => UploadAsync(null)">@T["UploadToRegistry"]</BusyButton>
+        }
+        else if (CanChooseTarget(current))
+        {
+            <BusyButton Busy="busy" Key="choose-target" id="choose-registry-target" aria-expanded="@(_choosesTarget ? "true" : "false")" OnClick="ChooseTargetAsync">@T["SaveAsRegistryDrawing"]</BusyButton>
         }
         <BusyButton Busy="busy" Key="discard" id="discard" OnClick="DiscardAsync">@T["Discard"]</BusyButton>
     </div>
-    @if (!_hasApiKey && CanUpload(current))
+    @if (_choosesTarget && CanChooseTarget(current))
     {
-        <p class="note" id="api-key-needed">@T["ApiKeyNeeded"] <a href="@SettingsPage.Url">@T["Settings"]</a> <HelpButton For="Settings" Title="@T["HowToGetApiKey"]" /></p>
+        <Tellurian.Trains.Drawing.App.Catalogues.RegistryTargetChoice Draft="current" Busy="busy" OnChosen="UploadAsync" OnCancelled="() => _choosesTarget = false" />
     }
     <p>
         @if (current.HasUnsavedChanges)
@@ -141,21 +167,45 @@ else
 
     private Draft? draft;
     private bool notFound;
-    /// <summary>Whether there is a Module Registry API key in the settings, which uploading needs.</summary>
-    private bool _hasApiKey;
+    /// <summary>Whether the settings have an API key that the Module Registry has accepted, which everything that uses it needs.</summary>
+    private bool HasApiKey => Settings.HasValidApiKey;
 
-    /// <summary>Whether the drawing shown is the Module Registry's, so that it can be uploaded there.</summary>
-    private bool CanUpload(Draft current) => current.Kind switch
+    /// <summary>
+    /// Whether the drawing shown is the Module Registry's and the user has a valid API key, so that it can be uploaded there. A module opened from a layout
+    /// drawing that got it from the Registry is saved through the layout drawing's button instead, which reads it back too.
+    /// </summary>
+    private bool CanUpload(Draft current) => HasApiKey && _unreadable is null && current.Layout is not { IsFromRegistry: true } && RegistryId(current) is not null;
+
+    /// <summary>Whether the user can choose what in the Registry the drawing is of, since it doesn't say; only for users of the Registry.</summary>
+    private bool CanChooseTarget(Draft current) =>
+        HasApiKey && _unreadable is null && current.Layout is not { IsFromRegistry: true } && current.Kind is DrawingFileKind.EndProfile or DrawingFileKind.Locality or DrawingFileKind.Module && RegistryId(current) is null;
+
+    /// <summary>The Registry's id of what is drawn, worked out again only when the draft changes.</summary>
+    private int? RegistryId(Draft current)
     {
-        DrawingFileKind.EndProfile => _endProfileEditor?.Current is { } profile && Tellurian.Trains.Drawing.App.Catalogues.CatalogueService.ModuleRegistryId(profile) is not null,
-        DrawingFileKind.Locality => _localityDrawingEditor?.Current is { } locality && Tellurian.Trains.Drawing.App.Catalogues.CatalogueService.ModuleRegistryId(locality.ExternalReferences) is not null,
-        _ => false,
-    };
+        if (!ReferenceEquals(_registryIdOf, current.Json))
+        {
+            _registryId = Tellurian.Trains.Drawing.App.Catalogues.RegistryDrawingService.RegistryIdOf(current);
+            _registryIdOf = current.Json;
+        }
+        return _registryId;
+    }
+
+    private int? _registryId;
+    private string? _registryIdOf;
+    private bool _choosesTarget;
+
+    /// <summary>Stepped up to open the editor anew when the draft has been changed outside it.</summary>
+    private int _editorVersion;
+
     /// <summary>Why the draft can't be read, or null when it can.</summary>
     private string? _unreadable;
     private string? message;
 
     public static string Url(Guid id) => $"drawing/{id}";
+
+    /// <summary>The address of the layout drawing <paramref name="id"/> when its module <paramref name="moduleId"/> has just been changed.</summary>
+    public static string UrlAfterUpdate(Guid id, int moduleId) => $"drawing/{id}?updated={moduleId}";
 
     private ModuleStandard? _standard;
     private Catalogue? _catalogue;
@@ -219,7 +269,6 @@ else
                 loaded = await WithCurrentEndProfilesAsync(loaded, _catalogue);
                 _missingEndProfiles = MissingEndProfiles(loaded, _catalogue);
             }
-            _hasApiKey = await Settings.ApiKeyAsync() is not null;
             _standard = await StandardOfAsync(loaded);
             _trackColor = await TrackColorOfAsync(loaded);
             draft = loaded;
@@ -290,6 +339,7 @@ else
     private EndProfileEditor? _endProfileEditor;
     private LocalityDrawingEditor? _localityDrawingEditor;
     private ModuleEditor? _moduleEditor;
+    private LayoutDrawingEditor? _layoutDrawingEditor;
     private string? _trackColor;
 
     /// <summary>Saves the profile being edited in the user's catalogue, so modules can use it (EP-1).</summary>
@@ -313,25 +363,43 @@ else
     private string? _status;
 
     /// <summary>
-    /// Saves the profile being edited in the Module Registry as a new revision (EX-11), and in the catalogue; for users
-    /// whose API key may manage end profiles.
+    /// Saves the drawing being edited in the Module Registry as a new revision (EX-11), and an end profile or locality drawing
+    /// in the catalogue too: as that of what it says it is of, or of <paramref name="choice"/>. For users whose API key may
+    /// change it there.
     /// </summary>
-    private async Task UploadToRegistryAsync()
+    private async Task UploadAsync(Tellurian.Trains.Drawing.App.Catalogues.RegistryChoice? choice)
     {
         message = null;
         _status = null;
         try
         {
-            if (_endProfileEditor?.Current is not { } profile) return;
-            await _endProfileEditor.FlushAsync();
-            var (result, uploaded) = await Catalogues.UploadToModuleRegistryAsync(profile);
-            if (uploaded is not null)
+            if (draft is null || !await FlushEditorAsync()) return;
+            if (choice is not null)
             {
-                _catalogue = await Catalogues.GetAsync();
-                _status = T.Format("UploadedToRegistry", uploaded.Designation, uploaded.Revision);
+                if (choice.HasDrawing && !await Dialogs.ConfirmAsync(T.Format("ConfirmReplaceRegistryDrawing", choice.Title))) return;
+                var id = await RegistryDrawings.DraftIdAsync(draft, choice);
+                if (id != Id && await Workbench.GetDraftAsync(id) is { HasUnsavedChanges: true } other && !await Dialogs.ConfirmAsync(T.Format("DiscardUnsaved", other.Name))) return;
+            }
+            var (result, saved) = await RegistryDrawings.SaveAsync(Id, choice);
+            // The Registry's drawing of the module is as new or newer: replaced only when the user says so.
+            if (result.Status == Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.Conflict && draft.Kind == DrawingFileKind.Module
+                && await RegistryDrawings.StoredModuleRevisionAsync(draft, choice) is int stored)
+            {
+                // Choosing a module that has a drawing is already confirmed as replacing it.
+                if (choice is not { HasDrawing: true } && !await Dialogs.ConfirmAsync(T.Format("ConfirmReplaceNewerDrawing", draft.Name, stored))) return;
+                (result, saved) = await RegistryDrawings.SaveAsync(Id, choice, stored);
+            }
+            if (result.Status != Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.Saved)
+            {
+                message = UploadProblem(result, draft.Kind switch { DrawingFileKind.Locality => "Locality", DrawingFileKind.Module => "RegistryModule", _ => string.Empty });
                 return;
             }
-            message = UploadProblem(result, ofLocality: false);
+            _choosesTarget = false;
+            draft = saved;
+            _editorVersion++;
+            if (draft.Kind == DrawingFileKind.EndProfile) _catalogue = await Catalogues.GetAsync();
+            _status = T.Format(draft.Kind == DrawingFileKind.Module ? "ModuleUploadedToRegistry" : "UploadedToRegistry", saved.Name, saved.Revision);
+            if (saved.Id != Id) Navigation.NavigateTo(Url(saved.Id), replace: true);
         }
         catch (Tellurian.Trains.Drawing.App.Catalogues.ModuleRegistryException ex)
         {
@@ -342,6 +410,20 @@ else
             message = T.Format("StorageError", ex.Message);
         }
     }
+
+    /// <summary>Shows or hides the choice of what in the Registry the drawing is of, for the drawing as edited now.</summary>
+    private async Task ChooseTargetAsync()
+    {
+        if (!_choosesTarget && !await FlushEditorAsync()) return;
+        _choosesTarget = !_choosesTarget;
+    }
+
+    /// <summary>Saves what is being edited to the draft; false when that failed, which the editor tells.</summary>
+    private async Task<bool> FlushEditorAsync() =>
+        (_endProfileEditor is null || await _endProfileEditor.FlushAsync())
+        && (_localityDrawingEditor is null || await _localityDrawingEditor.FlushAsync())
+        && (_moduleEditor is null || await _moduleEditor.FlushAsync())
+        && (_layoutDrawingEditor is null || await _layoutDrawingEditor.FlushAsync());
 
     /// <summary>Saves the locality drawing being edited in the user's catalogue, as the drawing of its locality (CA-7).</summary>
     private async Task SaveLocalityToCatalogueAsync()
@@ -361,25 +443,41 @@ else
         }
     }
 
+    /// <summary>Why the Registry didn't save a drawing, for the user; the texts of <paramref name="kind"/>, Locality, Module (of a layout drawing) or RegistryModule, else those of an end profile.</summary>
+    private string UploadProblem(Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadResult result, string kind) => result.Status switch
+    {
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NoApiKey => T["UploadNeedsApiKey"],
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NotAllowed => T.Format($"{kind}UploadNotAllowed", result.Message ?? string.Empty),
+        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.Conflict => T.Format($"{kind}UploadConflict", result.Message ?? string.Empty),
+        _ => T.Format("UploadRefused", result.Message ?? string.Empty),
+    };
+
     /// <summary>
-    /// Saves the locality drawing being edited in the Module Registry as a new revision (EX-11), and in the catalogue; for
-    /// users whose API key may edit the locality there.
+    /// Takes the module back to the layout drawing it was opened from (HP-16), and goes there. A module from the Module
+    /// Registry is saved there first, and the layout drawing gets what is read back.
     /// </summary>
-    private async Task UploadLocalityToRegistryAsync()
+    private async Task SaveToLayoutAsync()
     {
         message = null;
         _status = null;
+        if (_moduleEditor is null || draft?.Layout is not { } link) return;
         try
         {
-            if (_localityDrawingEditor?.Current is not { } drawing) return;
-            await _localityDrawingEditor.FlushAsync();
-            var (result, uploaded) = await Catalogues.UploadToModuleRegistryAsync(drawing);
-            if (uploaded is not null)
+            if (!await _moduleEditor.FlushAsync()) return;
+            var saved = await LayoutModules.SaveAsync(Id);
+            if (saved.Status == LayoutModuleSaveStatus.Saved)
             {
-                _status = T.Format("UploadedToRegistry", uploaded.Name, uploaded.Revision);
+                Navigation.NavigateTo(UrlAfterUpdate(link.LayoutDrawingId, link.ModuleId));
                 return;
             }
-            message = UploadProblem(result, ofLocality: true);
+            draft = await Workbench.GetDraftAsync(Id) ?? draft;
+            message = saved switch
+            {
+                { Status: LayoutModuleSaveStatus.NoLayoutDrawing } => T.Format("LayoutNotFound", link.LayoutName),
+                { Status: LayoutModuleSaveStatus.NotReadBack } => T["ModuleNotReadBack"],
+                { Upload: { } upload } => UploadProblem(upload, "Module"),
+                _ => T.Format("UploadRefused", string.Empty),
+            };
         }
         catch (Tellurian.Trains.Drawing.App.Catalogues.ModuleRegistryException ex)
         {
@@ -391,24 +489,13 @@ else
         }
     }
 
-    /// <summary>Why the Registry didn't save a drawing, of an end profile or of a locality, for the user.</summary>
-    private string UploadProblem(Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadResult result, bool ofLocality) => result.Status switch
-    {
-        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NoApiKey => T["UploadNeedsApiKey"],
-        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.NotAllowed => T.Format(ofLocality ? "LocalityUploadNotAllowed" : "UploadNotAllowed", result.Message ?? string.Empty),
-        Tellurian.Trains.Drawing.App.Catalogues.DrawingUploadStatus.Conflict => T.Format(ofLocality ? "LocalityUploadConflict" : "UploadConflict", result.Message ?? string.Empty),
-        _ => T.Format("UploadRefused", result.Message ?? string.Empty),
-    };
-
     private async Task SaveAsync(bool saveAs)
     {
         message = null;
         _status = null;
         try
         {
-            if (_endProfileEditor is not null) await _endProfileEditor.FlushAsync();
-            if (_localityDrawingEditor is not null) await _localityDrawingEditor.FlushAsync();
-            if (_moduleEditor is not null) await _moduleEditor.FlushAsync();
+            await FlushEditorAsync();
             draft = await Documents.SaveAsync(Id, saveAs) ?? draft;
             // An end profile saved with a new designation is a new end profile, with a new id.
             if (draft is not null && draft.Id != Id) Navigation.NavigateTo(Url(draft.Id), replace: true);

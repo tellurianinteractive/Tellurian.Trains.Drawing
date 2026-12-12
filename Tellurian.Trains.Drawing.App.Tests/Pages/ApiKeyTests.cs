@@ -1,24 +1,23 @@
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
+using Tellurian.Trains.Drawing.App.Catalogues;
 using Tellurian.Trains.Drawing.App.Documents;
 using Tellurian.Trains.Drawing.App.Pages;
 
 namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 
-/// <summary>Fetching from and uploading to the Module Registry need the user's API key (AP-8): without it, the buttons are disabled and the page says why.</summary>
+/// <summary>Fetching from and uploading to the Module Registry need the user's API key (AP-8): without a valid one, the buttons aren't shown.</summary>
 [TestClass]
 public sealed class ApiKeyTests
 {
     [TestMethod]
-    public void WithoutAnApiKeyTheCatalogueCantBeFetched()
+    public void WithoutAnApiKeyFetchingIsNotShown()
     {
         using var context = new AppTestContext();
         var page = context.Render<CataloguePage>();
 
-        Assert.IsTrue(page.Find("#fetch-registry").HasAttribute("disabled"));
-        StringAssert.Contains(page.Find("#api-key-needed").TextContent, "API key");
-        Assert.IsNotNull(page.Find("#api-key-needed").QuerySelector($"a[href='{SettingsPage.Url}']"));
-        Assert.AreEqual("How to get an API key", page.Find("#api-key-needed #help-settings").GetAttribute("title"));
+        page.WaitForElement("#import-files");
+        Assert.IsEmpty(page.FindAll("#fetch-registry, #api-key-needed"));
     }
 
     [TestMethod]
@@ -29,7 +28,6 @@ public sealed class ApiKeyTests
         var page = context.Render<CataloguePage>();
 
         Assert.IsFalse(page.Find("#fetch-registry").HasAttribute("disabled"));
-        Assert.IsEmpty(page.FindAll("#api-key-needed"));
     }
 
     [TestMethod]
@@ -41,8 +39,8 @@ public sealed class ApiKeyTests
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(profile));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
-        Assert.IsTrue(page.WaitForElement("#upload-to-registry").HasAttribute("disabled"));
-        page.WaitForElement("#api-key-needed");
+        page.WaitForElement("#save-to-catalogue");
+        Assert.IsEmpty(page.FindAll("#upload-to-registry, #choose-registry-target, #api-key-needed"));
         Assert.IsEmpty(context.Registry.Requests);
     }
 
@@ -55,8 +53,8 @@ public sealed class ApiKeyTests
         var draft = await context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(ModuleDrawFiles.Serialize(drawing));
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
-        Assert.IsTrue(page.WaitForElement("#upload-to-registry").HasAttribute("disabled"));
-        page.WaitForElement("#api-key-needed");
+        page.WaitForElement("#save-to-catalogue");
+        Assert.IsEmpty(page.FindAll("#upload-to-registry, #choose-registry-target, #api-key-needed"));
     }
 
     [TestMethod]
@@ -69,5 +67,35 @@ public sealed class ApiKeyTests
 
         page.WaitForElement("#save-to-catalogue");
         Assert.IsEmpty(page.FindAll("#api-key-needed"));
+    }
+
+    /// <summary>Without a key, a drawing downloaded on the Registry's own pages is opened, changed, saved and uploaded there as a file.</summary>
+    [TestMethod]
+    [DataRow(DrawingFileKind.EndProfile), DataRow(DrawingFileKind.Locality), DataRow(DrawingFileKind.Module)]
+    public async Task ADownloadedFileIsOpenedChangedAndSavedWithoutAnApiKey(DrawingFileKind kind)
+    {
+        await using var context = new AppTestContext();
+        var references = new Func<string, Dictionary<string, System.Text.Json.JsonElement>>(key => Tellurian.Trains.Models.Layouts.ExternalReferences.WithModuleRegistryId(null, key, 42));
+        var standard = TestCatalogue.Instance.FindStandard(TestCatalogue.FremoH0)!;
+        var json = kind switch
+        {
+            DrawingFileKind.EndProfile => ModuleDrawFiles.Serialize(TestCatalogue.H0(TestCatalogue.FremoSingleTrack).With(p => p.ExternalReferences = references(Tellurian.Trains.Models.Layouts.ExternalReferences.EndProfileId))),
+            DrawingFileKind.Locality => ModuleDrawFiles.Serialize(LocalityDrawing.Rectangle("Folkets hus", 20000, 12000).With(l => l.ExternalReferences = references(Tellurian.Trains.Models.Layouts.ExternalReferences.LocalityId))),
+            _ => ModuleDrawFiles.Serialize(ModuleFileContent.Create(
+                new ModuleTemplate { Kind = ModuleTemplateKind.Straight, Name = "Tellby", Standard = standard, EndProfile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack), Straight = 1000 }
+                    .Create(TestCatalogue.Instance).Module!.With(m => m.ExternalReferences = references(Tellurian.Trains.Models.Layouts.ExternalReferences.ModuleId)), TestCatalogue.Instance.FindEndProfile)),
+        };
+        context.Files.FilesToOpen = [new("downloaded.json", json, "handle")];
+        var documents = context.Services.GetRequiredService<DrawingDocuments>();
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+        await documents.UpdateAsync(draft.Id, json);
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.WaitForElement("#save").Click();
+
+        page.WaitForAssertion(() => Assert.HasCount(1, context.Files.Saves));
+        Assert.AreEqual("handle", context.Files.Saves[0].HandleId);
+        Assert.AreEqual(42, RegistryDrawingService.RegistryIdOf(context.Workbench.Drafts[draft.Id] with { Json = context.Files.Saves[0].Text }), "the Registry recognises the file when it is uploaded there");
+        Assert.IsEmpty(context.Registry.Requests);
     }
 }

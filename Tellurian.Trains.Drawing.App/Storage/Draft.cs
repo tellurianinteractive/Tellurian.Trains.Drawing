@@ -35,4 +35,7 @@ public sealed record Draft
 
     /// <summary>When the draft was last changed, UTC.</summary>
     public required DateTimeOffset Modified { get; init; }
+
+    /// <summary>For a module opened from a layout drawing: which one, and whether it has the draft's changes; otherwise null.</summary>
+    public LayoutLink? Layout { get; init; }
 }

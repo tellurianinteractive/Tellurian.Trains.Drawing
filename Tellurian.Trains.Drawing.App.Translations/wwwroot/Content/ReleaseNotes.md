@@ -34,7 +34,7 @@ Released 2026-12-08
 
 ## Release 0.16.0
 Released 2026-12-07
-- *Import end profile from DXF…* on the start page draws an end profile of your catalogue anew from the standard's drawing, saved as a DXF file: the shape of the end plate with its arcs, its tracks and its screw holes. The end profile keeps its designation, standard and Module Registry reference, and the page shows it beside the end profile as it is now. Open it in the editor to check it, and upload it to the Module Registry from there, also to replace a drawing the Registry already has.
+- *Import end profile from DXF…* on the start page draws an end profile of your catalogue anew from the standard's drawing, saved as a DXF file: the shape of the end plate with its arcs, its tracks and its screw holes. <registry>The end profile keeps its designation, standard and Module Registry reference, and the page shows it beside the end profile as it is now. Open it in the editor to check it, and upload it to the Module Registry from there, also to replace a drawing the Registry already has.</registry>
 
 ## Release 0.15.0
 Released 2026-12-07
@@ -70,18 +70,18 @@ Released 2026-12-01
 ## Release 0.13.0
 Released 2026-11-30
 - The *Catalogue* page has tabs for *Standards* (each with its add-ons below it), *End profiles* (with overrides) and *Localities*, and lists everything by scale (the largest first), then standard, then end profile or locality, as do the lists to choose from elsewhere.
-- *Fetch from the Module Registry* imports at once, without a preview to choose from: the Registry is the truth, and errors are corrected there.
+- <registry>*Fetch from the Module Registry* imports at once, without a preview to choose from: the Registry is the truth, and errors are corrected there.</registry>
 - *Storage in this browser* is now on the welcome page instead of in *Settings*, since it concerns all your data in the browser: drafts, recent files, catalogue and settings.
-- *Fetch from the Module Registry* and *Upload to the Module Registry* need your Module Registry API key in *Settings*, and are disabled without it. The help for *Settings* tells how to get a key: a country administrator of the Registry gives your account API access, and the key is shown in your user settings there.
-- The catalogue has *Localities*: *Fetch from the Module Registry* also brings in the meeting venues in the country in *Settings*, with their locality drawings. *Create drawing* draws a venue that has no drawing yet, keeping its name, address and Registry reference.
-- A locality drawing can be saved in your catalogue with *Save to my catalogue*, and a drawing of one of the Registry's venues uploaded with *Upload to the Module Registry*, if the Registry allows you to edit the venue.
+- <registry>*Fetch from the Module Registry* and *Upload to the Module Registry* need your Module Registry API key in *Settings*, and are disabled without it. The help for *Settings* tells how to get a key: a country administrator of the Registry gives your account API access, and the key is shown in your user settings there.</registry>
+- <registry>The catalogue has *Localities*: *Fetch from the Module Registry* also brings in the meeting venues in the country in *Settings*, with their locality drawings. *Create drawing* draws a venue that has no drawing yet, keeping its name, address and Registry reference.</registry>
+- <registry>A locality drawing can be saved in your catalogue with *Save to my catalogue*, and a drawing of one of the Registry's venues uploaded with *Upload to the Module Registry*, if the Registry allows you to edit the venue.</registry>
 - A screw hole in an end profile is for a *joint bolt* or a *guide pin*, and can be marked *optional* when the standard recommends it but doesn't require it. Guide pin holes are filled grey and optional holes drawn dotted. Dowels in earlier files open as guide pin holes.
 - A layout drawing counts only mandatory joint bolt holes when it checks whether two ends can be bolted together, and two holes that line up are now enough (earlier three).
 - A hall is now called a *locality drawing* and a hall plan a *layout drawing*, with the same terms as in the other Tellurian Trains apps.
 - Locality drawings are saved as *.locality.json* and layout drawings as *.layoutdrawing.json*. Files named *.hall.json* or *.hallplan.json* (up to version 0.12) still open, and are saved under the new name.
 - Every file Module Draw saves carries the version of Module Draw that saved it.
 - The shared model, file format and drawing views now come from the Tellurian.Trains.Models packages, shared with the other Tellurian Trains apps. Files are read and written as before.
-- An end profile or locality drawing saved with *Save as…* under a new designation or name becomes a new end profile or locality drawing with an id of its own, and both appear under recent files. The original file is left as it was, and the Module Registry gets the new one as a new end profile or locality drawing. Modules keep their id.
+- An end profile or locality drawing saved with *Save as…* under a new designation or name becomes a new end profile or locality drawing with an id of its own, and both appear under recent files. <registry>The original file is left as it was, and the Module Registry gets the new one as a new end profile or locality drawing.</registry> Modules keep their id.
 - A module can be drawn with its end plates before it has end profiles: on the *New module* page, choose *None yet: end plates only* and give the width of the plates. In the module editor, click an end plate and choose its end profile in the *Ends* pane, and place it along the plate to the millimetre with *Centre line from left corner*. An end profile may be narrower or wider than its plate: the part beyond the plate isn't drawn and isn't checked when modules are joined in a layout drawing.
 - Another end profile at an end keeps the width of the end plate; earlier the module got the width of the new end profile.
 - A track of an end profile is *Two-rail*, *Three-rail* or *Two- and three-rail*: a three-rail track that two-rail stock can also run on. A layout drawing is two-rail unless it says three-rail, and a two-rail layout takes two- and three-rail modules only when it permits them. Joints check the rail systems of both ends against the layout, and modules that don't suit the layout's rail system are reported.
@@ -91,24 +91,24 @@ Released 2026-11-30
 Released 2026-11-28
 - The end profile editor gives the *Track height*, and for each track its *Height from underside of track*, instead of the plate's edges below rail top. Changing the track height moves the part of the plate the track rests on.
 - The end profile editor warns about tracks that overlap (except a dual-gauge track sharing a rail), screw holes that overlap each other or a track, and a track that doesn't rest on the plate.
-- When the Module Registry can't be reached, the message tells why: no network, the browser blocked the answer, no answer in time, or an error from the Registry.
-- When importing end profiles, a newer version of a profile you already have is ticked from the start, and profiles from the Module Registry are always updated from it.
+- <registry>When the Module Registry can't be reached, the message tells why: no network, the browser blocked the answer, no answer in time, or an error from the Registry.</registry>
+- <registry>When importing end profiles, a newer version of a profile you already have is ticked from the start, and profiles from the Module Registry are always updated from it.</registry>
 - A new version of the file format, shared with the other Tellurian Trains apps: whether a module has a duck-under, is an end of line and which gauges it has are worked out from the drawing instead of being stored. Files from earlier versions are read as before.
 
 ## Release 0.11.1
 Released 2026-11-26
 - Buttons that read or save data show a spinner while they work, and the page's other such buttons wait until they are done.
-- Standards from the Module Registry merge with yours of the same name, so the catalogue never has two standards with the same name. The Registry's data takes precedence.
-- A standard that extends another, e.g. from the Module Registry, offers the end profiles of the standard it extends.
-- A standard in your catalogue has only a short name, a scale and countries; the gauge is given for each track in the end profiles. After fetching from the Module Registry, its standards are no longer listed as problems.
+- <registry>Standards from the Module Registry merge with yours of the same name, so the catalogue never has two standards with the same name. The Registry's data takes precedence.</registry>
+- <registry>A standard that extends another, e.g. from the Module Registry, offers the end profiles of the standard it extends.</registry>
+- A standard in your catalogue has only a short name, a scale and countries; the gauge is given for each track in the end profiles. <registry>After fetching from the Module Registry, its standards are no longer listed as problems.</registry>
 - A new end profile suggests the gauge of the standard's existing end profiles.
 
 ## Release 0.11.0
 Released 2026-11-26
-- *Fetch from the Module Registry* on the *Catalogue* page brings in the Registry's standards and end profiles for your scale and country, to choose from as when you import a catalogue file.
-- End profiles the Registry has no drawing of are marked *no drawing*. *Create drawing* draws one from the template, keeping its designation and Registry reference; until then it can't be used on a module.
-- An end profile you have drawn yourself, with the same designation, standard and scale as one the Registry has no drawing of, becomes the Registry's when you fetch: it keeps your drawing, and modules that use it are moved to it when you open them.
-- *Upload to the Module Registry* in the *Archive* pane saves an end profile drawing in the Registry as a new revision. It needs your API key in *Settings*, and the Registry must allow you to manage end profiles.
+- <registry>*Fetch from the Module Registry* on the *Catalogue* page brings in the Registry's standards and end profiles for your scale and country, to choose from as when you import a catalogue file.</registry>
+- <registry>End profiles the Registry has no drawing of are marked *no drawing*. *Create drawing* draws one from the template, keeping its designation and Registry reference; until then it can't be used on a module.</registry>
+- <registry>An end profile you have drawn yourself, with the same designation, standard and scale as one the Registry has no drawing of, becomes the Registry's when you fetch: it keeps your drawing, and modules that use it are moved to it when you open them.</registry>
+- <registry>*Upload to the Module Registry* in the *Archive* pane saves an end profile drawing in the Registry as a new revision. It needs your API key in *Settings*, and the Registry must allow you to manage end profiles.</registry>
 
 ## Release 0.10.0
 Released 2026-11-24
@@ -177,7 +177,7 @@ Released 2026-11-15
 
 ## Release 0.4.0
 Released 2026-11-15
-- Settings page, under Settings in the top menu: your user name, the country you work in, and your Module Registry API key. Settings are kept in your browser, also after updates, and are never saved in files.
+- <registry>Settings page, under Settings in the top menu: your user name, the country you work in, and your Module Registry API key. Settings are kept in your browser, also after updates, and are never saved in files.</registry>
 - Revision log: when you save a drawing, your user name and the date are recorded in it, one entry per person with the last date. The log is shown in the properties panel. Without a user name nothing is recorded, and the problems indicator shows a warning.
 - Standards that apply only in some countries, such as MMM in Sweden, are offered only when you choose one of those countries in the settings; their add-ons and end profiles likewise. Drawings that use them open as usual. Your own standards can name their countries.
 - The start page no longer shows the version number; it is in the top bar.

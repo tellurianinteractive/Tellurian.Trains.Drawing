@@ -198,7 +198,7 @@ public sealed class CatalogueServiceTests
     [TestMethod]
     public async Task TheModuleRegistrysCatalogueIsFetchedForTheScaleAndCountryInTheSettings()
     {
-        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { Scale = "H0", CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == "SE").Id, ApiKey = "secret-key" });
+        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { Scale = "H0", CountryId = global::Tellurian.Trains.Drawing.App.Settings.Countries.All.Single(c => c.Code == "SE").Id, ApiKey = "secret-key", AcceptedApiKey = "secret-key" });
         _registry.Json = TestCatalogue.Json;
 
         var preview = await Service().FetchFromModuleRegistryAsync();
@@ -241,7 +241,7 @@ public sealed class CatalogueServiceTests
 
         var ex = await Assert.ThrowsExactlyAsync<ModuleRegistryException>(() => Service().FetchFromModuleRegistryAsync());
         Assert.AreEqual(ModuleRegistryFailure.Blocked, ex.Failure);
-        Assert.AreEqual(HttpMethod.Head, _registry.Requests[^1].Method);
+        Assert.AreEqual((HttpMethod.Head, new Uri(ModuleRegistryClient.SiteUrl)), (_registry.Requests[^1].Method, _registry.Requests[^1].Address), "not under /api, where a call without a key counts towards a block");
     }
 
     [TestMethod]
@@ -289,7 +289,7 @@ public sealed class CatalogueServiceTests
     }
 
     private async Task WithApiKeyAsync() =>
-        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { ApiKey = "secret-key" });
+        await new global::Tellurian.Trains.Drawing.App.Settings.SettingsService(_workbench).SaveAsync(new() { ApiKey = "secret-key", AcceptedApiKey = "secret-key" });
 
     [TestMethod]
     public async Task ADrawingIsUploadedToTheRegistryAsANewRevision()

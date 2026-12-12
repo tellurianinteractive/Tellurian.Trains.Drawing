@@ -1,0 +1,15 @@
+@using Tellurian.Trains.Drawing.App.Pages
+@using Tellurian.Trains.Drawing.App.Settings
+@inject SettingsService Settings
+
+@* On a page that is all about the Module Registry, which nothing links to without a valid API key but an address can lead to: why
+   it is empty, with the way to put it right. *@
+@if (!Settings.HasValidApiKey)
+{
+    <p class="note" id="api-key-needed">@T["ApiKeyNeeded"] @StateText <a href="@SettingsPage.Url">@T["Settings"]</a> <HelpButton For="Settings" Title="@T["HowToGetApiKey"]" /></p>
+}
+
+@code {
+    /// <summary>What is wrong with the key entered; nothing when there is none.</summary>
+    private string? StateText => Settings.ApiKeyState is var state && state == ApiKeyState.None ? null : T[$"ApiKeyState_{state}"];
+}

@@ -78,7 +78,7 @@
   <data name="PackageLabel" xml:space="preserve"><value>Paket</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Die Kiste, in der das Modul transportiert wird. Gib den Modulen einer Kiste dieselbe Bezeichnung.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Besitzer</value></data>
-  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Optional: die Namen der Besitzer, durch Kommas getrennt. Beim Hochladen in das Modulregister werden sie ergänzt oder ersetzt.</value></data>
+  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Optional: die Namen der Besitzer, durch Kommas getrennt. &lt;registry&gt;Beim Hochladen in das Modulregister werden sie ergänzt oder ersetzt.&lt;/registry&gt;</value></data>
   <data name="ModuleProblem_NameMissing" xml:space="preserve"><value>Gib einen Namen oder eine Nummer mit Kürzel ein.</value></data>
   <data name="ModuleProblem_PrefixMissing" xml:space="preserve"><value>Gib zur Nummer das Kürzel ein.</value></data>
   <data name="ModuleProblem_FremoNumberOutOfRange" xml:space="preserve"><value>Die Nummer muss zwischen 1 und 9999 liegen.</value></data>
@@ -87,7 +87,7 @@
   <data name="AngleRange" xml:space="preserve"><value>{0} muss größer als 0 und höchstens 360 sein.</value></data>
   <data name="Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="CatalogueIntro" xml:space="preserve"><value>Normen, Zusätze und Endprofile. Dein Katalog wird in diesem Browser gespeichert: Importiere Katalogdateien, um ihn zu füllen, füge eigene Einträge hinzu und exportiere ihn als Datei.</value></data>
-  <data name="CatalogueEmpty" xml:space="preserve"><value>Dein Katalog ist leer. Importiere eine Katalogdatei (.catalogue.json) mit Dateien importieren, z. B. eine von deinem Verein oder deiner Norm. Wenn du das Modulregister nutzt, kannst du die Normen und Endprofile auch von dort holen.</value></data>
+  <data name="CatalogueEmpty" xml:space="preserve"><value>Dein Katalog ist leer. Importiere eine Katalogdatei (.catalogue.json) mit Dateien importieren, z. B. eine von deinem Verein oder deiner Norm. &lt;registry&gt;Wenn du das Modulregister nutzt, kannst du die Normen und Endprofile auch von dort holen.&lt;/registry&gt;</value></data>
   <data name="ImportEntries" xml:space="preserve"><value>Die Dateien enthalten außerdem {0} Normen, {1} Zusätze und {2} Kompatibilitätsausnahmen. Sie werden mit den gewählten Endprofilen hinzugefügt; ein Eintrag mit der Id eines Eintrags in deinem Katalog ersetzt diesen.</value></data>
   <data name="ImportFiles" xml:space="preserve"><value>Dateien importieren…</value></data>
   <data name="ImportArchive" xml:space="preserve"><value>ZIP importieren…</value></data>
@@ -100,13 +100,13 @@
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Das Modulregister hat mit einem Fehler geantwortet: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Ins Modulregister hochladen</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} ist im Modulregister und in deinem Katalog gespeichert, als Revision {1}.</value></data>
-  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Gib deinen API-Schlüssel für das Modulregister in den Einstellungen ein, um Zeichnungen hochzuladen.</value></data>
+  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Gib einen gültigen API-Schlüssel für das Modulregister in den Einstellungen ein, um Zeichnungen hochzuladen.</value></data>
   <data name="UploadNotAllowed" xml:space="preserve"><value>Das Modulregister hat das Hochladen nicht erlaubt ({0}). Prüfe deinen API-Schlüssel; du musst dort Endprofile verwalten dürfen.</value></data>
   <data name="UploadConflict" xml:space="preserve"><value>Das Modulregister hat eine neuere Zeichnung dieses Endprofils, vielleicht von jemand anderem gespeichert ({0}). Hole sie zuerst auf der Seite Katalog aus dem Modulregister und vergleiche.</value></data>
   <data name="UploadRefused" xml:space="preserve"><value>Das Modulregister hat die Zeichnung nicht gespeichert: {0}</value></data>
   <data name="NoDrawing" xml:space="preserve"><value>keine Zeichnung</value></data>
   <data name="CreateDrawing" xml:space="preserve"><value>Zeichnung erstellen</value></data>
-  <data name="NewEndProfileFrom" xml:space="preserve"><value>Die Zeichnung wird für das Endprofil {0} in deinem Katalog erstellt: Bezeichnung, Maßstab, Norm und Verweis ins Modulregister bleiben erhalten.</value></data>
+  <data name="NewEndProfileFrom" xml:space="preserve"><value>Die Zeichnung wird für das Endprofil {0} in deinem Katalog erstellt: Bezeichnung, Maßstab und Norm&lt;registry&gt; und der Verweis ins Modulregister&lt;/registry&gt; bleiben erhalten.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Deinen Katalog exportieren…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>Zu importierende Endprofile</value></data>
   <data name="ImportConfirmHelp" xml:space="preserve"><value>Noch ist nichts importiert. Prüfe die Liste unten und drücke dann den Import-Knopf, um die markierten Profile in deinen Katalog zu übernehmen.</value></data>
@@ -119,7 +119,7 @@
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Weicht vom Katalog ab</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Wird das des Modulregisters, mit deiner Zeichnung</value></data>
   <data name="ImportStatus_Updated" xml:space="preserve"><value>Wird aus dem Modulregister aktualisiert</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Markierte Profile werden deinem Katalog hinzugefügt. Ein abweichendes Profil ersetzt das im Katalog und behält dessen Id, sodass Module, die es verwenden, die importierte Zeichnung erhalten. Eine neuere Version eines Profils, das du schon hast, mit derselben Id, ist von Anfang an markiert. Profile aus dem Modulregister werden immer von dort aktualisiert, da es ihr Original ist.</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Markierte Profile werden deinem Katalog hinzugefügt. Ein abweichendes Profil ersetzt das im Katalog und behält dessen Id, sodass Module, die es verwenden, die importierte Zeichnung erhalten. Eine neuere Version eines Profils, das du schon hast, mit derselben Id, ist von Anfang an markiert. &lt;registry&gt;Profile aus dem Modulregister werden immer von dort aktualisiert, da es ihr Original ist.&lt;/registry&gt;</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>{0} markierte importieren</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} Endprofil(e) importiert.</value></data>
   <data name="Exported" xml:space="preserve"><value>Dein Katalog wurde als {0} gespeichert.</value></data>
@@ -387,7 +387,7 @@
   <data name="NoRevisions" xml:space="preserve"><value>Noch von niemandem mit Benutzernamen gespeichert.</value></data>
   <data name="Warning_NoUserName" xml:space="preserve"><value>Kein Benutzername in den Einstellungen: Wenn du eine Zeichnung speicherst, wird das nicht im Änderungsprotokoll festgehalten.</value></data>
   <data name="AllScales" xml:space="preserve"><value>(alle Maßstäbe)</value></data>
-  <data name="ScaleHelp" xml:space="preserve"><value>Nur Normen und Endprofile in diesem Maßstab werden angeboten, mit ihren Zusätzen. Anfragen an das Modulregister gelten ebenfalls diesem Maßstab.</value></data>
+  <data name="ScaleHelp" xml:space="preserve"><value>Nur Normen und Endprofile in diesem Maßstab werden angeboten, mit ihren Zusätzen. &lt;registry&gt;Anfragen an das Modulregister gelten ebenfalls diesem Maßstab.&lt;/registry&gt;</value></data>
   <data name="NewLocalityDrawing" xml:space="preserve"><value>Neue Raumzeichnung…</value></data>
   <data name="NewLocalityDrawingTitle" xml:space="preserve"><value>Neue Raumzeichnung</value></data>
   <data name="NewLocalityDrawingIntro" xml:space="preserve"><value>Beginne mit einem rechteckigen Raum; füge dann im Editor Säulen, Einbauten, Türen, Notausgänge und Sperrflächen hinzu oder zeichne andere Wände.</value></data>
@@ -646,16 +646,16 @@
   <data name="Localities" xml:space="preserve"><value>Räume</value></data>
   <data name="Locality" xml:space="preserve"><value>Raum</value></data>
   <data name="Address" xml:space="preserve"><value>Adresse</value></data>
-  <data name="LocalitiesIntro" xml:space="preserve"><value>Die Raumzeichnungen, die du hier gespeichert hast, und, wenn du das Modulregister nutzt, die Treffpunkte in deinem Land von dort. Ein Treffpunkt ohne Zeichnung kann gezeichnet werden; teile die Zeichnung als Datei oder lade sie ins Register hoch, damit andere sie nutzen können.</value></data>
-  <data name="NoLocalities" xml:space="preserve"><value>Noch keine Räume. Hole die Treffpunkte im Land aus deinen Einstellungen aus dem Modulregister.</value></data>
+  <data name="LocalitiesIntro" xml:space="preserve"><value>Die Raumzeichnungen, die du hier gespeichert hast&lt;registry&gt;, und die Treffpunkte des Modulregisters in deinem Land&lt;/registry&gt;. Ein Raum ohne Zeichnung kann gezeichnet werden; teile die Zeichnung als Datei&lt;registry&gt; oder lade sie ins Register hoch&lt;/registry&gt;, damit andere sie nutzen können.</value></data>
+  <data name="NoLocalities" xml:space="preserve"><value>Noch keine Räume. &lt;registry&gt;Hole die Treffpunkte im Land aus deinen Einstellungen aus dem Modulregister.&lt;/registry&gt;</value></data>
   <data name="ImportLocalities" xml:space="preserve"><value>Die Dateien enthalten außerdem {0} Räume. Sie werden hinzugefügt; ein Raum, der in deinem Katalog schon gezeichnet ist, behält seine Zeichnung, außer die importierte ist neuer.</value></data>
-  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Die Zeichnung wird für den Raum {0} in deinem Katalog erstellt: Name, Adresse und Verweis ins Modulregister bleiben erhalten.</value></data>
+  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Die Zeichnung wird für den Raum {0} in deinem Katalog erstellt: Name und Adresse&lt;registry&gt; und der Verweis ins Modulregister&lt;/registry&gt; bleiben erhalten.</value></data>
   <data name="LocalityUploadNotAllowed" xml:space="preserve"><value>Das Modulregister hat das Hochladen nicht erlaubt ({0}). Prüfe deinen API-Schlüssel; du musst dort den Raum bearbeiten dürfen.</value></data>
   <data name="LocalityUploadConflict" xml:space="preserve"><value>Das Modulregister hat eine neuere Zeichnung dieses Raums, vielleicht von jemand anderem gespeichert ({0}). Hole sie zuerst auf der Seite Katalog aus dem Modulregister und vergleiche.</value></data>
-  <data name="ApiKeyNeeded" xml:space="preserve"><value>Braucht deinen API-Schlüssel für das Modulregister, eingetragen in den Einstellungen.</value></data>
+  <data name="ApiKeyNeeded" xml:space="preserve"><value>Braucht einen gültigen API-Schlüssel für das Modulregister, eingetragen in den Einstellungen.</value></data>
   <data name="HowToGetApiKey" xml:space="preserve"><value>So bekommst du einen API-Schlüssel</value></data>
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Das Modulregister hat deinen API-Schlüssel nicht akzeptiert ({0}). Prüfe ihn in den Einstellungen: Kopiere ihn erneut aus deinen Benutzereinstellungen im Modulregister.</value></data>
-  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Trage zuerst deinen API-Schlüssel für das Modulregister in den Einstellungen ein.</value></data>
+  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Trage zuerst einen gültigen API-Schlüssel für das Modulregister in den Einstellungen ein.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Aus dem Modulregister importiert: {0} Normen, {1} Endprofile und {2} Räume.</value></data>
   <data name="CollapsePane" xml:space="preserve"><value>{0} einklappen</value></data>
   <data name="ExpandPane" xml:space="preserve"><value>{0} ausklappen</value></data>
@@ -687,9 +687,9 @@
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>Eine Segmentgrenze konnte nicht verwendet werden: Sie teilt das Modul nicht von Rand zu Rand.</value></data>
   <data name="ImportEndProfile" xml:space="preserve"><value>Endprofil aus DXF importieren…</value></data>
   <data name="ImportEndProfileTitle" xml:space="preserve"><value>Endprofil aus DXF importieren</value></data>
-  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Zeichne ein Endprofil deines Katalogs neu nach der Zeichnung der Norm, als DXF-Datei gespeichert. Prüfe es im Editor; von dort kannst du es ins Modulregister hochladen.</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Zeichne ein Endprofil deines Katalogs neu nach der Zeichnung der Norm, als DXF-Datei gespeichert. Prüfe es im Editor&lt;registry&gt;; von dort kannst du es ins Modulregister hochladen&lt;/registry&gt;.</value></data>
   <data name="EndProfileToUpdate" xml:space="preserve"><value>Endprofil</value></data>
-  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Die Zeichnung ersetzt Form, Gleise und Schraubenlöcher; Bezeichnung, Norm und Verweis ins Modulregister bleiben erhalten.</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Die Zeichnung ersetzt Form, Gleise und Schraubenlöcher; Bezeichnung und Norm&lt;registry&gt; und der Verweis ins Modulregister&lt;/registry&gt; bleiben erhalten.</value></data>
   <data name="NotDrawnYet" xml:space="preserve"><value>noch nicht gezeichnet</value></data>
   <data name="OpenInEditor" xml:space="preserve"><value>Im Editor öffnen</value></data>
   <data name="ImportEndProfileFailed" xml:space="preserve"><value>Aus {0} konnte kein Endprofil erstellt werden.</value></data>
@@ -722,4 +722,92 @@
   <data name="EndProfileMissing" xml:space="preserve"><value>Endprofil fehlt</value></data>
   <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Kopfstück {0} hat kein Endprofil: Gib es unter Enden an.</value></data>
   <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: ein anderes Endprofil mit demselben Maßstab, derselben Breite und Gleiszahl ist schon die Vorgabe.</value></data>
+  <data name="NewLayoutDrawing" xml:space="preserve"><value>Neue Anlagenzeichnung…</value></data>
+  <data name="NewLayoutDrawingTitle" xml:space="preserve"><value>Neue Anlagenzeichnung</value></data>
+  <data name="NewLayoutDrawingIntro" xml:space="preserve"><value>Wähle die Zeichnung des Raums, in dem die Anlage aufgebaut wird. Füge dann im Editor die Module hinzu, aus Dateien&lt;registry&gt; oder von einem Treffen im Modulregister&lt;/registry&gt;.</value></data>
+  <data name="ChooseLocalityDrawing" xml:space="preserve"><value>Auswählen…</value></data>
+  <data name="DraftMark" xml:space="preserve"><value>Entwurf</value></data>
+  <data name="LayoutStandardHelp" xml:space="preserve"><value>Die Norm, für die die Anlage gemacht ist; sie bestimmt auch den Maßstab. Module anderer Normen im selben Maßstab können hinzugefügt werden.</value></data>
+  <data name="LayoutNameRequired" xml:space="preserve"><value>Gib einen Namen ein, z. B. den des Treffens.</value></data>
+  <data name="LayoutLocalityRequired" xml:space="preserve"><value>Wähle eine Raumzeichnung aus, oder öffne eine Datei mit einer.</value></data>
+  <data name="LayoutStandardRequired" xml:space="preserve"><value>Wähle eine Norm aus. Gibt es keine, importiere zuerst einen Katalog.</value></data>
+  <data name="LayoutModulesPane" xml:space="preserve"><value>Module</value></data>
+  <data name="LayoutModulePane" xml:space="preserve"><value>Ausgewähltes Modul</value></data>
+  <data name="LayoutPropertiesPane" xml:space="preserve"><value>Anlage</value></data>
+  <data name="AddModuleFiles" xml:space="preserve"><value>Dateien hinzufügen…</value></data>
+  <data name="AddModuleArchive" xml:space="preserve"><value>ZIP hinzufügen…</value></data>
+  <data name="AddModuleFolder" xml:space="preserve"><value>Ordner hinzufügen…</value></data>
+  <data name="GetFromMeeting" xml:space="preserve"><value>Von einem Treffen holen…</value></data>
+  <data name="NoMeetings" xml:space="preserve"><value>Das Modulregister hat kein kommendes Treffen mit angemeldeten Modulen im Maßstab der Anlage.</value></data>
+  <data name="ChooseMeeting" xml:space="preserve"><value>Treffen</value></data>
+  <data name="MeetingModules" xml:space="preserve"><value>{0} angemeldete Module, davon {1} mit Zeichnung.</value></data>
+  <data name="MeetingIsOpen" xml:space="preserve"><value>Die Anmeldung ist offen, es kann also noch Änderungen geben.</value></data>
+  <data name="MeetingNotFound" xml:space="preserve"><value>Das Modulregister gibt die Module dieses Treffens nicht mehr heraus, z. B. weil es beendet ist. Deine vorhandenen Module bleiben erhalten.</value></data>
+  <data name="DownloadModules" xml:space="preserve"><value>Module holen</value></data>
+  <data name="ModulesAdded" xml:space="preserve"><value>{0} Module hinzugefügt, {1} aktualisiert.</value></data>
+  <data name="ModulesWithdrawn" xml:space="preserve"><value>Nicht mehr für das Treffen angemeldet: {0}.</value></data>
+  <data name="ModulesNotAdded" xml:space="preserve"><value>Diese wurden nicht hinzugefügt:</value></data>
+  <data name="LayoutModuleChange_OtherScale" xml:space="preserve"><value>Das Modul hat einen anderen Maßstab als die Anlage.</value></data>
+  <data name="LayoutModuleChange_IsFromRegistry" xml:space="preserve"><value>Das Modul ist bereits aus dem Modulregister hier. Wähle es aus und bearbeite es stattdessen, damit die Änderung auch dort gespeichert wird.</value></data>
+  <data name="NoLayoutModules" xml:space="preserve"><value>Es gibt noch keine Module. Füge Moduldateien hinzu&lt;registry&gt;, oder hole sie von einem Treffen&lt;/registry&gt;.</value></data>
+  <data name="LayoutModuleCount" xml:space="preserve"><value>{0} Module, {1} ohne Zeichnung</value></data>
+  <data name="LayoutModuleUpdated" xml:space="preserve"><value>{0} ist in der Anlagenzeichnung aktualisiert.</value></data>
+  <data name="ModuleHasChanges" xml:space="preserve"><value>in Bearbeitung</value></data>
+  <data name="ModuleHasChangesHelp" xml:space="preserve"><value>Das Modul hat Änderungen im Moduleditor, die die Anlagenzeichnung noch nicht hat.</value></data>
+  <data name="RefreshModules" xml:space="preserve"><value>Aus dem Modulregister aktualisieren</value></data>
+  <data name="RefreshModulesHelp" xml:space="preserve"><value>Holt Module, die seit dem letzten Mal angemeldet, und Zeichnungen, die seitdem geändert wurden.</value></data>
+  <data name="ModuleSource" xml:space="preserve"><value>Aus</value></data>
+  <data name="ModuleSource_Registry" xml:space="preserve"><value>dem Modulregister</value></data>
+  <data name="ModuleSource_File" xml:space="preserve"><value>einer Datei</value></data>
+  <data name="ModuleRevision" xml:space="preserve"><value>Revision</value></data>
+  <data name="EditModule" xml:space="preserve"><value>Modul bearbeiten</value></data>
+  <data name="DrawModule" xml:space="preserve"><value>Modul zeichnen…</value></data>
+  <data name="OpenModuleDrawing" xml:space="preserve"><value>Moduldatei verwenden…</value></data>
+  <data name="RemoveModule" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="ConfirmRemoveModule" xml:space="preserve"><value>{0} aus der Anlagenzeichnung entfernen? Das Modul selbst bleibt unverändert.</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Das Modul gehört zu einer Strecke und kann nicht entfernt werden.</value></data>
+  <data name="ShowLocality" xml:space="preserve"><value>Raum anzeigen</value></data>
+  <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Die Zeichnung wird im Modulregister gespeichert, wenn du das Modul dort bearbeiten darfst, und dann in die Anlagenzeichnung zurückgelesen.</value></data>
+  <data name="EditFileModuleHelp" xml:space="preserve"><value>Änderungen gelten für die Kopie in der Anlagenzeichnung. Speichere das Modul auch in seiner Datei, wenn sie dort erhalten bleiben sollen.</value></data>
+  <data name="FileHasNoDrawing" xml:space="preserve"><value>Die Datei enthält keine Modulzeichnung.</value></data>
+  <data name="DrawingForLayoutModule" xml:space="preserve"><value>Die Zeichnung wird für {0} in der Anlagenzeichnung {1} gemacht. Wie das Modul heißt und wem es gehört, bleibt erhalten.</value></data>
+  <data name="ModuleInLayout" xml:space="preserve"><value>Dieses Modul gehört zur Anlagenzeichnung {0}.</value></data>
+  <data name="ModuleInLayoutFromRegistry" xml:space="preserve"><value>Dieses Modul gehört zur Anlagenzeichnung {0} und kommt aus dem Modulregister.</value></data>
+  <data name="SaveToLayout" xml:space="preserve"><value>Anlagenzeichnung aktualisieren</value></data>
+  <data name="SaveToRegistryAndLayout" xml:space="preserve"><value>Im Modulregister speichern und Anlagenzeichnung aktualisieren</value></data>
+  <data name="BackToLayout" xml:space="preserve"><value>Zurück zur Anlagenzeichnung</value></data>
+  <data name="LayoutNotFound" xml:space="preserve"><value>Die Anlagenzeichnung {0} oder das Modul darin ist nicht mehr in diesem Browser. Deine Änderungen bleiben in diesem Entwurf erhalten.</value></data>
+  <data name="ModuleNotReadBack" xml:space="preserve"><value>Die Zeichnung ist im Modulregister gespeichert, konnte aber nicht zurückgelesen werden; die Anlagenzeichnung ist deshalb noch nicht aktualisiert. Gehe zurück zur Anlagenzeichnung und wähle Aus dem Modulregister aktualisieren.</value></data>
+  <data name="ModuleUploadNotAllowed" xml:space="preserve"><value>Das Modulregister hat das Hochladen nicht erlaubt ({0}); die Anlagenzeichnung ist deshalb nicht geändert. Prüfe deinen API-Schlüssel; du musst dort das Modul bearbeiten dürfen. Bitte sonst den Besitzer, es zu korrigieren.</value></data>
+  <data name="ModuleUploadConflict" xml:space="preserve"><value>Das Modulregister hat eine neuere Zeichnung dieses Moduls, vielleicht von jemand anderem gespeichert ({0}). Gehe zurück zur Anlagenzeichnung, wähle Aus dem Modulregister aktualisieren und vergleiche, bevor du erneut speicherst: Danach ersetzt das Speichern die neuere Zeichnung.</value></data>
+  <data name="SaveAsRegistryDrawing" xml:space="preserve"><value>Im Modulregister speichern als…</value></data>
+  <data name="DrawingIsOf" xml:space="preserve"><value>Die Zeichnung ist von</value></data>
+  <data name="AddRegistryDrawing" xml:space="preserve"><value>Zeichnung speichern</value></data>
+  <data name="ReplaceRegistryDrawing" xml:space="preserve"><value>Zeichnung ersetzen</value></data>
+  <data name="ConfirmReplaceRegistryDrawing" xml:space="preserve"><value>{0} hat im Modulregister schon eine Zeichnung. Durch diese ersetzen?</value></data>
+  <data name="NoRegistryTargets_EndProfile" xml:space="preserve"><value>Dein Katalog enthält keine Endprofile des Modulregisters in diesem Maßstab. Hole sie auf der Seite Katalog.</value></data>
+  <data name="NoRegistryTargets_Locality" xml:space="preserve"><value>Dein Katalog enthält keine Treffpunkte des Modulregisters. Wähle dein Land in den Einstellungen und hole sie auf der Seite Katalog.</value></data>
+  <data name="NoRegistryTargets_Module" xml:space="preserve"><value>Es gibt keine Module in diesem Maßstab, die du im Modulregister bearbeiten darfst.</value></data>
+  <data name="ModuleUploadedToRegistry" xml:space="preserve"><value>{0} ist im Modulregister gespeichert, als Revision {1}.</value></data>
+  <data name="RegistryModuleUploadNotAllowed" xml:space="preserve"><value>Das Modulregister hat das Hochladen nicht erlaubt ({0}). Prüfe deinen API-Schlüssel; du musst dort das Modul bearbeiten dürfen.</value></data>
+  <data name="RegistryModuleUploadConflict" xml:space="preserve"><value>Das Modulregister hat eine Zeichnung dieses Moduls mit derselben oder einer späteren Revision, vielleicht von jemand anderem gespeichert ({0}); es wurde nichts ersetzt. Vergleiche mit ihr auf der Seite des Moduls im Modulregister; ist deine die richtige, speichere sie in einer Datei und lade sie dort hoch.</value></data>
+  <data name="SearchOwner" xml:space="preserve"><value>Wessen Module</value></data>
+  <data name="SearchOwnerHint" xml:space="preserve"><value>Nach Name oder Ort suchen</value></data>
+  <data name="OwnerIsGroup" xml:space="preserve"><value>Gruppe</value></data>
+  <data name="Searching" xml:space="preserve"><value>Suche…</value></data>
+  <data name="NoOwnersFound" xml:space="preserve"><value>Niemand gefunden, dessen Module du bearbeiten darfst.</value></data>
+  <data name="MoreOwners" xml:space="preserve"><value>{0} weitere. Gib mehr ein, um die Liste einzugrenzen.</value></data>
+  <data name="OpenFromRegistry" xml:space="preserve"><value>Module im Modulregister…</value></data>
+  <data name="RegistryModulesTitle" xml:space="preserve"><value>Module im Modulregister</value></data>
+  <data name="RegistryModulesIntro" xml:space="preserve"><value>Öffne eine Zeichnung, um sie zu ändern, oder erstelle eine für ein Modul ohne Zeichnung. Drücke dann im Bereich Archiv Ins Modulregister hochladen.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Module werden geholt…</value></data>
+  <data name="RegistryDrawingNotFound" xml:space="preserve"><value>Das Modulregister hat keine Zeichnung von {0} geliefert.</value></data>
+  <data name="DrawingForRegistryModule" xml:space="preserve"><value>Die Zeichnung wird für {0} im Modulregister gemacht.</value></data>
+  <data name="ConfirmReplaceNewerDrawing" xml:space="preserve"><value>Das Modulregister hat Revision {1} von {0}, vielleicht von jemand anderem gespeichert, seit du sie geöffnet hast. Durch deine ersetzen?</value></data>
+  <data name="CheckApiKey" xml:space="preserve"><value>Schlüssel prüfen</value></data>
+  <data name="ApiKeyState_Valid" xml:space="preserve"><value>Das Modulregister akzeptiert den Schlüssel.</value></data>
+  <data name="ApiKeyState_NotChecked" xml:space="preserve"><value>Der Schlüssel wurde noch nicht mit dem Modulregister geprüft.</value></data>
+  <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Der Schlüssel ist nicht vollständig. Kopiere ihn ganz aus deinen Benutzereinstellungen im Modulregister.</value></data>
+  <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Das Modulregister akzeptiert den Schlüssel nicht. Kopiere ihn erneut aus deinen Benutzereinstellungen dort und stelle sicher, dass du API-Zugriff bekommen hast. Prüfe ihn erst wieder, wenn sich etwas geändert hat: Zwei Versuche mit einem falschen Schlüssel sperren dich für eine Woche.</value></data>
+  <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} Modul(e) der Anlage werden im Modulregister gepflegt. Um Änderungen an ihnen dort zu speichern, brauchst du einen gültigen API-Schlüssel in den Einstellungen. Ohne ihn speicherst du ein geändertes Modul in einer Datei und lädst sie auf der Website des Modulregisters hoch.</value></data>
 </root>

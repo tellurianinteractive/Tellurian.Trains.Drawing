@@ -37,6 +37,7 @@ public sealed class InformationPageTests
     public void InformationHasGeneralAndBrowserSupportSectionsFromItsMarkdownDocument()
     {
         using var context = new AppTestContext();
+        context.UseApiKey();
         var page = context.Render<InformationPage>();
 
         page.WaitForAssertion(() => CollectionAssert.AreEqual(new[] { "General", "With or without the Module Registry", "Browser support", "Storage in this browser" }, page.FindAll("h2").Select(h => h.TextContent).ToArray()));

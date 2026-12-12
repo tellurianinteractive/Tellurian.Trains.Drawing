@@ -22,7 +22,8 @@ public sealed record SettingsFile
     public string? Culture { get; init; }
 
     public static string Write(UserSettings settings, string? culture) =>
-        JsonSerializer.Serialize(new SettingsFile { Settings = settings, Culture = culture }, IndentedContext.SettingsFile);
+        JsonSerializer.Serialize(// Whether the key is valid is found out where the file is imported.
+            new SettingsFile { Settings = settings with { AcceptedApiKey = null, RejectedApiKey = null }, Culture = culture }, IndentedContext.SettingsFile);
 
     /// <summary>Reads a settings file; null if <paramref name="json"/> isn't one, or is of a newer version than this app reads.</summary>
     public static SettingsFile? Read(string json)

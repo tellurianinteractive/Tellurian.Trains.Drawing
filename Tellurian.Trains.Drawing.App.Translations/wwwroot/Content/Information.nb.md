@@ -17,9 +17,9 @@ Utkast lagres automatisk i denne nettleseren mens du arbeider. Lagre tegningene 
 
 Modultegneren virker uten nett og kan installeres som en app.
 
-## Med eller uten Modulregisteret
+## <registry>Med eller uten Modulregisteret</registry>
 
-[Modulregisteret](https://moduleregistry.azurewebsites.net) er frivillig. Det gjør samarbeid enklere: standarder, endeprofiler, moduler og lokaler med tegningene sine som deles der, er tilgjengelige for alle. Men alt i Modultegneren fungerer uten det. Hver type tegning, og katalogen din, lagres som en fil som du kan dele slik du vil, med e-post, på en delt disk eller på en nettside, og som andre kan åpne eller importere i Modultegneren. Filformatene er åpne: [spesifikasjonene](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er fritt tilgjengelige, slik at også andre programmer kan lese og skrive dem.
+<registry>[Modulregisteret](https://moduleregistry.azurewebsites.net) er frivillig. Det gjør samarbeid enklere: standarder, endeprofiler, moduler og lokaler med tegningene sine som deles der, er tilgjengelige for alle. Men alt i Modultegneren fungerer uten det.</registry> Hver type tegning, og katalogen din, lagres som en fil som du kan dele slik du vil, med e-post, på en delt disk eller på en nettside, og som andre kan åpne eller importere i Modultegneren. Filformatene er åpne: [spesifikasjonene](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) er fritt tilgjengelige, slik at også andre programmer kan lese og skrive dem.
 
 ## Nettlesere som støttes
 

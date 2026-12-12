@@ -17,9 +17,9 @@ Entwürfe werden während der Arbeit automatisch in diesem Browser gespeichert. 
 
 Der Modulzeichner funktioniert offline und kann als App installiert werden.
 
-## Mit oder ohne Modulregister
+## <registry>Mit oder ohne Modulregister</registry>
 
-Das [Modulregister](https://moduleregistry.azurewebsites.net) ist freiwillig. Es erleichtert die Zusammenarbeit: Normen, Endprofile, Module und Räume mit ihren Zeichnungen, die dort geteilt werden, sind für alle zur Hand. Aber alles im Modulzeichner funktioniert ohne es. Jede Art von Zeichnung, und dein Katalog, wird als Datei gespeichert, die du teilen kannst, wie du willst, per E-Mail, auf einem gemeinsamen Laufwerk oder auf einer Webseite, und die andere im Modulzeichner öffnen oder importieren können. Die Dateiformate sind offen: Ihre [Spezifikationen](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) sind frei verfügbar, sodass auch andere Programme sie lesen und schreiben können.
+<registry>Das [Modulregister](https://moduleregistry.azurewebsites.net) ist freiwillig. Es erleichtert die Zusammenarbeit: Normen, Endprofile, Module und Räume mit ihren Zeichnungen, die dort geteilt werden, sind für alle zur Hand. Aber alles im Modulzeichner funktioniert ohne es.</registry> Jede Art von Zeichnung, und dein Katalog, wird als Datei gespeichert, die du teilen kannst, wie du willst, per E-Mail, auf einem gemeinsamen Laufwerk oder auf einer Webseite, und die andere im Modulzeichner öffnen oder importieren können. Die Dateiformate sind offen: Ihre [Spezifikationen](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) sind frei verfügbar, sodass auch andere Programme sie lesen und schreiben können.
 
 ## Unterstützte Browser
 

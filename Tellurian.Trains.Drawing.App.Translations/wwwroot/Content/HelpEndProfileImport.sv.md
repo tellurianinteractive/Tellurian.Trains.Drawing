@@ -1,6 +1,6 @@
 # Importera ändprofil från DXF
 
-En ändprofil i din katalog kan ritas om från standardens egen ritning: välj **ändprofil** och sedan **Välj DXF-fil**. Ritningen ger ändplattans form, dess spår och dess skruvhål; ändprofilen behåller sin beteckning, standard och referens i Modulregistret. Jämför resultatet med ändprofilen som den är nu och tryck sedan på **Öppna i redigeraren**. Kontrollera den där och spara den, och ladda upp den till Modulregistret om den är registrets.
+En ändprofil i din katalog kan ritas om från standardens egen ritning: välj **ändprofil** och sedan **Välj DXF-fil**. Ritningen ger ändplattans form, dess spår och dess skruvhål; ändprofilen behåller sin beteckning och standard<registry> och sin referens i Modulregistret</registry>. Jämför resultatet med ändprofilen som den är nu och tryck sedan på **Öppna i redigeraren**. Kontrollera den där och spara den<registry>, och ladda upp den till Modulregistret om den är registrets</registry>.
 
 En ritning i DWG-format sparas först som DXF, till exempel med det kostnadsfria programmet ODA File Converter.
 

@@ -1,6 +1,7 @@
 ﻿@inherits LayoutComponentBase
 @inject ContentDocuments Content
 @inject IWorkbench Workbench
+@inject Tellurian.Trains.Drawing.App.Catalogues.ApiKeyChecker ApiKeyChecker
 @inject Tellurian.Trains.Drawing.App.Errors.ErrorReports ErrorReports
 @implements IDisposable
 @using Tellurian.Trains.Drawing.App.Errors
@@ -74,6 +75,8 @@
         try
         {
             await Workbench.RequestPersistenceAsync();
+            // An API key that isn't known to be valid, e.g. since it was entered offline, is checked now.
+            await ApiKeyChecker.CheckAtStartAsync();
         }
         catch (StorageException)
         {
@@ -101,7 +104,7 @@
     private async Task ToggleReleaseNotes()
     {
         showReleaseNotes = !showReleaseNotes;
-        if (showReleaseNotes && releaseNotesHtml.Length == 0)
+        if (showReleaseNotes)
             releaseNotesHtml = await Content.HtmlAsync(ContentDocuments.ReleaseNotes, System.Globalization.CultureInfo.CurrentUICulture);
     }
 }

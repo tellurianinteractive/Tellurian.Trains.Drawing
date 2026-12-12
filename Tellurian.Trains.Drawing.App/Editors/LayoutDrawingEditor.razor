@@ -1,0 +1,475 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.App.Catalogues
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.App.Pages
+@using Tellurian.Trains.Drawing.Components.Keyboard
+@using Tellurian.Trains.Drawing.Components.Layout
+@using Tellurian.Trains.Drawing.Editing.Commands
+@using Tellurian.Trains.Drawing.Editing.Input
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
+@implements IAsyncDisposable
+@inject DrawingDocuments Documents
+@inject IWorkbench Workbench
+@inject SafeReload Reload
+@inject TimeProvider Time
+@inject LayoutModuleService Modules
+@inject CatalogueService Catalogues
+@inject NavigationManager Navigation
+@inject BrowserDialogs Dialogs
+@inject DrawingProblems DrawingProblems
+@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
+
+@* The layout drawing editor (Phase 9): for now the locality and the collection of modules (HP-1, HP-2), each opened in the
+   module editor to be corrected or drawn (HP-16). Placing the modules in the locality comes next. *@
+<ApiKeyWatch OnChanged="Inform" />
+@if (_document is not null)
+{
+    <EditorKeyboard OnShortcut="OnShortcut" CanNudge="false" />
+    <div class="editor-layout">
+        <div class="editor-canvas">
+            @if (Selected is { Module.HasDrawing: true } shown)
+            {
+                <ModuleView @key="shown" Module="shown.Module" EndProfiles="Plan.Layout.FindEndProfile" Standard="StandardOf(shown.Module)"
+                            FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" PrintTitle="@shown.Module.Title" />
+            }
+            else
+            {
+                <LocalityDrawingView Drawing="Plan.Locality" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
+            }
+        </div>
+        <EditorSplitter Label="@T["PaneDivider"]" />
+        <aside class="editor-side">
+            <div class="editor-panes">
+            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
+                @ArchiveContent
+                <p class="detail" id="autosave">@AutosaveText</p>
+            </EditorPane>
+            <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
+                <div class="pane-buttons">
+                    <BusyButton Busy="_busy" Key="add-files" id="add-files" OnClick="() => AddAsync(ImportSourceKind.Files)">@T["AddModuleFiles"]</BusyButton>
+                    <BusyButton Busy="_busy" Key="add-archive" id="add-archive" OnClick="() => AddAsync(ImportSourceKind.Archive)">@T["AddModuleArchive"]</BusyButton>
+                    <BusyButton Busy="_busy" Key="add-folder" id="add-folder" OnClick="() => AddAsync(ImportSourceKind.Folder)">@T["AddModuleFolder"]</BusyButton>
+                    @if (HasApiKey)
+                    {
+                        <BusyButton Busy="_busy" Key="show-meetings" id="show-meetings" OnClick="ShowMeetingsAsync">@T["GetFromMeeting"]</BusyButton>
+                    }
+                </div>
+                @if (HasApiKey && _meetings is not null)
+                {
+                    <div class="layout-meetings" id="meetings">
+                        @if (_meetings.Count == 0)
+                        {
+                            <p class="empty">@T["NoMeetings"]</p>
+                        }
+                        else
+                        {
+                            <label class="stacked">
+                                <span>@T["ChooseMeeting"]</span>
+                                <select id="meeting" @bind="_meetingId">
+                                    @foreach (var meeting in _meetings)
+                                    {
+                                        <option value="@meeting.Id">@MeetingText(meeting)</option>
+                                    }
+                                </select>
+                            </label>
+                            @if (_meetings.FirstOrDefault(m => m.Id == _meetingId) is { } chosen)
+                            {
+                                <p class="pane-help">@MeetingText(chosen). @T.Format("MeetingModules", chosen.NumberOfModules, chosen.NumberOfDrawings) @(chosen.IsOpenForRegistration ? T["MeetingIsOpen"] : null)</p>
+                            }
+                        }
+                        <div class="pane-buttons">
+                            @if (_meetings.Count > 0)
+                            {
+                                <BusyButton Busy="_busy" Key="download" id="download-modules" Class="primary" OnClick="() => DownloadAsync(_meetingId)">@T["DownloadModules"]</BusyButton>
+                            }
+                            <button type="button" id="hide-meetings" @onclick="() => _meetings = null">@T["Cancel"]</button>
+                        </div>
+                    </div>
+                }
+                @if (_error is not null)
+                {
+                    <p class="error" role="alert">@_error</p>
+                }
+                @if (_status is not null)
+                {
+                    <p class="status" role="status" id="layout-status">@_status</p>
+                }
+                @if (_problems.Count > 0)
+                {
+                    <div class="error" role="alert" id="layout-problems">
+                        <p>@T["ModulesNotAdded"]</p>
+                        <ul>
+                            @foreach (var problem in _problems)
+                            {
+                                <li><b>@problem.Name</b>: @problem.Message</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                @if (Plan.Layout.Modules.Count == 0)
+                {
+                    <p class="empty" id="no-modules">@T["NoLayoutModules"]</p>
+                }
+                else
+                {
+                    <p class="detail" id="module-count">@T.Format("LayoutModuleCount", Plan.Layout.Modules.Count, Plan.Layout.Modules.Count(m => !m.Module.HasDrawing))</p>
+                    <ul class="item-list layout-modules">
+                        @foreach (var placed in Sorted)
+                        {
+                            <li @key="placed.Id" class="@(placed.Id == _selectedId ? "selected" : null)">
+                                <button type="button" class="link" aria-pressed="@(placed.Id == _selectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@placed.Module.Title</button>
+                                @if (!placed.Module.HasDrawing)
+                                {
+                                    <span class="badge unsaved">@T["NoDrawing"]</span>
+                                }
+                                @if (_changed.Contains(placed.Id))
+                                {
+                                    <span class="badge unsaved" title="@T["ModuleHasChangesHelp"]">@T["ModuleHasChanges"]</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(placed.Module.ModuleOwners))
+                                {
+                                    <span class="detail">@placed.Module.ModuleOwners</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (HasApiKey && RegistryLayoutIds.Count > 0)
+                {
+                    <div class="pane-buttons">
+                        <BusyButton Busy="_busy" Key="refresh" id="refresh-modules" title="@T["RefreshModulesHelp"]" OnClick="RefreshAsync">@T["RefreshModules"]</BusyButton>
+                    </div>
+                }
+            </EditorPane>
+            @if (Selected is { } selected)
+            {
+                <EditorPane Class="layout-module-pane" Title="@T["LayoutModulePane"]" Help="LayoutModule">
+                    <p id="selected-module"><b>@selected.Module.Title</b></p>
+                    <dl class="properties">
+                        <dt>@T["Standard"]</dt><dd>@(selected.Module.Standard?.ShortName ?? "–")</dd>
+                        @if (selected.Module.OperationLocation is { } location)
+                        {
+                            <dt>@T["OperationLocation"]</dt><dd>@location.Name</dd>
+                        }
+                        @if (HasApiKey || !selected.IsFromRegistry)
+                        {
+                            <dt>@T["ModuleSource"]</dt><dd id="module-source">@(selected.IsFromRegistry ? T["ModuleSource_Registry"] : T["ModuleSource_File"])</dd>
+                        }
+                        <dt>@T["ModuleRevision"]</dt><dd>@selected.Module.Revision.ToString(CultureInfo.CurrentCulture)</dd>
+                    </dl>
+                    <div class="pane-buttons">
+                        @if (selected.Module.HasDrawing || _changed.Contains(selected.Id))
+                        {
+                            <BusyButton Busy="_busy" Key="edit-module" id="edit-module" Class="primary" OnClick="() => EditAsync(selected.Id)">@T["EditModule"]</BusyButton>
+                        }
+                        else
+                        {
+                            <BusyButton Busy="_busy" Key="draw-module" id="draw-module" Class="primary" OnClick="() => LeaveAsync(NewModulePage.UrlFor(Plan.Id, selected.Id))">@T["DrawModule"]</BusyButton>
+                            <BusyButton Busy="_busy" Key="open-drawing" id="open-drawing" OnClick="() => OpenDrawingAsync(selected.Id)">@T["OpenModuleDrawing"]</BusyButton>
+                            <BusyButton Busy="_busy" Key="import-drawing" id="import-drawing" OnClick="() => LeaveAsync(ImportModulePage.UrlFor(Plan.Id, selected.Id))">@T["ImportModule"]</BusyButton>
+                        }
+                        <button type="button" id="remove-module" class="danger" @onclick="() => RemoveAsync(selected.Id)">@T["RemoveModule"]</button>
+                        <button type="button" id="show-locality" @onclick="() => Select(null)">@T["ShowLocality"]</button>
+                    </div>
+                    <p class="pane-help">@(selected.IsFromRegistry && HasApiKey ? T["EditRegistryModuleHelp"] : T["EditFileModuleHelp"])</p>
+                </EditorPane>
+            }
+            <EditorPane Class="layout-pane" Title="@T["LayoutPropertiesPane"]" Help="LayoutProperties">
+                <TextField Label="@T["Name"]" Value="@Plan.Name" ValueChanged="Rename" />
+                <TextField Label="@T["Field_Note"]" Value="@Plan.Note" ValueChanged="SetNote" />
+                <p>@T["Standard"]: <b id="layout-standard-name">@Plan.PrimaryStandard?.ShortName</b></p>
+                <LocalityChoice Busy="_busy" Value="Plan.Locality" ValueChanged="SetLocality" />
+                <div class="pane-buttons">
+                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
+                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
+                </div>
+            </EditorPane>
+            </div>
+        </aside>
+    </div>
+}
+
+@code {
+    private readonly BusyState _busy = new();
+    private EditorDocument<LayoutDrawing>? _document;
+    private EditorSession<LayoutDrawing>? _session;
+    private Catalogue? _catalogue;
+    private int? _selectedId;
+    /// <summary>Whether the settings have an API key that the Module Registry has accepted, which everything that uses it needs.</summary>
+    private bool HasApiKey => Settings.HasValidApiKey;
+    private IReadOnlyList<RegistryLayout>? _meetings;
+    private int _meetingId;
+    private IReadOnlySet<int> _changed = new HashSet<int>();
+    private IReadOnlyList<ImportProblem> _problems = [];
+    private string? _status;
+    private string? _error;
+    private string? _storageError;
+
+    /// <summary>The draft being edited.</summary>
+    [Parameter, EditorRequired] public Draft Draft { get; set; } = default!;
+
+    /// <summary>The host's file actions and status, shown in the Archive pane.</summary>
+    [Parameter] public RenderFragment? ArchiveContent { get; set; }
+
+    /// <summary>Raised after each autosave with the updated draft, e.g. for an unsaved-changes badge.</summary>
+    [Parameter] public EventCallback<Draft> DraftChanged { get; set; }
+
+    /// <summary>The module whose changes the layout drawing has just got from the module editor, which is then selected.</summary>
+    [Parameter] public int? UpdatedModule { get; set; }
+
+    /// <summary>The layout drawing as edited now.</summary>
+    public LayoutDrawing? Current => _document?.Current;
+
+    /// <summary>Saves unsaved edits to the draft at once, e.g. before saving to a file.</summary>
+    public async Task<bool> FlushAsync() => _session is null || await _session.FlushAsync();
+
+    private LayoutDrawing Plan => _document!.Current;
+
+    private PlacedModule? Selected => _selectedId is int id ? Plan.Layout.FindModule(id) : null;
+
+    private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => m.Module.Title, StringComparer.CurrentCultureIgnoreCase);
+
+    /// <summary>The Registry's meeting layouts that modules were downloaded from.</summary>
+    private IReadOnlyList<int> RegistryLayoutIds => [.. Plan.Layout.Modules.Where(m => m.IsFromRegistry).Select(m => m.RegistryLayoutId!.Value).Distinct()];
+
+    private ModuleStandard? StandardOf(Module module) =>
+        module.Standard?.Id is { } id ? _catalogue?.FindStandard(id) ?? Plan.Layout.FindStandard(id) ?? module.Standard : module.Standard;
+
+    private string AutosaveText =>
+        _storageError is not null ? T.Format("StorageError", _storageError)
+        : _session?.Autosave.LastError is { } error ? T.Format("StorageError", error.Message)
+        : _session?.Autosave.IsPending == true ? T["UnsavedChanges"]
+        : T["SavedInBrowser"];
+
+    private static string MeetingText(RegistryLayout meeting) =>
+        string.Join(", ", new[] { meeting.Name is { } name ? $"{meeting.MeetingName} – {name}" : meeting.MeetingName, meeting.City, meeting.StartDate.ToString("d", CultureInfo.CurrentCulture), meeting.Standard }.Where(t => !string.IsNullOrWhiteSpace(t)));
+
+    protected override async Task OnInitializedAsync()
+    {
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(Draft.Json);
+        _document = new(plan);
+        // What was known of the API key when the drawing was opened; ApiKeyWatch tells when that changes.
+        Inform();
+        _document.Changed += OnDocumentChanged;
+        if (UpdatedModule is int updated && plan.Layout.FindModule(updated) is { } module)
+        {
+            _selectedId = updated;
+            _status = T.Format("LayoutModuleUpdated", module.Module.Title);
+        }
+        var key = Draft.Id.ToString();
+        try
+        {
+            _catalogue = await Catalogues.GetAsync();
+            _changed = await Modules.ModulesWithChangesAsync(plan.Id);
+            if (_selectedId is null && await EditorSession<LayoutDrawing>.LoadStateAsync(Workbench, key) is { Selection: [var selection, ..] } && int.TryParse(selection, CultureInfo.InvariantCulture, out var id) && plan.Layout.FindModule(id) is not null)
+                _selectedId = id;
+            _session = new(key, _document, SaveDraftAsync, Workbench, Reload, Time)
+            {
+                CaptureState = () => new(0, 0, 1, _selectedId is int selected ? [selected.ToString(CultureInfo.InvariantCulture)] : []),
+            };
+            _session.Autosave.Saved += OnAutosaveChanged;
+            _session.Autosave.SaveFailed += OnAutosaveFailed;
+        }
+        catch (StorageException ex)
+        {
+            _storageError = ex.Message;
+        }
+    }
+
+    private async Task SaveDraftAsync(LayoutDrawing plan, CancellationToken cancellationToken)
+    {
+        var draft = await Documents.UpdateAsync(Draft.Id, ModuleDrawFiles.Serialize(plan), cancellationToken);
+        await InvokeAsync(() => DraftChanged.InvokeAsync(draft));
+    }
+
+    private void OnAutosaveChanged(object? sender, EventArgs e) => _ = InvokeAsync(StateHasChanged);
+
+    private void OnAutosaveFailed(object? sender, Exception e) => _ = InvokeAsync(StateHasChanged);
+
+    private void OnDocumentChanged(object? sender, EventArgs e)
+    {
+        if (Selected is null) _selectedId = null;
+        Inform();
+    }
+
+    /// <summary>
+    /// Tells a user without a valid API key that modules of the layout are maintained in the Module Registry: the one thing
+    /// said of the Registry to such a user, who otherwise would wonder why changes to these modules don't get there.
+    /// </summary>
+    private void Inform()
+    {
+        if (_document is null) return;
+        var count = HasApiKey ? 0 : Plan.Layout.Modules.Count(m => m.RegistryModuleId is not null);
+        DrawingProblems.SetInformation(count == 0 ? [] : [new(T.Format("LayoutHasRegistryModules", count), SettingsPage.Url)]);
+    }
+
+    private void Select(int? id) => _selectedId = id;
+
+    private void Change(string description, Action<LayoutDrawing> change) =>
+        _document!.Apply(new EditCommand<LayoutDrawing>(description, plan => plan.With(change)));
+
+    private void Rename(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name.Trim() == Plan.Name) return;
+        Change("Rename", plan => plan.Name = name.Trim());
+    }
+
+    private void SetNote(string? note)
+    {
+        var text = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
+        if (text != Plan.Note) Change("Note", plan => plan.Note = text);
+    }
+
+    private void SetLocality(LocalityDrawing locality)
+    {
+        Change("Locality", plan => plan.Locality = locality.Copy());
+        _selectedId = null;
+    }
+
+    private Task AddAsync(ImportSourceKind source) => RunAsync(async () => Take(await Modules.PickAsync(source)));
+
+    private Task ShowMeetingsAsync() => RunAsync(async () =>
+    {
+        _meetings = await Modules.RegistryLayoutsAsync(Plan.Layout.Scale?.ShortName, Plan.Locality.Id);
+        _meetingId = _meetings.Count > 0 ? _meetings[0].Id : 0;
+    });
+
+    private Task DownloadAsync(int registryLayoutId) => RunAsync(async () =>
+    {
+        if (await Modules.DownloadAsync(registryLayoutId) is not { } downloaded)
+        {
+            _error = T["MeetingNotFound"];
+            return;
+        }
+        Take(downloaded);
+        _meetings = null;
+    });
+
+    /// <summary>Gets the modules of the Registry's meeting layouts again: changed drawings, and modules registered since.</summary>
+    private Task RefreshAsync() => RunAsync(async () =>
+    {
+        foreach (var id in RegistryLayoutIds)
+        {
+            if (await Modules.DownloadAsync(id) is { } downloaded) Take(downloaded);
+            else _error = T["MeetingNotFound"];
+        }
+    });
+
+    /// <summary>Takes the modules into the layout drawing as one change, and tells what became of them.</summary>
+    private void Take(CollectedModules? collected)
+    {
+        if (collected is null) return;
+        var results = new List<(CollectedModule Module, LayoutModuleChange Change)>();
+        if (collected.Modules.Count > 0)
+            Change("Add modules", plan =>
+            {
+                foreach (var module in collected.Modules)
+                    results.Add((module, plan.Layout.Take(module.File, collected.RegistryLayoutId, id => _catalogue?.FindStandard(id), isRegistryUsed: HasApiKey).Change));
+            });
+        _problems =
+        [
+            .. _problems, .. collected.Problems,
+            .. results.Where(r => r.Change is LayoutModuleChange.OtherScale or LayoutModuleChange.IsFromRegistry)
+                .Select(r => new ImportProblem(r.Module.File.Module.Title, T[$"LayoutModuleChange_{r.Change}"])),
+        ];
+        var status = T.Format("ModulesAdded", results.Count(r => r.Change == LayoutModuleChange.Added), results.Count(r => r.Change == LayoutModuleChange.Updated));
+        // Modules withdrawn from the meeting stay until the user removes them, since they may be in use.
+        if (collected.RegistryLayoutId is int layoutId && Withdrawn(collected, layoutId) is { Count: > 0 } withdrawn)
+            status = $"{status} {T.Format("ModulesWithdrawn", string.Join(", ", withdrawn))}";
+        _status = status;
+    }
+
+    private List<string> Withdrawn(CollectedModules collected, int registryLayoutId)
+    {
+        var registered = collected.Modules.Select(m => m.Source).Concat(collected.Problems.Select(p => p.Name)).ToHashSet(StringComparer.Ordinal);
+        return [.. Plan.Layout.Modules.Where(m => m.IsFromRegistry && m.RegistryLayoutId == registryLayoutId && !registered.Contains($"{m.RegistryModuleId}")).Select(m => m.Module.Title)];
+    }
+
+    private async Task RemoveAsync(int id)
+    {
+        if (Selected is not { } placed || !await Dialogs.ConfirmAsync(T.Format("ConfirmRemoveModule", placed.Module.Title))) return;
+        if (Plan.Layout.FindEntry(id) is not null)
+        {
+            _error = T["ModuleIsInLine"];
+            return;
+        }
+        Change("Remove module", plan => plan.Layout.Remove(id));
+        _selectedId = null;
+    }
+
+    /// <summary>Opens the module in the module editor; saving it there brings the changes back here.</summary>
+    private Task EditAsync(int id) => RunAsync(async () =>
+    {
+        if (!await FlushAsync()) return;
+        var draft = await Modules.EditAsync(Plan, id);
+        Navigation.NavigateTo(DrawingPage.Url(draft.Id));
+    });
+
+    /// <summary>Gives a module without a drawing the drawing in a module file, and opens it in the module editor to be checked.</summary>
+    private Task OpenDrawingAsync(int id) => RunAsync(async () =>
+    {
+        if (await Modules.PickOneAsync() is not { } picked) return;
+        if (picked.Modules is not [{ File: var drawn }] || !drawn.Module.HasDrawing)
+        {
+            _problems = picked.Problems;
+            if (picked.Problems.Count == 0) _error = T["FileHasNoDrawing"];
+            return;
+        }
+        if (!await FlushAsync()) return;
+        var draft = await Modules.DrawAsync(new(Plan, Plan.Layout.FindModule(id)!), drawn);
+        Navigation.NavigateTo(DrawingPage.Url(draft.Id));
+    });
+
+    /// <summary>Goes to <paramref name="url"/>, which reads this layout drawing's draft, when it is saved.</summary>
+    private async Task LeaveAsync(string url)
+    {
+        if (await FlushAsync()) Navigation.NavigateTo(url);
+    }
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        _error = null;
+        _status = null;
+        _problems = [];
+        try
+        {
+            await action();
+        }
+        catch (ModuleRegistryException ex)
+        {
+            _error = T.Format(ex.TextKey, ex.Message);
+        }
+        catch (FileOperationException ex)
+        {
+            _error = T.Format("FileError", ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            _error = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private Task OnShortcut(EditorShortcut shortcut)
+    {
+        switch (shortcut.Action)
+        {
+            case EditorAction.Undo: _document!.Undo(); break;
+            case EditorAction.Redo: _document!.Redo(); break;
+            case EditorAction.Cancel: Select(null); break;
+        }
+        return Task.CompletedTask;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        DrawingProblems.Clear();
+        if (_document is not null) _document.Changed -= OnDocumentChanged;
+        if (_session is not null)
+        {
+            _session.Autosave.Saved -= OnAutosaveChanged;
+            _session.Autosave.SaveFailed -= OnAutosaveFailed;
+            await _session.DisposeAsync();
+        }
+    }
+}

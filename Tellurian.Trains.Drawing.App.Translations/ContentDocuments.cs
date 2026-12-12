@@ -11,7 +11,7 @@ namespace Tellurian.Trains.Drawing.App.Translations;
 /// and translated into every other UI language (<c>Name.sv.md</c>, <c>Name.de.md</c>, …), returned as HTML.
 /// They are read through the Tellurian.Localization Markdown provider, which falls back to English.
 /// </summary>
-public sealed class ContentDocuments([FromKeyedServices(ContentDocuments.MarkdownProvider)] IResourceProvider markdown)
+public sealed class ContentDocuments([FromKeyedServices(ContentDocuments.MarkdownProvider)] IResourceProvider markdown, RegistryTexts registry)
 {
     public const string MarkdownProvider = "Markdown";
 
@@ -25,7 +25,7 @@ public sealed class ContentDocuments([FromKeyedServices(ContentDocuments.Markdow
     public static readonly IReadOnlyList<string> KeepDataBrowsers = ["Chrome", "Edge", "Firefox", "Safari", "Other"];
 
     /// <summary>The pages and panes that have help (<see cref="Help"/>).</summary>
-    public static readonly IReadOnlyList<string> HelpTopics = ["Start", "Archive", "EndProfileEditor", "EndProfileOutline", "EndProfileProperties", "EndProfileDerived", "EndProfileImport", "ModuleEditor", "ModuleImport", "ModuleEnds", "ModuleSections", "ModuleOutline", "ModuleTrack", "ModuleCrossing", "ModuleTrackPlan", "ModuleTracks", "ModuleLocation", "ModuleProperties", "LocalityDrawingEditor", "LocalityDrawingWalls", "LocalityDrawingProperties", "LocalityDrawingDerived", "Catalogue", "Settings"];
+    public static readonly IReadOnlyList<string> HelpTopics = ["Start", "Archive", "EndProfileEditor", "EndProfileOutline", "EndProfileProperties", "EndProfileDerived", "EndProfileImport", "ModuleEditor", "ModuleImport", "ModuleEnds", "ModuleSections", "ModuleOutline", "ModuleTrack", "ModuleCrossing", "ModuleTrackPlan", "ModuleTracks", "ModuleLocation", "ModuleProperties", "LocalityDrawingEditor", "LocalityDrawingWalls", "LocalityDrawingProperties", "LocalityDrawingDerived", "LayoutModules", "LayoutModule", "LayoutProperties", "RegistryModules", "Catalogue", "Settings"];
 
     /// <summary>The help about a page or pane, e.g. <c>HelpLocalityDrawingEditor</c>.</summary>
     public static string Help(string topic) => $"Help{topic}";
@@ -37,15 +37,17 @@ public sealed class ContentDocuments([FromKeyedServices(ContentDocuments.Markdow
 
     /// <summary>
     /// The document in the language of <paramref name="culture"/> as HTML, without its leading level-one
-    /// heading (the page shows its own, translated title). Empty when the document doesn't exist.
+    /// heading (the page shows its own, translated title), and without what it says about the Module Registry unless the
+    /// user uses it (<see cref="RegistryTexts"/>). Empty when the document doesn't exist.
     /// </summary>
     public async ValueTask<string> HtmlAsync(string name, CultureInfo culture)
     {
-        var key = $"{culture.TwoLetterISOLanguageName}:{name}";
+        var isRegistryShown = registry.IsShown;
+        var key = $"{culture.TwoLetterISOLanguageName}:{name}:{isRegistryShown}";
         if (cache.TryGetValue(key, out var html)) return html;
         var content = await markdown.GetTranslationAsync(name, culture);
         // The provider returns the name itself when no file is found.
-        html = string.IsNullOrWhiteSpace(content.Text) || content.Text == name ? "" : WithoutTitle(content.Text).HtmlFromMarkdown();
+        html = string.IsNullOrWhiteSpace(content.Text) || content.Text == name ? "" : RegistryTexts.Shown(WithoutTitle(content.Text), isRegistryShown).HtmlFromMarkdown();
         return cache.GetOrAdd(key, html);
     }
 

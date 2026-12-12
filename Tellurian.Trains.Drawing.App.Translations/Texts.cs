@@ -5,11 +5,11 @@ using Tellurian.Trains.Drawing.App.Translations.Resources;
 namespace Tellurian.Trains.Drawing.App.Translations;
 
 /// <summary>The app's UI texts in the current UI culture, e.g. <c>@T["Save"]</c> in markup.</summary>
-public sealed class Texts([FromKeyedServices(Texts.ResxProviders)] IResourceProviderGroup resx)
+public sealed class Texts([FromKeyedServices(Texts.ResxProviders)] IResourceProviderGroup resx, RegistryTexts registry)
 {
     public const string ResxProviders = "Resx";
 
-    public string this[string key] => resx.Translated<AppTexts>(key).Text;
+    public string this[string key] => registry.Shown(resx.Translated<AppTexts>(key).Text);
 
     /// <summary>
     /// The help text for a field, the <c>{key}Help</c> resource, e.g. <c>MinimumAisleWidthHelp</c>; null when there is

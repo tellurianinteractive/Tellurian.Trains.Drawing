@@ -17,9 +17,9 @@ Drafts are saved automatically in this browser while you work. Save your drawing
 
 Module Draw works offline and can be installed as an app.
 
-## With or without the Module Registry
+## <registry>With or without the Module Registry</registry>
 
-The [Module Registry](https://moduleregistry.azurewebsites.net) is optional. It makes cooperation easier: standards, end profiles, modules and localities with their drawings that are shared there are at hand for everyone. But everything in Module Draw works without it. Every kind of drawing, and your catalogue, is saved as a file that you can share in any way you like, by e-mail, on a shared drive or on a web page, and that others can open or import in Module Draw. The file formats are open: their [specifications](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) are freely available, so other programs can read and write them too.
+<registry>The [Module Registry](https://moduleregistry.azurewebsites.net) is optional. It makes cooperation easier: standards, end profiles, modules and localities with their drawings that are shared there are at hand for everyone. But everything in Module Draw works without it.</registry> Every kind of drawing, and your catalogue, is saved as a file that you can share in any way you like, by e-mail, on a shared drive or on a web page, and that others can open or import in Module Draw. The file formats are open: their [specifications](https://github.com/tellurianinteractive/Tellurian.Trains.Drawing/tree/master/schemas) are freely available, so other programs can read and write them too.
 
 ## Browser support
 

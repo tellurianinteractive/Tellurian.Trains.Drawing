@@ -1,6 +1,6 @@
 # Import end profile from DXF
 
-An end profile of your catalogue can be drawn anew from the standard's own drawing: choose the **end profile**, then **Choose DXF file**. The drawing gives the shape of the end plate, its tracks and its screw holes; the end profile keeps its designation, standard and Module Registry reference. Compare the result with the end profile as it is now, then press **Open in the editor**. Check it there and save it, and upload it to the Module Registry if it is the Registry's.
+An end profile of your catalogue can be drawn anew from the standard's own drawing: choose the **end profile**, then **Choose DXF file**. The drawing gives the shape of the end plate, its tracks and its screw holes; the end profile keeps its designation and standard<registry>, and its Module Registry reference</registry>. Compare the result with the end profile as it is now, then press **Open in the editor**. Check it there and save it<registry>, and upload it to the Module Registry if it is the Registry's</registry>.
 
 A drawing in DWG format is first saved as DXF, e.g. with the free ODA File Converter.
 

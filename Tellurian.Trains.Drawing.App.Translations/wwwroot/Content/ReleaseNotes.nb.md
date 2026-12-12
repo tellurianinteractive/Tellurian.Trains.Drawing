@@ -34,7 +34,7 @@ Utgitt 2026-12-08
 
 ## Versjon 0.16.0
 Utgitt 2026-12-07
-- *Importer endeprofil fra DXF…* på startsiden tegner en endeprofil i katalogen din på nytt fra standardens tegning, lagret som DXF-fil: endeplatens form med buene, sporene og skruehullene. Endeprofilen beholder betegnelse, standard og referanse i Modulregisteret, og siden viser den ved siden av endeprofilen slik den er nå. Åpne den i redigeringsprogrammet for å kontrollere den, og last den opp til Modulregisteret derfra, også for å erstatte en tegning som registeret allerede har.
+- *Importer endeprofil fra DXF…* på startsiden tegner en endeprofil i katalogen din på nytt fra standardens tegning, lagret som DXF-fil: endeplatens form med buene, sporene og skruehullene. <registry>Endeprofilen beholder betegnelse, standard og referanse i Modulregisteret, og siden viser den ved siden av endeprofilen slik den er nå. Åpne den i redigeringsprogrammet for å kontrollere den, og last den opp til Modulregisteret derfra, også for å erstatte en tegning som registeret allerede har.</registry>
 
 ## Versjon 0.15.0
 Utgitt 2026-12-07
@@ -70,18 +70,18 @@ Utgitt 2026-12-01
 ## Versjon 0.13.0
 Utgitt 2026-11-30
 - Siden *Katalog* har faner for *Standarder* (hver med tilleggene sine under seg), *Endeprofiler* (med unntak) og *Lokaler*, og viser alt etter skala (den største først), deretter standard, deretter endeprofil eller lokale, slik som listene å velge i andre steder.
-- *Hent fra Modulregisteret* importerer med en gang, uten forhåndsvisning å velge i: registeret er sannheten, og feil rettes der.
+- <registry>*Hent fra Modulregisteret* importerer med en gang, uten forhåndsvisning å velge i: registeret er sannheten, og feil rettes der.</registry>
 - *Lagring i denne nettleseren* er nå på velkomstsiden i stedet for i *Innstillinger*, fordi den gjelder alle dataene dine i nettleseren: utkast, siste filer, katalog og innstillinger.
-- *Hent fra Modulregisteret* og *Last opp til Modulregisteret* krever API-nøkkelen din til Modulregisteret i *Innstillinger*, og er deaktivert uten den. Hjelpen for *Innstillinger* forteller hvordan du får en nøkkel: en landsadministrator for registeret gir kontoen din API-tilgang, og nøkkelen vises i brukerinnstillingene dine der.
-- Katalogen har *Lokaler*: *Hent fra Modulregisteret* henter også inn møtelokalene i landet i *Innstillinger*, med lokaletegningene sine. *Lag tegning* tegner et lokale som ennå ikke har tegning, med navnet, adressen og referansen i registeret.
-- En lokaletegning kan lagres i katalogen din med *Lagre i min katalog*, og en tegning av et av registerets lokaler lastes opp med *Last opp til Modulregisteret*, hvis registeret tillater deg å redigere lokalet.
+- <registry>*Hent fra Modulregisteret* og *Last opp til Modulregisteret* krever API-nøkkelen din til Modulregisteret i *Innstillinger*, og er deaktivert uten den. Hjelpen for *Innstillinger* forteller hvordan du får en nøkkel: en landsadministrator for registeret gir kontoen din API-tilgang, og nøkkelen vises i brukerinnstillingene dine der.</registry>
+- <registry>Katalogen har *Lokaler*: *Hent fra Modulregisteret* henter også inn møtelokalene i landet i *Innstillinger*, med lokaletegningene sine. *Lag tegning* tegner et lokale som ennå ikke har tegning, med navnet, adressen og referansen i registeret.</registry>
+- <registry>En lokaletegning kan lagres i katalogen din med *Lagre i min katalog*, og en tegning av et av registerets lokaler lastes opp med *Last opp til Modulregisteret*, hvis registeret tillater deg å redigere lokalet.</registry>
 - Et skruehull i en endeprofil er for en *skjøtebolt* eller en *styrepinne*, og kan merkes som *valgfritt* når standarden anbefaler, men ikke krever det. Hull for styrepinner er fylt med grått, og valgfrie hull tegnes prikket. Styrepinner i tidligere filer åpnes som hull for styrepinner.
 - En anleggstegning teller bare obligatoriske hull for skjøtebolter når den kontrollerer om to ender kan boltes sammen, og nå er to hull som passer, nok (tidligere tre).
 - En hall heter nå *lokaletegning* og en hallplan *anleggstegning*, med de samme ordene som i de andre Tellurian Trains-appene.
 - Lokaletegninger lagres som *.locality.json* og anleggstegninger som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (til og med versjon 0.12), åpnes fortsatt og lagres under det nye navnet.
 - Hver fil Modultegneren lagrer, inneholder versjonen av Modultegneren som lagret den.
 - Den felles modellen, filformatet og tegningsvisningene kommer nå fra pakkene Tellurian.Trains.Models, felles med de andre Tellurian Trains-appene. Filer leses og skrives som før.
-- En endeprofil eller lokaletegning som lagres med *Lagre som…* under en ny betegnelse eller et nytt navn, blir en ny endeprofil eller lokaletegning med sin egen id, og begge vises blant de siste filene. Den opprinnelige filen forblir uendret, og Modulregisteret får den nye som en ny endeprofil eller lokaletegning. Moduler beholder sin id.
+- En endeprofil eller lokaletegning som lagres med *Lagre som…* under en ny betegnelse eller et nytt navn, blir en ny endeprofil eller lokaletegning med sin egen id, og begge vises blant de siste filene. <registry>Den opprinnelige filen forblir uendret, og Modulregisteret får den nye som en ny endeprofil eller lokaletegning.</registry> Moduler beholder sin id.
 - En modul kan tegnes med endeplatene før den har endeprofiler: velg *Ingen ennå: bare endeplater* på siden *Ny modul* og angi bredden på platene. Klikk på en endeplate i moduleditoren, velg endeprofilen i panelet *Ender*, og plasser den langs platen på millimeteren med *Midtlinje fra venstre hjørne*. En endeprofil kan være smalere eller bredere enn platen: delen som ligger utenfor platen, tegnes ikke og kontrolleres ikke når moduler kobles sammen i en anleggstegning.
 - En annen endeprofil i en ende beholder bredden på endeplaten; tidligere fikk modulen bredden til den nye endeprofilen.
 - Et spor i en endeprofil er *Toskinne*, *Treskinne* eller *To- og treskinne*: et treskinnespor som også toskinnemateriell kan kjøre på. En anleggstegning er toskinne med mindre den sier treskinne, og et toskinneanlegg tar to- og treskinnemoduler bare hvis det tillater dem. Skjøter kontrolleres mot anleggets skinnesystem i begge ender, og moduler som ikke passer anleggets skinnesystem, rapporteres.
@@ -91,24 +91,24 @@ Utgitt 2026-11-30
 Utgitt 2026-11-28
 - Endeprofilredigeringen angir *Sporhøyde* og for hvert spor dets *Høyde fra sporets underkant*, i stedet for platens kanter under skinneoverkant. Når sporhøyden endres, flyttes den delen av platen sporet hviler på.
 - Endeprofilredigeringen advarer om spor som overlapper hverandre (unntatt et spor med dobbel sporvidde som deler en skinne), skruehull som overlapper hverandre eller et spor, og et spor som ikke hviler på platen.
-- Når Modulregisteret ikke kan nås, forteller meldingen hvorfor: ikke noe nettverk, nettleseren blokkerte svaret, ikke noe svar i tide eller en feil fra registeret.
-- Ved import av endeprofiler er en nyere versjon av en profil du allerede har, krysset av fra starten, og profiler fra Modulregisteret oppdateres alltid derfra.
+- <registry>Når Modulregisteret ikke kan nås, forteller meldingen hvorfor: ikke noe nettverk, nettleseren blokkerte svaret, ikke noe svar i tide eller en feil fra registeret.</registry>
+- <registry>Ved import av endeprofiler er en nyere versjon av en profil du allerede har, krysset av fra starten, og profiler fra Modulregisteret oppdateres alltid derfra.</registry>
 - En ny versjon av filformatet, felles med de andre Tellurian Trains-appene: om en modul har en duck-under, er en endestasjon og hvilke sporvidder den har, utledes av tegningen i stedet for å lagres. Filer fra tidligere versjoner leses som før.
 
 ## Versjon 0.11.1
 Utgitt 2026-11-26
 - Knapper som leser eller lagrer data, viser et snurrende symbol mens de arbeider, og sidens andre slike knapper venter til de er ferdige.
-- Standarder fra Modulregisteret slås sammen med dine med samme navn, slik at katalogen aldri har to standarder med samme navn. Registerets opplysninger går foran.
-- En standard som utvider en annen, f.eks. fra Modulregisteret, tilbyr endeprofilene til standarden den utvider.
-- En standard i katalogen din har bare et kortnavn, en skala og land; sporvidden angis for hvert spor i endeprofilene. Etter henting fra Modulregisteret vises standardene derfra ikke lenger som problemer.
+- <registry>Standarder fra Modulregisteret slås sammen med dine med samme navn, slik at katalogen aldri har to standarder med samme navn. Registerets opplysninger går foran.</registry>
+- <registry>En standard som utvider en annen, f.eks. fra Modulregisteret, tilbyr endeprofilene til standarden den utvider.</registry>
+- En standard i katalogen din har bare et kortnavn, en skala og land; sporvidden angis for hvert spor i endeprofilene. <registry>Etter henting fra Modulregisteret vises standardene derfra ikke lenger som problemer.</registry>
 - En ny endeprofil foreslår sporvidden fra standardens eksisterende endeprofiler.
 
 ## Versjon 0.11.0
 Utgitt 2026-11-26
-- *Hent fra Modulregisteret* på siden *Katalog* henter inn registerets standarder og endeprofiler for skalaen og landet ditt, å velge blant som når du importerer en katalogfil.
-- Endeprofiler som registeret ikke har tegning av, er merket *ingen tegning*. *Lag tegning* tegner en fra malen og beholder betegnelsen og referansen i registeret; inntil da kan den ikke brukes på en modul.
-- En endeprofil du har tegnet selv, med samme betegnelse, standard og skala som en registeret ikke har tegning av, blir registerets når du henter: den beholder tegningen din, og moduler som bruker den, flyttes til den når du åpner dem.
-- *Last opp til Modulregisteret* i panelet *Arkiv* lagrer en endeprofiltegning i registeret som en ny revisjon. Det krever API-nøkkelen din i *Innstillinger*, og registeret må tillate deg å administrere endeprofiler.
+- <registry>*Hent fra Modulregisteret* på siden *Katalog* henter inn registerets standarder og endeprofiler for skalaen og landet ditt, å velge blant som når du importerer en katalogfil.</registry>
+- <registry>Endeprofiler som registeret ikke har tegning av, er merket *ingen tegning*. *Lag tegning* tegner en fra malen og beholder betegnelsen og referansen i registeret; inntil da kan den ikke brukes på en modul.</registry>
+- <registry>En endeprofil du har tegnet selv, med samme betegnelse, standard og skala som en registeret ikke har tegning av, blir registerets når du henter: den beholder tegningen din, og moduler som bruker den, flyttes til den når du åpner dem.</registry>
+- <registry>*Last opp til Modulregisteret* i panelet *Arkiv* lagrer en endeprofiltegning i registeret som en ny revisjon. Det krever API-nøkkelen din i *Innstillinger*, og registeret må tillate deg å administrere endeprofiler.</registry>
 
 ## Versjon 0.10.0
 Utgitt 2026-11-24
@@ -177,7 +177,7 @@ Utgitt 2026-11-15
 
 ## Versjon 0.4.0
 Utgitt 2026-11-15
-- Siden Innstillinger, under Innstillinger i toppmenyen: brukernavnet ditt, landet du arbeider i, og API-nøkkelen din for Modulregisteret. Innstillingene lagres i nettleseren, også etter oppdateringer, og lagres aldri i filer.
+- <registry>Siden Innstillinger, under Innstillinger i toppmenyen: brukernavnet ditt, landet du arbeider i, og API-nøkkelen din for Modulregisteret. Innstillingene lagres i nettleseren, også etter oppdateringer, og lagres aldri i filer.</registry>
 - Endringslogg: når du lagrer en tegning, registreres brukernavnet ditt og datoen i den, én linje per person med den siste datoen. Loggen vises i egenskapspanelet. Uten brukernavn registreres ingenting, og problemindikatoren viser en advarsel.
 - Standarder som bare gjelder i noen land, som MMM i Sverige, vises bare når du velger ett av disse landene i innstillingene; det samme gjelder tilleggene og endeprofilene deres. Tegninger som bruker dem, åpnes som vanlig. Dine egne standarder kan angi landene sine.
 - Startsiden viser ikke lenger versjonsnummeret; det står i toppmenyen.

@@ -78,7 +78,7 @@
   <data name="PackageLabel" xml:space="preserve"><value>Pakke</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Kassen, som modulet transporteres i. Giv modulerne i samme kasse den samme betegnelse.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Ejere</value></data>
-  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Valgfrit: ejernes navne, adskilt med kommaer. Ved upload til Modulregistret udfyldes eller erstattes de.</value></data>
+  <data name="ModuleOwnersHelp" xml:space="preserve"><value>Valgfrit: ejernes navne, adskilt med kommaer. &lt;registry&gt;Ved upload til Modulregistret udfyldes eller erstattes de.&lt;/registry&gt;</value></data>
   <data name="ModuleProblem_NameMissing" xml:space="preserve"><value>Angiv et navn eller et nummer med præfiks.</value></data>
   <data name="ModuleProblem_PrefixMissing" xml:space="preserve"><value>Angiv præfikset til nummeret.</value></data>
   <data name="ModuleProblem_FremoNumberOutOfRange" xml:space="preserve"><value>Nummeret skal være 1–9999.</value></data>
@@ -87,7 +87,7 @@
   <data name="AngleRange" xml:space="preserve"><value>{0} skal være større end 0 og højst 360.</value></data>
   <data name="Catalogue" xml:space="preserve"><value>Katalog</value></data>
   <data name="CatalogueIntro" xml:space="preserve"><value>Standarder, tilføjelser og endeprofiler. Dit katalog gemmes i denne browser: importér katalogfiler for at fylde det, tilføj dine egne poster, og eksportér det som en fil.</value></data>
-  <data name="CatalogueEmpty" xml:space="preserve"><value>Dit katalog er tomt. Importér en katalogfil (.catalogue.json) med Importér filer, f.eks. en fra din klub eller din standard. Hvis du bruger Modulregistret, kan du også hente standarder og endeprofiler derfra.</value></data>
+  <data name="CatalogueEmpty" xml:space="preserve"><value>Dit katalog er tomt. Importér en katalogfil (.catalogue.json) med Importér filer, f.eks. en fra din klub eller din standard. &lt;registry&gt;Hvis du bruger Modulregistret, kan du også hente standarder og endeprofiler derfra.&lt;/registry&gt;</value></data>
   <data name="ImportEntries" xml:space="preserve"><value>Filerne har også {0} standarder, {1} tilføjelser og {2} kompatibilitetsundtagelser. De tilføjes sammen med de endeprofiler, du vælger; en post med id'et for en post i dit katalog erstatter den.</value></data>
   <data name="ImportFiles" xml:space="preserve"><value>Importér filer…</value></data>
   <data name="ImportArchive" xml:space="preserve"><value>Importér ZIP…</value></data>
@@ -100,13 +100,13 @@
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Modulregistret svarede med en fejl: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Upload til Modulregistret</value></data>
   <data name="UploadedToRegistry" xml:space="preserve"><value>{0} er gemt i Modulregistret og i dit katalog, som revision {1}.</value></data>
-  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Angiv din API-nøgle til Modulregistret i Indstillinger for at uploade tegninger.</value></data>
+  <data name="UploadNeedsApiKey" xml:space="preserve"><value>Angiv en gyldig API-nøgle til Modulregistret i Indstillinger for at uploade tegninger.</value></data>
   <data name="UploadNotAllowed" xml:space="preserve"><value>Modulregistret tillod ikke uploaden ({0}). Kontrollér din API-nøgle; du skal have lov til at administrere endeprofiler der.</value></data>
   <data name="UploadConflict" xml:space="preserve"><value>Modulregistret har en nyere tegning af denne endeprofil, måske gemt af en anden ({0}). Hent fra Modulregistret på siden Katalog og sammenlign først.</value></data>
   <data name="UploadRefused" xml:space="preserve"><value>Modulregistret gemte ikke tegningen: {0}</value></data>
   <data name="NoDrawing" xml:space="preserve"><value>ingen tegning</value></data>
   <data name="CreateDrawing" xml:space="preserve"><value>Opret tegning</value></data>
-  <data name="NewEndProfileFrom" xml:space="preserve"><value>Tegningen laves til endeprofilen {0} i dit katalog: dens betegnelse, skala, standard og reference i Modulregistret bevares.</value></data>
+  <data name="NewEndProfileFrom" xml:space="preserve"><value>Tegningen laves til endeprofilen {0} i dit katalog: dens betegnelse, skala og standard&lt;registry&gt; og dens reference i Modulregistret&lt;/registry&gt; bevares.</value></data>
   <data name="ExportCatalogue" xml:space="preserve"><value>Eksportér dit katalog…</value></data>
   <data name="ImportPreview" xml:space="preserve"><value>Endeprofiler, der skal importeres</value></data>
   <data name="ImportConfirmHelp" xml:space="preserve"><value>Intet er importeret endnu. Gennemgå listen nedenfor, og tryk derefter på importknappen for at tage de markerede profiler ind i dit katalog.</value></data>
@@ -119,7 +119,7 @@
   <data name="ImportStatus_Changed" xml:space="preserve"><value>Afviger fra kataloget</value></data>
   <data name="ImportStatus_Merged" xml:space="preserve"><value>Bliver Modulregistrets, med din tegning</value></data>
   <data name="ImportStatus_Updated" xml:space="preserve"><value>Opdateres fra Modulregistret</value></data>
-  <data name="ImportChoiceNote" xml:space="preserve"><value>Markerede profiler føjes til dit katalog. En profil, der afviger, erstatter den i kataloget og beholder dens id, så moduler, der bruger den, får den importerede tegning. En nyere version af en profil, du allerede har, med samme id, er markeret fra starten. Profiler fra Modulregistret opdateres altid derfra, da registret er deres original.</value></data>
+  <data name="ImportChoiceNote" xml:space="preserve"><value>Markerede profiler føjes til dit katalog. En profil, der afviger, erstatter den i kataloget og beholder dens id, så moduler, der bruger den, får den importerede tegning. En nyere version af en profil, du allerede har, med samme id, er markeret fra starten. &lt;registry&gt;Profiler fra Modulregistret opdateres altid derfra, da registret er deres original.&lt;/registry&gt;</value></data>
   <data name="ImportSelected" xml:space="preserve"><value>Importér {0} markerede</value></data>
   <data name="Imported" xml:space="preserve"><value>{0} endeprofil(er) importeret.</value></data>
   <data name="Exported" xml:space="preserve"><value>Dit katalog blev gemt som {0}.</value></data>
@@ -387,7 +387,7 @@
   <data name="NoRevisions" xml:space="preserve"><value>Endnu ikke gemt af nogen med brugernavn.</value></data>
   <data name="Warning_NoUserName" xml:space="preserve"><value>Intet brugernavn i indstillingerne: når du gemmer en tegning, registreres det ikke i ændringsloggen.</value></data>
   <data name="AllScales" xml:space="preserve"><value>(alle skalaer)</value></data>
-  <data name="ScaleHelp" xml:space="preserve"><value>Kun standarder og endeprofiler i denne skala vises, med deres tilføjelser. Forespørgsler til Modulregistret gælder også denne skala.</value></data>
+  <data name="ScaleHelp" xml:space="preserve"><value>Kun standarder og endeprofiler i denne skala vises, med deres tilføjelser. &lt;registry&gt;Forespørgsler til Modulregistret gælder også denne skala.&lt;/registry&gt;</value></data>
   <data name="NewLocalityDrawing" xml:space="preserve"><value>Ny lokaletegning…</value></data>
   <data name="NewLocalityDrawingTitle" xml:space="preserve"><value>Ny lokaletegning</value></data>
   <data name="NewLocalityDrawingIntro" xml:space="preserve"><value>Start med et rektangulært lokale; tilføj derefter søjler, inventar, døre, nødudgange og spærrede områder i editoren, eller tegn andre vægge.</value></data>
@@ -646,16 +646,16 @@
   <data name="Localities" xml:space="preserve"><value>Lokaler</value></data>
   <data name="Locality" xml:space="preserve"><value>Lokale</value></data>
   <data name="Address" xml:space="preserve"><value>Adresse</value></data>
-  <data name="LocalitiesIntro" xml:space="preserve"><value>De lokaletegninger, du har gemt her, og, hvis du bruger Modulregistret, træfstederne i dit land derfra. Et træfsted uden tegning kan tegnes; del tegningen som fil, eller upload den til registret, så andre kan bruge den.</value></data>
-  <data name="NoLocalities" xml:space="preserve"><value>Ingen lokaler endnu. Hent fra Modulregistret for at få mødelokalerne i landet i dine indstillinger.</value></data>
+  <data name="LocalitiesIntro" xml:space="preserve"><value>De lokaletegninger, du har gemt her&lt;registry&gt;, og Modulregistrets træfsteder i dit land&lt;/registry&gt;. Et lokale uden tegning kan tegnes; del tegningen som fil&lt;registry&gt;, eller upload den til registret&lt;/registry&gt;, så andre kan bruge den.</value></data>
+  <data name="NoLocalities" xml:space="preserve"><value>Ingen lokaler endnu. &lt;registry&gt;Hent fra Modulregistret for at få mødelokalerne i landet i dine indstillinger.&lt;/registry&gt;</value></data>
   <data name="ImportLocalities" xml:space="preserve"><value>Filerne har også {0} lokaler. De tilføjes; et lokale, der allerede er tegnet i dit katalog, beholder sin tegning, medmindre den importerede tegning er nyere.</value></data>
-  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Tegningen laves til lokalet {0} i dit katalog: dets navn, adresse og reference i Modulregistret bevares.</value></data>
+  <data name="NewLocalityDrawingFrom" xml:space="preserve"><value>Tegningen laves til lokalet {0} i dit katalog: dets navn og adresse&lt;registry&gt; og dets reference i Modulregistret&lt;/registry&gt; bevares.</value></data>
   <data name="LocalityUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillod ikke uploaden ({0}). Kontrollér din API-nøgle; du skal have lov til at redigere lokalet der.</value></data>
   <data name="LocalityUploadConflict" xml:space="preserve"><value>Modulregistret har en nyere tegning af dette lokale, måske gemt af en anden ({0}). Hent fra Modulregistret på siden Katalog og sammenlign først.</value></data>
-  <data name="ApiKeyNeeded" xml:space="preserve"><value>Kræver din API-nøgle til Modulregistret, indtastet i Indstillinger.</value></data>
+  <data name="ApiKeyNeeded" xml:space="preserve"><value>Kræver en gyldig API-nøgle til Modulregistret, indtastet i Indstillinger.</value></data>
   <data name="HowToGetApiKey" xml:space="preserve"><value>Sådan får du en API-nøgle</value></data>
   <data name="RegistryError_NotAllowed" xml:space="preserve"><value>Modulregistret godtog ikke din API-nøgle ({0}). Kontrollér den i Indstillinger: kopiér den igen fra dine brugerindstillinger i Modulregistret.</value></data>
-  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Indtast først din API-nøgle til Modulregistret i Indstillinger.</value></data>
+  <data name="RegistryError_NoApiKey" xml:space="preserve"><value>Indtast først en gyldig API-nøgle til Modulregistret i Indstillinger.</value></data>
   <data name="ImportedFromRegistry" xml:space="preserve"><value>Importeret fra Modulregistret: {0} standarder, {1} endeprofiler og {2} lokaler.</value></data>
   <data name="CollapsePane" xml:space="preserve"><value>Fold {0} sammen</value></data>
   <data name="ExpandPane" xml:space="preserve"><value>Fold {0} ud</value></data>
@@ -687,9 +687,9 @@
   <data name="ImportFinding_DividerIgnored" xml:space="preserve"><value>En sektionsgrænse kunne ikke bruges: den deler ikke modulet fra kant til kant.</value></data>
   <data name="ImportEndProfile" xml:space="preserve"><value>Importér endeprofil fra DXF…</value></data>
   <data name="ImportEndProfileTitle" xml:space="preserve"><value>Importér endeprofil fra DXF</value></data>
-  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Tegn en endeprofil i dit katalog på ny ud fra standardens tegning, gemt som DXF-fil. Kontrollér den i editoren; derfra kan du uploade den til Modulregistret.</value></data>
+  <data name="ImportEndProfileIntro" xml:space="preserve"><value>Tegn en endeprofil i dit katalog på ny ud fra standardens tegning, gemt som DXF-fil. Kontrollér den i editoren&lt;registry&gt;; derfra kan du uploade den til Modulregistret&lt;/registry&gt;.</value></data>
   <data name="EndProfileToUpdate" xml:space="preserve"><value>Endeprofil</value></data>
-  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Tegningen erstatter dens form, spor og skruehuller; dens betegnelse, standard og reference i Modulregistret bevares.</value></data>
+  <data name="EndProfileToUpdateHelp" xml:space="preserve"><value>Tegningen erstatter dens form, spor og skruehuller; dens betegnelse og standard&lt;registry&gt; og dens reference i Modulregistret&lt;/registry&gt; bevares.</value></data>
   <data name="NotDrawnYet" xml:space="preserve"><value>ikke tegnet endnu</value></data>
   <data name="OpenInEditor" xml:space="preserve"><value>Åbn i editoren</value></data>
   <data name="ImportEndProfileFailed" xml:space="preserve"><value>Der kunne ikke laves nogen endeprofil af {0}.</value></data>
@@ -722,4 +722,92 @@
   <data name="EndProfileMissing" xml:space="preserve"><value>Endeprofil mangler</value></data>
   <data name="PlateWithoutEndProfile" xml:space="preserve"><value>Endeplade {0} har ingen endeprofil: angiv den under Ender.</value></data>
   <data name="Problem_DefaultEndProfileInUse" xml:space="preserve"><value>{0}: en anden endeprofil med samme skala, bredde og antal spor er allerede standardvalget.</value></data>
+  <data name="NewLayoutDrawing" xml:space="preserve"><value>Ny anlægstegning…</value></data>
+  <data name="NewLayoutDrawingTitle" xml:space="preserve"><value>Ny anlægstegning</value></data>
+  <data name="NewLayoutDrawingIntro" xml:space="preserve"><value>Vælg tegningen af lokalet, som anlægget bygges op i. Tilføj derefter modulerne i editoren, fra filer&lt;registry&gt; eller fra et træf i Modulregistret&lt;/registry&gt;.</value></data>
+  <data name="ChooseLocalityDrawing" xml:space="preserve"><value>Vælg…</value></data>
+  <data name="DraftMark" xml:space="preserve"><value>kladde</value></data>
+  <data name="LayoutStandardHelp" xml:space="preserve"><value>Den standard, som anlægget er lavet til, og som også angiver skalaen. Moduler af andre standarder i samme skala kan tilføjes.</value></data>
+  <data name="LayoutNameRequired" xml:space="preserve"><value>Angiv et navn, f.eks. træffets.</value></data>
+  <data name="LayoutLocalityRequired" xml:space="preserve"><value>Vælg en lokaletegning, eller åbn en fil med en.</value></data>
+  <data name="LayoutStandardRequired" xml:space="preserve"><value>Vælg en standard. Er der ingen, så importér først et katalog.</value></data>
+  <data name="LayoutModulesPane" xml:space="preserve"><value>Moduler</value></data>
+  <data name="LayoutModulePane" xml:space="preserve"><value>Valgt modul</value></data>
+  <data name="LayoutPropertiesPane" xml:space="preserve"><value>Anlæg</value></data>
+  <data name="AddModuleFiles" xml:space="preserve"><value>Tilføj filer…</value></data>
+  <data name="AddModuleArchive" xml:space="preserve"><value>Tilføj ZIP…</value></data>
+  <data name="AddModuleFolder" xml:space="preserve"><value>Tilføj mappe…</value></data>
+  <data name="GetFromMeeting" xml:space="preserve"><value>Hent fra et træf…</value></data>
+  <data name="NoMeetings" xml:space="preserve"><value>Modulregistret har intet kommende træf med tilmeldte moduler i anlæggets skala.</value></data>
+  <data name="ChooseMeeting" xml:space="preserve"><value>Træf</value></data>
+  <data name="MeetingModules" xml:space="preserve"><value>{0} tilmeldte moduler, heraf {1} med tegning.</value></data>
+  <data name="MeetingIsOpen" xml:space="preserve"><value>Tilmeldingen er åben, så der kan komme ændringer.</value></data>
+  <data name="MeetingNotFound" xml:space="preserve"><value>Modulregistret udleverer ikke længere modulerne til dette træf, f.eks. fordi det er slut. De moduler, du har, beholdes.</value></data>
+  <data name="DownloadModules" xml:space="preserve"><value>Hent modulerne</value></data>
+  <data name="ModulesAdded" xml:space="preserve"><value>{0} moduler tilføjet, {1} opdateret.</value></data>
+  <data name="ModulesWithdrawn" xml:space="preserve"><value>Ikke længere tilmeldt træffet: {0}.</value></data>
+  <data name="ModulesNotAdded" xml:space="preserve"><value>Disse blev ikke tilføjet:</value></data>
+  <data name="LayoutModuleChange_OtherScale" xml:space="preserve"><value>Modulet har en anden skala end anlægget.</value></data>
+  <data name="LayoutModuleChange_IsFromRegistry" xml:space="preserve"><value>Modulet er her allerede fra Modulregistret. Vælg det og redigér det i stedet, så ændringen også gemmes der.</value></data>
+  <data name="NoLayoutModules" xml:space="preserve"><value>Der er ingen moduler endnu. Tilføj modulfiler&lt;registry&gt;, eller hent dem fra et træf&lt;/registry&gt;.</value></data>
+  <data name="LayoutModuleCount" xml:space="preserve"><value>{0} moduler, {1} uden tegning</value></data>
+  <data name="LayoutModuleUpdated" xml:space="preserve"><value>{0} er opdateret i anlægstegningen.</value></data>
+  <data name="ModuleHasChanges" xml:space="preserve"><value>redigeres</value></data>
+  <data name="ModuleHasChangesHelp" xml:space="preserve"><value>Modulet har ændringer i moduleditoren, som anlægstegningen ikke har endnu.</value></data>
+  <data name="RefreshModules" xml:space="preserve"><value>Opdatér fra Modulregistret</value></data>
+  <data name="RefreshModulesHelp" xml:space="preserve"><value>Henter moduler, der er tilmeldt, og tegninger, der er ændret, siden du gjorde det sidst.</value></data>
+  <data name="ModuleSource" xml:space="preserve"><value>Fra</value></data>
+  <data name="ModuleSource_Registry" xml:space="preserve"><value>Modulregistret</value></data>
+  <data name="ModuleSource_File" xml:space="preserve"><value>en fil</value></data>
+  <data name="ModuleRevision" xml:space="preserve"><value>Revision</value></data>
+  <data name="EditModule" xml:space="preserve"><value>Redigér modulet</value></data>
+  <data name="DrawModule" xml:space="preserve"><value>Tegn modulet…</value></data>
+  <data name="OpenModuleDrawing" xml:space="preserve"><value>Brug en modulfil…</value></data>
+  <data name="RemoveModule" xml:space="preserve"><value>Fjern</value></data>
+  <data name="ConfirmRemoveModule" xml:space="preserve"><value>Fjern {0} fra anlægstegningen? Selve modulet påvirkes ikke.</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulet indgår i en strækning og kan ikke fjernes.</value></data>
+  <data name="ShowLocality" xml:space="preserve"><value>Vis lokalet</value></data>
+  <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Tegningen gemmes i Modulregistret, hvis du må redigere modulet der, og læses derefter tilbage i anlægstegningen.</value></data>
+  <data name="EditFileModuleHelp" xml:space="preserve"><value>Ændringer laves i kopien i anlægstegningen. Gem også modulet i dets fil, hvis de skal beholdes der.</value></data>
+  <data name="FileHasNoDrawing" xml:space="preserve"><value>Filen har ingen modultegning.</value></data>
+  <data name="DrawingForLayoutModule" xml:space="preserve"><value>Tegningen laves til {0} i anlægstegningen {1}. Hvad modulet hedder, og hvem der ejer det, beholdes.</value></data>
+  <data name="ModuleInLayout" xml:space="preserve"><value>Dette modul indgår i anlægstegningen {0}.</value></data>
+  <data name="ModuleInLayoutFromRegistry" xml:space="preserve"><value>Dette modul indgår i anlægstegningen {0} og kommer fra Modulregistret.</value></data>
+  <data name="SaveToLayout" xml:space="preserve"><value>Opdatér anlægstegningen</value></data>
+  <data name="SaveToRegistryAndLayout" xml:space="preserve"><value>Gem i Modulregistret og opdatér anlægstegningen</value></data>
+  <data name="BackToLayout" xml:space="preserve"><value>Tilbage til anlægstegningen</value></data>
+  <data name="LayoutNotFound" xml:space="preserve"><value>Anlægstegningen {0}, eller modulet i den, findes ikke længere i denne browser. Dine ændringer er bevaret i denne kladde.</value></data>
+  <data name="ModuleNotReadBack" xml:space="preserve"><value>Tegningen er gemt i Modulregistret, men den kunne ikke læses tilbage, så anlægstegningen er ikke opdateret endnu. Gå tilbage til anlægstegningen, og vælg Opdatér fra Modulregistret.</value></data>
+  <data name="ModuleUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillod ikke uploaden ({0}), så anlægstegningen er ikke ændret. Kontrollér din API-nøgle; du skal have lov til at redigere modulet der. Bed ellers ejeren om at rette det.</value></data>
+  <data name="ModuleUploadConflict" xml:space="preserve"><value>Modulregistret har en nyere tegning af dette modul, måske gemt af en anden ({0}). Gå tilbage til anlægstegningen, vælg Opdatér fra Modulregistret, og sammenlign, før du gemmer igen: gemmer du derefter, erstattes den nyere tegning.</value></data>
+  <data name="SaveAsRegistryDrawing" xml:space="preserve"><value>Gem i Modulregistret som…</value></data>
+  <data name="DrawingIsOf" xml:space="preserve"><value>Tegningen er af</value></data>
+  <data name="AddRegistryDrawing" xml:space="preserve"><value>Gem tegningen</value></data>
+  <data name="ReplaceRegistryDrawing" xml:space="preserve"><value>Erstat tegningen</value></data>
+  <data name="ConfirmReplaceRegistryDrawing" xml:space="preserve"><value>{0} har allerede en tegning i Modulregistret. Erstatte den med denne?</value></data>
+  <data name="NoRegistryTargets_EndProfile" xml:space="preserve"><value>Dit katalog har ingen af Modulregistrets endeprofiler i denne skala. Hent dem på siden Katalog.</value></data>
+  <data name="NoRegistryTargets_Locality" xml:space="preserve"><value>Dit katalog har ingen af Modulregistrets mødelokaler. Vælg dit land i Indstillinger, og hent dem på siden Katalog.</value></data>
+  <data name="NoRegistryTargets_Module" xml:space="preserve"><value>Der er ingen moduler i denne skala, som du må redigere i Modulregistret.</value></data>
+  <data name="ModuleUploadedToRegistry" xml:space="preserve"><value>{0} er gemt i Modulregistret, som revision {1}.</value></data>
+  <data name="RegistryModuleUploadNotAllowed" xml:space="preserve"><value>Modulregistret tillod ikke uploaden ({0}). Kontrollér din API-nøgle; du skal have lov til at redigere modulet der.</value></data>
+  <data name="RegistryModuleUploadConflict" xml:space="preserve"><value>Modulregistret har en tegning af dette modul med samme eller senere revision, måske gemt af en anden ({0}), så intet er erstattet. Sammenlign med den på modulets side i Modulregistret; er din den rigtige, gemmer du den i en fil og uploader den der.</value></data>
+  <data name="SearchOwner" xml:space="preserve"><value>Hvis moduler</value></data>
+  <data name="SearchOwnerHint" xml:space="preserve"><value>Søg på navn eller by</value></data>
+  <data name="OwnerIsGroup" xml:space="preserve"><value>gruppe</value></data>
+  <data name="Searching" xml:space="preserve"><value>Søger…</value></data>
+  <data name="NoOwnersFound" xml:space="preserve"><value>Fandt ingen, hvis moduler du må redigere.</value></data>
+  <data name="MoreOwners" xml:space="preserve"><value>{0} til. Skriv mere for at begrænse listen.</value></data>
+  <data name="OpenFromRegistry" xml:space="preserve"><value>Moduler i Modulregistret…</value></data>
+  <data name="RegistryModulesTitle" xml:space="preserve"><value>Moduler i Modulregistret</value></data>
+  <data name="RegistryModulesIntro" xml:space="preserve"><value>Åbn en tegning for at ændre den, eller opret en til et modul uden. Tryk derefter på Upload til Modulregistret i panelet Arkiv.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Henter modulerne…</value></data>
+  <data name="RegistryDrawingNotFound" xml:space="preserve"><value>Modulregistret gav ingen tegning af {0}.</value></data>
+  <data name="DrawingForRegistryModule" xml:space="preserve"><value>Tegningen laves til {0} i Modulregistret.</value></data>
+  <data name="ConfirmReplaceNewerDrawing" xml:space="preserve"><value>Modulregistret har revision {1} af {0}, måske gemt af en anden, siden du åbnede den. Erstatte den med din?</value></data>
+  <data name="CheckApiKey" xml:space="preserve"><value>Kontrollér nøglen</value></data>
+  <data name="ApiKeyState_Valid" xml:space="preserve"><value>Modulregistret accepterer nøglen.</value></data>
+  <data name="ApiKeyState_NotChecked" xml:space="preserve"><value>Nøglen er ikke kontrolleret med Modulregistret endnu.</value></data>
+  <data name="ApiKeyState_Malformed" xml:space="preserve"><value>Nøglen er ikke komplet. Kopiér hele nøglen fra dine brugerindstillinger i Modulregistret.</value></data>
+  <data name="ApiKeyState_Rejected" xml:space="preserve"><value>Modulregistret accepterer ikke nøglen. Kopiér den igen fra dine brugerindstillinger der, og sørg for, at du har fået API-adgang. Kontrollér den først igen, når noget er ændret: to forsøg med en forkert nøgle spærrer dig i en uge.</value></data>
+  <data name="LayoutHasRegistryModules" xml:space="preserve"><value>{0} modul(er) i anlægget vedligeholdes i Modulregistret. For at gemme ændringer af dem der skal du have en gyldig API-nøgle i Indstillinger. Uden en gemmer du et ændret modul i en fil og uploader den på Modulregistrets websted.</value></data>
 </root>

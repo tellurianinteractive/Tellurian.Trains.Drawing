@@ -19,4 +19,19 @@ public sealed record UserSettings
 
     /// <summary>The user's key for the Module Registry API.</summary>
     public string? ApiKey { get; init; }
+
+    /// <summary>The API key that the Registry last accepted; kept with the key, so that another key isn't taken for checked.</summary>
+    public string? AcceptedApiKey { get; init; }
+
+    /// <summary>The API key that the Registry last rejected.</summary>
+    public string? RejectedApiKey { get; init; }
+
+    /// <summary>What is known of <see cref="ApiKey"/>.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public ApiKeyState ApiKeyState =>
+        string.IsNullOrWhiteSpace(ApiKey) ? ApiKeyState.None
+        : ApiKey == AcceptedApiKey ? ApiKeyState.Valid
+        : ApiKey == RejectedApiKey ? ApiKeyState.Rejected
+        : Guid.TryParse(ApiKey, out _) ? ApiKeyState.NotChecked
+        : ApiKeyState.Malformed;
 }

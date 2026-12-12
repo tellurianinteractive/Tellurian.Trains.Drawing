@@ -23,6 +23,7 @@ builder.Services.AddLanguageService(AppLanguages.All);
 builder.Services.AddResxResourceProviders([typeof(AppTexts)]);
 builder.Services.AddHttpMarkdownResourceProvider(ContentDocuments.BasePath, neutralLanguage: AppLanguages.Neutral);
 builder.Services.AddSingleton<Texts>();
+builder.Services.AddSingleton(sp => new RegistryTexts(() => sp.GetRequiredService<Tellurian.Trains.Drawing.App.Settings.SettingsService>().HasValidApiKey));
 // Scoped like the HTTP Markdown provider it reads from (WebAssembly has one scope, so it still caches for the session).
 builder.Services.AddScoped<ContentDocuments>();
 
@@ -47,6 +48,9 @@ builder.Services.AddSingleton(sp =>
     });
 });
 builder.Services.AddSingleton<CatalogueService>();
+builder.Services.AddSingleton<RegistryDrawingService>();
+builder.Services.AddSingleton<ApiKeyChecker>();
+builder.Services.AddSingleton<Tellurian.Trains.Drawing.App.Layouts.LayoutModuleService>();
 builder.Services.AddSingleton<SafeReload>();
 builder.Services.AddSingleton<BrowserDialogs>();
 builder.Services.AddSingleton<CatalogueProblems>();
