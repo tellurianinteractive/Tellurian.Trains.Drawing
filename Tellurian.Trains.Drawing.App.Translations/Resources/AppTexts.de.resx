@@ -95,7 +95,7 @@
   <data name="FetchFromRegistry" xml:space="preserve"><value>Aus dem Modulregister holen</value></data>
   <data name="RegistryError_Offline" xml:space="preserve"><value>Das Modulregister ist nicht erreichbar: Es besteht keine Netzwerkverbindung.</value></data>
   <data name="RegistryError_Blocked" xml:space="preserve"><value>Das Modulregister hat geantwortet, aber der Browser hat die Antwort blockiert, weil das Register keine Anfragen von dieser Webadresse annimmt. Das ist zu erwarten, wenn die App auf deinem eigenen Computer läuft.</value></data>
-  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Das Modulregister ist nicht erreichbar. Vielleicht ist es ausgefallen, oder eine Firewall oder das Netzwerk blockiert es. Versuche es später noch einmal.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Das Modulregister war nicht erreichbar. Vielleicht ist es außer Betrieb, eine Firewall oder das Netzwerk blockiert es, oder es nimmt keine Anfragen von dieser Webadresse an, wie wenn die App auf deinem eigenen Computer läuft. Versuche es später erneut.</value></data>
   <data name="RegistryError_TimedOut" xml:space="preserve"><value>Das Modulregister hat nicht rechtzeitig geantwortet. Versuche es später noch einmal.</value></data>
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Das Modulregister hat mit einem Fehler geantwortet: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Ins Modulregister hochladen</value></data>

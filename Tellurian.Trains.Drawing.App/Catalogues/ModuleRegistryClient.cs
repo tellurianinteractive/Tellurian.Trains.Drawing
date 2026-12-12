@@ -33,6 +33,8 @@ public class ModuleRegistryClient(HttpClient http, Func<Task<bool>>? isOnline = 
     /// <summary>
     /// The Registry's start page, for finding out whether it answers at all. Not under <see cref="ApiUrl"/>: a call there
     /// without an API key counts towards blocking the user's address.
+    /// The Registry lets only its own pages read it (Cross-Origin-Resource-Policy), so a blocked answer can look as if the Registry
+    /// were unreachable; the text of <see cref="ModuleRegistryFailure.Unreachable"/> covers both.
     /// </summary>
     public const string SiteUrl = "https://moduleregistry.azurewebsites.net/";
 

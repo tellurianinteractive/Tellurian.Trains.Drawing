@@ -1,7 +1,12 @@
 # Versionshinweise
 
-## Version 0.17.2
+## Version 0.18.0
 Veröffentlicht am 2026-12-12
+- *Neue Anlagenzeichnung…* auf der Startseite: Wähle eine Raumzeichnung und füge Module aus Dateien, einem ZIP-Archiv oder einem Ordner hinzu. Wähle ein Modul aus, um es im Moduleditor zu korrigieren, und übernimm die Änderungen mit *Anlagenzeichnung aktualisieren*. Das Platzieren der Module im Raum kommt in einer späteren Version.
+- <registry>In einer Anlagenzeichnung holt *Von einem Treffen holen…* alle für ein Treffen angemeldeten Module, auch die ohne Zeichnung, die du zeichnen kannst. Ein korrigiertes Modul wird im Modulregister gespeichert und in die Anlagenzeichnung zurückgelesen.</registry>
+- <registry>*Module im Modulregister…* auf der Startseite: Suche einen Besitzer, öffne die Zeichnung eines Moduls aus dem Register oder erstelle eine fehlende, und lade sie hoch, ohne Dateien dazwischen.</registry>
+- <registry>*Im Modulregister speichern als…* im Bereich *Archiv* speichert eine eigene Zeichnung als die eines dort registrierten Endprofils, Moduls oder Treffpunkts.</registry>
+- <registry>Der API-Schlüssel in den *Einstellungen* wird beim Speichern mit dem Modulregister geprüft. Funktionen und Hilfe zum Register werden nur mit einem gültigen Schlüssel gezeigt.</registry>
 - Zwei Ecken oder Punkte einer Zeichnung können an derselben Stelle liegen, etwa während du X und Y einer neuen Ecke nacheinander eingibst; bisher hielt das die Seite an. Eine Linie ohne Länge steht in der Problemliste, bei einem Endprofil unter *Abgeleitete Eigenschaften*, bis du einen ihrer Punkte verschiebst oder löschst.
 
 ## Version 0.17.1

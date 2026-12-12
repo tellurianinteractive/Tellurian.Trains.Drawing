@@ -1,7 +1,12 @@
 # Release Notes
 
-## Release 0.17.2
+## Release 0.18.0
 Released 2026-12-12
+- *New layout drawing…* on the start page: choose a locality drawing, and add modules from files, a ZIP archive or a folder. Select a module to correct it in the module editor, and take the changes back to the layout drawing with *Update the layout drawing*. Placing the modules in the locality comes in a later version.
+- <registry>In a layout drawing, *Get from a meeting…* gets all modules registered for a meeting, also those without a drawing, which you can draw. A corrected module is saved in the Module Registry and read back into the layout drawing.</registry>
+- <registry>*Modules in the Module Registry…* on the start page: search for an owner, open a module’s drawing from the Registry or create a missing one, and upload it, without files in between.</registry>
+- <registry>*Save in the Module Registry as…* in the *Archive* pane saves a drawing of your own as that of an end profile, module or meeting venue registered there.</registry>
+- <registry>The API key in *Settings* is checked with the Module Registry when you save it. Functions and help for the Registry are shown only with a valid key.</registry>
 - Two corners or points of a drawing can be in the same place, for example while you type the X and Y of a new corner one at a time; this stopped the page before. A line without length is listed in the problems list, or for an end profile under *Derived properties*, until you move or delete one of its points.
 
 ## Release 0.17.1

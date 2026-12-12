@@ -95,7 +95,7 @@
   <data name="FetchFromRegistry" xml:space="preserve"><value>Hent fra Modulregisteret</value></data>
   <data name="RegistryError_Offline" xml:space="preserve"><value>Modulregisteret kunne ikke nås: det er ingen nettverkstilkobling.</value></data>
   <data name="RegistryError_Blocked" xml:space="preserve"><value>Modulregisteret svarte, men nettleseren blokkerte svaret fordi registeret ikke tar imot forespørsler fra denne nettadressen. Det er ventet når appen kjører på din egen datamaskin.</value></data>
-  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Modulregisteret kunne ikke nås. Det kan være nede, eller en brannmur eller nettverket blokkerer det. Prøv igjen senere.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>Modulregisteret kunne ikke nås. Det kan være nede, en brannmur eller nettverket kan blokkere det, eller det tar ikke imot forespørsler fra denne nettadressen, som når appen kjører på din egen datamaskin. Prøv igjen senere.</value></data>
   <data name="RegistryError_TimedOut" xml:space="preserve"><value>Modulregisteret svarte ikke i tide. Prøv igjen senere.</value></data>
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>Modulregisteret svarte med en feil: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Last opp til Modulregisteret</value></data>

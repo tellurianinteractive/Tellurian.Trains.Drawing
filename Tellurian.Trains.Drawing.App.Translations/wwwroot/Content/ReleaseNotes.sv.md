@@ -1,7 +1,12 @@
 # Versionsinformation
 
-## Version 0.17.2
+## Version 0.18.0
 Utgiven 2026-12-12
+- *Ny banritning…* på startsidan: välj en lokalritning och lägg till moduler från filer, ett ZIP-arkiv eller en mapp. Välj en modul för att rätta den i modulredigeraren, och ta tillbaka ändringarna till banritningen med *Uppdatera banritningen*. Att placera modulerna i lokalen kommer i en senare version.
+- <registry>I en banritning hämtar *Hämta från en träff…* alla moduler som är anmälda till en träff, även de utan ritning, som du kan rita. En rättad modul sparas i Modulregistret och läses tillbaka till banritningen.</registry>
+- <registry>*Moduler i Modulregistret…* på startsidan: sök en ägare, öppna en moduls ritning från registret eller skapa en som saknas, och ladda upp den, utan filer däremellan.</registry>
+- <registry>*Spara i Modulregistret som…* i panelen *Arkiv* sparar en egen ritning som ritningen av en ändprofil, modul eller möteslokal som finns där.</registry>
+- <registry>API-nyckeln i *Inställningar* kontrolleras med Modulregistret när du sparar den. Funktioner och hjälp för registret visas bara med en giltig nyckel.</registry>
 - Två hörn eller punkter i en ritning kan ligga på samma ställe, till exempel medan du skriver X och Y för ett nytt hörn ett i taget; tidigare stoppade det sidan. En linje utan längd listas i problemlistan, eller för en ändprofil under *Härledda egenskaper*, tills du flyttar eller tar bort en av dess punkter.
 
 ## Version 0.17.1

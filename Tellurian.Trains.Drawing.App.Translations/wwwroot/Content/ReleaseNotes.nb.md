@@ -1,7 +1,12 @@
 # Versjonsmerknader
 
-## Versjon 0.17.2
+## Versjon 0.18.0
 Utgitt 2026-12-12
+- *Ny anleggstegning…* på startsiden: velg en lokaletegning, og legg til moduler fra filer, et ZIP-arkiv eller en mappe. Velg en modul for å rette den i modulredigereren, og ta endringene tilbake til anleggstegningen med *Oppdater anleggstegningen*. Å plassere modulene i lokalet kommer i en senere versjon.
+- <registry>I en anleggstegning henter *Hent fra et treff…* alle moduler som er påmeldt et treff, også de uten tegning, som du kan tegne. En rettet modul lagres i Modulregisteret og leses tilbake til anleggstegningen.</registry>
+- <registry>*Moduler i Modulregisteret…* på startsiden: søk etter en eier, åpne en moduls tegning fra registeret eller lag en som mangler, og last den opp, uten filer imellom.</registry>
+- <registry>*Lagre i Modulregisteret som…* i panelet *Arkiv* lagrer en egen tegning som tegningen av en endeprofil, en modul eller et møtelokale som finnes der.</registry>
+- <registry>API-nøkkelen i *Innstillinger* kontrolleres med Modulregisteret når du lagrer den. Funksjoner og hjelp for registeret vises bare med en gyldig nøkkel.</registry>
 - To hjørner eller punkter i en tegning kan ligge på samme sted, for eksempel mens du skriver inn X og Y for et nytt hjørne ett om gangen; før stoppet det siden. En linje uten lengde står i problemlisten, eller for en endeprofil under *Avledede egenskaper*, til du flytter eller sletter et av punktene.
 
 ## Versjon 0.17.1

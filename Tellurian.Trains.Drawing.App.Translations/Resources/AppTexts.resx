@@ -95,7 +95,7 @@
   <data name="FetchFromRegistry" xml:space="preserve"><value>Fetch from the Module Registry</value></data>
   <data name="RegistryError_Offline" xml:space="preserve"><value>The Module Registry couldn't be reached: there is no network connection.</value></data>
   <data name="RegistryError_Blocked" xml:space="preserve"><value>The Module Registry answered, but the browser blocked the answer, because the Registry doesn't accept requests from this web address. That is expected when the app runs on your own computer.</value></data>
-  <data name="RegistryError_Unreachable" xml:space="preserve"><value>The Module Registry couldn't be reached. It may be down, or a firewall or the network blocks it. Try again later.</value></data>
+  <data name="RegistryError_Unreachable" xml:space="preserve"><value>The Module Registry couldn't be reached. It may be down, a firewall or the network may block it, or it doesn't accept requests from this web address, as when the app runs on your own computer. Try again later.</value></data>
   <data name="RegistryError_TimedOut" xml:space="preserve"><value>The Module Registry didn't answer in time. Try again later.</value></data>
   <data name="RegistryError_ErrorAnswer" xml:space="preserve"><value>The Module Registry answered with an error: {0}</value></data>
   <data name="UploadToRegistry" xml:space="preserve"><value>Upload to the Module Registry</value></data>
