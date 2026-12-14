@@ -282,6 +282,7 @@ public sealed class LayoutPlacingTests
         var texts = context.Services.GetRequiredService<Texts>();
 
         foreach (var code in Enum.GetValues<LayoutFindingCode>()) Assert.AreNotEqual($"LayoutFinding_{code}", texts[$"LayoutFinding_{code}"]);
+        foreach (var obstacle in Enum.GetValues<PlacingObstacle>()) Assert.AreNotEqual($"PlacingObstacle_{obstacle}", texts[$"PlacingObstacle_{obstacle}"]);
         foreach (var marker in Enum.GetValues<JointMarker>()) Assert.AreNotEqual($"Fit_{marker}", texts[$"Fit_{marker}"]);
     }
 }

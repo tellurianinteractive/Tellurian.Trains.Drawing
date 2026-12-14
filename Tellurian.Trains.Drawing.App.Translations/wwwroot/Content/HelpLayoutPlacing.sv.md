@@ -28,9 +28,9 @@ Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga elle
 
 ## Hur skarvarna passar
 
-- Grön med en bock: de passar.
-- Gul med ett utropstecken: de passar, men ändprofilerna skiljer sig.
-- Gul med en tving: det behövs tvingar.
+- Grön med en bock: minst två skruvhål stämmer överens, landskapet stämmer och spåren möts.
+- Gul med ett utropstecken: de kan skruvas ihop, men landskapet stämmer inte, t.ex. när den ena av två likadana ändprofiler är vänd åt andra hållet.
+- Gul med en skruvtving: skruvhålen stämmer inte överens, så det behövs skruvtvingar.
 - Röd med ett kryss: de passar inte.
 - Lila med två streck: en ände saknar ändprofil, men spåren linjerar. Gör de inte det är skarven röd.
 - Grå med ett frågetecken: den kan inte kontrolleras.

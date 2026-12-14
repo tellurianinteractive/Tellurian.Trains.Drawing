@@ -146,6 +146,33 @@ public sealed class RegistryCatalogueTests
         Assert.IsTrue(result.Differences.HasFlag(FitDifferences.RailSystem));
     }
 
+    // Checked with the user 2026-12-14: laid over each other at the track, 140 mm from one side of all the MMM end profiles.
+    [TestMethod]
+    [DataRow("1F480", "1F280", JointFit.Fits)]
+    [DataRow("1F680", "1F480", JointFit.Fits)]
+    [DataRow("1F680", "1F280", JointFit.Fits)]
+    [DataRow("1F480", "1F480", JointFit.Fits)]
+    [DataRow("2F480", "2F337", JointFit.Fits)]
+    [DataRow("1A00H", "E96", JointFit.FitsWithMismatch)]
+    [DataRow("1F280", "1A00H", JointFit.FitsWithClamps)]
+    [DataRow("2F337", "2A00H", JointFit.Incompatible)]
+    public void EndProfilesOfDifferentWidthsMeetAtTheirTracks(string a, string b, JointFit expected)
+    {
+        foreach (var (first, second) in new[] { (a, b), (b, a) })
+            Assert.AreEqual(expected, JointFitEvaluator.Evaluate(Profile(first), ProfileOrientation.Normal, Profile(second), ProfileOrientation.Mirrored).Fit);
+    }
+
+    [TestMethod]
+    [DataRow("1F480")]
+    [DataRow("B96L")]
+    public void EqualAsymmetricEndsTurnedAgainstEachOtherAreBoltedButDoNotMatch(string designation)
+    {
+        var result = JointFitEvaluator.Evaluate(Profile(designation), ProfileOrientation.Normal, Profile(designation), ProfileOrientation.Normal);
+
+        Assert.AreEqual(JointFit.FitsWithMismatch, result.Fit);
+        Assert.AreEqual(JoinMethod.Bolted, result.JoinMethod);
+    }
+
     [TestMethod]
     public void SingleAndDoubleTrackAreIncompatible() => Assert.AreEqual(JointFit.Incompatible, Fit(TestCatalogue.FremoSingleTrack, TestCatalogue.FremoDoubleTrack));
 

@@ -28,9 +28,9 @@ Two ends of the same group can be joined too, to close a loop or let a branch re
 
 ## How the joints fit
 
-- Green with a tick: they fit.
-- Yellow with an exclamation mark: they fit, but the end profiles differ.
-- Yellow with a clamp: clamps are needed.
+- Green with a tick: at least two screw holes line up, the landscape matches, and the tracks meet.
+- Yellow with an exclamation mark: they can be screwed together, but the landscape doesn't match, e.g. when one of two equal end profiles is turned the other way.
+- Yellow with a clamp: the screw holes don't line up, so clamps are needed.
 - Red with a cross: they don't fit.
 - Purple with two lines: an end has no end profile, but the tracks line up. If they don't, the joint is red.
 - Grey with a question mark: it can't be checked.

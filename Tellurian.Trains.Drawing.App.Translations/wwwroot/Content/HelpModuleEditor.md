@@ -1,6 +1,6 @@
 # Edit
 
-The module is drawn from its exits, end profiles and track. In the editor you divide it into sections and change how it is identified.
+The module is drawn from its end plates, end profiles and track. In the editor you divide it into sections and change how it is identified.
 
 ## Tools
 

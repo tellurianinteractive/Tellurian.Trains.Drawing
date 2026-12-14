@@ -70,7 +70,8 @@ public static class LayoutModules
                 layout.Update(existing, file, findStandard);
                 return (LayoutModuleChange.Updated, existing);
             }
-            var placed = layout.Place(file.Module);
+            var placed = layout.Place(file.Module.Copy());
+            placed.Module.CompleteEnds();
             if (registryLayoutId is int layoutId) placed.ExternalReferences = FromLayout(placed, layoutId);
             layout.IncludeNeedsOf(file, findStandard);
             return (LayoutModuleChange.Added, placed);
@@ -86,7 +87,7 @@ public static class LayoutModules
             ArgumentNullException.ThrowIfNull(placed);
             ArgumentNullException.ThrowIfNull(file);
             var before = placed.Module;
-            var fresh = layout.Place(file.Module);
+            var fresh = layout.Place(file.Module.Copy());
             layout.Modules = [.. layout.Modules.Where(m => !ReferenceEquals(m, fresh))];
             KeepTrackIds(before, fresh.Module);
             if (before.OperationLocation is { } former)
@@ -102,6 +103,7 @@ public static class LayoutModules
                 }
             }
             placed.Module = fresh.Module;
+            placed.Module.CompleteEnds();
             layout.IncludeNeedsOf(file, findStandard);
             layout.RemoveUnusedEndProfiles();
         }
@@ -131,6 +133,7 @@ public static class LayoutModules
         {
             ArgumentNullException.ThrowIfNull(placed);
             var module = placed.Module.Copy();
+            module.RemoveAddedEnds();
             var ids = new Dictionary<int, int>();
             // Those that have an id in the drawing first, so that the others get ids that are free there.
             foreach (var track in module.Tracks.OrderBy(t => t.SourceId is null))

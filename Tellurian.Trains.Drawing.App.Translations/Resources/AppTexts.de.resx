@@ -831,7 +831,11 @@
   <data name="InsertLastHelp" xml:space="preserve"><value>Am Ende der Strecke ansetzen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Ziehe es an seinen Platz in einer Strecke</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Nach dem gewählten Modul einfügen.</value></data>
-  <data name="CannotArrange" xml:space="preserve"><value>{0} kann dort nicht eingefügt werden. Ein Modul mit nur einem Ende muss das erste oder letzte seiner Strecke sein, und ein Bahnhof kann nicht in seinem eigenen Zweig liegen.</value></data>
+  <data name="PlacingObstacle_NoEnds" xml:space="preserve"><value>{1} hat kein Ende: Kein Gleis in der Zeichnung erreicht ein Kopfstück. Öffne es mit Modul bearbeiten und prüfe seine Gleise und Kopfstücke.</value></data>
+  <data name="PlacingObstacle_NoFreeEnd" xml:space="preserve"><value>{0} kann dort nicht stehen: Alle Enden von {1} sind belegt.</value></data>
+  <data name="PlacingObstacle_OneEnd" xml:space="preserve"><value>{0} kann nicht zwischen zwei Modulen stehen, weil es nur ein Ende hat.</value></data>
+  <data name="PlacingObstacle_OwnBranch" xml:space="preserve"><value>{0} kann dort nicht stehen, weil dieser Platz mit {0} selbst verbunden ist.</value></data>
+  <data name="PlacingObstacle_TwoBranchEnds" xml:space="preserve"><value>{0} kann dort nicht angesetzt werden: Beide Enden sind für Zweige, und eines davon muss ein Hauptende sein, links oder rechts.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Prüfungen</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Ziehe ein Modul aus der Liste der Module in eine Strecke oder drücke Platzieren neben ihm. Beginne mit einem, dessen Platz feststeht, oft dem größten Bahnhof.</value></data>
   <data name="PlacingHelp_More" xml:space="preserve"><value>Ziehe Module in den Listen der Strecken nach oben und unten oder aus der Liste der Module hinein. In der Zeichnung ziehst du ein Modul, um alles zu verschieben, was mit ihm verbunden ist, und den runden Pfeil, um es zu drehen.</value></data>
@@ -844,7 +848,6 @@
   <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Es braucht eine Zeichnung, bevor es platziert werden kann. Wähle es aus, um es zu zeichnen.</value></data>
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Platziert</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Nur nicht platzierte ({0})</value></data>
-  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kann dort nicht angesetzt werden. Es muss mit seinem ersten linken oder rechten Ende angesetzt werden.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Freies Ende. Klicke, um das nächste Modul hier anzusetzen.</value></data>
   <data name="AnchorModule" xml:space="preserve"><value>Ziehe daran, um die Gruppe zu verschieben. Die Gruppe wird nach diesem Modul platziert</value></data>
   <data name="TurnHandleHelp" xml:space="preserve"><value>Ziehen, um die Gruppe um dieses Modul zu drehen</value></data>
@@ -921,6 +924,5 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} steht im Bedienerbereich von {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Der Bedienerbereich von {0} geht durch eine Wand.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Im Bedienerbereich von {0} ist ein Hindernis: {1}.</value></data>
-  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} hat keine Enden, mit denen es angesetzt werden kann. Bearbeite es und gib seinen Kopfstücken ihre Endprofile, oder kennzeichne sie als intern.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Auswahl aufheben</value></data>
 </root>

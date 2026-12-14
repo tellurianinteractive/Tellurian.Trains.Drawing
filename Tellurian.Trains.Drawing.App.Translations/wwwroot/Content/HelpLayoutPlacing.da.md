@@ -28,9 +28,9 @@ To ender i samme gruppe kan også kobles sammen, for at lukke en sløjfe eller l
 
 ## Hvordan samlingerne passer
 
-- Grøn med flueben: de passer.
-- Gul med udråbstegn: de passer, men endeprofilerne er forskellige.
-- Gul med skruetvinge: der skal skruetvinger til.
+- Grøn med flueben: mindst to skruehuller stemmer overens, landskabet passer, og sporene mødes.
+- Gul med udråbstegn: de kan skrues sammen, men landskabet passer ikke, f.eks. når den ene af to ens endeprofiler vender den anden vej.
+- Gul med skruetvinge: skruehullerne stemmer ikke overens, så der skal skruetvinger til.
 - Rød med kryds: de passer ikke.
 - Lilla med to streger: en ende har ingen endeprofil, men sporene flugter. Gør de ikke det, er samlingen rød.
 - Grå med spørgsmålstegn: den kan ikke kontrolleres.

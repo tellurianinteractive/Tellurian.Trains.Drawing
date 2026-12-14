@@ -10,3 +10,5 @@ Hier wird die Anlage aufgebaut: Jede Strecke ist eine Liste ihrer Module in der 
 - **Zweige** haben eigene Listen unter der Strecke, von der sie ausgehen. Ein Bahnhof mit einem freien dritten Ende hat ein Feld, in das du das erste Modul eines Zweigs ziehst. Verschiebst du einen Bahnhof, kommen seine Zweige mit.
 
 Ordne die Module so, wie du sie haben willst, ob sie passen oder nicht. Das Zeichen vor einem Modul zeigt, wie es zum vorigen passt; klicke darauf, wenn du dir diesen Stoß ansehen willst. Alles, was Aufmerksamkeit braucht, steht unter *Prüfungen*.
+
+Ein Modul, dessen Kopfstücke noch keine Endprofile haben, etwa ein aus einer Zeichnung importiertes, wird dort verbunden, wo seine Gleise die Kopfstücke erreichen. Die Stöße sind violett, wenn die Gleise fluchten.

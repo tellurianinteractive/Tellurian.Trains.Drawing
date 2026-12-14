@@ -10,3 +10,5 @@ Her bygges anlegget: hver strekning er en liste over modulene sine i den rekkef�
 - **Grener** har egne lister under strekningen de går ut fra. En stasjon med en fri tredje ende har et felt du drar den første modulen i grenen til. Når du flytter en stasjon, følger grenene med.
 
 Legg modulene i den rekkefølgen du vil ha, enten de passer eller ikke. Merket foran en modul viser hvordan den passer med den forrige; klikk på merket når du vil se på den skjøten. Alt som trenger oppmerksomhet, står i *Kontroller*.
+
+En modul der endeplatene ennå ikke har fått endeprofiler, f.eks. en som er importert fra en tegning, kobles der sporene når endeplatene. Skjøtene er lilla når sporene er på linje.

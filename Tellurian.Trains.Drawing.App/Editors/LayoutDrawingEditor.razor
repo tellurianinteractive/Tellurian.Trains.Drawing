@@ -363,6 +363,8 @@
     protected override async Task OnInitializedAsync()
     {
         var plan = DrawingFileSerializer.DeserializeLayoutDrawing(Draft.Json);
+        // Also for those saved before modules could be joined where they have no end profile.
+        plan.Layout.CompleteEnds();
         _document = new(plan);
         _scene = LayoutScene.Of(plan);
         _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
@@ -506,7 +508,11 @@
             : LayoutPlanCommands.PlaceCentred(id, _view.Center);
         if (!Do(command))
         {
-            _error = T.Format(Plan.Layout.FindModule(id) is { Module.Drawing.Exits.Count: 0 } ? "ModuleHasNoEnds" : "CannotJoinModule", Names.Module(id));
+            int[] neighbours = _pointer.Joint is { } between && _scene.FindJoint(between) is { } at ? [at.Check.First.ModuleId, at.Check.Second.ModuleId]
+                : _pointer.FreeEnd is { } free ? [free.ModuleId]
+                : IsAfterSelected ? [SelectedId!.Value]
+                : IsLast ? [Plan.Layout.MainLines.Last().Entries[^1].ModuleId] : [];
+            _error = Names.Problem(PlacingProblem.Of(Plan, id, neighbours), id);
             return;
         }
         _pointer.SelectModule(id);

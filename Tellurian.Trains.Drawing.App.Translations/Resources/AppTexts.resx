@@ -831,7 +831,11 @@
   <data name="InsertLastHelp" xml:space="preserve"><value>Join it last in the line.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Drag it to its place in a line</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Insert it after the chosen module.</value></data>
-  <data name="CannotArrange" xml:space="preserve"><value>{0} can't be put there. A module with one end must be first or last in its line, and a station can't be in a branch of its own.</value></data>
+  <data name="PlacingObstacle_NoEnds" xml:space="preserve"><value>{1} has no end: no track in its drawing reaches an end plate. Open it with Edit the module and check its tracks and end plates.</value></data>
+  <data name="PlacingObstacle_NoFreeEnd" xml:space="preserve"><value>{0} can't be put there: all ends of {1} are taken.</value></data>
+  <data name="PlacingObstacle_OneEnd" xml:space="preserve"><value>{0} can't be put between two modules, since it has only one end.</value></data>
+  <data name="PlacingObstacle_OwnBranch" xml:space="preserve"><value>{0} can't be put there, since that place is joined to {0} itself.</value></data>
+  <data name="PlacingObstacle_TwoBranchEnds" xml:space="preserve"><value>{0} can't be joined there: both ends are for branches, and one of them must be a main end, to the left or right.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Checks</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Drag a module from the list of modules to a line, or press Place beside it. Start with one whose place is given, often the largest station.</value></data>
   <data name="PlacingHelp_More" xml:space="preserve"><value>Drag modules up and down in the lists of lines, or in from the list of modules. In the drawing, drag a module to move everything that is joined to it, and the round arrow to turn it.</value></data>
@@ -844,7 +848,6 @@
   <data name="PlaceNeedsDrawing" xml:space="preserve"><value>It needs a drawing before it can be placed. Select it to draw it.</value></data>
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Placed</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Only those not placed ({0})</value></data>
-  <data name="CannotJoinModule" xml:space="preserve"><value>{0} can't be joined there. It must be joined by its first left or right end.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Free end. Click to join the next module here.</value></data>
   <data name="AnchorModule" xml:space="preserve"><value>Drag it to move the group. The group is placed by this module</value></data>
   <data name="TurnHandleHelp" xml:space="preserve"><value>Drag to turn the group around this module</value></data>
@@ -921,6 +924,5 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} stands in the operator space of {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>The operator space of {0} goes through a wall.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>There is an obstacle in the operator space of {0}: {1}.</value></data>
-  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} has no ends to join it by. Edit it and give its end plates their end profiles, or mark them as internal.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Deselect</value></data>
 </root>

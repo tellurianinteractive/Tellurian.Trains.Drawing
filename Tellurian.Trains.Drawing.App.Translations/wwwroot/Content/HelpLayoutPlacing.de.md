@@ -28,9 +28,9 @@ Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu s
 
 ## Wie die Stöße passen
 
-- Grün mit Haken: Sie passen.
-- Gelb mit Ausrufezeichen: Sie passen, aber die Endprofile unterscheiden sich.
-- Gelb mit Zwinge: Es sind Zwingen nötig.
+- Grün mit Haken: Mindestens zwei Schraubenlöcher stimmen überein, die Landschaft passt und die Gleise treffen sich.
+- Gelb mit Ausrufezeichen: Sie lassen sich verschrauben, aber die Landschaft passt nicht, etwa wenn eines von zwei gleichen Endprofilen andersherum steht.
+- Gelb mit Zwinge: Die Schraubenlöcher stimmen nicht überein, also sind Zwingen nötig.
 - Rot mit Kreuz: Sie passen nicht.
 - Violett mit zwei Strichen: Ein Ende hat kein Endprofil, aber die Gleise fluchten. Tun sie das nicht, ist der Stoß rot.
 - Grau mit Fragezeichen: Er kann nicht geprüft werden.

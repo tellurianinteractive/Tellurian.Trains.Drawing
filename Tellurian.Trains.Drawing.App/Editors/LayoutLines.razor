@@ -73,15 +73,15 @@
             }
             @foreach (var end in list.BranchEnds)
             {
-                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end))" @ondrop:preventDefault>@T.Format("DropBranch", _texts.LabelledEnd(end))</p>
+                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end), _ => [end.ModuleId])" @ondrop:preventDefault>@T.Format("DropBranch", _texts.LabelledEnd(end))</p>
             }
         </section>
     }
-    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()))" @ondrop:preventDefault>@T[Plan.Layout.Lines.Count == 0 ? "DropFirst" : "DropNewLine"]</p>
+    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()), _ => [])" @ondrop:preventDefault>@T[Plan.Layout.Lines.Count == 0 ? "DropFirst" : "DropNewLine"]</p>
 </div>
-@if (_impossible is int impossible)
+@if (_problem is not null)
 {
-    <p class="error" role="alert" id="cannot-arrange">@T.Format("CannotArrange", _texts.Module(impossible))</p>
+    <p class="error" role="alert" id="cannot-arrange">@_problem</p>
 }
 
 @code {
@@ -96,8 +96,8 @@
     /// <summary>Where the dragged module is now: a place in a line, a free end or a new line.</summary>
     private object? _over;
 
-    /// <summary>The module that couldn't be put where it was dropped.</summary>
-    private int? _impossible;
+    /// <summary>Why a module couldn't be put where the user wanted it.</summary>
+    private string? _problem;
 
     [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
     [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
@@ -141,14 +141,15 @@
 
     private Task DropAsync(Line line, int index) => DropAsync(
         id => LayoutPlanCommands.Arrange(id, line.Id, index),
+        id => [.. line.Entries.Select(e => e.ModuleId).Where((m, i) => m != id && (i == index - 1 || i == index))],
         id => line.Entries.FindIndex(e => e.ModuleId == id) is var own && own >= 0 && (index == own || index == own + 1));
 
     /// <summary>Puts the dragged module somewhere, unless that is where it is already.</summary>
-    private async Task DropAsync(Func<int, IEditCommand<LayoutDrawing>> command, Func<int, bool>? isThere = null)
+    private async Task DropAsync(Func<int, IEditCommand<LayoutDrawing>> command, Func<int, IReadOnlyList<int>> neighbours, Func<int, bool>? isThere = null)
     {
         var dragged = Dragged;
         await EndDragAsync();
-        if (dragged is int id && isThere?.Invoke(id) != true) await ApplyAsync(command(id), id);
+        if (dragged is int id && isThere?.Invoke(id) != true) await ApplyAsync(command(id), id, neighbours(id));
     }
 
     private Task EndDragAsync()
@@ -162,13 +163,13 @@
     {
         var to = targets.FirstOrDefault(t => t.ToString() == chosen);
         if (to is null && chosen == (now?.ToString() ?? string.Empty)) return;
-        await ApplyAsync(LayoutPlanCommands.Attach(moduleId, to), moduleId);
+        await ApplyAsync(LayoutPlanCommands.Attach(moduleId, to), moduleId, to is null ? [] : [to.ModuleId]);
     }
 
-    private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, int moduleId)
+    private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, int moduleId, params IReadOnlyList<int> neighbours)
     {
-        _impossible = Change(command) ? null : moduleId;
-        if (_impossible is null) await OnSelect.InvokeAsync(moduleId);
+        _problem = Change(command) ? null : _texts.Problem(PlacingProblem.Of(Plan, moduleId, neighbours), moduleId);
+        if (_problem is null) await OnSelect.InvokeAsync(moduleId);
     }
 
     /// <summary>The space between two modules, where one can be dropped.</summary>

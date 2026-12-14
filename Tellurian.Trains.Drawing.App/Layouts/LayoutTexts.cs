@@ -35,6 +35,13 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         return string.IsNullOrWhiteSpace(label) ? text : $"{text} ({label})";
     }
 
+    /// <summary>Why a module can't be put where the user wants it.</summary>
+    public string Problem(PlacingProblem problem, int moduleId)
+    {
+        ArgumentNullException.ThrowIfNull(problem);
+        return texts.Format($"PlacingObstacle_{problem.Obstacle}", Module(moduleId), Module(problem.ModuleId));
+    }
+
     /// <summary>The two modules that a joint joins and how they fit.</summary>
     public string Joint(SceneJoint joint)
     {

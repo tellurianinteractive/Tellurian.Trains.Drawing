@@ -45,7 +45,7 @@ public sealed class LayoutAttachments
     }
 
     /// <summary>Whether a module is, or is joined by way of, <paramref name="other"/>.</summary>
-    private bool Follows(int moduleId, int other)
+    public bool Follows(int moduleId, int other)
     {
         for (int? at = moduleId; at is int id; at = Find(id)?.To.ModuleId)
             if (id == other) return true;

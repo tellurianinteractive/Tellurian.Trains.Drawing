@@ -164,7 +164,7 @@
   <data name="RailSystem_ThreeRail" xml:space="preserve"><value>Treräls</value></data>
   <data name="Fit_Fits" xml:space="preserve"><value>Passar</value></data>
   <data name="Fit_FitsWithMismatch" xml:space="preserve"><value>Passar med avvikelse</value></data>
-  <data name="Fit_FitsWithClamps" xml:space="preserve"><value>Passar med tvingar</value></data>
+  <data name="Fit_FitsWithClamps" xml:space="preserve"><value>Passar med skruvtvingar</value></data>
   <data name="Fit_Incompatible" xml:space="preserve"><value>Passar inte</value></data>
   <data name="Field_ShortName" xml:space="preserve"><value>Kortnamn</value></data>
   <data name="Field_Scale" xml:space="preserve"><value>Skala</value></data>
@@ -831,7 +831,11 @@
   <data name="InsertLastHelp" xml:space="preserve"><value>Koppla den sist i linjen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Dra den till sin plats i en linje</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Sätt in den efter den valda modulen.</value></data>
-  <data name="CannotArrange" xml:space="preserve"><value>{0} kan inte placeras där. En modul med en ände måste vara först eller sist i sin linje, och en station kan inte ligga i en egen gren.</value></data>
+  <data name="PlacingObstacle_NoEnds" xml:space="preserve"><value>{1} har ingen ände: inget spår i dess ritning når en ändplatta. Öppna den med Redigera modulen och kontrollera dess spår och ändplattor.</value></data>
+  <data name="PlacingObstacle_NoFreeEnd" xml:space="preserve"><value>{0} kan inte placeras där: alla ändar på {1} är upptagna.</value></data>
+  <data name="PlacingObstacle_OneEnd" xml:space="preserve"><value>{0} kan inte placeras mellan två moduler, eftersom den bara har en ände.</value></data>
+  <data name="PlacingObstacle_OwnBranch" xml:space="preserve"><value>{0} kan inte placeras där, eftersom den platsen sitter ihop med {0} själv.</value></data>
+  <data name="PlacingObstacle_TwoBranchEnds" xml:space="preserve"><value>{0} kan inte kopplas där: båda ändarna är för grenar, och en av dem måste vara en huvudände, till vänster eller höger.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Dra en modul från listan över moduler till en linje, eller tryck på Placera vid den. Börja med en vars plats är given, ofta den största stationen.</value></data>
   <data name="PlacingHelp_More" xml:space="preserve"><value>Dra moduler upp och ner i linjernas listor, eller in från listan över moduler. I ritningen drar du en modul för att flytta allt som sitter ihop med den, och den runda pilen för att vrida det.</value></data>
@@ -844,7 +848,6 @@
   <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Den behöver en ritning innan den kan placeras. Välj den för att rita den.</value></data>
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Placerad</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Bara de som inte är placerade ({0})</value></data>
-  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kan inte kopplas där. Den måste kopplas med sin första vänstra eller högra ände.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Fri ände. Klicka för att koppla nästa modul här.</value></data>
   <data name="AnchorModule" xml:space="preserve"><value>Dra det för att flytta gruppen. Gruppen placeras efter den här modulen</value></data>
   <data name="TurnHandleHelp" xml:space="preserve"><value>Dra för att vrida gruppen runt den här modulen</value></data>
@@ -889,8 +892,8 @@
   <data name="JoinMethod" xml:space="preserve"><value>Hålls ihop med</value></data>
   <data name="JoinMethod_ByProfiles" xml:space="preserve"><value>Som ändprofilerna anger</value></data>
   <data name="JoinMethod_Bolted" xml:space="preserve"><value>Skruvar</value></data>
-  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Tvingar</value></data>
-  <data name="NumberOfClamps" xml:space="preserve"><value>Antal tvingar</value></data>
+  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Skruvtvingar</value></data>
+  <data name="NumberOfClamps" xml:space="preserve"><value>Antal skruvtvingar</value></data>
   <data name="SplitHere" xml:space="preserve"><value>Dela här</value></data>
   <data name="SplitHereHelp" xml:space="preserve"><value>Skilj de två modulerna åt, så att varje sida kan flyttas för sig.</value></data>
   <data name="JointChosenHelp" xml:space="preserve"><value>Tryck på Sätt in vid en modul i listan för att sätta den mellan de här två.</value></data>
@@ -906,7 +909,7 @@
   <data name="LayoutFinding_JointDoesNotFit" xml:space="preserve"><value>{0} och {1} passar inte ihop.</value></data>
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Spåren på {0} och {1} linjerar inte.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Ändprofilerna på {0} och {1} skiljer sig, men de går att koppla ihop.</value></data>
-  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} och {1} behöver tvingar.</value></data>
+  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} och {1} behöver skruvtvingar.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Rälsen ligger {2} mm högre på {1} än på {0}. Justera benen.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det är ett glapp på {2} mm och {3}° mellan {0} och {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} är kopplad med sin {1}, som inte längre finns i dess ritning.</value></data>
@@ -921,6 +924,5 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatörsytan för {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatörsytan för {0} går genom en vägg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det finns ett hinder i operatörsytan för {0}: {1}.</value></data>
-  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} har inga ändar att koppla med. Redigera den och ge dess ändplattor deras ändprofiler, eller markera dem som interna.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Välj bort</value></data>
 </root>

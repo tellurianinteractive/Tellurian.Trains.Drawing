@@ -831,7 +831,11 @@
   <data name="InsertLastHelp" xml:space="preserve"><value>Koble den til sist i strekningen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Dra den til plassen sin i en strekning</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Sett den inn etter den valgte modulen.</value></data>
-  <data name="CannotArrange" xml:space="preserve"><value>{0} kan ikke plasseres der. En modul med én ende må være først eller sist i strekningen sin, og en stasjon kan ikke ligge i sin egen gren.</value></data>
+  <data name="PlacingObstacle_NoEnds" xml:space="preserve"><value>{1} har ingen ende: ingen spor i tegningen når en endeplate. Åpne den med Rediger modulen og kontroller sporene og endeplatene.</value></data>
+  <data name="PlacingObstacle_NoFreeEnd" xml:space="preserve"><value>{0} kan ikke plasseres der: alle endene på {1} er opptatt.</value></data>
+  <data name="PlacingObstacle_OneEnd" xml:space="preserve"><value>{0} kan ikke plasseres mellom to moduler, siden den bare har én ende.</value></data>
+  <data name="PlacingObstacle_OwnBranch" xml:space="preserve"><value>{0} kan ikke plasseres der, siden den plassen er koblet til {0} selv.</value></data>
+  <data name="PlacingObstacle_TwoBranchEnds" xml:space="preserve"><value>{0} kan ikke kobles der: begge endene er for grener, og en av dem må være en hovedende, til venstre eller høyre.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Dra en modul fra listen over moduler til en strekning, eller trykk på Plasser ved den. Begynn med en som har en gitt plass, ofte den største stasjonen.</value></data>
   <data name="PlacingHelp_More" xml:space="preserve"><value>Dra moduler opp og ned i listene over strekninger, eller inn fra listen over moduler. I tegningen drar du en modul for å flytte alt som er koblet til den, og den runde pilen for å dreie det.</value></data>
@@ -844,7 +848,6 @@
   <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Den må ha en tegning før den kan plasseres. Velg den for å tegne den.</value></data>
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Plassert</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Bare de som ikke er plassert ({0})</value></data>
-  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kan ikke kobles til der. Den må kobles til med sin første venstre eller høyre ende.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Fri ende. Klikk for å koble neste modul til her.</value></data>
   <data name="AnchorModule" xml:space="preserve"><value>Dra i det for å flytte gruppen. Gruppen plasseres etter denne modulen</value></data>
   <data name="TurnHandleHelp" xml:space="preserve"><value>Dra for å dreie gruppen rundt denne modulen</value></data>
@@ -921,6 +924,5 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatørområdet for {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gjennom en vegg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det er en hindring i operatørområdet for {0}: {1}.</value></data>
-  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} har ingen ender å koble med. Rediger den og gi endeplatene endeprofilene deres, eller merk dem som interne.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Velg bort</value></data>
 </root>

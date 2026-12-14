@@ -10,3 +10,5 @@ Her bygges anlægget: hver strækning er en liste over sine moduler i den række
 - **Grene** har deres egne lister under den strækning, de udgår fra. En station med en fri tredje ende har et felt, som du trækker grenens første modul til. Når du flytter en station, følger dens grene med.
 
 Læg modulerne i den rækkefølge, du vil have, uanset om de passer. Mærket før et modul viser, hvordan det passer med det foregående; klik på mærket, når du vil se på den samling. Alt, hvad der kræver opmærksomhed, står i *Kontroller*.
+
+Et modul, hvis endeplader endnu ikke har fået endeprofiler, f.eks. et der er importeret fra en tegning, kobles der, hvor dets spor når endepladerne. Samlingerne er lilla, når sporene flugter.

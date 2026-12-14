@@ -10,3 +10,5 @@ Här byggs banan: varje linje är en lista över sina moduler i den ordning de s
 - **Grenar** har egna listor, under linjen de utgår från. En station med en fri tredje ände har en ruta att dra grenens första modul till. När du flyttar en station följer dess grenar med.
 
 Lägg modulerna i den ordning du vill ha, oavsett om de passar. Märket före en modul visar hur den passar med den föregående; klicka på märket när du vill titta på den skarven. Allt som behöver åtgärdas finns i *Kontroller*.
+
+En modul vars ändplattor inte har fått ändprofiler än, till exempel en som har importerats från en ritning, kopplas där dess spår når ändplattorna. Skarvarna är lila när spåren ligger i linje.

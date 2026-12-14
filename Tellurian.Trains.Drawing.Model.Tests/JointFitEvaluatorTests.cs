@@ -58,8 +58,8 @@ public sealed class JointFitEvaluatorTests
         Assert.AreEqual(expected, result.Fit);
         if (expected == JointFit.FitsWithClamps)
         {
-            CollectionAssert.AreEqual(new[] { 0 }, result.UnmatchedScrewHolesA.ToArray());
-            CollectionAssert.AreEqual(new[] { 0 }, result.UnmatchedScrewHolesB.ToArray());
+            CollectionAssert.AreEqual(new[] { 0, 1 }, result.UnmatchedScrewHolesA.ToArray());
+            CollectionAssert.AreEqual(new[] { 0, 1 }, result.UnmatchedScrewHolesB.ToArray());
         }
     }
 
@@ -181,13 +181,13 @@ public sealed class JointFitEvaluatorTests
     }
 
     [TestMethod]
-    public void OffCentreTrackMustMeetMirroredPosition()
+    public void OffCentreTracksMeetWithTheEndPlatesOffset()
     {
-        // A track 20 mm right of centre on A meets a track 20 mm left of centre on B.
+        // The tracks meet wherever they are; the screw holes, which are beside the middle here, only when the plates do too.
         var right = TestProfiles.FremoSingle().With(edited => { edited.Tracks = [new() { Offset = 20, Gauges = [TestProfiles.H0Gauge] }]; });
         var left = TestProfiles.FremoSingle().With(edited => { edited.Tracks = [new() { Offset = -20, Gauges = [TestProfiles.H0Gauge] }]; });
         Assert.AreEqual(JointFit.Fits, Evaluate(right, left).Fit);
-        Assert.AreEqual(JointFit.Incompatible, Evaluate(right, right).Fit);
+        Assert.AreEqual(JointFit.FitsWithClamps, Evaluate(right, right).Fit);
         Assert.AreEqual(JointFit.Fits, Evaluate(right, right, Normal, Mirrored).Fit);
     }
 
@@ -200,11 +200,11 @@ public sealed class JointFitEvaluatorTests
     }
 
     [TestMethod]
-    public void MissingScrewHolesWithoutPatternAreUnknownAndBolted()
+    public void MissingScrewHolesWithoutPatternAreUnknownAndNeedClamps()
     {
         var result = Evaluate(TestProfiles.WithoutScrewHoles(null), TestProfiles.FremoSingle());
-        Assert.AreEqual(JointFit.Fits, result.Fit);
-        Assert.AreEqual(JoinMethod.Bolted, result.JoinMethod);
+        Assert.AreEqual(JointFit.FitsWithClamps, result.Fit);
+        Assert.AreEqual(JoinMethod.Clamped, result.JoinMethod);
         Assert.IsTrue(result.Differences.HasFlag(FitDifferences.ScrewHolesUnknown));
     }
 
@@ -221,10 +221,10 @@ public sealed class JointFitEvaluatorTests
     }
 
     [TestMethod]
-    public void MissingGroundLineIsNotAMismatch()
+    public void MissingGroundLineIsAMismatch()
     {
         var result = Evaluate(TestProfiles.FremoSingle().With(edited => { edited.GroundLine = null; }), TestProfiles.Asymmetric());
-        Assert.AreEqual(JointFit.Fits, result.Fit);
+        Assert.AreEqual(JointFit.FitsWithMismatch, result.Fit);
         Assert.IsTrue(result.Differences.HasFlag(FitDifferences.GroundLineUnknown));
         Assert.IsNull(result.GroundLineDeviation);
     }

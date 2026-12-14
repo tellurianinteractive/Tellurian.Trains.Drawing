@@ -41,13 +41,20 @@ public sealed class LayoutJoints
     private readonly List<ExitReference> _missing = [];
     private readonly Dictionary<int, PlacedModule> _modules;
 
-    private LayoutJoints(IEnumerable<PlacedModule> modules) => _modules = modules.DistinctBy(m => m.Id).ToDictionary(m => m.Id);
+    private readonly Func<Guid, EndProfile?> _endProfiles;
+    private readonly Dictionary<ExitReference, Pose?> _poses = [];
+
+    private LayoutJoints(LayoutDrawingContent layout)
+    {
+        _modules = layout.Modules.DistinctBy(m => m.Id).ToDictionary(m => m.Id);
+        _endProfiles = layout.FindEndProfile;
+    }
 
     /// <summary>The joints of <paramref name="layout"/>'s lines; those that name modules or ends that don't exist are left out.</summary>
     public static LayoutJoints Of(LayoutDrawingContent layout)
     {
         ArgumentNullException.ThrowIfNull(layout);
-        var joints = new LayoutJoints(layout.Modules);
+        var joints = new LayoutJoints(layout);
         foreach (var entry in layout.Lines.SelectMany(l => l.Entries))
             if (joints._modules.ContainsKey(entry.ModuleId) && !joints._members.Contains(entry.ModuleId)) joints._members.Add(entry.ModuleId);
         foreach (var line in layout.Lines.Where(l => l.Entries.Count > 0))
@@ -152,8 +159,13 @@ public sealed class LayoutJoints
         return placed;
     }
 
-    /// <summary>The pose of an end in its module's drawing.</summary>
-    public Pose? PoseOf(ExitReference exit) => _modules.TryGetValue(exit.ModuleId, out var module) ? exit.Place.In(module.Module.Drawing)?.Pose : null;
+    /// <summary>Where a module is joined at an end, in its drawing: at the middle of its tracks (<see cref="ModuleGeometry.JoinPose"/>).</summary>
+    public Pose? PoseOf(ExitReference exit)
+    {
+        if (_poses.TryGetValue(exit, out var known)) return known;
+        return _poses[exit] = _modules.TryGetValue(exit.ModuleId, out var module) && exit.Place.In(module.Module.Drawing) is { } end
+            ? ModuleGeometry.JoinPose(module.Module.Drawing, end, _endProfiles) : null;
+    }
 
     /// <summary>
     /// Makes the lines of <paramref name="layout"/> these joints: for each group a main line, and branches from it. The lines stay as

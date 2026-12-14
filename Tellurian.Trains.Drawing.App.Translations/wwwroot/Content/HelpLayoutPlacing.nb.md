@@ -28,9 +28,9 @@ To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller l
 
 ## Hvordan skjøtene passer
 
-- Grønn med hake: de passer.
-- Gul med utropstegn: de passer, men endeprofilene er ulike.
-- Gul med tvinge: det trengs tvinger.
+- Grønn med hake: minst to skruehull stemmer overens, landskapet passer, og sporene møtes.
+- Gul med utropstegn: de kan skrus sammen, men landskapet passer ikke, f.eks. når den ene av to like endeprofiler er snudd den andre veien.
+- Gul med tvinge: skruehullene stemmer ikke overens, så det trengs tvinger.
 - Rød med kryss: de passer ikke.
 - Lilla med to streker: en ende har ingen endeprofil, men sporene flukter. Gjør de ikke det, er skjøten rød.
 - Grå med spørsmålstegn: den kan ikke kontrolleres.

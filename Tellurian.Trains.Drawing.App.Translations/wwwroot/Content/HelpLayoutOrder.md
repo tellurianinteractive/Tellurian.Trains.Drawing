@@ -10,3 +10,5 @@ The layout is built here: each line is a list of its modules in the order they s
 - **Branches** have lists of their own, under the line they start from. A station with a free third end has a box to drag the first module of a branch to. When you move a station, its branches go along.
 
 Put the modules in the order you want, whether they fit or not. The mark before a module shows how it fits the one before it; click the mark when you want to look at that joint. All that needs attention is in *Checks*.
+
+A module whose end plates have no end profiles yet, such as one imported from a drawing, is joined where its tracks reach the end plates. Its joints are purple when the tracks line up.

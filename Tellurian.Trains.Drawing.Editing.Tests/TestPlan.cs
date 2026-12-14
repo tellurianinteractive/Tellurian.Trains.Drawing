@@ -68,5 +68,7 @@ internal static class TestPlan
         Designation = designation,
         Scale = "H0",
         Tracks = [.. offsets.Select(o => new EndProfileTrack { Offset = o, Gauges = [16.5] })],
+        GroundLine = PathDrawing.Polyline([new(-ModuleWidth / 2, -4), new(ModuleWidth / 2, -4)]),
+        ScrewHoles = [new(new(-100, -56), 12), new(new(100, -56), 12)],
     };
 }
