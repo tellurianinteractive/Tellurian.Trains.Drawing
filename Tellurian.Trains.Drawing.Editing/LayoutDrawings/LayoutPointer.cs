@@ -1,0 +1,144 @@
+using Tellurian.Trains.Drawing.Editing.Commands;
+using Tellurian.Trains.Models.Drawings.Geometry;
+
+namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
+
+/// <summary>
+/// What is chosen in a layout drawing and what the pointer does in it: a click chooses a free end (where the next module is
+/// joined), a joint or a module, and a drag of a module moves its whole connected group (HP-5), which snaps to a free end of
+/// another group and is joined to it when released.
+/// </summary>
+public sealed class LayoutPointer
+{
+    private SceneModule? _pressed;
+    private Point _from;
+
+    /// <summary>The chosen module, placed or not.</summary>
+    public int? ModuleId { get; private set; }
+
+    /// <summary>The chosen free end, where the next module is joined.</summary>
+    public ExitReference? FreeEnd { get; private set; }
+
+    /// <summary>An end of the chosen joint, where a module can be inserted.</summary>
+    public ExitReference? Joint { get; private set; }
+
+    /// <summary>The main line of the group being dragged; null when none is.</summary>
+    public int? MovingGroup { get; private set; }
+
+    /// <summary>How the dragged group is moved now.</summary>
+    public Transform Movement { get; private set; } = Transform.Identity;
+
+    /// <summary>The ends that the dragged group is joined by when it is released here.</summary>
+    public LayoutSnap? Snap { get; private set; }
+
+    /// <summary>How far from the middle of an end its mark is, so that the marks of two ends that meet don't cover each other, in parts of the tolerance.</summary>
+    public const double EndMarkOffset = 1;
+
+    /// <summary>Where the mark of a free end is, for marks of <paramref name="size"/> mm.</summary>
+    public static Point MarkOf(SceneEnd end, double size)
+    {
+        ArgumentNullException.ThrowIfNull(end);
+        return end.Pose.Position + end.Pose.Forward * (size * EndMarkOffset);
+    }
+
+    /// <summary>Chooses a module, e.g. in the list; null chooses nothing.</summary>
+    public void SelectModule(int? moduleId)
+    {
+        ModuleId = moduleId;
+        Joint = null;
+    }
+
+    /// <summary>Chooses a free end; its module isn't chosen, so that the one to be joined can be.</summary>
+    public void SelectFreeEnd(ExitReference? exit)
+    {
+        FreeEnd = exit;
+        Joint = null;
+    }
+
+    /// <summary>Chooses the joint of <paramref name="exit"/>.</summary>
+    public void SelectJoint(ExitReference? exit)
+    {
+        Joint = exit;
+        if (exit is null) return;
+        FreeEnd = null;
+        ModuleId = null;
+    }
+
+    /// <summary>Chooses nothing, and puts a dragged group back.</summary>
+    public void Cancel()
+    {
+        EndDrag();
+        ModuleId = null;
+        FreeEnd = null;
+        Joint = null;
+    }
+
+    /// <summary>Lets go of what isn't there any more in <paramref name="scene"/>, e.g. after undo.</summary>
+    public void Refresh(LayoutDrawing plan, LayoutScene scene)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        ArgumentNullException.ThrowIfNull(scene);
+        if (ModuleId is int id && plan.Layout.FindModule(id) is null) ModuleId = null;
+        if (scene.FindFreeEnd(FreeEnd) is null) FreeEnd = null;
+        if (scene.FindJoint(Joint) is null) Joint = null;
+    }
+
+    /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them.</summary>
+    public void Down(LayoutScene scene, Point point, double tolerance)
+    {
+        ArgumentNullException.ThrowIfNull(scene);
+        EndDrag();
+        var end = scene.FreeEnds.Select(e => (Mark: (object)e, Distance: MarkOf(e, tolerance).DistanceTo(point)));
+        var joint = scene.Joints.Select(j => (Mark: (object)j, Distance: j.Pose.Position.DistanceTo(point)));
+        switch (end.Concat(joint).Where(m => m.Distance <= tolerance).OrderBy(m => m.Distance).Select(m => m.Mark).FirstOrDefault())
+        {
+            case SceneEnd free:
+                SelectFreeEnd(free.Exit);
+                return;
+            case SceneJoint joined:
+                SelectJoint(joined.Check.First);
+                return;
+        }
+        if (scene.ModuleAt(point) is not { } module)
+        {
+            Cancel();
+            return;
+        }
+        SelectModule(module.Id);
+        _pressed = module;
+        _from = point;
+    }
+
+    /// <summary>The pointer is moved to <paramref name="point"/>; with a module pressed, its group follows when it has moved more than <paramref name="tolerance"/> mm.</summary>
+    /// <returns>Whether there is something else to show.</returns>
+    public bool Move(LayoutDrawing plan, LayoutScene scene, Point point, double tolerance)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        ArgumentNullException.ThrowIfNull(scene);
+        if (_pressed is null) return false;
+        var offset = point - _from;
+        if (MovingGroup is null && (offset.Length <= tolerance || LayoutPlanCommands.AnchorOf(plan, _pressed.Id) is not { IsLocked: false })) return false;
+        MovingGroup = _pressed.Group;
+        Snap = scene.Snap(_pressed.Group, offset, 2 * tolerance);
+        Movement = Snap?.Movement ?? new Transform(Angle.Zero, offset);
+        return true;
+    }
+
+    /// <summary>The pointer is released: the command that makes the drag, or null when nothing was dragged.</summary>
+    public IEditCommand<LayoutDrawing>? Up()
+    {
+        var command = _pressed is null || MovingGroup is null ? null
+            : Snap is { } snap ? LayoutPlanCommands.Join(snap.Moving, snap.Stationary)
+            : LayoutPlanCommands.MoveGroup(_pressed.Id, Movement.Translation);
+        EndDrag();
+        return command;
+    }
+
+    private void EndDrag()
+    {
+        _pressed = null;
+        MovingGroup = null;
+        Movement = Transform.Identity;
+        Snap = null;
+    }
+}
