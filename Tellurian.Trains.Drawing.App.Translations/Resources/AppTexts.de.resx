@@ -820,7 +820,7 @@
   <data name="LayoutOrderPane" xml:space="preserve"><value>Reihenfolge der Module</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Prüfungen</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Beginne mit einem Modul, dessen Platz feststeht, oft dem größten Bahnhof: Drücke Platzieren neben ihm in der Liste der Module.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicke auf ein +, wo das nächste Modul angesetzt werden soll, auf einen Stoß, um dort ein Modul einzufügen, oder auf ein Modul, um es zu ändern. Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicke auf ein +, wo das nächste Modul angesetzt werden soll, auf einen Stoß, um dort ein Modul einzufügen, oder auf ein Modul, um es zu ändern. Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist. Ziehe am runden Pfeil, um alles zu drehen.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Platzieren</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Einzeln in der Mitte des gezeigten Ausschnitts platzieren. Wähle zuerst ein freies Ende, um es stattdessen dort anzusetzen.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Ansetzen</value></data>
@@ -832,7 +832,8 @@
   <data name="OnlyUnplaced" xml:space="preserve"><value>Nur nicht platzierte ({0})</value></data>
   <data name="CannotJoinModule" xml:space="preserve"><value>{0} kann dort nicht angesetzt werden. Es muss mit seinem ersten linken oder rechten Ende angesetzt werden.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Freies Ende. Klicke, um das nächste Modul hier anzusetzen.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>Die Gruppe wird nach diesem Modul platziert</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Ziehe daran, um die Gruppe zu verschieben. Die Gruppe wird nach diesem Modul platziert</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Ziehen, um die Gruppe um dieses Modul zu drehen</value></data>
   <data name="AnchorLocked" xml:space="preserve"><value>Die Gruppe ist an ihrem Platz gesperrt</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>linkes Ende</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>rechtes Ende</value></data>

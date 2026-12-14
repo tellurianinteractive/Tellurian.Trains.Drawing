@@ -12,7 +12,8 @@ En modul med tre eller fler ändar har ett **+** vid var och en. Arbeta utåt fr
 
 ## Ändra den
 
-- **Dra en modul** för att flytta allt som sitter ihop med den.
+- **Dra en modul**, eller ankarmärket, för att flytta allt som sitter ihop med den.
+- **Vrid gruppen** genom att dra i den runda pilen som sticker ut från dess ankarmodul. Den vrids runt den modulen och hålls kvar vid var 15:e grad; vinkeln visas medan du vrider. Du kan göra båda när som helst medan banan växer. En låst grupp har ingen rund pil.
 - **Klicka på en skarv** för att se hur den passar, för att **dela** där eller för att **sätta in** en modul från listan mellan de två.
 - **Klicka på en modul** för att vända den, flytta den längs linjen eller ta ut den, i panelen *Vald modul*.
 - **Ångra** tar tillbaka en ändring i taget. **Välj bort** (Escape) väljer bort allt.

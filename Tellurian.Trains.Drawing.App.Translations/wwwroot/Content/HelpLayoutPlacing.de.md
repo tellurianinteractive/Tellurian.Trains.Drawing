@@ -12,7 +12,8 @@ Ein Modul mit drei oder mehr Enden hat an jedem ein **+**. Arbeite von allen End
 
 ## Ändern
 
-- **Ziehe ein Modul**, um alles zu verschieben, was mit ihm verbunden ist.
+- **Ziehe ein Modul** oder das Ankersymbol, um alles zu verschieben, was mit ihm verbunden ist.
+- **Drehe die Gruppe**, indem du am runden Pfeil ziehst, der von ihrem Ankermodul absteht. Sie dreht sich um dieses Modul und rastet alle 15° ein; der Winkel wird beim Drehen angezeigt. Beides geht jederzeit, während die Anlage wächst. Eine gesperrte Gruppe hat keinen runden Pfeil.
 - **Klicke auf einen Stoß**, um zu sehen, wie er passt, um dort zu **trennen** oder um ein Modul aus der Liste dazwischen **einzufügen**.
 - **Klicke auf ein Modul**, um es im Bereich *Ausgewähltes Modul* umzudrehen, entlang der Strecke zu verschieben oder herauszunehmen.
 - **Rückgängig** nimmt eine Änderung nach der anderen zurück. **Auswahl aufheben** (Escape) wählt alles ab.

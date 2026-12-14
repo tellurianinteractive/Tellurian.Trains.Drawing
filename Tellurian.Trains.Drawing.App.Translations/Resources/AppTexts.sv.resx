@@ -820,7 +820,7 @@
   <data name="LayoutOrderPane" xml:space="preserve"><value>Modulernas ordning</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Börja med en modul vars plats är given, ofta den största stationen: tryck på Placera vid den i listan över moduler.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicka på ett + där nästa modul ska kopplas, på en skarv för att sätta in en modul där, eller på en modul för att ändra den. Dra en modul för att flytta allt som sitter ihop med den.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicka på ett + där nästa modul ska kopplas, på en skarv för att sätta in en modul där, eller på en modul för att ändra den. Dra en modul för att flytta allt som sitter ihop med den. Dra i den runda pilen för att vrida allt.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Placera</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Placera den för sig själv mitt i det som visas. Välj först en fri ände för att i stället koppla den där.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Koppla</value></data>
@@ -832,7 +832,8 @@
   <data name="OnlyUnplaced" xml:space="preserve"><value>Bara de som inte är placerade ({0})</value></data>
   <data name="CannotJoinModule" xml:space="preserve"><value>{0} kan inte kopplas där. Den måste kopplas med sin första vänstra eller högra ände.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Fri ände. Klicka för att koppla nästa modul här.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>Gruppen placeras efter den här modulen</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Dra det för att flytta gruppen. Gruppen placeras efter den här modulen</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Dra för att vrida gruppen runt den här modulen</value></data>
   <data name="AnchorLocked" xml:space="preserve"><value>Gruppen är låst på sin plats</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>vänster ände</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>höger ände</value></data>

@@ -5,13 +5,14 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 
 /// <summary>
 /// What is chosen in a layout drawing and what the pointer does in it: a click chooses a free end (where the next module is
-/// joined), a joint or a module, and a drag of a module moves its whole connected group (HP-5), which snaps to a free end of
-/// another group and is joined to it when released.
+/// joined), a joint or a module, and a drag of any of them, or of the mark of the anchor, moves the whole connected group (HP-5),
+/// which snaps to a free end of another group and is joined to it when released. A drag of the group's handle turns it.
 /// </summary>
 public sealed class LayoutPointer
 {
     private SceneModule? _pressed;
     private Point _from;
+    private TurnHandle? _handle;
 
     /// <summary>The chosen module, placed or not.</summary>
     public int? ModuleId { get; private set; }
@@ -22,11 +23,14 @@ public sealed class LayoutPointer
     /// <summary>An end of the chosen joint, where a module can be inserted.</summary>
     public ExitReference? Joint { get; private set; }
 
-    /// <summary>The main line of the group being dragged; null when none is.</summary>
+    /// <summary>The main line of the group being dragged or turned; null when none is.</summary>
     public int? MovingGroup { get; private set; }
 
     /// <summary>How the dragged group is moved now.</summary>
     public Transform Movement { get; private set; } = Transform.Identity;
+
+    /// <summary>The handle that a group is being turned by; null when none is.</summary>
+    public TurnHandle? Turning => MovingGroup is null ? null : _handle;
 
     /// <summary>The ends that the dragged group is joined by when it is released here.</summary>
     public LayoutSnap? Snap { get; private set; }
@@ -39,6 +43,13 @@ public sealed class LayoutPointer
     {
         ArgumentNullException.ThrowIfNull(end);
         return end.Pose.Position + end.Pose.Forward * (size * EndMarkOffset);
+    }
+
+    /// <summary>Where the mark of a group's anchor module is: a little inside the corner that is uppermost to the left, where no joint mark is.</summary>
+    public static Point? AnchorMarkOf(SceneModule module)
+    {
+        ArgumentNullException.ThrowIfNull(module);
+        return module.Outline is { } outline ? Point.Lerp(outline.Points.MinBy(p => p.X - p.Y), outline.Centroid, 0.06) : null;
     }
 
     /// <summary>Chooses a module, e.g. in the list; null chooses nothing.</summary>
@@ -84,19 +95,35 @@ public sealed class LayoutPointer
     }
 
     /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them.</summary>
-    public void Down(LayoutScene scene, Point point, double tolerance)
+    public void Down(LayoutDrawing plan, LayoutScene scene, Point point, double tolerance)
     {
+        ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
         EndDrag();
         var end = scene.FreeEnds.Select(e => (Mark: (object)e, Distance: MarkOf(e, tolerance).DistanceTo(point)));
         var joint = scene.Joints.Select(j => (Mark: (object)j, Distance: j.Pose.Position.DistanceTo(point)));
-        switch (end.Concat(joint).Where(m => m.Distance <= tolerance).OrderBy(m => m.Distance).Select(m => m.Mark).FirstOrDefault())
+        var anchor = plan.Anchors.Select(a => scene.Find(a.ModuleId)).OfType<SceneModule>().Where(m => m.Outline is not null)
+            .Select(m => (Mark: (object)m, Distance: AnchorMarkOf(m)!.Value.DistanceTo(point)));
+        var handle = TurnHandle.Of(plan, scene, tolerance).Select(h => (Mark: (object)h, Distance: h.Grip.DistanceTo(point)));
+        _from = point;
+        switch (end.Concat(joint).Concat(handle).Concat(anchor).Where(m => m.Distance <= tolerance).OrderBy(m => m.Distance).Select(m => m.Mark).FirstOrDefault())
         {
             case SceneEnd free:
                 SelectFreeEnd(free.Exit);
+                _pressed = scene.Find(free.Exit.ModuleId);
                 return;
             case SceneJoint joined:
                 SelectJoint(joined.Check.First);
+                _pressed = scene.Find(joined.Check.First.ModuleId);
+                return;
+            case TurnHandle turned:
+                SelectModule(turned.Module.Id);
+                _pressed = turned.Module;
+                _handle = turned;
+                return;
+            case SceneModule placedBy:
+                SelectModule(placedBy.Id);
+                _pressed = placedBy;
                 return;
         }
         if (scene.ModuleAt(point) is not { } module)
@@ -106,10 +133,9 @@ public sealed class LayoutPointer
         }
         SelectModule(module.Id);
         _pressed = module;
-        _from = point;
     }
 
-    /// <summary>The pointer is moved to <paramref name="point"/>; with a module pressed, its group follows when it has moved more than <paramref name="tolerance"/> mm.</summary>
+    /// <summary>The pointer is moved to <paramref name="point"/>; with a module or a mark pressed, its group follows, or turns by its handle, when it has moved more than <paramref name="tolerance"/> mm.</summary>
     /// <returns>Whether there is something else to show.</returns>
     public bool Move(LayoutDrawing plan, LayoutScene scene, Point point, double tolerance)
     {
@@ -119,6 +145,11 @@ public sealed class LayoutPointer
         var offset = point - _from;
         if (MovingGroup is null && (offset.Length <= tolerance || LayoutPlanCommands.AnchorOf(plan, _pressed.Id) is not { IsLocked: false })) return false;
         MovingGroup = _pressed.Group;
+        if (_handle is { } handle)
+        {
+            Movement = handle.Turn(_from, point);
+            return true;
+        }
         Snap = scene.Snap(_pressed.Group, offset, 2 * tolerance);
         Movement = Snap?.Movement ?? new Transform(Angle.Zero, offset);
         return true;
@@ -128,6 +159,7 @@ public sealed class LayoutPointer
     public IEditCommand<LayoutDrawing>? Up()
     {
         var command = _pressed is null || MovingGroup is null ? null
+            : _handle is { } handle ? LayoutPlanCommands.TurnGroup(_pressed.Id, Movement.Rotation, handle.Centre)
             : Snap is { } snap ? LayoutPlanCommands.Join(snap.Moving, snap.Stationary)
             : LayoutPlanCommands.MoveGroup(_pressed.Id, Movement.Translation);
         EndDrag();
@@ -137,6 +169,7 @@ public sealed class LayoutPointer
     private void EndDrag()
     {
         _pressed = null;
+        _handle = null;
         MovingGroup = null;
         Movement = Transform.Identity;
         Snap = null;

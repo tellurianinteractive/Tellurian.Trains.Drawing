@@ -25,20 +25,20 @@ public sealed class LayoutPointerTests
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
-        pointer.Down(scene, new(5400, 3100), Near);
+        pointer.Down(plan, scene, new(5400, 3100), Near);
         Assert.AreEqual(a, pointer.ModuleId);
         Assert.IsNull(pointer.Up());
 
-        pointer.Down(scene, new(7000 + Near, 3000), Near);
+        pointer.Down(plan, scene, new(7000 + Near, 3000), Near);
         Assert.AreEqual(Right(b), pointer.FreeEnd);
         Assert.AreEqual(a, pointer.ModuleId, "the module stays chosen");
 
-        pointer.Down(scene, new(6000, 3010), Near);
+        pointer.Down(plan, scene, new(6000, 3010), Near);
         Assert.AreEqual(Right(a), pointer.Joint);
         Assert.IsNull(pointer.FreeEnd);
         Assert.IsNull(pointer.ModuleId);
 
-        pointer.Down(scene, new(1000, 1000), Near);
+        pointer.Down(plan, scene, new(1000, 1000), Near);
         Assert.IsNull(pointer.Joint);
     }
 
@@ -49,7 +49,7 @@ public sealed class LayoutPointerTests
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
-        pointer.Down(scene, new(6400, 3100), Near);
+        pointer.Down(plan, scene, new(6400, 3100), Near);
         Assert.IsFalse(pointer.Move(plan, scene, new(6410, 3100), Near), "a click isn't a drag");
         Assert.IsTrue(pointer.Move(plan, scene, new(6400, 4100), Near));
         Assert.AreEqual(scene.Find(a)!.Group, pointer.MovingGroup);
@@ -62,6 +62,76 @@ public sealed class LayoutPointerTests
         Assert.IsTrue(placement.Find(c)!.Pose.Position.IsCloseTo(new(5000, 6000)));
     }
 
+    /// <summary>The middle of the anchor of the first group, a straight from (5000, 3000).</summary>
+    private static readonly Point Middle = new(5500, 3000);
+
+    [TestMethod]
+    public void TheMarksMoveTheGroupToo()
+    {
+        var (plan, a, b, _) = Plan();
+        var scene = LayoutScene.Of(plan);
+        var anchorMark = LayoutPointer.AnchorMarkOf(scene.Find(a)!)!.Value;
+        var freeEnd = LayoutPointer.MarkOf(scene.FindFreeEnd(Right(b))!, Near);
+        foreach (var mark in new[] { anchorMark, freeEnd, new Point(6000, 3000) })
+        {
+            var pointer = new LayoutPointer();
+            pointer.Down(plan, scene, mark, Near);
+            Assert.IsTrue(pointer.Move(plan, scene, mark + new Vector(0, -1000), Near));
+            var moved = plan.Do(pointer.Up()!);
+
+            Assert.IsTrue(moved.Placement().Find(a)!.Pose.Position.IsCloseTo(new(5000, 2000)), $"dragged at {mark}");
+        }
+    }
+
+    [TestMethod]
+    public void TheMarkOfTheAnchorChoosesIt()
+    {
+        var (plan, a, _, _) = Plan();
+        var scene = LayoutScene.Of(plan);
+        var pointer = new LayoutPointer();
+
+        pointer.Down(plan, scene, LayoutPointer.AnchorMarkOf(scene.Find(a)!)!.Value + new Vector(-40, 20), Near);
+
+        Assert.AreEqual(a, pointer.ModuleId);
+        Assert.IsNull(pointer.Up());
+    }
+
+    [TestMethod]
+    [DataRow(90, 90)]
+    [DataRow(43, 45, DisplayName = "held at every 15°")]
+    [DataRow(37.4, 37, DisplayName = "else whole degrees")]
+    [DataRow(-170, -170)]
+    [DataRow(179, 180)]
+    public void TheHandleTurnsTheWholeGroupAroundTheAnchor(double dragged, double expected)
+    {
+        var (plan, a, b, c) = Plan();
+        var scene = LayoutScene.Of(plan);
+        var handle = TurnHandle.Of(plan, scene, Near).Single(h => h.Module.Id == a);
+        Assert.IsTrue(handle.Centre.IsCloseTo(Middle));
+        var pointer = new LayoutPointer();
+
+        pointer.Down(plan, scene, handle.Grip, Near);
+        Assert.IsTrue(pointer.Move(plan, scene, Middle + (handle.Grip - Middle).Rotated(new(dragged)), Near));
+        Assert.IsNotNull(pointer.Turning);
+        Assert.IsTrue(pointer.Movement.Apply(Middle).IsCloseTo(Middle));
+        var turned = plan.Do(pointer.Up()!);
+
+        Assert.IsNull(pointer.Turning);
+        var placement = turned.Placement();
+        Assert.IsTrue(placement.Find(a)!.Pose.Heading.IsCloseTo(new(expected)));
+        Assert.IsTrue(placement.Find(b)!.Pose.Position.IsCloseTo(Middle + new Vector(500, 0).Rotated(new(expected))));
+        Assert.IsTrue(placement.Find(c)!.Pose.Position.IsCloseTo(new(5000, 6000)), "the other group stays");
+    }
+
+    [TestMethod]
+    public void ALockedGroupHasNoHandle()
+    {
+        var (plan, a, _, c) = Plan();
+        plan = plan.Do(ChangeAnchor(a, anchor => anchor.IsLocked = true));
+
+        Assert.AreEqual(c, TurnHandle.Of(plan, LayoutScene.Of(plan), Near).Single().Module.Id);
+    }
+
     [TestMethod]
     public void ADragToAnotherGroupJoinsThem()
     {
@@ -69,7 +139,7 @@ public sealed class LayoutPointerTests
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
-        pointer.Down(scene, new(5500, 6000), Near);
+        pointer.Down(plan, scene, new(5500, 6000), Near);
         pointer.Move(plan, scene, new(7560, 3040), Near);
         Assert.IsNotNull(pointer.Snap);
         var joined = plan.Do(pointer.Up()!);
@@ -87,7 +157,7 @@ public sealed class LayoutPointerTests
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
-        pointer.Down(scene, new(5500, 6000), Near);
+        pointer.Down(plan, scene, new(5500, 6000), Near);
 
         Assert.IsFalse(pointer.Move(plan, scene, new(5500, 7000), Near));
         Assert.IsNull(pointer.Up());

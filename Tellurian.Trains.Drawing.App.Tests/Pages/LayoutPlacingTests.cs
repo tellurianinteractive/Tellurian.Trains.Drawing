@@ -4,6 +4,7 @@ using Tellurian.Trains.Drawing.App.Editors;
 using Tellurian.Trains.Drawing.App.Pages;
 using Tellurian.Trains.Drawing.App.Storage;
 using Tellurian.Trains.Drawing.App.Translations;
+using Tellurian.Trains.Drawing.Components.Layouts;
 using Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 using Tellurian.Trains.Models.Drawings.Geometry;
 
@@ -126,6 +127,30 @@ public sealed class LayoutPlacingTests
 
         Assert.HasCount(1, Current(page).Anchors);
         CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page));
+    }
+
+    [TestMethod]
+    public async Task AGroupIsTurnedByItsHandle()
+    {
+        await using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        Place(page, "Beta");
+        var view = page.FindComponent<LayoutPlanView>().Instance;
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+        var handle = TurnHandle.Of(Current(page), LayoutScene.Of(Current(page)), page.FindComponent<LayoutMarks>().Instance.Tolerance).Single();
+        var to = handle.Centre + (handle.Grip - handle.Centre).Rotated(new(30));
+        Assert.HasCount(1, page.FindAll(".turn-handle"));
+
+        await page.InvokeAsync(() => canvas.PointerDown(handle.Grip.X, handle.Grip.Y, 0, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerMove(to.X, to.Y, 100, 0, -1, 1, 0, "mouse"));
+        Assert.AreEqual("30°", page.Find(".turn-angle").TextContent.Trim());
+        await page.InvokeAsync(() => canvas.PointerUp(to.X, to.Y, 100, 0, 0, 0, 0, "mouse"));
+
+        Assert.IsNull(view.Pointer.Turning);
+        Assert.AreEqual(30, Current(page).Anchors.Single().Pose.Heading.Degrees, 1e-6);
+        page.Find("#undo").Click();
+        Assert.AreEqual(0, Current(page).Anchors.Single().Pose.Heading.Degrees, 1e-6);
     }
 
     [TestMethod]

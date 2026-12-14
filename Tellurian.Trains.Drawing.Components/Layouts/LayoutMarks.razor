@@ -8,11 +8,28 @@
     {
         <DimensionLine Dimension="new() { Start = aisle.At, End = aisle.To!.Value, Kind = DimensionKind.Aligned }" TextSize="Size * 1.4" Format="MeasureFormat" Stroke="#b35c00" Class="narrow-aisle" />
     }
+    @foreach (var handle in TurnHandle.Of(Plan, Scene, Tolerance).Where(h => h.Module.Group != MovingGroup || Turning is not null))
+    {
+        var isTurning = Turning is not null && handle.Module.Group == MovingGroup;
+        var movement = isTurning ? Movement : Transform.Identity;
+        var grip = movement.Apply(handle.Grip);
+        var centre = movement.Apply(handle.Centre);
+        <line class="turn-line" x1="@SvgPath.Number(centre.X)" y1="@SvgPath.Number(centre.Y)" x2="@SvgPath.Number(grip.X)" y2="@SvgPath.Number(grip.Y)" stroke="#1d232b" stroke-width="1.5" stroke-dasharray="4 3" />
+        <g class="@(isTurning ? "turn-handle turning" : "turn-handle")" transform="@At(grip)">
+            <title>@TurnText</title>
+            <circle r="1" fill="white" stroke="#1d232b" stroke-width="1.5" />
+            <path d="M.5 .25A.56 .56 0 1 1 .5-.25M.58-.62V-.2H.16" fill="none" stroke="#1d232b" stroke-width="1.5" />
+        </g>
+        @if (isTurning)
+        {
+            <WorldText At="grip + new Vector(0, Size * 2.4)" Text="@($"{SvgPath.Number((handle.Module.Placement.Rotation + movement.Rotation).Signed.Degrees)}°")" Size="Size * 2" FontWeight="bold" Class="turn-angle" />
+        }
+    }
     @foreach (var anchor in Plan.Anchors)
     {
-        @if (Scene.Find(anchor.ModuleId) is { Outline: { } outline } && Scene.Find(anchor.ModuleId)!.Group != MovingGroup)
+        @if (Scene.Find(anchor.ModuleId) is { } placedBy && placedBy.Group != MovingGroup && LayoutPointer.AnchorMarkOf(placedBy) is { } corner)
         {
-            <g class="anchor-mark" transform="@At(Corner(outline), 0.8)">
+            <g class="anchor-mark" transform="@At(corner)">
                 <title>@(anchor.IsLocked ? LockedText : AnchorText)</title>
                 <circle r="1" fill="white" stroke="#1d232b" stroke-width="1.5" />
                 @if (anchor.IsLocked)
@@ -78,6 +95,10 @@
     [Parameter] public int? MovingGroup { get; set; }
     [Parameter] public LayoutSnap? Snap { get; set; }
 
+    /// <summary>The handle that the moving group is being turned by, and how it is moved now.</summary>
+    [Parameter] public TurnHandle? Turning { get; set; }
+    [Parameter] public Transform Movement { get; set; } = Transform.Identity;
+
     [Parameter] public Func<double, string>? MeasureFormat { get; set; }
 
     /// <summary>The tooltips; the host passes their translations.</summary>
@@ -85,10 +106,8 @@
     [Parameter] public string? FreeEndText { get; set; }
     [Parameter] public string? AnchorText { get; set; }
     [Parameter] public string? LockedText { get; set; }
+    [Parameter] public string? TurnText { get; set; }
 
     private string At(Point point, double scale = 1) =>
         $"translate({SvgPath.Number(point.X)} {SvgPath.Number(point.Y)}) scale({SvgPath.Number(Size * scale)} {SvgPath.Number(-Size * scale)})";
-
-    /// <summary>A little inside the corner of the module that is uppermost to the left, where no joint mark is.</summary>
-    private Point Corner(Polyline outline) => Point.Lerp(outline.Points.MinBy(p => p.X - p.Y), outline.Centroid, 0.06);
 }

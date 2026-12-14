@@ -1417,6 +1417,18 @@ button.danger, a.button.danger {
     cursor: pointer;
 }
 
+.layout-marks .anchor-mark {
+    cursor: move;
+}
+
+.layout-marks .turn-handle {
+    cursor: grab;
+}
+
+.layout-marks .turn-line, .layout-marks .turn-angle {
+    pointer-events: none;
+}
+
 .layout-pointed {
     fill: none;
     stroke: var(--app-primary);

@@ -820,7 +820,7 @@
   <data name="LayoutOrderPane" xml:space="preserve"><value>Order of the modules</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Checks</value></data>
   <data name="PlacingHelp_First" xml:space="preserve"><value>Start with a module whose place is given, often the largest station: press Place beside it in the list of modules.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Click a + where the next module is to be joined, a joint to insert a module there, or a module to change it. Drag a module to move everything that is joined to it.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Click a + where the next module is to be joined, a joint to insert a module there, or a module to change it. Drag a module to move everything that is joined to it. Drag the round arrow to turn it.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Place</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Place it by itself in the middle of what is shown. Choose a free end first to join it there instead.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Join</value></data>
@@ -832,7 +832,8 @@
   <data name="OnlyUnplaced" xml:space="preserve"><value>Only those not placed ({0})</value></data>
   <data name="CannotJoinModule" xml:space="preserve"><value>{0} can't be joined there. It must be joined by its first left or right end.</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Free end. Click to join the next module here.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>The group is placed by this module</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Drag it to move the group. The group is placed by this module</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Drag to turn the group around this module</value></data>
   <data name="AnchorLocked" xml:space="preserve"><value>The group is locked in its place</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>left end</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>right end</value></data>

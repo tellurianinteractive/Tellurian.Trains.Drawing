@@ -12,7 +12,8 @@ Et modul med tre eller flere ender har et **+** ved hver af dem. Arbejd udad fra
 
 ## Ændr det
 
-- **Træk et modul** for at flytte alt, hvad der er koblet til det.
+- **Træk et modul**, eller ankermærket, for at flytte alt, hvad der er koblet til det.
+- **Drej gruppen** ved at trække i den runde pil, der stikker ud fra dens ankermodul. Den drejer om det modul og holdes fast for hver 15°; vinklen vises, mens du drejer. Du kan gøre begge dele når som helst, mens anlægget vokser. En låst gruppe har ingen rund pil.
 - **Klik på en samling** for at se, hvordan den passer, for at **dele** der eller for at **indsætte** et modul fra listen mellem de to.
 - **Klik på et modul** for at vende det, flytte det langs strækningen eller tage det ud, i panelet *Valgt modul*.
 - **Fortryd** tager én ændring tilbage ad gangen. **Fravælg** (Escape) fravælger alt.
