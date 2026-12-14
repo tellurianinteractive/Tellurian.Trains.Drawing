@@ -1,5 +1,11 @@
 # Versionsinformation
 
+## Version 0.23.0
+Utgiven 2026-12-14
+- I en banritning visar *Kopplad till* vid den valda modulen under *Linjer* vilken ände den är kopplad till, och du kan välja vilken annan fri ände som helst, t.ex. en av en stations tre ändar. Modulen flyttas genast dit, med det som sitter ihop med den.
+- En modul som läggs till kopplas alltid till linjen. Rutan för att börja en separat linje ligger för sig, och varje linje har en egen ruta för att lägga till en modul sist.
+- Ändar visas med sina namn från modulens ritning, även när du pekar på ett + i ritningen.
+
 ## Version 0.22.0
 Utgiven 2026-12-14
 - I en banritning ligger listan över moduler och linjernas listor sida vid sida, och var och en rullas för sig, så att en modul bara behöver dras en kort bit från den ena till den andra.

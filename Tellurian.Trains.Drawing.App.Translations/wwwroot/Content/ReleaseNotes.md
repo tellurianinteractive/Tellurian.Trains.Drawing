@@ -1,5 +1,11 @@
 # Release Notes
 
+## Release 0.23.0
+Released 2026-12-14
+- In a layout drawing, *Joined to* at the chosen module under *Lines* tells which end it is joined to, and you can choose any other free end, e.g. one of the three ends of a station. The module moves there at once, with what is joined to it.
+- A module that is added is always joined to the line. The box for starting a separate line is apart from the others, and each line has a box of its own for adding a module last.
+- Ends are shown with their names from the module's drawing, also when you point at a + in the drawing.
+
 ## Release 0.22.0
 Released 2026-12-14
 - In a layout drawing, the list of modules and the lists of lines are side by side, and each scrolls by itself, so that a module is dragged a short way from one to the other.

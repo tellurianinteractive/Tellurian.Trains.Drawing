@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## Version 0.23.0
+Veröffentlicht am 2026-12-14
+- In einer Anlagenzeichnung zeigt *Verbunden mit* beim gewählten Modul unter *Strecken*, mit welchem Ende es verbunden ist, und du kannst jedes andere freie Ende wählen, z. B. eines der drei Enden eines Bahnhofs. Das Modul kommt sofort dorthin, mit allem, was mit ihm verbunden ist.
+- Ein hinzugefügtes Modul wird immer an die Strecke angesetzt. Das Feld für eine separate Strecke steht für sich, und jede Strecke hat ein eigenes Feld, um ein Modul am Ende anzusetzen.
+- Enden werden mit ihren Namen aus der Zeichnung des Moduls gezeigt, auch wenn du in der Zeichnung auf ein + zeigst.
+
 ## Version 0.22.0
 Veröffentlicht am 2026-12-14
 - In einer Anlagenzeichnung stehen die Liste der Module und die Listen der Strecken nebeneinander, und jede wird für sich gescrollt, sodass ein Modul nur ein kurzes Stück von der einen in die andere gezogen wird.

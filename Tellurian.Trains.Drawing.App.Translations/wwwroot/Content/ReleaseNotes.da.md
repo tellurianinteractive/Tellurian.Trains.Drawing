@@ -1,5 +1,11 @@
 # Udgivelsesnoter
 
+## Version 0.23.0
+Udgivet 2026-12-14
+- I en anlægstegning viser *Koblet til* ved det valgte modul under *Strækninger*, hvilken ende det er koblet til, og du kan vælge en hvilken som helst anden fri ende, f.eks. en af en stations tre ender. Modulet flyttes straks dertil med det, der er koblet til det.
+- Et modul, der tilføjes, kobles altid til strækningen. Feltet til at begynde en separat strækning ligger for sig, og hver strækning har sit eget felt til at tilføje et modul til sidst.
+- Ender vises med deres navne fra modulets tegning, også når du peger på et + i tegningen.
+
 ## Version 0.22.0
 Udgivet 2026-12-14
 - I en anlægstegning er listen over moduler og strækningernes lister side om side, og hver af dem rulles for sig, så et modul kun skal trækkes et kort stykke fra den ene til den anden.

@@ -1,5 +1,11 @@
 # Versjonsmerknader
 
+## Versjon 0.23.0
+Utgitt 2026-12-14
+- I en anleggstegning viser *Koblet til* ved den valgte modulen under *Strekninger* hvilken ende den er koblet til, og du kan velge en hvilken som helst annen fri ende, f.eks. en av de tre endene på en stasjon. Modulen flyttes dit med en gang, med det som er koblet til den.
+- En modul som legges til, kobles alltid til strekningen. Feltet for å begynne en separat strekning ligger for seg selv, og hver strekning har sitt eget felt for å legge til en modul sist.
+- Ender vises med navnene fra modulens tegning, også når du peker på et + i tegningen.
+
 ## Versjon 0.22.0
 Utgitt 2026-12-14
 - I en anleggstegning er listen over moduler og listene over strekninger side om side, og hver av dem rulles for seg, så en modul bare trenger å dras et kort stykke fra den ene til den andre.
