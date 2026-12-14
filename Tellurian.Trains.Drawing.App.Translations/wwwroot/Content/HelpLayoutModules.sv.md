@@ -1,6 +1,6 @@
 # Moduler
 
-Panelen *Moduler* listar modulerna i banritningen. Välj en för att se dess ritning och redigera den. Att placera modulerna i lokalen kommer i en senare version.
+Panelen *Moduler* listar modulerna i banritningen. Välj en för att se dess ritning och redigera den. Tryck på **Placera** eller **Koppla** vid en modul för att placera den i lokalen; se *Placera moduler*. En bock visar att den är placerad, och **Bara de som inte är placerade** listar dem som är kvar.
 
 ## Lägg till moduler från filer
 

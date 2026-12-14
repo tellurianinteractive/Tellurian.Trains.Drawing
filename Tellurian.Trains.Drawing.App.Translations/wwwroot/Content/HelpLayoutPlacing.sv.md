@@ -1,0 +1,37 @@
+# Placera moduler
+
+Moduler kopplas ände mot ände, som när banan byggs upp. Du placerar en modul och kopplar de andra till den.
+
+## Bygg banan
+
+1. Tryck på **Placera** vid en modul i listan över moduler. Börja med en vars plats är given, ofta den största stationen. Den hamnar mitt i det som visas; dra den till sin plats, eller skriv var den är i panelen *Vald modul*.
+2. Nästa fria ände väljs av sig själv: dess **+** är ifyllt. Klicka på ett annat **+** för att fortsätta därifrån i stället, till exempel från en stations gren.
+3. Tryck på **Koppla** vid nästa modul. Den vänds så som det passar bäst, och dess fria ände väljs, så att du kan fortsätta med nästa.
+
+En modul med tre eller fler ändar har ett **+** vid var och en. Arbeta utåt från stationens alla ändar.
+
+## Ändra den
+
+- **Dra en modul** för att flytta allt som sitter ihop med den.
+- **Klicka på en skarv** för att se hur den passar, för att **dela** där eller för att **sätta in** en modul från listan mellan de två.
+- **Klicka på en modul** för att vända den, flytta den längs linjen eller ta ut den, i panelen *Vald modul*.
+- **Ångra** tar tillbaka en ändring i taget. **Välj bort** (Escape) väljer bort allt.
+
+## Flera grupper
+
+När inget är valt börjar **Placera** en ny grupp. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände**.
+
+Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga eller låta en gren gå ihop igen. Då flyttas inget, och glappet som blir kvar kontrolleras.
+
+## Hur skarvarna passar
+
+- Grön med en bock: de passar.
+- Gul med ett utropstecken: de passar, men ändprofilerna skiljer sig.
+- Gul med en tving: det behövs tvingar.
+- Röd med ett kryss: de passar inte.
+- Lila med två streck: en ände saknar ändprofil, men spåren linjerar. Gör de inte det är skarven röd.
+- Grå med ett frågetecken: den kan inte kontrolleras.
+
+## Skriv ut
+
+**Skriv ut** ger lokalen med alla moduler på en sida, med uppbyggnadsmåtten och de skarvar som behöver uppmärksamhet.

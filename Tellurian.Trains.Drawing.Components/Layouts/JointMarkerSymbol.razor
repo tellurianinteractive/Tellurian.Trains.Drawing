@@ -1,0 +1,34 @@
+@* How a joint fits (HP-11), as a round mark of radius 1 with Y down: always a symbol, never the colour alone. *@
+<circle r="1" fill="@Fill" stroke="white" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="@Symbol" fill="none" stroke="@Ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+
+@code {
+    private const string Dark = "#1d232b";
+    private const string Light = "#ffffff";
+    private const string Cross = "M-.4-.4 .4 .4M.4-.4-.4 .4";
+
+    [Parameter, EditorRequired] public JointMarker Marker { get; set; }
+
+    private string Fill => Marker switch
+    {
+        JointMarker.Fits => "#2f8f46",
+        JointMarker.FitsWithMismatch or JointMarker.FitsWithClamps => "#f2b705",
+        JointMarker.Incompatible or JointMarker.TracksNotAligned => "#b32121",
+        JointMarker.TracksAligned => "#7b3fa0",
+        _ => "#6b7480",
+    };
+
+    private string Ink => Marker is JointMarker.FitsWithMismatch or JointMarker.FitsWithClamps ? Dark : Light;
+
+    private string Symbol => Marker switch
+    {
+        JointMarker.Fits => "M-.45 .05-.1 .4 .5-.35",
+        JointMarker.FitsWithMismatch => "M0-.55V.15M0 .48V.5",
+        // A clamp: its frame, and the screw that closes it.
+        JointMarker.FitsWithClamps => "M.4-.12V-.5H-.4V.5H.4V.02M.2 .02H.6",
+        JointMarker.Incompatible or JointMarker.TracksNotAligned => Cross,
+        // Two tracks that run on.
+        JointMarker.TracksAligned => "M-.55-.2H.55M-.55 .2H.55",
+        _ => "M-.28-.28Q-.28-.58 0-.58 .3-.58 .3-.3 .3-.08 0 .05V.18M0 .5V.52",
+    };
+}

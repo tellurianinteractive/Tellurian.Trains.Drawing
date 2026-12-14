@@ -1,0 +1,37 @@
+# Plassere moduler
+
+Moduler kobles ende mot ende, som når anlegget settes opp. Du plasserer én modul og kobler de andre til den.
+
+## Bygg anlegget
+
+1. Trykk på **Plasser** ved en modul i listen over moduler. Begynn med en som har en gitt plass, ofte den største stasjonen. Den kommer midt i det som vises; dra den på plass, eller skriv hvor den er i panelet *Valgt modul*.
+2. Neste frie ende velges av seg selv: dens **+** er utfylt. Klikk på et annet **+** for å fortsette derfra i stedet, for eksempel fra grenen på en stasjon.
+3. Trykk på **Koble til** ved neste modul. Den snus slik det passer best, og den frie enden velges, slik at du kan fortsette med den neste.
+
+En modul med tre eller flere ender har et **+** ved hver av dem. Arbeid utover fra alle endene på stasjonen.
+
+## Endre det
+
+- **Dra en modul** for å flytte alt som er koblet til den.
+- **Klikk på en skjøt** for å se hvordan den passer, for å **dele** der eller for å **sette inn** en modul fra listen mellom de to.
+- **Klikk på en modul** for å snu den, flytte den langs strekningen eller ta den ut, i panelet *Valgt modul*.
+- **Angre** tar tilbake én endring om gangen. **Velg bort** (Escape) velger bort alt.
+
+## Flere grupper
+
+Når ingenting er valgt, begynner **Plasser** en ny gruppe. Dra en gruppe slik at en fri ende kommer nær en fri ende i en annen, så kobles de sammen når du slipper; en grønn ring viser hvor. Eller velg en fri ende, og en annen under **Eller koble til en annen fri ende**.
+
+To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller la en gren gå sammen igjen. Da flytter ingenting, og glippen som er igjen, kontrolleres.
+
+## Hvordan skjøtene passer
+
+- Grønn med hake: de passer.
+- Gul med utropstegn: de passer, men endeprofilene er ulike.
+- Gul med tvinge: det trengs tvinger.
+- Rød med kryss: de passer ikke.
+- Lilla med to streker: en ende har ingen endeprofil, men sporene flukter. Gjør de ikke det, er skjøten rød.
+- Grå med spørsmålstegn: den kan ikke kontrolleres.
+
+## Skriv ut
+
+**Skriv ut** gir lokalet med alle moduler på én side, med oppstillingsmålene og de skjøtene som krever oppmerksomhet.

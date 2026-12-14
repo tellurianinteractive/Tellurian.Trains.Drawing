@@ -1,0 +1,101 @@
+using System.Globalization;
+using Tellurian.Trains.Drawing.App.Translations;
+using Tellurian.Trains.Drawing.Editing.LayoutDrawings;
+
+namespace Tellurian.Trains.Drawing.App.Layouts;
+
+/// <summary>How modules, their ends, joints and findings of a layout drawing are written in the user's language.</summary>
+public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
+{
+    private const double MillimetresPerMetre = 1000;
+
+    /// <summary>The module's name; a question mark when it isn't there any more.</summary>
+    public string Module(int moduleId) => plan.Layout.FindModule(moduleId)?.Module.Title ?? "?";
+
+    /// <summary>An end by its side, with its number when the side has more than one: "right end 2".</summary>
+    public string End(ExitReference exit)
+    {
+        ArgumentNullException.ThrowIfNull(exit);
+        var side = texts[$"LayoutEnd_{exit.Side}"];
+        return exit.Number > 1 ? $"{side} {exit.Number.ToString(CultureInfo.CurrentCulture)}" : side;
+    }
+
+    /// <summary>An end with its module: "Grönköping, right end 2".</summary>
+    public string EndOfModule(ExitReference exit)
+    {
+        ArgumentNullException.ThrowIfNull(exit);
+        return $"{Module(exit.ModuleId)}, {End(exit)}";
+    }
+
+    /// <summary>The two modules that a joint joins and how they fit.</summary>
+    public string Joint(SceneJoint joint)
+    {
+        ArgumentNullException.ThrowIfNull(joint);
+        return $"{Module(joint.Check.First.ModuleId)} – {Module(joint.Check.Second.ModuleId)}: {Fit(joint)}";
+    }
+
+    /// <summary>How a joint fits, or how far apart its ends are when they don't meet.</summary>
+    public string Fit(SceneJoint joint)
+    {
+        ArgumentNullException.ThrowIfNull(joint);
+        return joint is { IsApart: true, Closure: { } closure } ? Gap(closure) : texts[$"Fit_{joint.Marker}"];
+    }
+
+    /// <summary>The gap where a loop or rejoining line closes.</summary>
+    public string Gap(ClosureCheck closure)
+    {
+        ArgumentNullException.ThrowIfNull(closure);
+        return texts.Format("ClosureGapOf", Number(closure.Gap.Distance, 1), Number(Math.Abs(closure.Gap.Dθ.Signed.Degrees), 2));
+    }
+
+    /// <summary>A wall or obstacle that is measured to.</summary>
+    public string Element(LocalityElementReference element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        return element switch
+        {
+            { Kind: LocalityElementKind.Wall, WallIndex: int wall } => texts.Format("WallBetweenCorners", wall + 1, wall + 1, (wall + 1) % Math.Max(plan.Locality.WallCount, 1) + 1),
+            { ObstacleId: int id } when plan.Locality.FindObstacle(id) is { } obstacle => Obstacle(obstacle),
+            _ => "?",
+        };
+    }
+
+    /// <summary>A point that the position of a module is given by.</summary>
+    public string Reference(AnchorReferencePoint reference)
+    {
+        ArgumentNullException.ThrowIfNull(reference);
+        if (reference.Exit is not { } exit) return "?";
+        var end = End(ExitReference.To(0, exit));
+        return reference.Corner is { } corner ? texts.Format($"ReferenceCorner_{corner}", end) : texts.Format("ReferenceCentre", end);
+    }
+
+    /// <summary>What a finding says.</summary>
+    public string Finding(LayoutFinding finding)
+    {
+        ArgumentNullException.ThrowIfNull(finding);
+        var other = finding.OtherModuleId is int id ? Module(id) : finding.Item is int item ? Item(finding.Code, item) : finding.Exit is { } exit ? End(exit) : string.Empty;
+        var value = finding.Value is not double measure ? string.Empty : finding.Code == LayoutFindingCode.NarrowAisle ? Metres(measure) : Number(measure, 1);
+        return texts.Format($"LayoutFinding_{finding.Code}", Module(finding.ModuleId), other, value, finding.Angle is double angle ? Number(angle, 1) : string.Empty);
+    }
+
+    /// <summary>A length in metres to the centimetre, without its unit.</summary>
+    public static string Metres(double millimetres) => Number(millimetres / MillimetresPerMetre, 2);
+
+    /// <summary>A set-up measure in metres to the millimetre.</summary>
+    public static string Measure(double millimetres) => $"{Number(millimetres / MillimetresPerMetre, 3)} m";
+
+    private static string Number(double value, int decimals) => NumberInput.Format(value, decimals, CultureInfo.CurrentCulture);
+
+    private string Item(LayoutFindingCode code, int index)
+    {
+        var locality = plan.Locality;
+        return code switch
+        {
+            LayoutFindingCode.InDoorZone => index < locality.Doors.Count ? locality.Doors[index].Label ?? texts[$"DoorKind_{locality.Doors[index].Kind}"] : "?",
+            LayoutFindingCode.InNoGoZone => index < locality.NoGoZones.Count ? locality.NoGoZones[index].Reason : "?",
+            _ => index < locality.Obstacles.Count ? Obstacle(locality.Obstacles[index]) : "?",
+        };
+    }
+
+    private string Obstacle(Obstacle obstacle) => obstacle.Label ?? $"{texts[$"ObstacleKind_{obstacle.Kind}"]} {obstacle.Id.ToString(CultureInfo.CurrentCulture)}";
+}

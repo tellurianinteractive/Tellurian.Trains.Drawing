@@ -1,0 +1,128 @@
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.Components.Layouts
+@using Tellurian.Trains.Drawing.Editing.Commands
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+
+@* The drawing of a layout drawing: the locality with the placed modules, where free ends, joints and modules are chosen and groups
+   dragged (LayoutPointer), and the page to set up by, which the print styles show instead of it. *@
+<DrawingCanvas @ref="_canvas" Viewport="View" ViewportChanged="ViewChanged" AutoFit="@(KeepsView ? null : _bounds)" FitArea="_bounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@Plan.Name"
+               OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
+    <ChildContent>
+        <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf"
+                           SelectedId="Pointer.ModuleId" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" />
+    </ChildContent>
+    <Overlay>
+        <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
+                     MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@T["FreeEndHelp"]" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" />
+        @if (Pointed is { } at)
+        {
+            <circle class="layout-pointed" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(View.ToWorld(PointedPixels))" />
+        }
+    </Overlay>
+</DrawingCanvas>
+<div class="print-sheet" aria-hidden="true">
+    @{
+        var sheet = LayoutSheet.Create(Plan, Scene, PrintSubtitle);
+        var barEnd = sheet.ScaleBarStart + new Vector(sheet.ScaleBarLength, 0);
+        var tick = new Vector(0, sheet.TextSize / 2);
+    }
+    <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet">
+        <g transform="scale(1,-1)">
+            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" />
+            @* Only what must be brought or looked at when setting up: not the joints that just fit. *@
+            @foreach (var joint in Scene.Joints.Where(j => j.Marker != JointMarker.Fits))
+            {
+                <g transform="@Mark(joint.Pose.Position, sheet.TextSize / 2)"><JointMarkerSymbol Marker="joint.Marker" /></g>
+            }
+            <WorldText At="sheet.Title.Center" Text="@sheet.Title.Text" Size="sheet.Title.Size" FontWeight="bold" />
+            @if (sheet.Subtitle is { } subtitle)
+            {
+                <WorldText At="subtitle.Center" Text="@subtitle.Text" Size="subtitle.Size" />
+            }
+            <g class="print-scale-bar" stroke="#1d232b" stroke-width="1">
+                <line x1="@SvgPath.Number(sheet.ScaleBarStart.X)" y1="@SvgPath.Number(sheet.ScaleBarStart.Y)" x2="@SvgPath.Number(barEnd.X)" y2="@SvgPath.Number(barEnd.Y)" />
+                <line x1="@SvgPath.Number(sheet.ScaleBarStart.X)" y1="@SvgPath.Number((sheet.ScaleBarStart + tick).Y)" x2="@SvgPath.Number(sheet.ScaleBarStart.X)" y2="@SvgPath.Number((sheet.ScaleBarStart - tick).Y)" />
+                <line x1="@SvgPath.Number(barEnd.X)" y1="@SvgPath.Number((barEnd + tick).Y)" x2="@SvgPath.Number(barEnd.X)" y2="@SvgPath.Number((barEnd - tick).Y)" />
+            </g>
+            <WorldText At="Point.Lerp(sheet.ScaleBarStart, barEnd, 0.5) - new Vector(0, sheet.TextSize * 1.2)" Text="@($"{LayoutTexts.Metres(sheet.ScaleBarLength)} m")" Size="sheet.TextSize" />
+        </g>
+    </svg>
+</div>
+
+@code {
+    private const double TextPixels = 12;
+    private const double MarkPixels = 8;
+    private const double TolerancePixels = 12;
+    private const double PointedPixels = 22;
+
+    /// <summary>How much room is shown around the locality, in parts of its larger side.</summary>
+    private const double Margin = 0.04;
+
+    private DrawingCanvas? _canvas;
+    private BoundingBox _bounds;
+    private IReadOnlySet<int> _errors = new HashSet<int>();
+    private LayoutTexts _texts = default!;
+
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutPointer Pointer { get; set; } = default!;
+    [Parameter] public IReadOnlyList<LayoutFinding> Findings { get; set; } = [];
+
+    /// <summary>The visible part; raised when it is panned, zoomed or resized.</summary>
+    [Parameter, EditorRequired] public Viewport View { get; set; } = default!;
+    [Parameter] public EventCallback<Viewport> ViewChanged { get; set; }
+
+    /// <summary>Whether the view was there from before, so that it isn't fitted when the canvas gets its size.</summary>
+    [Parameter] public bool KeepsView { get; set; }
+
+    /// <summary>The track colour of a module, by its standard.</summary>
+    [Parameter] public Func<Module, string?>? TrackColorOf { get; set; }
+
+    /// <summary>A place to point out, e.g. of the finding chosen in the list.</summary>
+    [Parameter] public Point? Pointed { get; set; }
+
+    /// <summary>The line under the title when printed.</summary>
+    [Parameter] public string PrintSubtitle { get; set; } = string.Empty;
+
+    /// <summary>Raised with the change that a drag makes.</summary>
+    [Parameter] public EventCallback<IEditCommand<LayoutDrawing>> OnChange { get; set; }
+
+    /// <summary>Raised when something else is chosen.</summary>
+    [Parameter] public EventCallback OnChosen { get; set; }
+
+    /// <summary>The area of a locality to show at first.</summary>
+    public static BoundingBox BoundsOf(LocalityDrawing locality, LayoutScene scene)
+    {
+        ArgumentNullException.ThrowIfNull(locality);
+        ArgumentNullException.ThrowIfNull(scene);
+        var box = locality.Outline.ToPath().Bounds.Union(scene.Bounds);
+        return box.Inflated(Math.Max(box.Width, box.Height) * Margin);
+    }
+
+    /// <summary>Shows everything.</summary>
+    public Task FitAsync() => _canvas?.FitAsync() ?? Task.CompletedTask;
+
+    /// <summary>Shows <paramref name="area"/>.</summary>
+    public Task ShowAsync(BoundingBox area) => _canvas?.ZoomToAsync(area) ?? Task.CompletedTask;
+
+    protected override void OnParametersSet()
+    {
+        _texts = new(T, Plan);
+        _bounds = BoundsOf(Plan.Locality, Scene);
+        _errors = LayoutCheck.Misplaced(Findings);
+    }
+
+    private Task OnDown(CanvasPointerEventArgs e)
+    {
+        if (e.Button != 0) return Task.CompletedTask;
+        Pointer.Down(Scene, e.World, View.ToWorld(TolerancePixels));
+        return OnChosen.InvokeAsync();
+    }
+
+    private void OnMove(CanvasPointerEventArgs e) => Pointer.Move(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
+
+    private Task OnUpAsync(CanvasPointerEventArgs e) => Pointer.Up() is { } command ? OnChange.InvokeAsync(command) : Task.CompletedTask;
+
+    private static string Mark(Point at, double size) => $"translate({SvgPath.Number(at.X)} {SvgPath.Number(at.Y)}) scale({SvgPath.Number(size)} {SvgPath.Number(-size)})";
+}

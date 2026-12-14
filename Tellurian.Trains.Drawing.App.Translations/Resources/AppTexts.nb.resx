@@ -765,8 +765,7 @@
   <data name="OpenModuleDrawing" xml:space="preserve"><value>Bruk en modulfil…</value></data>
   <data name="RemoveModule" xml:space="preserve"><value>Fjern</value></data>
   <data name="ConfirmRemoveModule" xml:space="preserve"><value>Fjerne {0} fra anleggstegningen? Selve modulen påvirkes ikke.</value></data>
-  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulen inngår i en strekning og kan ikke fjernes.</value></data>
-  <data name="ShowLocality" xml:space="preserve"><value>Vis lokalet</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulen er plassert i anlegget. Ta den ut før du fjerner den.</value></data>
   <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Tegningen lagres i Modulregisteret, hvis du får redigere modulen der, og leses deretter tilbake til anleggstegningen.</value></data>
   <data name="EditFileModuleHelp" xml:space="preserve"><value>Endringer gjøres i kopien i anleggstegningen. Lagre også modulen i filen sin hvis de skal beholdes der.</value></data>
   <data name="FileHasNoDrawing" xml:space="preserve"><value>Filen har ingen modultegning.</value></data>
@@ -817,4 +816,96 @@
   <data name="AreaMeasuresHelp" xml:space="preserve"><value>X og Y angis i de samme koordinatene som hjørnene på veggene.</value></data>
   <data name="AddByMeasures" xml:space="preserve"><value>Legg til etter mål</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Legger det til midt i lokalet, og du skriver inn plassering og størrelse i stedet for å klikke.</value></data>
+  <data name="LayoutPlacingPane" xml:space="preserve"><value>Plassere moduler</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Modulenes rekkefølge</value></data>
+  <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Begynn med en modul som har en gitt plass, ofte den største stasjonen: trykk på Plasser ved den i listen over moduler.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Klikk på et + der neste modul skal kobles til, på en skjøt for å sette inn en modul der, eller på en modul for å endre den. Dra en modul for å flytte alt som er koblet til den.</value></data>
+  <data name="PlaceModule" xml:space="preserve"><value>Plasser</value></data>
+  <data name="PlaceModuleHelp" xml:space="preserve"><value>Plasser den for seg selv midt i det som vises. Velg først en fri ende for å koble den til der i stedet.</value></data>
+  <data name="JoinModule" xml:space="preserve"><value>Koble til</value></data>
+  <data name="JoinModuleHelp" xml:space="preserve"><value>Koble den til den valgte frie enden.</value></data>
+  <data name="InsertModule" xml:space="preserve"><value>Sett inn</value></data>
+  <data name="InsertModuleHelp" xml:space="preserve"><value>Sett den inn i den valgte skjøten.</value></data>
+  <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Den må ha en tegning før den kan plasseres. Velg den for å tegne den.</value></data>
+  <data name="ModuleIsPlaced" xml:space="preserve"><value>Plassert</value></data>
+  <data name="OnlyUnplaced" xml:space="preserve"><value>Bare de som ikke er plassert ({0})</value></data>
+  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kan ikke kobles til der. Den må kobles til med sin første venstre eller høyre ende.</value></data>
+  <data name="FreeEndHelp" xml:space="preserve"><value>Fri ende. Klikk for å koble neste modul til her.</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Gruppen plasseres etter denne modulen</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>Gruppen er låst på plassen sin</value></data>
+  <data name="LayoutEnd_Left" xml:space="preserve"><value>venstre ende</value></data>
+  <data name="LayoutEnd_Right" xml:space="preserve"><value>høyre ende</value></data>
+  <data name="ReferenceCentre" xml:space="preserve"><value>{0}, midten</value></data>
+  <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, venstre hjørne</value></data>
+  <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, høyre hjørne</value></data>
+  <data name="FlipModule" xml:space="preserve"><value>Snu</value></data>
+  <data name="FlipModuleHelp" xml:space="preserve"><value>Snu modulen, slik at den andre enden kobles til den forrige.</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>Tidligere</value></data>
+  <data name="MoveEarlierHelp" xml:space="preserve"><value>La den bytte plass med modulen før i strekningen.</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>Senere</value></data>
+  <data name="MoveLaterHelp" xml:space="preserve"><value>La den bytte plass med modulen etter i strekningen.</value></data>
+  <data name="TakeOut" xml:space="preserve"><value>Ta ut</value></data>
+  <data name="TakeOutHelp" xml:space="preserve"><value>Ta modulen ut av anlegget (Delete). Modulene på hver side kobles sammen, og den blir i listen.</value></data>
+  <data name="GroupPosition" xml:space="preserve"><value>Plass i lokalet</value></data>
+  <data name="GroupPositionHelp" xml:space="preserve"><value>X og Y for et punkt på modulen, i veggenes koordinater. Når du endrer dem, flytter alt som er koblet til modulen, med.</value></data>
+  <data name="LegAdjustment" xml:space="preserve"><value>Beinjustering</value></data>
+  <data name="LegAdjustmentHelp" xml:space="preserve"><value>Hvor mye høyere, eller med minustegn lavere, enn standardhøyden modulen står.</value></data>
+  <data name="TurnGroupHelp" xml:space="preserve"><value>Drei modulen med alt som er koblet til den.</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Plasser gruppen etter denne modulen</value></data>
+  <data name="SetAnchorHelp" xml:space="preserve"><value>Denne modulen blir da stående når andre endres, og er den som måles fra veggene.</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lås gruppen på plassen sin</value></data>
+  <data name="SetupMeasures" xml:space="preserve"><value>Oppstillingsmål</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Hvor modulen skal stå når anlegget settes opp: avstandene fra et punkt på den til to vegger, søyler eller annet inventar. Skriv dem for å flytte gruppen. De vises i tegningen og skrives ut.</value></data>
+  <data name="AddSetupMeasures" xml:space="preserve"><value>Legg til mål</value></data>
+  <data name="RemoveSetupMeasures" xml:space="preserve"><value>Fjern målene</value></data>
+  <data name="MeasuredFrom" xml:space="preserve"><value>Måles fra</value></data>
+  <data name="MeasuredTo" xml:space="preserve"><value>Til</value></data>
+  <data name="Distance" xml:space="preserve"><value>Avstand</value></data>
+  <data name="AngleToWall" xml:space="preserve"><value>Vinkel til den første veggen</value></data>
+  <data name="CannotPlaceSo" xml:space="preserve"><value>Modulene kan ikke plasseres slik.</value></data>
+  <data name="FreeEndChosenHelp" xml:space="preserve"><value>Trykk på Koble til ved en modul i listen for å koble den til her.</value></data>
+  <data name="JoinToEnd" xml:space="preserve"><value>Eller koble til en annen fri ende</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>En ende i en annen gruppe: den gruppen flytter hit. En ende i samme gruppe: de lukker en sløyfe, eller en gren går sammen igjen, og ingenting flytter; glippen kontrolleres.</value></data>
+  <data name="JoinEnds" xml:space="preserve"><value>Koble sammen endene</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>Endene kan ikke kobles sammen: den ene må være den første venstre eller høyre enden av modulen sin, og minst én gruppe må ikke være låst.</value></data>
+  <data name="HeightStepOf" xml:space="preserve"><value>høydeforskjell {0} mm</value></data>
+  <data name="ClosureGapOf" xml:space="preserve"><value>Glippe {0} mm, {1}°</value></data>
+  <data name="JoinMethod" xml:space="preserve"><value>Holdes sammen med</value></data>
+  <data name="JoinMethod_ByProfiles" xml:space="preserve"><value>Som endeprofilene angir</value></data>
+  <data name="JoinMethod_Bolted" xml:space="preserve"><value>Bolter</value></data>
+  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Tvinger</value></data>
+  <data name="NumberOfClamps" xml:space="preserve"><value>Antall tvinger</value></data>
+  <data name="SplitHere" xml:space="preserve"><value>Del her</value></data>
+  <data name="SplitHereHelp" xml:space="preserve"><value>Skill de to modulene, slik at hver side kan flyttes for seg.</value></data>
+  <data name="JointChosenHelp" xml:space="preserve"><value>Trykk på Sett inn ved en modul i listen for å sette den mellom disse to.</value></data>
+  <data name="Fit_TracksAligned" xml:space="preserve"><value>Sporene flukter (uten endeprofil)</value></data>
+  <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Sporene flukter ikke (uten endeprofil)</value></data>
+  <data name="Fit_Unknown" xml:space="preserve"><value>Kan ikke kontrolleres</value></data>
+  <data name="CheckAisles" xml:space="preserve"><value>Kontroller bredden på gangene</value></data>
+  <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 bruker lokalets eller ellers standardens minste frie avstand.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Ganger smalere enn {0} m meldes.</value></data>
+  <data name="NoAisleWidth" xml:space="preserve"><value>Verken lokalet eller standarden har en minste bredde, så ganger kontrolleres ikke før du skriver en.</value></data>
+  <data name="FindingError" xml:space="preserve"><value>Feil</value></data>
+  <data name="FindingWarning" xml:space="preserve"><value>Advarsel</value></data>
+  <data name="LayoutFinding_JointDoesNotFit" xml:space="preserve"><value>{0} og {1} passer ikke sammen.</value></data>
+  <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Sporene på {0} og {1} flukter ikke.</value></data>
+  <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Endeprofilene på {0} og {1} er ulike, men kan kobles sammen.</value></data>
+  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} og {1} trenger tvinger.</value></data>
+  <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Skinnene ligger {2} mm høyere på {1} enn på {0}. Juster beina.</value></data>
+  <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det er en glippe på {2} mm og {3}° mellom {0} og {1}.</value></data>
+  <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} er koblet til med sin {1}, som tegningen ikke lenger har.</value></data>
+  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} har mistet plassen sin, fordi endene den var koblet til med, er endret. Ta den ut og plasser den igjen.</value></data>
+  <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} og {1} står oppå hverandre.</value></data>
+  <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} går gjennom en vegg eller står utenfor lokalet.</value></data>
+  <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>
+  <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} står der det skal være fritt foran {1}.</value></data>
+  <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} står i et sperret område: {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bare {2} m mellom {0} og {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Operatørene ved {0} og {1} trenger samme plass.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatørområdet for {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gjennom en vegg.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det er en hindring i operatørområdet for {0}: {1}.</value></data>
+  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} har ingen ender å koble med. Rediger den og gi endeplatene endeprofilene deres, eller merk dem som interne.</value></data>
+  <data name="Deselect" xml:space="preserve"><value>Velg bort</value></data>
 </root>

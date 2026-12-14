@@ -1,0 +1,149 @@
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+@using static Tellurian.Trains.Models.Drawings.ModuleExtensions
+
+@* A module where it stands in a layout drawing: its baseboard, tracks, end plates and the spaces around it, in one group that is
+   placed as a whole, and its name upright as seen in the locality. Drawn again only when the module or its place changes. *@
+<g class="@($"lm-module{(IsSelected ? " selected" : null)}{(HasError ? " error" : null)}")" data-module="@Module.Id" transform="@Matrix">
+    @foreach (var space in Drawing.OperatorSpaces)
+    {
+        <path class="lm-operator-space" d="@SvgPath.From(space.Area)" />
+    }
+    @if (Drawing.Sections.Count > 0)
+    {
+        @foreach (var section in Drawing.Sections)
+        {
+            <path class="lm-section" d="@SvgPath.From(section.Outline)" />
+        }
+    }
+    else if (_outline is { } outline)
+    {
+        <path class="lm-section" d="@SvgPath.Polyline(outline.Points, isClosed: true)" />
+    }
+    @foreach (var area in Drawing.DuckUnderAreas)
+    {
+        <path class="lm-duck-under" d="@SvgPath.From(area.Area)" />
+    }
+    @foreach (var side in _publicSides)
+    {
+        <path class="lm-public-side" d="@SvgPath.From(side)" />
+    }
+    <g class="lm-tracks" style="@($"--track-color: {TrackColor}")">
+        @foreach (var track in Drawing.TrackElements)
+        {
+            @foreach (var route in track.Routes())
+            {
+                <path class="@(track.IsFutureExtension ? "lm-track future" : "lm-track")" d="@SvgPath.From(route)" />
+            }
+        }
+        @foreach (var turntable in Drawing.TrackElements.OfType<Turntable>())
+        {
+            <circle class="lm-turntable" cx="@SvgPath.Number(turntable.Center.X)" cy="@SvgPath.Number(turntable.Center.Y)" r="@SvgPath.Number(turntable.Diameter / 2)" />
+        }
+    </g>
+    @foreach (var plate in _plates)
+    {
+        <line class="lm-end-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
+    }
+    @if (IsSelected && _outline is { } selected)
+    {
+        <path class="lm-selected" d="@SvgPath.Polyline(selected.Points, isClosed: true)" />
+    }
+</g>
+@if (_name is { } name)
+{
+    var rotation = _isNameUpright ? Angle.Zero : Module.Placement.Rotation + _namePlacement.Rotation;
+    <WorldText At="Module.Placement.Apply(_namePlacement.Title)" Text="@name.Title" Size="_namePlacement.TitleSize" Rotation="rotation" FontWeight="bold" Class="lm-name" />
+    @if (_namePlacement.Subtitle is { } ownerAt && _namePlacement.SubtitleSize is { } ownerSize)
+    {
+        <WorldText At="Module.Placement.Apply(ownerAt)" Text="@name.Owner" Size="ownerSize" Rotation="rotation" Class="lm-name" />
+    }
+}
+
+@code {
+    /// <summary>Half the sleeper length of a track without a known gauge, mm.</summary>
+    private const double DefaultTrackHalfWidth = 20;
+
+    private (SceneModule Module, bool IsSelected, bool HasError, string TrackColor)? _drawn;
+    private Module? _measured;
+    private Angle _measuredAt;
+    private IReadOnlyList<EndPlate> _plates = [];
+    private IReadOnlyList<SegmentPath> _publicSides = [];
+    private Polyline? _outline;
+    private ModuleNameText? _name;
+    private ModuleNamePlacement _namePlacement;
+
+    /// <summary>Whether the name is written straight, in the middle of the module, as there is no room for it along the track.</summary>
+    private bool _isNameUpright;
+
+    /// <summary>The smallest text height that a name can be read by among other modules, mm.</summary>
+    private const double LeastNameSize = 45;
+
+    /// <summary>The text height of a name in the middle of the module, mm.</summary>
+    private const double MiddleNameSize = 150;
+
+    /// <summary>The module and where it stands.</summary>
+    [Parameter, EditorRequired] public SceneModule Module { get; set; } = default!;
+
+    /// <summary>Looks up the end profiles of the layout drawing.</summary>
+    [Parameter, EditorRequired] public Func<Guid, EndProfile?> EndProfiles { get; set; } = default!;
+
+    /// <summary>The colour of its tracks, by its standard.</summary>
+    [Parameter] public string TrackColor { get; set; } = ModuleStandard.DefaultTrackColor;
+
+    [Parameter] public bool IsSelected { get; set; }
+
+    /// <summary>Whether it can't stand where it does.</summary>
+    [Parameter] public bool HasError { get; set; }
+
+    private ModuleDrawing Drawing => Module.Placed.Module.Drawing;
+
+    private string Matrix
+    {
+        get
+        {
+            var origin = Module.Placement.Apply(Point.Origin);
+            return $"translate({SvgPath.Number(origin.X)} {SvgPath.Number(origin.Y)}) rotate({SvgPath.Number(Module.Placement.Rotation.Signed.Degrees)})";
+        }
+    }
+
+    protected override bool ShouldRender()
+    {
+        var shown = (Module, IsSelected, HasError, TrackColor);
+        if (_drawn is { } drawn && IsSame(drawn.Module, Module) && (drawn.IsSelected, drawn.HasError, drawn.TrackColor) == (IsSelected, HasError, TrackColor)) return false;
+        _drawn = shown;
+        return true;
+    }
+
+    /// <summary>The scene is worked out anew for each change, mostly with the same modules in the same places.</summary>
+    private static bool IsSame(SceneModule a, SceneModule b) => ReferenceEquals(a.Placed.Module, b.Placed.Module) && a.Id == b.Id && a.Placement.IsCloseTo(b.Placement);
+
+    protected override void OnParametersSet()
+    {
+        var module = Module.Placed.Module;
+        var rotation = Module.Placement.Rotation;
+        if (ReferenceEquals(module, _measured) && rotation == _measuredAt) return;
+        _measured = module;
+        _measuredAt = rotation;
+        _plates = ModuleGeometry.AvailablePlates(Drawing, EndProfiles);
+        _publicSides = [.. PublicSides()];
+        _outline = LayoutShapes.OutlineOf(module, EndProfiles);
+        _name = ModuleNameLabel.Text(module);
+        if (_name is null) return;
+        var gauge = Drawing.Exits.Select(e => e.EndProfileFrom(EndProfiles)?.Tracks.FirstOrDefault()?.WidestGauge).FirstOrDefault(g => g is not null);
+        _namePlacement = ModuleNameLabel.Place(Drawing, _name, rotation, gauge is { } g ? TrackCrossSection.SleeperLength(g) / 2 : DefaultTrackHalfWidth);
+        _isNameUpright = _namePlacement.TitleSize < LeastNameSize && Drawing.Sections.Count > 0;
+        if (_isNameUpright)
+            _namePlacement = new(Drawing.Sections.Select(s => s.Outline.Tessellate(Tolerance.AreaChord)).MaxBy(o => Math.Abs(o.SignedArea))!.Centroid, null, Angle.Zero, MiddleNameSize, null);
+    }
+
+    private IEnumerable<SegmentPath> PublicSides()
+    {
+        foreach (var attachment in Drawing.PublicSides.Select(s => s.Attachment).Where(a => a.SideIndex >= 0 && a.SideIndex < Drawing.Sides.Count))
+        {
+            var path = Drawing.Sides[attachment.SideIndex].Path.ToPath();
+            var to = Math.Min(attachment.To ?? path.Length, path.Length);
+            if (to - attachment.From > Tolerance.Length) yield return path.Between(attachment.From, to);
+        }
+    }
+}

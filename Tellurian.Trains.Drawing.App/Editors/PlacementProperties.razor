@@ -1,0 +1,158 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.Editing.Commands
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+
+@* Where a placed module stands and what can be done with it there: turned around, moved along its line, taken out, and the place of its
+   whole connected group by typed measures, or measured from the walls when it is the one the group is placed by (HP-4, HP-5, HP-13, HP-21).
+   Key it by the module, so that the reference point is chosen anew for another one. *@
+@if (Module is { } module && Anchor is { } anchor)
+{
+    var isAnchor = anchor.ModuleId == ModuleId;
+    <div class="pane-buttons" role="toolbar">
+        <button type="button" id="flip-module" title="@T["FlipModuleHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.Flip(ModuleId))">@T["FlipModule"]</button>
+        <button type="button" id="move-earlier" title="@T["MoveEarlierHelp"]" disabled="@(Index <= 0)" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: false))">@T["MoveEarlier"]</button>
+        <button type="button" id="move-later" title="@T["MoveLaterHelp"]" disabled="@(Index < 0 || Index + 1 >= LineLength)" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: true))">@T["MoveLater"]</button>
+        <button type="button" id="take-out" title="@T["TakeOutHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.TakeOut(ModuleId))">@T["TakeOut"]</button>
+    </div>
+    <h3>@T["GroupPosition"]<FieldHelp Text="@T.Help("GroupPosition")" /></h3>
+    <div class="property-grid">
+        @if (Reference is { } reference && ReferencePoints.PositionOf(Plan.Layout, ModuleId, reference) is { } local)
+        {
+            var position = module.Placement.Apply(local);
+            <label class="property-label" for="placement-reference">@T["PositionOf"]</label>
+            <select id="placement-reference" value="@_references.IndexOf(reference).ToString(CultureInfo.InvariantCulture)" @onchange="ChooseReference">
+                @for (var i = 0; i < _references.Count; i++)
+                {
+                    <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i])</option>
+                }
+            </select>
+            <NumberField Id="placement-x" Label="X" Value="position.X" ReadOnly="anchor.IsLocked" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.PlaceAt(ModuleId, reference, new(v, position.Y)))" />
+            <NumberField Id="placement-y" Label="Y" Value="position.Y" ReadOnly="anchor.IsLocked" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.PlaceAt(ModuleId, reference, new(position.X, v)))" />
+            <NumberField Id="placement-rotation" Label="@T["Rotation"]" Help="@T.Help("Rotation")" Value="module.Placement.Rotation.Signed.Degrees" ReadOnly="anchor.IsLocked" Unit="°" Quantity="Quantity.Angle" Decimals="2" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.TurnTo(ModuleId, reference, new(v)))" />
+        }
+        <NumberField Id="leg-adjustment" Label="@T["LegAdjustment"]" Help="@T.Help("LegAdjustment")" Value="Entry?.LegAdjustment ?? 0" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.ChangeEntry(ModuleId, e => e.LegAdjustment = v))" />
+    </div>
+    <div class="pane-buttons">
+        <button type="button" id="turn-left" disabled="@anchor.IsLocked" title="@T["TurnGroupHelp"]" @onclick="() => TurnAsync(module, TurnStep)">↺ @TurnStep.ToString(CultureInfo.CurrentCulture)°</button>
+        <button type="button" id="turn-right" disabled="@anchor.IsLocked" title="@T["TurnGroupHelp"]" @onclick="() => TurnAsync(module, -TurnStep)">↻ @TurnStep.ToString(CultureInfo.CurrentCulture)°</button>
+        @if (!isAnchor)
+        {
+            <button type="button" id="set-anchor" title="@T["SetAnchorHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.SetAnchor(ModuleId))">@T["SetAnchor"]</button>
+        }
+    </div>
+    <label class="inline"><input type="checkbox" id="lock-group" checked="@anchor.IsLocked" @onchange="e => DoAsync(LayoutPlanCommands.ChangeAnchor(ModuleId, a => a.IsLocked = e.Value is true))" /> @T["LockGroup"]</label>
+    @if (isAnchor)
+    {
+        <h3>@T["SetupMeasures"]<FieldHelp Text="@T.Help("SetupMeasures")" /></h3>
+        @if (anchor.Dimensions is { } dimensions)
+        {
+            <div class="property-grid" id="setup-measures">
+                <label class="property-label" for="setup-reference">@T["MeasuredFrom"]</label>
+                <select id="setup-reference" value="@_references.IndexOf(dimensions.ReferencePoint).ToString(CultureInfo.InvariantCulture)" @onchange="e => ChooseAsync(e, i => dimensions with { ReferencePoint = _references[i] })">
+                    @for (var i = 0; i < _references.Count; i++)
+                    {
+                        <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i])</option>
+                    }
+                </select>
+                @foreach (var isFirst in new[] { true, false })
+                {
+                    var element = isFirst ? dimensions.First : dimensions.Second;
+                    var id = isFirst ? "setup-first" : "setup-second";
+                    <label class="property-label" for="@id">@T["MeasuredTo"]</label>
+                    <select id="@id" value="@_elements.IndexOf(element).ToString(CultureInfo.InvariantCulture)" @onchange="e => ChooseAsync(e, i => isFirst ? dimensions with { First = _elements[i], AngleWall = _elements[i].WallIndex } : dimensions with { Second = _elements[i] })">
+                        @for (var i = 0; i < _elements.Count; i++)
+                        {
+                            <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Element(_elements[i])</option>
+                        }
+                    </select>
+                    @if (Setup is { } setup)
+                    {
+                        <NumberField Id="@($"{id}-distance")" Label="@T["Distance"]" Value="(isFirst ? setup.First : setup.Second).Distance" ReadOnly="anchor.IsLocked" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                                     ValueChanged="v => DoAsync(AnchorMeasures.SetDistances(ModuleId, isFirst ? v : setup.First.Distance, isFirst ? setup.Second.Distance : v))" />
+                    }
+                }
+                @if (Setup?.Angle is { } angle)
+                {
+                    <NumberField Id="setup-angle" Label="@T["AngleToWall"]" Value="angle.Signed.Degrees" ReadOnly="anchor.IsLocked" Unit="°" Quantity="Quantity.Angle" Decimals="2" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(AnchorMeasures.SetAngle(ModuleId, new(v)))" />
+                }
+            </div>
+            <div class="pane-buttons">
+                <button type="button" id="remove-measures" @onclick="() => DoAsync(LayoutPlanCommands.ChangeAnchor(ModuleId, a => a.Dimensions = null))">@T["RemoveSetupMeasures"]</button>
+            </div>
+        }
+        else
+        {
+            var suggested = AnchorMeasures.Suggested(Plan, anchor);
+            <div class="pane-buttons">
+                <button type="button" id="add-measures" disabled="@(suggested is null)" @onclick="() => DoAsync(LayoutPlanCommands.ChangeAnchor(ModuleId, a => a.Dimensions = suggested))">@T["AddSetupMeasures"]</button>
+            </div>
+        }
+    }
+    @if (_isImpossible)
+    {
+        <p class="error" role="alert">@T["CannotPlaceSo"]</p>
+    }
+}
+
+@code {
+    /// <summary>How much a group is turned with a button, degrees (HP-5).</summary>
+    private const int TurnStep = 15;
+
+    private List<AnchorReferencePoint> _references = [];
+    private List<LocalityElementReference> _elements = [];
+    private AnchorReferencePoint? _reference;
+    private LayoutTexts _texts = default!;
+    private bool _isImpossible;
+
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+    [Parameter, EditorRequired] public int ModuleId { get; set; }
+
+    /// <summary>Makes a change; false when it can't be made.</summary>
+    [Parameter, EditorRequired] public Func<IEditCommand<LayoutDrawing>, bool> Change { get; set; } = default!;
+
+    private SceneModule? Module => Scene.Find(ModuleId);
+    private Anchor? Anchor => LayoutPlanCommands.AnchorOf(Plan, ModuleId);
+    private AnchorSetup? Setup => Anchor is { } anchor ? AnchorMeasures.Of(Plan, anchor) : null;
+    private LineEntry? Entry => Plan.Layout.FindEntry(ModuleId);
+    private int Index => Plan.Layout.LineOf(ModuleId)?.Entries.FindIndex(e => e.ModuleId == ModuleId) ?? -1;
+    private int LineLength => Plan.Layout.LineOf(ModuleId)?.Entries.Count ?? 0;
+
+    /// <summary>The point that the position is of: the one chosen, or else the one measured from, or the first.</summary>
+    private AnchorReferencePoint? Reference =>
+        new[] { _reference, Anchor is { Dimensions: { } dimensions } anchor && anchor.ModuleId == ModuleId ? dimensions.ReferencePoint : null }.FirstOrDefault(r => r is not null && _references.Contains(r))
+        ?? _references.FirstOrDefault();
+
+    protected override void OnParametersSet()
+    {
+        _texts = new(T, Plan);
+        _references = [.. ReferencePoints.Of(Plan.Layout, ModuleId)];
+        _elements =
+        [
+            .. Enumerable.Range(0, Plan.Locality.WallCount).Select(LocalityElementReference.Wall),
+            .. Plan.Locality.Obstacles.Select(o => LocalityElementReference.Obstacle(o.Id)),
+        ];
+    }
+
+    private void ChooseReference(ChangeEventArgs e)
+    {
+        if (Chosen(e, _references.Count) is int index) _reference = _references[index];
+    }
+
+    private Task ChooseAsync(ChangeEventArgs e, Func<int, AnchorDimensions> change) =>
+        Chosen(e, Math.Max(_references.Count, _elements.Count)) is int index ? DoAsync(LayoutPlanCommands.ChangeAnchor(ModuleId, a => a.Dimensions = change(index))) : Task.CompletedTask;
+
+    private static int? Chosen(ChangeEventArgs e, int count) =>
+        int.TryParse(e.Value as string, NumberStyles.Integer, CultureInfo.InvariantCulture, out var index) && index >= 0 && index < count ? index : null;
+
+    private Task TurnAsync(SceneModule module, double degrees) =>
+        DoAsync(LayoutPlanCommands.TurnGroup(ModuleId, new(degrees), module.Outline?.Bounds.Center ?? module.Placement.Apply(Point.Origin)));
+
+    private Task DoAsync(IEditCommand<LayoutDrawing> command)
+    {
+        _isImpossible = !Change(command);
+        return Task.CompletedTask;
+    }
+}

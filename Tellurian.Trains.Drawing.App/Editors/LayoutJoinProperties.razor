@@ -1,0 +1,101 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.Components.Layouts
+@using Tellurian.Trains.Drawing.Editing.Commands
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+
+@* The chosen free end, which can be joined to another one (HP-20), or the chosen joint: how it fits, how it is held together (HP-11), and
+   where it can be split. *@
+@if (FreeEnd is { } end)
+{
+    <p id="chosen-end"><b>@_texts.EndOfModule(end.Exit)</b></p>
+    <p class="pane-help">@T["FreeEndChosenHelp"]</p>
+    @if (Others(end) is { Count: > 0 } others)
+    {
+        var chosen = others.FirstOrDefault(o => o.Exit.ToString() == _other) ?? others[0];
+        <label class="stacked">
+            <span>@T["JoinToEnd"]<FieldHelp Text="@T.Help("JoinToEnd")" /></span>
+            <select id="other-end" value="@chosen.Exit.ToString()" @onchange="e => _other = e.Value as string">
+                @foreach (var other in others)
+                {
+                    <option value="@other.Exit.ToString()">@_texts.EndOfModule(other.Exit) (@LayoutTexts.Metres(other.Pose.Position.DistanceTo(end.Pose.Position)) m)</option>
+                }
+            </select>
+        </label>
+        <div class="pane-buttons">
+            <button type="button" id="join-ends" @onclick="() => _isImpossible = !Change(LayoutPlanCommands.Join(chosen.Exit, end.Exit))">@T["JoinEnds"]</button>
+        </div>
+    }
+}
+else if (Joint is { } joint)
+{
+    var check = joint.Check;
+    <p id="chosen-joint">
+        <svg class="joint-icon" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><JointMarkerSymbol Marker="joint.Marker" /></svg>
+        <b>@_texts.EndOfModule(check.First) – @_texts.EndOfModule(check.Second)</b>
+    </p>
+    <p id="joint-fit">@_texts.Fit(joint)@(check.HeightStep is double step && Math.Abs(step) > Plan.Settings.Height ? $", {T.Format("HeightStepOf", NumberInput.Format(step, 1, CultureInfo.CurrentCulture))}" : null)</p>
+    @if (joint is { IsApart: false, Closure: { } closure })
+    {
+        <p id="joint-gap">@_texts.Gap(closure)</p>
+    }
+    <div class="property-grid">
+        <label class="property-label" for="join-method">@T["JoinMethod"]</label>
+        <select id="join-method" value="@(check.Decision?.JoinMethodOverride?.ToString() ?? string.Empty)" @onchange="ChooseMethod">
+            <option value="">@T["JoinMethod_ByProfiles"]@(check.Fit?.JoinMethod is { } method ? $" ({T[$"JoinMethod_{method}"]})" : null)</option>
+            @foreach (var choice in Enum.GetValues<JoinMethod>())
+            {
+                <option value="@choice">@T[$"JoinMethod_{choice}"]</option>
+            }
+        </select>
+        @if (check.JoinMethod == JoinMethod.Clamped)
+        {
+            <NumberField Id="number-of-clamps" Label="@T["NumberOfClamps"]" Value="check.NumberOfClamps" Unit="@null" Quantity="Quantity.Number" Decimals="0" Min="1" Max="20" InvalidText="@T["InvalidNumber"]"
+                         ValueChanged="v => Change(LayoutPlanCommands.ChangeJoint(check.First, j => j.NumberOfClamps = (int)v))" />
+        }
+    </div>
+    <div class="pane-buttons">
+        <button type="button" id="split-joint" title="@T["SplitHereHelp"]" @onclick="() => Change(LayoutPlanCommands.Split(check.First))">@T["SplitHere"]</button>
+    </div>
+    <p class="pane-help">@T["JointChosenHelp"]</p>
+}
+@if (_isImpossible)
+{
+    <p class="error" role="alert">@T["CannotJoinEnds"]</p>
+}
+
+@code {
+    private LayoutTexts _texts = default!;
+    private string? _other;
+    private bool _isImpossible;
+    private object? _shown;
+
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+    [Parameter] public SceneEnd? FreeEnd { get; set; }
+    [Parameter] public SceneJoint? Joint { get; set; }
+
+    /// <summary>Makes a change; false when it can't be made.</summary>
+    [Parameter, EditorRequired] public Func<IEditCommand<LayoutDrawing>, bool> Change { get; set; } = default!;
+
+    protected override void OnParametersSet()
+    {
+        _texts = new(T, Plan);
+        object? shown = FreeEnd?.Exit ?? Joint?.Check.First;
+        if (Equals(shown, _shown)) return;
+        _shown = shown;
+        _isImpossible = false;
+        _other = null;
+    }
+
+    /// <summary>The ends it can be joined to, the nearest first.</summary>
+    private List<SceneEnd> Others(SceneEnd end) =>
+        [.. Scene.FreeEnds.Where(e => e.Exit.ModuleId != end.Exit.ModuleId).OrderBy(e => e.Pose.Position.DistanceTo(end.Pose.Position))];
+
+    private void ChooseMethod(ChangeEventArgs e)
+    {
+        if (Joint is not { } joint) return;
+        JoinMethod? method = Enum.TryParse<JoinMethod>(e.Value as string, out var chosen) ? chosen : null;
+        Change(LayoutPlanCommands.ChangeJoint(joint.Check.First, j => j.JoinMethodOverride = method));
+    }
+}

@@ -765,8 +765,7 @@
   <data name="OpenModuleDrawing" xml:space="preserve"><value>Använd en modulfil…</value></data>
   <data name="RemoveModule" xml:space="preserve"><value>Ta bort</value></data>
   <data name="ConfirmRemoveModule" xml:space="preserve"><value>Ta bort {0} från banritningen? Själva modulen påverkas inte.</value></data>
-  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulen ingår i en linje och kan inte tas bort.</value></data>
-  <data name="ShowLocality" xml:space="preserve"><value>Visa lokalen</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Modulen är placerad i banan. Ta ut den innan du tar bort den.</value></data>
   <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Ritningen sparas i Modulregistret, om du får redigera modulen där, och läses sedan tillbaka till banritningen.</value></data>
   <data name="EditFileModuleHelp" xml:space="preserve"><value>Ändringar görs i kopian i banritningen. Spara modulen i dess fil också om de ska behållas där.</value></data>
   <data name="FileHasNoDrawing" xml:space="preserve"><value>Filen har ingen modulritning.</value></data>
@@ -817,4 +816,96 @@
   <data name="AreaMeasuresHelp" xml:space="preserve"><value>X och Y anges i samma koordinater som väggarnas hörn.</value></data>
   <data name="AddByMeasures" xml:space="preserve"><value>Lägg till med mått</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Lägger till den mitt i lokalen, och du skriver in läge och storlek i stället för att klicka.</value></data>
+  <data name="LayoutPlacingPane" xml:space="preserve"><value>Placera moduler</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Modulernas ordning</value></data>
+  <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Börja med en modul vars plats är given, ofta den största stationen: tryck på Placera vid den i listan över moduler.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicka på ett + där nästa modul ska kopplas, på en skarv för att sätta in en modul där, eller på en modul för att ändra den. Dra en modul för att flytta allt som sitter ihop med den.</value></data>
+  <data name="PlaceModule" xml:space="preserve"><value>Placera</value></data>
+  <data name="PlaceModuleHelp" xml:space="preserve"><value>Placera den för sig själv mitt i det som visas. Välj först en fri ände för att i stället koppla den där.</value></data>
+  <data name="JoinModule" xml:space="preserve"><value>Koppla</value></data>
+  <data name="JoinModuleHelp" xml:space="preserve"><value>Koppla den till den valda fria änden.</value></data>
+  <data name="InsertModule" xml:space="preserve"><value>Sätt in</value></data>
+  <data name="InsertModuleHelp" xml:space="preserve"><value>Sätt in den i den valda skarven.</value></data>
+  <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Den behöver en ritning innan den kan placeras. Välj den för att rita den.</value></data>
+  <data name="ModuleIsPlaced" xml:space="preserve"><value>Placerad</value></data>
+  <data name="OnlyUnplaced" xml:space="preserve"><value>Bara de som inte är placerade ({0})</value></data>
+  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kan inte kopplas där. Den måste kopplas med sin första vänstra eller högra ände.</value></data>
+  <data name="FreeEndHelp" xml:space="preserve"><value>Fri ände. Klicka för att koppla nästa modul här.</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Gruppen placeras efter den här modulen</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>Gruppen är låst på sin plats</value></data>
+  <data name="LayoutEnd_Left" xml:space="preserve"><value>vänster ände</value></data>
+  <data name="LayoutEnd_Right" xml:space="preserve"><value>höger ände</value></data>
+  <data name="ReferenceCentre" xml:space="preserve"><value>{0}, mitten</value></data>
+  <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, vänster hörn</value></data>
+  <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, höger hörn</value></data>
+  <data name="FlipModule" xml:space="preserve"><value>Vänd</value></data>
+  <data name="FlipModuleHelp" xml:space="preserve"><value>Vänd modulen, så att dess andra ände kopplas till den föregående.</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>Tidigare</value></data>
+  <data name="MoveEarlierHelp" xml:space="preserve"><value>Låt den byta plats med modulen före i linjen.</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>Senare</value></data>
+  <data name="MoveLaterHelp" xml:space="preserve"><value>Låt den byta plats med modulen efter i linjen.</value></data>
+  <data name="TakeOut" xml:space="preserve"><value>Ta ut</value></data>
+  <data name="TakeOutHelp" xml:space="preserve"><value>Ta ut modulen ur banan (Delete). Modulerna på ömse sidor kopplas till varandra, och den finns kvar i listan.</value></data>
+  <data name="GroupPosition" xml:space="preserve"><value>Plats i lokalen</value></data>
+  <data name="GroupPositionHelp" xml:space="preserve"><value>X och Y för en punkt på modulen, i väggarnas koordinater. När du ändrar dem flyttas allt som sitter ihop med modulen.</value></data>
+  <data name="LegAdjustment" xml:space="preserve"><value>Benjustering</value></data>
+  <data name="LegAdjustmentHelp" xml:space="preserve"><value>Hur mycket högre, eller med minustecken lägre, än standardhöjden modulen står.</value></data>
+  <data name="TurnGroupHelp" xml:space="preserve"><value>Vrid modulen med allt som sitter ihop med den.</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Placera gruppen efter den här modulen</value></data>
+  <data name="SetAnchorHelp" xml:space="preserve"><value>Modulen står sedan kvar när andra ändras, och är den som mäts från väggarna.</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lås gruppen på sin plats</value></data>
+  <data name="SetupMeasures" xml:space="preserve"><value>Uppbyggnadsmått</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Var modulen ska stå när banan byggs upp: avstånden från en punkt på den till två väggar, pelare eller annan inredning. Skriv dem för att flytta gruppen. De visas i ritningen och skrivs ut.</value></data>
+  <data name="AddSetupMeasures" xml:space="preserve"><value>Lägg till mått</value></data>
+  <data name="RemoveSetupMeasures" xml:space="preserve"><value>Ta bort måtten</value></data>
+  <data name="MeasuredFrom" xml:space="preserve"><value>Mäts från</value></data>
+  <data name="MeasuredTo" xml:space="preserve"><value>Till</value></data>
+  <data name="Distance" xml:space="preserve"><value>Avstånd</value></data>
+  <data name="AngleToWall" xml:space="preserve"><value>Vinkel mot första väggen</value></data>
+  <data name="CannotPlaceSo" xml:space="preserve"><value>Modulerna kan inte placeras så.</value></data>
+  <data name="FreeEndChosenHelp" xml:space="preserve"><value>Tryck på Koppla vid en modul i listan för att koppla den här.</value></data>
+  <data name="JoinToEnd" xml:space="preserve"><value>Eller koppla till en annan fri ände</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>En ände i en annan grupp: den gruppen flyttas hit. En ände i samma grupp: de sluter en slinga, eller en gren går ihop igen, och inget flyttas; glappet kontrolleras.</value></data>
+  <data name="JoinEnds" xml:space="preserve"><value>Koppla ihop ändarna</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>Ändarna kan inte kopplas ihop: en måste vara sin moduls första vänstra eller högra ände, och minst en grupp får inte vara låst.</value></data>
+  <data name="HeightStepOf" xml:space="preserve"><value>höjdskillnad {0} mm</value></data>
+  <data name="ClosureGapOf" xml:space="preserve"><value>Glapp {0} mm, {1}°</value></data>
+  <data name="JoinMethod" xml:space="preserve"><value>Hålls ihop med</value></data>
+  <data name="JoinMethod_ByProfiles" xml:space="preserve"><value>Som ändprofilerna anger</value></data>
+  <data name="JoinMethod_Bolted" xml:space="preserve"><value>Skruvar</value></data>
+  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Tvingar</value></data>
+  <data name="NumberOfClamps" xml:space="preserve"><value>Antal tvingar</value></data>
+  <data name="SplitHere" xml:space="preserve"><value>Dela här</value></data>
+  <data name="SplitHereHelp" xml:space="preserve"><value>Skilj de två modulerna åt, så att varje sida kan flyttas för sig.</value></data>
+  <data name="JointChosenHelp" xml:space="preserve"><value>Tryck på Sätt in vid en modul i listan för att sätta den mellan de här två.</value></data>
+  <data name="Fit_TracksAligned" xml:space="preserve"><value>Spåren linjerar (ändprofil saknas)</value></data>
+  <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Spåren linjerar inte (ändprofil saknas)</value></data>
+  <data name="Fit_Unknown" xml:space="preserve"><value>Kan inte kontrolleras</value></data>
+  <data name="CheckAisles" xml:space="preserve"><value>Kontrollera gångarnas bredd</value></data>
+  <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 använder lokalens, eller annars standardens minsta fria avstånd.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Gångar smalare än {0} m rapporteras.</value></data>
+  <data name="NoAisleWidth" xml:space="preserve"><value>Varken lokalen eller standarden har någon minsta bredd, så gångar kontrolleras inte förrän du skriver en.</value></data>
+  <data name="FindingError" xml:space="preserve"><value>Fel</value></data>
+  <data name="FindingWarning" xml:space="preserve"><value>Varning</value></data>
+  <data name="LayoutFinding_JointDoesNotFit" xml:space="preserve"><value>{0} och {1} passar inte ihop.</value></data>
+  <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Spåren på {0} och {1} linjerar inte.</value></data>
+  <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Ändprofilerna på {0} och {1} skiljer sig, men de går att koppla ihop.</value></data>
+  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} och {1} behöver tvingar.</value></data>
+  <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Rälsen ligger {2} mm högre på {1} än på {0}. Justera benen.</value></data>
+  <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det är ett glapp på {2} mm och {3}° mellan {0} och {1}.</value></data>
+  <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} är kopplad med sin {1}, som inte längre finns i dess ritning.</value></data>
+  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} har förlorat sin plats, eftersom ändarna den var kopplad med har ändrats. Ta ut den och placera den igen.</value></data>
+  <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} och {1} står på varandra.</value></data>
+  <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} går genom en vägg eller står utanför lokalen.</value></data>
+  <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>
+  <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} står där det ska vara fritt framför {1}.</value></data>
+  <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} står i en spärrad yta: {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bara {2} m mellan {0} och {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Operatörerna vid {0} och {1} behöver samma plats.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatörsytan för {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatörsytan för {0} går genom en vägg.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det finns ett hinder i operatörsytan för {0}: {1}.</value></data>
+  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} har inga ändar att koppla med. Redigera den och ge dess ändplattor deras ändprofiler, eller markera dem som interna.</value></data>
+  <data name="Deselect" xml:space="preserve"><value>Välj bort</value></data>
 </root>

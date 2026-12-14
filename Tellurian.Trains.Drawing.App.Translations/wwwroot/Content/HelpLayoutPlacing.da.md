@@ -1,0 +1,37 @@
+# Placér moduler
+
+Moduler kobles ende mod ende, som når anlægget stilles op. Du placerer ét modul og kobler de andre til det.
+
+## Byg anlægget
+
+1. Tryk på **Placér** ud for et modul i listen over moduler. Begynd med et, hvis plads er givet, ofte den største station. Det kommer midt i det, der vises; træk det på plads, eller skriv, hvor det er, i panelet *Valgt modul*.
+2. Den næste frie ende vælges af sig selv: dens **+** er udfyldt. Klik på et andet **+** for at fortsætte derfra i stedet, f.eks. fra en stations gren.
+3. Tryk på **Kobl til** ud for det næste modul. Det vendes, som det passer bedst, og dets frie ende vælges, så du kan fortsætte med det næste.
+
+Et modul med tre eller flere ender har et **+** ved hver af dem. Arbejd udad fra alle stationens ender.
+
+## Ændr det
+
+- **Træk et modul** for at flytte alt, hvad der er koblet til det.
+- **Klik på en samling** for at se, hvordan den passer, for at **dele** der eller for at **indsætte** et modul fra listen mellem de to.
+- **Klik på et modul** for at vende det, flytte det langs strækningen eller tage det ud, i panelet *Valgt modul*.
+- **Fortryd** tager én ændring tilbage ad gangen. **Fravælg** (Escape) fravælger alt.
+
+## Flere grupper
+
+Når intet er valgt, begynder **Placér** en ny gruppe. Træk en gruppe, så en fri ende kommer tæt på en fri ende i en anden, så kobles de sammen, når du slipper; en grøn ring viser hvor. Eller vælg en fri ende og en anden under **Eller kobl til en anden fri ende**.
+
+To ender i samme gruppe kan også kobles sammen, for at lukke en sløjfe eller lade en gren løbe sammen igen. Så flytter intet, og det mellemrum, der er tilbage, kontrolleres.
+
+## Hvordan samlingerne passer
+
+- Grøn med flueben: de passer.
+- Gul med udråbstegn: de passer, men endeprofilerne er forskellige.
+- Gul med skruetvinge: der skal skruetvinger til.
+- Rød med kryds: de passer ikke.
+- Lilla med to streger: en ende har ingen endeprofil, men sporene flugter. Gør de ikke det, er samlingen rød.
+- Grå med spørgsmålstegn: den kan ikke kontrolleres.
+
+## Udskriv
+
+**Udskriv** giver lokalet med alle moduler på én side, med opstillingsmålene og de samlinger, der kræver opmærksomhed.

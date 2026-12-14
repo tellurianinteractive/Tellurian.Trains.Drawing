@@ -1,0 +1,17 @@
+# Kontroller
+
+Det som finnes når de plasserte modulene kontrolleres, like etter hver endring. Klikk på en linje for å se stedet i tegningen.
+
+**Feil**, med rødt kryss, må rettes før anlegget kan settes opp som tegnet:
+
+- ender som ikke passer, spor som ikke flukter, eller skinner i ulik høyde
+- en for stor glippe der en sløyfe lukkes eller en gren går sammen igjen
+- en modul som står oppå en annen, gjennom en vegg, på en søyle eller inventar, i et sperret område eller der det skal være fritt foran en dør. Slike moduler er røde i tegningen.
+
+**Advarsler**, med gul trekant, kan være slik du vil ha det:
+
+- skjøter som trenger tvinger, eller der endeprofilene er ulike
+- en gang mellom to moduler som er smalere enn minste bredde, målt fra operatørområdene der modulene har dem. Minste bredde angir du i panelet *Anlegg*.
+- et operatørområde som overlapper et annet, en annen modul, en vegg eller en hindring
+
+Kroken mellom moduler som er koblet nær hverandre, er ikke en gang, og avstanden fra en modul til en vegg kontrolleres ikke.

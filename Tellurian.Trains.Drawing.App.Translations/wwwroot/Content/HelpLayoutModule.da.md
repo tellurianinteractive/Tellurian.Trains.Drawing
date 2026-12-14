@@ -2,6 +2,15 @@
 
 Her retter du et modul i anlægstegningen eller tegner et, der ikke har en tegning.
 
+## Et placeret modul
+
+- **Vend** kobler dets anden ende til det foregående modul. **Tidligere** og **Senere** lader det bytte plads med sin nabo i strækningen.
+- **Tag ud** (Delete) tager det ud af anlægget. Modulerne på hver side kobles sammen, og det bliver i listen. Skal hullet stå åbent, deler du samlingen først.
+- **Plads i lokalet**: X, Y og rotation, i samme koordinater som væggene, for det punkt på modulet, du vælger. Alt, hvad der er koblet til modulet, flytter med.
+- **Benjustering** er til et modul, der ikke står i standardhøjden.
+- **Placér gruppen efter dette modul** gør det til det, der bliver stående, når andre ændres. **Lås gruppen**, så den ikke flyttes ved en fejl.
+- **Opstillingsmål**, på det modul, gruppen placeres efter, fortæller, hvor det skal stå, når anlægget stilles op: afstandene fra et hjørne af det til to vægge eller søjler og dets vinkel til den første væg. Skriv dem, hvis du har målt i lokalet, så flytter gruppen derhen. De udskrives.
+
 ## Redigér et modul
 
 **Redigér modulet** åbner det i moduleditoren. Når du er færdig, trykker du på knappen øverst i panelet *Arkiv*:

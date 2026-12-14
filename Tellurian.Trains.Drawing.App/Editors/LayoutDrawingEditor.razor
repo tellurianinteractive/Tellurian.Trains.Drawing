@@ -7,6 +7,8 @@
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Drawing.Components.Layouts
+@using Tellurian.Trains.Models.Drawings.Geometry
 @using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 @implements IAsyncDisposable
 @inject DrawingDocuments Documents
@@ -19,24 +21,18 @@
 @inject BrowserDialogs Dialogs
 @inject DrawingProblems DrawingProblems
 @inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
+@inject IJSRuntime JS
 
-@* The layout drawing editor (Phase 9): for now the locality and the collection of modules (HP-1, HP-2), each opened in the
-   module editor to be corrected or drawn (HP-16). Placing the modules in the locality comes next. *@
+@* The layout drawing editor (Phase 9): the locality with the modules placed in it, joined end to end (HP-3 to HP-5, HP-19 to HP-21), the
+   collection of modules (HP-2), each opened in the module editor to be corrected or drawn (HP-16), and the checks (VA). *@
 <ApiKeyWatch OnChanged="Inform" />
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="false" />
     <div class="editor-layout">
         <div class="editor-canvas">
-            @if (Selected is { Module.HasDrawing: true } shown)
-            {
-                <ModuleView @key="shown" Module="shown.Module" EndProfiles="Plan.Layout.FindEndProfile" Standard="StandardOf(shown.Module)"
-                            FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" PrintTitle="@shown.Module.Title" />
-            }
-            else
-            {
-                <LocalityDrawingView Drawing="Plan.Locality" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
-            }
+            <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
+                            TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen" />
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
@@ -44,6 +40,16 @@
             <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
                 @ArchiveContent
                 <p class="detail" id="autosave">@AutosaveText</p>
+            </EditorPane>
+            <EditorPane Class="layout-placing-pane" Title="@T["LayoutPlacingPane"]" Help="LayoutPlacing">
+                <div class="pane-buttons">
+                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
+                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
+                    <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
+                    <button type="button" id="deselect" title="Escape" disabled="@(_pointer.FreeEnd is null && _pointer.Joint is null && SelectedId is null)" @onclick="Deselect">@T["Deselect"]</button>
+                </div>
+                <p class="pane-help" id="placing-help" aria-live="polite">@PlacingHelp</p>
+                <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
             </EditorPane>
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
                 <div class="pane-buttons">
@@ -114,11 +120,20 @@
                 else
                 {
                     <p class="detail" id="module-count">@T.Format("LayoutModuleCount", Plan.Layout.Modules.Count, Plan.Layout.Modules.Count(m => !m.Module.HasDrawing))</p>
+                    <label class="inline"><input type="checkbox" id="only-unplaced" @bind="_showsOnlyUnplaced" /> @T.Format("OnlyUnplaced", Plan.Layout.Modules.Count(m => !IsPlaced(m.Id)))</label>
                     <ul class="item-list layout-modules">
-                        @foreach (var placed in Sorted)
+                        @foreach (var placed in Sorted.Where(m => !_showsOnlyUnplaced || !IsPlaced(m.Id)))
                         {
-                            <li @key="placed.Id" class="@(placed.Id == _selectedId ? "selected" : null)">
-                                <button type="button" class="link" aria-pressed="@(placed.Id == _selectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@placed.Module.Title</button>
+                            <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)">
+                                @if (IsPlaced(placed.Id))
+                                {
+                                    <span class="placed-mark" role="img" aria-label="@T["ModuleIsPlaced"]" title="@T["ModuleIsPlaced"]">✓</span>
+                                }
+                                else
+                                {
+                                    <button type="button" class="place-module" data-module="@placed.Id" disabled="@(!placed.Module.HasDrawing)" title="@(placed.Module.HasDrawing ? T[$"{PlaceKey}Help"] : T["PlaceNeedsDrawing"])" @onclick="() => Place(placed.Id)">@T[PlaceKey]</button>
+                                }
+                                <button type="button" class="link" aria-pressed="@(placed.Id == SelectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@placed.Module.Title</button>
                                 @if (!placed.Module.HasDrawing)
                                 {
                                     <span class="badge unsaved">@T["NoDrawing"]</span>
@@ -146,6 +161,16 @@
             {
                 <EditorPane Class="layout-module-pane" Title="@T["LayoutModulePane"]" Help="LayoutModule">
                     <p id="selected-module"><b>@selected.Module.Title</b></p>
+                    @if (IsPlaced(selected.Id))
+                    {
+                        <PlacementProperties @key="selected.Id" Plan="Plan" Scene="_scene" ModuleId="selected.Id" Change="Do" />
+                    }
+                    else if (selected.Module.HasDrawing)
+                    {
+                        <div class="module-preview">
+                            <ModuleView @key="selected" Module="selected.Module" EndProfiles="Plan.Layout.FindEndProfile" Standard="StandardOf(selected.Module)" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
+                        </div>
+                    }
                     <dl class="properties">
                         <dt>@T["Standard"]</dt><dd>@(selected.Module.Standard?.ShortName ?? "–")</dd>
                         @if (selected.Module.OperationLocation is { } location)
@@ -170,9 +195,47 @@
                             <BusyButton Busy="_busy" Key="import-drawing" id="import-drawing" OnClick="() => LeaveAsync(ImportModulePage.UrlFor(Plan.Id, selected.Id))">@T["ImportModule"]</BusyButton>
                         }
                         <button type="button" id="remove-module" class="danger" @onclick="() => RemoveAsync(selected.Id)">@T["RemoveModule"]</button>
-                        <button type="button" id="show-locality" @onclick="() => Select(null)">@T["ShowLocality"]</button>
                     </div>
                     <p class="pane-help">@(selected.IsFromRegistry && HasApiKey ? T["EditRegistryModuleHelp"] : T["EditFileModuleHelp"])</p>
+                </EditorPane>
+            }
+            @if (_scene.Connections.Members.Count > 0)
+            {
+                <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
+                    <ol class="item-list layout-modules layout-order" id="layout-order">
+                        @foreach (var row in LayoutOrder.Of(Plan.Layout, _scene))
+                        {
+                            <li @key="row.ModuleId" class="@OrderClass(row)" style="@($"padding-left: {(0.3 + row.Depth * 1.2).ToString(CultureInfo.InvariantCulture)}rem")">
+                                @if (row.Joint is { } joint)
+                                {
+                                    @JointButton(joint)
+                                }
+                                <button type="button" class="link" aria-pressed="@(row.ModuleId == SelectedId ? "true" : "false")" @onclick="() => Select(row.ModuleId)">@Names.Module(row.ModuleId)</button>
+                                @if (row.ClosesAt is { } closes)
+                                {
+                                    <span class="detail">→ @if (row.Closing is { } closing) { @JointButton(closing) } @Names.EndOfModule(closes)</span>
+                                }
+                            </li>
+                        }
+                    </ol>
+                </EditorPane>
+                <EditorPane Class="layout-checks-pane" Title="@T["LayoutChecksPane"]" Help="LayoutChecks" Problems="_findings.Count(f => f.IsError)">
+                    @if (_findings.Count == 0)
+                    {
+                        <p class="empty" id="no-findings">@T["NoProblems"]</p>
+                    }
+                    else
+                    {
+                        <ul class="layout-findings" id="layout-findings">
+                            @foreach (var finding in _findings)
+                            {
+                                <li class="@(finding.IsError ? "finding-error" : "finding-warning")">
+                                    <i class="@(finding.IsError ? "fa-solid fa-circle-xmark" : "fa-solid fa-triangle-exclamation")" role="img" aria-label="@T[finding.IsError ? "FindingError" : "FindingWarning"]" title="@T[finding.IsError ? "FindingError" : "FindingWarning"]"></i>
+                                    <button type="button" class="link" @onclick="() => ShowAsync(finding)">@Names.Finding(finding)</button>
+                                </li>
+                            }
+                        </ul>
+                    }
                 </EditorPane>
             }
             <EditorPane Class="layout-pane" Title="@T["LayoutPropertiesPane"]" Help="LayoutProperties">
@@ -180,10 +243,15 @@
                 <TextField Label="@T["Field_Note"]" Value="@Plan.Note" ValueChanged="SetNote" />
                 <p>@T["Standard"]: <b id="layout-standard-name">@Plan.PrimaryStandard?.ShortName</b></p>
                 <LocalityChoice Busy="_busy" Value="Plan.Locality" ValueChanged="SetLocality" />
-                <div class="pane-buttons">
-                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
-                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
-                </div>
+                <label class="inline"><input type="checkbox" id="check-aisles" checked="@Plan.Settings.IsClearanceChecked" @onchange="e => SetAisles(Plan.Settings with { IsClearanceChecked = e.Value is true })" /> @T["CheckAisles"]</label>
+                @if (Plan.Settings.IsClearanceChecked)
+                {
+                    <div class="property-grid">
+                        <NumberField Id="least-aisle" Label="@T["MinimumAisleWidth"]" Help="@T.Help("LayoutAisleWidth")" Value="Plan.Settings.MinimumClearance ?? 0" Min="0" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                                     ValueChanged="v => SetAisles(Plan.Settings with { MinimumClearance = v > 0 ? v : null })" />
+                    </div>
+                    <p class="pane-help" id="aisle-used">@(LayoutCheck.LeastAisle(Plan) is double aisle ? T.Format("AisleUsed", LayoutTexts.Metres(aisle)) : T["NoAisleWidth"])</p>
+                }
             </EditorPane>
             </div>
         </aside>
@@ -195,7 +263,29 @@
     private EditorDocument<LayoutDrawing>? _document;
     private EditorSession<LayoutDrawing>? _session;
     private Catalogue? _catalogue;
-    private int? _selectedId;
+    private readonly LayoutPointer _pointer = new();
+    private LayoutPlanView? _planView;
+    private LayoutScene _scene = default!;
+    private Viewport _view = default!;
+    private bool _keepsView;
+    private bool _showsOnlyUnplaced;
+    private IReadOnlyList<LayoutFinding> _findings = [];
+
+    /// <summary>The place of the finding chosen in the list.</summary>
+    private Point? _pointed;
+
+    /// <summary>Cancels a check that hasn't started when the drawing is changed again.</summary>
+    private CancellationTokenSource? _check;
+
+    /// <summary>How long after a change the checks are made: they take longer than showing it, with many modules.</summary>
+    private static readonly TimeSpan CheckDelay = TimeSpan.FromMilliseconds(300);
+
+    /// <summary>The size of the drawing until it has been measured, px.</summary>
+    private const double AssumedWidth = 800, AssumedHeight = 500;
+
+    /// <summary>How much around the place of a finding is shown, mm.</summary>
+    private const double FindingSurroundings = 2500;
+
     /// <summary>Whether the settings have an API key that the Module Registry has accepted, which everything that uses it needs.</summary>
     private bool HasApiKey => Settings.HasValidApiKey;
     private IReadOnlyList<RegistryLayout>? _meetings;
@@ -226,7 +316,24 @@
 
     private LayoutDrawing Plan => _document!.Current;
 
-    private PlacedModule? Selected => _selectedId is int id ? Plan.Layout.FindModule(id) : null;
+    private LayoutTexts Names => new(T, Plan);
+
+    private int? SelectedId => _pointer.ModuleId;
+
+    /// <summary>Whether a module is in the layout, joined or by itself.</summary>
+    private bool IsPlaced(int id) => _scene.Connections.Members.Contains(id);
+
+    /// <summary>What the button beside a module that isn't placed does: where something is chosen decides.</summary>
+    private string PlaceKey => _pointer.Joint is not null ? "InsertModule" : _pointer.FreeEnd is not null ? "JoinModule" : "PlaceModule";
+
+    private string PlacingHelp =>
+        _pointer.FreeEnd is not null || _pointer.Joint is not null ? string.Empty
+        : _scene.Connections.Members.Count == 0 ? T["PlacingHelp_First"]
+        : T["PlacingHelp_More"];
+
+    private string PrintSubtitle => $"{Plan.Locality.Name}, {Time.GetLocalNow().ToString("d", CultureInfo.CurrentCulture)}";
+
+    private PlacedModule? Selected => SelectedId is int id ? Plan.Layout.FindModule(id) : null;
 
     private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => m.Module.Title, StringComparer.CurrentCultureIgnoreCase);
 
@@ -249,12 +356,14 @@
     {
         var plan = DrawingFileSerializer.DeserializeLayoutDrawing(Draft.Json);
         _document = new(plan);
+        _scene = LayoutScene.Of(plan);
+        _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
         // What was known of the API key when the drawing was opened; ApiKeyWatch tells when that changes.
         Inform();
         _document.Changed += OnDocumentChanged;
         if (UpdatedModule is int updated && plan.Layout.FindModule(updated) is { } module)
         {
-            _selectedId = updated;
+            _pointer.SelectModule(updated);
             _status = T.Format("LayoutModuleUpdated", module.Module.Title);
         }
         var key = Draft.Id.ToString();
@@ -262,11 +371,19 @@
         {
             _catalogue = await Catalogues.GetAsync();
             _changed = await Modules.ModulesWithChangesAsync(plan.Id);
-            if (_selectedId is null && await EditorSession<LayoutDrawing>.LoadStateAsync(Workbench, key) is { Selection: [var selection, ..] } && int.TryParse(selection, CultureInfo.InvariantCulture, out var id) && plan.Layout.FindModule(id) is not null)
-                _selectedId = id;
+            if (await EditorSession<LayoutDrawing>.LoadStateAsync(Workbench, key) is { } state)
+            {
+                if (SelectedId is null && state.Selection is [var selection, ..] && int.TryParse(selection, CultureInfo.InvariantCulture, out var id) && plan.Layout.FindModule(id) is not null) _pointer.SelectModule(id);
+                // Drafts from before the modules could be placed have a view of nothing.
+                if (state.Scale < 1)
+                {
+                    _view = _view with { Center = new(state.CenterX, state.CenterY), Scale = state.Scale };
+                    _keepsView = true;
+                }
+            }
             _session = new(key, _document, SaveDraftAsync, Workbench, Reload, Time)
             {
-                CaptureState = () => new(0, 0, 1, _selectedId is int selected ? [selected.ToString(CultureInfo.InvariantCulture)] : []),
+                CaptureState = () => new(_view.Center.X, _view.Center.Y, _view.Scale, SelectedId is int selected ? [selected.ToString(CultureInfo.InvariantCulture)] : []),
             };
             _session.Autosave.Saved += OnAutosaveChanged;
             _session.Autosave.SaveFailed += OnAutosaveFailed;
@@ -275,6 +392,7 @@
         {
             _storageError = ex.Message;
         }
+        _ = CheckSoonAsync();
     }
 
     private async Task SaveDraftAsync(LayoutDrawing plan, CancellationToken cancellationToken)
@@ -289,8 +407,35 @@
 
     private void OnDocumentChanged(object? sender, EventArgs e)
     {
-        if (Selected is null) _selectedId = null;
+        _scene = LayoutScene.Of(Plan);
+        _pointer.Refresh(Plan, _scene);
+        _pointed = null;
         Inform();
+        _ = CheckSoonAsync();
+        // The change can come from a pane or the drawing, whose events don't show this editor anew.
+        StateHasChanged();
+    }
+
+    /// <summary>Checks how the modules stand when the drawing has stayed unchanged for a moment.</summary>
+    private async Task CheckSoonAsync()
+    {
+        _check?.Cancel();
+        var check = _check = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(CheckDelay, Time, check.Token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        await InvokeAsync(() =>
+        {
+            if (check.IsCancellationRequested) return;
+            _findings = LayoutCheck.Findings(Plan, _scene);
+            DrawingProblems.Set(_findings.Select(Names.Finding));
+            StateHasChanged();
+        });
     }
 
     /// <summary>
@@ -304,27 +449,125 @@
         DrawingProblems.SetInformation(count == 0 ? [] : [new(T.Format("LayoutHasRegistryModules", count), SettingsPage.Url)]);
     }
 
-    private void Select(int? id) => _selectedId = id;
+    private void Select(int? id)
+    {
+        _pointed = null;
+        _pointer.SelectModule(id);
+    }
 
+    /// <summary>Chooses nothing, so that the next module placed starts a new group.</summary>
+    private void Deselect()
+    {
+        _pointer.Cancel();
+        _pointed = null;
+    }
+
+    private void OnChosen() => _pointed = null;
+
+    private void ChooseJoint(SceneJoint joint)
+    {
+        _pointed = null;
+        _pointer.SelectJoint(joint.Check.First);
+    }
+
+    /// <summary>The mark of a joint in the ordered list, which chooses the joint.</summary>
+    private RenderFragment JointButton(SceneJoint joint) =>
+        @<button type="button" class="joint-button" title="@Names.Joint(joint)" aria-label="@Names.Joint(joint)" @onclick="() => ChooseJoint(joint)">
+            <svg class="joint-icon" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><JointMarkerSymbol Marker="joint.Marker" /></svg>
+        </button>;
+
+    /// <summary>Makes a change to how the modules are placed; false when it can't be made.</summary>
+    private bool Do(IEditCommand<LayoutDrawing> command)
+    {
+        var before = Plan;
+        _document!.Apply(command);
+        return !ReferenceEquals(before, Plan);
+    }
+
+    /// <summary>Places a module: in the chosen joint, at the chosen free end, or by itself in the middle of what is shown. The next free end is then chosen, so that the next module goes there.</summary>
+    private void Place(int id)
+    {
+        _error = null;
+        var isInserted = _pointer.Joint is not null;
+        var command = _pointer.Joint is { } joint ? LayoutPlanCommands.Insert(joint, id)
+            : _pointer.FreeEnd is { } end ? LayoutPlanCommands.Append(end, id)
+            : LayoutPlanCommands.PlaceCentred(id, _view.Center);
+        if (!Do(command))
+        {
+            _error = T.Format(Plan.Layout.FindModule(id) is { Module.Drawing.Exits.Count: 0 } ? "ModuleHasNoEnds" : "CannotJoinModule", Names.Module(id));
+            return;
+        }
+        _pointer.SelectModule(id);
+        if (!isInserted) _pointer.SelectFreeEnd(_scene.NextEnd(id)?.Exit);
+    }
+
+    /// <summary>Shows where a finding is.</summary>
+    private async Task ShowAsync(LayoutFinding finding)
+    {
+        if (finding.Exit is { } exit && _scene.FindJoint(exit) is not null) _pointer.SelectJoint(exit);
+        else _pointer.SelectModule(finding.ModuleId);
+        _pointed = finding.To is { } to ? Point.Lerp(finding.At, to, 0.5) : finding.At;
+        if (_planView is not null) await _planView.ShowAsync(new BoundingBox(_pointed.Value, _pointed.Value).Inflated(FindingSurroundings));
+    }
+
+    private async Task OnViewChangedAsync(Viewport view)
+    {
+        _view = view;
+        if (_session is null) return;
+        try
+        {
+            await _session.StoreStateAsync();
+        }
+        catch (StorageException)
+        {
+            // The view is stored again when the editor closes.
+        }
+    }
+
+    private async Task PrintAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("print");
+        }
+        catch (JSException)
+        {
+            // Printing isn't available, e.g. in a restricted browser; nothing is lost.
+        }
+    }
+
+    private string? OrderClass(LayoutOrderRow row) => string.Join(' ', new[] { row.ModuleId == SelectedId ? "selected" : null, row.IsFirst ? "group-start" : null }.OfType<string>()) is { Length: > 0 } classes ? classes : null;
+
+    /// <summary>Changes something of the layout drawing itself; its modules aren't changed, and so aren't copied.</summary>
+    private void ChangePlan(string description, Action<LayoutDrawing> change) => _document!.Apply(new EditCommand<LayoutDrawing>(description, plan =>
+    {
+        var edited = plan.EditedPlan();
+        change(edited);
+        return edited;
+    }));
+
+    /// <summary>Changes the modules.</summary>
     private void Change(string description, Action<LayoutDrawing> change) =>
         _document!.Apply(new EditCommand<LayoutDrawing>(description, plan => plan.With(change)));
+
+    private void SetAisles(LayoutDrawingSettings settings) => ChangePlan("Aisles", plan => plan.Settings = settings);
 
     private void Rename(string? name)
     {
         if (string.IsNullOrWhiteSpace(name) || name.Trim() == Plan.Name) return;
-        Change("Rename", plan => plan.Name = name.Trim());
+        ChangePlan("Rename", plan => plan.Name = name.Trim());
     }
 
     private void SetNote(string? note)
     {
         var text = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
-        if (text != Plan.Note) Change("Note", plan => plan.Note = text);
+        if (text != Plan.Note) ChangePlan("Note", plan => plan.Note = text);
     }
 
     private void SetLocality(LocalityDrawing locality)
     {
-        Change("Locality", plan => plan.Locality = locality.Copy());
-        _selectedId = null;
+        ChangePlan("Locality", plan => plan.Locality = locality.Copy());
+        _keepsView = false;
     }
 
     private Task AddAsync(ImportSourceKind source) => RunAsync(async () => Take(await Modules.PickAsync(source)));
@@ -395,7 +638,6 @@
             return;
         }
         Change("Remove module", plan => plan.Layout.Remove(id));
-        _selectedId = null;
     }
 
     /// <summary>Opens the module in the module editor; saving it there brings the changes back here.</summary>
@@ -456,13 +698,16 @@
         {
             case EditorAction.Undo: _document!.Undo(); break;
             case EditorAction.Redo: _document!.Redo(); break;
-            case EditorAction.Cancel: Select(null); break;
+            case EditorAction.Cancel: Deselect(); break;
+            case EditorAction.Delete when SelectedId is int id && IsPlaced(id): Do(LayoutPlanCommands.TakeOut(id)); break;
+            case EditorAction.Fit when _planView is not null: return _planView.FitAsync();
         }
         return Task.CompletedTask;
     }
 
     public async ValueTask DisposeAsync()
     {
+        _check?.Cancel();
         DrawingProblems.Clear();
         if (_document is not null) _document.Changed -= OnDocumentChanged;
         if (_session is not null)

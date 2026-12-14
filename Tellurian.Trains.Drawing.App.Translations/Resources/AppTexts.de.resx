@@ -765,8 +765,7 @@
   <data name="OpenModuleDrawing" xml:space="preserve"><value>Moduldatei verwenden…</value></data>
   <data name="RemoveModule" xml:space="preserve"><value>Entfernen</value></data>
   <data name="ConfirmRemoveModule" xml:space="preserve"><value>{0} aus der Anlagenzeichnung entfernen? Das Modul selbst bleibt unverändert.</value></data>
-  <data name="ModuleIsInLine" xml:space="preserve"><value>Das Modul gehört zu einer Strecke und kann nicht entfernt werden.</value></data>
-  <data name="ShowLocality" xml:space="preserve"><value>Raum anzeigen</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>Das Modul ist in der Anlage platziert. Nimm es heraus, bevor du es entfernst.</value></data>
   <data name="EditRegistryModuleHelp" xml:space="preserve"><value>Die Zeichnung wird im Modulregister gespeichert, wenn du das Modul dort bearbeiten darfst, und dann in die Anlagenzeichnung zurückgelesen.</value></data>
   <data name="EditFileModuleHelp" xml:space="preserve"><value>Änderungen gelten für die Kopie in der Anlagenzeichnung. Speichere das Modul auch in seiner Datei, wenn sie dort erhalten bleiben sollen.</value></data>
   <data name="FileHasNoDrawing" xml:space="preserve"><value>Die Datei enthält keine Modulzeichnung.</value></data>
@@ -817,4 +816,96 @@
   <data name="AreaMeasuresHelp" xml:space="preserve"><value>X und Y haben dieselben Koordinaten wie die Ecken der Wände.</value></data>
   <data name="AddByMeasures" xml:space="preserve"><value>Nach Maß hinzufügen</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Fügt es in der Mitte des Raums hinzu, und du gibst Position und Größe ein, statt sie zu klicken.</value></data>
+  <data name="LayoutPlacingPane" xml:space="preserve"><value>Module platzieren</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Reihenfolge der Module</value></data>
+  <data name="LayoutChecksPane" xml:space="preserve"><value>Prüfungen</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Beginne mit einem Modul, dessen Platz feststeht, oft dem größten Bahnhof: Drücke Platzieren neben ihm in der Liste der Module.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicke auf ein +, wo das nächste Modul angesetzt werden soll, auf einen Stoß, um dort ein Modul einzufügen, oder auf ein Modul, um es zu ändern. Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist.</value></data>
+  <data name="PlaceModule" xml:space="preserve"><value>Platzieren</value></data>
+  <data name="PlaceModuleHelp" xml:space="preserve"><value>Einzeln in der Mitte des gezeigten Ausschnitts platzieren. Wähle zuerst ein freies Ende, um es stattdessen dort anzusetzen.</value></data>
+  <data name="JoinModule" xml:space="preserve"><value>Ansetzen</value></data>
+  <data name="JoinModuleHelp" xml:space="preserve"><value>Am gewählten freien Ende ansetzen.</value></data>
+  <data name="InsertModule" xml:space="preserve"><value>Einfügen</value></data>
+  <data name="InsertModuleHelp" xml:space="preserve"><value>Im gewählten Stoß einfügen.</value></data>
+  <data name="PlaceNeedsDrawing" xml:space="preserve"><value>Es braucht eine Zeichnung, bevor es platziert werden kann. Wähle es aus, um es zu zeichnen.</value></data>
+  <data name="ModuleIsPlaced" xml:space="preserve"><value>Platziert</value></data>
+  <data name="OnlyUnplaced" xml:space="preserve"><value>Nur nicht platzierte ({0})</value></data>
+  <data name="CannotJoinModule" xml:space="preserve"><value>{0} kann dort nicht angesetzt werden. Es muss mit seinem ersten linken oder rechten Ende angesetzt werden.</value></data>
+  <data name="FreeEndHelp" xml:space="preserve"><value>Freies Ende. Klicke, um das nächste Modul hier anzusetzen.</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Die Gruppe wird nach diesem Modul platziert</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>Die Gruppe ist an ihrem Platz gesperrt</value></data>
+  <data name="LayoutEnd_Left" xml:space="preserve"><value>linkes Ende</value></data>
+  <data name="LayoutEnd_Right" xml:space="preserve"><value>rechtes Ende</value></data>
+  <data name="ReferenceCentre" xml:space="preserve"><value>{0}, Mitte</value></data>
+  <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, linke Ecke</value></data>
+  <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, rechte Ecke</value></data>
+  <data name="FlipModule" xml:space="preserve"><value>Umdrehen</value></data>
+  <data name="FlipModuleHelp" xml:space="preserve"><value>Das Modul umdrehen, sodass sein anderes Ende an das vorige angesetzt ist.</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>Früher</value></data>
+  <data name="MoveEarlierHelp" xml:space="preserve"><value>Mit dem vorigen Modul der Strecke den Platz tauschen.</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>Später</value></data>
+  <data name="MoveLaterHelp" xml:space="preserve"><value>Mit dem nächsten Modul der Strecke den Platz tauschen.</value></data>
+  <data name="TakeOut" xml:space="preserve"><value>Herausnehmen</value></data>
+  <data name="TakeOutHelp" xml:space="preserve"><value>Das Modul aus der Anlage herausnehmen (Entf). Die Module auf beiden Seiten werden verbunden, und es bleibt in der Liste.</value></data>
+  <data name="GroupPosition" xml:space="preserve"><value>Platz im Raum</value></data>
+  <data name="GroupPositionHelp" xml:space="preserve"><value>X und Y eines Punktes dieses Moduls, in den Koordinaten der Wände. Änderst du sie, verschiebt sich alles, was mit dem Modul verbunden ist.</value></data>
+  <data name="LegAdjustment" xml:space="preserve"><value>Beinverstellung</value></data>
+  <data name="LegAdjustmentHelp" xml:space="preserve"><value>Wie viel höher, oder mit Minuszeichen niedriger, als die Normhöhe das Modul steht.</value></data>
+  <data name="TurnGroupHelp" xml:space="preserve"><value>Das Modul mit allem drehen, was mit ihm verbunden ist.</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Gruppe nach diesem Modul platzieren</value></data>
+  <data name="SetAnchorHelp" xml:space="preserve"><value>Dieses Modul bleibt dann stehen, wenn andere geändert werden, und wird von den Wänden aus gemessen.</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Gruppe an ihrem Platz sperren</value></data>
+  <data name="SetupMeasures" xml:space="preserve"><value>Aufbaumaße</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Wohin dieses Modul beim Aufbau gehört: die Abstände von einem Punkt an ihm zu zwei Wänden, Säulen oder anderen Einbauten. Gib sie ein, um die Gruppe zu verschieben. Sie werden in der Zeichnung gezeigt und gedruckt.</value></data>
+  <data name="AddSetupMeasures" xml:space="preserve"><value>Maße hinzufügen</value></data>
+  <data name="RemoveSetupMeasures" xml:space="preserve"><value>Maße entfernen</value></data>
+  <data name="MeasuredFrom" xml:space="preserve"><value>Gemessen von</value></data>
+  <data name="MeasuredTo" xml:space="preserve"><value>Bis</value></data>
+  <data name="Distance" xml:space="preserve"><value>Abstand</value></data>
+  <data name="AngleToWall" xml:space="preserve"><value>Winkel zur ersten Wand</value></data>
+  <data name="CannotPlaceSo" xml:space="preserve"><value>So können die Module nicht platziert werden.</value></data>
+  <data name="FreeEndChosenHelp" xml:space="preserve"><value>Drücke Ansetzen neben einem Modul in der Liste, um es hier anzusetzen.</value></data>
+  <data name="JoinToEnd" xml:space="preserve"><value>Oder mit einem anderen freien Ende verbinden</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>Ein Ende einer anderen Gruppe: Diese Gruppe kommt hierher. Ein Ende derselben Gruppe: Sie schließen eine Schleife, oder ein Zweig trifft wieder auf die Strecke, und nichts bewegt sich; der Spalt wird geprüft.</value></data>
+  <data name="JoinEnds" xml:space="preserve"><value>Enden verbinden</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>Diese Enden können nicht verbunden werden: Eines muss das erste linke oder rechte Ende seines Moduls sein, und mindestens eine Gruppe darf nicht gesperrt sein.</value></data>
+  <data name="HeightStepOf" xml:space="preserve"><value>Höhenunterschied {0} mm</value></data>
+  <data name="ClosureGapOf" xml:space="preserve"><value>Spalt {0} mm, {1}°</value></data>
+  <data name="JoinMethod" xml:space="preserve"><value>Verbunden mit</value></data>
+  <data name="JoinMethod_ByProfiles" xml:space="preserve"><value>Wie die Endprofile angeben</value></data>
+  <data name="JoinMethod_Bolted" xml:space="preserve"><value>Schrauben</value></data>
+  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Zwingen</value></data>
+  <data name="NumberOfClamps" xml:space="preserve"><value>Anzahl Zwingen</value></data>
+  <data name="SplitHere" xml:space="preserve"><value>Hier trennen</value></data>
+  <data name="SplitHereHelp" xml:space="preserve"><value>Die beiden Module trennen, sodass jede Seite für sich verschoben werden kann.</value></data>
+  <data name="JointChosenHelp" xml:space="preserve"><value>Drücke Einfügen neben einem Modul in der Liste, um es zwischen diese beiden zu setzen.</value></data>
+  <data name="Fit_TracksAligned" xml:space="preserve"><value>Die Gleise fluchten (ohne Endprofil)</value></data>
+  <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Die Gleise fluchten nicht (ohne Endprofil)</value></data>
+  <data name="Fit_Unknown" xml:space="preserve"><value>Kann nicht geprüft werden</value></data>
+  <data name="CheckAisles" xml:space="preserve"><value>Breite der Gänge prüfen</value></data>
+  <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 verwendet die des Raums oder sonst den Mindestabstand der Norm.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Gänge unter {0} m werden gemeldet.</value></data>
+  <data name="NoAisleWidth" xml:space="preserve"><value>Weder der Raum noch die Norm hat eine Mindestbreite; Gänge werden erst geprüft, wenn du eine eingibst.</value></data>
+  <data name="FindingError" xml:space="preserve"><value>Fehler</value></data>
+  <data name="FindingWarning" xml:space="preserve"><value>Warnung</value></data>
+  <data name="LayoutFinding_JointDoesNotFit" xml:space="preserve"><value>{0} und {1} passen nicht zusammen.</value></data>
+  <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Die Gleise von {0} und {1} fluchten nicht.</value></data>
+  <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Die Endprofile von {0} und {1} unterscheiden sich, lassen sich aber verbinden.</value></data>
+  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} und {1} brauchen Zwingen.</value></data>
+  <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Die Schienen liegen auf {1} {2} mm höher als auf {0}. Stelle die Beine nach.</value></data>
+  <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Zwischen {0} und {1} ist ein Spalt von {2} mm und {3}°.</value></data>
+  <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} ist hier angesetzt: {1}. Dieses Ende gibt es in seiner Zeichnung nicht mehr.</value></data>
+  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} hat seinen Platz verloren, weil sich die Enden geändert haben, an denen es angesetzt war. Nimm es heraus und platziere es erneut.</value></data>
+  <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} und {1} stehen aufeinander.</value></data>
+  <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} geht durch eine Wand oder steht außerhalb des Raums.</value></data>
+  <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} steht auf: {1}.</value></data>
+  <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} steht im freizuhaltenden Bereich vor: {1}.</value></data>
+  <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} steht in einer Sperrfläche: {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Nur {2} m zwischen {0} und {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Die Bediener von {0} und {1} brauchen denselben Platz.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} steht im Bedienerbereich von {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Der Bedienerbereich von {0} geht durch eine Wand.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Im Bedienerbereich von {0} ist ein Hindernis: {1}.</value></data>
+  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} hat keine Enden, mit denen es angesetzt werden kann. Bearbeite es und gib seinen Kopfstücken ihre Endprofile, oder kennzeichne sie als intern.</value></data>
+  <data name="Deselect" xml:space="preserve"><value>Auswahl aufheben</value></data>
 </root>

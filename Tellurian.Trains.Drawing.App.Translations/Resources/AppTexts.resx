@@ -765,8 +765,7 @@
   <data name="OpenModuleDrawing" xml:space="preserve"><value>Use a module file…</value></data>
   <data name="RemoveModule" xml:space="preserve"><value>Remove</value></data>
   <data name="ConfirmRemoveModule" xml:space="preserve"><value>Remove {0} from the layout drawing? The module itself is not affected.</value></data>
-  <data name="ModuleIsInLine" xml:space="preserve"><value>The module is part of a line and cannot be removed.</value></data>
-  <data name="ShowLocality" xml:space="preserve"><value>Show the locality</value></data>
+  <data name="ModuleIsInLine" xml:space="preserve"><value>The module is placed in the layout. Take it out before you remove it.</value></data>
   <data name="EditRegistryModuleHelp" xml:space="preserve"><value>The drawing is saved in the Module Registry, if you may edit the module there, and then read back into the layout drawing.</value></data>
   <data name="EditFileModuleHelp" xml:space="preserve"><value>Changes are made to the copy in the layout drawing. Save the module to its file as well if they are to be kept there.</value></data>
   <data name="FileHasNoDrawing" xml:space="preserve"><value>The file has no module drawing.</value></data>
@@ -817,4 +816,96 @@
   <data name="AreaMeasuresHelp" xml:space="preserve"><value>X and Y are in the same coordinates as the corners of the walls.</value></data>
   <data name="AddByMeasures" xml:space="preserve"><value>Add by measures</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Adds it in the middle of the locality, and you type its place and size instead of clicking them.</value></data>
+  <data name="LayoutPlacingPane" xml:space="preserve"><value>Placing modules</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Order of the modules</value></data>
+  <data name="LayoutChecksPane" xml:space="preserve"><value>Checks</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Start with a module whose place is given, often the largest station: press Place beside it in the list of modules.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Click a + where the next module is to be joined, a joint to insert a module there, or a module to change it. Drag a module to move everything that is joined to it.</value></data>
+  <data name="PlaceModule" xml:space="preserve"><value>Place</value></data>
+  <data name="PlaceModuleHelp" xml:space="preserve"><value>Place it by itself in the middle of what is shown. Choose a free end first to join it there instead.</value></data>
+  <data name="JoinModule" xml:space="preserve"><value>Join</value></data>
+  <data name="JoinModuleHelp" xml:space="preserve"><value>Join it to the chosen free end.</value></data>
+  <data name="InsertModule" xml:space="preserve"><value>Insert</value></data>
+  <data name="InsertModuleHelp" xml:space="preserve"><value>Insert it in the chosen joint.</value></data>
+  <data name="PlaceNeedsDrawing" xml:space="preserve"><value>It needs a drawing before it can be placed. Select it to draw it.</value></data>
+  <data name="ModuleIsPlaced" xml:space="preserve"><value>Placed</value></data>
+  <data name="OnlyUnplaced" xml:space="preserve"><value>Only those not placed ({0})</value></data>
+  <data name="CannotJoinModule" xml:space="preserve"><value>{0} can't be joined there. It must be joined by its first left or right end.</value></data>
+  <data name="FreeEndHelp" xml:space="preserve"><value>Free end. Click to join the next module here.</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>The group is placed by this module</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>The group is locked in its place</value></data>
+  <data name="LayoutEnd_Left" xml:space="preserve"><value>left end</value></data>
+  <data name="LayoutEnd_Right" xml:space="preserve"><value>right end</value></data>
+  <data name="ReferenceCentre" xml:space="preserve"><value>{0}, middle</value></data>
+  <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, left corner</value></data>
+  <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, right corner</value></data>
+  <data name="FlipModule" xml:space="preserve"><value>Turn around</value></data>
+  <data name="FlipModuleHelp" xml:space="preserve"><value>Turn the module around, so that its other end is joined to the one before it.</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>Earlier</value></data>
+  <data name="MoveEarlierHelp" xml:space="preserve"><value>Let it change places with the module before it in the line.</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>Later</value></data>
+  <data name="MoveLaterHelp" xml:space="preserve"><value>Let it change places with the module after it in the line.</value></data>
+  <data name="TakeOut" xml:space="preserve"><value>Take out</value></data>
+  <data name="TakeOutHelp" xml:space="preserve"><value>Take the module out of the layout (Delete). The modules on either side are joined to each other, and it stays in the list.</value></data>
+  <data name="GroupPosition" xml:space="preserve"><value>Place in the locality</value></data>
+  <data name="GroupPositionHelp" xml:space="preserve"><value>X and Y of a point of this module, in the coordinates of the walls. When you change them, everything joined to the module moves along.</value></data>
+  <data name="LegAdjustment" xml:space="preserve"><value>Leg adjustment</value></data>
+  <data name="LegAdjustmentHelp" xml:space="preserve"><value>How much higher, or with a minus sign lower, than the standard height the module stands.</value></data>
+  <data name="TurnGroupHelp" xml:space="preserve"><value>Turn the module with everything that is joined to it.</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Place the group by this module</value></data>
+  <data name="SetAnchorHelp" xml:space="preserve"><value>This module then stays where it is when others are changed, and is the one measured from the walls.</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lock the group in its place</value></data>
+  <data name="SetupMeasures" xml:space="preserve"><value>Set-up measures</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Where to put this module when the layout is set up: the distances from a point on it to two walls, pillars or other fixtures. Type them to move the group. They are shown in the drawing and printed.</value></data>
+  <data name="AddSetupMeasures" xml:space="preserve"><value>Add measures</value></data>
+  <data name="RemoveSetupMeasures" xml:space="preserve"><value>Remove the measures</value></data>
+  <data name="MeasuredFrom" xml:space="preserve"><value>Measured from</value></data>
+  <data name="MeasuredTo" xml:space="preserve"><value>To</value></data>
+  <data name="Distance" xml:space="preserve"><value>Distance</value></data>
+  <data name="AngleToWall" xml:space="preserve"><value>Angle to the first wall</value></data>
+  <data name="CannotPlaceSo" xml:space="preserve"><value>The modules can't be placed like that.</value></data>
+  <data name="FreeEndChosenHelp" xml:space="preserve"><value>Press Join beside a module in the list to join it here.</value></data>
+  <data name="JoinToEnd" xml:space="preserve"><value>Or join to another free end</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>An end of another group: that group moves here. An end of the same group: they close a loop, or a branch rejoins, and nothing moves; the gap is checked.</value></data>
+  <data name="JoinEnds" xml:space="preserve"><value>Join the ends</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>These ends can't be joined: one must be the first left or right end of its module, and at least one group must not be locked.</value></data>
+  <data name="HeightStepOf" xml:space="preserve"><value>height step {0} mm</value></data>
+  <data name="ClosureGapOf" xml:space="preserve"><value>Gap {0} mm, {1}°</value></data>
+  <data name="JoinMethod" xml:space="preserve"><value>Held together by</value></data>
+  <data name="JoinMethod_ByProfiles" xml:space="preserve"><value>As the end profiles say</value></data>
+  <data name="JoinMethod_Bolted" xml:space="preserve"><value>Bolts</value></data>
+  <data name="JoinMethod_Clamped" xml:space="preserve"><value>Clamps</value></data>
+  <data name="NumberOfClamps" xml:space="preserve"><value>Number of clamps</value></data>
+  <data name="SplitHere" xml:space="preserve"><value>Split here</value></data>
+  <data name="SplitHereHelp" xml:space="preserve"><value>Part the two modules, so that each side can be moved by itself.</value></data>
+  <data name="JointChosenHelp" xml:space="preserve"><value>Press Insert beside a module in the list to put it between these two.</value></data>
+  <data name="Fit_TracksAligned" xml:space="preserve"><value>The tracks line up (no end profile)</value></data>
+  <data name="Fit_TracksNotAligned" xml:space="preserve"><value>The tracks don't line up (no end profile)</value></data>
+  <data name="Fit_Unknown" xml:space="preserve"><value>Can't be checked</value></data>
+  <data name="CheckAisles" xml:space="preserve"><value>Check the width of the aisles</value></data>
+  <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 uses that of the locality, or else the minimum clearance of the standard.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Aisles narrower than {0} m are reported.</value></data>
+  <data name="NoAisleWidth" xml:space="preserve"><value>Neither the locality nor the standard has a minimum width, so aisles aren't checked until you type one.</value></data>
+  <data name="FindingError" xml:space="preserve"><value>Error</value></data>
+  <data name="FindingWarning" xml:space="preserve"><value>Warning</value></data>
+  <data name="LayoutFinding_JointDoesNotFit" xml:space="preserve"><value>{0} and {1} don't fit each other.</value></data>
+  <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>The tracks of {0} and {1} don't line up.</value></data>
+  <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>The end profiles of {0} and {1} differ, but they can be joined.</value></data>
+  <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} and {1} need clamps.</value></data>
+  <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>The rails are {2} mm higher on {1} than on {0}. Adjust the legs.</value></data>
+  <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>There is a gap of {2} mm and {3}° between {0} and {1}.</value></data>
+  <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} is joined by its {1}, which its drawing doesn't have any more.</value></data>
+  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} has lost its place, since the ends it was joined by have changed. Take it out and place it again.</value></data>
+  <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} and {1} stand on each other.</value></data>
+  <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} goes through a wall or stands outside the locality.</value></data>
+  <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} stands on {1}.</value></data>
+  <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} stands where it must be free in front of {1}.</value></data>
+  <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} stands in a no-go zone: {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Only {2} m between {0} and {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>The operators of {0} and {1} need the same space.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} stands in the operator space of {1}.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>The operator space of {0} goes through a wall.</value></data>
+  <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>There is an obstacle in the operator space of {0}: {1}.</value></data>
+  <data name="ModuleHasNoEnds" xml:space="preserve"><value>{0} has no ends to join it by. Edit it and give its end plates their end profiles, or mark them as internal.</value></data>
+  <data name="Deselect" xml:space="preserve"><value>Deselect</value></data>
 </root>

@@ -1,0 +1,37 @@
+# Module platzieren
+
+Module werden Ende an Ende verbunden, wie beim Aufbau der Anlage. Du platzierst ein Modul und setzt die anderen daran an.
+
+## Die Anlage aufbauen
+
+1. Drücke **Platzieren** neben einem Modul in der Liste der Module. Beginne mit einem, dessen Platz feststeht, oft dem größten Bahnhof. Es kommt in die Mitte des gezeigten Ausschnitts; ziehe es an seinen Platz oder gib im Bereich *Ausgewähltes Modul* ein, wo es steht.
+2. Das nächste freie Ende wird von selbst gewählt: Sein **+** ist ausgefüllt. Klicke auf ein anderes **+**, um stattdessen dort weiterzumachen, etwa am Abzweig eines Bahnhofs.
+3. Drücke **Ansetzen** neben dem nächsten Modul. Es wird so gedreht, wie es am besten passt, und sein freies Ende wird gewählt, sodass du mit dem nächsten weitermachen kannst.
+
+Ein Modul mit drei oder mehr Enden hat an jedem ein **+**. Arbeite von allen Enden eines Bahnhofs nach außen.
+
+## Ändern
+
+- **Ziehe ein Modul**, um alles zu verschieben, was mit ihm verbunden ist.
+- **Klicke auf einen Stoß**, um zu sehen, wie er passt, um dort zu **trennen** oder um ein Modul aus der Liste dazwischen **einzufügen**.
+- **Klicke auf ein Modul**, um es im Bereich *Ausgewähltes Modul* umzudrehen, entlang der Strecke zu verschieben oder herauszunehmen.
+- **Rückgängig** nimmt eine Änderung nach der anderen zurück. **Auswahl aufheben** (Escape) wählt alles ab.
+
+## Mehrere Gruppen
+
+Ist nichts gewählt, beginnt **Platzieren** eine neue Gruppe. Ziehe eine Gruppe so, dass ein freies Ende nahe an ein freies Ende einer anderen kommt, und sie werden beim Loslassen verbunden; ein grüner Ring zeigt, wo. Oder wähle ein freies Ende und ein anderes unter **Oder mit einem anderen freien Ende verbinden**.
+
+Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu schließen oder einen Zweig wieder auf die Strecke treffen zu lassen. Dann bewegt sich nichts, und der verbleibende Spalt wird geprüft.
+
+## Wie die Stöße passen
+
+- Grün mit Haken: Sie passen.
+- Gelb mit Ausrufezeichen: Sie passen, aber die Endprofile unterscheiden sich.
+- Gelb mit Zwinge: Es sind Zwingen nötig.
+- Rot mit Kreuz: Sie passen nicht.
+- Violett mit zwei Strichen: Ein Ende hat kein Endprofil, aber die Gleise fluchten. Tun sie das nicht, ist der Stoß rot.
+- Grau mit Fragezeichen: Er kann nicht geprüft werden.
+
+## Drucken
+
+**Drucken** ergibt den Raum mit allen Modulen auf einer Seite, mit den Aufbaumaßen und den Stößen, die Aufmerksamkeit brauchen.

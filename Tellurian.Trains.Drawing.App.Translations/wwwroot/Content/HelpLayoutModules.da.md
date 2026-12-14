@@ -1,6 +1,6 @@
 # Moduler
 
-Panelet *Moduler* viser modulerne i anlægstegningen. Vælg et for at se dets tegning og redigere det. At placere modulerne i lokalet kommer i en senere version.
+Panelet *Moduler* viser modulerne i anlægstegningen. Vælg et for at se dets tegning og redigere det. Tryk på **Placér** eller **Kobl til** ud for et modul for at placere det i lokalet; se *Placér moduler*. Et flueben viser, at det er placeret, og **Kun dem, der ikke er placeret** viser resten.
 
 ## Tilføj moduler fra filer
 

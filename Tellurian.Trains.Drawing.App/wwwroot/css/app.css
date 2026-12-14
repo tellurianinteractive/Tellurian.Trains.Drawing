@@ -1331,6 +1331,107 @@ button.danger, a.button.danger {
             background: #e6eefb;
         }
 
+/* Placing modules in a layout drawing. */
+.place-module {
+    padding: 0.05rem 0.45rem;
+    font-size: 0.8rem;
+}
+
+.placed-mark {
+    color: #2f8f46;
+    font-weight: 700;
+}
+
+.module-preview {
+    height: 12rem;
+    margin: 0.4rem 0;
+    border: 1px solid var(--app-border);
+}
+
+.joint-icon {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -0.15rem;
+}
+
+.joint-button {
+    padding: 0;
+    border: none;
+    background: none;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.layout-order li.group-start:not(:first-child) {
+    border-top: 2px solid var(--app-muted);
+}
+
+.layout-findings {
+    list-style: none;
+    margin: 0.3rem 0;
+    padding: 0;
+    max-height: 20rem;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+    .layout-findings li {
+        display: flex;
+        gap: 0.45rem;
+        align-items: baseline;
+        padding: 0.2rem 0;
+    }
+
+    .layout-findings .link {
+        text-align: left;
+    }
+
+.finding-error > i {
+    color: #b32121;
+}
+
+.finding-warning > i {
+    color: #b35c00;
+}
+
+.layout-placing-pane .property-grid,
+.layout-module-pane .property-grid,
+.layout-pane .property-grid {
+    display: grid;
+    gap: 0.35rem 0.6rem;
+    align-items: center;
+}
+
+.layout-placing-pane select,
+.layout-module-pane select {
+    width: 100%;
+    min-width: 0;
+}
+
+.layout-module-pane h3 {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.95rem;
+}
+
+.layout-marks .free-end, .layout-marks .joint-mark {
+    cursor: pointer;
+}
+
+.layout-pointed {
+    fill: none;
+    stroke: var(--app-primary);
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+}
+
+.lm-name {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
 /* The search for whose modules to work with. */
 .owner-matches {
     list-style: none;

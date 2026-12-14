@@ -1,6 +1,6 @@
 # Modules
 
-The *Modules* pane lists the modules of the layout drawing. Select one to see its drawing and to edit it. Placing the modules in the locality comes in a later version.
+The *Modules* pane lists the modules of the layout drawing. Select one to see its drawing and to edit it. Press **Place** or **Join** beside a module to place it in the locality; see *Placing modules*. A tick shows that it is placed, and **Only those not placed** lists what is left.
 
 ## Add modules from files
 

@@ -1,0 +1,48 @@
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+
+@* A locality with the modules placed in it, in its coordinates: on screen, where a group can be shown as it is dragged, and as printed. *@
+<LocalityDrawingContent Drawing="Plan.Locality" TextSize="TextSize" />
+@foreach (var group in Scene.Modules.GroupBy(m => m.Group))
+{
+    <g @key="group.Key" class="layout-group" transform="@(group.Key == MovingGroup ? Matrix(Movement) : null)">
+        @foreach (var module in group)
+        {
+            <PlacedModuleContent @key="module.Id" Module="module" EndProfiles="Plan.Layout.FindEndProfile" TrackColor="@(TrackColorOf?.Invoke(module.Placed.Module) ?? ModuleStandard.DefaultTrackColor)"
+                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" />
+        }
+    </g>
+}
+@foreach (var dimension in LayoutSheet.Measures(Plan))
+{
+    <DimensionLine Dimension="dimension" TextSize="TextSize" Format="MeasureFormat" Stroke="#1d232b" Class="setup-measure" />
+}
+
+@code {
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+
+    /// <summary>The height of the locality's texts and of the measures, mm.</summary>
+    [Parameter] public double TextSize { get; set; } = 200;
+
+    /// <summary>How a distance in mm is written.</summary>
+    [Parameter] public Func<double, string>? MeasureFormat { get; set; }
+
+    /// <summary>The track colour of a module, by its standard.</summary>
+    [Parameter] public Func<Module, string?>? TrackColorOf { get; set; }
+
+    [Parameter] public int? SelectedId { get; set; }
+
+    /// <summary>The modules that can't stand where they do.</summary>
+    [Parameter] public IReadOnlySet<int>? Errors { get; set; }
+
+    /// <summary>The group that is being dragged, and how far.</summary>
+    [Parameter] public int? MovingGroup { get; set; }
+    [Parameter] public Transform Movement { get; set; } = Transform.Identity;
+
+    private static string Matrix(Transform movement)
+    {
+        var origin = movement.Apply(Point.Origin);
+        return $"translate({SvgPath.Number(origin.X)} {SvgPath.Number(origin.Y)}) rotate({SvgPath.Number(movement.Rotation.Signed.Degrees)})";
+    }
+}

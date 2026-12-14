@@ -1,0 +1,157 @@
+using Bunit;
+using Microsoft.Extensions.DependencyInjection;
+using Tellurian.Trains.Drawing.App.Editors;
+using Tellurian.Trains.Drawing.App.Pages;
+using Tellurian.Trains.Drawing.App.Storage;
+using Tellurian.Trains.Drawing.App.Translations;
+using Tellurian.Trains.Drawing.Editing.LayoutDrawings;
+using Tellurian.Trains.Models.Drawings.Geometry;
+
+namespace Tellurian.Trains.Drawing.App.Tests.Pages;
+
+/// <summary>Placing modules in the locality on the page: from the list, by typed measures and by dragging, with the checks and the page printed.</summary>
+[TestClass]
+public sealed class LayoutPlacingTests
+{
+    private static ModuleStandard Standard => TestCatalogue.Instance.FindStandard(TestCatalogue.FremoH0)!;
+
+    private static ModuleFileContent Module(string name, ModuleTemplateKind kind = ModuleTemplateKind.Straight) =>
+        ModuleFileContent.Create(
+            new ModuleTemplate { Kind = kind, Name = name, Standard = Standard, EndProfile = TestCatalogue.H0(TestCatalogue.FremoSingleTrack), Straight = 1000, Radius = 2000, Angle = 30 }.Create(TestCatalogue.Instance).Module!,
+            TestCatalogue.Instance.FindEndProfile);
+
+    private static (Guid Id, IRenderedComponent<DrawingPage> Page) Open(AppTestContext context)
+    {
+        var layout = new LayoutDrawingContent { PreferredStandard = Standard };
+        layout.Include(Standard);
+        foreach (var name in new[] { "Alfa", "Beta" }) layout.Take(Module(name));
+        layout.Take(Module("Curve", ModuleTemplateKind.Curve));
+        layout.Take(new() { Module = new() { Name = "Undrawn", Standard = Standard } });
+        var plan = new LayoutDrawing { Id = Guid.NewGuid(), Name = "Autumn", Locality = LocalityDrawing.Rectangle("Club hall", 10000, 6000), Layout = layout };
+        context.Workbench.Drafts[plan.Id] = new() { Id = plan.Id, Kind = DrawingFileKind.Layout, Name = plan.Name, Json = DrawingFileSerializer.Serialize(plan), Modified = context.Time.GetUtcNow() };
+        return (plan.Id, context.Render<DrawingPage>(p => p.Add(d => d.Id, plan.Id)));
+    }
+
+    private static LayoutDrawing Current(IRenderedComponent<DrawingPage> page) => page.FindComponent<LayoutDrawingEditor>().Instance.Current!;
+
+    private static void Place(IRenderedComponent<DrawingPage> page, string name)
+    {
+        var id = Current(page).Layout.Modules.Single(m => m.Module.Name == name).Id;
+        page.Find($".place-module[data-module='{id}']").Click();
+    }
+
+    private static string[] Order(IRenderedComponent<DrawingPage> page) => [.. page.FindAll("#layout-order .link").Select(b => b.TextContent)];
+
+    [TestMethod]
+    public void ModulesAreJoinedOneAfterTheOther()
+    {
+        using var context = new AppTestContext();
+        var (id, page) = Open(context);
+        Assert.AreEqual("Place", page.FindAll(".place-module")[0].TextContent);
+        Assert.IsTrue(page.FindAll(".place-module").Single(b => b.ParentElement!.TextContent.Contains("Undrawn", StringComparison.Ordinal)).HasAttribute("disabled"));
+
+        Place(page, "Alfa");
+        Assert.AreEqual("Join", page.FindAll(".place-module")[0].TextContent, "its free end is chosen");
+        Place(page, "Curve");
+        Place(page, "Beta");
+
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+        Assert.HasCount(3, page.FindAll(".editor-canvas .drawing-canvas .lm-module"));
+        Assert.HasCount(2, page.FindAll(".joint-mark"));
+        Assert.HasCount(1, page.FindAll(".place-module"), "only the one without a drawing is left");
+        context.Time.Advance(TimeSpan.FromMinutes(1));
+        page.WaitForAssertion(() => Assert.HasCount(3, DrawingFileSerializer.DeserializeLayoutDrawing(context.Workbench.Drafts[id].Json).Layout.Lines.Single().Entries));
+    }
+
+    [TestMethod]
+    public void AModuleIsInsertedInAChosenJointAndTakenOutAgain()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        Place(page, "Beta");
+
+        page.Find(".joint-button").Click();
+        Assert.Contains("Alfa", page.Find("#chosen-joint").TextContent);
+        Assert.AreEqual("Fits", page.Find("#joint-fit").TextContent);
+        Assert.AreEqual("Insert", page.FindAll(".place-module")[0].TextContent);
+        Place(page, "Curve");
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+
+        page.Find("#take-out").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page));
+        page.Find("#undo").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+    }
+
+    [TestMethod]
+    public void TheGroupIsPlacedByTypedMeasures()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+
+        page.Find("#placement-x").Change("2");
+        page.Find("#placement-y").Change("1.5");
+        var alfa = Current(page).Layout.Modules.Single(m => m.Module.Name == "Alfa").Id;
+        Assert.IsTrue(Current(page).Placement().Find(alfa)!.Pose.Position.IsCloseTo(new(2000, 1500)));
+
+        page.Find("#add-measures").Click();
+        page.Find("#setup-first-distance").Change("1");
+        Assert.AreEqual(1000, AnchorMeasures.Of(Current(page), Current(page).Anchors.Single())!.First.Distance, 1e-3);
+        Assert.HasCount(2, page.FindAll(".print-sheet .setup-measure"));
+    }
+
+    [TestMethod]
+    public async Task AGroupIsDraggedToAnotherAndJoinedToIt()
+    {
+        await using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        await page.InvokeAsync(() => page.FindComponent<LayoutPlanView>().Instance.Pointer.Cancel());
+        page.Find("#only-unplaced").Change(true);
+        Place(page, "Beta");
+        Assert.HasCount(2, Current(page).Anchors);
+        page.Find("#placement-y").Change("1");
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+        var scene = LayoutScene.Of(Current(page));
+        var (alfa, beta) = (scene.Modules[0], scene.Modules[1]);
+        var from = beta.Outline!.Bounds.Center;
+        var to = alfa.Outline!.Bounds.Center + new Vector(1010, 5);
+
+        await page.InvokeAsync(() => canvas.PointerDown(from.X, from.Y, 0, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerMove(to.X, to.Y, 100, 0, -1, 1, 0, "mouse"));
+        Assert.HasCount(1, page.FindAll(".snap-mark"));
+        await page.InvokeAsync(() => canvas.PointerUp(to.X, to.Y, 100, 0, 0, 0, 0, "mouse"));
+
+        Assert.HasCount(1, Current(page).Anchors);
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page));
+    }
+
+    [TestMethod]
+    public void WhatIsWrongIsListedAndPointedOut()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+
+        page.Find("#placement-x").Change("9.5");
+        context.Time.Advance(TimeSpan.FromSeconds(1));
+
+        page.WaitForAssertion(() => Assert.AreEqual("Alfa goes through a wall or stands outside the locality.", page.Find("#layout-findings li").TextContent.Trim()));
+        Assert.HasCount(1, page.FindAll(".editor-canvas .drawing-canvas .lm-module.error"));
+        Assert.IsEmpty(page.FindAll(".layout-pointed"));
+        page.Find("#layout-findings .link").Click();
+        page.WaitForAssertion(() => Assert.HasCount(1, page.FindAll(".layout-pointed")));
+    }
+
+    [TestMethod]
+    public void EveryFindingAndFitHasAText()
+    {
+        using var context = new AppTestContext();
+        var texts = context.Services.GetRequiredService<Texts>();
+
+        foreach (var code in Enum.GetValues<LayoutFindingCode>()) Assert.AreNotEqual($"LayoutFinding_{code}", texts[$"LayoutFinding_{code}"]);
+        foreach (var marker in Enum.GetValues<JointMarker>()) Assert.AreNotEqual($"Fit_{marker}", texts[$"Fit_{marker}"]);
+    }
+}

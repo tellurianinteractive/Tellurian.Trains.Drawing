@@ -1,0 +1,37 @@
+# Placing modules
+
+Modules are joined end to end, as they are when the layout is set up. You place one module, and join the others to it.
+
+## Build the layout
+
+1. Press **Place** beside a module in the list of modules. Begin with one whose place is given, often the largest station. It comes in the middle of what is shown; drag it to its place, or type where it is in the *Selected module* pane.
+2. The next free end is chosen by itself: its **+** is filled. Click another **+** to go on from there instead, such as the branch of a station.
+3. Press **Join** beside the next module. It is turned the way that fits best, and its free end is chosen, so you can go on with the next one.
+
+A module with three or more ends has a **+** at each of them. Work outwards from all the ends of a station.
+
+## Change it
+
+- **Drag a module** to move everything that is joined to it.
+- **Click a joint** to see how it fits, to **split** it there, or to **insert** a module from the list between the two.
+- **Click a module** to turn it around, move it along the line or take it out, in the *Selected module* pane.
+- **Undo** takes back one change at a time. **Deselect** (Escape) chooses nothing.
+
+## Several groups
+
+With nothing chosen, **Place** starts a new group. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end**.
+
+Two ends of the same group can be joined too, to close a loop or let a branch rejoin. Nothing moves then, and the gap that is left is checked.
+
+## How the joints fit
+
+- Green with a tick: they fit.
+- Yellow with an exclamation mark: they fit, but the end profiles differ.
+- Yellow with a clamp: clamps are needed.
+- Red with a cross: they don't fit.
+- Purple with two lines: an end has no end profile, but the tracks line up. If they don't, the joint is red.
+- Grey with a question mark: it can't be checked.
+
+## Print
+
+**Print** gives the locality with all modules on one page, with the set-up measures and the joints that need attention.

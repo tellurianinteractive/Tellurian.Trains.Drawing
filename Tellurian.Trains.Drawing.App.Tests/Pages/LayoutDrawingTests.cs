@@ -98,8 +98,11 @@ public sealed class LayoutDrawingTests
         page.WaitForAssertion(() => Assert.AreEqual("Saved in this browser", page.Find("#autosave").TextContent));
     }
 
-    private static void Select(IRenderedComponent<DrawingPage> page, string title) =>
+    private static void Select(IRenderedComponent<DrawingPage> page, string title)
+    {
         page.FindAll(".layout-modules button").Single(b => b.TextContent == title).Click();
+        page.WaitForAssertion(() => Assert.AreEqual(title, page.Find("#selected-module").TextContent));
+    }
 
     /// <summary>The draft of the module editor that the page went to.</summary>
     private static Draft ModuleDraft(AppTestContext context) => context.Workbench.Drafts[Guid.Parse(Address(context)["drawing/".Length..])];
