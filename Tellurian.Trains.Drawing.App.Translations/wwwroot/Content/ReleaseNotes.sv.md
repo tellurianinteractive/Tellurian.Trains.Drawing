@@ -1,5 +1,13 @@
 # Versionsinformation
 
+## Version 0.20.0
+Utgiven 2026-12-14
+- I en banritning placeras modulerna i lokalen. Tryck på *Placera* vid en modul i listan, och dra den till sin plats eller skriv var den är. Tryck sedan på *Koppla* vid nästa: den kopplas till den valda fria änden, vänd så som det passar bäst.
+- Dra en modul för att flytta allt som sitter ihop med den. Klicka på en skarv för att dela den eller sätta in en modul där. En placerad modul kan vändas, byta plats med sin granne eller tas ut.
+- Varje skarv är märkt med hur den passar, och *Kontroller* listar vad som är fel, till exempel moduler som överlappar varandra och gångar som är för smala.
+- *Modulernas ordning* listar de placerade modulerna i den ordning de är kopplade, med sina grenar.
+- *Uppbyggnadsmått* talar om var en grupp av moduler ska stå, mätt från väggar eller pelare. *Skriv ut* ger lokalen med alla moduler på en sida.
+
 ## Version 0.19.0
 Utgiven 2026-12-12
 - I en lokalritning placeras och storleksbestäms pelare, inredning och spärrade ytor av alla former exakt genom att du skriver in deras mått. En rektangel har bredd, djup och vridning, och placeras med sin mitt eller med hörnet som du har mätt från väggarna; alla andra former har en tabell med sina hörn. Hörnen är numrerade i ritningen.

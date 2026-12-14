@@ -1,5 +1,13 @@
 # Versjonsmerknader
 
+## Versjon 0.20.0
+Utgitt 2026-12-14
+- I en anleggstegning plasseres modulene i lokalet. Trykk på *Plasser* ved en modul i listen, og dra den på plass eller skriv hvor den er. Trykk deretter på *Koble til* ved den neste: den kobles til den valgte frie enden, snudd slik det passer best.
+- Dra en modul for å flytte alt som er koblet til den. Klikk på en skjøt for å dele den eller sette inn en modul der. En plassert modul kan snus, bytte plass med naboen eller tas ut.
+- Hver skjøt er merket med hvordan den passer, og *Kontroller* viser hva som er galt, for eksempel moduler som overlapper hverandre, og ganger som er for smale.
+- *Modulenes rekkefølge* viser de plasserte modulene i den rekkefølgen de er koblet, med grenene.
+- *Oppstillingsmål* forteller hvor en gruppe moduler skal stå, målt fra vegger eller søyler. *Skriv ut* gir lokalet med alle moduler på én side.
+
 ## Versjon 0.19.0
 Utgitt 2026-12-12
 - I en lokaletegning plasseres og dimensjoneres søyler, inventar og sperrede områder av enhver form nøyaktig ved å skrive inn målene. Et rektangel har bredde, dybde og dreining og plasseres med midten eller med hjørnet du har målt fra veggene; alle andre former har en tabell over hjørnene. Hjørnene er nummerert i tegningen.

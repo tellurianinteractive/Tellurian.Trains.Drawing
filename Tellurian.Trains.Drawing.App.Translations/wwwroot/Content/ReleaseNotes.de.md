@@ -1,5 +1,13 @@
 # Versionshinweise
 
+## Version 0.20.0
+Veröffentlicht am 2026-12-14
+- In einer Anlagenzeichnung werden die Module im Raum platziert. Drücke *Platzieren* neben einem Modul in der Liste und ziehe es an seinen Platz oder gib ein, wo es steht. Drücke dann *Ansetzen* neben dem nächsten: Es wird am gewählten freien Ende angesetzt, so gedreht, wie es am besten passt.
+- Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist. Klicke auf einen Stoß, um ihn zu trennen oder dort ein Modul einzufügen. Ein platziertes Modul kann umgedreht werden, den Platz mit seinem Nachbarn tauschen oder herausgenommen werden.
+- Jeder Stoß ist damit markiert, wie er passt, und *Prüfungen* listet auf, was nicht stimmt, etwa Module, die sich überlappen, und zu schmale Gänge.
+- *Reihenfolge der Module* listet die platzierten Module in der Reihenfolge auf, in der sie verbunden sind, mit ihren Zweigen.
+- *Aufbaumaße* sagen, wohin eine Gruppe von Modulen gehört, gemessen von Wänden oder Säulen. *Drucken* gibt den Raum mit allen Modulen auf einer Seite aus.
+
 ## Version 0.19.0
 Veröffentlicht am 2026-12-12
 - In einer Raumzeichnung werden Säulen, Einbauten und Sperrflächen jeder Form genau platziert und bemessen, indem du ihre Maße eingibst. Ein Rechteck hat Breite, Tiefe und Drehung und wird mit seiner Mitte oder mit der Ecke platziert, die du von den Wänden aus gemessen hast; jede andere Form hat eine Tabelle ihrer Ecken. Die Ecken sind in der Zeichnung nummeriert.

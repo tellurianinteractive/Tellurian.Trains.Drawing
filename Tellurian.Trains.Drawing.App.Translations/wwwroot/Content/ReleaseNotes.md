@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release 0.20.0
+Released 2026-12-14
+- In a layout drawing, modules are placed in the locality. Press *Place* beside a module in the list, and drag it to its place or type where it is. Then press *Join* beside the next one: it is joined to the chosen free end, turned the way that fits best.
+- Drag a module to move everything that is joined to it. Click a joint to split it or to insert a module there. A placed module can be turned around, change places with its neighbour or be taken out.
+- Every joint is marked with how it fits, and *Checks* lists what is wrong, such as modules that overlap and aisles that are too narrow.
+- *Order of the modules* lists the placed modules in the order they are joined, with their branches.
+- *Set-up measures* tell where to put a group of modules, measured from walls or pillars. *Print* gives the locality with all modules on one page.
+
 ## Release 0.19.0
 Released 2026-12-12
 - In a locality drawing, pillars, furniture and no-go zones of any shape are placed and sized exactly by typing their measures. A rectangle has a width, depth and rotation, and is placed by its centre or by the corner you have measured from the walls; any other shape has a table of its corners. Corners are numbered in the drawing.
