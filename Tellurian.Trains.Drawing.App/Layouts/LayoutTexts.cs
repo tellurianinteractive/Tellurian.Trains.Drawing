@@ -27,6 +27,14 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         return $"{Module(exit.ModuleId)}, {End(exit)}";
     }
 
+    /// <summary>An end with its module and what it is called in the module's drawing, when it has a name there: "Grönköping, right end 2 (Lillköping)".</summary>
+    public string LabelledEnd(ExitReference exit)
+    {
+        var text = EndOfModule(exit);
+        var label = plan.Layout.FindModule(exit.ModuleId) is { } placed ? exit.Place.In(placed.Module.Drawing)?.Label : null;
+        return string.IsNullOrWhiteSpace(label) ? text : $"{text} ({label})";
+    }
+
     /// <summary>The two modules that a joint joins and how they fit.</summary>
     public string Joint(SceneJoint joint)
     {

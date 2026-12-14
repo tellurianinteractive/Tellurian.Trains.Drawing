@@ -822,7 +822,13 @@
   <data name="LineNumber" xml:space="preserve"><value>Strækning {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Gren fra {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Træk et modul hertil for at begynde en gren fra {0}</value></data>
-  <data name="DropNewLine" xml:space="preserve"><value>Træk et modul hertil for at begynde en ny strækning</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Træk et modul hertil for en separat strækning, der ikke er koblet til de andre</value></data>
+  <data name="AttachedTo" xml:space="preserve"><value>Koblet til</value></data>
+  <data name="AttachedToHelp" xml:space="preserve"><value>Hvilken ende modulet er koblet til. Det, der er koblet til modulet på den anden side, følger med.</value></data>
+  <data name="StandsByItself" xml:space="preserve"><value>Intet, står for sig selv</value></data>
+  <data name="DropLast" xml:space="preserve"><value>Træk et modul hertil for at koble det til sidst i strækningen</value></data>
+  <data name="DropFirst" xml:space="preserve"><value>Træk det første modul hertil</value></data>
+  <data name="InsertLastHelp" xml:space="preserve"><value>Kobl det til sidst i strækningen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Træk det til dets plads i en strækning</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Indsæt det efter det valgte modul.</value></data>
   <data name="CannotArrange" xml:space="preserve"><value>{0} kan ikke placeres der. Et modul med én ende skal være først eller sidst i sin strækning, og en station kan ikke ligge i sin egen gren.</value></data>

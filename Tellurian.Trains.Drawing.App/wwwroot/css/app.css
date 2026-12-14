@@ -1469,7 +1469,25 @@ button.danger, a.button.danger {
         background: var(--app-primary);
     }
 
-.layout-lines .drop-line, .layout-lines .drop-branch {
+.line-attached label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.3rem 0.1rem 1.4rem;
+    font-size: 0.85rem;
+}
+
+.line-attached select {
+    flex: 1;
+    min-width: 0;
+}
+
+/* A line of its own is the exception, so it is kept apart from where modules are joined. */
+.layout-lines .drop-line {
+    margin-top: 1.5rem;
+}
+
+.layout-lines .drop-line, .layout-lines .drop-last, .layout-lines .drop-branch {
     padding: 0.35rem 0.5rem;
     border: 1px dashed var(--app-muted);
     border-radius: 4px;
@@ -1477,7 +1495,7 @@ button.danger, a.button.danger {
     font-size: 0.85rem;
 }
 
-    .layout-lines .drop-line.over, .layout-lines .drop-branch.over {
+    .layout-lines .drop-line.over, .layout-lines .drop-last.over, .layout-lines .drop-branch.over {
         border-color: var(--app-primary);
         background: #e6eefb;
         color: inherit;

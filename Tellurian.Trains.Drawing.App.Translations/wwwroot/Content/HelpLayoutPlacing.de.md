@@ -22,7 +22,7 @@ Ein Modul mit drei oder mehr Enden hat an jedem ein **+**. Arbeite von allen End
 
 ## Mehrere Gruppen
 
-Ist nichts gewählt, beginnt **Platzieren** eine neue Gruppe. Ziehe eine Gruppe so, dass ein freies Ende nahe an ein freies Ende einer anderen kommt, und sie werden beim Loslassen verbunden; ein grüner Ring zeigt, wo. Oder wähle ein freies Ende und ein anderes unter **Oder mit einem anderen freien Ende verbinden**.
+Ein Modul wird immer an die Strecke angesetzt. Für eine separate Strecke ziehst du es in das Feld ganz unten unter *Strecken*. Ziehe eine Gruppe so, dass ein freies Ende nahe an ein freies Ende einer anderen kommt, und sie werden beim Loslassen verbunden; ein grüner Ring zeigt, wo. Oder wähle ein freies Ende und ein anderes unter **Oder mit einem anderen freien Ende verbinden**.
 
 Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu schließen oder einen Zweig wieder auf die Strecke treffen zu lassen. Dann bewegt sich nichts, und der verbleibende Spalt wird geprüft.
 

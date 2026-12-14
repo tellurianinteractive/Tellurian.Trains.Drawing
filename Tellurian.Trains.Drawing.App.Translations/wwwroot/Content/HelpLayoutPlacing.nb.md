@@ -22,7 +22,7 @@ En modul med tre eller flere ender har et **+** ved hver av dem. Arbeid utover f
 
 ## Flere grupper
 
-Når ingenting er valgt, begynner **Plasser** en ny gruppe. Dra en gruppe slik at en fri ende kommer nær en fri ende i en annen, så kobles de sammen når du slipper; en grønn ring viser hvor. Eller velg en fri ende, og en annen under **Eller koble til en annen fri ende**.
+En modul kobles alltid til strekningen. Vil du ha en separat strekning, drar du den til feltet nederst under *Strekninger*. Dra en gruppe slik at en fri ende kommer nær en fri ende i en annen, så kobles de sammen når du slipper; en grønn ring viser hvor. Eller velg en fri ende, og en annen under **Eller koble til en annen fri ende**.
 
 To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller la en gren gå sammen igjen. Da flytter ingenting, og glippen som er igjen, kontrolleres.
 

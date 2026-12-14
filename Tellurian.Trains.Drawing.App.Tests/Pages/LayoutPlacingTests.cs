@@ -114,6 +114,30 @@ public sealed class LayoutPlacingTests
     }
 
     [TestMethod]
+    public void AModuleIsJoinedToTheEndChosenInItsList()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        page.Find("#deselect").Click();
+        Place(page, "Beta");
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page), "joined also with nothing chosen");
+        var (alfa, beta) = (IdOf(page, "Alfa"), IdOf(page, "Beta"));
+        page.FindAll("#layout-order .link")[1].Click();
+        Assert.AreEqual(ExitReference.To(alfa, ExitPlace.Right).ToString(), page.Find("#attached-to").GetAttribute("value"));
+
+        page.Find("#attached-to").Change(ExitReference.To(alfa, ExitPlace.Left).ToString());
+
+        Assert.IsNotNull(LayoutScene.Of(Current(page)).FindJoint(ExitReference.To(alfa, ExitPlace.Left)));
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page), "the list stays");
+        page.Find("#attached-to").Change(string.Empty);
+        Assert.HasCount(2, Current(page).Anchors);
+        Assert.AreEqual(beta, page.FindComponent<LayoutPlanView>().Instance.Pointer.ModuleId);
+        page.Find("#attached-to").Change(ExitReference.To(alfa, ExitPlace.Right).ToString());
+        Assert.HasCount(1, Current(page).Anchors);
+    }
+
+    [TestMethod]
     public void AModuleIsMovedTurnedAndTakenOutByTheButtonsInItsLine()
     {
         using var context = new AppTestContext();
@@ -191,9 +215,8 @@ public sealed class LayoutPlacingTests
         await using var context = new AppTestContext();
         var (_, page) = Open(context);
         Place(page, "Alfa");
-        await page.InvokeAsync(() => page.FindComponent<LayoutPlanView>().Instance.Pointer.Cancel());
         page.Find("#only-unplaced").Change(false);
-        Place(page, "Beta");
+        Drag(page, "Beta", ".drop-line");
         Assert.HasCount(2, Current(page).Anchors);
         page.Find("#placement-y").Change("1");
         var canvas = page.FindComponent<DrawingCanvas>().Instance;

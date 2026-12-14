@@ -63,7 +63,7 @@
     {
         var isChosen = end.Exit == FreeEnd;
         <g class="@(isChosen ? "free-end selected" : "free-end")" transform="@At(LayoutPointer.MarkOf(end, Tolerance))">
-            <title>@FreeEndText</title>
+            <title>@FreeEndText?.Invoke(end.Exit)</title>
             <circle r="@(isChosen ? "1.3" : "0.9")" fill="@(isChosen ? "#1b6ec2" : "white")" stroke="#1b6ec2" stroke-width="2" />
             <path d="M-.5 0H.5M0-.5V.5" fill="none" stroke="@(isChosen ? "white" : "#1b6ec2")" stroke-width="2" />
         </g>
@@ -103,7 +103,7 @@
 
     /// <summary>The tooltips; the host passes their translations.</summary>
     [Parameter] public Func<SceneJoint, string>? JointText { get; set; }
-    [Parameter] public string? FreeEndText { get; set; }
+    [Parameter] public Func<ExitReference, string>? FreeEndText { get; set; }
     [Parameter] public string? AnchorText { get; set; }
     [Parameter] public string? LockedText { get; set; }
     [Parameter] public string? TurnText { get; set; }

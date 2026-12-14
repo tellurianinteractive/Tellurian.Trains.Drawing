@@ -10,11 +10,14 @@
 @* The modules as one list for each line (HP-3, HP-19), which the layout is built by: modules are dragged within a list, between lists and in
    from the collection, or moved by the buttons. The drawing follows. How the joints fit is only marked. *@
 <div class="layout-lines" id="layout-order">
+    @{
+        var attachments = LayoutAttachments.Of(Plan);
+    }
     @foreach (var list in LayoutOrder.Of(Plan.Layout, Scene))
     {
         var line = list.Line;
         <section @key="line.Id" class="layout-line" style="@($"margin-left: {list.Depth.ToString(CultureInfo.InvariantCulture)}rem")" data-line="@line.Id">
-            <h3>@(line.Name ?? (line.StartAt is { } start ? T.Format("BranchFrom", _texts.EndOfModule(start)) : T.Format("LineNumber", list.Number)))</h3>
+            <h3>@(line.Name ?? (line.StartAt is { } start ? T.Format("BranchFrom", _texts.LabelledEnd(start)) : T.Format("LineNumber", list.Number)))</h3>
             <ol>
                 @Gap(line, 0)
                 @foreach (var row in list.Rows)
@@ -36,20 +39,45 @@
                             <button type="button" class="row-take-out" title="@T["TakeOutHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(row.ModuleId), row.ModuleId)">✕</button>
                         </span>
                     </li>
+                    @if (row.ModuleId == SelectedId)
+                    {
+                        @* Beside the row rather than in it, since a row is dragged. *@
+                        var now = attachments.Find(row.ModuleId)?.To;
+                        var targets = attachments.Targets(row.ModuleId);
+                        @if (now is not null || targets.Count > 0)
+                        {
+                            <li @key="@($"attached-{row.ModuleId}")" class="line-attached">
+                                <label>
+                                    <span>@T["AttachedTo"]</span>
+                                    <select id="attached-to" title="@T["AttachedToHelp"]" value="@(now?.ToString() ?? string.Empty)" @onchange="e => AttachAsync(row.ModuleId, now, targets, e.Value as string)">
+                                        <option value="">@T["StandsByItself"]</option>
+                                        @foreach (var end in targets.Prepend(now).OfType<ExitReference>())
+                                        {
+                                            <option value="@end.ToString()">@_texts.LabelledEnd(end)</option>
+                                        }
+                                    </select>
+                                </label>
+                            </li>
+                        }
+                    }
                     @Gap(line, after)
                 }
             </ol>
-            @if (line.EndAt is { } closes)
+            @if (line.EndAt is null)
+            {
+                <p class="@Zone("drop-last", line)" @ondragenter="() => _over = line" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, list.Rows.Count)" @ondrop:preventDefault>@T["DropLast"]</p>
+            }
+            else if (line.EndAt is { } closes)
             {
                 <p class="detail">→ @if (list.Closing is { } closing) { @JointButton(closing) } @_texts.EndOfModule(closes)</p>
             }
             @foreach (var end in list.BranchEnds)
             {
-                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end))" @ondrop:preventDefault>@T.Format("DropBranch", _texts.EndOfModule(end))</p>
+                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end))" @ondrop:preventDefault>@T.Format("DropBranch", _texts.LabelledEnd(end))</p>
             }
         </section>
     }
-    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()))" @ondrop:preventDefault>@T["DropNewLine"]</p>
+    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()))" @ondrop:preventDefault>@T[Plan.Layout.Lines.Count == 0 ? "DropFirst" : "DropNewLine"]</p>
 </div>
 @if (_impossible is int impossible)
 {
@@ -127,6 +155,14 @@
     {
         _over = null;
         return DraggedChanged.InvokeAsync(null);
+    }
+
+    /// <summary>Joins a module to the end chosen in its list, or parts it from where it is joined.</summary>
+    private async Task AttachAsync(int moduleId, ExitReference? now, IReadOnlyList<ExitReference> targets, string? chosen)
+    {
+        var to = targets.FirstOrDefault(t => t.ToString() == chosen);
+        if (to is null && chosen == (now?.ToString() ?? string.Empty)) return;
+        await ApplyAsync(LayoutPlanCommands.Attach(moduleId, to), moduleId);
     }
 
     private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, int moduleId)

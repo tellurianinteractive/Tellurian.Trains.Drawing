@@ -324,9 +324,12 @@
     private bool IsPlaced(int id) => _scene.Connections.Members.Contains(id);
 
     /// <summary>What the button beside a module that isn't placed does: where something is chosen decides.</summary>
-    private string PlaceKey => _pointer.Joint is not null || IsAfterSelected ? "InsertModule" : _pointer.FreeEnd is not null ? "JoinModule" : "PlaceModule";
+    private string PlaceKey => _pointer.Joint is not null || IsAfterSelected || IsLast ? "InsertModule" : _pointer.FreeEnd is not null ? "JoinModule" : "PlaceModule";
 
-    private string PlaceHelpKey => IsAfterSelected ? "InsertAfterHelp" : $"{PlaceKey}Help";
+    private string PlaceHelpKey => IsAfterSelected ? "InsertAfterHelp" : IsLast ? "InsertLastHelp" : $"{PlaceKey}Help";
+
+    /// <summary>Whether the next module is put last in the last line, since nothing is chosen: modules are always joined, unless the user starts another line.</summary>
+    private bool IsLast => _pointer.Joint is null && _pointer.FreeEnd is null && !IsAfterSelected && Plan.Layout.MainLines.Any();
 
     /// <summary>Whether the next module is put after the chosen one in its line: it is placed, and neither a joint nor a free end is chosen.</summary>
     private bool IsAfterSelected => _pointer.Joint is null && _pointer.FreeEnd is null && SelectedId is int id && IsPlaced(id);
@@ -468,7 +471,7 @@
         _pointer.SelectModule(id);
     }
 
-    /// <summary>Chooses nothing, so that the next module placed starts a new group.</summary>
+    /// <summary>Chooses nothing.</summary>
     private void Deselect()
     {
         _pointer.Cancel();
@@ -491,7 +494,7 @@
         return !ReferenceEquals(before, Plan);
     }
 
-    /// <summary>Places a module: in the chosen joint, at the chosen free end, after the chosen module, or by itself in the middle of what is shown. The next free end is then chosen, so that the next module goes there.</summary>
+    /// <summary>Places a module: in the chosen joint, at the chosen free end, after the chosen module, last in the line, or, the first one, in the middle of what is shown. The next free end is then chosen, so that the next module goes there.</summary>
     private void Place(int id)
     {
         _error = null;
@@ -499,6 +502,7 @@
         var command = _pointer.Joint is { } joint ? LayoutPlanCommands.Insert(joint, id)
             : _pointer.FreeEnd is { } end ? LayoutPlanCommands.Append(end, id)
             : IsAfterSelected && Plan.Layout.LineOf(SelectedId!.Value) is { } line ? LayoutPlanCommands.Arrange(id, line.Id, line.Entries.FindIndex(e => e.ModuleId == SelectedId) + 1)
+            : IsLast && Plan.Layout.MainLines.Last() is var last ? LayoutPlanCommands.Arrange(id, last.Id, last.Entries.Count)
             : LayoutPlanCommands.PlaceCentred(id, _view.Center);
         if (!Do(command))
         {

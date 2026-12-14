@@ -22,7 +22,7 @@ A module with three or more ends has a **+** at each of them. Work outwards from
 
 ## Several groups
 
-With nothing chosen, **Place** starts a new group. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end**.
+A module is always joined to the line. For a separate line, drag it to the box at the bottom under *Lines*. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end**.
 
 Two ends of the same group can be joined too, to close a loop or let a branch rejoin. Nothing moves then, and the gap that is left is checked.
 

@@ -176,6 +176,63 @@ public sealed class ArrangeTests
     }
 
     [TestMethod]
+    public void AModuleIsJoinedToAnyEndOfAStation()
+    {
+        var plan = Empty();
+        var (station, b, c) = (plan.Junction(), plan.Straight(), plan.Straight());
+        plan = plan.Do(Place(station, Start));
+        plan = plan.Do(Arrange(b, plan.Layout.Lines.Single().Id, 1), Append(Right(b), c));
+        Assert.AreEqual(new LayoutAttachment(Right(station), Left(b)), LayoutAttachments.Of(plan).Find(b));
+        Assert.IsNull(LayoutAttachments.Of(plan).Find(station), "it is the anchor");
+        CollectionAssert.AreEquivalent(new[] { Left(station), Branch(station) }, LayoutAttachments.Of(plan).Targets(b).ToList(), "not to what follows it");
+
+        foreach (var end in new[] { Left(station), Branch(station), Left(station) })
+        {
+            plan = plan.Do(Attach(b, end));
+
+            Assert.AreEqual(new LayoutAttachment(end, Left(b)), LayoutAttachments.Of(plan).Find(b));
+            Assert.AreEqual(new LayoutAttachment(Right(b), Left(c)), LayoutAttachments.Of(plan).Find(c), "what is joined to it follows");
+            Assert.IsTrue(plan.Anchors.Single().Pose.Position.IsCloseTo(Start.Position), "the station stands");
+            Assert.AreEqual(end == Branch(station) ? Expected([station], [b, c]) : Expected([station, b, c]), Lists(plan));
+            AssertSound(plan);
+        }
+        Assert.AreSame(plan, plan.Do(Attach(b, Right(c))));
+    }
+
+    [TestMethod]
+    public void AModuleByItselfIsJoinedToAnEnd()
+    {
+        var plan = Empty();
+        var (station, b) = (plan.Junction(), plan.Straight());
+        plan = plan.Do(Place(station, Start), StartLine(b, new(10000, 8000)));
+
+        plan = plan.Do(Attach(b, Branch(station)));
+        Assert.HasCount(1, plan.Anchors);
+        Assert.AreEqual(Branch(station), LayoutAttachments.Of(plan).Find(b)!.To);
+        Assert.IsTrue(plan.Anchors.Single().Pose.Position.IsCloseTo(Start.Position));
+        AssertSound(plan);
+
+        plan = plan.Do(Attach(b, null));
+        Assert.HasCount(2, plan.Anchors);
+    }
+
+    [TestMethod]
+    public void AStationWithAllItsEndsOnOneSideIsGoneOnFrom()
+    {
+        var plan = Empty();
+        var (station, b) = (plan.Junction(), plan.Straight());
+        var exits = plan.Layout.FindModule(station)!.Module.Drawing.Exits;
+        foreach (var exit in exits) exit.Direction = ExitSide.Left;
+        plan = plan.Do(Place(station, Start));
+
+        plan = plan.Do(Arrange(b, plan.Layout.Lines.Single().Id, 1));
+
+        Assert.HasCount(1, plan.Anchors);
+        Assert.AreEqual(station, LayoutAttachments.Of(plan).Find(b)!.To.ModuleId);
+        AssertSound(plan);
+    }
+
+    [TestMethod]
     public void TheAnchorStaysWhereItIs()
     {
         var l = WithBranch();

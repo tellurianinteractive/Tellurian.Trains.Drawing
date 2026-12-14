@@ -154,6 +154,30 @@ public static class LayoutPlanCommands
             return MoveGroup(edited, moduleId, new Transform(Angle.Zero, Spot(edited, moduleId, centre) - CentreOf(edited, moduleId, at)));
         }).Apply(plan));
 
+    /// <summary>
+    /// Joins a placed module to the free end <paramref name="to"/> instead of where it is joined now (HP-19), or parts it from that when null.
+    /// What is joined to it on the other side follows along. It keeps the end it is joined by when that is possible; the anchor of a group,
+    /// which is joined to nothing, is joined by the end that fits best, and brings its group.
+    /// </summary>
+    public static IEditCommand<LayoutDrawing> Attach(int moduleId, ExitReference? to) => new EditCommand<LayoutDrawing>("Join to", plan =>
+    {
+        var now = LayoutAttachments.Of(plan).Find(moduleId);
+        if (to is null) return now is null ? plan : Split(now.By).Apply(plan);
+        var free = LayoutJoints.Of(plan.Layout).FreeExits(moduleId);
+        var ends = LayoutFit.EndsByFit(plan.Layout, to, moduleId).Where(e => e == now?.By || free.Contains(e)).OrderByDescending(e => e == now?.By).ThenByDescending(e => e.Number == 1);
+        foreach (var end in ends)
+        {
+            var joined = now is null ? Join(end, to).Apply(plan) : Command("Join to", edited => Change(edited, joints =>
+            {
+                joints.Remove(joints.At(now.By)!);
+                // Not to what follows the module itself.
+                return !joints.Groups().First(g => g.Contains(moduleId)).Contains(to.ModuleId) && joints.Add(to, end);
+            })).Apply(plan);
+            if (!ReferenceEquals(joined, plan)) return joined;
+        }
+        return plan;
+    });
+
     private static bool Arrange(LayoutDrawing plan, int moduleId, Line line, int index)
     {
         var entries = line.Entries;
@@ -162,8 +186,8 @@ public static class LayoutPlanCommands
         var isAfter = index > 0 || line.StartAt is not null;
         var at = index > 0 ? ExitReference.To(entries[index - 1].ModuleId, entries[index - 1].Exit) : line.StartAt ?? ExitReference.To(entries[0].ModuleId, entries[0].Entry);
         var joints = LayoutJoints.Of(plan.Layout);
-        // A module with one end only can be joined there, whichever side of it the other is put.
-        if (entries.Count == 1 && !joints.Exits(at.ModuleId).Contains(at) && joints.FreeExits(at.ModuleId) is [var only]) at = only;
+        // A module without that end is joined by another one that is free, e.g. the only one it has, or one of several on the same side.
+        if (!joints.Exits(at.ModuleId).Contains(at) && joints.FreeExits(at.ModuleId).OrderByDescending(e => e.Number == 1).FirstOrDefault() is { } free) at = free;
         var wanted = Without(plan, moduleId).ToList();
         var number = plan.Layout.Lines.ToList().IndexOf(line);
         var place = own >= 0 && own < index ? index - 1 : index;

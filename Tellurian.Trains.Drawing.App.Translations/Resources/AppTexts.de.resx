@@ -822,7 +822,13 @@
   <data name="LineNumber" xml:space="preserve"><value>Strecke {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Zweig von {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Ziehe ein Modul hierher, um einen Zweig von {0} zu beginnen</value></data>
-  <data name="DropNewLine" xml:space="preserve"><value>Ziehe ein Modul hierher, um eine neue Strecke zu beginnen</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Ziehe ein Modul hierher für eine separate Strecke, die nicht mit den anderen verbunden ist</value></data>
+  <data name="AttachedTo" xml:space="preserve"><value>Verbunden mit</value></data>
+  <data name="AttachedToHelp" xml:space="preserve"><value>Mit welchem Ende das Modul verbunden ist. Was auf der anderen Seite mit dem Modul verbunden ist, kommt mit.</value></data>
+  <data name="StandsByItself" xml:space="preserve"><value>Nichts, steht für sich</value></data>
+  <data name="DropLast" xml:space="preserve"><value>Ziehe ein Modul hierher, um es am Ende der Strecke anzusetzen</value></data>
+  <data name="DropFirst" xml:space="preserve"><value>Ziehe das erste Modul hierher</value></data>
+  <data name="InsertLastHelp" xml:space="preserve"><value>Am Ende der Strecke ansetzen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Ziehe es an seinen Platz in einer Strecke</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Nach dem gewählten Modul einfügen.</value></data>
   <data name="CannotArrange" xml:space="preserve"><value>{0} kann dort nicht eingefügt werden. Ein Modul mit nur einem Ende muss das erste oder letzte seiner Strecke sein, und ein Bahnhof kann nicht in seinem eigenen Zweig liegen.</value></data>

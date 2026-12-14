@@ -822,7 +822,13 @@
   <data name="LineNumber" xml:space="preserve"><value>Line {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Branch from {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Drag a module here to start a branch from {0}</value></data>
-  <data name="DropNewLine" xml:space="preserve"><value>Drag a module here to start a new line</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Drag a module here for a separate line, not joined to the others</value></data>
+  <data name="AttachedTo" xml:space="preserve"><value>Joined to</value></data>
+  <data name="AttachedToHelp" xml:space="preserve"><value>Which end the module is joined to. What is joined to the module on its other side follows along.</value></data>
+  <data name="StandsByItself" xml:space="preserve"><value>Nothing, stands by itself</value></data>
+  <data name="DropLast" xml:space="preserve"><value>Drag a module here to join it last in the line</value></data>
+  <data name="DropFirst" xml:space="preserve"><value>Drag the first module here</value></data>
+  <data name="InsertLastHelp" xml:space="preserve"><value>Join it last in the line.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Drag it to its place in a line</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Insert it after the chosen module.</value></data>
   <data name="CannotArrange" xml:space="preserve"><value>{0} can't be put there. A module with one end must be first or last in its line, and a station can't be in a branch of its own.</value></data>

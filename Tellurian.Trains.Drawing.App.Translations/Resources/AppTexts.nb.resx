@@ -822,7 +822,13 @@
   <data name="LineNumber" xml:space="preserve"><value>Strekning {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Gren fra {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Dra en modul hit for å begynne en gren fra {0}</value></data>
-  <data name="DropNewLine" xml:space="preserve"><value>Dra en modul hit for å begynne en ny strekning</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Dra en modul hit for en separat strekning som ikke er koblet til de andre</value></data>
+  <data name="AttachedTo" xml:space="preserve"><value>Koblet til</value></data>
+  <data name="AttachedToHelp" xml:space="preserve"><value>Hvilken ende modulen er koblet til. Det som er koblet til modulen på den andre siden, følger med.</value></data>
+  <data name="StandsByItself" xml:space="preserve"><value>Ingenting, står for seg selv</value></data>
+  <data name="DropLast" xml:space="preserve"><value>Dra en modul hit for å koble den til sist i strekningen</value></data>
+  <data name="DropFirst" xml:space="preserve"><value>Dra den første modulen hit</value></data>
+  <data name="InsertLastHelp" xml:space="preserve"><value>Koble den til sist i strekningen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Dra den til plassen sin i en strekning</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Sett den inn etter den valgte modulen.</value></data>
   <data name="CannotArrange" xml:space="preserve"><value>{0} kan ikke plasseres der. En modul med én ende må være først eller sist i strekningen sin, og en stasjon kan ikke ligge i sin egen gren.</value></data>

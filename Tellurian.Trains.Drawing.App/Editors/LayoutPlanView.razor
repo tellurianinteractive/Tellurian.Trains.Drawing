@@ -14,7 +14,7 @@
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
-                     MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@T["FreeEndHelp"]" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
+                     MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@(end => $"{_texts.LabelledEnd(end)}. {T["FreeEndHelp"]}")" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
         @if (Pointed is { } at)
         {
             <circle class="layout-pointed" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(View.ToWorld(PointedPixels))" />

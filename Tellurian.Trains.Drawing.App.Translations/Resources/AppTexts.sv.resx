@@ -822,7 +822,13 @@
   <data name="LineNumber" xml:space="preserve"><value>Linje {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Gren från {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Dra hit en modul för att börja en gren från {0}</value></data>
-  <data name="DropNewLine" xml:space="preserve"><value>Dra hit en modul för att börja en ny linje</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Dra hit en modul för en separat linje, som inte är kopplad till de andra</value></data>
+  <data name="AttachedTo" xml:space="preserve"><value>Kopplad till</value></data>
+  <data name="AttachedToHelp" xml:space="preserve"><value>Vilken ände modulen är kopplad till. Det som sitter ihop med modulen på dess andra sida följer med.</value></data>
+  <data name="StandsByItself" xml:space="preserve"><value>Inget, står för sig själv</value></data>
+  <data name="DropLast" xml:space="preserve"><value>Dra hit en modul för att koppla den sist i linjen</value></data>
+  <data name="DropFirst" xml:space="preserve"><value>Dra hit den första modulen</value></data>
+  <data name="InsertLastHelp" xml:space="preserve"><value>Koppla den sist i linjen.</value></data>
   <data name="DragModuleHelp" xml:space="preserve"><value>Dra den till sin plats i en linje</value></data>
   <data name="InsertAfterHelp" xml:space="preserve"><value>Sätt in den efter den valda modulen.</value></data>
   <data name="CannotArrange" xml:space="preserve"><value>{0} kan inte placeras där. En modul med en ände måste vara först eller sist i sin linje, och en station kan inte ligga i en egen gren.</value></data>

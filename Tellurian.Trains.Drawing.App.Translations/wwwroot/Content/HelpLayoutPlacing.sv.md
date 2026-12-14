@@ -22,7 +22,7 @@ En modul med tre eller fler ändar har ett **+** vid var och en. Arbeta utåt fr
 
 ## Flera grupper
 
-När inget är valt börjar **Placera** en ny grupp. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände**.
+En modul kopplas alltid till linjen. Vill du ha en separat linje drar du den till rutan längst ner under *Linjer*. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände**.
 
 Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga eller låta en gren gå ihop igen. Då flyttas inget, och glappet som blir kvar kontrolleras.
 
