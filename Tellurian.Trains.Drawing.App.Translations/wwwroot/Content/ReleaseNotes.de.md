@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.21.0
+Veröffentlicht am 2026-12-14
+- Eine Anlage wird mit Listen aufgebaut: Unter *Strecken* hat jede Strecke und jeder Zweig eine Liste der Module. Ziehe Module aus der Liste der Module hinein, nach oben und unten und zwischen Strecken, oder benutze die Pfeile. Die Zeichnung folgt den Listen.
+- Module können in jeder Reihenfolge stehen, ob sie passen oder nicht. Wie jeder Stoß passt, wird nur markiert, damit du es dir ansehen kannst, wann du willst.
+- Die Listen bleiben so, wie du sie ordnest, und ein Bahnhof, der verschoben wird, nimmt seine Zweige mit.
+- In der Zeichnung ziehst du ein Modul oder das Ankersymbol, um alles zu verschieben, was damit verbunden ist, und den runden Pfeil am Ankermodul, um es zu drehen.
+
 ## Version 0.20.0
 Veröffentlicht am 2026-12-14
 - In einer Anlagenzeichnung werden die Module im Raum platziert. Drücke *Platzieren* neben einem Modul in der Liste und ziehe es an seinen Platz oder gib ein, wo es steht. Drücke dann *Ansetzen* neben dem nächsten: Es wird am gewählten freien Ende angesetzt, so gedreht, wie es am besten passt.

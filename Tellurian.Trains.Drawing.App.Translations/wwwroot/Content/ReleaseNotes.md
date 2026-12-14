@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.21.0
+Released 2026-12-14
+- A layout is built by lists: under *Lines*, each line and each branch has a list of its modules. Drag modules in from the list of modules, up and down, and between lines, or use the arrows. The drawing follows the lists.
+- Modules can be put in any order, whether they fit or not. How each joint fits is only marked, for you to look at when you want to.
+- The lists stay as you order them, and a station that is moved takes its branches along.
+- In the drawing, drag a module or the anchor mark to move everything that is joined to it, and drag the round arrow at the anchor module to turn it.
+
 ## Release 0.20.0
 Released 2026-12-14
 - In a layout drawing, modules are placed in the locality. Press *Place* beside a module in the list, and drag it to its place or type where it is. Then press *Join* beside the next one: it is joined to the chosen free end, turned the way that fits best.

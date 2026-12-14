@@ -1,5 +1,12 @@
 # Udgivelsesnoter
 
+## Version 0.21.0
+Udgivet 2026-12-14
+- Et anlæg bygges med lister: under *Strækninger* har hver strækning og hver gren en liste over sine moduler. Træk moduler ind fra listen over moduler, op og ned og mellem strækninger, eller brug pilene. Tegningen følger listerne.
+- Moduler kan lægges i enhver rækkefølge, uanset om de passer. Hvordan hver samling passer, markeres kun, så du kan se på det, når du vil.
+- Listerne forbliver, som du ordner dem, og en station, der flyttes, tager sine grene med.
+- I tegningen trækker du et modul eller ankermærket for at flytte alt, hvad der er koblet til det, og den runde pil ved ankermodulet for at dreje det.
+
 ## Version 0.20.0
 Udgivet 2026-12-14
 - I en anlægstegning placeres modulerne i lokalet. Tryk på *Placér* ud for et modul i listen, og træk det på plads, eller skriv, hvor det er. Tryk derefter på *Kobl til* ud for det næste: det kobles til den valgte frie ende, vendt som det passer bedst.

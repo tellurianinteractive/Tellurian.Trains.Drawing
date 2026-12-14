@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.21.0
+Utgiven 2026-12-14
+- En bana byggs med listor: under *Linjer* har varje linje och varje gren en lista över sina moduler. Dra in moduler från listan över moduler, upp och ner och mellan linjer, eller använd pilarna. Ritningen följer listorna.
+- Moduler kan läggas i vilken ordning som helst, oavsett om de passar. Hur varje skarv passar märks bara ut, så att du kan titta på det när du vill.
+- Listorna förblir som du har ordnat dem, och en station som flyttas tar med sig sina grenar.
+- I ritningen drar du en modul eller ankarmärket för att flytta allt som sitter ihop med den, och den runda pilen vid ankarmodulen för att vrida det.
+
 ## Version 0.20.0
 Utgiven 2026-12-14
 - I en banritning placeras modulerna i lokalen. Tryck på *Placera* vid en modul i listan, och dra den till sin plats eller skriv var den är. Tryck sedan på *Koppla* vid nästa: den kopplas till den valda fria änden, vänd så som det passar bäst.
