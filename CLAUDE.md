@@ -58,6 +58,13 @@ This repo consumes the `Tellurian.Trains.Models.*` packages, which may come from
 
 Full workflow: user-level `local-nuget-development` skill.
 
+## Way of working (until version 1)
+
+Decided 2026-12-14, to be re-evaluated when version 1 is released:
+- Work directly on `master`: no feature or release branches, and nothing left uncommitted or unreleased without telling the user.
+- Suggest commits that each isolate one unit of work.
+- Everything added goes to the public release, where the user tests it. Don't ask the user to test on localhost: the Module Registry can't be reached from there, and it is too slow.
+
 ## Release
 
 CI (`.github/workflows/build-and-deploy.yml`) builds and tests every push and pull request. A push to `master` deploys when `<Version>` in `Directory.Build.props` has no tag `v<Version>`; it then tags and creates a GitHub release. Every release needs a section in `Tellurian.Trains.Drawing.App.Translations/wwwroot/Content/ReleaseNotes.md` (`## Release x.y.z`, `Released yyyy-MM-dd`, at least one bullet; `- Maintenance update.` for internal-only changes). Release notes are translated into every UI language: `ReleaseNotes.sv.md`, `.de.md`, `.da.md` and `.nb.md` beside it get the same releases and dates (translated headings, e.g. `## Version x.y.z`), using the app's own UI terms; a test fails when a translation is missing or out of step. The app shows the notes in the UI language, falling back to English. Pull requests from this repository get an Azure preview environment.
