@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## Version 0.22.0
+Veröffentlicht am 2026-12-14
+- In einer Anlagenzeichnung stehen die Liste der Module und die Listen der Strecken nebeneinander, und jede wird für sich gescrollt, sodass ein Modul nur ein kurzes Stück von der einen in die andere gezogen wird.
+- Ziehe ein Modul aus seiner Strecke zurück in die Liste der Module, um es herauszunehmen.
+- Die Schaltflächen zum Hinzufügen von Modulen stehen unter *Module hinzufügen*, das zugeklappt ist, wenn es Module gibt.
+
 ## Version 0.21.0
 Veröffentlicht am 2026-12-14
 - Eine Anlage wird mit Listen aufgebaut: Unter *Strecken* hat jede Strecke und jeder Zweig eine Liste der Module. Ziehe Module aus der Liste der Module hinein, nach oben und unten und zwischen Strecken, oder benutze die Pfeile. Die Zeichnung folgt den Listen.

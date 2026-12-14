@@ -1,5 +1,11 @@
 # Versjonsmerknader
 
+## Versjon 0.22.0
+Utgitt 2026-12-14
+- I en anleggstegning er listen over moduler og listene over strekninger side om side, og hver av dem rulles for seg, så en modul bare trenger å dras et kort stykke fra den ene til den andre.
+- Dra en modul fra strekningen tilbake til listen over moduler for å ta den ut.
+- Knappene for å legge til moduler er under *Legg til moduler*, som er foldet sammen når det finnes moduler.
+
 ## Versjon 0.21.0
 Utgitt 2026-12-14
 - Et anlegg bygges med lister: under *Strekninger* har hver strekning og hver gren en liste over modulene sine. Dra moduler inn fra listen over moduler, opp og ned og mellom strekninger, eller bruk pilene. Tegningen følger listene.

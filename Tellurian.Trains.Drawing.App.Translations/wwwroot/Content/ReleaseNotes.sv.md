@@ -1,5 +1,11 @@
 # Versionsinformation
 
+## Version 0.22.0
+Utgiven 2026-12-14
+- I en banritning ligger listan över moduler och linjernas listor sida vid sida, och var och en rullas för sig, så att en modul bara behöver dras en kort bit från den ena till den andra.
+- Dra en modul från sin linje tillbaka till listan över moduler för att ta ut den.
+- Knapparna för att lägga till moduler finns under *Lägg till moduler*, som är hopfällt när det finns moduler.
+
 ## Version 0.21.0
 Utgiven 2026-12-14
 - En bana byggs med listor: under *Linjer* har varje linje och varje gren en lista över sina moduler. Dra in moduler från listan över moduler, upp och ner och mellan linjer, eller använd pilarna. Ritningen följer listorna.

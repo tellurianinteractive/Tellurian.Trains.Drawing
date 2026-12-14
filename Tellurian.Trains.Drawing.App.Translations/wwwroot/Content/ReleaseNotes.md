@@ -1,5 +1,11 @@
 # Release Notes
 
+## Release 0.22.0
+Released 2026-12-14
+- In a layout drawing, the list of modules and the lists of lines are side by side, and each scrolls by itself, so that a module is dragged a short way from one to the other.
+- Drag a module from its line back to the list of modules to take it out.
+- The buttons for adding modules are under *Add modules*, which is folded when there are modules.
+
 ## Release 0.21.0
 Released 2026-12-14
 - A layout is built by lists: under *Lines*, each line and each branch has a list of its modules. Drag modules in from the list of modules, up and down, and between lines, or use the arrows. The drawing follows the lists.

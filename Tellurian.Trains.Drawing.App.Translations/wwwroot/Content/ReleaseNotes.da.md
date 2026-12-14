@@ -1,5 +1,11 @@
 # Udgivelsesnoter
 
+## Version 0.22.0
+Udgivet 2026-12-14
+- I en anlægstegning er listen over moduler og strækningernes lister side om side, og hver af dem rulles for sig, så et modul kun skal trækkes et kort stykke fra den ene til den anden.
+- Træk et modul fra sin strækning tilbage til listen over moduler for at tage det ud.
+- Knapperne til at tilføje moduler er under *Tilføj moduler*, som er foldet sammen, når der er moduler.
+
 ## Version 0.21.0
 Udgivet 2026-12-14
 - Et anlæg bygges med lister: under *Strækninger* har hver strækning og hver gren en liste over sine moduler. Træk moduler ind fra listen over moduler, op og ned og mellem strækninger, eller brug pilene. Tegningen følger listerne.
