@@ -2,6 +2,8 @@
 
 Panelen *Moduler* listar modulerna i banritningen. Välj en för att se dess ritning och redigera den. Tryck på **Placera** eller **Koppla** vid en modul för att placera den i lokalen; se *Placera moduler*. En bock visar att den är placerad, och **Bara de som inte är placerade** listar dem som är kvar.
 
+Dra en modul från den här listan till dess linje i *Linjer* bredvid, och tillbaka hit för att ta ut den.
+
 ## Lägg till moduler från filer
 
 - **Lägg till filer…** lägger till modulfilerna du väljer.

@@ -2,6 +2,8 @@
 
 Panelet *Moduler* viser modulene i anleggstegningen. Velg en for å se tegningen og redigere den. Trykk på **Plasser** eller **Koble til** ved en modul for å plassere den i lokalet; se *Plassere moduler*. En hake viser at den er plassert, og **Bare de som ikke er plassert** viser resten.
 
+Dra en modul fra denne listen til strekningen i *Strekninger* ved siden av, og tilbake hit for å ta den ut.
+
 ## Legg til moduler fra filer
 
 - **Legg til filer…** legger til modulfilene du velger.

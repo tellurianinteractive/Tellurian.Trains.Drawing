@@ -10,7 +10,7 @@
      @onkeydown="KeyAsync" @ondblclick="ResetAsync"></div>
 
 @code {
-    /// <summary>Where the panes' width is kept in the browser, shared by all editors.</summary>
+    /// <summary>Where the panes' width is kept in the browser, shared by the editors without a <see cref="WidthKey"/> of their own.</summary>
     public const string StorageKey = "tellurian-drawing.editor-side-width";
 
     private ElementReference _element;
@@ -25,6 +25,9 @@
     /// <summary>What the divider is for, as read by screen readers and shown as a tooltip.</summary>
     [Parameter, EditorRequired] public required string Label { get; set; }
 
+    /// <summary>Where the width is kept, for an editor whose panes have another standard width than those of the others.</summary>
+    [Parameter] public string WidthKey { get; set; } = StorageKey;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
@@ -33,7 +36,7 @@
             _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Drawing.Components/Layout/EditorSplitter.razor.js");
             // As stored: in a window too narrow for it, the layout's CSS keeps the drawing its minimum width, and the panes
             // get their width back when the window grows.
-            if (_module is not null && await _module.InvokeAsync<double?>("load", StorageKey) is { } stored and > 0)
+            if (_module is not null && await _module.InvokeAsync<double?>("load", WidthKey) is { } stored and > 0)
                 await _module.InvokeVoidAsync("setWidth", _element, stored);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
@@ -62,7 +65,7 @@
         if (_drag is null) return;
         _drag = null;
         await CallAsync("endDrag", _element, e.PointerId);
-        if (_width is { } width) await CallAsync("save", StorageKey, width);
+        if (_width is { } width) await CallAsync("save", WidthKey, width);
     }
 
     private async Task KeyAsync(KeyboardEventArgs e)
@@ -77,14 +80,14 @@
         }
         var clamped = PaneWidth.Clamp(width, measures.Layout, measures.Splitter);
         await CallAsync("setWidth", _element, clamped);
-        await CallAsync("save", StorageKey, clamped);
+        await CallAsync("save", WidthKey, clamped);
     }
 
     /// <summary>Back to the standard width, which is then no longer stored.</summary>
     private async Task ResetAsync()
     {
         await CallAsync("setWidth", _element, null);
-        await CallAsync("save", StorageKey, null);
+        await CallAsync("save", WidthKey, null);
     }
 
     /// <summary>The widths of the editor layout, its panes and the divider, px; null without script.</summary>

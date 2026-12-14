@@ -29,32 +29,18 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="false" />
-    <div class="editor-layout">
+    <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
                             TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen" />
         </div>
-        <EditorSplitter Label="@T["PaneDivider"]" />
+        <EditorSplitter Label="@T["PaneDivider"]" WidthKey="tellurian-drawing.layout-side-width" />
         <aside class="editor-side">
-            <div class="editor-panes">
-            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
-                @ArchiveContent
-                <p class="detail" id="autosave">@AutosaveText</p>
-            </EditorPane>
-            <EditorPane Class="layout-placing-pane" Title="@T["LayoutPlacingPane"]" Help="LayoutPlacing">
-                <div class="pane-buttons">
-                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
-                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
-                    <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
-                    <button type="button" id="deselect" title="Escape" disabled="@(_pointer.FreeEnd is null && _pointer.Joint is null && SelectedId is null)" @onclick="Deselect">@T["Deselect"]</button>
-                </div>
-                <p class="pane-help" id="placing-help" aria-live="polite">@PlacingHelp</p>
-                <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
-            </EditorPane>
-            <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
-                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
-            </EditorPane>
+            @* Side by side, so that a module is dragged a short way from one list to the other, each scrolled by itself. *@
+            <div class="layout-lists">
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
+                <details class="add-modules" open="@(Plan.Layout.Modules.Count == 0)">
+                <summary>@T["AddModules"]</summary>
                 <div class="pane-buttons">
                     <BusyButton Busy="_busy" Key="add-files" id="add-files" OnClick="() => AddAsync(ImportSourceKind.Files)">@T["AddModuleFiles"]</BusyButton>
                     <BusyButton Busy="_busy" Key="add-archive" id="add-archive" OnClick="() => AddAsync(ImportSourceKind.Archive)">@T["AddModuleArchive"]</BusyButton>
@@ -96,6 +82,13 @@
                         </div>
                     </div>
                 }
+                @if (HasApiKey && RegistryLayoutIds.Count > 0)
+                {
+                    <div class="pane-buttons">
+                        <BusyButton Busy="_busy" Key="refresh" id="refresh-modules" title="@T["RefreshModulesHelp"]" OnClick="RefreshAsync">@T["RefreshModules"]</BusyButton>
+                    </div>
+                }
+                </details>
                 @if (_error is not null)
                 {
                     <p class="error" role="alert">@_error</p>
@@ -124,7 +117,7 @@
                 {
                     <p class="detail" id="module-count">@T.Format("LayoutModuleCount", Plan.Layout.Modules.Count, Plan.Layout.Modules.Count(m => !m.Module.HasDrawing))</p>
                     <label class="inline"><input type="checkbox" id="only-unplaced" @bind="_showsOnlyUnplaced" /> @T.Format("OnlyUnplaced", Plan.Layout.Modules.Count(m => !IsPlaced(m.Id)))</label>
-                    <ul class="item-list layout-modules">
+                    <ul class="item-list layout-modules" @ondragover="Ignored" @ondragover:preventDefault @ondrop="TakeOutDropped" @ondrop:preventDefault>
                         @foreach (var placed in Sorted.Where(m => !_showsOnlyUnplaced || !IsPlaced(m.Id)))
                         {
                             <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)" draggable="@(placed.Module.HasDrawing ? "true" : "false")" data-drag-module="@placed.Id"
@@ -154,12 +147,25 @@
                         }
                     </ul>
                 }
-                @if (HasApiKey && RegistryLayoutIds.Count > 0)
-                {
-                    <div class="pane-buttons">
-                        <BusyButton Busy="_busy" Key="refresh" id="refresh-modules" title="@T["RefreshModulesHelp"]" OnClick="RefreshAsync">@T["RefreshModules"]</BusyButton>
-                    </div>
-                }
+            </EditorPane>
+            <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
+                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
+            </EditorPane>
+            </div>
+            <div class="editor-panes">
+            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
+                @ArchiveContent
+                <p class="detail" id="autosave">@AutosaveText</p>
+            </EditorPane>
+            <EditorPane Class="layout-placing-pane" Title="@T["LayoutPlacingPane"]" Help="LayoutPlacing">
+                <div class="pane-buttons">
+                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
+                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
+                    <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
+                    <button type="button" id="deselect" title="Escape" disabled="@(_pointer.FreeEnd is null && _pointer.Joint is null && SelectedId is null)" @onclick="Deselect">@T["Deselect"]</button>
+                </div>
+                <p class="pane-help" id="placing-help" aria-live="polite">@PlacingHelp</p>
+                <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
             </EditorPane>
             @if (Selected is { } selected)
             {
@@ -258,8 +264,11 @@
     /// <summary>The placed modules are in the lists of the lines, so the collection shows only those that are left at first.</summary>
     private bool _showsOnlyUnplaced = true;
 
-    /// <summary>The module being dragged to a line.</summary>
+    /// <summary>The module being dragged, to a line or back to the collection.</summary>
     private int? _dragged;
+
+    /// <summary>Lets a module be dropped, see <see cref="LayoutLines"/>.</summary>
+    private static readonly Action<DragEventArgs> Ignored = _ => { };
     private IReadOnlyList<LayoutFinding> _findings = [];
 
     /// <summary>The place of the finding chosen in the list.</summary>
@@ -498,6 +507,14 @@
         }
         _pointer.SelectModule(id);
         if (!isInserted) _pointer.SelectFreeEnd(_scene.NextEnd(id)?.Exit);
+    }
+
+    /// <summary>Takes out a module that is dragged from its line back to the collection.</summary>
+    private void TakeOutDropped()
+    {
+        var dragged = _dragged;
+        _dragged = null;
+        if (dragged is int id && IsPlaced(id)) Do(LayoutPlanCommands.TakeOut(id));
     }
 
     /// <summary>Shows where a finding is.</summary>

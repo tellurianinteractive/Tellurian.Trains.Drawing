@@ -676,6 +676,11 @@ label.inline {
     height: calc(100dvh - var(--app-header-height) - 1rem);
 }
 
+    /* The layout drawing editor has two lists side by side above its panes. */
+    .editor-layout.with-lists {
+        grid-template-columns: minmax(0, 1fr) 0.5rem min(var(--editor-side-width, 38rem), max(15rem, calc(100% - 20.5rem)));
+    }
+
 /* While dragging the divider, text isn't selected and the pointer keeps its resize shape everywhere. */
 .editor-layout.resizing {
     cursor: col-resize;
@@ -881,7 +886,7 @@ label.inline {
 }
 
 @media (max-width: 55rem) {
-    .editor-layout {
+    .editor-layout, .editor-layout.with-lists {
         grid-template-columns: 1fr;
         height: auto;
     }
@@ -1363,9 +1368,37 @@ button.danger, a.button.danger {
 }
 
 /* The modules of each line as a list, where they are dragged. */
-.layout-lines {
-    max-height: 60vh;
-    overflow-y: auto;
+.layout-lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+    .layout-lists > .pane {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: max(20rem, 55dvh);
+        margin: 0;
+        overflow-y: auto;
+    }
+
+        .layout-lists > .pane.collapsed {
+            height: auto;
+            align-self: start;
+        }
+
+        /* The lists take the room that is left, and scroll by themselves; with much above them, the pane scrolls too. */
+        .layout-lists > .pane > .layout-lines, .layout-lists > .pane > .layout-modules {
+            flex: 1 0 8rem;
+            height: 0;
+            max-height: none;
+            overflow-y: auto;
+        }
+
+.add-modules > summary {
+    cursor: pointer;
 }
 
 .layout-line h3 {

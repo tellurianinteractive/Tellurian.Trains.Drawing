@@ -3,7 +3,7 @@
 Hier wird die Anlage aufgebaut: Jede Strecke ist eine Liste ihrer Module in der Reihenfolge, in der sie stehen, und die Zeichnung folgt den Listen.
 
 - **Ziehe ein Modul** nach oben oder unten an einen anderen Platz in seiner Strecke oder in eine andere Strecke. Ein blauer Balken zeigt, wohin es kommt.
-- **Ziehe ein Modul** aus der Liste der Module **hinein**, oder wähle ein Modul in einer Strecke und drücke **Einfügen** neben einem anderen, das dann danach kommt.
+- **Ziehe ein Modul** aus der Liste der Module links **hinein**, und dorthin zurück, um es herauszunehmen. Oder wähle ein Modul in einer Strecke und drücke **Einfügen** neben einem anderen, das dann danach kommt.
 - **↑** und **↓** verschieben ein Modul um einen Schritt, auch auf einem Touchscreen, wo das Ziehen nicht geht. **⇄** dreht es um. **✕** nimmt es heraus, und die Strecke schließt sich.
 - **Beginne eine neue Strecke**, indem du ein Modul in das Feld ganz unten ziehst. Die Strecke steht für sich in der Zeichnung, wo du sie an ihren Platz ziehst und drehst.
 - **Zweige** haben eigene Listen unter der Strecke, von der sie ausgehen. Ein Bahnhof mit einem freien dritten Ende hat ein Feld, in das du das erste Modul eines Zweigs ziehst. Verschiebst du einen Bahnhof, kommen seine Zweige mit.

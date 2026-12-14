@@ -3,7 +3,7 @@
 Her bygges anlægget: hver strækning er en liste over sine moduler i den rækkefølge, de står, og tegningen følger listerne.
 
 - **Træk et modul** op eller ned til en anden plads i sin strækning, eller til en anden strækning. En blå streg viser, hvor det kommer hen.
-- **Træk et modul ind** fra listen over moduler, eller vælg et modul i en strækning og tryk på **Indsæt** ud for et andet, som så kommer efter det.
+- **Træk et modul ind** fra listen over moduler til venstre, og tilbage dertil for at tage det ud. Eller vælg et modul i en strækning og tryk på **Indsæt** ud for et andet, som så kommer efter det.
 - **↑** og **↓** flytter et modul ét trin, også på en berøringsskærm, hvor man ikke kan trække. **⇄** vender det. **✕** tager det ud, og strækningen lukker sig.
 - **Begynd en ny strækning** ved at trække et modul til feltet nederst. Strækningen står for sig selv i tegningen, hvor du trækker og drejer den på plads.
 - **Grene** har deres egne lister under den strækning, de udgår fra. En station med en fri tredje ende har et felt, som du trækker grenens første modul til. Når du flytter en station, følger dens grene med.

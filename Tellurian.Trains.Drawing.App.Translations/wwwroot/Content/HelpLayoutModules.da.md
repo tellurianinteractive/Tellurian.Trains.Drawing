@@ -2,6 +2,8 @@
 
 Panelet *Moduler* viser modulerne i anlægstegningen. Vælg et for at se dets tegning og redigere det. Tryk på **Placér** eller **Kobl til** ud for et modul for at placere det i lokalet; se *Placér moduler*. Et flueben viser, at det er placeret, og **Kun dem, der ikke er placeret** viser resten.
 
+Træk et modul fra denne liste til dets strækning i *Strækninger* ved siden af, og tilbage hertil for at tage det ud.
+
 ## Tilføj moduler fra filer
 
 - **Tilføj filer…** tilføjer de modulfiler, du vælger.

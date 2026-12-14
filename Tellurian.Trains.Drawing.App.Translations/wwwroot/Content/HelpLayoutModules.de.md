@@ -2,6 +2,8 @@
 
 Der Bereich *Module* listet die Module der Anlagenzeichnung auf. Wähle eines aus, um seine Zeichnung zu sehen und es zu bearbeiten. Drücke **Platzieren** oder **Ansetzen** neben einem Modul, um es im Raum zu platzieren; siehe *Module platzieren*. Ein Haken zeigt, dass es platziert ist, und **Nur nicht platzierte** listet die übrigen auf.
 
+Ziehe ein Modul aus dieser Liste in seine Strecke unter *Strecken* daneben, und hierher zurück, um es herauszunehmen.
+
 ## Module aus Dateien hinzufügen
 
 - **Dateien hinzufügen…** fügt die Moduldateien hinzu, die du auswählst.

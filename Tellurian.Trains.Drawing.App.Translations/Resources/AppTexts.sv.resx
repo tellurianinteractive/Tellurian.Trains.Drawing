@@ -818,6 +818,7 @@
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Lägger till den mitt i lokalen, och du skriver in läge och storlek i stället för att klicka.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placera moduler</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Linjer</value></data>
+  <data name="AddModules" xml:space="preserve"><value>Lägg till moduler</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Linje {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Gren från {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Dra hit en modul för att börja en gren från {0}</value></data>

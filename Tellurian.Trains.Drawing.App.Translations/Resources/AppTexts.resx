@@ -818,6 +818,7 @@
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Adds it in the middle of the locality, and you type its place and size instead of clicking them.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placing modules</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Lines</value></data>
+  <data name="AddModules" xml:space="preserve"><value>Add modules</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Line {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Branch from {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Drag a module here to start a branch from {0}</value></data>

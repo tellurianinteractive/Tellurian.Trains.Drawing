@@ -69,7 +69,7 @@ public sealed class LayoutPlacingTests
     private static void Drag(IRenderedComponent<DrawingPage> page, string name, string to)
     {
         page.Find($"[data-drag-module='{IdOf(page, name)}']").DragStart();
-        page.Find(to).DragEnter();
+        if (to != ".layout-modules") page.Find(to).DragEnter();
         page.Find(to).Drop();
     }
 
@@ -94,6 +94,23 @@ public sealed class LayoutPlacingTests
         Assert.HasCount(2, page.FindAll(".layout-line"));
         page.Find("#undo").Click();
         CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+    }
+
+    [TestMethod]
+    public void TheListsAreSideBySideAndAModuleIsDraggedBack()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Assert.HasCount(2, page.FindAll(".layout-lists > .pane"));
+        Assert.IsFalse(page.Find(".add-modules").HasAttribute("open"), "there are modules already");
+        foreach (var name in new[] { "Alfa", "Curve", "Beta" }) Place(page, name);
+
+        Drag(page, "Curve", ".layout-modules");
+
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page));
+        Assert.HasCount(2, page.FindAll(".place-module"));
+        Drag(page, "Undrawn", ".drop-line");
+        Assert.HasCount(1, page.FindAll(".layout-line"), "a module without a drawing can't be placed");
     }
 
     [TestMethod]

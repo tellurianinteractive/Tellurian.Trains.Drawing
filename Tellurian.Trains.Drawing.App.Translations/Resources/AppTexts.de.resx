@@ -818,6 +818,7 @@
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Fügt es in der Mitte des Raums hinzu, und du gibst Position und Größe ein, statt sie zu klicken.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Module platzieren</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Strecken</value></data>
+  <data name="AddModules" xml:space="preserve"><value>Module hinzufügen</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Strecke {0}</value></data>
   <data name="BranchFrom" xml:space="preserve"><value>Zweig von {0}</value></data>
   <data name="DropBranch" xml:space="preserve"><value>Ziehe ein Modul hierher, um einen Zweig von {0} zu beginnen</value></data>
