@@ -1,5 +1,12 @@
 # Udgivelsesnoter
 
+## Version 0.23.1
+Udgivet 2026-12-14
+- I en anlægstegning kobles moduler ved hver endeplade, som spor når, også før endepladerne har fået endeprofiler, som i et modul importeret fra en tegning. Så kontrolleres det i stedet, om sporene flugter. Før kunne et sådant modul ikke kobles til noget.
+- Når et modul ikke kan placeres et sted, fortæller meddelelsen den virkelige årsag.
+- Moduler kobles med sporene på linje, også når et spor ikke ligger midt i sin endeprofil. 1F480 og 1F280, som begge har sporet 140 mm fra den ene side, passer nu sammen; før blev de markeret som ikke passende og placeret 100 mm forkert sidelæns.
+- To endeprofiler passer (grønt), når mindst to skruehuller stemmer overens, landskabet passer, og sporene har samme sporvidde og afstand fra midte til midte. Uden landskabet er samlingen gul, og uden skruehullerne skal der skruetvinger til. To ens asymmetriske endeprofiler, der er vendt mod hinanden, er gule.
+
 ## Version 0.23.0
 Udgivet 2026-12-14
 - I en anlægstegning viser *Koblet til* ved det valgte modul under *Strækninger*, hvilken ende det er koblet til, og du kan vælge en hvilken som helst anden fri ende, f.eks. en af en stations tre ender. Modulet flyttes straks dertil med det, der er koblet til det.

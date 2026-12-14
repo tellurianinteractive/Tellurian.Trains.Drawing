@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.23.1
+Utgiven 2026-12-14
+- I en banritning kopplas moduler vid varje ändplatta som spår når, även innan ändplattorna har fått ändprofiler, som i en modul som har importerats från en ritning. Då kontrolleras i stället hur spåren ligger i linje. Tidigare kunde en sådan modul inte kopplas till något.
+- När en modul inte kan placeras någonstans talar meddelandet om den verkliga orsaken.
+- Moduler kopplas med spåren i linje, även när ett spår inte ligger mitt i sin ändprofil. 1F480 och 1F280, som båda har spåret 140 mm från ena sidan, passar nu ihop; förut markerades de som att de inte passade och placerades 100 mm fel i sidled.
+- Två ändprofiler passar (grönt) när minst två skruvhål stämmer överens, landskapet stämmer, och spåren har samma spårvidd och c/c-avstånd. Utan landskapet är skarven gul, och utan skruvhålen behövs skruvtvingar. Två likadana asymmetriska ändprofiler som är vända mot varandra är gula.
+
 ## Version 0.23.0
 Utgiven 2026-12-14
 - I en banritning visar *Kopplad till* vid den valda modulen under *Linjer* vilken ände den är kopplad till, och du kan välja vilken annan fri ände som helst, t.ex. en av en stations tre ändar. Modulen flyttas genast dit, med det som sitter ihop med den.

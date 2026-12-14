@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.23.1
+Released 2026-12-14
+- In a layout drawing, modules are joined at every end plate that tracks reach, also before the end plates have been given end profiles, as in a module imported from a drawing. How the tracks line up is then checked instead. Before, such a module couldn't be joined to anything.
+- When a module can't be put somewhere, the message tells the actual reason.
+- Modules are joined with their tracks in line, also when a track isn't in the middle of its end profile. 1F480 and 1F280, which both have the track 140 mm from one side, now fit each other; before, they were marked as not fitting and placed 100 mm wrong sideways.
+- Two end profiles fit (green) when at least two screw holes line up, the landscape matches, and the tracks have the same gauge and distance centre to centre. Without the landscape the joint is yellow, and without the screw holes it needs clamps. Two equal asymmetric end profiles turned against each other are yellow.
+
 ## Release 0.23.0
 Released 2026-12-14
 - In a layout drawing, *Joined to* at the chosen module under *Lines* tells which end it is joined to, and you can choose any other free end, e.g. one of the three ends of a station. The module moves there at once, with what is joined to it.

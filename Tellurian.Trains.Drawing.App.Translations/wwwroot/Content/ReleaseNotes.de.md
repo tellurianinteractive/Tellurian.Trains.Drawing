@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.23.1
+Veröffentlicht am 2026-12-14
+- In einer Anlagenzeichnung werden Module an jedem Kopfstück verbunden, das Gleise erreichen, auch bevor die Kopfstücke Endprofile haben, wie bei einem aus einer Zeichnung importierten Modul. Dann wird stattdessen geprüft, ob die Gleise fluchten. Vorher ließ sich ein solches Modul mit nichts verbinden.
+- Wenn ein Modul irgendwo nicht stehen kann, nennt die Meldung den wirklichen Grund.
+- Module werden mit fluchtenden Gleisen verbunden, auch wenn ein Gleis nicht in der Mitte seines Endprofils liegt. 1F480 und 1F280, beide mit dem Gleis 140 mm von einer Seite, passen jetzt zusammen; vorher wurden sie als unpassend markiert und 100 mm seitlich versetzt platziert.
+- Zwei Endprofile passen (grün), wenn mindestens zwei Schraubenlöcher übereinstimmen, die Landschaft passt und die Gleise dieselbe Spurweite und denselben Gleisabstand haben. Ohne die Landschaft ist der Stoß gelb, ohne die Schraubenlöcher braucht er Zwingen. Zwei gleiche asymmetrische Endprofile, die gegeneinander gedreht sind, sind gelb.
+
 ## Version 0.23.0
 Veröffentlicht am 2026-12-14
 - In einer Anlagenzeichnung zeigt *Verbunden mit* beim gewählten Modul unter *Strecken*, mit welchem Ende es verbunden ist, und du kannst jedes andere freie Ende wählen, z. B. eines der drei Enden eines Bahnhofs. Das Modul kommt sofort dorthin, mit allem, was mit ihm verbunden ist.
