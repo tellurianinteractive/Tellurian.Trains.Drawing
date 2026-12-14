@@ -128,23 +128,97 @@ public static class LayoutPlanCommands
 
     /// <summary>Lets a module change places with the next one in its line, or the one before it (HP-3).</summary>
     public static IEditCommand<LayoutDrawing> MoveInLine(int moduleId, bool isForward) => Command("Move in line", plan =>
-    {
-        if (plan.Layout.LineOf(moduleId) is not { } line) return false;
-        var index = line.Entries.FindIndex(e => e.ModuleId == moduleId);
-        var first = isForward ? index : index - 1;
-        if (first < 0 || first + 1 >= line.Entries.Count) return false;
-        var (a, b) = (line.Entries[first], line.Entries[first + 1]);
-        var (aIn, aOut, bIn, bOut) = (ExitReference.To(a.ModuleId, a.Entry), ExitReference.To(a.ModuleId, a.Exit), ExitReference.To(b.ModuleId, b.Entry), ExitReference.To(b.ModuleId, b.Exit));
-        return Change(plan, joints =>
+        plan.Layout.LineOf(moduleId) is { } line && line.Entries.FindIndex(e => e.ModuleId == moduleId) is var index
+        && Arrange(plan, moduleId, line, isForward ? index + 2 : index - 1));
+
+    /// <summary>
+    /// Puts a module, placed or not, in the line <paramref name="lineId"/> before the one that is number <paramref name="index"/> there, from 0, or
+    /// last in it (HP-3). How the ends fit doesn't matter: that is only marked. A placed module is taken from where it was, where the line
+    /// closes up, keeps the way it is turned and takes the branches from it along; one that isn't placed is turned the way that fits best.
+    /// </summary>
+    public static IEditCommand<LayoutDrawing> Arrange(int moduleId, int lineId, int index) => Command("Arrange", plan =>
+        plan.Layout.Lines.FirstOrDefault(l => l.Id == lineId) is { } line && Arrange(plan, moduleId, line, index));
+
+    /// <summary>Starts a branch with a module, placed or not, at the free end <paramref name="start"/> (HP-19).</summary>
+    public static IEditCommand<LayoutDrawing> StartBranch(int moduleId, ExitReference start) => Command("Start branch", plan =>
+        LayoutJoints.Of(plan.Layout).At(start) is null && Put(plan, moduleId, start, isAfter: true, Without(plan, moduleId)));
+
+    /// <summary>Starts a new line with a module, placed or not, with its middle at <paramref name="centre"/> or where there is room nearest to that.</summary>
+    public static IEditCommand<LayoutDrawing> StartLine(int moduleId, Point centre) => new EditCommand<LayoutDrawing>("Start line", plan =>
+        plan.Layout.FindEntry(moduleId) is null ? PlaceCentred(moduleId, centre).Apply(plan) : Command("Start line", edited =>
         {
-            var (previous, next) = (joints.At(aIn), joints.At(bOut));
-            var (before, after) = (previous?.Other(aIn), next?.Other(bOut));
-            foreach (var joint in new[] { previous, joints.At(aOut), next }.OfType<LayoutJoint>().Distinct().ToList()) joints.Remove(joint);
-            return (before is null || joints.Add(before, bIn, previous!.IsClosing))
-                && joints.Add(bOut, aIn)
-                && (after is null || joints.Add(aOut, after, next!.IsClosing));
-        });
-    });
+            var entry = edited.Layout.FindEntry(moduleId)!;
+            if (!Change(edited, joints => TakeFromLine(joints, entry)) || AnchorOf(edited, moduleId) is not { } anchor) return false;
+            anchor.IsLocked = false;
+            var at = PlacementsOf(edited, LayoutJoints.Of(edited.Layout))[moduleId];
+            return MoveGroup(edited, moduleId, new Transform(Angle.Zero, Spot(edited, moduleId, centre) - CentreOf(edited, moduleId, at)));
+        }).Apply(plan));
+
+    private static bool Arrange(LayoutDrawing plan, int moduleId, Line line, int index)
+    {
+        var entries = line.Entries;
+        var own = entries.FindIndex(e => e.ModuleId == moduleId);
+        if (index < 0 || index > entries.Count || own >= 0 && (index == own || index == own + 1)) return false;
+        var isAfter = index > 0 || line.StartAt is not null;
+        var at = index > 0 ? ExitReference.To(entries[index - 1].ModuleId, entries[index - 1].Exit) : line.StartAt ?? ExitReference.To(entries[0].ModuleId, entries[0].Entry);
+        var joints = LayoutJoints.Of(plan.Layout);
+        // A module with one end only can be joined there, whichever side of it the other is put.
+        if (entries.Count == 1 && !joints.Exits(at.ModuleId).Contains(at) && joints.FreeExits(at.ModuleId) is [var only]) at = only;
+        var wanted = Without(plan, moduleId).ToList();
+        var number = plan.Layout.Lines.ToList().IndexOf(line);
+        var place = own >= 0 && own < index ? index - 1 : index;
+        wanted[number] = wanted[number] with { ModuleIds = [.. wanted[number].ModuleIds.Take(place), moduleId, .. wanted[number].ModuleIds.Skip(place)] };
+        return Put(plan, moduleId, at, isAfter, wanted);
+    }
+
+    /// <summary>The order of the lines without a module.</summary>
+    private static IReadOnlyList<LineOrder> Without(LayoutDrawing plan, int moduleId) =>
+        [.. LineOrder.Of(plan.Layout).Select(l => l with { ModuleIds = [.. l.ModuleIds.Where(m => m != moduleId)] })];
+
+    /// <summary>Joins a module to the end <paramref name="at"/>, between it and what is joined there, if anything.</summary>
+    /// <param name="plan">The layout drawing, which is changed.</param>
+    /// <param name="moduleId">The module, placed or not.</param>
+    /// <param name="at">The end.</param>
+    /// <param name="isAfter">Whether the module comes after that end in its line, rather than before it.</param>
+    /// <param name="wanted">The order of the lines afterwards.</param>
+    private static bool Put(LayoutDrawing plan, int moduleId, ExitReference at, bool isAfter, IReadOnlyList<LineOrder> wanted)
+    {
+        if (at.ModuleId == moduleId || plan.Layout.FindModule(moduleId) is not { Module.HasDrawing: true }) return false;
+        var entry = plan.Layout.FindEntry(moduleId);
+        var ends = LayoutFit.EndsByFit(plan.Layout, at, moduleId).OrderByDescending(e => e.Number == 1).ToList();
+        if (entry is not null)
+        {
+            var same = ExitReference.To(moduleId, isAfter ? entry.Entry : entry.Exit);
+            ends = [.. ends.OrderByDescending(e => e == same)];
+        }
+        // The group it is put in is kept standing by its anchor, unless that is what is moved.
+        var standing = AnchorOf(plan, at.ModuleId) is { } anchor && anchor.ModuleId != moduleId ? anchor.ModuleId : at.ModuleId;
+        return ends.Any(end => Change(plan, joints =>
+        {
+            if (entry is null) joints.AddModule(moduleId);
+            else if (!TakeFromLine(joints, entry)) return false;
+            // Not in a branch from the module itself.
+            if (joints.Groups().First(g => g.Contains(moduleId)).Contains(at.ModuleId)) return false;
+            if (joints.At(at) is not { } joint) return joints.Add(at, end);
+            var next = joint.Other(at);
+            joints.Remove(joint);
+            var through = joints.FreeExits(moduleId).Where(e => e != end).OrderByDescending(e => e.Number == 1).FirstOrDefault();
+            return through is not null && joints.Add(at, end) && joints.Add(through, next, joint.IsClosing);
+        }, standing, wanted));
+    }
+
+    /// <summary>Parts a module from the ones before and after it in its line, which are joined to each other instead; branches from it stay joined to it.</summary>
+    /// <returns>False when there are none.</returns>
+    private static bool TakeFromLine(LayoutJoints joints, LineEntry entry)
+    {
+        var (entrance, exit) = (ExitReference.To(entry.ModuleId, entry.Entry), ExitReference.To(entry.ModuleId, entry.Exit));
+        var (before, after) = (joints.At(entrance), joints.At(exit));
+        if (before is null && after is null) return false;
+        if (before is not null) joints.Remove(before);
+        if (after is not null) joints.Remove(after);
+        if (before?.Other(entrance) is { } previous && after?.Other(exit) is { } next && previous.ModuleId != next.ModuleId) joints.Add(previous, next, before.IsClosing || after.IsClosing);
+        return true;
+    }
 
     /// <summary>Moves the group of a module by <paramref name="offset"/>, unless it is locked.</summary>
     public static IEditCommand<LayoutDrawing> MoveGroup(int moduleId, Vector offset) =>
@@ -227,13 +301,13 @@ public static class LayoutPlanCommands
     /// Changes the joints of <paramref name="plan"/>, and keeps what isn't concerned standing: the group of <paramref name="fixedModule"/>
     /// is placed by that module, and any other by its anchor, or by its first module that was placed when it has none.
     /// </summary>
-    private static bool Change(LayoutDrawing plan, Func<LayoutJoints, bool> change, int? fixedModule = null)
+    private static bool Change(LayoutDrawing plan, Func<LayoutJoints, bool> change, int? fixedModule = null, IReadOnlyList<LineOrder>? wanted = null)
     {
         var joints = LayoutJoints.Of(plan.Layout);
         var before = PlacementsOf(plan, joints);
         var anchors = plan.Anchors.ToList();
         var fixedAnchor = fixedModule is int id ? AnchorOf(plan, id) : null;
-        if (!change(joints) || !joints.TryWriteTo(plan.Layout)) return false;
+        if (!change(joints) || !joints.TryWriteTo(plan.Layout, wanted)) return false;
         plan.Layout.Joints = [.. plan.Layout.Joints.Where(d => joints.All.Any(j => d.Connects(j.First, j.Second)))];
         plan.Anchors = [];
         foreach (var line in plan.Layout.MainLines)

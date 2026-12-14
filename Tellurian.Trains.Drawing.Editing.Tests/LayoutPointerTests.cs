@@ -183,16 +183,27 @@ public sealed class LayoutPointerTests
         var (a, station, b, branch) = (plan.Straight(), plan.Junction(), plan.Straight(), plan.Straight());
         plan = plan.Do(Place(station, Pose.Origin), Append(Left(station), a), Append(Right(station), b), Append(Branch(station), branch));
 
-        var rows = LayoutOrder.Of(plan.Layout, LayoutScene.Of(plan));
+        var lists = LayoutOrder.Of(plan.Layout, LayoutScene.Of(plan));
 
-        var main = rows.Where(r => r.Depth == 0).Select(r => r.ModuleId).ToList();
-        Assert.HasCount(3, main);
-        Assert.AreEqual(station, main[1]);
-        var under = rows.Single(r => r.Depth == 1);
-        Assert.AreEqual(1, under.BranchOf is null ? 0 : 1);
-        Assert.AreEqual(station, rows[rows.ToList().IndexOf(under) - 1].ModuleId);
-        Assert.IsTrue(rows.Where(r => !r.IsFirst).All(r => r.Joint is { Marker: JointMarker.Fits }));
-        Assert.IsTrue(rows[0].IsFirst);
+        Assert.HasCount(2, lists);
+        CollectionAssert.AreEqual(new[] { a, station, b }, lists[0].Rows.Select(r => r.ModuleId).ToList());
+        Assert.IsNull(lists[0].Rows[0].Joint);
+        Assert.AreEqual((1, 0), (lists[0].Number, lists[0].Depth));
+        CollectionAssert.AreEqual(new[] { branch }, lists[1].Rows.Select(r => r.ModuleId).ToList());
+        Assert.AreEqual((1, 1), (lists[1].Number, lists[1].Depth));
+        Assert.AreEqual(Branch(station), lists[1].Line.StartAt);
+        Assert.IsTrue(lists.SelectMany(l => l.Rows).Skip(1).All(r => r.Joint is { Marker: JointMarker.Fits }));
+        Assert.IsEmpty(lists[0].BranchEnds);
+    }
+
+    [TestMethod]
+    public void AStationWithAFreeThirdEndCanGetABranch()
+    {
+        var plan = Empty();
+        var station = plan.Junction();
+        plan = plan.Do(Place(station, Pose.Origin));
+
+        Assert.AreEqual(Branch(station), LayoutOrder.Of(plan.Layout, LayoutScene.Of(plan)).Single().BranchEnds.Single());
     }
 
     [TestMethod]

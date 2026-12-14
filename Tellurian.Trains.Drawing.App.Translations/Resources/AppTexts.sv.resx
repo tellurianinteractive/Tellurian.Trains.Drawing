@@ -817,10 +817,17 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Lägg till med mått</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Lägger till den mitt i lokalen, och du skriver in läge och storlek i stället för att klicka.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placera moduler</value></data>
-  <data name="LayoutOrderPane" xml:space="preserve"><value>Modulernas ordning</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Linjer</value></data>
+  <data name="LineNumber" xml:space="preserve"><value>Linje {0}</value></data>
+  <data name="BranchFrom" xml:space="preserve"><value>Gren från {0}</value></data>
+  <data name="DropBranch" xml:space="preserve"><value>Dra hit en modul för att börja en gren från {0}</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Dra hit en modul för att börja en ny linje</value></data>
+  <data name="DragModuleHelp" xml:space="preserve"><value>Dra den till sin plats i en linje</value></data>
+  <data name="InsertAfterHelp" xml:space="preserve"><value>Sätt in den efter den valda modulen.</value></data>
+  <data name="CannotArrange" xml:space="preserve"><value>{0} kan inte placeras där. En modul med en ände måste vara först eller sist i sin linje, och en station kan inte ligga i en egen gren.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
-  <data name="PlacingHelp_First" xml:space="preserve"><value>Börja med en modul vars plats är given, ofta den största stationen: tryck på Placera vid den i listan över moduler.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicka på ett + där nästa modul ska kopplas, på en skarv för att sätta in en modul där, eller på en modul för att ändra den. Dra en modul för att flytta allt som sitter ihop med den. Dra i den runda pilen för att vrida allt.</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Dra en modul från listan över moduler till en linje, eller tryck på Placera vid den. Börja med en vars plats är given, ofta den största stationen.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Dra moduler upp och ner i linjernas listor, eller in från listan över moduler. I ritningen drar du en modul för att flytta allt som sitter ihop med den, och den runda pilen för att vrida det.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Placera</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Placera den för sig själv mitt i det som visas. Välj först en fri ände för att i stället koppla den där.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Koppla</value></data>

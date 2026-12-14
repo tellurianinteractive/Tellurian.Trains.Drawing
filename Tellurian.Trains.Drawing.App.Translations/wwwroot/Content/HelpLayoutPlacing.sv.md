@@ -2,6 +2,8 @@
 
 Moduler kopplas ände mot ände, som när banan byggs upp. Du placerar en modul och kopplar de andra till den.
 
+Snabbast är att dra modulerna i ordning i listorna under *Linjer*. Du kan också bygga i ritningen, som beskrivs här.
+
 ## Bygg banan
 
 1. Tryck på **Placera** vid en modul i listan över moduler. Börja med en vars plats är given, ofta den största stationen. Den hamnar mitt i det som visas; dra den till sin plats, eller skriv var den är i panelen *Vald modul*.

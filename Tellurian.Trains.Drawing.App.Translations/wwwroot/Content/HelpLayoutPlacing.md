@@ -2,6 +2,8 @@
 
 Modules are joined end to end, as they are when the layout is set up. You place one module, and join the others to it.
 
+The quickest way is to drag the modules into order in the lists under *Lines*. You can also build in the drawing, as described here.
+
 ## Build the layout
 
 1. Press **Place** beside a module in the list of modules. Begin with one whose place is given, often the largest station. It comes in the middle of what is shown; drag it to its place, or type where it is in the *Selected module* pane.

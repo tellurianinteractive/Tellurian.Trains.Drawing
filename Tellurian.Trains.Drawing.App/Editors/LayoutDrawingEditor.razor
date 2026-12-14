@@ -51,6 +51,9 @@
                 <p class="pane-help" id="placing-help" aria-live="polite">@PlacingHelp</p>
                 <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
             </EditorPane>
+            <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
+                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
+            </EditorPane>
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
                 <div class="pane-buttons">
                     <BusyButton Busy="_busy" Key="add-files" id="add-files" OnClick="() => AddAsync(ImportSourceKind.Files)">@T["AddModuleFiles"]</BusyButton>
@@ -124,14 +127,15 @@
                     <ul class="item-list layout-modules">
                         @foreach (var placed in Sorted.Where(m => !_showsOnlyUnplaced || !IsPlaced(m.Id)))
                         {
-                            <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)">
+                            <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)" draggable="@(placed.Module.HasDrawing ? "true" : "false")" data-drag-module="@placed.Id"
+                                title="@(placed.Module.HasDrawing ? T["DragModuleHelp"] : null)" @ondragstart="() => _dragged = placed.Module.HasDrawing ? placed.Id : null" @ondragend="() => _dragged = null">
                                 @if (IsPlaced(placed.Id))
                                 {
                                     <span class="placed-mark" role="img" aria-label="@T["ModuleIsPlaced"]" title="@T["ModuleIsPlaced"]">✓</span>
                                 }
                                 else
                                 {
-                                    <button type="button" class="place-module" data-module="@placed.Id" disabled="@(!placed.Module.HasDrawing)" title="@(placed.Module.HasDrawing ? T[$"{PlaceKey}Help"] : T["PlaceNeedsDrawing"])" @onclick="() => Place(placed.Id)">@T[PlaceKey]</button>
+                                    <button type="button" class="place-module" data-module="@placed.Id" disabled="@(!placed.Module.HasDrawing)" title="@(placed.Module.HasDrawing ? T[PlaceHelpKey] : T["PlaceNeedsDrawing"])" @onclick="() => Place(placed.Id)">@T[PlaceKey]</button>
                                 }
                                 <button type="button" class="link" aria-pressed="@(placed.Id == SelectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@placed.Module.Title</button>
                                 @if (!placed.Module.HasDrawing)
@@ -201,24 +205,6 @@
             }
             @if (_scene.Connections.Members.Count > 0)
             {
-                <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
-                    <ol class="item-list layout-modules layout-order" id="layout-order">
-                        @foreach (var row in LayoutOrder.Of(Plan.Layout, _scene))
-                        {
-                            <li @key="row.ModuleId" class="@OrderClass(row)" style="@($"padding-left: {(0.3 + row.Depth * 1.2).ToString(CultureInfo.InvariantCulture)}rem")">
-                                @if (row.Joint is { } joint)
-                                {
-                                    @JointButton(joint)
-                                }
-                                <button type="button" class="link" aria-pressed="@(row.ModuleId == SelectedId ? "true" : "false")" @onclick="() => Select(row.ModuleId)">@Names.Module(row.ModuleId)</button>
-                                @if (row.ClosesAt is { } closes)
-                                {
-                                    <span class="detail">→ @if (row.Closing is { } closing) { @JointButton(closing) } @Names.EndOfModule(closes)</span>
-                                }
-                            </li>
-                        }
-                    </ol>
-                </EditorPane>
                 <EditorPane Class="layout-checks-pane" Title="@T["LayoutChecksPane"]" Help="LayoutChecks" Problems="_findings.Count(f => f.IsError)">
                     @if (_findings.Count == 0)
                     {
@@ -268,7 +254,12 @@
     private LayoutScene _scene = default!;
     private Viewport _view = default!;
     private bool _keepsView;
-    private bool _showsOnlyUnplaced;
+
+    /// <summary>The placed modules are in the lists of the lines, so the collection shows only those that are left at first.</summary>
+    private bool _showsOnlyUnplaced = true;
+
+    /// <summary>The module being dragged to a line.</summary>
+    private int? _dragged;
     private IReadOnlyList<LayoutFinding> _findings = [];
 
     /// <summary>The place of the finding chosen in the list.</summary>
@@ -324,7 +315,12 @@
     private bool IsPlaced(int id) => _scene.Connections.Members.Contains(id);
 
     /// <summary>What the button beside a module that isn't placed does: where something is chosen decides.</summary>
-    private string PlaceKey => _pointer.Joint is not null ? "InsertModule" : _pointer.FreeEnd is not null ? "JoinModule" : "PlaceModule";
+    private string PlaceKey => _pointer.Joint is not null || IsAfterSelected ? "InsertModule" : _pointer.FreeEnd is not null ? "JoinModule" : "PlaceModule";
+
+    private string PlaceHelpKey => IsAfterSelected ? "InsertAfterHelp" : $"{PlaceKey}Help";
+
+    /// <summary>Whether the next module is put after the chosen one in its line: it is placed, and neither a joint nor a free end is chosen.</summary>
+    private bool IsAfterSelected => _pointer.Joint is null && _pointer.FreeEnd is null && SelectedId is int id && IsPlaced(id);
 
     private string PlacingHelp =>
         _pointer.FreeEnd is not null || _pointer.Joint is not null ? string.Empty
@@ -455,6 +451,14 @@
         _pointer.SelectModule(id);
     }
 
+    /// <summary>Chooses a module in the list of its line, so that the next one is put after it.</summary>
+    private void SelectInLine(int id)
+    {
+        _pointed = null;
+        _pointer.Cancel();
+        _pointer.SelectModule(id);
+    }
+
     /// <summary>Chooses nothing, so that the next module placed starts a new group.</summary>
     private void Deselect()
     {
@@ -470,12 +474,6 @@
         _pointer.SelectJoint(joint.Check.First);
     }
 
-    /// <summary>The mark of a joint in the ordered list, which chooses the joint.</summary>
-    private RenderFragment JointButton(SceneJoint joint) =>
-        @<button type="button" class="joint-button" title="@Names.Joint(joint)" aria-label="@Names.Joint(joint)" @onclick="() => ChooseJoint(joint)">
-            <svg class="joint-icon" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><JointMarkerSymbol Marker="joint.Marker" /></svg>
-        </button>;
-
     /// <summary>Makes a change to how the modules are placed; false when it can't be made.</summary>
     private bool Do(IEditCommand<LayoutDrawing> command)
     {
@@ -484,13 +482,14 @@
         return !ReferenceEquals(before, Plan);
     }
 
-    /// <summary>Places a module: in the chosen joint, at the chosen free end, or by itself in the middle of what is shown. The next free end is then chosen, so that the next module goes there.</summary>
+    /// <summary>Places a module: in the chosen joint, at the chosen free end, after the chosen module, or by itself in the middle of what is shown. The next free end is then chosen, so that the next module goes there.</summary>
     private void Place(int id)
     {
         _error = null;
-        var isInserted = _pointer.Joint is not null;
+        var isInserted = _pointer.Joint is not null || IsAfterSelected;
         var command = _pointer.Joint is { } joint ? LayoutPlanCommands.Insert(joint, id)
             : _pointer.FreeEnd is { } end ? LayoutPlanCommands.Append(end, id)
+            : IsAfterSelected && Plan.Layout.LineOf(SelectedId!.Value) is { } line ? LayoutPlanCommands.Arrange(id, line.Id, line.Entries.FindIndex(e => e.ModuleId == SelectedId) + 1)
             : LayoutPlanCommands.PlaceCentred(id, _view.Center);
         if (!Do(command))
         {
@@ -535,8 +534,6 @@
             // Printing isn't available, e.g. in a restricted browser; nothing is lost.
         }
     }
-
-    private string? OrderClass(LayoutOrderRow row) => string.Join(' ', new[] { row.ModuleId == SelectedId ? "selected" : null, row.IsFirst ? "group-start" : null }.OfType<string>()) is { Length: > 0 } classes ? classes : null;
 
     /// <summary>Changes something of the layout drawing itself; its modules aren't changed, and so aren't copied.</summary>
     private void ChangePlan(string description, Action<LayoutDrawing> change) => _document!.Apply(new EditCommand<LayoutDrawing>(description, plan =>

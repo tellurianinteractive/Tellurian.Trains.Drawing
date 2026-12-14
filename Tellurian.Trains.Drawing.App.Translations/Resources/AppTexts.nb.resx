@@ -817,10 +817,17 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Legg til etter mål</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Legger det til midt i lokalet, og du skriver inn plassering og størrelse i stedet for å klikke.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Plassere moduler</value></data>
-  <data name="LayoutOrderPane" xml:space="preserve"><value>Modulenes rekkefølge</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Strekninger</value></data>
+  <data name="LineNumber" xml:space="preserve"><value>Strekning {0}</value></data>
+  <data name="BranchFrom" xml:space="preserve"><value>Gren fra {0}</value></data>
+  <data name="DropBranch" xml:space="preserve"><value>Dra en modul hit for å begynne en gren fra {0}</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Dra en modul hit for å begynne en ny strekning</value></data>
+  <data name="DragModuleHelp" xml:space="preserve"><value>Dra den til plassen sin i en strekning</value></data>
+  <data name="InsertAfterHelp" xml:space="preserve"><value>Sett den inn etter den valgte modulen.</value></data>
+  <data name="CannotArrange" xml:space="preserve"><value>{0} kan ikke plasseres der. En modul med én ende må være først eller sist i strekningen sin, og en stasjon kan ikke ligge i sin egen gren.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Kontroller</value></data>
-  <data name="PlacingHelp_First" xml:space="preserve"><value>Begynn med en modul som har en gitt plass, ofte den største stasjonen: trykk på Plasser ved den i listen over moduler.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Klikk på et + der neste modul skal kobles til, på en skjøt for å sette inn en modul der, eller på en modul for å endre den. Dra en modul for å flytte alt som er koblet til den. Dra i den runde pilen for å dreie alt.</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Dra en modul fra listen over moduler til en strekning, eller trykk på Plasser ved den. Begynn med en som har en gitt plass, ofte den største stasjonen.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Dra moduler opp og ned i listene over strekninger, eller inn fra listen over moduler. I tegningen drar du en modul for å flytte alt som er koblet til den, og den runde pilen for å dreie det.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Plasser</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Plasser den for seg selv midt i det som vises. Velg først en fri ende for å koble den til der i stedet.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Koble til</value></data>

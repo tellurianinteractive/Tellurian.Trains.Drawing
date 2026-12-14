@@ -28,7 +28,7 @@ public static class LayoutFit
     }
 
     /// <summary>
-    /// The free ends of the module <paramref name="moduleId"/>, the one that fits best against <paramref name="target"/> first. Of
+    /// The ends of the module <paramref name="moduleId"/>, the one that fits best against <paramref name="target"/> first. Of
     /// those that fit equally well, the one that lets the module lie as it is drawn comes first.
     /// </summary>
     public static IReadOnlyList<ExitReference> EndsByFit(LayoutDrawingContent layout, ExitReference target, int moduleId)
@@ -36,7 +36,7 @@ public static class LayoutFit
         ArgumentNullException.ThrowIfNull(layout);
         ArgumentNullException.ThrowIfNull(target);
         var opposite = target.Side == ExitSide.Left ? ExitPlace.Right : ExitPlace.Left;
-        return [.. LayoutJoints.Of(layout).FreeExits(moduleId)
+        return [.. LayoutJoints.Of(layout).Exits(moduleId)
             .OrderBy(e => Rank(Check(layout, target, e)?.Marker ?? JointMarker.Unknown))
             .ThenByDescending(e => e.Place == opposite)
             .ThenByDescending(e => e.Number == 1 && e.Side is ExitSide.Left or ExitSide.Right)];

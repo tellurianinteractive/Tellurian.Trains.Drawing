@@ -2,6 +2,8 @@
 
 Moduler kobles ende mot ende, som når anlegget settes opp. Du plasserer én modul og kobler de andre til den.
 
+Det raskeste er å dra modulene i rekkefølge i listene under *Strekninger*. Du kan også bygge i tegningen, som beskrevet her.
+
 ## Bygg anlegget
 
 1. Trykk på **Plasser** ved en modul i listen over moduler. Begynn med en som har en gitt plass, ofte den største stasjonen. Den kommer midt i det som vises; dra den på plass, eller skriv hvor den er i panelet *Valgt modul*.

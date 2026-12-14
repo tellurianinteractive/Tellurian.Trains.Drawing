@@ -64,6 +64,71 @@ public sealed class LayoutPlacingTests
         page.WaitForAssertion(() => Assert.HasCount(3, DrawingFileSerializer.DeserializeLayoutDrawing(context.Workbench.Drafts[id].Json).Layout.Lines.Single().Entries));
     }
 
+    private static int IdOf(IRenderedComponent<DrawingPage> page, string name) => Current(page).Layout.Modules.Single(m => m.Module.Name == name).Id;
+
+    private static void Drag(IRenderedComponent<DrawingPage> page, string name, string to)
+    {
+        page.Find($"[data-drag-module='{IdOf(page, name)}']").DragStart();
+        page.Find(to).DragEnter();
+        page.Find(to).Drop();
+    }
+
+    [TestMethod]
+    public void AModuleIsDraggedIntoALineAndToAnotherPlaceInIt()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+
+        Drag(page, "Alfa", ".drop-line");
+        Drag(page, "Beta", ".drop-gap:last-child");
+        Drag(page, "Curve", ".drop-gap:first-child");
+        CollectionAssert.AreEqual(new[] { "Curve", "Alfa", "Beta" }, Order(page));
+        Assert.HasCount(1, page.FindAll(".layout-line"));
+        Assert.HasCount(1, page.FindAll(".place-module"), "only the one without a drawing is left in the collection");
+
+        Drag(page, "Curve", $".line-module[data-drag-module='{IdOf(page, "Alfa")}']");
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page), "dropped on a module it comes after it");
+        Assert.IsEmpty(page.FindAll(".over, .dragged"));
+
+        Drag(page, "Beta", ".drop-line");
+        Assert.HasCount(2, page.FindAll(".layout-line"));
+        page.Find("#undo").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+    }
+
+    [TestMethod]
+    public void AModuleIsMovedTurnedAndTakenOutByTheButtonsInItsLine()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        foreach (var name in new[] { "Alfa", "Curve", "Beta" }) Place(page, name);
+
+        page.FindAll(".row-later")[0].Click();
+        CollectionAssert.AreEqual(new[] { "Curve", "Alfa", "Beta" }, Order(page));
+        page.FindAll(".row-earlier")[2].Click();
+        CollectionAssert.AreEqual(new[] { "Curve", "Beta", "Alfa" }, Order(page));
+        var wasTurned = Current(page).Layout.FindEntry(IdOf(page, "Curve"))!.IsTurned;
+        page.FindAll(".row-flip")[0].Click();
+        Assert.AreNotEqual(wasTurned, Current(page).Layout.FindEntry(IdOf(page, "Curve"))!.IsTurned);
+        page.FindAll(".row-take-out")[1].Click();
+        CollectionAssert.AreEqual(new[] { "Curve", "Alfa" }, Order(page));
+    }
+
+    [TestMethod]
+    public void TheNextModuleIsInsertedAfterTheOneChosenInALine()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        Place(page, "Beta");
+
+        page.FindAll("#layout-order .link")[0].Click();
+        Assert.AreEqual("Insert", page.FindAll(".place-module")[0].TextContent);
+        Place(page, "Curve");
+
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Order(page));
+    }
+
     [TestMethod]
     public void AModuleIsInsertedInAChosenJointAndTakenOutAgain()
     {
@@ -110,7 +175,7 @@ public sealed class LayoutPlacingTests
         var (_, page) = Open(context);
         Place(page, "Alfa");
         await page.InvokeAsync(() => page.FindComponent<LayoutPlanView>().Instance.Pointer.Cancel());
-        page.Find("#only-unplaced").Change(true);
+        page.Find("#only-unplaced").Change(false);
         Place(page, "Beta");
         Assert.HasCount(2, Current(page).Anchors);
         page.Find("#placement-y").Change("1");

@@ -1,7 +1,11 @@
-# Order of the modules
+# Lines
 
-The placed modules in the order they are joined. A branch is indented under the module it starts from, and a line separates groups that aren't joined to each other.
+The layout is built here: each line is a list of its modules in the order they stand, and the drawing follows the lists.
 
-The mark before a module shows how it fits the one before it; click the mark to choose that joint. Click a name to choose the module, also in the drawing. An arrow after the last module shows the end that the line is joined to, when it closes a loop or rejoins another line.
+- **Drag a module** up or down to another place in its line, or to another line. A blue bar shows where it is put.
+- **Drag a module in** from the list of modules, or choose a module in a line and press **Insert** beside another one, which is then put after it.
+- **↑** and **↓** move a module one step, also on a touch screen, where dragging isn't possible. **⇄** turns it around. **✕** takes it out, and the line closes up.
+- **Start a new line** by dragging a module to the box at the bottom. The line stands by itself in the drawing, where you drag and turn it to its place.
+- **Branches** have lists of their own, under the line they start from. A station with a free third end has a box to drag the first module of a branch to. When you move a station, its branches go along.
 
-To change the order, use **Earlier** and **Later** in the *Selected module* pane.
+Put the modules in the order you want, whether they fit or not. The mark before a module shows how it fits the one before it; click the mark when you want to look at that joint. All that needs attention is in *Checks*.

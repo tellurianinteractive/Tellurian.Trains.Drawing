@@ -18,6 +18,17 @@ public sealed record LayoutJoint(ExitReference First, ExitReference Second, bool
     public ExitReference Other(ExitReference exit) => First == exit ? Second : First;
 }
 
+/// <summary>The modules of a line in order, as the user wants them.</summary>
+public sealed record LineOrder(IReadOnlyList<int> ModuleIds, bool IsBranch)
+{
+    /// <summary>The order of the lines of <paramref name="layout"/>.</summary>
+    public static IReadOnlyList<LineOrder> Of(LayoutDrawingContent layout)
+    {
+        ArgumentNullException.ThrowIfNull(layout);
+        return [.. layout.Lines.Select(l => new LineOrder([.. l.Entries.Select(e => e.ModuleId)], l.IsBranch))];
+    }
+}
+
 /// <summary>
 /// The modules of a layout drawing as ends joined to each other, which is how they are edited, and back to the ordered lines
 /// they are stored as. In a line a module is entered by its first left or first right end only, and is in one line only;
@@ -145,23 +156,28 @@ public sealed class LayoutJoints
     public Pose? PoseOf(ExitReference exit) => _modules.TryGetValue(exit.ModuleId, out var module) ? exit.Place.In(module.Module.Drawing)?.Pose : null;
 
     /// <summary>
-    /// Makes the lines of <paramref name="layout"/> these joints: for each group a main line, the longest there is, and branches from
-    /// it. A line keeps its id and name when it keeps modules, and a module its leg adjustment and note.
+    /// Makes the lines of <paramref name="layout"/> these joints: for each group a main line, and branches from it. The lines stay as
+    /// the user has ordered them: modules stay in the main line, in the same order and direction, and a line goes on through a
+    /// module by its first left and right ends, so that what is joined to a third end is a branch, however long. A line keeps its
+    /// id and name when it keeps modules, and a module its leg adjustment and note.
     /// </summary>
+    /// <param name="layout">The layout to write to.</param>
+    /// <param name="wanted">The order the modules are wanted in; null for that of the lines that <paramref name="layout"/> has.</param>
     /// <returns>False, and nothing changed, when the joints can't be stored as lines: an end that isn't the module's first left or right one is joined to another such end.</returns>
-    public bool TryWriteTo(LayoutDrawingContent layout)
+    public bool TryWriteTo(LayoutDrawingContent layout, IReadOnlyList<LineOrder>? wanted = null)
     {
         ArgumentNullException.ThrowIfNull(layout);
         Reclassify();
+        var entries = layout.Lines.SelectMany(l => l.Entries).GroupBy(e => e.ModuleId).ToDictionary(g => g.Key, g => g.First());
+        wanted ??= LineOrder.Of(layout);
         var lines = new List<List<LineEntry>>();
         var starts = new List<ExitReference?>();
         var ends = new List<ExitReference?>();
         foreach (var group in Groups())
         {
-            if (Rooted(layout, group) is not { } tree) return false;
+            if (Rooted(wanted, entries, group) is not { } tree) return false;
             Write(tree, tree.Root, null, lines, starts, ends);
         }
-        var entries = layout.Lines.SelectMany(l => l.Entries).GroupBy(e => e.ModuleId).ToDictionary(g => g.Key, g => g.First());
         var former = layout.Lines.ToList();
         var written = new List<Line>();
         var nextId = former.Select(l => l.Id).DefaultIfEmpty(0).Max() + 1;
@@ -200,18 +216,32 @@ public sealed class LayoutJoints
         }
     }
 
-    /// <summary>A group seen from the first module of its main line: what is joined to what, outwards, and the closing joints where their lines end.</summary>
-    private sealed record Tree(int Root, Dictionary<int, List<(ExitReference From, ExitReference To)>> Children, Dictionary<int, (ExitReference From, ExitReference To)> Closings, Dictionary<int, int> Lengths);
+    /// <summary>A group seen from the first module of its main line: what is joined to what, outwards, the closing joints where their lines end, and how the modules were in their lines before.</summary>
+    private sealed record Tree(int Root, Dictionary<int, List<(ExitReference From, ExitReference To)>> Children, Dictionary<int, (ExitReference From, ExitReference To)> Closings, IReadOnlyDictionary<int, LineEntry> Former);
 
-    /// <summary>The group with the longest main line that can be stored; null when it can't be. The former first module is preferred, so that a line keeps its direction.</summary>
-    private Tree? Rooted(LayoutDrawingContent layout, IReadOnlyList<int> group)
+    /// <summary>The group with the main line that is most like the wanted one; null when it can't be stored as lines.</summary>
+    private Tree? Rooted(IReadOnlyList<LineOrder> wanted, IReadOnlyDictionary<int, LineEntry> former, IReadOnlyList<int> group)
     {
-        var firsts = layout.Lines.Where(l => l.Entries.Count > 0).Select(l => l.Entries[0].ModuleId).ToHashSet();
-        return group.Select(Seen).OfType<Tree>()
-            .OrderByDescending(t => t.Lengths[t.Root]).ThenByDescending(t => firsts.Contains(t.Root)).FirstOrDefault();
+        // A branch that isn't joined to its line any more becomes a main line.
+        var lines = wanted.Where(w => !w.IsBranch && w.ModuleIds.Any(group.Contains)).ToList();
+        if (lines.Count == 0) lines = [.. wanted.Where(w => w.ModuleIds.Any(group.Contains))];
+        var places = new Dictionary<int, (int Line, int Index)>();
+        for (var line = 0; line < lines.Count; line++)
+            for (var i = 0; i < lines[line].ModuleIds.Count; i++) places.TryAdd(lines[line].ModuleIds[i], (line, i));
+        return group.Select(root => Seen(root, former)).OfType<Tree>()
+            .Select(tree =>
+            {
+                var main = Walk(tree, tree.Root, null).Entries;
+                var ordered = main.Where(e => places.ContainsKey(e.ModuleId)).Select(e => places[e.ModuleId]).ToList();
+                return (Tree: tree, Main: main, Kept: ordered.Count,
+                    InOrder: ordered.Zip(ordered.Skip(1)).Count(p => p.First.Line == p.Second.Line && p.First.Index < p.Second.Index),
+                    SameWay: main.Count(e => former.TryGetValue(e.ModuleId, out var before) && before.IsTurned == e.IsTurned));
+            })
+            .OrderByDescending(t => t.Kept).ThenByDescending(t => t.InOrder).ThenByDescending(t => t.SameWay).ThenByDescending(t => t.Main.Count)
+            .Select(t => t.Tree).FirstOrDefault();
     }
 
-    private Tree? Seen(int root)
+    private Tree? Seen(int root, IReadOnlyDictionary<int, LineEntry> former)
     {
         var children = new Dictionary<int, List<(ExitReference From, ExitReference To)>> { [root] = [] };
         var order = new List<int> { root };
@@ -224,8 +254,6 @@ public sealed class LayoutJoints
                 children[other.ModuleId] = [];
                 order.Add(other.ModuleId);
             }
-        var lengths = new Dictionary<int, int>();
-        foreach (var module in Enumerable.Reverse(order)) lengths[module] = 1 + children[module].Select(c => lengths[c.To.ModuleId]).DefaultIfEmpty(0).Max();
         var closings = new Dictionary<int, (ExitReference, ExitReference)>();
         foreach (var joint in _joints.Where(j => j.IsClosing && children.ContainsKey(j.First.ModuleId)))
         {
@@ -233,33 +261,48 @@ public sealed class LayoutJoints
             var ends = new[] { (From: joint.First, To: joint.Second), (From: joint.Second, To: joint.First) }.OrderBy(e => children[e.From.ModuleId].Count);
             if (!ends.Any(e => closings.TryAdd(e.From.ModuleId, e))) return null;
         }
-        return new(root, children, closings, lengths);
+        return new(root, children, closings, former);
     }
 
-    /// <summary>Writes the line that starts with <paramref name="first"/>, along the longest way on, and then the branches from it.</summary>
+    /// <summary>Writes the line that starts with <paramref name="first"/>, and then the branches from it.</summary>
     private static void Write(Tree tree, int first, (ExitReference From, ExitReference To)? start, List<List<LineEntry>> lines, List<ExitReference?> starts, List<ExitReference?> ends)
     {
-        var line = new List<LineEntry>();
-        lines.Add(line);
+        var (entries, end, branches) = Walk(tree, first, start?.To);
+        lines.Add(entries);
         starts.Add(start?.From);
-        ends.Add(null);
-        var index = lines.Count - 1;
+        ends.Add(end);
+        foreach (var branch in branches) Write(tree, branch.To.ModuleId, branch, lines, starts, ends);
+    }
+
+    /// <summary>The line that starts with <paramref name="first"/>, entered by <paramref name="entry"/>: its modules, the end it closes at, and the branches from it.</summary>
+    private static (List<LineEntry> Entries, ExitReference? End, List<(ExitReference From, ExitReference To)> Branches) Walk(Tree tree, int first, ExitReference? entry)
+    {
+        var line = new List<LineEntry>();
         var branches = new List<(ExitReference From, ExitReference To)>();
-        var module = first;
-        var entry = start?.To;
-        while (true)
+        for (var module = first; ;)
         {
             var children = tree.Children[module];
-            (ExitReference From, ExitReference To)? next = null;
-            if (tree.Closings.TryGetValue(module, out var closing)) ends[index] = closing.To;
-            else if (children.Count > 0) next = children.OrderByDescending(c => tree.Lengths[c.To.ModuleId]).First();
-            branches.AddRange(children.Where(c => next is null || c != next.Value));
-            line.Add(Entry(module, entry, next?.From ?? (ends[index] is null ? null : closing.From)));
-            if (next is not { } on) break;
+            if (tree.Closings.TryGetValue(module, out var closing))
+            {
+                branches.AddRange(children);
+                line.Add(Entry(module, entry, closing.From));
+                return (line, closing.To, branches);
+            }
+            var next = Next(tree, module);
+            branches.AddRange(children.Where(c => c != next));
+            line.Add(Entry(module, entry, next?.From));
+            if (next is not { } on) return (line, null, branches);
             module = on.To.ModuleId;
             entry = on.To;
         }
-        foreach (var branch in branches) Write(tree, branch.To.ModuleId, branch, lines, starts, ends);
+    }
+
+    /// <summary>Where a line goes on from a module: by the end it did before, or else by its first left or right one; null when nothing is joined there, as any other end is for a branch.</summary>
+    private static (ExitReference From, ExitReference To)? Next(Tree tree, int module)
+    {
+        var before = tree.Former.GetValueOrDefault(module)?.Exit;
+        return tree.Children[module].Where(c => c.From.Place == before || IsEntry(c.From)).OrderByDescending(c => c.From.Place == before)
+            .Cast<(ExitReference From, ExitReference To)?>().FirstOrDefault();
     }
 
     private static LineEntry Entry(int moduleId, ExitReference? entry, ExitReference? exit)

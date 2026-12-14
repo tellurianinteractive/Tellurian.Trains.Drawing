@@ -2,6 +2,8 @@
 
 Module werden Ende an Ende verbunden, wie beim Aufbau der Anlage. Du platzierst ein Modul und setzt die anderen daran an.
 
+Am schnellsten geht es, wenn du die Module in den Listen unter *Strecken* in die richtige Reihenfolge ziehst. Du kannst auch in der Zeichnung bauen, wie hier beschrieben.
+
 ## Die Anlage aufbauen
 
 1. Drücke **Platzieren** neben einem Modul in der Liste der Module. Beginne mit einem, dessen Platz feststeht, oft dem größten Bahnhof. Es kommt in die Mitte des gezeigten Ausschnitts; ziehe es an seinen Platz oder gib im Bereich *Ausgewähltes Modul* ein, wo es steht.

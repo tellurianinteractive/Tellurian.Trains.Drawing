@@ -817,10 +817,17 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Nach Maß hinzufügen</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Fügt es in der Mitte des Raums hinzu, und du gibst Position und Größe ein, statt sie zu klicken.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Module platzieren</value></data>
-  <data name="LayoutOrderPane" xml:space="preserve"><value>Reihenfolge der Module</value></data>
+  <data name="LayoutOrderPane" xml:space="preserve"><value>Strecken</value></data>
+  <data name="LineNumber" xml:space="preserve"><value>Strecke {0}</value></data>
+  <data name="BranchFrom" xml:space="preserve"><value>Zweig von {0}</value></data>
+  <data name="DropBranch" xml:space="preserve"><value>Ziehe ein Modul hierher, um einen Zweig von {0} zu beginnen</value></data>
+  <data name="DropNewLine" xml:space="preserve"><value>Ziehe ein Modul hierher, um eine neue Strecke zu beginnen</value></data>
+  <data name="DragModuleHelp" xml:space="preserve"><value>Ziehe es an seinen Platz in einer Strecke</value></data>
+  <data name="InsertAfterHelp" xml:space="preserve"><value>Nach dem gewählten Modul einfügen.</value></data>
+  <data name="CannotArrange" xml:space="preserve"><value>{0} kann dort nicht eingefügt werden. Ein Modul mit nur einem Ende muss das erste oder letzte seiner Strecke sein, und ein Bahnhof kann nicht in seinem eigenen Zweig liegen.</value></data>
   <data name="LayoutChecksPane" xml:space="preserve"><value>Prüfungen</value></data>
-  <data name="PlacingHelp_First" xml:space="preserve"><value>Beginne mit einem Modul, dessen Platz feststeht, oft dem größten Bahnhof: Drücke Platzieren neben ihm in der Liste der Module.</value></data>
-  <data name="PlacingHelp_More" xml:space="preserve"><value>Klicke auf ein +, wo das nächste Modul angesetzt werden soll, auf einen Stoß, um dort ein Modul einzufügen, oder auf ein Modul, um es zu ändern. Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist. Ziehe am runden Pfeil, um alles zu drehen.</value></data>
+  <data name="PlacingHelp_First" xml:space="preserve"><value>Ziehe ein Modul aus der Liste der Module in eine Strecke oder drücke Platzieren neben ihm. Beginne mit einem, dessen Platz feststeht, oft dem größten Bahnhof.</value></data>
+  <data name="PlacingHelp_More" xml:space="preserve"><value>Ziehe Module in den Listen der Strecken nach oben und unten oder aus der Liste der Module hinein. In der Zeichnung ziehst du ein Modul, um alles zu verschieben, was mit ihm verbunden ist, und den runden Pfeil, um es zu drehen.</value></data>
   <data name="PlaceModule" xml:space="preserve"><value>Platzieren</value></data>
   <data name="PlaceModuleHelp" xml:space="preserve"><value>Einzeln in der Mitte des gezeigten Ausschnitts platzieren. Wähle zuerst ein freies Ende, um es stattdessen dort anzusetzen.</value></data>
   <data name="JoinModule" xml:space="preserve"><value>Ansetzen</value></data>

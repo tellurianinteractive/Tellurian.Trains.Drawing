@@ -1362,8 +1362,96 @@ button.danger, a.button.danger {
     cursor: pointer;
 }
 
-.layout-order li.group-start:not(:first-child) {
-    border-top: 2px solid var(--app-muted);
+/* The modules of each line as a list, where they are dragged. */
+.layout-lines {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.layout-line h3 {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+.layout-line ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.layout-line p {
+    margin: 0.2rem 0;
+}
+
+.line-module {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.1rem 0.3rem;
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.9rem;
+    cursor: grab;
+}
+
+    .line-module.selected {
+        background: #e6eefb;
+        border-color: var(--app-primary);
+    }
+
+    .line-module.dragged {
+        opacity: 0.45;
+    }
+
+    .line-module .link {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+.drag-grip {
+    color: var(--app-muted);
+}
+
+.line-actions {
+    display: flex;
+    gap: 0.15rem;
+}
+
+    .line-actions button {
+        padding: 0 0.35rem;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+/* The gaps keep their height while a module is dragged: a browser may end a drag whose source moves. */
+.layout-line li.drop-gap {
+    height: 0.45rem;
+    border-radius: 3px;
+}
+
+    .layout-line li.drop-gap.over {
+        background: var(--app-primary);
+    }
+
+.layout-lines .drop-line, .layout-lines .drop-branch {
+    padding: 0.35rem 0.5rem;
+    border: 1px dashed var(--app-muted);
+    border-radius: 4px;
+    color: var(--app-muted);
+    font-size: 0.85rem;
+}
+
+    .layout-lines .drop-line.over, .layout-lines .drop-branch.over {
+        border-color: var(--app-primary);
+        background: #e6eefb;
+        color: inherit;
+    }
+
+.layout-modules li[draggable="true"] {
+    cursor: grab;
 }
 
 .layout-findings {

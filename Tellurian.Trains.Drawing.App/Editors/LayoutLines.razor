@@ -1,0 +1,163 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.Components.Layouts
+@using Tellurian.Trains.Drawing.Editing.Commands
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* The modules as one list for each line (HP-3, HP-19), which the layout is built by: modules are dragged within a list, between lists and in
+   from the collection, or moved by the buttons. The drawing follows. How the joints fit is only marked. *@
+<div class="layout-lines" id="layout-order">
+    @foreach (var list in LayoutOrder.Of(Plan.Layout, Scene))
+    {
+        var line = list.Line;
+        <section @key="line.Id" class="layout-line" style="@($"margin-left: {list.Depth.ToString(CultureInfo.InvariantCulture)}rem")" data-line="@line.Id">
+            <h3>@(line.Name ?? (line.StartAt is { } start ? T.Format("BranchFrom", _texts.EndOfModule(start)) : T.Format("LineNumber", list.Number)))</h3>
+            <ol>
+                @Gap(line, 0)
+                @foreach (var row in list.Rows)
+                {
+                    var after = row.Index + 1;
+                    <li @key="row.ModuleId" class="@RowClass(row)" draggable="true" data-drag-module="@row.ModuleId"
+                        @ondragstart="() => DraggedChanged.InvokeAsync(row.ModuleId)" @ondragend="EndDragAsync"
+                        @ondragenter="() => _over = (line.Id, after)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, after)" @ondrop:preventDefault>
+                        <span class="drag-grip" aria-hidden="true">⠿</span>
+                        @if (row.Joint is { } joint)
+                        {
+                            @JointButton(joint)
+                        }
+                        <button type="button" class="link" aria-pressed="@(row.ModuleId == SelectedId ? "true" : "false")" @onclick="() => OnSelect.InvokeAsync(row.ModuleId)">@_texts.Module(row.ModuleId)</button>
+                        <span class="line-actions">
+                            <button type="button" class="row-earlier" title="@T["MoveEarlierHelp"]" aria-label="@T["MoveEarlier"]" disabled="@(row.Index == 0)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(row.ModuleId, isForward: false), row.ModuleId)">↑</button>
+                            <button type="button" class="row-later" title="@T["MoveLaterHelp"]" aria-label="@T["MoveLater"]" disabled="@(after == list.Rows.Count)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(row.ModuleId, isForward: true), row.ModuleId)">↓</button>
+                            <button type="button" class="row-flip" title="@T["FlipModuleHelp"]" aria-label="@T["FlipModule"]" @onclick="() => ApplyAsync(LayoutPlanCommands.Flip(row.ModuleId), row.ModuleId)">⇄</button>
+                            <button type="button" class="row-take-out" title="@T["TakeOutHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(row.ModuleId), row.ModuleId)">✕</button>
+                        </span>
+                    </li>
+                    @Gap(line, after)
+                }
+            </ol>
+            @if (line.EndAt is { } closes)
+            {
+                <p class="detail">→ @if (list.Closing is { } closing) { @JointButton(closing) } @_texts.EndOfModule(closes)</p>
+            }
+            @foreach (var end in list.BranchEnds)
+            {
+                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end))" @ondrop:preventDefault>@T.Format("DropBranch", _texts.EndOfModule(end))</p>
+            }
+        </section>
+    }
+    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()))" @ondrop:preventDefault>@T["DropNewLine"]</p>
+</div>
+@if (_impossible is int impossible)
+{
+    <p class="error" role="alert" id="cannot-arrange">@T.Format("CannotArrange", _texts.Module(impossible))</p>
+}
+
+@code {
+    private const string NewLine = "new";
+
+    /// <summary>A module may be dropped where the browser's own handling of this event is prevented. Nothing else happens then, so nothing is shown anew: the event comes many times a second.</summary>
+    private static readonly Action<DragEventArgs> Ignored = _ => { };
+
+    private LayoutTexts _texts = default!;
+    private IJSObjectReference? _script;
+
+    /// <summary>Where the dragged module is now: a place in a line, a free end or a new line.</summary>
+    private object? _over;
+
+    /// <summary>The module that couldn't be put where it was dropped.</summary>
+    private int? _impossible;
+
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+    [Parameter] public int? SelectedId { get; set; }
+
+    /// <summary>The module being dragged, also from the collection.</summary>
+    [Parameter] public int? Dragged { get; set; }
+    [Parameter] public EventCallback<int?> DraggedChanged { get; set; }
+
+    /// <summary>Makes a change; false when it can't be made.</summary>
+    [Parameter, EditorRequired] public Func<IEditCommand<LayoutDrawing>, bool> Change { get; set; } = default!;
+
+    /// <summary>Where a new line is started.</summary>
+    [Parameter, EditorRequired] public Func<Point> Centre { get; set; } = default!;
+
+    /// <summary>Raised when a module is chosen, or has been put somewhere.</summary>
+    [Parameter] public EventCallback<int> OnSelect { get; set; }
+
+    /// <summary>Raised when a joint is chosen.</summary>
+    [Parameter] public EventCallback<SceneJoint> OnJoint { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _texts = new(T, Plan);
+        if (Dragged is null) _over = null;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _script = await JS.InvokeAsync<IJSObjectReference>("import", "./Editors/LayoutLines.razor.js");
+            if (_script is not null) await _script.InvokeVoidAsync("attach");
+        }
+        catch (JSException)
+        {
+            // Without the script modules are still moved by the buttons, and dragged in most browsers.
+        }
+    }
+
+    private Task DropAsync(Line line, int index) => DropAsync(
+        id => LayoutPlanCommands.Arrange(id, line.Id, index),
+        id => line.Entries.FindIndex(e => e.ModuleId == id) is var own && own >= 0 && (index == own || index == own + 1));
+
+    /// <summary>Puts the dragged module somewhere, unless that is where it is already.</summary>
+    private async Task DropAsync(Func<int, IEditCommand<LayoutDrawing>> command, Func<int, bool>? isThere = null)
+    {
+        var dragged = Dragged;
+        await EndDragAsync();
+        if (dragged is int id && isThere?.Invoke(id) != true) await ApplyAsync(command(id), id);
+    }
+
+    private Task EndDragAsync()
+    {
+        _over = null;
+        return DraggedChanged.InvokeAsync(null);
+    }
+
+    private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, int moduleId)
+    {
+        _impossible = Change(command) ? null : moduleId;
+        if (_impossible is null) await OnSelect.InvokeAsync(moduleId);
+    }
+
+    /// <summary>The space between two modules, where one can be dropped.</summary>
+    private RenderFragment Gap(Line line, int index) =>
+        @<li @key="(line.Id, index)" class="@Zone("drop-gap", (line.Id, index))" aria-hidden="true" @ondragenter="() => _over = (line.Id, index)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, index)" @ondrop:preventDefault></li>;
+
+    private RenderFragment JointButton(SceneJoint joint) =>
+        @<button type="button" class="joint-button" title="@_texts.Joint(joint)" aria-label="@_texts.Joint(joint)" @onclick="() => OnJoint.InvokeAsync(joint)">
+            <svg class="joint-icon" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><JointMarkerSymbol Marker="joint.Marker" /></svg>
+        </button>;
+
+    private string Zone(string name, object place) => Dragged is not null && place.Equals(_over) ? $"{name} over" : name;
+
+    private string RowClass(LayoutListRow row) => $"line-module{(row.ModuleId == SelectedId ? " selected" : null)}{(row.ModuleId == Dragged ? " dragged" : null)}";
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_script is null) return;
+        try
+        {
+            await _script.InvokeVoidAsync("detach");
+            await _script.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+        }
+    }
+}

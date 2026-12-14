@@ -1,7 +1,11 @@
-# Reihenfolge der Module
+# Strecken
 
-Die platzierten Module in der Reihenfolge, in der sie verbunden sind. Ein Zweig ist unter dem Modul eingerückt, von dem er ausgeht, und eine Linie trennt Gruppen, die nicht miteinander verbunden sind.
+Hier wird die Anlage aufgebaut: Jede Strecke ist eine Liste ihrer Module in der Reihenfolge, in der sie stehen, und die Zeichnung folgt den Listen.
 
-Das Zeichen vor einem Modul zeigt, wie es zum vorigen passt; klicke darauf, um diesen Stoß auszuwählen. Klicke auf einen Namen, um das Modul auszuwählen, auch in der Zeichnung. Ein Pfeil nach dem letzten Modul zeigt, mit welchem Ende die Strecke verbunden ist, wenn sie eine Schleife schließt oder wieder auf eine andere trifft.
+- **Ziehe ein Modul** nach oben oder unten an einen anderen Platz in seiner Strecke oder in eine andere Strecke. Ein blauer Balken zeigt, wohin es kommt.
+- **Ziehe ein Modul** aus der Liste der Module **hinein**, oder wähle ein Modul in einer Strecke und drücke **Einfügen** neben einem anderen, das dann danach kommt.
+- **↑** und **↓** verschieben ein Modul um einen Schritt, auch auf einem Touchscreen, wo das Ziehen nicht geht. **⇄** dreht es um. **✕** nimmt es heraus, und die Strecke schließt sich.
+- **Beginne eine neue Strecke**, indem du ein Modul in das Feld ganz unten ziehst. Die Strecke steht für sich in der Zeichnung, wo du sie an ihren Platz ziehst und drehst.
+- **Zweige** haben eigene Listen unter der Strecke, von der sie ausgehen. Ein Bahnhof mit einem freien dritten Ende hat ein Feld, in das du das erste Modul eines Zweigs ziehst. Verschiebst du einen Bahnhof, kommen seine Zweige mit.
 
-Die Reihenfolge änderst du mit **Früher** und **Später** im Bereich *Ausgewähltes Modul*.
+Ordne die Module so, wie du sie haben willst, ob sie passen oder nicht. Das Zeichen vor einem Modul zeigt, wie es zum vorigen passt; klicke darauf, wenn du dir diesen Stoß ansehen willst. Alles, was Aufmerksamkeit braucht, steht unter *Prüfungen*.

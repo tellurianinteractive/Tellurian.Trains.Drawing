@@ -1,7 +1,11 @@
-# Modulernes rækkefølge
+# Strækninger
 
-De placerede moduler i den rækkefølge, de er koblet. En gren er rykket ind under det modul, den udgår fra, og en streg adskiller grupper, der ikke er koblet sammen.
+Her bygges anlægget: hver strækning er en liste over sine moduler i den rækkefølge, de står, og tegningen følger listerne.
 
-Mærket før et modul viser, hvordan det passer med det foregående; klik på mærket for at vælge den samling. Klik på et navn for at vælge modulet, også i tegningen. En pil efter det sidste modul viser, hvilken ende strækningen er koblet til, når den lukker en sløjfe eller løber sammen med en anden strækning.
+- **Træk et modul** op eller ned til en anden plads i sin strækning, eller til en anden strækning. En blå streg viser, hvor det kommer hen.
+- **Træk et modul ind** fra listen over moduler, eller vælg et modul i en strækning og tryk på **Indsæt** ud for et andet, som så kommer efter det.
+- **↑** og **↓** flytter et modul ét trin, også på en berøringsskærm, hvor man ikke kan trække. **⇄** vender det. **✕** tager det ud, og strækningen lukker sig.
+- **Begynd en ny strækning** ved at trække et modul til feltet nederst. Strækningen står for sig selv i tegningen, hvor du trækker og drejer den på plads.
+- **Grene** har deres egne lister under den strækning, de udgår fra. En station med en fri tredje ende har et felt, som du trækker grenens første modul til. Når du flytter en station, følger dens grene med.
 
-Rækkefølgen ændrer du med **Tidligere** og **Senere** i panelet *Valgt modul*.
+Læg modulerne i den rækkefølge, du vil have, uanset om de passer. Mærket før et modul viser, hvordan det passer med det foregående; klik på mærket, når du vil se på den samling. Alt, hvad der kræver opmærksomhed, står i *Kontroller*.

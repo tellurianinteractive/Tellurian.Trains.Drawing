@@ -2,6 +2,8 @@
 
 Moduler kobles ende mod ende, som når anlægget stilles op. Du placerer ét modul og kobler de andre til det.
 
+Det hurtigste er at trække modulerne i rækkefølge i listerne under *Strækninger*. Du kan også bygge i tegningen, som beskrevet her.
+
 ## Byg anlægget
 
 1. Tryk på **Placér** ud for et modul i listen over moduler. Begynd med et, hvis plads er givet, ofte den største station. Det kommer midt i det, der vises; træk det på plads, eller skriv, hvor det er, i panelet *Valgt modul*.
