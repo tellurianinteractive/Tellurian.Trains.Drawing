@@ -28,9 +28,11 @@
     stroke-width: 1.5;
 }
 
-    .lm-track.future {
-        stroke-dasharray: 8 5;
-    }
+.lm-end-not-joined {
+    fill: none;
+    stroke: #1d232b;
+    stroke-width: 1.5;
+}
 
 .lm-turntable {
     fill: var(--track-color, #1f5fbf);

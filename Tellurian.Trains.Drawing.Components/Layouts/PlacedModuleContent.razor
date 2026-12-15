@@ -33,7 +33,7 @@
         {
             @foreach (var route in track.Routes())
             {
-                <path class="@(track.IsFutureExtension ? "lm-track future" : "lm-track")" d="@SvgPath.From(route)" />
+                <path class="lm-track" d="@SvgPath.From(route)" />
             }
         }
         @foreach (var turntable in Drawing.TrackElements.OfType<Turntable>())
@@ -44,6 +44,10 @@
     @foreach (var plate in _plates)
     {
         <line class="lm-end-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
+    }
+    @foreach (var end in ModuleGeometry.EndsNotJoined(Drawing, _plates))
+    {
+        <path class="lm-end-not-joined" d="@ModuleView.EndCross(end)" />
     }
     @if (IsSelected && _outline is { } selected)
     {

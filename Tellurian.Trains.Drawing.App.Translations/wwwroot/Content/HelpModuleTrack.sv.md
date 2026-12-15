@@ -6,7 +6,7 @@ Panelen *Spår* visar det markerade spåret, ritat som en polylinje: dess längd
 - **Lägg till punkt** lägger till en punkt mitt på linjen efter den markerade punkten; flytta den för att få spåret att bryta. **Ta bort punkt** tar bort den markerade punkten; ett spår har alltid minst två.
 - **Parallellt spår**: ange **c/c-avstånd** och välj **Kopiera till vänster** eller **Kopiera till höger** för att lägga till ett spår parallellt med det här, sett från punkt 1 mot den sista. Avståndet hålls längs varje linje, även i brytpunkterna. Dess ändar är fria, så anslut dem efter behov.
 - **Spårvidd**: spårets spårvidder, bland dem som är vanliga i modulens skala, till exempel H0, H0m och H0e. Kryssa i två för ett spår med blandad spårvidd, normal- och smalspår på tre räler. Smalspår ritas i en ljusare ton, och ett spår med blandad spårvidd med en ljus linje längs det.
-- **Framtida utbyggnad** markerar spår som ska fortsätta på en modul som inte är byggd än. Där det slutar vid en ändplatta behövs ingen ändprofil, det rapporteras inte som utanför ändprofilens spår, och ändprofiler passas inte mot det när du väljer dem. Det ritas streckat.
+- **Framtida utbyggnad** markerar att spårets ände vid ändplattan inte kopplas till andra moduler, t.ex. för att modulen det fortsätter på inte är byggd än. Spåret finns och ritas som vanligt, med ett kryss vid den änden. Där behövs ingen ändprofil, ändprofiler passas inte mot det, och det räknas inte när modulen kopplas till en annan i en banritning.
 - **Ta bort spår** tar bort spåret.
 
 ## Rita spår

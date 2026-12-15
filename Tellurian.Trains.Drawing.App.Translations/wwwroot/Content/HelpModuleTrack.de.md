@@ -6,7 +6,7 @@ Der Bereich *Gleis* zeigt das ausgewählte Gleis, als Polylinie gezeichnet: sein
 - **Punkt hinzufügen** fügt einen Punkt in der Mitte der Linie nach dem ausgewählten Punkt hinzu; verschiebe ihn, damit das Gleis abknickt. **Punkt löschen** entfernt den ausgewählten Punkt; ein Gleis behält mindestens zwei.
 - **Paralleles Gleis**: Gib den **Gleisabstand** ein und wähle **Nach links kopieren** oder **Nach rechts kopieren**, um ein Gleis parallel zu diesem hinzuzufügen, von Punkt 1 zum letzten gesehen. Der Abstand wird entlang jeder Linie eingehalten, auch an den Knicken. Seine Enden sind frei; schließe sie nach Bedarf an.
 - **Spurweite**: die Spurweiten des Gleises, aus den im Maßstab des Moduls üblichen, etwa H0, H0m und H0e. Kreuze zwei für ein Gleis mit gemischter Spurweite an, Normal- und Schmalspur auf drei Schienen. Schmalspur wird heller gezeichnet, ein Gleis mit gemischter Spurweite mit einer hellen Linie entlang.
-- **Künftige Erweiterung** markiert Gleis, das auf einem noch nicht gebauten Modul weitergehen soll. Wo es an einem Kopfstück endet, braucht es kein Endprofil, es wird nicht als neben den Gleisen des Endprofils gemeldet, und Endprofile werden beim Auswählen nicht daran angepasst. Es wird gestrichelt gezeichnet.
+- **Künftige Erweiterung** markiert, dass das Ende des Gleises am Kopfstück nicht mit anderen Modulen verbunden wird, z. B. weil das Modul, auf dem es weitergeht, noch nicht gebaut ist. Das Gleis ist da und wird wie üblich gezeichnet, mit einem Kreuz an diesem Ende. Es braucht dort kein Endprofil, Endprofile werden nicht daran angepasst, und es zählt nicht, wenn das Modul in einer Anlagenzeichnung mit einem anderen verbunden wird.
 - **Gleis löschen** entfernt das Gleis.
 
 ## Gleise zeichnen

@@ -534,7 +534,7 @@
   <data name="CreateIssueHelp" xml:space="preserve"><value>The issue is filled in with the error. Describe what you did just before it, and drag the downloaded report file into the issue. You need a GitHub account, which is free.</value></data>
   <data name="DeleteReport" xml:space="preserve"><value>Delete the report</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Future extension</value></data>
-  <data name="FutureExtensionHelp" xml:space="preserve"><value>Track to be continued on a module not yet built: where it ends at an end plate it needs no end profile, and end profiles aren't matched to it. Drawn dashed.</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>The track's end at the end plate isn't joined to other modules, e.g. since the module it continues on isn't built yet. The track is there and is drawn as usual, with a cross at that end.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>End {0}: its end profile has a track outside end plate {1}. Move the end profile or widen the plate under Ends.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>None yet: end plates only</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>The module is drawn with end plates as wide as the width below. Give them end profiles in the module editor: click an end plate and choose its end profile in the Ends pane.</value></data>

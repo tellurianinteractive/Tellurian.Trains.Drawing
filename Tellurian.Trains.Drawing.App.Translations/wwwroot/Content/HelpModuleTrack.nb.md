@@ -6,7 +6,7 @@ Panelet *Spor* viser det merkede sporet, tegnet som en polylinje: lengden og pun
 - **Legg til punkt** legger til et punkt midt på linjen etter det merkede punktet; flytt det for å få sporet til å knekke. **Slett punkt** sletter det merkede punktet; et spor har alltid minst to.
 - **Parallelt spor**: angi **c/c-avstand** og velg **Kopier til venstre** eller **Kopier til høyre** for å legge til et spor parallelt med dette, sett fra punkt 1 mot det siste. Avstanden holdes langs hver linje, også i knekkene. Endene er frie, så koble dem til etter behov.
 - **Sporvidde**: sporets sporvidder, blant dem som er vanlige i modulens skala, for eksempel H0, H0m og H0e. Kryss av for to for et spor med blandet sporvidde, normal- og smalspor på tre skinner. Smalspor tegnes i en lysere tone, og et spor med blandet sporvidde med en lys linje langs det.
-- **Framtidig utbygging** markerer spor som skal fortsette på en modul som ikke er bygget ennå. Der det slutter ved en endeplate, trengs ingen endeprofil, det meldes ikke som utenfor endeprofilens spor, og endeprofiler tilpasses ikke etter det når du velger dem. Det tegnes stiplet.
+- **Framtidig utbygging** markerer at enden av sporet ved endeplaten ikke kobles til andre moduler, f.eks. fordi modulen det fortsetter på, ikke er bygget ennå. Sporet er der og tegnes som vanlig, med et kryss ved den enden. Der trengs ingen endeprofil, endeprofiler tilpasses ikke etter det, og det teller ikke når modulen kobles til en annen i en anleggstegning.
 - **Slett spor** sletter sporet.
 
 ## Tegne spor

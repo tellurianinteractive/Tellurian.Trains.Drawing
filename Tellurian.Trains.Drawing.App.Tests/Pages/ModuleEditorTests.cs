@@ -360,6 +360,12 @@ public sealed class ModuleEditorTests
         page.Find($"#end-profile-plate-{plateId}").Change(B96.Id.ToString());
         Assert.AreEqual(B96.Id, editor.Current!.Module.Drawing.ExitsOn(plateId).Single().EndProfile!.Id, "It gets an end profile without redrawing.");
         Assert.IsTrue(page.Find("#draw-through-tracks").HasAttribute("disabled"), "Drawn by hand, the module isn't redrawn.");
+        var label = editor.Current!.Module.Drawing.ExitsOn(plateId).Single().Label;
+        Assert.AreEqual("No end profile", page.Find($"#end-profile-{label} option").TextContent, "It is taken away by the first choice.");
+        page.Find($"#end-profile-{label}").Change(string.Empty);
+        Assert.IsEmpty(editor.Current!.Module.Drawing.ExitsOn(plateId));
+        page.Find("#undo").Click();
+        Assert.HasCount(1, editor.Current!.Module.Drawing.ExitsOn(plateId));
 
         Click(page, Point.Lerp(corners[0], corners[1], 0.1));
         page.Find("#add-outline-corner").Click();

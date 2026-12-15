@@ -226,6 +226,10 @@
                             <label class="@(isSelected ? "property-label selected" : "property-label")" for="@($"end-profile-{key}")">@(exit is null ? PlateText(plate) : T.Format("ExitEnd", exit.Label))</label>
                             <div class="@(isSelected ? "end-choice selected" : "end-choice")">
                                 <select id="@($"end-profile-{key}")" value="@(exit?.EndProfile?.Id.ToString() ?? string.Empty)" disabled="@(Catalogue is null)" @onchange="e => ChangeEndProfileAsync(plate, exit, e)">
+                                    @if (exit?.EndProfile is not null && plate.IsDrawn)
+                                    {
+                                        <option value="">@T["RemoveEndProfile"]</option>
+                                    }
                                     @if (exit?.EndProfile is not { } reference)
                                     {
                                         <option value="">@(IsInternal(plate) ? T["InternalEndPlate"] : T["NoEndProfileYet"])</option>
@@ -237,10 +241,6 @@
                                     @foreach (var choice in EndProfileChoices)
                                     {
                                         <option value="@choice.Id">@ProfileText(choice)</option>
-                                    }
-                                    @if (exit?.EndProfile is not null && plate.IsDrawn)
-                                    {
-                                        <option value="">@T["RemoveEndProfile"]</option>
                                     }
                                 </select>
                                 @if (exit is not null)

@@ -20,8 +20,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="1.4.1" />
-    <PackageReference Include="Tellurian.Trains.Models.Layouts" Version="1.4.1" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="1.5.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Layouts" Version="1.5.0" />
     <PackageReference Include="Tellurian.Utilities" Version="3.0.1" />
   </ItemGroup>
 

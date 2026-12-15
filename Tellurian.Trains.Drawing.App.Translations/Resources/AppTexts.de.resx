@@ -534,7 +534,7 @@
   <data name="CreateIssueHelp" xml:space="preserve"><value>Das Issue ist mit dem Fehler ausgefüllt. Beschreibe, was du kurz davor getan hast, und ziehe die heruntergeladene Berichtsdatei in das Issue. Du brauchst ein GitHub-Konto, das kostenlos ist.</value></data>
   <data name="DeleteReport" xml:space="preserve"><value>Bericht löschen</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Künftige Erweiterung</value></data>
-  <data name="FutureExtensionHelp" xml:space="preserve"><value>Gleis, das auf einem noch nicht gebauten Modul weitergehen soll: Wo es an einem Kopfstück endet, braucht es kein Endprofil, und Endprofile werden nicht daran angepasst. Gestrichelt gezeichnet.</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Das Ende des Gleises am Kopfstück wird nicht mit anderen Modulen verbunden, z. B. weil das Modul, auf dem es weitergeht, noch nicht gebaut ist. Das Gleis ist da und wird wie üblich gezeichnet, mit einem Kreuz an diesem Ende.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: Das Endprofil hat ein Gleis außerhalb von Kopfstück {1}. Verschiebe das Endprofil oder verbreitere das Kopfstück unter Enden.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Noch keins: nur Kopfstücke</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Das Modul wird mit Kopfstücken so breit wie die Breite unten gezeichnet. Gib ihnen im Moduleditor Endprofile: Klicke auf ein Kopfstück und wähle sein Endprofil im Bereich Enden.</value></data>

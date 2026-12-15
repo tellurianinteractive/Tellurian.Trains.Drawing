@@ -534,7 +534,7 @@
   <data name="CreateIssueHelp" xml:space="preserve"><value>Ärendet är ifyllt med felet. Beskriv vad du gjorde precis innan, och dra den nedladdade rapportfilen till ärendet. Du behöver ett GitHub-konto, som är gratis.</value></data>
   <data name="DeleteReport" xml:space="preserve"><value>Ta bort rapporten</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Framtida utbyggnad</value></data>
-  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spår som ska fortsätta på en modul som inte är byggd än: där det slutar vid en ändplatta behövs ingen ändprofil, och ändprofiler passas inte mot det. Ritas streckat.</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spårets ände vid ändplattan kopplas inte till andra moduler, t.ex. för att modulen det fortsätter på inte är byggd än. Spåret finns och ritas som vanligt, med ett kryss vid den änden.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ände {0}: ändprofilen har ett spår utanför ändplatta {1}. Flytta ändprofilen eller gör plattan bredare under Ändar.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen än: bara ändplattor</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen ritas med ändplattor lika breda som bredden nedan. Ge dem ändprofiler i modulredigeraren: klicka på en ändplatta och välj dess ändprofil i panelen Ändar.</value></data>

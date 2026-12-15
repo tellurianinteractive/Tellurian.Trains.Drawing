@@ -534,7 +534,7 @@
   <data name="CreateIssueHelp" xml:space="preserve"><value>Saken er fylt ut med feilen. Beskriv hva du gjorde rett før, og dra den nedlastede rapportfilen inn i saken. Du trenger en GitHub-konto, som er gratis.</value></data>
   <data name="DeleteReport" xml:space="preserve"><value>Slett rapporten</value></data>
   <data name="FutureExtension" xml:space="preserve"><value>Framtidig utbygging</value></data>
-  <data name="FutureExtensionHelp" xml:space="preserve"><value>Spor som skal fortsette på en modul som ikke er bygget ennå: der det slutter ved en endeplate, trengs ingen endeprofil, og endeprofiler tilpasses ikke etter det. Tegnes stiplet.</value></data>
+  <data name="FutureExtensionHelp" xml:space="preserve"><value>Enden av sporet ved endeplaten kobles ikke til andre moduler, f.eks. fordi modulen det fortsetter på, ikke er bygget ennå. Sporet er der og tegnes som vanlig, med et kryss ved den enden.</value></data>
   <data name="ExitTrackBeyondPlate" xml:space="preserve"><value>Ende {0}: endeprofilen har et spor utenfor endeplate {1}. Flytt endeprofilen eller gjør platen bredere under Ender.</value></data>
   <data name="EndPlatesOnly" xml:space="preserve"><value>Ingen ennå: bare endeplater</value></data>
   <data name="EndPlatesOnlyHelp" xml:space="preserve"><value>Modulen tegnes med endeplater like brede som bredden nedenfor. Gi dem endeprofiler i moduleditoren: klikk på en endeplate og velg endeprofilen i panelet Ender.</value></data>

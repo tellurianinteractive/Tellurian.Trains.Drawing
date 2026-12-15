@@ -6,7 +6,7 @@ The *Track* pane shows the selected track, drawn as a polyline: its length and i
 - **Add point** adds a point in the middle of the line after the selected point; move it to make the track bend. **Delete point** removes the selected point; a track keeps at least two.
 - **Parallel track**: give the **c/c distance** and choose **Copy to the left** or **Copy to the right** to add a track parallel to this one, as seen going from point 1 to the last. The distance is kept along every line, at the bends too. Its ends are free, so join them as needed.
 - **Gauge**: the gauges of the track, from those usual in the module's scale, e.g. H0, H0m and H0e. Tick two for a mixed-gauge track, standard and narrow gauge on three rails. Narrow gauge is drawn in a lighter tint, and a mixed-gauge track with a light line along it.
-- **Future extension** marks track to be continued on a module not yet built. Where it ends at an end plate it needs no end profile, it isn't reported as off the end profile's tracks, and end profiles aren't matched to it when you choose them. It is drawn dashed.
+- **Future extension** marks that the track's end at the end plate isn't joined to other modules, e.g. since the module it continues on isn't built yet. The track is there and is drawn as usual, with a cross at that end. It needs no end profile there, end profiles aren't matched to it, and it doesn't count when the module is joined to another in a layout drawing.
 - **Delete track** removes the track.
 
 ## Drawing tracks

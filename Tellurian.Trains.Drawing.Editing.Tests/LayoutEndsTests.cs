@@ -54,6 +54,29 @@ public sealed class LayoutEndsTests
         }
     }
 
+    // Three tracks are drawn to one of the station's side ends. With the end of one marked, the double track that is left fits.
+    [TestMethod]
+    public void ATrackEndThatIsNotJoinedDoesNotCount()
+    {
+        var plan = Read();
+        var (station, line) = (Id(plan, "Charlottendal"), Id(plan, "LGV1"));
+        var end = ExitReference.To(station, new(ExitSide.Left, 2));
+        var drawing = plan.Layout.FindModule(station)!.Module.Drawing;
+        var plate = drawing.EndPlate(end.Place.In(drawing)!.PlateId!.Value)!;
+        var outermost = drawing.TrackElements.SelectMany(t => t.ConnectionPoints().Select(p => (Track: t, p.Position)))
+            .Where(t => Math.Abs((t.Position - plate.Pose.Position).Dot(plate.Pose.Forward)) < 0.5 && Math.Abs((t.Position - plate.Pose.Position).Dot(plate.Pose.Left)) < plate.Width / 2)
+            .MaxBy(t => (t.Position - plate.Pose.Position).Dot(plate.Pose.Left));
+        plan = plan.Do(PlaceCentred(station, new(20000, 5000)), StartBranch(line, end));
+        Assert.AreEqual(JointMarker.TracksNotAligned, LayoutScene.Of(plan).Joints.Single().Marker);
+
+        var marked = plan.With(p => p.Layout.FindModule(station)!.Module.Drawing.TrackElements.Single(t => t.Id == outermost.Track.Id).IsFutureExtension = true);
+
+        Assert.AreEqual(JointMarker.TracksAligned, LayoutScene.Of(marked).Joints.Single().Marker);
+        var markedDrawing = marked.Layout.FindModule(station)!.Module.Drawing;
+        var mark = ModuleGeometry.EndsNotJoined(markedDrawing, ModuleGeometry.AvailablePlates(markedDrawing, marked.Layout.FindEndProfile)).Single();
+        Assert.IsTrue(mark.Position.IsCloseTo(outermost.Position, 0.5), "only the end at the end plate is marked");
+    }
+
     [TestMethod]
     public void TheEndsAddedAreNotPartOfTheModuleItself()
     {
