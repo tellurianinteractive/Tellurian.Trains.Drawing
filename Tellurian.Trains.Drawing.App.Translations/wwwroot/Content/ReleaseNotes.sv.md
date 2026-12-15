@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.23.2
+Utgiven 2026-12-15
+- I modulredigeraren ligger *Ingen ändprofil* först i listan över ändprofiler för en ändplatta, där den är lätt att hitta när du vill ta bort en.
+- Ett spår som är markerat som *Framtida utbyggnad* ritas som alla andra spår, med ett kryss vid sin ände vid ändplattan, som inte kopplas till andra moduler. Förut var hela spåret streckat.
+
 ## Version 0.23.1
 Utgiven 2026-12-14
 - I en banritning kopplas moduler vid varje ändplatta som spår når, även innan ändplattorna har fått ändprofiler, som i en modul som har importerats från en ritning. Då kontrolleras i stället hur spåren ligger i linje. Tidigare kunde en sådan modul inte kopplas till något.

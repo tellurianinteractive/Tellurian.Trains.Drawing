@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.23.2
+Released 2026-12-15
+- In the module editor, *No end profile* is first in the list of end profiles of an end plate, where it is easy to find when you want to take one away.
+- A track marked as *Future extension* is drawn as any other track, with a cross at its end at the end plate, which isn't joined to other modules. Before, the whole track was dashed.
+
 ## Release 0.23.1
 Released 2026-12-14
 - In a layout drawing, modules are joined at every end plate that tracks reach, also before the end plates have been given end profiles, as in a module imported from a drawing. How the tracks line up is then checked instead. Before, such a module couldn't be joined to anything.

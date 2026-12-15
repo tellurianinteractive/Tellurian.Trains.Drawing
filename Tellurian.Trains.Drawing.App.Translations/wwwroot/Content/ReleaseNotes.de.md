@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.23.2
+Veröffentlicht am 2026-12-15
+- Im Moduleditor steht *Kein Endprofil* an erster Stelle in der Liste der Endprofile eines Kopfstücks, wo es leicht zu finden ist, wenn du eines entfernen willst.
+- Ein als *Künftige Erweiterung* markiertes Gleis wird wie jedes andere gezeichnet, mit einem Kreuz an seinem Ende am Kopfstück, das nicht mit anderen Modulen verbunden wird. Vorher war das ganze Gleis gestrichelt.
+
 ## Version 0.23.1
 Veröffentlicht am 2026-12-14
 - In einer Anlagenzeichnung werden Module an jedem Kopfstück verbunden, das Gleise erreichen, auch bevor die Kopfstücke Endprofile haben, wie bei einem aus einer Zeichnung importierten Modul. Dann wird stattdessen geprüft, ob die Gleise fluchten. Vorher ließ sich ein solches Modul mit nichts verbinden.

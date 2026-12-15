@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.23.2
+Utgitt 2026-12-15
+- I modulredigereren står *Ingen endeprofil* først i listen over endeprofiler for en endeplate, der den er lett å finne når du vil fjerne en.
+- Et spor som er merket som *Framtidig utbygging*, tegnes som alle andre spor, med et kryss ved enden ved endeplaten, som ikke kobles til andre moduler. Før var hele sporet stiplet.
+
 ## Versjon 0.23.1
 Utgitt 2026-12-14
 - I en anleggstegning kobles moduler ved hver endeplate som spor når, også før endeplatene har fått endeprofiler, som i en modul importert fra en tegning. Da kontrolleres det i stedet om sporene er på linje. Før kunne en slik modul ikke kobles til noe.
