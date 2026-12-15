@@ -29,7 +29,7 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="false" />
-    <DrawingMenuBar Title="@Plan.Name" Status="@AutosaveText" Notices="NoticeContent">
+    <DrawingMenuBar Title="@Plan.Name" Status="@AutosaveText" StatusIsProblem="HasStorageProblem" Notices="NoticeContent">
         <File>
             @ArchiveContent
             <div class="pane-buttons">
@@ -353,6 +353,8 @@
 
     private ModuleStandard? StandardOf(Module module) =>
         module.Standard?.Id is { } id ? _catalogue?.FindStandard(id) ?? Plan.Layout.FindStandard(id) ?? module.Standard : module.Standard;
+
+    private bool HasStorageProblem => _storageError is not null || _session?.Autosave.LastError is not null;
 
     private string AutosaveText =>
         _storageError is not null ? T.Format("StorageError", _storageError)

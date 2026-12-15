@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.25.1
+Released 2026-12-15
+- The menus *File* and *Properties* and *Undo* and *Redo* are in the blue top bar, in the order Start, File, Catalogue, Properties, Settings, and the drawing's name and whether it is saved in the browser are in the middle of it, after the menus on a narrow screen. The row under the top bar is gone, so the drawing gets more room.
+- A track element that is part of no track in a module's list of tracks is no longer a problem: tracks such as sidings may be left out of the list. A track without track elements still is.
+
 ## Release 0.25.0
 Released 2026-12-15
 - Each editor has a menu bar above the drawing. *File* has what the *Archive* pane had, Save, Save as…, Discard draft and the rest, and *Print*. *Properties* has what you set when you start a drawing and seldom change, such as a module's name and owners or the locality a layout drawing uses. The *Archive* pane, the layout drawing's *Layout* and *Placing modules* panes and the module's *Properties* pane are gone, so the panes are for the drawing itself.

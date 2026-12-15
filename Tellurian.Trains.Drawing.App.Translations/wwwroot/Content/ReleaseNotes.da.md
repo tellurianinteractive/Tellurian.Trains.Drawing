@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.25.1
+Udgivet 2026-12-15
+- Menuerne *Filer* og *Egenskaber* og *Fortryd* og *Gentag* er i den blå linje øverst, i rækkefølgen Start, Filer, Katalog, Egenskaber, Indstillinger, og tegningens navn og om den er gemt i browseren står midt i den, efter menuerne på en smal skærm. Linjen under den blå linje er væk, så tegningen får mere plads.
+- Et sporelement, der ikke er en del af noget spor i modulets liste over spor, er ikke længere et problem: spor som fx sidespor kan udelades af listen. Et spor uden sporelementer er det stadig.
+
 ## Version 0.25.0
 Udgivet 2026-12-15
 - Hver editor har en menulinje over tegningen. *Filer* har det, som panelet *Arkiv* havde, Gem, Gem som…, Kassér kladden og resten, og *Udskriv*. *Egenskaber* har det, du angiver, når du begynder på en tegning, og sjældent ændrer, fx et moduls navn og ejere eller det lokale, en anlægstegning bruger. Panelet *Arkiv*, anlægstegningens paneler *Anlæg* og *Placér moduler* og modulets panel *Egenskaber* er væk, så panelerne er til selve tegningen.

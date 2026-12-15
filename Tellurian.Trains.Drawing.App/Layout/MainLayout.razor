@@ -17,9 +17,15 @@
     </span>
     <nav class="app-nav">
         <NavLink href="@Pages.Home.Url" Match="NavLinkMatch.All">@T["Start"]</NavLink>
+        <SectionOutlet SectionName="@DrawingMenuBar.FileSection" />
         <NavLink href="catalogue">@T["Catalogue"]</NavLink>
+        <SectionOutlet SectionName="@DrawingMenuBar.PropertiesSection" />
         <NavLink href="@Pages.SettingsPage.Url">@T["Settings"]</NavLink>
+        <SectionOutlet SectionName="@DrawingMenuBar.ToolsSection" />
     </nav>
+    <div class="app-document">
+        <SectionOutlet SectionName="@DrawingMenuBar.DocumentSection" />
+    </div>
     @if (ErrorReports.Last is not null)
     {
         <button type="button" class="error-report-button" id="error-report-button" title="@T["ReportProblem"]" aria-label="@T["ReportProblem"]" @onclick="ShowReport"><i class="fa-solid fa-bug"></i></button>
@@ -41,7 +47,9 @@
 
 <main class="app-main">
     <ReportingErrorBoundary @ref="_errorBoundary">
-        <ChildContent>@Body</ChildContent>
+        <ChildContent>
+            <CascadingValue Name="@DrawingMenuBar.FileSection" Value="true" IsFixed="true">@Body</CascadingValue>
+        </ChildContent>
         <ErrorContent>
             <section class="error-panel" id="error-panel" role="alert">
                 <h1>@T["ErrorTitle"]</h1>

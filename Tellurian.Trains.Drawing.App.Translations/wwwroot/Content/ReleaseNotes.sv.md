@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.25.1
+Utgiven 2026-12-15
+- Menyerna *Arkiv* och *Egenskaper* och *Ångra* och *Gör om* finns i den blå raden överst, i ordningen Start, Arkiv, Katalog, Egenskaper, Inställningar, och ritningens namn och om den är sparad i webbläsaren står mitt i den, efter menyerna på en smal skärm. Raden under den blå raden är borta, så ritningen får mer plats.
+- Ett spårelement som inte är en del av något spår i modulens lista med spår är inte längre ett problem: spår som till exempel sidospår kan utelämnas ur listan. Ett spår utan spårelement är det fortfarande.
+
 ## Version 0.25.0
 Utgiven 2026-12-15
 - Varje redigerare har en menyrad ovanför ritningen. *Arkiv* har det som panelen *Arkiv* hade, Spara, Spara som…, Släng utkastet och resten, och *Skriv ut*. *Egenskaper* har det du anger när du börjar på en ritning och sällan ändrar, till exempel en moduls namn och ägare eller lokalen en banritning använder. Panelen *Arkiv*, banritningens paneler *Bana* och *Placera moduler* och modulens panel *Egenskaper* är borta, så panelerna är för själva ritningen.

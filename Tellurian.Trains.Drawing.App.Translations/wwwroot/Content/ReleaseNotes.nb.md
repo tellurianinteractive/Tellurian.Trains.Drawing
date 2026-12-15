@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.25.1
+Utgitt 2026-12-15
+- Menyene *Fil* og *Egenskaper* og *Angre* og *Gjør om* er i den blå linjen øverst, i rekkefølgen Start, Fil, Katalog, Egenskaper, Innstillinger, og tegningens navn og om den er lagret i nettleseren står midt i den, etter menyene på en smal skjerm. Linjen under den blå linjen er borte, så tegningen får mer plass.
+- Et sporelement som ikke er en del av noe spor i modulens liste over spor, er ikke lenger et problem: spor som for eksempel sidespor kan utelates fra listen. Et spor uten sporelementer er det fortsatt.
+
 ## Versjon 0.25.0
 Utgitt 2026-12-15
 - Hver redigering har en menylinje over tegningen. *Fil* har det panelet *Arkiv* hadde, Lagre, Lagre som…, Forkast utkastet og resten, og *Skriv ut*. *Egenskaper* har det du angir når du begynner på en tegning og sjelden endrer, for eksempel en moduls navn og eiere eller lokalet en anleggstegning bruker. Panelet *Arkiv*, anleggstegningens paneler *Anlegg* og *Plassere moduler* og modulens panel *Egenskaper* er borte, så panelene er for selve tegningen.

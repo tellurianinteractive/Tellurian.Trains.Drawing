@@ -25,7 +25,7 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == ModuleTool.Select && !_selection.IsEmpty)" />
-    <DrawingMenuBar Title="@Draft.Name" Status="@AutosaveText" Notices="NoticeContent">
+    <DrawingMenuBar Title="@Draft.Name" Status="@AutosaveText" StatusIsProblem="HasStorageProblem" Notices="NoticeContent">
         <File>
             @ArchiveContent
             <div class="pane-buttons">
@@ -819,6 +819,8 @@ else
         ModuleTool.Outline => T["OutlineToolHelp"],
         _ => T["ModuleSelectHelp"],
     };
+
+    private bool HasStorageProblem => _storageError is not null || _session?.Autosave.LastError is not null;
 
     private string AutosaveText =>
         _storageError is not null ? T.Format("StorageError", _storageError)

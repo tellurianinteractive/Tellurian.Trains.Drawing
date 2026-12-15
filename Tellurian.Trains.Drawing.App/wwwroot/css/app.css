@@ -183,9 +183,33 @@ html, body {
 
 .app-nav {
     display: flex;
-    gap: 1rem;
-    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
 }
+
+/* An editor's drawing and whether it is kept, in the middle of the top bar, or after the menus when it wraps. */
+.app-document {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.drawing-document {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    min-width: 0;
+}
+
+    .drawing-document .drawing-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 
     .app-nav a.active {
         text-decoration: underline;
@@ -1899,7 +1923,59 @@ button.danger, a.button.danger {
     margin-bottom: 0.75rem;
 }
 
-/* The menu bar above an editor: File and Properties, and the drawing's name. */
+/* An editor's menus, File and Properties, and Undo and Redo, in the top bar between its links (or, without
+   the app's layout, in a bar of their own above the editor). */
+.drawing-menubar-tools {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+}
+
+.app-header .drawing-menu > .menu-button,
+.app-header .drawing-menubar-tools > button {
+    padding: 0.1rem 0.4rem;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .app-header .drawing-menu > .menu-button.open, .app-header .drawing-menu > .menu-button:hover,
+    .app-header .drawing-menubar-tools > button:hover:not(:disabled) {
+        border-color: rgba(255, 255, 255, 0.6);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .app-header .drawing-menubar-tools > button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+.autosave {
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+    .autosave.problem {
+        opacity: 1;
+        font-weight: 600;
+    }
+
+/* The panels are read on white, not on the top bar's colour. */
+.app-header .menu-panel {
+    color: #1d232b;
+    font-weight: normal;
+}
+
+    .app-header .menu-panel a {
+        color: var(--app-accent);
+        text-decoration: underline;
+    }
+
+/* The menu bar above an editor, without the app's layout. */
 .drawing-menubar {
     display: flex;
     flex-wrap: wrap;
@@ -1908,14 +1984,6 @@ button.danger, a.button.danger {
     margin-bottom: 0.5rem;
     padding: 0.25rem 0.5rem;
     border-bottom: 1px solid var(--border, #d0d7de);
-}
-
-.drawing-menubar-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-left: 0.5rem;
 }
 
 .drawing-menu {

@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.25.1
+Veröffentlicht am 2026-12-15
+- Die Menüs *Datei* und *Eigenschaften* sowie *Rückgängig* und *Wiederholen* sind in der blauen Leiste oben, in der Reihenfolge Start, Datei, Katalog, Eigenschaften, Einstellungen, und der Name der Zeichnung und ob sie im Browser gespeichert ist, stehen in ihrer Mitte, auf einem schmalen Bildschirm nach den Menüs. Die Zeile unter der blauen Leiste ist weg, sodass die Zeichnung mehr Platz bekommt.
+- Ein Gleiselement, das zu keinem Gleis in der Gleisliste des Moduls gehört, ist kein Problem mehr: Gleise wie Nebengleise dürfen in der Liste fehlen. Ein Gleis ohne Gleiselemente ist weiterhin eines.
+
 ## Version 0.25.0
 Veröffentlicht am 2026-12-15
 - Jeder Editor hat eine Menüleiste über der Zeichnung. *Datei* enthält, was der Bereich *Archiv* hatte, Speichern, Speichern unter…, Entwurf verwerfen und den Rest, und *Drucken*. *Eigenschaften* enthält, was du festlegst, wenn du eine Zeichnung beginnst, und selten änderst, etwa Name und Besitzer eines Moduls oder den Raum einer Anlagenzeichnung. Der Bereich *Archiv*, die Bereiche *Anlage* und *Module platzieren* der Anlagenzeichnung und der Bereich *Eigenschaften* des Moduls sind weg, sodass die Bereiche der Zeichnung selbst dienen.

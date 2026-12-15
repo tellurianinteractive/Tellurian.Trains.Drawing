@@ -22,7 +22,7 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == EndProfileTool.Select && !_selection.IsEmpty)" />
-    <DrawingMenuBar Title="@_document.Current.Designation" Status="@AutosaveText" Notices="NoticeContent">
+    <DrawingMenuBar Title="@_document.Current.Designation" Status="@AutosaveText" StatusIsProblem="HasStorageProblem" Notices="NoticeContent">
         <File>
             @ArchiveContent
             <div class="pane-buttons">
@@ -482,6 +482,8 @@ else
         EndProfileTool.Track => T["TrackHelp"],
         _ => T["EndProfileSelectHelp"],
     };
+
+    private bool HasStorageProblem => _storageError is not null || _session?.Autosave.LastError is not null;
 
     private string AutosaveText =>
         _storageError is not null ? T.Format("StorageError", _storageError)

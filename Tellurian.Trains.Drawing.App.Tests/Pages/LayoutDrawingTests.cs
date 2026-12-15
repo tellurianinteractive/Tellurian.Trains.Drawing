@@ -95,7 +95,7 @@ public sealed class LayoutDrawingTests
     private static void Autosave(AppTestContext context, IRenderedComponent<DrawingPage> page)
     {
         context.Time.Advance(TimeSpan.FromMinutes(1));
-        page.WaitForAssertion(() => Assert.AreEqual("Saved in this browser", page.Find("#autosave").TextContent));
+        page.WaitForAssertion(() => Assert.AreEqual("Saved in this browser", page.Find("#autosave").GetAttribute("title")));
     }
 
     private static void Select(IRenderedComponent<DrawingPage> page, string title)

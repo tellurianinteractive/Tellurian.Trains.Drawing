@@ -21,7 +21,7 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == LocalityDrawingTool.Select && !_selection.IsEmpty)" />
-    <DrawingMenuBar Title="@_document.Current.Name" Status="@AutosaveText" Notices="NoticeContent">
+    <DrawingMenuBar Title="@_document.Current.Name" Status="@AutosaveText" StatusIsProblem="HasStorageProblem" Notices="NoticeContent">
         <File>
             @ArchiveContent
             <div class="pane-buttons">
@@ -458,6 +458,8 @@ else
         LocalityDrawingTool.Door or LocalityDrawingTool.EmergencyExit => T["LocalityDrawingDoorHelp"],
         _ => T["LocalityDrawingSelectHelp"],
     };
+
+    private bool HasStorageProblem => _storageError is not null || _session?.Autosave.LastError is not null;
 
     private string AutosaveText =>
         _storageError is not null ? T.Format("StorageError", _storageError)

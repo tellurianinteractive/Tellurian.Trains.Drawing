@@ -1,27 +1,23 @@
-@* The menu bar above an editor, for what concerns the drawing as a whole and is seldom changed: File, with saving, sharing and
-   printing it, and Properties, with what it is called and what it is set up with. The editor's panes are for the drawing itself. *@
-<nav class="drawing-menubar" aria-label="@T["DrawingMenus"]">
-    <DrawingMenu Id="file-menu" Label="@T["FileMenu"]">
-        <HelpButton For="Archive" Title="@T["FileMenu"]" />
-        @File
-    </DrawingMenu>
-    @if (Properties is not null)
-    {
-        <DrawingMenu Id="properties-menu" Label="@T["Properties"]" KeepsOpen="true">
-            <div class="menu-form">
-                @Properties
-            </div>
-        </DrawingMenu>
-    }
-    @Tools
-    <span class="drawing-menubar-title">
-        <b>@Title</b>
-        @if (Status is not null)
-        {
-            <span class="detail" id="autosave">@Status</span>
-        }
-    </span>
-</nav>
+@* The menu bar of an editor, for what concerns the drawing as a whole and is seldom changed: File, with saving, sharing and
+   printing it, and Properties, with what it is called and what it is set up with. The editor's panes are for the drawing itself.
+   The menus are shown in the app's top bar, between its links, and the drawing's name and whether it is kept in its middle
+   (MainLayout's outlets); without that layout, as in tests, in a bar above the editor. *@
+@if (InHeader)
+{
+    <SectionContent SectionName="@FileSection">@FileMenu</SectionContent>
+    <SectionContent SectionName="@PropertiesSection">@PropertiesMenu</SectionContent>
+    <SectionContent SectionName="@ToolsSection">@ToolsMenu</SectionContent>
+    <SectionContent SectionName="@DocumentSection">@Document</SectionContent>
+}
+else
+{
+    <nav class="drawing-menubar" aria-label="@T["DrawingMenus"]">
+        @FileMenu
+        @PropertiesMenu
+        @ToolsMenu
+        @Document
+    </nav>
+}
 @if (Notices is not null)
 {
     <div class="drawing-notices">
@@ -30,6 +26,44 @@
 }
 
 @code {
+    /// <summary>
+    /// The outlets in the app's top bar: the File menu after Start, Properties after Catalogue, the tools after Settings,
+    /// and the drawing's name and whether it is kept in the middle, after the menus when the bar wraps.
+    /// </summary>
+    public const string FileSection = "drawing-file-menu", PropertiesSection = "drawing-properties-menu", ToolsSection = "drawing-tools", DocumentSection = "drawing-document";
+
+    /// <summary>Whether the app's top bar has the outlets for the menus.</summary>
+    [CascadingParameter(Name = FileSection)] public bool InHeader { get; set; }
+
+    private RenderFragment FileMenu => @<DrawingMenu Id="file-menu" Label="@T["FileMenu"]">
+        <HelpButton For="Archive" Title="@T["FileMenu"]" />
+        @File
+    </DrawingMenu>;
+
+    private RenderFragment PropertiesMenu => @<text>
+        @if (Properties is not null)
+        {
+            <DrawingMenu Id="properties-menu" Label="@T["Properties"]" KeepsOpen="true">
+                <div class="menu-form">
+                    @Properties
+                </div>
+            </DrawingMenu>
+        }
+    </text>;
+
+    private RenderFragment ToolsMenu => @<span class="drawing-menubar-tools">@Tools</span>;
+
+    private RenderFragment Document => @<span class="drawing-document">
+        <b class="drawing-name">@Title</b>
+        @if (Status is not null)
+        {
+            <span class="@(StatusIsProblem ? "autosave problem" : "autosave")" id="autosave" title="@Status" role="status">
+                <i class="@(StatusIsProblem ? "fa-solid fa-triangle-exclamation" : "fa-solid fa-floppy-disk")" aria-hidden="true"></i>
+                @Status
+            </span>
+        }
+    </span>;
+
     /// <summary>The File menu: saving, sharing, printing and throwing away the draft.</summary>
     [Parameter, EditorRequired] public RenderFragment File { get; set; } = default!;
 
@@ -47,4 +81,7 @@
 
     /// <summary>Whether the drawing is kept in the browser, or why not.</summary>
     [Parameter] public string? Status { get; set; }
+
+    /// <summary>Whether <see cref="Status"/> tells of a problem, which is marked.</summary>
+    [Parameter] public bool StatusIsProblem { get; set; }
 }
