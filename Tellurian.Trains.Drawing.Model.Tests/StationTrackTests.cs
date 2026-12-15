@@ -180,13 +180,13 @@ public sealed class StationTrackTests
     }
 
     [TestMethod]
-    public void ElementsNeedATrackOfTheListOnceThereIsAList()
+    public void AnElementNeedNotBePartOfATrackButItsTrackMustBeInTheList()
     {
         var loose = new StraightTrack { Id = 101, Start = TestStation.At(400, 0, -100), Length = 100 };
         var unknown = new StraightTrack { Id = 102, Start = TestStation.At(400, 0, -200), Length = 100, StationTrackId = UnknownTrack };
         var problems = StationTrackValidation.Validate(Station.With(loose, unknown, new BufferStop { Pose = TestStation.At(400, 180, -100) }), HandMadeCatalogue.Lookup);
         CollectionAssert.AreEqual(
-            new[] { (StationTrackProblemCode.ElementWithoutTrack, (int?)101), (StationTrackProblemCode.UnknownTrack, (int?)102) },
+            new[] { (StationTrackProblemCode.UnknownTrack, (int?)102) },
             problems.Select(p => (p.Code, p.ElementId)).ToArray());
     }
 

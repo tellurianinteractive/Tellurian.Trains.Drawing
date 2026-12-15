@@ -640,7 +640,6 @@
   <data name="TrackProblem_DesignationMissing" xml:space="preserve"><value>Ett spår saknar beteckning.</value></data>
   <data name="TrackProblem_DesignationNotUnique" xml:space="preserve"><value>Mer än ett spår heter {0}.</value></data>
   <data name="TrackProblem_UnknownTrack" xml:space="preserve"><value>Spårelement {0} är en del av ett spår som inte finns i listan.</value></data>
-  <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Spårelement {0} är inte en del av något spår.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Spår {0} har inga spårelement, så dess längd är inte känd.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Spår {0} är tidtabellslagt, men ingen av modulens ändar kan nås från det.</value></data>
   <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Spår {0} och {1} överlappar. Bara ett spår med två spårvidder får överlappa ett annat spår, och då har de en gemensam räl.</value></data>

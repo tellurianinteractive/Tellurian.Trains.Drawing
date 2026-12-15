@@ -43,7 +43,7 @@ public sealed partial class AppTextsTests
             .Concat(Keys<CatalogueProblemCode>("Problem"))
             .Concat(Keys<MeasureOrigin>("MeasureOrigin"))
             .Concat(Keys<Tellurian.Trains.Models.Layouts.TrackDirection>("TrackDirection"))
-            .Concat(Keys<StationTrackProblemCode>("TrackProblem"))
+            .Concat(Keys<StationTrackProblemCode>("TrackProblem").Where(k => k != "TrackProblem_ElementWithoutTrack"))
             .Concat(Keys<Tellurian.Trains.Models.Layouts.OperationLocationKind>("LocationKind"))
             .Concat(LocationProblemsShown.Select(code => $"LocationProblem_{code}"))
             .Concat(new[] { "StraightTrack", "CurvedTrack", "FlexTrack", "Turnout", "Crossing", "DoubleSlip" }.Select(n => $"TrackElement_{n}"))

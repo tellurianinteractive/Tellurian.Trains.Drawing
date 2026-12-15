@@ -640,7 +640,6 @@
   <data name="TrackProblem_DesignationMissing" xml:space="preserve"><value>Et spor mangler betegnelse.</value></data>
   <data name="TrackProblem_DesignationNotUnique" xml:space="preserve"><value>Mer enn ett spor heter {0}.</value></data>
   <data name="TrackProblem_UnknownTrack" xml:space="preserve"><value>Sporelement {0} er en del av et spor som ikke er i listen.</value></data>
-  <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Sporelement {0} er ikke en del av noe spor.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Spor {0} har ingen sporelementer, så lengden er ikke kjent.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Spor {0} er i ruteplanen, men ingen av modulens ender kan nås fra det.</value></data>
   <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Spor {0} og {1} overlapper. Bare et spor med to sporvidder kan overlappe et annet spor, og da har de én skinne felles.</value></data>

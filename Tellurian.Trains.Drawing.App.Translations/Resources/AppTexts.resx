@@ -640,7 +640,6 @@
   <data name="TrackProblem_DesignationMissing" xml:space="preserve"><value>A track has no designation.</value></data>
   <data name="TrackProblem_DesignationNotUnique" xml:space="preserve"><value>More than one track is called {0}.</value></data>
   <data name="TrackProblem_UnknownTrack" xml:space="preserve"><value>Track element {0} is part of a track that isn't in the list.</value></data>
-  <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Track element {0} is part of no track.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Track {0} has no track elements, so its length isn't known.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Track {0} is scheduled, but no end of the module can be reached from it.</value></data>
   <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Tracks {0} and {1} overlap. Only a dual-gauge track may overlap another track, and then they share one rail.</value></data>

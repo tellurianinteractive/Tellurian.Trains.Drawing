@@ -640,7 +640,6 @@
   <data name="TrackProblem_DesignationMissing" xml:space="preserve"><value>Ein Gleis hat keine Bezeichnung.</value></data>
   <data name="TrackProblem_DesignationNotUnique" xml:space="preserve"><value>Mehr als ein Gleis heißt {0}.</value></data>
   <data name="TrackProblem_UnknownTrack" xml:space="preserve"><value>Gleiselement {0} gehört zu einem Gleis, das nicht in der Liste ist.</value></data>
-  <data name="TrackProblem_ElementWithoutTrack" xml:space="preserve"><value>Gleiselement {0} gehört zu keinem Gleis.</value></data>
   <data name="TrackProblem_TrackWithoutElements" xml:space="preserve"><value>Gleis {0} hat keine Gleiselemente, daher ist seine Länge nicht bekannt.</value></data>
   <data name="TrackProblem_ScheduledTrackReachesNoExit" xml:space="preserve"><value>Gleis {0} ist im Fahrplan, aber von ihm aus ist kein Modulende erreichbar.</value></data>
   <data name="EndProfileProblem_TracksOverlap" xml:space="preserve"><value>Gleise {0} und {1} überlappen sich. Nur ein Dreischienengleis mit zwei Spurweiten darf ein anderes Gleis überlappen, und dann haben sie eine Schiene gemeinsam.</value></data>
