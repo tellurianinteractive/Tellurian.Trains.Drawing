@@ -75,6 +75,10 @@
   <data name="ModuleIdentificationHelp" xml:space="preserve"><value>Modules are identified by the owner's prefix and a number, e.g. SFjä 0012, as in FREMO, or by a name. Give a number with the prefix, a name, or both.</value></data>
   <data name="ModulePrefix" xml:space="preserve"><value>Prefix</value></data>
   <data name="ModuleNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="NumberOfLegs" xml:space="preserve"><value>Legs</value></data>
+  <data name="NumberOfLegsHelp" xml:space="preserve"><value>Optional: how many legs the module stands on, all sections together. Left empty, it is estimated: none for a duck-under or a module shorter than 500 mm, otherwise four. A module with fewer than three is held up by the modules joined to it, and two modules joined to each other with fewer than two each can't stand.</value></data>
+  <data name="NumberOfLegsEstimated" xml:space="preserve"><value>{0} (estimated)</value></data>
+  <data name="NumberOfLegsInvalid" xml:space="preserve"><value>Give a whole number, 0 or more.</value></data>
   <data name="PackageLabel" xml:space="preserve"><value>Package</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>The box the module is transported in. Give the modules of one box the same label.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Owners</value></data>
@@ -910,6 +914,7 @@
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>The tracks of {0} and {1} don't line up.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>The end profiles of {0} and {1} differ, but they can be joined.</value></data>
   <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} and {1} need clamps.</value></data>
+  <data name="LayoutFinding_TooFewLegs" xml:space="preserve"><value>{0} and {1} have too few legs to stand together.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>The rails are {2} mm higher on {1} than on {0}. Adjust the legs.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>There is a gap of {2} mm and {3}° between {0} and {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} is joined by its {1}, which its drawing doesn't have any more.</value></data>

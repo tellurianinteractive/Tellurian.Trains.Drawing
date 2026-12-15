@@ -75,6 +75,10 @@
   <data name="ModuleIdentificationHelp" xml:space="preserve"><value>Moduler identifiseres med eierens prefiks og et nummer, f.eks. SFjä 0012, som i FREMO, eller med et navn. Oppgi et nummer med prefiks, et navn eller begge deler.</value></data>
   <data name="ModulePrefix" xml:space="preserve"><value>Prefiks</value></data>
   <data name="ModuleNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="NumberOfLegs" xml:space="preserve"><value>Bein</value></data>
+  <data name="NumberOfLegsHelp" xml:space="preserve"><value>Valgfritt: hvor mange bein modulen står på, alle seksjoner til sammen. Står feltet tomt, anslås det: ingen for en duck-under eller en modul kortere enn 500 mm, ellers fire. En modul med færre enn tre holdes oppe av modulene den er koblet sammen med, og to moduler koblet sammen med hverandre med færre enn to hver kan ikke stå.</value></data>
+  <data name="NumberOfLegsEstimated" xml:space="preserve"><value>{0} (anslått)</value></data>
+  <data name="NumberOfLegsInvalid" xml:space="preserve"><value>Oppgi et heltall, 0 eller mer.</value></data>
   <data name="PackageLabel" xml:space="preserve"><value>Pakke</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Kassen som modulen transporteres i. Gi modulene i samme kasse den samme betegnelsen.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Eiere</value></data>
@@ -910,6 +914,7 @@
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Sporene på {0} og {1} flukter ikke.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Endeprofilene på {0} og {1} er ulike, men kan kobles sammen.</value></data>
   <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} og {1} trenger tvinger.</value></data>
+  <data name="LayoutFinding_TooFewLegs" xml:space="preserve"><value>{0} og {1} har for få bein til å stå sammen.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Skinnene ligger {2} mm høyere på {1} enn på {0}. Juster beina.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det er en glippe på {2} mm og {3}° mellom {0} og {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} er koblet til med sin {1}, som tegningen ikke lenger har.</value></data>

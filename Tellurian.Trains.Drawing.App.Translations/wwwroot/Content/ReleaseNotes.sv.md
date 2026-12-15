@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.24.0
+Utgiven 2026-12-15
+- En modul har ett antal ben, i sina egenskaper. Lämnas det tomt uppskattas det: inga för en duck-under eller en modul kortare än 500 mm, annars fyra.
+- I en banritning är två moduler ihopkopplade med varandra som båda har färre än två ben en varning, eftersom de inte kan stå.
+
 ## Version 0.23.2
 Utgiven 2026-12-15
 - I modulredigeraren ligger *Ingen ändprofil* först i listan över ändprofiler för en ändplatta, där den är lätt att hitta när du vill ta bort en.

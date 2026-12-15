@@ -3,7 +3,7 @@
 @using Tellurian.Trains.Drawing.Components.Properties
 @inject DrawingDocuments Documents
 
-@* The properties of a module drawing (MD-2): how it is identified, by prefix and number or by a name, and its owners. On its own, each change
+@* The properties of a module drawing (MD-2): how it is identified, by prefix and number or by a name, its owners and its number of legs. On its own, each change
    is stored in the draft at once (autosave); in the module editor, which passes Content, each change goes to the editor
    as ModuleChanged, so it can be undone. Problems are shown but don't stop the change, so the fields can be filled in
    any order. *@
@@ -17,6 +17,8 @@
             <TextField Label="@T["ModuleNumber"]" Value="@module.Number?.ToString(CultureInfo.CurrentCulture)" ValueChanged="SetNumberAsync" />
             <TextField Label="@T["Name"]" Value="@module.Name" ValueChanged="v => ApplyAsync(module.WithName(v))" />
             <TextField Label="@T["ModuleOwners"]" Help="@T["ModuleOwnersHelp"]" Value="@module.ModuleOwners" ValueChanged="v => ApplyAsync(module.WithModuleOwners(v))" />
+            <TextField Label="@T["NumberOfLegs"]" Help="@T["NumberOfLegsHelp"]" Value="@module.Drawing.NumberOfLegs?.ToString(CultureInfo.CurrentCulture)"
+                       Placeholder="@T.Format("NumberOfLegsEstimated", ModuleLegs.Estimate(module))" ValueChanged="SetLegsAsync" />
             <TextField Label="@T["PackageLabel"]" Help="@T["PackageLabelHelp"]" Value="@module.PackageLabel" ValueChanged="v => ApplyAsync(module.With(c => c.PackageLabel = string.IsNullOrWhiteSpace(v) ? null : v.Trim()))" />
         </div>
         @if (problems.Count > 0)
@@ -41,6 +43,7 @@
     private ModuleFileContent? _content;
     private string? _shownJson;
     private bool _numberInvalid;
+    private bool _legsInvalid;
     private string? _message;
 
     [Parameter, EditorRequired] public Draft Draft { get; set; } = default!;
@@ -74,6 +77,7 @@
     private IEnumerable<string> Problems(Module module)
     {
         if (_numberInvalid) yield return T["ModuleProblem_FremoNumberOutOfRange"];
+        if (_legsInvalid) yield return T["NumberOfLegsInvalid"];
         foreach (var problem in ModuleValidation.Validate(module).Where(p => !(_numberInvalid && p.Code == ModuleProblemCode.FremoNumberOutOfRange)))
             yield return T[$"ModuleProblem_{problem.Code}"];
     }
@@ -95,6 +99,21 @@
         {
             _numberInvalid = true;
         }
+    }
+
+    /// <summary>Sets the number of legs, or clears it so that it is estimated; anything but a whole number of 0 or more is shown as a problem.</summary>
+    private async Task SetLegsAsync(string? text)
+    {
+        if (_content is null) return;
+        int? legs = null;
+        if (text is not null)
+        {
+            _legsInvalid = !int.TryParse(text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var number) || number < 0;
+            if (_legsInvalid) return;
+            legs = number;
+        }
+        _legsInvalid = false;
+        await ApplyAsync(_content.Module.With(c => c.Drawing.NumberOfLegs = legs));
     }
 
     private async Task ApplyAsync(Module module)

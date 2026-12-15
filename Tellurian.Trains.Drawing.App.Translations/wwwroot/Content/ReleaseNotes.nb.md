@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.24.0
+Utgitt 2026-12-15
+- En modul har et antall bein, i sine egenskaper. Står feltet tomt, anslås det: ingen for en duck-under eller en modul kortere enn 500 mm, ellers fire.
+- I en anleggstegning er to moduler koblet sammen med hverandre som begge har færre enn to bein, en advarsel, siden de ikke kan stå.
+
 ## Versjon 0.23.2
 Utgitt 2026-12-15
 - I modulredigereren står *Ingen endeprofil* først i listen over endeprofiler for en endeplate, der den er lett å finne når du vil fjerne en.

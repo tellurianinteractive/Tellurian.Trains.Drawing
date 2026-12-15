@@ -150,6 +150,32 @@ public sealed class LayoutCheckTests
     }
 
     [TestMethod]
+    public void ShortModulesJoinedToEachOtherHaveTooFewLegs()
+    {
+        var plan = Empty();
+        var (a, b, c, d) = (plan.Straight(), plan.Straight(300), plan.Straight(300), plan.Straight());
+
+        plan = plan.Do(Place(a, At(5000, 3000)), Append(Right(a), b), Append(Right(b), c), Append(Right(c), d));
+
+        var finding = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Single();
+        Assert.AreEqual(LayoutFindingCode.TooFewLegs, finding.Code);
+        Assert.AreEqual((b, c), (finding.ModuleId, finding.OtherModuleId!.Value));
+        Assert.IsFalse(finding.IsError);
+    }
+
+    [TestMethod]
+    public void ModulesWithLegsGivenHoldUpTheirNeighbours()
+    {
+        var plan = Empty();
+        var (a, b, c) = (plan.Straight(), plan.Straight(300), plan.Straight(300));
+        plan.Layout.FindModule(c)!.Module.Drawing.NumberOfLegs = 2;
+
+        plan = plan.Do(Place(a, At(5000, 3000)), Append(Right(a), b), Append(Right(b), c));
+
+        Assert.IsEmpty(Codes(plan));
+    }
+
+    [TestMethod]
     public void AGapWhereALoopClosesIsFound()
     {
         var plan = Empty();

@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.24.0
+Released 2026-12-15
+- A module has a number of legs, in its properties. Left empty, it is estimated: none for a duck-under or a module shorter than 500 mm, otherwise four.
+- In a layout drawing, two modules joined to each other that both have fewer than two legs are a warning, as they can't stand.
+
 ## Release 0.23.2
 Released 2026-12-15
 - In the module editor, *No end profile* is first in the list of end profiles of an end plate, where it is easy to find when you want to take one away.

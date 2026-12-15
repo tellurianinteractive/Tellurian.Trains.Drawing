@@ -75,6 +75,10 @@
   <data name="ModuleIdentificationHelp" xml:space="preserve"><value>Moduler identifieras med ägarens prefix och ett nummer, t.ex. SFjä 0012, som i FREMO, eller med ett namn. Ange ett nummer med prefix, ett namn eller båda.</value></data>
   <data name="ModulePrefix" xml:space="preserve"><value>Prefix</value></data>
   <data name="ModuleNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="NumberOfLegs" xml:space="preserve"><value>Ben</value></data>
+  <data name="NumberOfLegsHelp" xml:space="preserve"><value>Frivilligt: hur många ben modulen står på, alla sektioner tillsammans. Lämnas det tomt uppskattas det: inga för en duck-under eller en modul kortare än 500 mm, annars fyra. En modul med färre än tre hålls uppe av modulerna den är ihopkopplad med, och två moduler ihopkopplade med varandra med färre än två var kan inte stå.</value></data>
+  <data name="NumberOfLegsEstimated" xml:space="preserve"><value>{0} (uppskattat)</value></data>
+  <data name="NumberOfLegsInvalid" xml:space="preserve"><value>Ange ett heltal, 0 eller mer.</value></data>
   <data name="PackageLabel" xml:space="preserve"><value>Paket</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Lådan som modulen transporteras i. Ge modulerna i samma låda samma beteckning.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Ägare</value></data>
@@ -910,6 +914,7 @@
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Spåren på {0} och {1} linjerar inte.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Ändprofilerna på {0} och {1} skiljer sig, men de går att koppla ihop.</value></data>
   <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} och {1} behöver skruvtvingar.</value></data>
+  <data name="LayoutFinding_TooFewLegs" xml:space="preserve"><value>{0} och {1} har för få ben för att stå tillsammans.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Rälsen ligger {2} mm högre på {1} än på {0}. Justera benen.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det är ett glapp på {2} mm och {3}° mellan {0} och {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} är kopplad med sin {1}, som inte längre finns i dess ritning.</value></data>

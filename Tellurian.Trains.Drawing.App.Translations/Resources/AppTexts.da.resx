@@ -75,6 +75,10 @@
   <data name="ModuleIdentificationHelp" xml:space="preserve"><value>Moduler identificeres med ejerens præfiks og et nummer, f.eks. SFjä 0012, som i FREMO, eller med et navn. Angiv et nummer med præfiks, et navn eller begge dele.</value></data>
   <data name="ModulePrefix" xml:space="preserve"><value>Præfiks</value></data>
   <data name="ModuleNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="NumberOfLegs" xml:space="preserve"><value>Ben</value></data>
+  <data name="NumberOfLegsHelp" xml:space="preserve"><value>Valgfrit: hvor mange ben modulet står på, alle sektioner tilsammen. Står feltet tomt, anslås det: ingen for en duck-under eller et modul kortere end 500 mm, ellers fire. Et modul med færre end tre holdes oppe af de moduler, det er samlet med, og to moduler samlet med hinanden med færre end to hver kan ikke stå.</value></data>
+  <data name="NumberOfLegsEstimated" xml:space="preserve"><value>{0} (anslået)</value></data>
+  <data name="NumberOfLegsInvalid" xml:space="preserve"><value>Angiv et helt tal, 0 eller mere.</value></data>
   <data name="PackageLabel" xml:space="preserve"><value>Pakke</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Kassen, som modulet transporteres i. Giv modulerne i samme kasse den samme betegnelse.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Ejere</value></data>
@@ -910,6 +914,7 @@
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Sporene på {0} og {1} flugter ikke.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Endeprofilerne på {0} og {1} er forskellige, men kan kobles sammen.</value></data>
   <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} og {1} kræver skruetvinger.</value></data>
+  <data name="LayoutFinding_TooFewLegs" xml:space="preserve"><value>{0} og {1} har for få ben til at stå sammen.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Skinnerne ligger {2} mm højere på {1} end på {0}. Justér benene.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Der er et mellemrum på {2} mm og {3}° mellem {0} og {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} er koblet til med sin {1}, som dets tegning ikke længere har.</value></data>

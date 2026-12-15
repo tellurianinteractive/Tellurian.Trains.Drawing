@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.24.0
+Udgivet 2026-12-15
+- Et modul har et antal ben, i sine egenskaber. Står feltet tomt, anslås det: ingen for en duck-under eller et modul kortere end 500 mm, ellers fire.
+- I en anlægstegning er to moduler samlet med hinanden, som begge har færre end to ben, en advarsel, da de ikke kan stå.
+
 ## Version 0.23.2
 Udgivet 2026-12-15
 - I moduleditoren står *Ingen endeprofil* først i listen over endeprofiler for en endeplade, hvor den er let at finde, når du vil fjerne en.

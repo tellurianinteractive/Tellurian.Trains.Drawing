@@ -6,7 +6,7 @@ namespace Tellurian.Trains.Drawing.App.Tests.Pages;
 [TestClass]
 public sealed class ModulePropertiesPaneTests
 {
-    private const int Prefix = 0, Number = 1, Name = 2, Owners = 3, Package = 4;
+    private const int Prefix = 0, Number = 1, Name = 2, Owners = 3, Legs = 4, Package = 5;
 
     private static (IRenderedComponent<DrawingPage> Page, Guid DraftId) OpenNewModule(AppTestContext context)
     {
@@ -21,12 +21,12 @@ public sealed class ModulePropertiesPaneTests
     }
 
     [TestMethod]
-    public void TheFieldsArePrefixNumberNameOwnersAndPackage()
+    public void TheFieldsArePrefixNumberNameOwnersLegsAndPackage()
     {
         using var context = new AppTestContext();
         var (page, _) = OpenNewModule(context);
         CollectionAssert.AreEqual(
-            new[] { "Prefix", "Number", "Name", "Owners", "Package" },
+            new[] { "Prefix", "Number", "Name", "Owners", "Legs", "Package" },
             page.FindAll(".module-properties label.property-label").Select(l => l.ChildNodes[0].TextContent.Trim()).ToArray());
     }
 
@@ -65,6 +65,28 @@ public sealed class ModulePropertiesPaneTests
         Enter(page, Package, "");
         context.Time.Advance(Editing.Commands.AutosaveScheduler<ModuleFileContent>.DefaultDelay);
         page.WaitForAssertion(() => Assert.IsNull(DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts[id].Json).Module.PackageLabel));
+    }
+
+    [TestMethod]
+    public void TheNumberOfLegsIsEstimatedUntilGiven()
+    {
+        using var context = new AppTestContext();
+        var (page, id) = OpenNewModule(context);
+        int? Given() => DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts[id].Json).Module.Drawing.NumberOfLegs;
+
+        Assert.AreEqual("4 (estimated)", page.FindAll(".module-properties input")[Legs].GetAttribute("placeholder"));
+
+        Enter(page, Legs, "2");
+        context.Time.Advance(Editing.Commands.AutosaveScheduler<ModuleFileContent>.DefaultDelay);
+        page.WaitForAssertion(() => Assert.AreEqual(2, Given()));
+
+        Enter(page, Legs, "-1");
+        page.WaitForAssertion(() => StringAssert.Contains(page.Find(".module-problems").TextContent, "Give a whole number, 0 or more."));
+
+        Enter(page, Legs, "");
+        context.Time.Advance(Editing.Commands.AutosaveScheduler<ModuleFileContent>.DefaultDelay);
+        page.WaitForAssertion(() => Assert.IsNull(Given()));
+        Assert.IsEmpty(page.FindAll(".module-problems"));
     }
 
     [TestMethod]

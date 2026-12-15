@@ -75,6 +75,10 @@
   <data name="ModuleIdentificationHelp" xml:space="preserve"><value>Module werden durch das Kürzel des Besitzers und eine Nummer bezeichnet, z. B. SFjä 0012, wie im FREMO, oder durch einen Namen. Gib eine Nummer mit Kürzel, einen Namen oder beides ein.</value></data>
   <data name="ModulePrefix" xml:space="preserve"><value>Kürzel</value></data>
   <data name="ModuleNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="NumberOfLegs" xml:space="preserve"><value>Beine</value></data>
+  <data name="NumberOfLegsHelp" xml:space="preserve"><value>Optional: auf wie vielen Beinen das Modul steht, alle Segmente zusammen. Leer gelassen, wird es geschätzt: keine für ein Duck-under oder ein Modul kürzer als 500 mm, sonst vier. Ein Modul mit weniger als drei wird von den Modulen gehalten, mit denen es verbunden ist, und zwei miteinander verbundene Module mit je weniger als zwei können nicht stehen.</value></data>
+  <data name="NumberOfLegsEstimated" xml:space="preserve"><value>{0} (geschätzt)</value></data>
+  <data name="NumberOfLegsInvalid" xml:space="preserve"><value>Gib eine ganze Zahl ein, 0 oder mehr.</value></data>
   <data name="PackageLabel" xml:space="preserve"><value>Paket</value></data>
   <data name="PackageLabelHelp" xml:space="preserve"><value>Die Kiste, in der das Modul transportiert wird. Gib den Modulen einer Kiste dieselbe Bezeichnung.</value></data>
   <data name="ModuleOwners" xml:space="preserve"><value>Besitzer</value></data>
@@ -910,6 +914,7 @@
   <data name="LayoutFinding_JointTracksDoNotAlign" xml:space="preserve"><value>Die Gleise von {0} und {1} fluchten nicht.</value></data>
   <data name="LayoutFinding_JointHasMismatch" xml:space="preserve"><value>Die Endprofile von {0} und {1} unterscheiden sich, lassen sich aber verbinden.</value></data>
   <data name="LayoutFinding_JointNeedsClamps" xml:space="preserve"><value>{0} und {1} brauchen Zwingen.</value></data>
+  <data name="LayoutFinding_TooFewLegs" xml:space="preserve"><value>{0} und {1} haben zusammen zu wenige Beine, um zu stehen.</value></data>
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Die Schienen liegen auf {1} {2} mm höher als auf {0}. Stelle die Beine nach.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Zwischen {0} und {1} ist ein Spalt von {2} mm und {3}°.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} ist hier angesetzt: {1}. Dieses Ende gibt es in seiner Zeichnung nicht mehr.</value></data>

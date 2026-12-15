@@ -3,8 +3,8 @@ using Tellurian.Trains.Models.Drawings.Geometry;
 namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 
 /// <summary>
-/// Checks how the modules of a layout drawing stand: that the joints fit, that no module stands on another or on something in
-/// the locality, and that there is room to pass between them.
+/// Checks how the modules of a layout drawing stand: that the joints fit, that joined modules have legs enough to stand, that
+/// no module stands on another or on something in the locality, and that there is room to pass between them.
 /// </summary>
 public static class LayoutCheck
 {
@@ -60,6 +60,9 @@ public static class LayoutCheck
             if (check.Marker == JointMarker.TracksNotAligned) yield return Found(LayoutFindingCode.JointTracksDoNotAlign);
             if (check.Marker == JointMarker.FitsWithMismatch) yield return Found(LayoutFindingCode.JointHasMismatch);
             if (check.Marker == JointMarker.FitsWithClamps) yield return Found(LayoutFindingCode.JointNeedsClamps);
+            if (scene.Find(check.First.ModuleId) is { } first && scene.Find(check.Second.ModuleId) is { } second
+                && ModuleLegs.TooFewTogether(first.Placed.Module, second.Placed.Module))
+                yield return Found(LayoutFindingCode.TooFewLegs);
             if (check.HeightStep is double step && Math.Abs(step) > plan.Settings.Height) yield return Found(LayoutFindingCode.HeightStep, step);
             if (joint.Closure is { IsWithin: false } closure) yield return Found(LayoutFindingCode.ClosureGap, closure.Gap.Distance, Math.Abs(closure.Gap.Dθ.Signed.Degrees));
         }

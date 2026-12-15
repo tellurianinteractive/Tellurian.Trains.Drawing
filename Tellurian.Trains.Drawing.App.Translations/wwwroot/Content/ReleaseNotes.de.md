@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.24.0
+Veröffentlicht am 2026-12-15
+- Ein Modul hat eine Zahl von Beinen, in seinen Eigenschaften. Leer gelassen, wird sie geschätzt: keine für ein Duck-under oder ein Modul kürzer als 500 mm, sonst vier.
+- In einer Anlagenzeichnung sind zwei miteinander verbundene Module, die beide weniger als zwei Beine haben, eine Warnung, da sie nicht stehen können.
+
 ## Version 0.23.2
 Veröffentlicht am 2026-12-15
 - Im Moduleditor steht *Kein Endprofil* an erster Stelle in der Liste der Endprofile eines Kopfstücks, wo es leicht zu finden ist, wenn du eines entfernen willst.

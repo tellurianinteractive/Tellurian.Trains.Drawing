@@ -17,6 +17,9 @@ public enum LayoutFindingCode
     /// <summary>Two ends are joined with clamps.</summary>
     JointNeedsClamps,
 
+    /// <summary>Two joined modules have too few legs to stand together (<see cref="ModuleLegs.TooFewTogether"/>).</summary>
+    TooFewLegs,
+
     /// <summary>The rails of two joined ends are at different heights (VA-10); the value is the step in mm.</summary>
     HeightStep,
 
@@ -73,6 +76,6 @@ public enum LayoutFindingCode
 public sealed record LayoutFinding(LayoutFindingCode Code, int ModuleId, Point At, int? OtherModuleId = null, ExitReference? Exit = null, int? Item = null, double? Value = null, double? Angle = null, Point? To = null)
 {
     /// <summary>Whether the layout can't be set up like this; otherwise it is a warning, which can be as intended.</summary>
-    public bool IsError => Code is not (LayoutFindingCode.JointHasMismatch or LayoutFindingCode.JointNeedsClamps or LayoutFindingCode.NarrowAisle
+    public bool IsError => Code is not (LayoutFindingCode.JointHasMismatch or LayoutFindingCode.JointNeedsClamps or LayoutFindingCode.TooFewLegs or LayoutFindingCode.NarrowAisle
         or LayoutFindingCode.OperatorSpacesOverlap or LayoutFindingCode.OperatorSpaceOnModule or LayoutFindingCode.OperatorSpaceOutsideWalls or LayoutFindingCode.OperatorSpaceOnObstacle);
 }

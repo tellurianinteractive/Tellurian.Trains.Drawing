@@ -11,6 +11,7 @@ Det som finnes når de plasserte modulene kontrolleres, like etter hver endring.
 **Advarsler**, med gul trekant, kan være slik du vil ha det:
 
 - skjøter som trenger tvinger, eller der endeprofilene er ulike
+- to moduler koblet sammen med hverandre som begge har færre enn to bein, så de ikke kan stå. En modul uten bein kan kobles sammen med en med to. Oppgi antallet bein i modulens egenskaper der anslaget er feil.
 - en gang mellom to moduler som er smalere enn minste bredde, målt fra operatørområdene der modulene har dem. Minste bredde angir du i panelet *Anlegg*.
 - et operatørområde som overlapper et annet, en annen modul, en vegg eller en hindring
 

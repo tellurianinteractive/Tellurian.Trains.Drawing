@@ -4,6 +4,13 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-15 (Models packages 1.6.0): number of legs
+In module and hall plan files; no new schema version.
+- **`numberOfLegs`** on a module drawing, written only when given: how many legs the module stands on, of all its
+  sections together. A module with fewer than three is held up by the modules joined to it, and two joined to each other
+  with fewer than two each can't stand. Without it the number is estimated (`ModuleLegs`): none for a duck-under or a
+  module shorter than 500 mm, otherwise four. Older readers ignore it.
+
 ## 2026-12-11 (Models packages 1.2.3): future extensions, gauges, internal end plates
 In module and hall plan files; no new schema version.
 - **`isFutureExtension`** on a track element, written only when true: track to be continued on a module not yet built.

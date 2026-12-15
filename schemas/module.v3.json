@@ -844,6 +844,12 @@
               "type": "null"
             }
           ]
+        },
+        "numberOfLegs": {
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       }
     },
