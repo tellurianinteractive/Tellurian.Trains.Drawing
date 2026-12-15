@@ -20,7 +20,8 @@ Die Zeile unten im Bereich sagt, was das gewählte Werkzeug tut.
 - **Schraubenlöcher spiegeln** kopiert die Schraubenlöcher auf die andere Seite der Mittellinie, sodass sie symmetrisch sind. Löcher, die schon ein Spiegelbild haben, werden nicht verdoppelt.
 - **Symmetrisch von links** und **Symmetrisch von rechts** machen das Endprofil in einem Schritt symmetrisch, ohne Rechnen: Seine Mittellinie wird in die Mitte des Kopfstücks gelegt, und Kante, Gleise und Schraubenlöcher der gewählten Seite werden auf die andere Seite gespiegelt und ersetzen, was dort war. Nutze es für ein Endprofil, das neben seiner Mittellinie gezeichnet ist oder um einen oder zwei Millimeter ungleich ist. Du kannst es rückgängig machen.
 - **Löcher ersetzen** entfernt alle Schrauben- und Führungsstiftlöcher und fügt die des in **Löcher von** gewählten Endprofils hinzu, eines Endprofils derselben Norm. Löcher, die nicht ganz in die Platte passen, werden weggelassen. Du kannst es rückgängig machen.
-- **Drucken** druckt das Endprofil mit seinen Maßen auf einer Seite im Querformat.
+
+**Drucken** im Menü *Datei* druckt das Endprofil mit seinen Maßen auf einer Seite im Querformat.
 
 ## In der Zeichnung bewegen
 

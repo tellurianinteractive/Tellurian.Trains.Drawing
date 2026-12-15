@@ -250,14 +250,20 @@ public sealed class LayoutCheckTests
     }
 
     [TestMethod]
-    public void AModuleWhoseEndIsGoneIsFound()
+    public void AModuleWhoseEndIsGoneIsTakenOutOfTheLayout()
     {
         var plan = Empty();
         var (a, b) = (plan.Straight(), plan.Straight());
         plan = plan.Do(Place(a, At(5000, 3000)), Append(Right(a), b)).With(p => p.Layout.FindModule(b)!.Module.Drawing.Exits.Clear());
+        var placed = LayoutScene.Of(plan).Find(a)!.Placement;
 
-        CollectionAssert.AreEquivalent(new[] { LayoutFindingCode.ModuleNotPlaced, LayoutFindingCode.ExitNotDrawn }, Codes(plan));
-        Assert.IsEmpty(Codes(plan.Do(TakeOut(b))));
+        Assert.IsTrue(FreeUnplaced(plan));
+
+        Assert.IsFalse(LayoutJoints.Of(plan.Layout).Members.Contains(b), "not in a line");
+        Assert.IsNotNull(plan.Layout.FindModule(b), "but still a module of the layout drawing, not in the layout");
+        Assert.IsTrue(LayoutScene.Of(plan).Find(a)!.Placement.IsCloseTo(placed), "the others stay where they are");
+        Assert.IsEmpty(Codes(plan));
+        Assert.IsFalse(FreeUnplaced(plan));
     }
 
     [TestMethod]

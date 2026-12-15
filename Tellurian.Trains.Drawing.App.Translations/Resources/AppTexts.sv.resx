@@ -338,6 +338,8 @@
   <data name="EndProfilesNotInCatalogue" xml:space="preserve"><value>Ändprofiler i den här modulen som inte finns i din katalog: {0}.</value></data>
   <data name="EditAsDraft" xml:space="preserve"><value>Redigera</value></data>
   <data name="ArchivePane" xml:space="preserve"><value>Arkiv</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>Arkiv</value></data>
+  <data name="DrawingMenus" xml:space="preserve"><value>Menyer för ritningen</value></data>
   <data name="EditPane" xml:space="preserve"><value>Redigera</value></data>
   <data name="EpTool_UpperEdge" xml:space="preserve"><value>Överkant</value></data>
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Klicka på ändprofilens överkant från vänster till höger; tryck Enter för att avsluta. Sidorna följer första och sista punkten.</value></data>
@@ -821,6 +823,7 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Lägg till med mått</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Lägger till den mitt i lokalen, och du skriver in läge och storlek i stället för att klicka.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placera moduler</value></data>
+  <data name="LayoutJoiningPane" xml:space="preserve"><value>Koppling</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Linjer</value></data>
   <data name="AddModules" xml:space="preserve"><value>Lägg till moduler</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Linje {0}</value></data>
@@ -921,7 +924,6 @@
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Rälsen ligger {2} mm högre på {1} än på {0}. Justera benen.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Det är ett glapp på {2} mm och {3}° mellan {0} och {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} är kopplad med sin {1}, som inte längre finns i dess ritning.</value></data>
-  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} har förlorat sin plats, eftersom ändarna den var kopplad med har ändrats. Ta ut den och placera den igen.</value></data>
   <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} och {1} står på varandra.</value></data>
   <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} går genom en vägg eller står utanför lokalen.</value></data>
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>

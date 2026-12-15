@@ -1,5 +1,11 @@
 # Versionsinformation
 
+## Version 0.25.0
+Utgiven 2026-12-15
+- Varje redigerare har en menyrad ovanför ritningen. *Arkiv* har det som panelen *Arkiv* hade, Spara, Spara som…, Släng utkastet och resten, och *Skriv ut*. *Egenskaper* har det du anger när du börjar på en ritning och sällan ändrar, till exempel en moduls namn och ägare eller lokalen en banritning använder. Panelen *Arkiv*, banritningens paneler *Bana* och *Placera moduler* och modulens panel *Egenskaper* är borta, så panelerna är för själva ritningen.
+- I en banritning finns *Ångra* och *Gör om* i menyraden, och hur en vald skarv eller fri ände passar visas i panelen *Koppling*, som bara visas då. Linjerna kommer närmast ritningen och modulerna som inte är placerade efter dem.
+- I en banritning finns en modul antingen i banan eller i listan över moduler som inte är placerade, aldrig mitt emellan. En modul som inte längre kan placeras, till exempel en som blivit ensam i en egen linje eller en vars ände försvunnit ur dess ritning, går tillbaka till listan över moduler som inte är placerade, även i en ritning som sparats tidigare. De andra står kvar där de står. Meddelandet om att en modul har förlorat sin plats finns inte längre.
+
 ## Version 0.24.1
 Utgiven 2026-12-15
 - Varje ände av en modul har en bokstav, A, B, C …, som skrivs vid den i modulredigeraren och i banritningar. I en banritning kallas en ände bara vid sin bokstav, till exempel *Charlottendal, C*, så du behöver inte längre gissa vilken ände som menas. En ändplatta som ett spår når får sin bokstav även innan den har en ändprofil.

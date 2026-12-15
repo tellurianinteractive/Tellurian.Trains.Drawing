@@ -2,7 +2,7 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 3,
-  "appVersion": "0.23.2",
+  "appVersion": "0.24.1",
   "content": {
     "id": "762250c4-b3a4-4fb9-8dcd-c460d98986c0",
     "name": "Grimsl\u00F6v H0",
@@ -38485,6 +38485,7 @@
             "speedLimit": 100,
             "functionalState": 5,
             "landscapeState": 5,
+            "revision": 1,
             "revisionLog": [],
             "externalReferences": {
               "moduleRegistry": {
@@ -38497,16 +38498,17 @@
                   "label": "A",
                   "direction": "Left",
                   "endProfile": {
-                    "id": "9e5a7a4f-4dc5-5ad2-820e-ce8e770d8053",
-                    "name": "1F280"
+                    "id": "795e3c8d-288a-5748-a032-ad247433d561",
+                    "name": "2F337"
                   },
                   "railSystems": [
                     "TwoRail"
                   ],
                   "plateId": 1,
+                  "plateOffset": -28.5,
                   "pose": {
-                    "x": 0,
-                    "y": 0,
+                    "x": -1.864,
+                    "y": 28.439,
                     "heading": -176.25
                   }
                 },
@@ -38514,16 +38516,17 @@
                   "label": "B",
                   "direction": "Right",
                   "endProfile": {
-                    "id": "9e5a7a4f-4dc5-5ad2-820e-ce8e770d8053",
-                    "name": "1F280"
+                    "id": "795e3c8d-288a-5748-a032-ad247433d561",
+                    "name": "2F337"
                   },
                   "railSystems": [
                     "TwoRail"
                   ],
                   "plateId": 2,
+                  "plateOffset": 28.5,
                   "pose": {
-                    "x": 196.2094,
-                    "y": 0,
+                    "x": 198.0734,
+                    "y": 28.439,
                     "heading": -3.75
                   }
                 }
@@ -38845,6 +38848,10 @@
         {
           "id": 1,
           "entries": [
+            {
+              "moduleId": 44,
+              "isTurned": true
+            },
             {
               "moduleId": 67,
               "isTurned": true

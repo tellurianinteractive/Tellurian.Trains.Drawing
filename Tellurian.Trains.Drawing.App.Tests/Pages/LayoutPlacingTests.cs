@@ -120,7 +120,8 @@ public sealed class LayoutPlacingTests
         using var context = new AppTestContext();
         var (_, page) = Open(context);
         Place(page, "Alfa");
-        page.Find("#deselect").Click();
+        var keyboard = page.FindComponent<Tellurian.Trains.Drawing.Components.Keyboard.EditorKeyboard>().Instance;
+        page.InvokeAsync(() => keyboard.KeyDown("Escape", ctrl: false, shift: false, alt: false, meta: false)).Wait();
         Place(page, "Beta");
         CollectionAssert.AreEqual(new[] { "Alfa", "Beta" }, Order(page), "joined also with nothing chosen");
         var (alfa, beta) = (IdOf(page, "Alfa"), IdOf(page, "Beta"));
@@ -306,7 +307,7 @@ public sealed class LayoutPlacingTests
     public void AnEndOnTheLowerSideIsCalledByItsLetterOnly()
     {
         using var context = new AppTestContext();
-        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslövshallen.layoutdrawing.json")));
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslöv H0.layoutdrawing.json")));
         plan.Layout.CompleteEnds();
         var station = plan.Layout.Modules.Single(m => m.Module.Name == "Charlottendal");
         var lower = station.Module.Drawing.Exit("C")!;

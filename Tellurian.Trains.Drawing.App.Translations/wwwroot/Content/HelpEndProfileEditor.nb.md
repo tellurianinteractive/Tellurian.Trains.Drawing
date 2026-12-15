@@ -20,7 +20,8 @@ Linjen nederst i panelet forteller hva det valgte verktøyet gjør.
 - **Speil skruehull** kopierer skruehullene til den andre siden av midtlinjen, slik at de blir symmetriske. Hull som allerede har et speilbilde, dobles ikke.
 - **Symmetrisk fra venstre** og **Symmetrisk fra høyre** gjør endeprofilen symmetrisk i ett steg, uten regning: midtlinjen legges midt på platen, og platens kant, spor og skruehull på den valgte siden speiles til den andre siden og erstatter det som var der. Bruk det for en endeprofil som er tegnet ved siden av midtlinjen eller er en millimeter eller to ujevn. Det kan angres.
 - **Erstatt hull** fjerner alle skrue- og styrepinnehull og legger til dem fra endeprofilen som er valgt i **Hull fra**, en endeprofil i samme standard. Hull som ikke får plass helt innenfor platen, utelates. Det kan angres.
-- **Skriv ut** skriver ut endeprofilen på en side i liggende format med målene.
+
+**Skriv ut**, i menyen *Fil*, skriver ut endeprofilen på en side i liggende format med målene.
 
 ## Å bevege seg i tegningen
 

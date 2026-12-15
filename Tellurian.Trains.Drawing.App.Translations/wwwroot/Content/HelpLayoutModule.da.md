@@ -13,7 +13,7 @@ Her retter du et modul i anlægstegningen eller tegner et, der ikke har en tegni
 
 ## Redigér et modul
 
-**Redigér modulet** åbner det i moduleditoren. Når du er færdig, trykker du på knappen øverst i panelet *Arkiv*:
+**Redigér modulet** åbner det i moduleditoren. Når du er færdig, trykker du på knappen øverst i menuen *Filer*:
 
 - **Opdatér anlægstegningen**, for et modul fra en fil: kopien i anlægstegningen får dine ændringer. Gem også modulet i dets fil, hvis de skal beholdes der.
 - <registry>**Gem i Modulregistret og opdatér anlægstegningen**, for et modul, du har hentet fra et træf: tegningen gemmes i Modulregistret som en ny revision og læses derefter tilbage, så anlægstegningen har præcis det, registret har. Du skal have lov til at redigere modulet der. Gemmer registret den ikke, ændres anlægstegningen ikke; bed modulets ejer om at rette det.</registry>

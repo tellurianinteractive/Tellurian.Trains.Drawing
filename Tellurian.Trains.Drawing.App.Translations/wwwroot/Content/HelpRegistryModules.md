@@ -11,5 +11,5 @@ You start with your own. Type a name or a city to find someone else. The Module 
 - **Open the drawing** opens the Registry's drawing in the module editor. If you already have the module open with unsaved changes, you continue with those.
 - **Create drawing**, for a module without one, starts from a template with the measures that the Registry has.
 
-When you are done, press **Upload to the Module Registry** in the *Archive* pane. If someone else has saved a newer drawing meanwhile, you are asked before it is replaced.
+When you are done, press **Upload to the Module Registry** in the *File* menu. If someone else has saved a newer drawing meanwhile, you are asked before it is replaced.
 </registry>

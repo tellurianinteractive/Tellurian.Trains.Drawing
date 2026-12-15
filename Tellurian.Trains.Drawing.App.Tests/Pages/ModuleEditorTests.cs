@@ -606,7 +606,7 @@ public sealed class ModuleEditorTests
         using var context = new AppTestContext();
         var page = OpenStraightModule(context);
 
-        Layout.HelpTests.AssertPaneHelp(page, ("archive", "Archive"), ("moduleeditor", "Edit"), ("moduleends", "Ends"), ("modulesections", "Sections"), ("moduletracks", "Tracks"), ("modulelocation", "Operation location"), ("moduleproperties", "Properties"));
+        Layout.HelpTests.AssertPaneHelp(page, ("archive", "File"), ("moduleeditor", "Edit"), ("moduleends", "Ends"), ("modulesections", "Sections"), ("moduletracks", "Tracks"), ("modulelocation", "Operation location"), ("moduleproperties", "Properties"));
     }
 
     [TestMethod]

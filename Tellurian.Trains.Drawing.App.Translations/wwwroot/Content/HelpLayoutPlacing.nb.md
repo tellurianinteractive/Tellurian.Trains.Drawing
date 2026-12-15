@@ -4,6 +4,8 @@ Moduler kobles ende mot ende, som når anlegget settes opp. Du plasserer én mod
 
 Det raskeste er å dra modulene i rekkefølge i listene under *Strekninger*. Du kan også bygge i tegningen, som beskrevet her.
 
+Panelet *Sammenkobling* vises mens en skjøt eller en fri ende er valgt: det viser hvordan en skjøt passer, og lar deg koble en ende til en annen fri ende eller dele en skjøt.
+
 ## Bygg anlegget
 
 1. Trykk på **Plasser** ved en modul i listen over moduler. Begynn med en som har en gitt plass, ofte den største stasjonen. Den kommer midt i det som vises; dra den på plass, eller skriv hvor den er i panelet *Valgt modul*.
@@ -16,13 +18,13 @@ En modul med tre eller flere ender har et **+** ved hver av dem. Arbeid utover f
 
 - **Dra en modul**, eller ankermerket, for å flytte alt som er koblet til den.
 - **Drei gruppen** ved å dra i den runde pilen som stikker ut fra ankermodulen. Den dreier rundt den modulen og holdes fast for hver 15°; vinkelen vises mens du dreier. Du kan gjøre begge deler når som helst mens anlegget vokser. En låst gruppe har ingen rund pil.
-- **Klikk på en skjøt** for å se hvordan den passer, for å **dele** der eller for å **sette inn** en modul fra listen mellom de to.
+- **Klikk på en skjøt**, så viser panelet *Sammenkobling* hvordan den passer; der kan du **dele** den eller **sette inn** en modul fra listen mellom de to.
 - **Klikk på en modul** for å snu den, flytte den langs strekningen eller ta den ut, i panelet *Valgt modul*.
-- **Angre** tar tilbake én endring om gangen. **Velg bort** (Escape) velger bort alt.
+- **Angre**, i menylinjen over tegningen, tar tilbake én endring om gangen, også med Ctrl+Z; **Gjør om**, Ctrl+Y, gjør den igjen. Escape velger bort alt.
 
 ## Flere grupper
 
-En modul kobles alltid til strekningen. Vil du ha en separat strekning, drar du den til feltet nederst under *Strekninger*. Dra en gruppe slik at en fri ende kommer nær en fri ende i en annen, så kobles de sammen når du slipper; en grønn ring viser hvor. Eller velg en fri ende, og en annen under **Eller koble til en annen fri ende**.
+En modul kobles alltid til strekningen. Vil du ha en separat strekning, drar du den til feltet nederst under *Strekninger*. Dra en gruppe slik at en fri ende kommer nær en fri ende i en annen, så kobles de sammen når du slipper; en grønn ring viser hvor. Eller velg en fri ende, og en annen under **Eller koble til en annen fri ende** i panelet *Sammenkobling*.
 
 To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller la en gren gå sammen igjen. Da flytter ingenting, og glippen som er igjen, kontrolleres.
 
@@ -37,4 +39,4 @@ To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller l
 
 ## Skriv ut
 
-**Skriv ut** gir lokalet med alle moduler på én side, med oppstillingsmålene og de skjøtene som krever oppmerksomhet.
+**Skriv ut**, i menyen *Fil*, gir lokalet med alle moduler på én side, med oppstillingsmålene og de skjøtene som krever oppmerksomhet.

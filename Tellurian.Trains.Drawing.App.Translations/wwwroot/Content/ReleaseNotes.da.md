@@ -1,5 +1,11 @@
 # Udgivelsesnoter
 
+## Version 0.25.0
+Udgivet 2026-12-15
+- Hver editor har en menulinje over tegningen. *Filer* har det, som panelet *Arkiv* havde, Gem, Gem som…, Kassér kladden og resten, og *Udskriv*. *Egenskaber* har det, du angiver, når du begynder på en tegning, og sjældent ændrer, fx et moduls navn og ejere eller det lokale, en anlægstegning bruger. Panelet *Arkiv*, anlægstegningens paneler *Anlæg* og *Placér moduler* og modulets panel *Egenskaber* er væk, så panelerne er til selve tegningen.
+- I en anlægstegning er *Fortryd* og *Gentag* i menulinjen, og hvordan en valgt samling eller fri ende passer, vises i panelet *Sammenkobling*, der kun vises da. Linjerne kommer lige efter tegningen og de moduler, der ikke er placeret, efter dem.
+- I en anlægstegning er et modul enten i anlægget eller i listen over moduler, der ikke er placeret, aldrig midt imellem. Et modul, der ikke længere kan placeres, fx et, der er blevet alene i sin egen linje, eller et, hvis ende er forsvundet fra dets tegning, går tilbage til listen over moduler, der ikke er placeret, også i en tegning, der er gemt tidligere. De andre bliver stående, hvor de står. Meddelelsen om, at et modul har mistet sin plads, findes ikke længere.
+
 ## Version 0.24.1
 Udgivet 2026-12-15
 - Hver ende af et modul har et bogstav, A, B, C …, der står ved den i moduleditoren og i anlægstegninger. I en anlægstegning kaldes en ende kun ved sit bogstav, for eksempel *Charlottendal, C*, så du ikke længere skal gætte, hvilken ende der menes. En endeplade, som et spor når, får sit bogstav, også før den har en endeprofil.

@@ -29,6 +29,34 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="false" />
+    <DrawingMenuBar Title="@Plan.Name" Status="@AutosaveText" Notices="NoticeContent">
+        <File>
+            @ArchiveContent
+            <div class="pane-buttons">
+                <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
+            </div>
+        </File>
+        <Properties>
+            <HelpButton For="LayoutProperties" Title="@T["LayoutPropertiesPane"]" />
+            <TextField Label="@T["Name"]" Value="@Plan.Name" ValueChanged="Rename" />
+            <TextField Label="@T["Field_Note"]" Value="@Plan.Note" ValueChanged="SetNote" />
+            <p>@T["Standard"]: <b id="layout-standard-name">@Plan.PrimaryStandard?.ShortName</b></p>
+            <LocalityChoice Busy="_busy" Value="Plan.Locality" ValueChanged="SetLocality" />
+            <label class="inline"><input type="checkbox" id="check-aisles" checked="@Plan.Settings.IsClearanceChecked" @onchange="e => SetAisles(Plan.Settings with { IsClearanceChecked = e.Value is true })" /> @T["CheckAisles"]</label>
+            @if (Plan.Settings.IsClearanceChecked)
+            {
+                <div class="property-grid">
+                    <NumberField Id="least-aisle" Label="@T["MinimumAisleWidth"]" Help="@T.Help("LayoutAisleWidth")" Value="Plan.Settings.MinimumClearance ?? 0" Min="0" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                                 ValueChanged="v => SetAisles(Plan.Settings with { MinimumClearance = v > 0 ? v : null })" />
+                </div>
+                <p class="pane-help" id="aisle-used">@(LayoutCheck.LeastAisle(Plan) is double aisle ? T.Format("AisleUsed", LayoutTexts.Metres(aisle)) : T["NoAisleWidth"])</p>
+            }
+        </Properties>
+        <Tools>
+            <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
+            <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
+        </Tools>
+    </DrawingMenuBar>
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
@@ -38,6 +66,9 @@
         <aside class="editor-side">
             @* Side by side, so that a module is dragged a short way from one list to the other, each scrolled by itself. *@
             <div class="layout-lists">
+            <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
+                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
+            </EditorPane>
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
                 <details class="add-modules" open="@(Plan.Layout.Modules.Count == 0)">
                 <summary>@T["AddModules"]</summary>
@@ -148,25 +179,14 @@
                     </ul>
                 }
             </EditorPane>
-            <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
-                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
-            </EditorPane>
             </div>
             <div class="editor-panes">
-            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
-                @ArchiveContent
-                <p class="detail" id="autosave">@AutosaveText</p>
-            </EditorPane>
-            <EditorPane Class="layout-placing-pane" Title="@T["LayoutPlacingPane"]" Help="LayoutPlacing">
-                <div class="pane-buttons">
-                    <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
-                    <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
-                    <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
-                    <button type="button" id="deselect" title="Escape" disabled="@(_pointer.FreeEnd is null && _pointer.Joint is null && SelectedId is null)" @onclick="Deselect">@T["Deselect"]</button>
-                </div>
-                <p class="pane-help" id="placing-help" aria-live="polite">@PlacingHelp</p>
-                <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
-            </EditorPane>
+            @if (_pointer.FreeEnd is not null || _pointer.Joint is not null)
+            {
+                <EditorPane Class="layout-joining-pane" Title="@T["LayoutJoiningPane"]" Help="LayoutPlacing">
+                    <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
+                </EditorPane>
+            }
             @if (Selected is { } selected)
             {
                 <EditorPane Class="layout-module-pane" Title="@T["LayoutModulePane"]" Help="LayoutModule">
@@ -230,21 +250,6 @@
                     }
                 </EditorPane>
             }
-            <EditorPane Class="layout-pane" Title="@T["LayoutPropertiesPane"]" Help="LayoutProperties">
-                <TextField Label="@T["Name"]" Value="@Plan.Name" ValueChanged="Rename" />
-                <TextField Label="@T["Field_Note"]" Value="@Plan.Note" ValueChanged="SetNote" />
-                <p>@T["Standard"]: <b id="layout-standard-name">@Plan.PrimaryStandard?.ShortName</b></p>
-                <LocalityChoice Busy="_busy" Value="Plan.Locality" ValueChanged="SetLocality" />
-                <label class="inline"><input type="checkbox" id="check-aisles" checked="@Plan.Settings.IsClearanceChecked" @onchange="e => SetAisles(Plan.Settings with { IsClearanceChecked = e.Value is true })" /> @T["CheckAisles"]</label>
-                @if (Plan.Settings.IsClearanceChecked)
-                {
-                    <div class="property-grid">
-                        <NumberField Id="least-aisle" Label="@T["MinimumAisleWidth"]" Help="@T.Help("LayoutAisleWidth")" Value="Plan.Settings.MinimumClearance ?? 0" Min="0" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
-                                     ValueChanged="v => SetAisles(Plan.Settings with { MinimumClearance = v > 0 ? v : null })" />
-                    </div>
-                    <p class="pane-help" id="aisle-used">@(LayoutCheck.LeastAisle(Plan) is double aisle ? T.Format("AisleUsed", LayoutTexts.Metres(aisle)) : T["NoAisleWidth"])</p>
-                }
-            </EditorPane>
             </div>
         </aside>
     </div>
@@ -302,6 +307,9 @@
     /// <summary>The host's file actions and status, shown in the Archive pane.</summary>
     [Parameter] public RenderFragment? ArchiveContent { get; set; }
 
+    /// <summary>What saving and sharing tell, shown below the menu bar.</summary>
+    [Parameter] public RenderFragment? NoticeContent { get; set; }
+
     /// <summary>Raised after each autosave with the updated draft, e.g. for an unsaved-changes badge.</summary>
     [Parameter] public EventCallback<Draft> DraftChanged { get; set; }
 
@@ -334,11 +342,6 @@
     /// <summary>Whether the next module is put after the chosen one in its line: it is placed, and neither a joint nor a free end is chosen.</summary>
     private bool IsAfterSelected => _pointer.Joint is null && _pointer.FreeEnd is null && SelectedId is int id && IsPlaced(id);
 
-    private string PlacingHelp =>
-        _pointer.FreeEnd is not null || _pointer.Joint is not null ? string.Empty
-        : _scene.Connections.Members.Count == 0 ? T["PlacingHelp_First"]
-        : T["PlacingHelp_More"];
-
     private string PrintSubtitle => $"{Plan.Locality.Name}, {Time.GetLocalNow().ToString("d", CultureInfo.CurrentCulture)}";
 
     private PlacedModule? Selected => SelectedId is int id ? Plan.Layout.FindModule(id) : null;
@@ -365,7 +368,9 @@
         var plan = DrawingFileSerializer.DeserializeLayoutDrawing(Draft.Json);
         // Also for those saved before modules could be joined where they have no end profile.
         plan.Layout.CompleteEnds();
-        _document = new(plan);
+        // A module is placed or not in the layout, never in between, also in a drawing saved when it could be.
+        LayoutPlanCommands.FreeUnplaced(plan);
+        _document = new(plan, consequences: LayoutPlanCommands.WithoutUnplaced);
         _scene = LayoutScene.Of(plan);
         _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
         // What was known of the API key when the drawing was opened; ApiKeyWatch tells when that changes.

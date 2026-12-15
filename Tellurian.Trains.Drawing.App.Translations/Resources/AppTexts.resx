@@ -338,6 +338,8 @@
   <data name="EndProfilesNotInCatalogue" xml:space="preserve"><value>End profiles in this module that aren't in your catalogue: {0}.</value></data>
   <data name="EditAsDraft" xml:space="preserve"><value>Edit</value></data>
   <data name="ArchivePane" xml:space="preserve"><value>Archive</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>File</value></data>
+  <data name="DrawingMenus" xml:space="preserve"><value>Menus for the drawing</value></data>
   <data name="EditPane" xml:space="preserve"><value>Edit</value></data>
   <data name="EpTool_UpperEdge" xml:space="preserve"><value>Upper edge</value></data>
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Click the points of the end profile's upper edge from left to right; press Enter to finish. The sides follow the first and last points.</value></data>
@@ -821,6 +823,7 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Add by measures</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Adds it in the middle of the locality, and you type its place and size instead of clicking them.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placing modules</value></data>
+  <data name="LayoutJoiningPane" xml:space="preserve"><value>Joining</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Lines</value></data>
   <data name="AddModules" xml:space="preserve"><value>Add modules</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Line {0}</value></data>
@@ -921,7 +924,6 @@
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>The rails are {2} mm higher on {1} than on {0}. Adjust the legs.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>There is a gap of {2} mm and {3}° between {0} and {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} is joined by its {1}, which its drawing doesn't have any more.</value></data>
-  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} has lost its place, since the ends it was joined by have changed. Take it out and place it again.</value></data>
   <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} and {1} stand on each other.</value></data>
   <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} goes through a wall or stands outside the locality.</value></data>
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} stands on {1}.</value></data>

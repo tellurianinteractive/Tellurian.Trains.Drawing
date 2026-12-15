@@ -11,5 +11,5 @@ Du beginnst mit deinen eigenen. Gib einen Namen oder Ort ein, um jemand anderen 
 - **Zeichnung öffnen** öffnet die Zeichnung des Registers im Moduleditor. Hast du das Modul schon mit ungespeicherten Änderungen offen, arbeitest du mit diesen weiter.
 - **Zeichnung erstellen**, für ein Modul ohne Zeichnung, beginnt mit einer Vorlage mit den Maßen, die das Register hat.
 
-Wenn du fertig bist, drücke **Ins Modulregister hochladen** im Bereich *Archiv*. Hat inzwischen jemand anderes eine neuere Zeichnung gespeichert, wirst du gefragt, bevor sie ersetzt wird.
+Wenn du fertig bist, drücke **Ins Modulregister hochladen** im Menü *Datei*. Hat inzwischen jemand anderes eine neuere Zeichnung gespeichert, wirst du gefragt, bevor sie ersetzt wird.
 </registry>

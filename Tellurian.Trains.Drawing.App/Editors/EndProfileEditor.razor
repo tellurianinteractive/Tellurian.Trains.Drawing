@@ -22,6 +22,26 @@
 @if (_document is not null)
 {
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == EndProfileTool.Select && !_selection.IsEmpty)" />
+    <DrawingMenuBar Title="@_document.Current.Designation" Status="@AutosaveText" Notices="NoticeContent">
+        <File>
+            @ArchiveContent
+            <div class="pane-buttons">
+                <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
+            </div>
+        </File>
+        <Properties>
+            <HelpButton For="EndProfileProperties" Title="@T["EndProfileProperties"]" />
+            @{ var profile = _document.Current; }
+            <TextField Label="@T["Designation"]" Value="@profile.Designation" ValueChanged="v => { if (!string.IsNullOrWhiteSpace(v)) Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Designation = v; }))); }" />
+            <TextField Label="@T["EndProfileShortName"]" Help="@T.Help("EndProfileShortName")" Value="@profile.ShortName" Placeholder="@profile.Designation" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.ShortName = string.IsNullOrWhiteSpace(v) ? null : v.Trim(); })))" />
+            <TextField Label="@T["Scale"]" Value="@profile.Scale" ReadOnly="true" />
+            <TextField Label="@T["Standards"]" Value="@string.Join(", ", profile.Standards.Select(s => s.Name))" ReadOnly="true" />
+            <TextField Label="@T["ScrewHolePattern"]" Value="@profile.ScrewHolePattern" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.ScrewHolePattern = v; })))" />
+            <TextField Label="@T["Field_SourceTitle"]" Value="@profile.Source?.Title" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Source = WithTitle(p.Source, v); })))" />
+            <TextField Label="@T["Field_SourceUrl"]" Value="@profile.Source?.Url" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Source = WithUrl(p.Source, v); })))" />
+            <RevisionLogList Log="RevisionLog" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
+        </Properties>
+    </DrawingMenuBar>
     <div class="editor-layout">
         <div class="editor-canvas">
             <DrawingCanvas @ref="_canvas" Viewport="_view" ViewportChanged="OnViewChanged" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Designation"
@@ -61,10 +81,6 @@
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
             <div class="editor-panes">
-            <EditorPane Class="archive-pane" Title="@T["ArchivePane"]" Help="Archive">
-                @ArchiveContent
-                <p class="detail" id="autosave">@AutosaveText</p>
-            </EditorPane>
             <EditorPane Class="edit-pane" Title="@T["EditPane"]" Help="EndProfileEditor">
                 <div class="pane-buttons" role="toolbar">
                     @foreach (var tool in Enum.GetValues<EndProfileTool>())
@@ -84,7 +100,6 @@
                     <button type="button" id="mirror-holes" @onclick="MirrorHoles">@T["MirrorScrewHoles"]</button>
                     <button type="button" id="symmetric-from-left" disabled="@(Plate is null)" title="@T["SymmetricFromLeftHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Left)">@T["SymmetricFromLeft"]</button>
                     <button type="button" id="symmetric-from-right" disabled="@(Plate is null)" title="@T["SymmetricFromRightHelp"]" @onclick="() => MakeSymmetric(ProfileSide.Right)">@T["SymmetricFromRight"]</button>
-                    <button type="button" id="print" @onclick="PrintAsync">@T["Print"]</button>
                 </div>
                 @if (_holeSources.Count > 0)
                 {
@@ -192,6 +207,8 @@
                     <p class="pane-help">@T["PlateHelp"]</p>
                 </EditorPane>
             }
+            @if (!_selection.IsEmpty)
+            {
             <PropertyPanel Title="@SelectionTitle" Class="pane">
                 <TitleContent><HelpButton For="EndProfileProperties" Title="@T["EndProfileProperties"]" AlignEnd="true" /></TitleContent>
                 <ChildContent>
@@ -219,23 +236,13 @@
                         <label class="inline"><input type="checkbox" id="screw-hole-optional" checked="@hole.IsOptional"
                                @onchange="e => Apply(EndProfileCommands.SetScrewHole(item.Index, hole with { IsOptional = e.Value is true }))" /> @T["ScrewHoleOptional"]</label>
                         break;
-                    case null when _selection.IsEmpty:
-                        var profile = _document.Current;
-                        <TextField Label="@T["Designation"]" Value="@profile.Designation" ValueChanged="v => { if (!string.IsNullOrWhiteSpace(v)) Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Designation = v; }))); }" />
-                        <TextField Label="@T["EndProfileShortName"]" Help="@T.Help("EndProfileShortName")" Value="@profile.ShortName" Placeholder="@profile.Designation" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.ShortName = string.IsNullOrWhiteSpace(v) ? null : v.Trim(); })))" />
-                        <TextField Label="@T["Scale"]" Value="@profile.Scale" ReadOnly="true" />
-                        <TextField Label="@T["Standards"]" Value="@string.Join(", ", profile.Standards.Select(s => s.Name))" ReadOnly="true" />
-                        <TextField Label="@T["ScrewHolePattern"]" Value="@profile.ScrewHolePattern" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.ScrewHolePattern = v; })))" />
-                        <TextField Label="@T["Field_SourceTitle"]" Value="@profile.Source?.Title" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Source = WithTitle(p.Source, v); })))" />
-                        <TextField Label="@T["Field_SourceUrl"]" Value="@profile.Source?.Url" ValueChanged="v => Apply(EndProfileCommands.SetProperties(p => p.With(edited => { edited.Source = WithUrl(p.Source, v); })))" />
-                        <RevisionLogList Log="RevisionLog" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
-                        break;
                     default:
                         <p class="property-note">@T.Format("SelectedCount", _selection.Count)</p>
                         break;
                 }
                 </ChildContent>
             </PropertyPanel>
+            }
 
             <EditorPane Class="derived" Title="@T["Derived"]" Help="EndProfileDerived" Problems="_problems.Count">
                 <dl class="properties">
@@ -339,6 +346,9 @@ else
 
     /// <summary>The host's file actions and status, shown in the Archive pane.</summary>
     [Parameter] public RenderFragment? ArchiveContent { get; set; }
+
+    /// <summary>What saving and sharing tell, shown below the menu bar.</summary>
+    [Parameter] public RenderFragment? NoticeContent { get; set; }
 
     /// <summary>Raised after each autosave with the updated draft, e.g. for an unsaved-changes badge.</summary>
     [Parameter] public EventCallback<Draft> DraftChanged { get; set; }

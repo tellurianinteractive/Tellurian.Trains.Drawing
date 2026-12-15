@@ -12,7 +12,7 @@ Was gefunden wird, wenn die platzierten Module kurz nach jeder Änderung geprüf
 
 - Stöße, die Zwingen brauchen oder deren Endprofile sich unterscheiden
 - zwei miteinander verbundene Module, die beide weniger als zwei Beine haben, sodass sie nicht stehen können. Ein Modul ohne Beine kann mit einem mit zwei verbunden werden. Gib die Zahl der Beine in den Eigenschaften des Moduls an, wo die Schätzung falsch ist.
-- ein Gang zwischen zwei Modulen unter der Mindestbreite, gemessen ab den Bedienerbereichen, wo die Module welche haben. Die Mindestbreite gibst du im Bereich *Anlage* an.
+- ein Gang zwischen zwei Modulen unter der Mindestbreite, gemessen ab den Bedienerbereichen, wo die Module welche haben. Die Mindestbreite gibst du im Menü *Eigenschaften* an.
 - ein Bedienerbereich, der einen anderen, ein anderes Modul, eine Wand oder ein Hindernis überlappt
 
 Der Winkel zwischen nahe beieinander angesetzten Modulen ist kein Gang, und der Abstand eines Moduls zu einer Wand wird nicht geprüft.

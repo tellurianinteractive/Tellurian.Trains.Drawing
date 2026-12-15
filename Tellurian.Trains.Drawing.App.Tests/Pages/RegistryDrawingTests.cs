@@ -72,7 +72,7 @@ public sealed class RegistryDrawingTests
 
         page.Find("#upload-to-registry").Click();
 
-        page.WaitForAssertion(() => Assert.Contains("The drawing is older.", page.Find(".archive-pane .error").TextContent));
+        page.WaitForAssertion(() => Assert.Contains("The drawing is older.", page.Find(".drawing-notices .error").TextContent));
         Assert.AreEqual(4, DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts[draft.Id].Json).Module.Revision);
         Assert.IsTrue(context.Workbench.Drafts[draft.Id].HasUnsavedChanges);
     }

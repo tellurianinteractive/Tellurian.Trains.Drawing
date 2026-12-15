@@ -1,5 +1,11 @@
 # Release Notes
 
+## Release 0.25.0
+Released 2026-12-15
+- Each editor has a menu bar above the drawing. *File* has what the *Archive* pane had, Save, Save as…, Discard draft and the rest, and *Print*. *Properties* has what you set when you start a drawing and seldom change, such as a module's name and owners or the locality a layout drawing uses. The *Archive* pane, the layout drawing's *Layout* and *Placing modules* panes and the module's *Properties* pane are gone, so the panes are for the drawing itself.
+- In a layout drawing, *Undo* and *Redo* are in the menu bar, and how a chosen joint or free end fits is in a *Joining* pane, shown only then. The lines come right after the drawing, and the modules not placed after them.
+- In a layout drawing a module is either in the layout or in the list of modules not placed, never in between. A module that can't be placed any more, e.g. one left alone in a line of its own or one whose end has gone from its drawing, goes back to the list of modules not placed, also in a drawing saved before. The others stay where they are. The note that a module has lost its place is gone.
+
 ## Release 0.24.1
 Released 2026-12-15
 - Every end of a module has a letter, A, B, C …, written at it in the module editor and in layout drawings. In a layout drawing an end is called by its letter alone, e.g. *Charlottendal, C*, so you no longer have to guess which end is meant. An end plate that a track reaches gets its letter also before it has an end profile.

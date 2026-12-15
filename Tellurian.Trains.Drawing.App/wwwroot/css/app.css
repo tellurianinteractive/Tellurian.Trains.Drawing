@@ -1898,3 +1898,72 @@ button.danger, a.button.danger {
 .error-report .error-report-steps li {
     margin-bottom: 0.75rem;
 }
+
+/* The menu bar above an editor: File and Properties, and the drawing's name. */
+.drawing-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--border, #d0d7de);
+}
+
+.drawing-menubar-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+.drawing-menu {
+    position: relative;
+}
+
+    .drawing-menu > .menu-button {
+        background: none;
+        border: 1px solid transparent;
+    }
+
+        .drawing-menu > .menu-button.open, .drawing-menu > .menu-button:hover {
+            border-color: var(--border, #d0d7de);
+            background: var(--pane-background, #f6f8fa);
+        }
+
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+}
+
+.menu-panel {
+    position: absolute;
+    z-index: 901;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    width: max-content;
+    min-width: 16rem;
+    max-width: min(34rem, 92vw);
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 0.75rem;
+    background: var(--background, #fff);
+    border: 1px solid var(--border, #d0d7de);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+    .menu-panel[hidden] {
+        display: none;
+    }
+
+    .menu-panel .pane-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu-form {
+        width: min(30rem, 86vw);
+    }

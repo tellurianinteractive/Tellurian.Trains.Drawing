@@ -11,32 +11,65 @@
 {
     var module = content.Module;
     var problems = Problems(module).ToList();
-    <EditorPane Class="module-properties" Title="@T["Properties"]" Help="ModuleProperties" Problems="problems.Count">
-        <div class="property-grid">
-            <TextField Label="@T["ModulePrefix"]" Value="@module.Prefix" ValueChanged="v => ApplyAsync(module.WithPrefix(v))" />
-            <TextField Label="@T["ModuleNumber"]" Value="@module.Number?.ToString(CultureInfo.CurrentCulture)" ValueChanged="SetNumberAsync" />
-            <TextField Label="@T["Name"]" Value="@module.Name" ValueChanged="v => ApplyAsync(module.WithName(v))" />
-            <TextField Label="@T["ModuleOwners"]" Help="@T["ModuleOwnersHelp"]" Value="@module.ModuleOwners" ValueChanged="v => ApplyAsync(module.WithModuleOwners(v))" />
-            <TextField Label="@T["NumberOfLegs"]" Help="@T["NumberOfLegsHelp"]" Value="@module.Drawing.NumberOfLegs?.ToString(CultureInfo.CurrentCulture)"
-                       Placeholder="@T.Format("NumberOfLegsEstimated", ModuleLegs.Estimate(module))" ValueChanged="SetLegsAsync" />
-            <TextField Label="@T["PackageLabel"]" Help="@T["PackageLabelHelp"]" Value="@module.PackageLabel" ValueChanged="v => ApplyAsync(module.With(c => c.PackageLabel = string.IsNullOrWhiteSpace(v) ? null : v.Trim()))" />
+    @if (IsInMenu)
+    {
+        <div class="module-properties">
+            <HelpButton For="ModuleProperties" Title="@T["Properties"]" />
+            <div class="property-grid">
+                <TextField Label="@T["ModulePrefix"]" Value="@module.Prefix" ValueChanged="v => ApplyAsync(module.WithPrefix(v))" />
+                <TextField Label="@T["ModuleNumber"]" Value="@module.Number?.ToString(CultureInfo.CurrentCulture)" ValueChanged="SetNumberAsync" />
+                <TextField Label="@T["Name"]" Value="@module.Name" ValueChanged="v => ApplyAsync(module.WithName(v))" />
+                <TextField Label="@T["ModuleOwners"]" Help="@T["ModuleOwnersHelp"]" Value="@module.ModuleOwners" ValueChanged="v => ApplyAsync(module.WithModuleOwners(v))" />
+                <TextField Label="@T["NumberOfLegs"]" Help="@T["NumberOfLegsHelp"]" Value="@module.Drawing.NumberOfLegs?.ToString(CultureInfo.CurrentCulture)"
+                           Placeholder="@T.Format("NumberOfLegsEstimated", ModuleLegs.Estimate(module))" ValueChanged="SetLegsAsync" />
+                <TextField Label="@T["PackageLabel"]" Help="@T["PackageLabelHelp"]" Value="@module.PackageLabel" ValueChanged="v => ApplyAsync(module.With(c => c.PackageLabel = string.IsNullOrWhiteSpace(v) ? null : v.Trim()))" />
+            </div>
+            @if (problems.Count > 0)
+            {
+                <ul class="error module-problems" role="alert">
+                    @foreach (var problem in problems)
+                    {
+                        <li>@problem</li>
+                    }
+                </ul>
+            }
+            <p class="pane-help">@T["ModuleIdentificationHelp"]</p>
+            <RevisionLogList Log="@DrawingRevisionLog.Read(Draft.Json)" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
+            @if (_message is not null)
+            {
+                <p class="error" role="alert">@_message</p>
+            }
         </div>
-        @if (problems.Count > 0)
-        {
-            <ul class="error module-problems" role="alert">
-                @foreach (var problem in problems)
-                {
-                    <li>@problem</li>
-                }
-            </ul>
-        }
-        <p class="pane-help">@T["ModuleIdentificationHelp"]</p>
-        <RevisionLogList Log="@DrawingRevisionLog.Read(Draft.Json)" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
-        @if (_message is not null)
-        {
-            <p class="error" role="alert">@_message</p>
-        }
-    </EditorPane>
+    }
+    else
+    {
+        <EditorPane Class="module-properties" Title="@T["Properties"]" Help="ModuleProperties" Problems="problems.Count">
+            <div class="property-grid">
+                <TextField Label="@T["ModulePrefix"]" Value="@module.Prefix" ValueChanged="v => ApplyAsync(module.WithPrefix(v))" />
+                <TextField Label="@T["ModuleNumber"]" Value="@module.Number?.ToString(CultureInfo.CurrentCulture)" ValueChanged="SetNumberAsync" />
+                <TextField Label="@T["Name"]" Value="@module.Name" ValueChanged="v => ApplyAsync(module.WithName(v))" />
+                <TextField Label="@T["ModuleOwners"]" Help="@T["ModuleOwnersHelp"]" Value="@module.ModuleOwners" ValueChanged="v => ApplyAsync(module.WithModuleOwners(v))" />
+                <TextField Label="@T["NumberOfLegs"]" Help="@T["NumberOfLegsHelp"]" Value="@module.Drawing.NumberOfLegs?.ToString(CultureInfo.CurrentCulture)"
+                           Placeholder="@T.Format("NumberOfLegsEstimated", ModuleLegs.Estimate(module))" ValueChanged="SetLegsAsync" />
+                <TextField Label="@T["PackageLabel"]" Help="@T["PackageLabelHelp"]" Value="@module.PackageLabel" ValueChanged="v => ApplyAsync(module.With(c => c.PackageLabel = string.IsNullOrWhiteSpace(v) ? null : v.Trim()))" />
+            </div>
+            @if (problems.Count > 0)
+            {
+                <ul class="error module-problems" role="alert">
+                    @foreach (var problem in problems)
+                    {
+                        <li>@problem</li>
+                    }
+                </ul>
+            }
+            <p class="pane-help">@T["ModuleIdentificationHelp"]</p>
+            <RevisionLogList Log="@DrawingRevisionLog.Read(Draft.Json)" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
+            @if (_message is not null)
+            {
+                <p class="error" role="alert">@_message</p>
+            }
+        </EditorPane>
+    }
 }
 
 @code {
@@ -54,6 +87,9 @@
 
     /// <summary>Raised with the changed module when <see cref="Content"/> is given.</summary>
     [Parameter] public EventCallback<Module> ModuleChanged { get; set; }
+
+    /// <summary>Whether it is shown in the editor's Properties menu, without a pane around it.</summary>
+    [Parameter] public bool IsInMenu { get; set; }
 
     protected override void OnParametersSet()
     {

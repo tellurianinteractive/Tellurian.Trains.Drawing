@@ -59,9 +59,6 @@ public sealed class LayoutScene
     /// <summary>Every joint between them.</summary>
     public IReadOnlyList<SceneJoint> Joints { get; }
 
-    /// <summary>The modules that are in a line but can't be placed, since they aren't joined to the anchor any more.</summary>
-    public IEnumerable<int> Unplaced => Connections.Members.Where(m => Find(m) is null);
-
     /// <summary>Which ends are joined.</summary>
     public LayoutJoints Connections { get; }
 

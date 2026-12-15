@@ -65,7 +65,7 @@ public sealed class HelpTests
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
         page.WaitForElement("#symmetry");
 
-        AssertPaneHelp(page, ("archive", "Archive"), ("endprofileeditor", "Edit"), ("endprofileoutline", "Outline"), ("endprofileproperties", "End profile"), ("endprofilederived", "Derived properties"));
+        AssertPaneHelp(page, ("archive", "File"), ("endprofileeditor", "Edit"), ("endprofileoutline", "Outline"), ("endprofileproperties", "End profile"), ("endprofilederived", "Derived properties"));
     }
 
     /// <summary>Opens each pane's help by its button, <c>#help-{topic}</c>, and checks that it is titled with the pane's name.</summary>

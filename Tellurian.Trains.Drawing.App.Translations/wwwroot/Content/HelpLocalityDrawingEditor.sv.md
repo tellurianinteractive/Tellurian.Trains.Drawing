@@ -22,7 +22,8 @@ Punkter fästs mot ett rutnät av vald storlek, 0,1 m om du inte väljer något 
 
 - **Ångra** och **Gör om**, även med Ctrl+Z och Ctrl+Y.
 - **Ta bort** tar bort det markerade, även med Delete-tangenten.
-- **Skriv ut** skriver ut lokalritningen på en liggande sida, med storlek och golvytor.
+
+**Skriv ut**, i menyn *Arkiv*, skriver ut lokalritningen på en liggande sida, med storlek och golvytor.
 
 ## Att röra sig i ritningen
 

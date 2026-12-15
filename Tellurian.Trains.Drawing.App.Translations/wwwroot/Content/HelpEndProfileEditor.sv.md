@@ -20,7 +20,8 @@ Raden längst ner i panelen berättar vad det valda verktyget gör.
 - **Spegla skruvhål** kopierar skruvhålen till andra sidan av mittlinjen, så att de blir symmetriska. Hål som redan har en spegelbild dubbleras inte.
 - **Symmetrisk från vänster** och **Symmetrisk från höger** gör ändprofilen symmetrisk i ett steg, utan räkning: mittlinjen läggs mitt på plattan, och plattans kant, spår och skruvhål på den valda sidan speglas till andra sidan och ersätter det som fanns där. Använd det för en ändprofil som är ritad vid sidan av mittlinjen eller är en millimeter eller två ojämn. Det går att ångra.
 - **Ersätt hål** tar bort alla skruv- och styrstiftshål och lägger till dem från ändprofilen som är vald i **Hål från**, en ändprofil i samma standard. Hål som inte ryms helt inom plattan utelämnas. Det går att ångra.
-- **Skriv ut** skriver ut ändprofilen på en liggande sida med måtten.
+
+**Skriv ut**, i menyn *Arkiv*, skriver ut ändprofilen på en liggande sida med måtten.
 
 ## Att röra sig i ritningen
 

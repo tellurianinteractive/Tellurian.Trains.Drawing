@@ -180,7 +180,7 @@ public sealed class LocalityDrawingEditorTests
         var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000));
         page.WaitForElement("#floor-area");
 
-        Layout.HelpTests.AssertPaneHelp(page, ("archive", "Archive"), ("localitydrawingeditor", "Edit"), ("localitydrawingwalls", "Walls"), ("localitydrawingproperties", "Locality"), ("localitydrawingderived", "Derived properties"));
+        Layout.HelpTests.AssertPaneHelp(page, ("archive", "File"), ("localitydrawingeditor", "Edit"), ("localitydrawingwalls", "Walls"), ("localitydrawingproperties", "Locality"), ("localitydrawingderived", "Derived properties"));
     }
 
     /// <summary>

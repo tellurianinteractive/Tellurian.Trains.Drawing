@@ -19,8 +19,9 @@ Raden längst ner i panelen berättar vad det valda verktyget gör.
 
 - **Ångra** och **Gör om**, även med Ctrl+Z och Ctrl+Y.
 - **Ta bort** tar bort den markerade gränsen eller punkten, även med Delete-tangenten.
-- **Skriv ut** skriver ut modulritningen ensam med modulens namn, anpassad till en liggande sida.
 - **Visa ändprofiler** ritar varje ändprofil bredvid sin ändplatta, sedd utifrån modulen med rälsen mot plattan, och en streckad rektangel med texten *Ändprofil saknas* bredvid varje platta som saknar ändprofil. Den skrivs också ut, så att du kan skicka ritningen till modulens ägare att bekräfta eller rätta.
+
+**Skriv ut**, i menyn *Arkiv*, skriver ut modulritningen ensam med modulens namn, anpassad till en liggande sida.
 
 ## Att röra sig i ritningen
 

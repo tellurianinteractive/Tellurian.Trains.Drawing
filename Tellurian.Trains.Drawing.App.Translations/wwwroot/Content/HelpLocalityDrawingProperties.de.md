@@ -1,14 +1,16 @@
 # Raum
 
-Ist nichts ausgewählt, zeigt der Bereich den Raum selbst:
+Die eigenen Eigenschaften des Raums stehen im Menü *Eigenschaften* über der Zeichnung:
 
 - **Name**, **Adresse** und **Notiz**.
 - **Mindestbreite der Gänge**: der schmalste Gang, den Anlagenzeichnungen in diesem Raum lassen sollen. 0 verwendet den Mindestabstand der Norm der Anlagenzeichnung.
 - **Änderungsprotokoll**: wer die Raumzeichnung gespeichert hat, und wann.
 
+Änderungen gelten sofort und lassen sich rückgängig machen.
+
 ## Ausgewählte Elemente
 
-Wähle etwas in der Zeichnung aus, um es zu ändern; der Bereich trägt dann dessen Namen.
+Wähle etwas in der Zeichnung aus, um es im Bereich daneben zu ändern, der dann dessen Namen trägt. Der Bereich erscheint nur, solange etwas ausgewählt ist.
 
 - **Hindernis**, eine Säule oder Einbauten: Art und Beschriftung, und die Maße.
 - **Tür**: Tür oder Notausgang, Beschriftung und Breite. Hake *Module können hier hinein- und hinausgetragen werden* bei den Türen an, durch die Module getragen werden; sie bekommen einen blauen Doppelpfeil. Wähle die Wand und gib die Abstände entlang der Wand von den Ecken bis zu den Kanten der Öffnung ein. *Davor freihalten* ist, wie weit in den Raum die Fläche vor der Tür frei bleiben muss.

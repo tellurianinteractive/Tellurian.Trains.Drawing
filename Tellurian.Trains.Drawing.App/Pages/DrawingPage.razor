@@ -25,6 +25,7 @@ else if (draft is not null && _unreadable is not null)
         <h2>@T["ArchivePane"]</h2>
         <p class="error" role="alert" id="draft-unreadable">@T.Format("DraftUnreadable", _unreadable)</p>
         @ArchiveFragment(draft)
+        @NoticesFragment(draft)
     </section>
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.EndProfile)
@@ -33,6 +34,9 @@ else if (draft is not null && draft.Kind == DrawingFileKind.EndProfile)
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
+        <NoticeContent>
+            @NoticesFragment(draft)
+        </NoticeContent>
     </EndProfileEditor>
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Locality)
@@ -41,6 +45,9 @@ else if (draft is not null && draft.Kind == DrawingFileKind.Locality)
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
+        <NoticeContent>
+            @NoticesFragment(draft)
+        </NoticeContent>
     </LocalityDrawingEditor>
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Module)
@@ -49,6 +56,9 @@ else if (draft is not null && draft.Kind == DrawingFileKind.Module)
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
+        <NoticeContent>
+            @NoticesFragment(draft)
+        </NoticeContent>
     </ModuleEditor>
 }
 else if (draft is not null && draft.Kind == DrawingFileKind.Layout)
@@ -57,6 +67,9 @@ else if (draft is not null && draft.Kind == DrawingFileKind.Layout)
         <ArchiveContent>
             @ArchiveFragment(draft)
         </ArchiveContent>
+        <NoticeContent>
+            @NoticesFragment(draft)
+        </NoticeContent>
     </LayoutDrawingEditor>
 }
 else if (draft is not null)
@@ -65,6 +78,7 @@ else if (draft is not null)
     <section class="pane archive-pane" aria-label="@T["ArchivePane"]">
         <h2>@T["ArchivePane"]</h2>
         @ArchiveFragment(draft)
+        @NoticesFragment(draft)
         <p class="pane-help">@T["EditorComing"]</p>
     </section>
 }
@@ -87,7 +101,7 @@ else
     /// <summary>For a layout drawing: the module in it that has just been changed in the module editor.</summary>
     [SupplyParameterFromQuery(Name = "updated")] public int? UpdatedModule { get; set; }
 
-    /// <summary>The file actions and status in the editors' Archive pane.</summary>
+    /// <summary>The file actions and status in the editors' File menu.</summary>
     private RenderFragment ArchiveFragment(Draft current) => @<text>
     <p class="archive-name"><b>@current.Name</b> <span class="kind">@T[$"Kind_{current.Kind}"]</span></p>
     <p class="detail">@(current.FileName ?? T["NotSavedToFile"])</p>
@@ -126,10 +140,6 @@ else
         }
         <BusyButton Busy="busy" Key="discard" id="discard" OnClick="DiscardAsync">@T["Discard"]</BusyButton>
     </div>
-    @if (_choosesTarget && CanChooseTarget(current))
-    {
-        <Tellurian.Trains.Drawing.App.Catalogues.RegistryTargetChoice Draft="current" Busy="busy" OnChosen="UploadAsync" OnCancelled="() => _choosesTarget = false" />
-    }
     <p>
         @if (current.HasUnsavedChanges)
         {
@@ -140,6 +150,18 @@ else
             <span class="badge saved">@T["Saved"]</span>
         }
     </p>
+    @if (!Documents.CanSaveInPlace)
+    {
+        <p class="note">@T["DownloadNote"]</p>
+    }
+    </text>;
+
+    /// <summary>What saving and sharing tell, and the choice of what a drawing is in the Module Registry: below the editors' menu bar, outside the File menu.</summary>
+    private RenderFragment NoticesFragment(Draft current) => @<text>
+    @if (_choosesTarget && CanChooseTarget(current))
+    {
+        <Tellurian.Trains.Drawing.App.Catalogues.RegistryTargetChoice Draft="current" Busy="busy" OnChosen="UploadAsync" OnCancelled="() => _choosesTarget = false" />
+    }
     @if (_updatedEndProfiles.Count > 0)
     {
         <p class="note" id="updated-end-profiles">@T.Format("EndProfilesUpdated", string.Join(", ", _updatedEndProfiles))</p>
@@ -150,10 +172,6 @@ else
         <div class="pane-buttons">
             <BusyButton Busy="busy" Key="save-missing" id="save-missing-end-profiles" OnClick="SaveMissingEndProfilesAsync">@T["SaveToCatalogue"]</BusyButton>
         </div>
-    }
-    @if (!Documents.CanSaveInPlace)
-    {
-        <p class="note">@T["DownloadNote"]</p>
     }
     @if (message is not null)
     {

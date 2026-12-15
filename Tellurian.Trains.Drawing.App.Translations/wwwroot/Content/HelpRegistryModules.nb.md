@@ -11,5 +11,5 @@ Du begynner med dine egne. Skriv et navn eller et sted for å finne noen andre. 
 - **Åpne tegningen** åpner registerets tegning i modulredigereren. Har du allerede modulen åpen med ulagrede endringer, fortsetter du med dem.
 - **Lag tegning**, for en modul uten, begynner med en mal med målene som registeret har.
 
-Når du er ferdig, trykker du på **Last opp til Modulregisteret** i panelet *Arkiv*. Har noen andre lagret en nyere tegning i mellomtiden, blir du spurt før den erstattes.
+Når du er ferdig, trykker du på **Last opp til Modulregisteret** i menyen *Fil*. Har noen andre lagret en nyere tegning i mellomtiden, blir du spurt før den erstattes.
 </registry>

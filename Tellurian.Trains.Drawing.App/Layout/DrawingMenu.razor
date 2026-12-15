@@ -1,0 +1,43 @@
+@* One menu of the menu bar above an editor (DrawingMenuBar): a button that opens a panel below it. A click outside or Escape
+   closes it, and so does a click on a button in it, unless the menu holds a form (KeepsOpen). The panel is always rendered,
+   hidden while the menu is closed, so that what is in it keeps its state. *@
+<div class="drawing-menu" @onkeydown="OnKey">
+    <button type="button" class="@(_isOpen ? "menu-button open" : "menu-button")" id="@Id" aria-haspopup="true" aria-expanded="@(_isOpen ? "true" : "false")" @onclick="Toggle">
+        @Label <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
+    </button>
+    @if (_isOpen)
+    {
+        <div class="menu-backdrop" @onclick="Close"></div>
+    }
+    <div class="menu-panel" id="@($"{Id}-panel")" role="dialog" aria-label="@Label" hidden="@(!_isOpen)" @onclick="ClickedInside">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    private bool _isOpen;
+
+    /// <summary>The id of the menu's button; its panel has the id with <c>-panel</c> after it.</summary>
+    [Parameter, EditorRequired] public string Id { get; set; } = default!;
+
+    [Parameter, EditorRequired] public string Label { get; set; } = default!;
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Whether the menu stays open when something in it is clicked, as for a form.</summary>
+    [Parameter] public bool KeepsOpen { get; set; }
+
+    private void Toggle() => _isOpen = !_isOpen;
+
+    private void Close() => _isOpen = false;
+
+    private void ClickedInside(MouseEventArgs e)
+    {
+        if (!KeepsOpen) _isOpen = false;
+    }
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") _isOpen = false;
+    }
+}

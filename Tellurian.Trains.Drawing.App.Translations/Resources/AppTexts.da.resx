@@ -338,6 +338,8 @@
   <data name="EndProfilesNotInCatalogue" xml:space="preserve"><value>Endeprofiler i dette modul, som ikke er i dit katalog: {0}.</value></data>
   <data name="EditAsDraft" xml:space="preserve"><value>Redigér</value></data>
   <data name="ArchivePane" xml:space="preserve"><value>Arkiv</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>Filer</value></data>
+  <data name="DrawingMenus" xml:space="preserve"><value>Menuer for tegningen</value></data>
   <data name="EditPane" xml:space="preserve"><value>Redigér</value></data>
   <data name="EpTool_UpperEdge" xml:space="preserve"><value>Overkant</value></data>
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Klik på endeprofilens overkant fra venstre mod højre; tryk Enter for at afslutte. Siderne følger det første og sidste punkt.</value></data>
@@ -821,6 +823,7 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Tilføj efter mål</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Tilføjer det midt i lokalet, og du skriver placering og størrelse i stedet for at klikke.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Placér moduler</value></data>
+  <data name="LayoutJoiningPane" xml:space="preserve"><value>Sammenkobling</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Strækninger</value></data>
   <data name="AddModules" xml:space="preserve"><value>Tilføj moduler</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Strækning {0}</value></data>
@@ -921,7 +924,6 @@
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Skinnerne ligger {2} mm højere på {1} end på {0}. Justér benene.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Der er et mellemrum på {2} mm og {3}° mellem {0} og {1}.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} er koblet til med sin {1}, som dets tegning ikke længere har.</value></data>
-  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} har mistet sin plads, fordi de ender, det var koblet til med, er ændret. Tag det ud, og placér det igen.</value></data>
   <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} og {1} står oven i hinanden.</value></data>
   <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} går gennem en væg eller står uden for lokalet.</value></data>
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>

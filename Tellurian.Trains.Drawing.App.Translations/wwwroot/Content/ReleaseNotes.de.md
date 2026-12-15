@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## Version 0.25.0
+Veröffentlicht am 2026-12-15
+- Jeder Editor hat eine Menüleiste über der Zeichnung. *Datei* enthält, was der Bereich *Archiv* hatte, Speichern, Speichern unter…, Entwurf verwerfen und den Rest, und *Drucken*. *Eigenschaften* enthält, was du festlegst, wenn du eine Zeichnung beginnst, und selten änderst, etwa Name und Besitzer eines Moduls oder den Raum einer Anlagenzeichnung. Der Bereich *Archiv*, die Bereiche *Anlage* und *Module platzieren* der Anlagenzeichnung und der Bereich *Eigenschaften* des Moduls sind weg, sodass die Bereiche der Zeichnung selbst dienen.
+- In einer Anlagenzeichnung sind *Rückgängig* und *Wiederholen* in der Menüleiste, und wie ein gewählter Stoß oder ein freies Ende passt, steht im Bereich *Verbindung*, der nur dann erscheint. Die Strecken kommen direkt nach der Zeichnung, die nicht platzierten Module danach.
+- In einer Anlagenzeichnung ist ein Modul entweder in der Anlage oder in der Liste der nicht platzierten Module, nie dazwischen. Ein Modul, das nicht mehr platziert werden kann, etwa eines, das allein in einer eigenen Strecke geblieben ist, oder eines, dessen Ende aus seiner Zeichnung verschwunden ist, kommt zurück in die Liste der nicht platzierten Module, auch in einer früher gespeicherten Zeichnung. Die anderen bleiben, wo sie stehen. Der Hinweis, dass ein Modul seinen Platz verloren hat, entfällt.
+
 ## Version 0.24.1
 Veröffentlicht am 2026-12-15
 - Jedes Ende eines Moduls hat einen Buchstaben, A, B, C …, der im Moduleditor und in Anlagenzeichnungen daneben steht. In einer Anlagenzeichnung wird ein Ende nur mit seinem Buchstaben benannt, zum Beispiel *Charlottendal, C*, sodass du nicht mehr raten musst, welches Ende gemeint ist. Ein Kopfstück, das ein Gleis erreicht, bekommt seinen Buchstaben auch, bevor es ein Endprofil hat.

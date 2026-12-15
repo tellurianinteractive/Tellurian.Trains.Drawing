@@ -342,7 +342,7 @@ public sealed class LayoutDrawingTests
 
         var editor = Open(context, draft.Id);
         editor.Find("#save-to-layout").Click();
-        editor.WaitForAssertion(() => Assert.Contains("didn't allow the upload (Not authorised)", editor.Find(".archive-pane .error").TextContent));
+        editor.WaitForAssertion(() => Assert.Contains("didn't allow the upload (Not authorised)", editor.Find(".drawing-notices .error").TextContent));
 
         Assert.AreEqual(before, context.Workbench.Drafts[id].Json);
         Assert.IsNull(registry[CurveId].Module.Note);
@@ -360,7 +360,7 @@ public sealed class LayoutDrawingTests
 
         var editor = Open(context, draft.Id);
         editor.Find("#save-to-layout").Click();
-        editor.WaitForAssertion(() => Assert.Contains("could not be read back", editor.Find(".archive-pane .error").TextContent));
+        editor.WaitForAssertion(() => Assert.Contains("could not be read back", editor.Find(".drawing-notices .error").TextContent));
         Assert.IsNull(Saved(context, id).Layout.Modules.Single().Module.Note);
         Assert.AreEqual(1, context.Workbench.Drafts[draft.Id].Revision, "kept with the revision the Registry has");
 
@@ -489,6 +489,6 @@ public sealed class LayoutDrawingTests
         using var context = new AppTestContext();
         var (id, _) = WithPlan(context);
         var page = Open(context, id);
-        Layout.HelpTests.AssertPaneHelp(page, ("archive", "Archive"), ("layoutmodules", "Modules"), ("layoutproperties", "Layout"));
+        Layout.HelpTests.AssertPaneHelp(page, ("archive", "File"), ("layoutmodules", "Modules"), ("layoutproperties", "Layout"));
     }
 }

@@ -1,5 +1,11 @@
 # Versjonsmerknader
 
+## Versjon 0.25.0
+Utgitt 2026-12-15
+- Hver redigering har en menylinje over tegningen. *Fil* har det panelet *Arkiv* hadde, Lagre, Lagre som…, Forkast utkastet og resten, og *Skriv ut*. *Egenskaper* har det du angir når du begynner på en tegning og sjelden endrer, for eksempel en moduls navn og eiere eller lokalet en anleggstegning bruker. Panelet *Arkiv*, anleggstegningens paneler *Anlegg* og *Plassere moduler* og modulens panel *Egenskaper* er borte, så panelene er for selve tegningen.
+- I en anleggstegning er *Angre* og *Gjør om* i menylinjen, og hvordan en valgt skjøt eller fri ende passer, vises i panelet *Sammenkobling*, som bare vises da. Linjene kommer rett etter tegningen og modulene som ikke er plassert, etter dem.
+- I en anleggstegning er en modul enten i anlegget eller i listen over moduler som ikke er plassert, aldri midt imellom. En modul som ikke lenger kan plasseres, for eksempel en som er blitt alene i en egen linje, eller en der en ende har forsvunnet fra tegningen, går tilbake til listen over moduler som ikke er plassert, også i en tegning som er lagret tidligere. De andre blir stående der de står. Meldingen om at en modul har mistet plassen sin, finnes ikke lenger.
+
 ## Versjon 0.24.1
 Utgitt 2026-12-15
 - Hver ende av en modul har en bokstav, A, B, C …, som står ved den i moduleditoren og i anleggstegninger. I en anleggstegning kalles en ende bare ved bokstaven sin, for eksempel *Charlottendal, C*, så du ikke lenger må gjette hvilken ende som menes. En endeplate som et spor når, får bokstaven sin også før den har en endeprofil.

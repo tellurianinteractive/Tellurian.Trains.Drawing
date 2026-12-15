@@ -4,6 +4,8 @@ Modules are joined end to end, as they are when the layout is set up. You place 
 
 The quickest way is to drag the modules into order in the lists under *Lines*. You can also build in the drawing, as described here.
 
+The *Joining* pane appears while a joint or a free end is chosen: it shows how a joint fits, and lets you join an end to another free end or split a joint.
+
 ## Build the layout
 
 1. Press **Place** beside a module in the list of modules. Begin with one whose place is given, often the largest station. It comes in the middle of what is shown; drag it to its place, or type where it is in the *Selected module* pane.
@@ -16,13 +18,13 @@ A module with three or more ends has a **+** at each of them. Work outwards from
 
 - **Drag a module**, or the anchor mark, to move everything that is joined to it.
 - **Turn the group** by dragging the round arrow that stands out from its anchor module. It turns around that module, held at every 15°; the angle is shown while you turn. You can do both at any time while the layout grows. A locked group has no round arrow.
-- **Click a joint** to see how it fits, to **split** it there, or to **insert** a module from the list between the two.
+- **Click a joint**, and the *Joining* pane shows how it fits; there you can **split** it, or **insert** a module from the list between the two.
 - **Click a module** to turn it around, move it along the line or take it out, in the *Selected module* pane.
-- **Undo** takes back one change at a time. **Deselect** (Escape) chooses nothing.
+- **Undo**, in the menu bar above the drawing, takes back one change at a time, also with Ctrl+Z; **Redo**, Ctrl+Y, does it again. Escape chooses nothing.
 
 ## Several groups
 
-A module is always joined to the line. For a separate line, drag it to the box at the bottom under *Lines*. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end**.
+A module is always joined to the line. For a separate line, drag it to the box at the bottom under *Lines*. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end** in the *Joining* pane.
 
 Two ends of the same group can be joined too, to close a loop or let a branch rejoin. Nothing moves then, and the gap that is left is checked.
 
@@ -37,4 +39,4 @@ Two ends of the same group can be joined too, to close a loop or let a branch re
 
 ## Print
 
-**Print** gives the locality with all modules on one page, with the set-up measures and the joints that need attention.
+**Print**, in the *File* menu, gives the locality with all modules on one page, with the set-up measures and the joints that need attention.

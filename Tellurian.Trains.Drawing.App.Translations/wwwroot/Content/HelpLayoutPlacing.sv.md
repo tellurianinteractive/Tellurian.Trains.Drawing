@@ -4,6 +4,8 @@ Moduler kopplas ände mot ände, som när banan byggs upp. Du placerar en modul 
 
 Snabbast är att dra modulerna i ordning i listorna under *Linjer*. Du kan också bygga i ritningen, som beskrivs här.
 
+Panelen *Koppling* visas medan en skarv eller en fri ände är vald: den visar hur en skarv passar, och låter dig koppla en ände till en annan fri ände eller dela en skarv.
+
 ## Bygg banan
 
 1. Tryck på **Placera** vid en modul i listan över moduler. Börja med en vars plats är given, ofta den största stationen. Den hamnar mitt i det som visas; dra den till sin plats, eller skriv var den är i panelen *Vald modul*.
@@ -16,13 +18,13 @@ En modul med tre eller fler ändar har ett **+** vid var och en. Arbeta utåt fr
 
 - **Dra en modul**, eller ankarmärket, för att flytta allt som sitter ihop med den.
 - **Vrid gruppen** genom att dra i den runda pilen som sticker ut från dess ankarmodul. Den vrids runt den modulen och hålls kvar vid var 15:e grad; vinkeln visas medan du vrider. Du kan göra båda när som helst medan banan växer. En låst grupp har ingen rund pil.
-- **Klicka på en skarv** för att se hur den passar, för att **dela** där eller för att **sätta in** en modul från listan mellan de två.
+- **Klicka på en skarv**, så visar panelen *Koppling* hur den passar; där kan du **dela** den eller **sätta in** en modul från listan mellan de två.
 - **Klicka på en modul** för att vända den, flytta den längs linjen eller ta ut den, i panelen *Vald modul*.
-- **Ångra** tar tillbaka en ändring i taget. **Välj bort** (Escape) väljer bort allt.
+- **Ångra**, i menyraden ovanför ritningen, tar tillbaka en ändring i taget, även med Ctrl+Z; **Gör om**, Ctrl+Y, gör den igen. Escape väljer bort allt.
 
 ## Flera grupper
 
-En modul kopplas alltid till linjen. Vill du ha en separat linje drar du den till rutan längst ner under *Linjer*. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände**.
+En modul kopplas alltid till linjen. Vill du ha en separat linje drar du den till rutan längst ner under *Linjer*. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände** i panelen *Koppling*.
 
 Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga eller låta en gren gå ihop igen. Då flyttas inget, och glappet som blir kvar kontrolleras.
 
@@ -37,4 +39,4 @@ Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga elle
 
 ## Skriv ut
 
-**Skriv ut** ger lokalen med alla moduler på en sida, med uppbyggnadsmåtten och de skarvar som behöver uppmärksamhet.
+**Skriv ut**, i menyn *Arkiv*, ger lokalen med alla moduler på en sida, med uppbyggnadsmåtten och de skarvar som behöver uppmärksamhet.

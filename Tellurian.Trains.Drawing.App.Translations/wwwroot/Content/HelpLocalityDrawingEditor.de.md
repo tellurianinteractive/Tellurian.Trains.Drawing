@@ -22,7 +22,8 @@ Punkte rasten an einem Raster der gewählten Größe ein, 0,1 m, wenn du nichts 
 
 - **Rückgängig** und **Wiederholen**, auch mit Strg+Z und Strg+Y.
 - **Löschen** entfernt die Auswahl, auch mit der Entf-Taste.
-- **Drucken** druckt die Raumzeichnung auf einer Seite im Querformat, mit Größe und Bodenflächen.
+
+**Drucken** im Menü *Datei* druckt die Raumzeichnung auf einer Seite im Querformat, mit Größe und Bodenflächen.
 
 ## In der Zeichnung bewegen
 

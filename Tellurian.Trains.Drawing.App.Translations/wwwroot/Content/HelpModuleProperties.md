@@ -1,6 +1,6 @@
 # Properties
 
-Identify the module by its prefix and number, by a name, or by both.
+Identify the module by its prefix and number, by a name, or by both, in the *Properties* menu above the drawing.
 
 - **Prefix** and **Number**, e.g. *SFjä 0012*: the letters the owner marks modules with, and the owner's number of the module. For a FREMO module they are the owner's FREMO prefix and the FREMO module number. A number needs the prefix.
 - **Name**: needed when the module has no number.

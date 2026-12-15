@@ -1,6 +1,8 @@
 # Arkiv
 
-Panelen *Arkiv* visar ritningens namn och typ, filen den öppnades från eller senast sparades i, och om filen har dina senaste ändringar.
+Menyn *Arkiv* finns i menyraden ovanför ritningen, bredvid ritningens namn. Den visar ritningens namn och typ, filen den öppnades från eller senast sparades i, och om filen har dina senaste ändringar.
+
+Meddelanden från sparandet, som ett fel eller ändprofiler som inte finns i din katalog, visas strax under menyraden, där de står kvar när menyn stängs. <registry>Det gör också de från uppladdning till Modulregistret, och valet av vad ritningen är där.</registry>
 
 ## Knappar
 
@@ -11,18 +13,19 @@ Panelen *Arkiv* visar ritningens namn och typ, filen den öppnades från eller s
 - <registry>**Ladda upp till Modulregistret**, för en lokalritning av en av registrets möteslokaler, sparar ritningen där som en ny revision, och i din katalog. Registret måste tillåta dig att redigera lokalen.</registry>
 - <registry>**Ladda upp till Modulregistret**, för en modul som är registrets, sparar ritningen där som en ny revision. Registret måste tillåta dig att redigera modulen.</registry>
 - <registry>**Spara i Modulregistret som…**, när ritningen inte säger vad den är av, låter dig välja en ändprofil, en möteslokal eller en av dina moduler som finns där. Ritningen läggs till den, eller ersätter den som finns, och får dess namn. Knappen visas när du har en API-nyckel i *Inställningar*.</registry>
+- **Skriv ut** skriver ut ritningen på en sida.
 - **Släng utkastet** tar bort utkastet från den här webbläsaren och går tillbaka till startsidan. Filen påverkas inte. Finns det osparade ändringar får du frågan först.
 
 ## En modul i en banritning
 
-När du öppnar en modul från en banritning visar panelen vilken, och har en knapp som tar dina ändringar tillbaka dit. <registry>En modul som kommer från Modulregistret sparas då först där, och läses tillbaka.</registry>
+När du öppnar en modul från en banritning visar menyn vilken, och har en knapp som tar dina ändringar tillbaka dit. <registry>En modul som kommer från Modulregistret sparas då först där, och läses tillbaka.</registry>
 
 ## Utkast och filer
 
-Medan du arbetar sparas varje ändring i den här webbläsaren som ett utkast; raden längst ner i panelen visar när det har skett. Ett utkast är pågående arbete: spara ritningen i en fil för att behålla den och dela den. *Osparade ändringar* betyder att filen ännu inte har dina senaste ändringar.
+Medan du arbetar sparas varje ändring i den här webbläsaren som ett utkast; texten bredvid ritningens namn i menyraden visar när det har skett. Ett utkast är pågående arbete: spara ritningen i en fil för att behålla den och dela den. *Osparade ändringar* betyder att filen ännu inte har dina senaste ändringar.
 
 ## Ändprofiler i moduler
 
-En modulfil har en egen kopia av varje ändprofil som den använder, så att andra kan rita den. När du öppnar en modul och en ändprofil som den använder har ändrats i din katalog, får modulen den nya versionen, och panelen visar vilka ändprofiler som har uppdaterats. Spara modulen för att behålla dem i dess fil.
+En modulfil har en egen kopia av varje ändprofil som den använder, så att andra kan rita den. När du öppnar en modul och en ändprofil som den använder har ändrats i din katalog, får modulen den nya versionen, och ett meddelande under menyraden visar vilka ändprofiler som har uppdaterats. Spara modulen för att behålla dem i dess fil.
 
 <registry>Att ladda upp till Modulregistret är frivilligt. Att spara till en fil räcker alltid: filen kan delas på vilket sätt som helst och öppnas eller importeras av andra.</registry>

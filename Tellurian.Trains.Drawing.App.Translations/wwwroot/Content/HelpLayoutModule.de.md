@@ -13,7 +13,7 @@ Hier korrigierst du ein Modul der Anlagenzeichnung oder zeichnest eines, das kei
 
 ## Ein Modul bearbeiten
 
-**Modul bearbeiten** öffnet es im Moduleditor. Wenn du fertig bist, drücke die Schaltfläche oben im Bereich *Archiv*:
+**Modul bearbeiten** öffnet es im Moduleditor. Wenn du fertig bist, drücke die Schaltfläche oben im Menü *Datei*:
 
 - **Anlagenzeichnung aktualisieren**, für ein Modul aus einer Datei: Die Kopie in der Anlagenzeichnung bekommt deine Änderungen. Speichere das Modul auch in seiner Datei, wenn sie dort erhalten bleiben sollen.
 - <registry>**Im Modulregister speichern und Anlagenzeichnung aktualisieren**, für ein Modul, das du von einem Treffen geholt hast: Die Zeichnung wird im Modulregister als neue Revision gespeichert und dann zurückgelesen, damit die Anlagenzeichnung genau das hat, was das Register hat. Du musst das Modul dort bearbeiten dürfen. Speichert das Register sie nicht, bleibt die Anlagenzeichnung unverändert; bitte den Besitzer des Moduls, es zu korrigieren.</registry>

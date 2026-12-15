@@ -1,6 +1,6 @@
 # Egenskaper
 
-Identifiera modulen med prefix och nummer, med ett namn, eller med båda.
+Identifiera modulen med prefix och nummer, med ett namn, eller med båda, i menyn *Egenskaper* ovanför ritningen.
 
 - **Prefix** och **Nummer**, t.ex. *SFjä 0012*: bokstäverna som ägaren märker sina moduler med, och ägarens nummer på modulen. För en FREMO-modul är de ägarens FREMO-prefix och FREMO-modulnumret. Ett nummer kräver prefixet.
 - **Namn**: behövs när modulen saknar nummer.

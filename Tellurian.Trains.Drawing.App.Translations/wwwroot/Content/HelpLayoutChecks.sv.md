@@ -12,7 +12,7 @@ Det som hittas när de placerade modulerna kontrolleras, en stund efter varje ä
 
 - skarvar som behöver skruvtvingar, eller där ändprofilerna skiljer sig
 - två moduler ihopkopplade med varandra som båda har färre än två ben, så att de inte kan stå. En modul utan ben kan kopplas ihop med en med två. Ange antalet ben i modulens egenskaper där uppskattningen är fel.
-- en gång mellan två moduler som är smalare än den minsta bredden, mätt från operatörsytorna där modulerna har sådana. Den minsta bredden anger du i panelen *Bana*.
+- en gång mellan två moduler som är smalare än den minsta bredden, mätt från operatörsytorna där modulerna har sådana. Den minsta bredden anger du i menyn *Egenskaper*.
 - en operatörsyta som överlappar en annan, en annan modul, en vägg eller ett hinder
 
 Vrån mellan moduler som är kopplade nära varandra är ingen gång, och avståndet från en modul till en vägg kontrolleras inte.

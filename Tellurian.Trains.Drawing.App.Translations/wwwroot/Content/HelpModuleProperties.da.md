@@ -1,6 +1,6 @@
 # Egenskaber
 
-Identificer modulet med præfiks og nummer, med et navn eller med begge dele.
+Identificer modulet med præfiks og nummer, med et navn eller med begge dele, i menuen *Egenskaber* over tegningen.
 
 - **Præfiks** og **Nummer**, f.eks. *SFjä 0012*: bogstaverne, som ejeren mærker sine moduler med, og ejerens nummer på modulet. For et FREMO-modul er de ejerens FREMO-præfiks og FREMO-modulnummeret. Et nummer kræver præfikset.
 - **Navn**: nødvendigt, når modulet ikke har et nummer.

@@ -29,9 +29,6 @@ public enum LayoutFindingCode
     /// <summary>An end that a joint names isn't drawn, so the module can't be placed.</summary>
     ExitNotDrawn,
 
-    /// <summary>A module is in a line but can't be placed, as the ends it is joined by have changed.</summary>
-    ModuleNotPlaced,
-
     /// <summary>A module stands on another one (VA-6).</summary>
     ModulesOverlap,
 

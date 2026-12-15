@@ -22,7 +22,8 @@ Points snap to a grid of the chosen size, 0.1 m unless you choose another, which
 
 - **Undo** and **Redo**, also with Ctrl+Z and Ctrl+Y.
 - **Delete** removes what is selected, also with the Delete key.
-- **Print** prints the locality drawing on a landscape page, with its size and floor areas.
+
+**Print**, in the *File* menu, prints the locality drawing on a landscape page, with its size and floor areas.
 
 ## Moving around
 

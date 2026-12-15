@@ -4,6 +4,8 @@ Module werden Ende an Ende verbunden, wie beim Aufbau der Anlage. Du platzierst 
 
 Am schnellsten geht es, wenn du die Module in den Listen unter *Strecken* in die richtige Reihenfolge ziehst. Du kannst auch in der Zeichnung bauen, wie hier beschrieben.
 
+Der Bereich *Verbindung* erscheint, solange ein Stoß oder ein freies Ende gewählt ist: Er zeigt, wie ein Stoß passt, und lässt dich ein Ende mit einem anderen freien Ende verbinden oder einen Stoß trennen.
+
 ## Die Anlage aufbauen
 
 1. Drücke **Platzieren** neben einem Modul in der Liste der Module. Beginne mit einem, dessen Platz feststeht, oft dem größten Bahnhof. Es kommt in die Mitte des gezeigten Ausschnitts; ziehe es an seinen Platz oder gib im Bereich *Ausgewähltes Modul* ein, wo es steht.
@@ -16,13 +18,13 @@ Ein Modul mit drei oder mehr Enden hat an jedem ein **+**. Arbeite von allen End
 
 - **Ziehe ein Modul** oder das Ankersymbol, um alles zu verschieben, was mit ihm verbunden ist.
 - **Drehe die Gruppe**, indem du am runden Pfeil ziehst, der von ihrem Ankermodul absteht. Sie dreht sich um dieses Modul und rastet alle 15° ein; der Winkel wird beim Drehen angezeigt. Beides geht jederzeit, während die Anlage wächst. Eine gesperrte Gruppe hat keinen runden Pfeil.
-- **Klicke auf einen Stoß**, um zu sehen, wie er passt, um dort zu **trennen** oder um ein Modul aus der Liste dazwischen **einzufügen**.
+- **Klicke auf einen Stoß**, und der Bereich *Verbindung* zeigt, wie er passt; dort kannst du ihn **trennen** oder ein Modul aus der Liste dazwischen **einfügen**.
 - **Klicke auf ein Modul**, um es im Bereich *Ausgewähltes Modul* umzudrehen, entlang der Strecke zu verschieben oder herauszunehmen.
-- **Rückgängig** nimmt eine Änderung nach der anderen zurück. **Auswahl aufheben** (Escape) wählt alles ab.
+- **Rückgängig** in der Menüleiste über der Zeichnung nimmt eine Änderung nach der anderen zurück, auch mit Strg+Z; **Wiederholen**, Strg+Y, macht sie wieder. Escape wählt alles ab.
 
 ## Mehrere Gruppen
 
-Ein Modul wird immer an die Strecke angesetzt. Für eine separate Strecke ziehst du es in das Feld ganz unten unter *Strecken*. Ziehe eine Gruppe so, dass ein freies Ende nahe an ein freies Ende einer anderen kommt, und sie werden beim Loslassen verbunden; ein grüner Ring zeigt, wo. Oder wähle ein freies Ende und ein anderes unter **Oder mit einem anderen freien Ende verbinden**.
+Ein Modul wird immer an die Strecke angesetzt. Für eine separate Strecke ziehst du es in das Feld ganz unten unter *Strecken*. Ziehe eine Gruppe so, dass ein freies Ende nahe an ein freies Ende einer anderen kommt, und sie werden beim Loslassen verbunden; ein grüner Ring zeigt, wo. Oder wähle ein freies Ende und ein anderes unter **Oder mit einem anderen freien Ende verbinden** im Bereich *Verbindung*.
 
 Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu schließen oder einen Zweig wieder auf die Strecke treffen zu lassen. Dann bewegt sich nichts, und der verbleibende Spalt wird geprüft.
 
@@ -37,4 +39,4 @@ Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu s
 
 ## Drucken
 
-**Drucken** ergibt den Raum mit allen Modulen auf einer Seite, mit den Aufbaumaßen und den Stößen, die Aufmerksamkeit brauchen.
+**Drucken** im Menü *Datei* ergibt den Raum mit allen Modulen auf einer Seite, mit den Aufbaumaßen und den Stößen, die Aufmerksamkeit brauchen.

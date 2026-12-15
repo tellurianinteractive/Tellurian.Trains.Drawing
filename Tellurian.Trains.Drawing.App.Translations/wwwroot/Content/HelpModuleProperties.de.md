@@ -1,6 +1,6 @@
 # Eigenschaften
 
-Kennzeichne das Modul mit Kürzel und Nummer, mit einem Namen oder mit beidem.
+Kennzeichne das Modul im Menü *Eigenschaften* über der Zeichnung mit Kürzel und Nummer, mit einem Namen oder mit beidem.
 
 - **Kürzel** und **Nummer**, z. B. *SFjä 0012*: die Buchstaben, mit denen der Besitzer seine Module kennzeichnet, und seine Nummer des Moduls. Bei einem FREMO-Modul sind es das FREMO-Kürzel des Besitzers und die FREMO-Modulnummer. Eine Nummer braucht das Kürzel.
 - **Name**: nötig, wenn das Modul keine Nummer hat.

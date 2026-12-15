@@ -338,6 +338,8 @@
   <data name="EndProfilesNotInCatalogue" xml:space="preserve"><value>Endprofile dieses Moduls, die nicht in deinem Katalog sind: {0}.</value></data>
   <data name="EditAsDraft" xml:space="preserve"><value>Bearbeiten</value></data>
   <data name="ArchivePane" xml:space="preserve"><value>Archiv</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>Datei</value></data>
+  <data name="DrawingMenus" xml:space="preserve"><value>Menüs für die Zeichnung</value></data>
   <data name="EditPane" xml:space="preserve"><value>Bearbeiten</value></data>
   <data name="EpTool_UpperEdge" xml:space="preserve"><value>Oberkante</value></data>
   <data name="UpperEdgeHelp" xml:space="preserve"><value>Klicke die Punkte der Oberkante des Endprofils von links nach rechts an; Eingabe beendet. Die Seiten folgen dem ersten und letzten Punkt.</value></data>
@@ -821,6 +823,7 @@
   <data name="AddByMeasures" xml:space="preserve"><value>Nach Maß hinzufügen</value></data>
   <data name="AddByMeasuresHelp" xml:space="preserve"><value>Fügt es in der Mitte des Raums hinzu, und du gibst Position und Größe ein, statt sie zu klicken.</value></data>
   <data name="LayoutPlacingPane" xml:space="preserve"><value>Module platzieren</value></data>
+  <data name="LayoutJoiningPane" xml:space="preserve"><value>Verbindung</value></data>
   <data name="LayoutOrderPane" xml:space="preserve"><value>Strecken</value></data>
   <data name="AddModules" xml:space="preserve"><value>Module hinzufügen</value></data>
   <data name="LineNumber" xml:space="preserve"><value>Strecke {0}</value></data>
@@ -921,7 +924,6 @@
   <data name="LayoutFinding_HeightStep" xml:space="preserve"><value>Die Schienen liegen auf {1} {2} mm höher als auf {0}. Stelle die Beine nach.</value></data>
   <data name="LayoutFinding_ClosureGap" xml:space="preserve"><value>Zwischen {0} und {1} ist ein Spalt von {2} mm und {3}°.</value></data>
   <data name="LayoutFinding_ExitNotDrawn" xml:space="preserve"><value>{0} ist hier angesetzt: {1}. Dieses Ende gibt es in seiner Zeichnung nicht mehr.</value></data>
-  <data name="LayoutFinding_ModuleNotPlaced" xml:space="preserve"><value>{0} hat seinen Platz verloren, weil sich die Enden geändert haben, an denen es angesetzt war. Nimm es heraus und platziere es erneut.</value></data>
   <data name="LayoutFinding_ModulesOverlap" xml:space="preserve"><value>{0} und {1} stehen aufeinander.</value></data>
   <data name="LayoutFinding_OutsideWalls" xml:space="preserve"><value>{0} geht durch eine Wand oder steht außerhalb des Raums.</value></data>
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} steht auf: {1}.</value></data>

@@ -66,7 +66,6 @@ public static class LayoutCheck
             if (check.HeightStep is double step && Math.Abs(step) > plan.Settings.Height) yield return Found(LayoutFindingCode.HeightStep, step);
             if (joint.Closure is { IsWithin: false } closure) yield return Found(LayoutFindingCode.ClosureGap, closure.Gap.Distance, Math.Abs(closure.Gap.Dθ.Signed.Degrees));
         }
-        foreach (var moduleId in scene.Unplaced) yield return new(LayoutFindingCode.ModuleNotPlaced, moduleId, plan.Locality.Outline.Start);
         foreach (var exit in scene.Connections.MissingExits)
             yield return new(LayoutFindingCode.ExitNotDrawn, exit.ModuleId, scene.Find(exit.ModuleId)?.Placement.Apply(Point.Origin) ?? plan.Locality.Outline.Start, Exit: exit);
     }

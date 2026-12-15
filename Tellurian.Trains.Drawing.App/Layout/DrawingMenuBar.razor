@@ -1,0 +1,50 @@
+@* The menu bar above an editor, for what concerns the drawing as a whole and is seldom changed: File, with saving, sharing and
+   printing it, and Properties, with what it is called and what it is set up with. The editor's panes are for the drawing itself. *@
+<nav class="drawing-menubar" aria-label="@T["DrawingMenus"]">
+    <DrawingMenu Id="file-menu" Label="@T["FileMenu"]">
+        <HelpButton For="Archive" Title="@T["FileMenu"]" />
+        @File
+    </DrawingMenu>
+    @if (Properties is not null)
+    {
+        <DrawingMenu Id="properties-menu" Label="@T["Properties"]" KeepsOpen="true">
+            <div class="menu-form">
+                @Properties
+            </div>
+        </DrawingMenu>
+    }
+    @Tools
+    <span class="drawing-menubar-title">
+        <b>@Title</b>
+        @if (Status is not null)
+        {
+            <span class="detail" id="autosave">@Status</span>
+        }
+    </span>
+</nav>
+@if (Notices is not null)
+{
+    <div class="drawing-notices">
+        @Notices
+    </div>
+}
+
+@code {
+    /// <summary>The File menu: saving, sharing, printing and throwing away the draft.</summary>
+    [Parameter, EditorRequired] public RenderFragment File { get; set; } = default!;
+
+    /// <summary>The Properties menu: the drawing's name and what it is set up with; none when there are none to edit.</summary>
+    [Parameter] public RenderFragment? Properties { get; set; }
+
+    /// <summary>What saving and sharing tell, below the menu bar, where it stays when a menu closes.</summary>
+    [Parameter] public RenderFragment? Notices { get; set; }
+
+    /// <summary>Buttons beside the menus, such as Undo and Redo.</summary>
+    [Parameter] public RenderFragment? Tools { get; set; }
+
+    /// <summary>The drawing's name.</summary>
+    [Parameter] public string? Title { get; set; }
+
+    /// <summary>Whether the drawing is kept in the browser, or why not.</summary>
+    [Parameter] public string? Status { get; set; }
+}

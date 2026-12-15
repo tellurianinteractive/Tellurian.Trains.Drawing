@@ -13,7 +13,7 @@ Här rättar du en modul i banritningen, eller ritar en som saknar ritning.
 
 ## Redigera en modul
 
-**Redigera modulen** öppnar den i modulredigeraren. När du är klar trycker du på knappen överst i panelen *Arkiv*:
+**Redigera modulen** öppnar den i modulredigeraren. När du är klar trycker du på knappen överst i menyn *Arkiv*:
 
 - **Uppdatera banritningen**, för en modul från en fil: kopian i banritningen får dina ändringar. Spara modulen i dess fil också om de ska behållas där.
 - <registry>**Spara i Modulregistret och uppdatera banritningen**, för en modul som du hämtat från en träff: ritningen sparas i Modulregistret som en ny revision och läses sedan tillbaka, så att banritningen har precis det som registret har. Du måste få redigera modulen där. Sparar registret den inte ändras inte banritningen; be modulens ägare att rätta den.</registry>

@@ -11,5 +11,5 @@ Du begynder med dine egne. Skriv et navn eller en by for at finde en anden. Modu
 - **Åbn tegningen** åbner registrets tegning i moduleditoren. Har du allerede modulet åbent med ikke-gemte ændringer, fortsætter du med dem.
 - **Opret tegning**, til et modul uden, begynder med en skabelon med de mål, registret har.
 
-Når du er færdig, trykker du på **Upload til Modulregistret** i panelet *Arkiv*. Har en anden gemt en nyere tegning imens, bliver du spurgt, før den erstattes.
+Når du er færdig, trykker du på **Upload til Modulregistret** i menuen *Filer*. Har en anden gemt en nyere tegning imens, bliver du spurgt, før den erstattes.
 </registry>

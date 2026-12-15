@@ -13,7 +13,7 @@ Her retter du en modul i anleggstegningen, eller tegner en som ikke har tegning.
 
 ## Rediger en modul
 
-**Rediger modulen** åpner den i modulredigereren. Når du er ferdig, trykker du på knappen øverst i panelet *Arkiv*:
+**Rediger modulen** åpner den i modulredigereren. Når du er ferdig, trykker du på knappen øverst i menyen *Fil*:
 
 - **Oppdater anleggstegningen**, for en modul fra en fil: kopien i anleggstegningen får endringene dine. Lagre også modulen i filen sin hvis de skal beholdes der.
 - <registry>**Lagre i Modulregisteret og oppdater anleggstegningen**, for en modul du har hentet fra et treff: tegningen lagres i Modulregisteret som en ny revisjon og leses deretter tilbake, slik at anleggstegningen har nøyaktig det registeret har. Du må ha lov til å redigere modulen der. Lagrer registeret den ikke, endres ikke anleggstegningen; be modulens eier om å rette den.</registry>

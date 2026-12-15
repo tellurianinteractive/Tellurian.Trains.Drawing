@@ -22,7 +22,8 @@ Punkter festes til et rutenett med valgt størrelse, 0,1 m hvis du ikke velger n
 
 - **Angre** og **Gjør om**, også med Ctrl+Z og Ctrl+Y.
 - **Slett** sletter det merkede, også med Delete-tasten.
-- **Skriv ut** skriver ut lokaletegningen på en side i liggende format, med størrelse og gulvarealer.
+
+**Skriv ut**, i menyen *Fil*, skriver ut lokaletegningen på en side i liggende format, med størrelse og gulvarealer.
 
 ## Å bevege seg i tegningen
 

@@ -1,14 +1,16 @@
 # Lokale
 
-Når ingenting er merket, viser panelet selve lokalet:
+Lokalets egne egenskaper er i menyen *Egenskaper* over tegningen:
 
 - **Navn**, **Adresse** og **Merknad**.
 - **Minste gangbredde**: den smaleste gangen anleggstegninger i dette lokalet skal la være. 0 bruker minste frie avstand i anleggstegningens standard.
 - **Endringslogg**: hvem som har lagret lokaletegningen, og når.
 
+Endringer gjelder med en gang og kan angres.
+
 ## Merkede elementer
 
-Merk noe i tegningen for å endre det; panelet får da navnet på det.
+Merk noe i tegningen for å endre det i panelet ved siden av, som da får navnet på det. Panelet vises bare mens noe er merket.
 
 - **Hindring**, en søyle eller inventar: type og etikett, og målene.
 - **Dør**: dør eller nødutgang, etikett og bredde. Kryss av for *Moduler kan bæres inn og ut her* ved dørene modulene bæres gjennom; de får en blå dobbeltpil. Velg veggen, og skriv inn avstandene langs veggen fra hjørnene til åpningens kanter. *Fritt foran* er hvor langt inn i lokalet området foran døren skal holdes fritt.

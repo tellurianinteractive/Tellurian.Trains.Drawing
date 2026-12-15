@@ -11,5 +11,5 @@ Du börjar med dina egna. Skriv ett namn eller en ort för att hitta någon anna
 - **Öppna ritningen** öppnar registrets ritning i modulredigeraren. Har du redan modulen öppen med osparade ändringar fortsätter du med dem.
 - **Skapa ritning**, för en modul som saknar, utgår från en mall med måtten som registret har.
 
-När du är klar trycker du på **Ladda upp till Modulregistret** i panelen *Arkiv*. Har någon annan sparat en nyare ritning under tiden får du frågan innan den ersätts.
+När du är klar trycker du på **Ladda upp till Modulregistret** i menyn *Arkiv*. Har någon annan sparat en nyare ritning under tiden får du frågan innan den ersätts.
 </registry>

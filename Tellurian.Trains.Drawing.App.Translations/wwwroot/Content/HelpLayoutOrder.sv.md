@@ -3,7 +3,7 @@
 Här byggs banan: varje linje är en lista över sina moduler i den ordning de står, och ritningen följer listorna.
 
 - **Dra en modul** uppåt eller nedåt till en annan plats i sin linje, eller till en annan linje. Ett blått streck visar var den hamnar.
-- **Dra in en modul** från listan över moduler till vänster, och tillbaka dit för att ta ut den. Eller välj en modul i en linje och tryck på **Sätt in** vid en annan, som då hamnar efter den.
+- **Dra in en modul** från listan över moduler till höger, och tillbaka dit för att ta ut den. Eller välj en modul i en linje och tryck på **Sätt in** vid en annan, som då hamnar efter den.
 - **↑** och **↓** flyttar en modul ett steg, även på en pekskärm, där det inte går att dra. **⇄** vänder den. **✕** tar ut den, och linjen sluter sig.
 - **Välj änden**: klicka på en modul, och välj under **Kopplad till** vilken ände den är kopplad till, t.ex. en av en stations tre ändar. Den flyttas dit, med det som sitter ihop med den på dess andra sida. *Inget, står för sig själv* lossar den.
 - **Börja en separat linje** genom att dra en modul till rutan längst ner. Den är inte kopplad till de andra, och du drar och vrider den till sin plats i ritningen.

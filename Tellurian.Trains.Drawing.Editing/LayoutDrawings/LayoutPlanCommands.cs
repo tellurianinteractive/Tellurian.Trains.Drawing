@@ -319,7 +319,42 @@ public static class LayoutPlanCommands
     }
 
     private static EditCommand<LayoutDrawing> Command(string description, Func<LayoutDrawing, bool> change) =>
-        new(description, plan => plan.EditedPlan() is var edited && change(edited) ? edited : plan);
+        new(description, plan => plan.EditedPlan() is var edited && change(edited) ? Freed(edited) : plan);
+
+    private static LayoutDrawing Freed(LayoutDrawing plan)
+    {
+        FreeUnplaced(plan);
+        return plan;
+    }
+
+    /// <summary>
+    /// Takes every module that is in a line but can't be placed, since nothing places its group or an end it is joined by is gone from
+    /// its drawing, out of the lines, so that it is among the modules not in the layout. A module is either placed in the layout or not
+    /// in it, never in between. The other modules stay where they are. True when one was taken out.
+    /// </summary>
+    public static bool FreeUnplaced(LayoutDrawing plan)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        var joints = LayoutJoints.Of(plan.Layout);
+        var placed = PlacementsOf(plan, joints);
+        var lost = joints.Members.Where(m => !placed.ContainsKey(m)).ToList();
+        return lost.Count > 0 && Change(plan, edited =>
+        {
+            foreach (var id in lost) edited.RemoveModule(id);
+            return true;
+        });
+    }
+
+    /// <summary>
+    /// <paramref name="after"/>, or a copy of it with the modules that can't be placed taken out of the lines (<see cref="FreeUnplaced"/>):
+    /// for an editor, after any change.
+    /// </summary>
+    public static LayoutDrawing WithoutUnplaced(LayoutDrawing before, LayoutDrawing after)
+    {
+        ArgumentNullException.ThrowIfNull(after);
+        var edited = after.EditedPlan();
+        return FreeUnplaced(edited) ? edited : after;
+    }
 
     /// <summary>
     /// Changes the joints of <paramref name="plan"/>, and keeps what isn't concerned standing: the group of <paramref name="fixedModule"/>

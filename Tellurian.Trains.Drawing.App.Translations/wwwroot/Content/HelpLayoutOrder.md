@@ -3,7 +3,7 @@
 The layout is built here: each line is a list of its modules in the order they stand, and the drawing follows the lists.
 
 - **Drag a module** up or down to another place in its line, or to another line. A blue bar shows where it is put.
-- **Drag a module in** from the list of modules to the left, and back there to take it out. Or choose a module in a line and press **Insert** beside another one, which is then put after it.
+- **Drag a module in** from the list of modules to the right, and back there to take it out. Or choose a module in a line and press **Insert** beside another one, which is then put after it.
 - **↑** and **↓** move a module one step, also on a touch screen, where dragging isn't possible. **⇄** turns it around. **✕** takes it out, and the line closes up.
 - **Choose the end**: click a module, and choose under **Joined to** which end it is joined to, e.g. one of the three ends of a station. It moves there, with what is joined to it on its other side. *Nothing, stands by itself* parts it.
 - **Start a separate line** by dragging a module to the box at the bottom. It isn't joined to the others, and you drag and turn it to its place in the drawing.

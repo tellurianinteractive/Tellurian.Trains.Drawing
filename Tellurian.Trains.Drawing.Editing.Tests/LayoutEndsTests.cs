@@ -124,4 +124,20 @@ public sealed class LayoutEndsTests
             shown.Exits.Select(e => (e.PlateId, e.Label)).ToList());
         Assert.IsTrue(shown.Exits.All(e => e.Label.Length > 0));
     }
+    [TestMethod]
+    public void AModuleIsInTheLayoutOrNotNeverInBetween()
+    {
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslöv H0.layoutdrawing.json")));
+        plan.Layout.CompleteEnds();
+        var duckUnder = Id(plan, "Dubbelduckunder");
+        var before = LayoutScene.Of(plan).Modules.ToDictionary(m => m.Id, m => m.Placement);
+        Assert.IsTrue(LayoutJoints.Of(plan.Layout).Members.Contains(duckUnder) && !before.ContainsKey(duckUnder), "saved in a line of its own, without an anchor");
+
+        Assert.IsTrue(LayoutPlanCommands.FreeUnplaced(plan));
+
+        var scene = LayoutScene.Of(plan);
+        Assert.IsFalse(plan.Layout.Lines.Any(l => l.Entries.Any(e => e.ModuleId == duckUnder)), "among the modules not in the layout");
+        Assert.IsTrue(scene.Connections.Members.All(m => scene.Find(m) is not null), "every module in a line is placed");
+        foreach (var module in scene.Modules) Assert.IsTrue(before[module.Id].IsCloseTo(module.Placement), "the others stay where they are");
+    }
 }

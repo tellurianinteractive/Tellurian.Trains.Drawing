@@ -12,7 +12,7 @@ Det, der findes, når de placerede moduler kontrolleres kort efter hver ændring
 
 - samlinger, der kræver skruetvinger, eller hvor endeprofilerne er forskellige
 - to moduler samlet med hinanden, som begge har færre end to ben, så de ikke kan stå. Et modul uden ben kan samles med et med to. Angiv antallet af ben i modulets egenskaber, hvor skønnet er forkert.
-- en gang mellem to moduler, der er smallere end den mindste bredde, målt fra operatørområderne, hvor modulerne har dem. Den mindste bredde angiver du i panelet *Anlæg*.
+- en gang mellem to moduler, der er smallere end den mindste bredde, målt fra operatørområderne, hvor modulerne har dem. Den mindste bredde angiver du i menuen *Egenskaber*.
 - et operatørområde, der overlapper et andet, et andet modul, en væg eller en forhindring
 
 Krogen mellem moduler, der er koblet tæt på hinanden, er ikke en gang, og afstanden fra et modul til en væg kontrolleres ikke.

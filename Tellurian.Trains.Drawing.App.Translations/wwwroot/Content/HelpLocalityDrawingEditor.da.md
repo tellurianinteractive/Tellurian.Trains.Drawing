@@ -22,7 +22,8 @@ Punkter fastgøres til et gitter af den valgte størrelse, 0,1 m, hvis du ikke v
 
 - **Fortryd** og **Gentag**, også med Ctrl+Z og Ctrl+Y.
 - **Slet** sletter det markerede, også med Delete-tasten.
-- **Udskriv** udskriver lokaletegningen på en side i liggende format, med størrelse og gulvarealer.
+
+**Udskriv**, i menuen *Filer*, udskriver lokaletegningen på en side i liggende format, med størrelse og gulvarealer.
 
 ## At bevæge sig i tegningen
 
