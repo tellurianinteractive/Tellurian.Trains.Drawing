@@ -306,7 +306,7 @@ public sealed class LayoutPlacingTests
     public void AnEndOnTheLowerSideIsCalledByItsLetterOnly()
     {
         using var context = new AppTestContext();
-        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslövshallen.locality.json")));
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslövshallen.layoutdrawing.json")));
         plan.Layout.CompleteEnds();
         var station = plan.Layout.Modules.Single(m => m.Module.Name == "Charlottendal");
         var lower = station.Module.Drawing.Exit("C")!;

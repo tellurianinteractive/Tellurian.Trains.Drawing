@@ -3,6 +3,7 @@
 ## Versjon 0.24.1
 Utgitt 2026-12-15
 - Hver ende av en modul har en bokstav, A, B, C …, som står ved den i moduleditoren og i anleggstegninger. I en anleggstegning kalles en ende bare ved bokstaven sin, for eksempel *Charlottendal, C*, så du ikke lenger må gjette hvilken ende som menes. En endeplate som et spor når, får bokstaven sin også før den har en endeprofil.
+- En tegning lagres aldri i en fil for en annen type tegning, for eksempel en anleggstegning i en lokaletegnings fil: du blir spurt hvor den skal lagres, med et navn av riktig type.
 - Versjonsmerknadene nevner ikke lenger endringer som senere ble endret igjen.
 
 ## Versjon 0.24.0

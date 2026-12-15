@@ -3,6 +3,7 @@
 ## Version 0.24.1
 Veröffentlicht am 2026-12-15
 - Jedes Ende eines Moduls hat einen Buchstaben, A, B, C …, der im Moduleditor und in Anlagenzeichnungen daneben steht. In einer Anlagenzeichnung wird ein Ende nur mit seinem Buchstaben benannt, zum Beispiel *Charlottendal, C*, sodass du nicht mehr raten musst, welches Ende gemeint ist. Ein Kopfstück, das ein Gleis erreicht, bekommt seinen Buchstaben auch, bevor es ein Endprofil hat.
+- Eine Zeichnung wird nie in einer Datei einer anderen Art von Zeichnung gespeichert, etwa eine Anlagenzeichnung in der Datei einer Raumzeichnung: Du wirst gefragt, wo sie gespeichert werden soll, mit einem Namen ihrer eigenen Art.
 - Die Versionshinweise erwähnen keine Änderungen mehr, die später wieder geändert wurden.
 
 ## Version 0.24.0

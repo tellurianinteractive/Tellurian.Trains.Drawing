@@ -150,9 +150,12 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
         // A file opened at an earlier schema version and not edited is written at the current one too.
         var current = ModuleDrawFiles.AtCurrentVersion(draft.Json);
         var json = userName is null ? current : DrawingRevisionLog.Record(current, userName, DateOnly.FromDateTime(now.ToLocalTime().DateTime));
-        var saved = await files.SaveAsync(json, SuggestedFileName(draft), draft.HandleId, saveAs, cancellationToken);
+        // A file named for another kind of drawing, e.g. a locality drawing picked when a layout drawing was first saved, is never
+        // written again: the user is asked where to save, with a name of the drawing's own kind.
+        var isOtherKind = IsNamedForOtherKind(draft);
+        var saved = await files.SaveAsync(json, SuggestedFileName(draft), isOtherKind ? null : draft.HandleId, saveAs || isOtherKind, cancellationToken);
         if (saved is null) return null;
-        var updated = draft with { Json = json, FileName = saved.Name, SavedName = draft.Name, HandleId = saved.HandleId ?? (files.CanSaveInPlace ? draft.HandleId : null), HasUnsavedChanges = false, Modified = now };
+        var updated = draft with { Json = json, FileName = saved.Name, SavedName = draft.Name, HandleId = saved.HandleId ?? (files.CanSaveInPlace && !isOtherKind ? draft.HandleId : null), HasUnsavedChanges = false, Modified = now };
         await workbench.SaveDraftAsync(updated, cancellationToken);
         if (updated.Id != original.Id) await workbench.DeleteDraftAsync(original.Id, cancellationToken);
         await workbench.AddRecentFileAsync(new() { Id = draft.Id, Kind = draft.Kind, Name = draft.Name, FileName = saved.Name, HandleId = updated.HandleId, Used = now }, cancellationToken);
@@ -202,12 +205,21 @@ public sealed class DrawingDocuments(IFileService files, IWorkbench workbench, T
 
     /// <summary>
     /// The previous file name, so the browser can offer to replace the old file, or one made from the drawing's name,
-    /// e.g. <c>Club hall.locality.json</c>. A legacy or former extension in the previous name becomes the current one.
+    /// e.g. <c>Club hall.locality.json</c>. A legacy or former extension in the previous name becomes the current one. A
+    /// previous name of another kind of drawing (<see cref="IsNamedForOtherKind"/>) isn't used.
     /// </summary>
     public static string SuggestedFileName(Draft draft)
     {
-        if (!string.IsNullOrWhiteSpace(draft.FileName)) return DrawingFileFormat.WithCurrentExtension(draft.FileName, draft.Kind);
+        ArgumentNullException.ThrowIfNull(draft);
+        if (!string.IsNullOrWhiteSpace(draft.FileName) && !IsNamedForOtherKind(draft)) return DrawingFileFormat.WithCurrentExtension(draft.FileName, draft.Kind);
         var name = new string([.. draft.Name.Trim().Select(c => char.IsControl(c) || InvalidFileNameCharacters.Contains(c) ? '-' : c)]);
         return $"{(name.Length == 0 ? draft.Kind.ToString() : name)}{DrawingFileFormat.Extension(draft.Kind)}";
+    }
+
+    /// <summary>Whether the draft's file is named for another kind of drawing, e.g. a layout drawing in a <c>.locality.json</c> file.</summary>
+    public static bool IsNamedForOtherKind(Draft draft)
+    {
+        ArgumentNullException.ThrowIfNull(draft);
+        return draft.FileName is { } name && DrawingFileFormat.KindOf(name) is { } kind && kind != draft.Kind;
     }
 }

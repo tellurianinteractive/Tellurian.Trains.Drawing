@@ -20,7 +20,7 @@
     <Compile Include="..\TestData\TestCatalogue.cs" Link="TestData\TestCatalogue.cs" />
     <EmbeddedResource Include="..\TestData\ModulesRegistry.catalogue.json" LogicalName="ModulesRegistry.catalogue.json" />
     <None Include="..\TestData\ImportedModules.layoutdrawing.json" Link="TestData\ImportedModules.layoutdrawing.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\TestData\Grimslövshallen.locality.json" Link="TestData\Grimslövshallen.locality.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\TestData\Grimslövshallen.layoutdrawing.json" Link="TestData\Grimslövshallen.layoutdrawing.json" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Tellurian.Trains.Drawing.TestData" />
   </ItemGroup>
 

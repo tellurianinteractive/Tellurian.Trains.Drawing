@@ -3,6 +3,7 @@
 ## Release 0.24.1
 Released 2026-12-15
 - Every end of a module has a letter, A, B, C …, written at it in the module editor and in layout drawings. In a layout drawing an end is called by its letter alone, e.g. *Charlottendal, C*, so you no longer have to guess which end is meant. An end plate that a track reaches gets its letter also before it has an end profile.
+- A drawing is never saved in a file of another kind of drawing, such as a layout drawing in a locality drawing's file: you are asked where to save it, with a name of its own kind.
 - The release notes no longer mention changes that were later changed again.
 
 ## Release 0.24.0

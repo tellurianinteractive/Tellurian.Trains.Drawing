@@ -3,6 +3,7 @@
 ## Version 0.24.1
 Udgivet 2026-12-15
 - Hver ende af et modul har et bogstav, A, B, C …, der står ved den i moduleditoren og i anlægstegninger. I en anlægstegning kaldes en ende kun ved sit bogstav, for eksempel *Charlottendal, C*, så du ikke længere skal gætte, hvilken ende der menes. En endeplade, som et spor når, får sit bogstav, også før den har en endeprofil.
+- En tegning gemmes aldrig i en fil til en anden slags tegning, fx en anlægstegning i en lokaletegnings fil: du bliver spurgt, hvor den skal gemmes, med et navn af den rette slags.
 - Versionsnoterne nævner ikke længere ændringer, der senere blev ændret igen.
 
 ## Version 0.24.0

@@ -113,6 +113,20 @@ public sealed class DrawingDocumentsTests
     }
 
     [TestMethod]
+    public async Task AFileOfAnotherKindOfDrawingIsNeverWrittenAgain()
+    {
+        var (_, json) = TestDrawings.LocalityDrawing();
+        var files = new FakeFileService { FilesToOpen = [new("club.layoutdrawing.json", json, "h1")] };
+        var documents = Documents(files);
+        var draft = (await documents.OpenAsync()).Drafts.Single();
+
+        await documents.SaveAsync(draft.Id, saveAs: false);
+
+        var (_, suggested, handle, saveAs) = files.Saves.Single();
+        Assert.AreEqual((".locality.json", null, true), (suggested[suggested.IndexOf('.')..], handle, saveAs), "asked where to save, with a name of its own kind");
+    }
+
+    [TestMethod]
     public async Task SaveInPlaceClearsUnsavedChanges()
     {
         var (_, json) = TestDrawings.LocalityDrawing();
@@ -372,6 +386,7 @@ public sealed class DrawingDocumentsTests
     [DataRow("Club hall", "old.hall.json", "old.locality.json")]
     [DataRow("Club hall", "old.HALL.JSON", "old.locality.json")]
     [DataRow("Club hall", "mine.json", "mine.json")]
+    [DataRow("Club hall", "Club layout.layoutdrawing.json", "Club hall.locality.json", DisplayName = "a file of another kind of drawing")]
     public void SuggestedFileNames(string name, string? fileName, string expected)
     {
         var draft = new Draft { Id = Guid.NewGuid(), Kind = DrawingFileKind.Locality, Name = name, Json = "{}", FileName = fileName, Modified = default };

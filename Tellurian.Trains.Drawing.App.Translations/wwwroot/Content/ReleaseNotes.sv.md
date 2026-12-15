@@ -3,6 +3,7 @@
 ## Version 0.24.1
 Utgiven 2026-12-15
 - Varje ände av en modul har en bokstav, A, B, C …, som skrivs vid den i modulredigeraren och i banritningar. I en banritning kallas en ände bara vid sin bokstav, till exempel *Charlottendal, C*, så du behöver inte längre gissa vilken ände som menas. En ändplatta som ett spår når får sin bokstav även innan den har en ändprofil.
+- En ritning sparas aldrig i en fil för en annan sorts ritning, till exempel en banritning i en lokalritnings fil: du får frågan var den ska sparas, med ett namn av rätt sort.
 - Versionsnyheterna nämner inte längre ändringar som senare ändrats igen.
 
 ## Version 0.24.0
