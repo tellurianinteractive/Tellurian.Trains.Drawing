@@ -858,6 +858,9 @@
   <data name="AnchorLocked" xml:space="preserve"><value>Gruppen er låst på plassen sin</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>venstre ende</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>høyre ende</value></data>
+  <data name="LayoutEnd_Up" xml:space="preserve"><value>øvre ende</value></data>
+  <data name="LayoutEnd_Down" xml:space="preserve"><value>nedre ende</value></data>
+  <data name="LayoutEnd_Undefined" xml:space="preserve"><value>ende</value></data>
   <data name="ReferenceCentre" xml:space="preserve"><value>{0}, midten</value></data>
   <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, venstre hjørne</value></data>
   <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, høyre hjørne</value></data>

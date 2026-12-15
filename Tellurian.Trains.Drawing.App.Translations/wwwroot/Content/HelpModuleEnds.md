@@ -9,7 +9,9 @@ The *Ends* pane shows each end of the module and its end profile.
 
 ## End plates without end profiles
 
-A module can be drawn with its end plates before it has end profiles: on the *New module* page, choose *None yet: end plates only* and give the width of the plates. Each plate is then listed here as **End plate 1**, **End plate 2**.
+A module can be drawn with its end plates before it has end profiles: on the *New module* page, choose *None yet: end plates only* and give the width of the plates. A plate that no track reaches yet is listed here as **End plate 1**, **End plate 2**.
+
+Each end has a letter, A, B, C …, written at it inside the module, and listed here as e.g. **End C**. In a layout drawing, an end is called by its letter, so the letters in the drawing are those in the lists. An end plate gets its letter as soon as a track reaches it, also before it has an end profile.
 
 - Click an end plate in the drawing to select it, and choose its end profile here. Choose *No end profile* to take it away again.
 - **From upper edge** places the end profile along its plate, to fractions of a millimetre: how far the end profile's upper edge is from the module's upper edge. The upper edge is the same side of the module at both ends, the top edge when the module is drawn with its first end to the left, so you measure the same way at every end. A plate's first end profile is placed at the upper edge, at 0, and another end profile chosen in its place keeps its distance.

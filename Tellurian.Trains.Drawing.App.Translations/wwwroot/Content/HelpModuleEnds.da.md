@@ -9,7 +9,9 @@ Panelet *Ender* viser modulets ender og deres endeprofiler.
 
 ## Endeplader uden endeprofiler
 
-Et modul kan tegnes med sine endeplader, før det har endeprofiler: vælg *Ingen endnu: kun endeplader* på siden *Nyt modul*, og angiv pladernes bredde. Hver plade vises så her som **Endeplade 1**, **Endeplade 2**.
+Et modul kan tegnes med sine endeplader, før det har endeprofiler: vælg *Ingen endnu: kun endeplader* på siden *Nyt modul*, og angiv pladernes bredde. En plade, som intet spor når endnu, vises her som **Endeplade 1**, **Endeplade 2**.
+
+Hver ende har et bogstav, A, B, C …, der står ved den inde i modulet og vises her som for eksempel **Ende C**. I en anlægstegning kaldes en ende ved sit bogstav, så bogstaverne i tegningen er dem i listerne. En endeplade får sit bogstav, så snart et spor når den, også før den har en endeprofil.
 
 - Klik på en endeplade i tegningen for at markere den, og vælg dens endeprofil her. Vælg *Ingen endeprofil* for at fjerne den igen.
 - **Fra øverste kant** placerer endeprofilen langs pladen, på brøkdele af en millimeter: hvor langt endeprofilens øverste kant ligger fra modulets øverste kant. Øverste kant er samme side af modulet i begge ender, overkanten når modulet tegnes med sin første ende til venstre, så du måler på samme måde i hver ende. En plades første endeprofil placeres ved øverste kant, på 0, og en anden endeprofil, der vælges i dens sted, beholder sin afstand.

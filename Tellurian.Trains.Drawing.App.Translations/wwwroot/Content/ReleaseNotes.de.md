@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.24.1
+Veröffentlicht am 2026-12-15
+- Jedes Ende eines Moduls hat einen Buchstaben, A, B, C …, der im Moduleditor und in Anlagenzeichnungen daneben steht. In einer Anlagenzeichnung wird ein Ende nur mit seinem Buchstaben benannt, zum Beispiel *Charlottendal, C*, sodass du nicht mehr raten musst, welches Ende gemeint ist. Ein Kopfstück, das ein Gleis erreicht, bekommt seinen Buchstaben auch, bevor es ein Endprofil hat.
+- Die Versionshinweise erwähnen keine Änderungen mehr, die später wieder geändert wurden.
+
 ## Version 0.24.0
 Veröffentlicht am 2026-12-15
 - Ein Modul hat eine Zahl von Beinen, in seinen Eigenschaften. Leer gelassen, wird sie geschätzt: keine für ein Duck-under oder ein Modul kürzer als 500 mm, sonst vier.
@@ -8,7 +13,7 @@ Veröffentlicht am 2026-12-15
 ## Version 0.23.2
 Veröffentlicht am 2026-12-15
 - Im Moduleditor steht *Kein Endprofil* an erster Stelle in der Liste der Endprofile eines Kopfstücks, wo es leicht zu finden ist, wenn du eines entfernen willst.
-- Ein als *Künftige Erweiterung* markiertes Gleis wird wie jedes andere gezeichnet, mit einem Kreuz an seinem Ende am Kopfstück, das nicht mit anderen Modulen verbunden wird. Vorher war das ganze Gleis gestrichelt.
+- Ein als *Künftige Erweiterung* markiertes Gleis wird wie jedes andere gezeichnet, mit einem Kreuz an seinem Ende am Kopfstück, das nicht mit anderen Modulen verbunden wird.
 
 ## Version 0.23.1
 Veröffentlicht am 2026-12-14
@@ -21,7 +26,6 @@ Veröffentlicht am 2026-12-14
 Veröffentlicht am 2026-12-14
 - In einer Anlagenzeichnung zeigt *Verbunden mit* beim gewählten Modul unter *Strecken*, mit welchem Ende es verbunden ist, und du kannst jedes andere freie Ende wählen, z. B. eines der drei Enden eines Bahnhofs. Das Modul kommt sofort dorthin, mit allem, was mit ihm verbunden ist.
 - Ein hinzugefügtes Modul wird immer an die Strecke angesetzt. Das Feld für eine separate Strecke steht für sich, und jede Strecke hat ein eigenes Feld, um ein Modul am Ende anzusetzen.
-- Enden werden mit ihren Namen aus der Zeichnung des Moduls gezeigt, auch wenn du in der Zeichnung auf ein + zeigst.
 
 ## Version 0.22.0
 Veröffentlicht am 2026-12-14
@@ -38,7 +42,6 @@ Veröffentlicht am 2026-12-14
 
 ## Version 0.20.0
 Veröffentlicht am 2026-12-14
-- In einer Anlagenzeichnung werden die Module im Raum platziert. Drücke *Platzieren* neben einem Modul in der Liste und ziehe es an seinen Platz oder gib ein, wo es steht. Drücke dann *Ansetzen* neben dem nächsten: Es wird am gewählten freien Ende angesetzt, so gedreht, wie es am besten passt.
 - Ziehe ein Modul, um alles zu verschieben, was mit ihm verbunden ist. Klicke auf einen Stoß, um ihn zu trennen oder dort ein Modul einzufügen. Ein platziertes Modul kann umgedreht werden, den Platz mit seinem Nachbarn tauschen oder herausgenommen werden.
 - Jeder Stoß ist damit markiert, wie er passt, und *Prüfungen* listet auf, was nicht stimmt, etwa Module, die sich überlappen, und zu schmale Gänge.
 - *Reihenfolge der Module* listet die platzierten Module in der Reihenfolge auf, in der sie verbunden sind, mit ihren Zweigen.
@@ -52,7 +55,7 @@ Veröffentlicht am 2026-12-12
 
 ## Version 0.18.0
 Veröffentlicht am 2026-12-12
-- *Neue Anlagenzeichnung…* auf der Startseite: Wähle eine Raumzeichnung und füge Module aus Dateien, einem ZIP-Archiv oder einem Ordner hinzu. Wähle ein Modul aus, um es im Moduleditor zu korrigieren, und übernimm die Änderungen mit *Anlagenzeichnung aktualisieren*. Das Platzieren der Module im Raum kommt in einer späteren Version.
+- *Neue Anlagenzeichnung…* auf der Startseite: Wähle eine Raumzeichnung und füge Module aus Dateien, einem ZIP-Archiv oder einem Ordner hinzu. Wähle ein Modul aus, um es im Moduleditor zu korrigieren, und übernimm die Änderungen mit *Anlagenzeichnung aktualisieren*.
 - <registry>In einer Anlagenzeichnung holt *Von einem Treffen holen…* alle für ein Treffen angemeldeten Module, auch die ohne Zeichnung, die du zeichnen kannst. Ein korrigiertes Modul wird im Modulregister gespeichert und in die Anlagenzeichnung zurückgelesen.</registry>
 - <registry>*Module im Modulregister…* auf der Startseite: Suche einen Besitzer, öffne die Zeichnung eines Moduls aus dem Register oder erstelle eine fehlende, und lade sie hoch, ohne Dateien dazwischen.</registry>
 - <registry>*Im Modulregister speichern als…* im Bereich *Archiv* speichert eine eigene Zeichnung als die eines dort registrierten Endprofils, Moduls oder Treffpunkts.</registry>
@@ -69,7 +72,7 @@ Veröffentlicht am 2026-12-11
 - Auf einem Modul mit gezeichneten Gleisen, etwa einem aus einer DXF- oder SketchUp-Datei importierten, wird ein Endprofil, das du für ein Kopfstück wählst, hinzufügst oder änderst, dort platziert, wo seine Gleise auf die zum Kopfstück gezeichneten Gleise treffen, auch umgedreht, wenn es so passt. Ein Doppelgleis mit 46 mm und eines mit 57 mm auf demselben Kopfstück bekommen je ihr eigenes Endprofil.
 - *Internes Kopfstück* im Bereich *Enden*: für ein Kopfstück, das an ein bestimmtes anderes Modul angeschlossen wird, etwa den nächsten Teil eines Bahnhofs aus mehreren Modulen, ohne Norm-Endprofil. Es braucht kein Endprofil, und in einer Anlagenzeichnung wird der Stoß daran geprüft werden, ob die Gleise fluchten.
 - *Spurweite* im Bereich *Gleis*: die Spurweiten eines Gleises, etwa H0, H0m oder H0e, und zwei für ein Gleis mit gemischter Spurweite auf drei Schienen. Schmalspur wird heller gezeichnet.
-- *Künftige Erweiterung* im Bereich *Gleis*: Ein Gleis, das auf einem noch nicht gebauten Modul weitergehen soll, braucht dort, wo es an einem Kopfstück endet, kein Endprofil. Es wird gestrichelt gezeichnet.
+- *Künftige Erweiterung* im Bereich *Gleis*: Ein Gleis, das auf einem noch nicht gebauten Modul weitergehen soll, braucht dort, wo es an einem Kopfstück endet, kein Endprofil.
 - Beim Speichern einer Zeichnung, deren Datei auf der Festplatte geändert wurde, etwa von OneDrive, versucht die App zuerst noch einmal, sie an derselben Stelle zu speichern, und fragt nur dann, wo sie gespeichert werden soll, wenn das nicht gelingt.
 - SketchUp-Nutzer können das Werkzeug *skp2module* von der Seite *Modul aus DXF importieren* herunterladen und ihre SketchUp-Dateien darauf ziehen, um Modulzeichnungen zu bekommen.
 - Der Seitentitel ist in der Sprache, die du gewählt hast, auch auf Seiten, die keinen hatten, und die Seite für eine unbekannte Adresse ist übersetzt.
@@ -127,17 +130,15 @@ Veröffentlicht am 2026-11-30
 - Die Seite *Katalog* hat Reiter für *Normen* (jede mit ihren Zusätzen darunter), *Endprofile* (mit Ausnahmen) und *Räume* und ordnet alles nach Maßstab (der größte zuerst), dann Norm, dann Endprofil oder Raum, wie auch die Auswahllisten an anderen Stellen.
 - <registry>*Aus dem Modulregister holen* importiert sofort, ohne Vorschau zum Auswählen: Das Register ist die Wahrheit, und Fehler werden dort korrigiert.</registry>
 - *Speicher in diesem Browser* steht jetzt auf der Willkommensseite statt in den *Einstellungen*, weil er alle deine Daten im Browser betrifft: Entwürfe, zuletzt verwendete Dateien, Katalog und Einstellungen.
-- <registry>*Aus dem Modulregister holen* und *Ins Modulregister hochladen* brauchen deinen API-Schlüssel für das Modulregister in den *Einstellungen* und sind ohne ihn deaktiviert. Die Hilfe zu den *Einstellungen* erklärt, wie du einen Schlüssel bekommst: Ein Länderadministrator des Registers gibt deinem Konto API-Zugriff, und der Schlüssel steht dann in deinen Benutzereinstellungen dort.</registry>
 - <registry>Der Katalog hat *Räume*: *Aus dem Modulregister holen* bringt auch die Treffpunkte im Land aus den *Einstellungen* mit ihren Raumzeichnungen. *Zeichnung erstellen* zeichnet einen Raum, der noch keine Zeichnung hat, mit seinem Namen, seiner Adresse und seinem Verweis ins Register.</registry>
 - <registry>Eine Raumzeichnung kann mit *In meinem Katalog speichern* in deinem Katalog gespeichert werden, und die Zeichnung eines Treffpunkts des Registers mit *Ins Modulregister hochladen* hochgeladen werden, wenn das Register dir erlaubt, den Raum zu bearbeiten.</registry>
 - Ein Schraubenloch in einem Endprofil ist für eine *Verbindungsschraube* oder einen *Passstift* und kann als *optional* markiert werden, wenn die Norm es empfiehlt, aber nicht verlangt. Passstiftlöcher sind grau gefüllt, optionale Löcher gepunktet. Passstifte in früheren Dateien öffnen sich als Passstiftlöcher.
 - Eine Anlagenzeichnung zählt nur vorgeschriebene Löcher für Verbindungsschrauben, wenn sie prüft, ob zwei Enden verschraubt werden können, und jetzt reichen zwei übereinstimmende Löcher (bisher drei).
-- Eine Halle heißt jetzt *Raumzeichnung* und ein Hallenplan *Anlagenzeichnung*, mit denselben Begriffen wie in den anderen Tellurian-Trains-Apps.
 - Raumzeichnungen werden als *.locality.json* und Anlagenzeichnungen als *.layoutdrawing.json* gespeichert. Dateien mit dem Namen *.hall.json* oder *.hallplan.json* (bis Version 0.12) öffnen sich weiterhin und werden unter dem neuen Namen gespeichert.
 - Jede Datei, die der Modulzeichner speichert, enthält die Version des Modulzeichners, die sie gespeichert hat.
 - Das gemeinsame Modell, das Dateiformat und die Zeichnungsansichten kommen jetzt aus den Paketen Tellurian.Trains.Models, gemeinsam mit den anderen Tellurian-Trains-Apps. Dateien werden wie bisher gelesen und geschrieben.
 - Ein Endprofil oder eine Raumzeichnung, das bzw. die mit *Speichern unter…* unter einer neuen Bezeichnung oder einem neuen Namen gespeichert wird, wird ein neues Endprofil bzw. eine neue Raumzeichnung mit eigener Id, und beide erscheinen unter den zuletzt verwendeten Dateien. <registry>Die ursprüngliche Datei bleibt unverändert, und das Modulregister erhält das neue als neues Endprofil bzw. neue Raumzeichnung.</registry> Module behalten ihre Id.
-- Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Klicke im Moduleditor auf ein Kopfstück, wähle sein Endprofil im Bereich *Enden* und setze es mit *Mittellinie ab linker Ecke* millimetergenau auf das Kopfstück. Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein: Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden.
+- Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Klicke im Moduleditor auf ein Kopfstück und wähle sein Endprofil im Bereich *Enden*. Ein Endprofil darf schmaler oder breiter als sein Kopfstück sein: Der Teil außerhalb des Kopfstücks wird nicht gezeichnet und nicht geprüft, wenn Module in einer Anlagenzeichnung verbunden werden.
 - Ein anderes Endprofil an einem Ende behält die Breite des Kopfstücks; früher bekam das Modul die Breite des neuen Endprofils.
 - Ein Gleis eines Endprofils ist *Zweileiter*, *Dreileiter* oder *Zwei- und Dreileiter*: ein Dreileitergleis, auf dem auch Zweileiterfahrzeuge fahren können. Eine Anlagenzeichnung ist Zweileiter, wenn sie nicht Dreileiter angibt, und eine Zweileiteranlage nimmt Zwei- und Dreileitermodule nur, wenn sie sie zulässt. Stöße werden an beiden Enden gegen das Schienensystem der Anlage geprüft, und Module, die nicht zum Schienensystem der Anlage passen, werden gemeldet.
 - Die Menüleiste bleibt oben im Fenster, wenn du eine lange Seite scrollst.
@@ -169,7 +170,7 @@ Veröffentlicht am 2026-11-26
 Veröffentlicht am 2026-11-24
 - Die App hat keinen eigenen Katalog mehr: Der Katalog gehört dir. Importiere auf der Seite *Katalog* eine Katalogdatei (.catalogue.json), z. B. von deinem Verein; sie bringt ihre Maßstäbe, Normen, Zusätze und Kompatibilitätsausnahmen mit den Endprofilen mit, die du wählst. Jeder Eintrag kann geändert und gelöscht werden.
 - Endprofile in einem Modul, die deinem Katalog fehlen, werden im Bereich *Archiv* aufgelistet, wo du sie im Katalog speichern kannst.
-- Moduleditor, Bereich *Segmente*: *Anzahl Segmente* teilt das Modul in Segmente gleicher Länge entlang des Gleises, in einer Kurve auch mit gleichem Winkel. *Gleich lang machen* gleicht die Segmente an, die das Modul hat. Ein Stoß in einer Kurve kann auch über seinen *Winkel vom Anfang der Kurve* platziert werden.
+- Moduleditor, Bereich *Segmente*: *Anzahl Segmente* teilt das Modul in Segmente gleicher Länge entlang des Gleises, in einer Kurve auch mit gleichem Winkel. *Gleich lang machen* gleicht die Segmente an, die das Modul hat. Eine Segmentgrenze in einer Kurve kann auch über ihren *Winkel vom Anfang der Kurve* platziert werden.
 - Nur eine Betriebsstelle hat Gleise im Bereich *Gleise*; ein Streckenmodul bekommt keine, außer du fügst sie hinzu. Die Bezeichnung jedes Gleises steht in der Zeichnung.
 - Unter einem Titel mit Präfix, der schon sagt, wem das Modul gehört, werden die Namen der Besitzer weggelassen.
 - Tastenkürzel funktionieren in jedem Editor überall auf der Seite, außer während du in ein Feld schreibst: 1–9 wählen ein Werkzeug, 0 passt die Zeichnung in die Ansicht ein, Strg+Z und Strg+Y machen rückgängig und wiederholen, Entf löscht, die Pfeiltasten verschieben die Auswahl um 1 mm (10 mm mit Umschalt) und Esc bricht ab. Die Hilfe jedes Editors listet sie auf.
@@ -180,7 +181,7 @@ Veröffentlicht am 2026-11-24
 ## Version 0.9.0
 Veröffentlicht am 2026-11-18
 - Moduleditor: ein neuer Bereich *Enden*. Gib Ende A oder Ende B ein anderes Endprofil im Maßstab des Moduls, und das Modul wird damit neu gezeichnet. *Wenden* dreht das Kopfstück eines asymmetrischen Endprofils mit der anderen Seite nach außen; *Endewender* folgt von selbst.
-- *Kurve spiegeln* im Bereich *Bearbeiten* lässt ein gebogenes Modul in die andere Richtung drehen. Die Segmentstöße behalten ihre Lage entlang des Gleises; liegen die Gleise außerhalb der Mitte des Kopfstücks, wirst du vorher gefragt, da sich ihre Knicke verschieben.
+- *Kurve spiegeln* im Bereich *Bearbeiten* lässt ein gebogenes Modul in die andere Richtung drehen. Die Segmentgrenzen behalten ihre Lage entlang des Gleises; liegen die Gleise außerhalb der Mitte des Kopfstücks, wirst du vorher gefragt, da sich ihre Knicke verschieben.
 - Wenn du ein Modul öffnest, werden Endprofile aktualisiert, die sich in deinem Katalog geändert haben. Der Bereich *Archiv* zeigt, welche; speichere das Modul, damit sie in seiner Datei bleiben.
 - Der Titel einer Endprofilzeichnung lässt Wörter weg, die sich wiederholen, z. B. *FREMO/H0-RE B96L* statt *FREMO/H0-RE H0 FREMO H0 B96L*.
 - Hilfe: Ein *?* auf der Startseite, im Katalog, in den Einstellungen und in jedem Bereich der Editoren öffnet die Hilfe dazu, und viele Felder haben einen Hinweis darunter.
@@ -189,9 +190,9 @@ Veröffentlicht am 2026-11-18
 
 ## Version 0.8.0
 Veröffentlicht am 2026-11-17
-- Moduleditor: Teile ein Modul in Segmente. Wähle *Segmentstoß* und klicke dort, wo das Modul geteilt ist; dort wird ein gerader Stoß quer zum Gleis hinzugefügt. Die Segmente müssen nicht gleich lang sein, und ihre Länge entlang des Gleises wird angezeigt.
-- Wähle einen Stoß aus, um seinen genauen Abstand vom Anfang entlang des Gleises oder die genaue Lage jedes seiner Punkte einzugeben. Füge Punkte hinzu, damit der Stoß abknickt, und ziehe Stöße und Punkte in der Zeichnung; die Enden bleiben am Modulrand.
-- Stöße zwischen Segmenten passen immer; Endprofile werden nur dort verglichen, wo Module in einem Hallenplan aufeinandertreffen.
+- Moduleditor: Teile ein Modul in Segmente. Wähle *Segmentgrenze* und klicke dort, wo das Modul geteilt ist; dort wird eine gerade Segmentgrenze quer zum Gleis hinzugefügt. Die Segmente müssen nicht gleich lang sein, und ihre Länge entlang des Gleises wird angezeigt.
+- Wähle eine Segmentgrenze aus, um ihren genauen Abstand vom Anfang entlang des Gleises oder die genaue Lage jedes ihrer Punkte einzugeben. Füge Punkte hinzu, damit die Segmentgrenze abknickt, und ziehe Segmentgrenzen und Punkte in der Zeichnung; die Enden bleiben am Modulrand.
+- Segmente passen immer zueinander; Endprofile werden nur dort verglichen, wo Module in einer Anlagenzeichnung aufeinandertreffen.
 - Die Kennzeichnung des Moduls wird neben der Zeichnung geändert und kann rückgängig gemacht werden.
 
 ## Version 0.7.2
@@ -206,20 +207,20 @@ Veröffentlicht am 2026-11-17
 
 ## Version 0.7.0
 Veröffentlicht am 2026-11-17
-- Halleneditor: *Neue Halle…* auf der Startseite beginnt mit einem Rechteck. Zeichne andere Wände, ziehe Ecken und Wände oder gib die Ecken, Wandlängen und Bögen im Bereich *Wände* ein. Hallenmaße sind in Metern; du kannst auch z. B. 450 mm eingeben.
+- Raumzeichnungseditor: *Neue Raumzeichnung…* auf der Startseite beginnt mit einem Rechteck. Zeichne andere Wände, ziehe Ecken und Wände oder gib die Ecken, Wandlängen und Bögen im Bereich *Wände* ein. Die Maße sind in Metern; du kannst auch z. B. 450 mm eingeben.
 - Füge runde und eckige Säulen, Einbauten, Türen, Notausgänge und Sperrflächen hinzu. Wähle etwas aus, um seine Größe mit den Griffen zu ändern, und ziehe darin, um es zu verschieben. Ein Fangraster, 0,1 m, wenn du kein anderes wählst, macht Rechtecke leicht.
 - Türen bleiben in ihrer Wand. Eine ausgewählte Tür zeigt ihre Abstände von den Ecken bis zur Öffnung, die du auch eingeben kannst.
 - Markiere die Türen, durch die Module hinein- und hinausgetragen werden können; sie bekommen einen blauen Doppelpfeil. Notausgänge sind grün, mit einem Notausgangszeichen, das zum Ausgang zeigt. Beschriftungen sind immer oben lesbar.
-- Die Halle zeigt ihre Bodenfläche und ihre nutzbare Bodenfläche: ohne Säulen, Einbauten, die Flächen, die vor Türen frei bleiben müssen, und Sperrflächen.
-- *Drucken* druckt die Halle auf einer Seite im Querformat, mit ihrer Größe und den Bodenflächen in der Mitte.
+- Die Raumzeichnung zeigt ihre Bodenfläche und ihre nutzbare Bodenfläche: ohne Säulen, Einbauten, die Flächen, die vor Türen frei bleiben müssen, und Sperrflächen.
+- *Drucken* druckt die Raumzeichnung auf einer Seite im Querformat, mit ihrer Größe und den Bodenflächen in der Mitte.
 - Zahlen werden so angezeigt und eingegeben, wie deine Sprache sie schreibt, z. B. 12,5 auf Deutsch und 12.5 auf Englisch.
 - Eine Schaltfläche in der oberen rechten Ecke jeder Zeichnung zeigt wieder die ganze Zeichnung, auch bei Modulzeichnungen.
 
 ## Version 0.6.0
 Veröffentlicht am 2026-11-16
 - Neues Modul: Ende B kann ein anderes Endprofil als Ende A haben, auch von einer anderen Norm im selben Maßstab, zum Beispiel FREMO an einem Ende und MMM am anderen. Markiere das Modul als Endewender, wenn ein asymmetrisches Endprofil die Seite wechselt. Ein asymmetrisches Endprofil wie FREMO-H0-B96 wird jetzt an Ende B gespiegelt, sodass die hohe Seite auf derselben Seite des Gleises bleibt und zwei solche Module ohne Abweichungen passen.
-- Modulzeichnungen zeigen die Art des Endprofils wie DWG- und SKP-Zeichnungen: Die Form des Endprofils wird an jedem Ende ins Modul geklappt, dunkel, wo das Profil über Schienenoberkante liegt, und hell, wo es darunter liegt. Der Name des Endprofils steht entlang jedes Endes im Modul. Bezeichnungen und Pfeile der Enden werden nicht mehr gezeichnet.
-- Endprofile haben einen Kurznamen, zum Beispiel *B96*, der in Modulzeichnungen angezeigt wird. Ohne Kurznamen wird die Bezeichnung angezeigt. Die eingebauten FREMO-Endprofile haben die Kurznamen *B96*, *B96f* und *2E96*.
+- Modulzeichnungen zeigen die Art des Endprofils wie DWG- und SKP-Zeichnungen: Die Form des Endprofils wird an jedem Ende ins Modul geklappt, dunkel, wo das Profil über Schienenoberkante liegt, und hell, wo es darunter liegt. Der Name des Endprofils steht entlang jedes Endes im Modul.
+- Endprofile haben einen Kurznamen, zum Beispiel *B96*, der in Modulzeichnungen angezeigt wird. Ohne Kurznamen wird die Bezeichnung angezeigt.
 - Modulzeichnungen füllen das Fenster, mit den Dateiaktionen daneben, und lassen sich drucken: *Drucken* druckt die Zeichnung allein mit dem Namen des Moduls, eingepasst in eine Seite im Querformat.
 - Ein Modul wird durch das FREMO-Kürzel des Besitzers und eine FREMO-Nummer bezeichnet, zum Beispiel *SFjä 012*, durch einen Namen oder durch beides. Eine FREMO-Nummer braucht das Kürzel; ohne Nummer braucht das Modul einen Namen. Du kannst auch den vollständigen Namen des Besitzers angeben; das kann jemand anderes sein als du. Du gibst sie unter *Neues Modul* ein und änderst sie im Bereich *Eigenschaften* neben der Modulzeichnung. Die App zeigt die FREMO-Bezeichnung zusammen mit dem Namen.
 - Die FREMO-Bezeichnung des Moduls, zum Beispiel *SFjä 7900*, oder sonst sein Name steht auf dem Modul, mit dem Namen des Besitzers in kleinerer Schrift darunter. Der Text verläuft entlang des Gleises, mittig zwischen den Enden, oberhalb des Gleises, so wie du ihn liest.
@@ -253,11 +254,10 @@ Veröffentlicht am 2026-11-15
 - Eine Informationsseite beim Start der App, die auch über „Modulzeichner“ im oberen Menü geöffnet wird.
 - Editor für Endprofile: Zeichne die Oberkante des Endprofils nach einer bemaßten Zeichnung mit Linien, Bögen und Rundungen (mit der Seite, auf der der Mittelpunkt der Rundung liegt), setze Gleise und Schraubenlöcher, mit automatischen Maßen ab SOK oder ab der unteren linken Ecke des Endprofils.
 - Ein Endprofil auf einer A4-Seite im Querformat drucken, mit Maßen in Papiergröße und dem Titel „Norm Maßstab Bezeichnung“.
-- Module aus Vorlagen erstellen, mit einer Wartemeldung, während das Modul gezeichnet wird, und Endprofile, Module und Hallen ansehen.
-- Katalog der Normen und Endprofile (FREMO, MMM), mit eigenen Normen, Zusätzen und Passungsausnahmen; Endprofile aus Dateien importieren.
+- Module aus Vorlagen erstellen, mit einer Wartemeldung, während das Modul gezeichnet wird, und Endprofile, Module und Raumzeichnungen ansehen.
+- Katalog der Normen und Endprofile mit eigenen Normen, Zusätzen und Passungsausnahmen; Endprofile aus Dateien importieren.
 - Weiterarbeiten: die Schaltflächen Speichern, Bearbeiten und Entwurf verwerfen für jeden Entwurf. Entwürfe werden automatisch im Browser gespeichert; speichere deine Zeichnungen in Dateien, um sie zu behalten und weiterzugeben.
 - Funktioniert offline und kann als App installiert werden; Texte auf Englisch, Schwedisch, Deutsch, Dänisch und Norwegisch.
-- Bekannte Einschränkungen: Die Editoren für Module, Hallen und Hallenpläne sind noch nicht fertig. Das Dateiformat kann sich vor Version 1.0 noch ändern. Speichern und Öffnen von Dateien funktioniert am besten in Chrome oder Edge auf einem Computer.
 
 ## Version 0.1.0
 Veröffentlicht am 2026-11-13

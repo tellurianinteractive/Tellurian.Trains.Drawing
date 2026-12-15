@@ -234,7 +234,7 @@ The structure of a module drawing (exits → end plates → sides → sections �
 | HP-6 | M | Rubber-band and multi-select. Undo/redo. Autosave. |
 | HP-7 | M | The same module can only be placed once per layout drawing (it is one physical object). |
 | HP-8 | S | Colour modules by owner, standard, add-on compliance, functional state or validation status. Show a legend. (Joint fit markers, HP-11, are always shown.) |
-| HP-9 | S | Show module names, owners and exit labels as optional layers. Names and owners are placed by the module's on-screen rotation (MD-23). |
+| HP-9 | S | Show module names, owners and exit labels as optional layers. Names and owners are placed by the module's on-screen rotation (MD-23).<br>*Decided 2026-12-15:* every end has a letter (its exit label, A, B, C …), written at it in the module editor and the layout drawing. The layout drawing names an end by its letter alone ("Charlottendal, C"), never by side and number; the letters aren't edited by the user. An end plate that a track reaches has its letter also before it has an end profile, the same in the module editor as in the layout drawing. |
 | HP-14 | M | Operator spaces, public sides and duck-under areas of placed modules are shown in the layout drawing, with layers to turn each on and off. |
 | HP-17 | M | **Public areas**: draw areas where visitors have access as polygons in the plan, with a label. |
 | HP-18 | M | **Walking paths**: draw walking paths for train drivers as centre lines with a width (plan default 600 mm; can be set per path). They snap to module edges and to each other. A path may pass under duck-under areas; a passage under a duck-under module is shown with a duck-under symbol. |

@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.24.1
+Released 2026-12-15
+- Every end of a module has a letter, A, B, C …, written at it in the module editor and in layout drawings. In a layout drawing an end is called by its letter alone, e.g. *Charlottendal, C*, so you no longer have to guess which end is meant. An end plate that a track reaches gets its letter also before it has an end profile.
+- The release notes no longer mention changes that were later changed again.
+
 ## Release 0.24.0
 Released 2026-12-15
 - A module has a number of legs, in its properties. Left empty, it is estimated: none for a duck-under or a module shorter than 500 mm, otherwise four.
@@ -8,7 +13,7 @@ Released 2026-12-15
 ## Release 0.23.2
 Released 2026-12-15
 - In the module editor, *No end profile* is first in the list of end profiles of an end plate, where it is easy to find when you want to take one away.
-- A track marked as *Future extension* is drawn as any other track, with a cross at its end at the end plate, which isn't joined to other modules. Before, the whole track was dashed.
+- A track marked as *Future extension* is drawn as any other track, with a cross at its end at the end plate, which isn't joined to other modules.
 
 ## Release 0.23.1
 Released 2026-12-14
@@ -21,7 +26,6 @@ Released 2026-12-14
 Released 2026-12-14
 - In a layout drawing, *Joined to* at the chosen module under *Lines* tells which end it is joined to, and you can choose any other free end, e.g. one of the three ends of a station. The module moves there at once, with what is joined to it.
 - A module that is added is always joined to the line. The box for starting a separate line is apart from the others, and each line has a box of its own for adding a module last.
-- Ends are shown with their names from the module's drawing, also when you point at a + in the drawing.
 
 ## Release 0.22.0
 Released 2026-12-14
@@ -38,7 +42,6 @@ Released 2026-12-14
 
 ## Release 0.20.0
 Released 2026-12-14
-- In a layout drawing, modules are placed in the locality. Press *Place* beside a module in the list, and drag it to its place or type where it is. Then press *Join* beside the next one: it is joined to the chosen free end, turned the way that fits best.
 - Drag a module to move everything that is joined to it. Click a joint to split it or to insert a module there. A placed module can be turned around, change places with its neighbour or be taken out.
 - Every joint is marked with how it fits, and *Checks* lists what is wrong, such as modules that overlap and aisles that are too narrow.
 - *Order of the modules* lists the placed modules in the order they are joined, with their branches.
@@ -52,7 +55,7 @@ Released 2026-12-12
 
 ## Release 0.18.0
 Released 2026-12-12
-- *New layout drawing…* on the start page: choose a locality drawing, and add modules from files, a ZIP archive or a folder. Select a module to correct it in the module editor, and take the changes back to the layout drawing with *Update the layout drawing*. Placing the modules in the locality comes in a later version.
+- *New layout drawing…* on the start page: choose a locality drawing, and add modules from files, a ZIP archive or a folder. Select a module to correct it in the module editor, and take the changes back to the layout drawing with *Update the layout drawing*.
 - <registry>In a layout drawing, *Get from a meeting…* gets all modules registered for a meeting, also those without a drawing, which you can draw. A corrected module is saved in the Module Registry and read back into the layout drawing.</registry>
 - <registry>*Modules in the Module Registry…* on the start page: search for an owner, open a module’s drawing from the Registry or create a missing one, and upload it, without files in between.</registry>
 - <registry>*Save in the Module Registry as…* in the *Archive* pane saves a drawing of your own as that of an end profile, module or meeting venue registered there.</registry>
@@ -69,7 +72,7 @@ Released 2026-12-11
 - On a module with drawn tracks, such as one imported from a DXF or SketchUp file, an end profile you choose, add or change for an end plate is placed where its tracks meet the tracks drawn to the plate, also turned round when that is how it fits. A 46 mm and a 57 mm double track on the same plate each get their own end profile.
 - *Internal end plate* in the *Ends* pane: for a plate that joins a particular other module, such as the next part of a station built as several modules, without a standard end profile. It needs no end profile, and in a layout drawing its joint will be checked by how the tracks line up.
 - *Gauge* in the *Track* pane: the gauges of a track, e.g. H0, H0m or H0e, and two for mixed-gauge track on three rails. Narrow gauge is drawn in a lighter tint.
-- *Future extension* in the *Track* pane: a track to be continued on a module not yet built needs no end profile where it ends at an end plate. It is drawn dashed.
+- *Future extension* in the *Track* pane: a track to be continued on a module not yet built needs no end profile where it ends at an end plate.
 - Saving a drawing whose file was changed on disk, e.g. by OneDrive, first tries again to save it in place, and asks where to save it only if that fails.
 - SketchUp users can download the *skp2module* tool from the *Import module from DXF* page and drop their SketchUp files on it to get module drawings.
 - The page title is in the language you have chosen, also on pages that had none, and the page for an unknown address is translated.
@@ -127,17 +130,15 @@ Released 2026-11-30
 - The *Catalogue* page has tabs for *Standards* (each with its add-ons below it), *End profiles* (with overrides) and *Localities*, and lists everything by scale (the largest first), then standard, then end profile or locality, as do the lists to choose from elsewhere.
 - <registry>*Fetch from the Module Registry* imports at once, without a preview to choose from: the Registry is the truth, and errors are corrected there.</registry>
 - *Storage in this browser* is now on the welcome page instead of in *Settings*, since it concerns all your data in the browser: drafts, recent files, catalogue and settings.
-- <registry>*Fetch from the Module Registry* and *Upload to the Module Registry* need your Module Registry API key in *Settings*, and are disabled without it. The help for *Settings* tells how to get a key: a country administrator of the Registry gives your account API access, and the key is shown in your user settings there.</registry>
 - <registry>The catalogue has *Localities*: *Fetch from the Module Registry* also brings in the meeting venues in the country in *Settings*, with their locality drawings. *Create drawing* draws a venue that has no drawing yet, keeping its name, address and Registry reference.</registry>
 - <registry>A locality drawing can be saved in your catalogue with *Save to my catalogue*, and a drawing of one of the Registry's venues uploaded with *Upload to the Module Registry*, if the Registry allows you to edit the venue.</registry>
 - A screw hole in an end profile is for a *joint bolt* or a *guide pin*, and can be marked *optional* when the standard recommends it but doesn't require it. Guide pin holes are filled grey and optional holes drawn dotted. Dowels in earlier files open as guide pin holes.
 - A layout drawing counts only mandatory joint bolt holes when it checks whether two ends can be bolted together, and two holes that line up are now enough (earlier three).
-- A hall is now called a *locality drawing* and a hall plan a *layout drawing*, with the same terms as in the other Tellurian Trains apps.
 - Locality drawings are saved as *.locality.json* and layout drawings as *.layoutdrawing.json*. Files named *.hall.json* or *.hallplan.json* (up to version 0.12) still open, and are saved under the new name.
 - Every file Module Draw saves carries the version of Module Draw that saved it.
 - The shared model, file format and drawing views now come from the Tellurian.Trains.Models packages, shared with the other Tellurian Trains apps. Files are read and written as before.
 - An end profile or locality drawing saved with *Save as…* under a new designation or name becomes a new end profile or locality drawing with an id of its own, and both appear under recent files. <registry>The original file is left as it was, and the Module Registry gets the new one as a new end profile or locality drawing.</registry> Modules keep their id.
-- A module can be drawn with its end plates before it has end profiles: on the *New module* page, choose *None yet: end plates only* and give the width of the plates. In the module editor, click an end plate and choose its end profile in the *Ends* pane, and place it along the plate to the millimetre with *Centre line from left corner*. An end profile may be narrower or wider than its plate: the part beyond the plate isn't drawn and isn't checked when modules are joined in a layout drawing.
+- A module can be drawn with its end plates before it has end profiles: on the *New module* page, choose *None yet: end plates only* and give the width of the plates. In the module editor, click an end plate and choose its end profile in the *Ends* pane. An end profile may be narrower or wider than its plate: the part beyond the plate isn't drawn and isn't checked when modules are joined in a layout drawing.
 - Another end profile at an end keeps the width of the end plate; earlier the module got the width of the new end profile.
 - A track of an end profile is *Two-rail*, *Three-rail* or *Two- and three-rail*: a three-rail track that two-rail stock can also run on. A layout drawing is two-rail unless it says three-rail, and a two-rail layout takes two- and three-rail modules only when it permits them. Joints check the rail systems of both ends against the layout, and modules that don't suit the layout's rail system are reported.
 - The menu bar stays at the top of the window when you scroll a long page.
@@ -169,7 +170,7 @@ Released 2026-11-26
 Released 2026-11-24
 - The app has no catalogue of its own any more: the catalogue is yours. Import a catalogue file (.catalogue.json) on the *Catalogue* page, e.g. one from your club; it brings its scales, standards, add-ons and compatibility overrides with the end profiles you choose. Every entry can be edited and deleted.
 - End profiles in a module that your catalogue lacks are listed in the *Archive* pane, where you can save them to the catalogue.
-- Module editor, *Sections* pane: *Number of sections* divides the module into sections of the same length along the track, on a curve also of the same angle. *Make equal* evens out the sections the module has. A joint on a curve can also be placed by its *Angle from the start of the curve*.
+- Module editor, *Sections* pane: *Number of sections* divides the module into sections of the same length along the track, on a curve also of the same angle. *Make equal* evens out the sections the module has. A section divider on a curve can also be placed by its *Angle from the start of the curve*.
 - Only an operation location has tracks in the *Tracks* pane; a module of plain line gets none unless you add them. The designation of each track is written in the drawing.
 - Under a title with a prefix, which already tells who owns the module, the owners' names are left out.
 - Keyboard shortcuts work wherever you are on the page in every editor, except while you type in a field: 1–9 choose a tool, 0 fits the drawing, Ctrl+Z and Ctrl+Y undo and redo, Delete deletes, the arrow keys move the selection 1 mm (10 mm with Shift) and Escape stops. The help of each editor lists them.
@@ -180,7 +181,7 @@ Released 2026-11-24
 ## Release 0.9.0
 Released 2026-11-18
 - Module editor: a new *Ends* pane. Give end A or end B another end profile of the module's scale, and the module is drawn again with it. *Flip* turns an asymmetric end profile's plate the other side out; *Endewender* follows by itself.
-- *Flip curve* in the *Edit* pane makes a curved module turn the other way. Section joints keep their place along the track; with tracks off the centre of the end plate, you are asked first, since their bends move.
+- *Flip curve* in the *Edit* pane makes a curved module turn the other way. Section dividers keep their place along the track; with tracks off the centre of the end plate, you are asked first, since their bends move.
 - When you open a module, end profiles that have changed in your catalogue are updated in it. The *Archive* pane tells which; save the module to keep them in its file.
 - The title of an end profile drawing leaves out words that are repeated, e.g. *FREMO/H0-RE B96L* instead of *FREMO/H0-RE H0 FREMO H0 B96L*.
 - Help: a *?* on the start page, the catalogue, the settings and every pane of the editors opens help about it, and many fields have a hint below them.
@@ -189,9 +190,9 @@ Released 2026-11-18
 
 ## Release 0.8.0
 Released 2026-11-17
-- Module editor: divide a module into sections. Choose *Section joint* and click where the module is divided; a straight joint is added across the track there. Sections don't have to be equally long, and their lengths along the track are shown.
-- Select a joint to type its exact distance from the start along the track, or the exact position of each of its points. Add points to make the joint bend, and drag joints and points in the drawing; the ends stay on the module's edge.
-- Joints between sections always fit; end profiles are compared only where modules meet in a hall plan.
+- Module editor: divide a module into sections. Choose *Section divider* and click where the module is divided; a straight section divider is added across the track there. Sections don't have to be equally long, and their lengths along the track are shown.
+- Select a section divider to type its exact distance from the start along the track, or the exact position of each of its points. Add points to make the section divider bend, and drag section dividers and points in the drawing; the ends stay on the module's edge.
+- Sections always fit each other; end profiles are compared only where modules meet in a layout drawing.
 - The module's identification is changed beside the drawing and can be undone.
 
 ## Release 0.7.2
@@ -206,20 +207,20 @@ Released 2026-11-17
 
 ## Release 0.7.0
 Released 2026-11-17
-- Hall editor: *New hall…* on the start page starts from a rectangle. Draw other walls, drag corners and walls, or type the corners, wall lengths and arcs in the *Walls* pane. Hall measures are in metres; you can also type e.g. 450 mm.
+- Locality drawing editor: *New locality drawing…* on the start page starts from a rectangle. Draw other walls, drag corners and walls, or type the corners, wall lengths and arcs in the *Walls* pane. Its measures are in metres; you can also type e.g. 450 mm.
 - Add round and square pillars, furniture, doors, emergency exits and no-go zones. Select an item to resize it with its handles, and drag inside it to move it. A snap grid, 0.1 m unless you choose another, makes rectangles easy to draw.
 - Doors stay in their wall. A selected door shows its distances from the corners to the opening, which you can also type.
 - Mark the doors through which modules can be carried in and out; they get a blue double arrow. Emergency exits are green, with an emergency exit sign pointing towards the exit. Labels are always readable on top.
-- The hall shows its floor area and its effective floor area: without pillars, furniture, the areas kept free in front of doors and no-go zones.
-- *Print* prints the hall on a landscape page, with its size and floor areas in the middle.
+- The locality drawing shows its floor area and its effective floor area: without pillars, furniture, the areas kept free in front of doors and no-go zones.
+- *Print* prints the locality drawing on a landscape page, with its size and floor areas in the middle.
 - Numbers are shown and typed the way your language writes them, e.g. 12,5 in Swedish and 12.5 in English.
 - A button in the upper right corner of every drawing fits the whole drawing in view again, also for module drawings.
 
 ## Release 0.6.0
 Released 2026-11-16
 - New module: end B can have another end profile than end A, also of another standard of the same scale, e.g. FREMO at one end and MMM at the other. Mark the module as an Endewender when an asymmetric end profile changes side. An asymmetric end profile, such as FREMO-H0-B96, is now mirrored at end B, so that its high side stays on the same side of the track and two such modules fit without mismatch.
-- Module drawings show the kind of end profile the way DWG and SKP drawings do: the form of the end profile is folded into the module at each end, dark where the profile is above rail top and light where it is below. The end profile's name is written along each end, inside the module. Exit labels and arrows are no longer drawn.
-- End profiles have a short name, e.g. *B96*, shown in module drawings. Without one, the designation is shown. The built-in FREMO end profiles have the short names *B96*, *B96f* and *2E96*.
+- Module drawings show the kind of end profile the way DWG and SKP drawings do: the form of the end profile is folded into the module at each end, dark where the profile is above rail top and light where it is below. The end profile's name is written along each end, inside the module.
+- End profiles have a short name, e.g. *B96*, shown in module drawings. Without one, the designation is shown.
 - Module drawings fill the window, with the file actions beside them, and can be printed: *Print* prints the drawing alone with the module's name, fitted to a landscape page.
 - A module is identified by the owner's FREMO prefix and a FREMO number, e.g. *SFjä 012*, by a name, or by both. A FREMO number needs the prefix; without one, the module needs a name. The owner's full name can be given too; it may be someone other than you. Enter them in *New module*, and change them in the *Properties* pane beside the module drawing. The app shows the FREMO designation with the name.
 - The module's FREMO designation, e.g. *SFjä 7900*, or else its name, is written on the module, with the owner's name in smaller text under it. It runs along the track, centred between the ends, above the track as you read it.
@@ -253,11 +254,10 @@ Released 2026-11-15
 - An information page when the app starts, also opened from "Module Draw" in the top menu.
 - End profile editor: draw the end profile's upper edge from a dimensioned drawing with lines, arcs and fillets (with the side of the fillet's centre), place tracks and screw holes, with automatic dimensions measured from rail top or the end profile's lower left corner.
 - Print an end profile on a landscape A4 page, with paper-sized dimensions and the title "Standard Scale Designation".
-- Create modules from templates, with a wait message while the module is drawn, and view end profiles, modules and halls.
-- Catalogue of standards and end profiles (FREMO, MMM), with your own standards, add-ons and overrides; import end profiles from files.
+- Create modules from templates, with a wait message while the module is drawn, and view end profiles, modules and locality drawings.
+- Catalogue of standards and end profiles with your own standards, add-ons and overrides; import end profiles from files.
 - Resume work: Save, Edit and Discard buttons for each draft. Drafts are saved automatically in your browser; save your drawings to files to keep and share them.
 - Works offline and can be installed as an app; texts in English, Swedish, German, Danish and Norwegian.
-- Known limitations: the module, hall and hall plan editors are not ready yet. The file format may still change before version 1.0. Saving and opening files works best in Chrome or Edge on a desktop computer.
 
 ## Release 0.1.0
 Released 2026-11-13

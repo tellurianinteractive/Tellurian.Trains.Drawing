@@ -17,7 +17,7 @@
     {
         var line = list.Line;
         <section @key="line.Id" class="layout-line" style="@($"margin-left: {list.Depth.ToString(CultureInfo.InvariantCulture)}rem")" data-line="@line.Id">
-            <h3>@(line.Name ?? (line.StartAt is { } start ? T.Format("BranchFrom", _texts.LabelledEnd(start)) : T.Format("LineNumber", list.Number)))</h3>
+            <h3>@(line.Name ?? (line.StartAt is { } start ? T.Format("BranchFrom", _texts.EndOfModule(start)) : T.Format("LineNumber", list.Number)))</h3>
             <ol>
                 @Gap(line, 0)
                 @foreach (var row in list.Rows)
@@ -53,7 +53,7 @@
                                         <option value="">@T["StandsByItself"]</option>
                                         @foreach (var end in targets.Prepend(now).OfType<ExitReference>())
                                         {
-                                            <option value="@end.ToString()">@_texts.LabelledEnd(end)</option>
+                                            <option value="@end.ToString()">@_texts.EndOfModule(end)</option>
                                         }
                                     </select>
                                 </label>
@@ -73,7 +73,7 @@
             }
             @foreach (var end in list.BranchEnds)
             {
-                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end), _ => [end.ModuleId])" @ondrop:preventDefault>@T.Format("DropBranch", _texts.LabelledEnd(end))</p>
+                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end), _ => [end.ModuleId])" @ondrop:preventDefault>@T.Format("DropBranch", _texts.EndOfModule(end))</p>
             }
         </section>
     }

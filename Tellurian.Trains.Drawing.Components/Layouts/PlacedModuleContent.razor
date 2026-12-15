@@ -54,6 +54,11 @@
         <path class="lm-selected" d="@SvgPath.Polyline(selected.Points, isClosed: true)" />
     }
 </g>
+@foreach (var end in Drawing.Exits.Where(e => !string.IsNullOrWhiteSpace(e.Label)))
+{
+    @* The end's letter, which it is called by in the lists, upright just inside its end plate. *@
+    <WorldText At="Module.Placement.Apply(end.Pose.Position - end.Pose.Forward * EndLetterDepth)" Text="@end.Label" Size="EndLetterSize" FontWeight="bold" Class="lm-end-letter" />
+}
 @if (_name is { } name)
 {
     var rotation = _isNameUpright ? Angle.Zero : Module.Placement.Rotation + _namePlacement.Rotation;
@@ -82,6 +87,12 @@
 
     /// <summary>The smallest text height that a name can be read by among other modules, mm.</summary>
     private const double LeastNameSize = 45;
+
+    /// <summary>The text height of an end's letter, mm.</summary>
+    private const double EndLetterSize = 60;
+
+    /// <summary>How far inside its end plate an end's letter is, mm.</summary>
+    private const double EndLetterDepth = EndLetterSize * 1.2;
 
     /// <summary>The text height of a name in the middle of the module, mm.</summary>
     private const double MiddleNameSize = 150;

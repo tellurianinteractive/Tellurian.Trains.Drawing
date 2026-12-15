@@ -1,6 +1,7 @@
 using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Editors;
+using Tellurian.Trains.Drawing.App.Layouts;
 using Tellurian.Trains.Drawing.App.Pages;
 using Tellurian.Trains.Drawing.App.Storage;
 using Tellurian.Trains.Drawing.App.Translations;
@@ -284,5 +285,34 @@ public sealed class LayoutPlacingTests
         foreach (var code in Enum.GetValues<LayoutFindingCode>()) Assert.AreNotEqual($"LayoutFinding_{code}", texts[$"LayoutFinding_{code}"]);
         foreach (var obstacle in Enum.GetValues<PlacingObstacle>()) Assert.AreNotEqual($"PlacingObstacle_{obstacle}", texts[$"PlacingObstacle_{obstacle}"]);
         foreach (var marker in Enum.GetValues<JointMarker>()) Assert.AreNotEqual($"Fit_{marker}", texts[$"Fit_{marker}"]);
+        foreach (var side in Enum.GetValues<ExitSide>()) Assert.AreNotEqual($"LayoutEnd_{side}", texts[$"LayoutEnd_{side}"]);
+    }
+    [TestMethod]
+    public void AnEndIsCalledByItsLetter()
+    {
+        using var context = new AppTestContext();
+        var texts = context.Services.GetRequiredService<Texts>();
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "ImportedModules.layoutdrawing.json")));
+        plan.Layout.CompleteEnds();
+        var placed = plan.Layout.Modules.First(m => m.Module.Drawing.Exits.Count > 0);
+        var exit = placed.Module.Drawing.Exits[0];
+        var layoutTexts = new LayoutTexts(texts, plan);
+
+        Assert.AreEqual(exit.Label, layoutTexts.End(ExitReference.To(placed.Id, ExitPlace.Of(placed.Module.Drawing, exit)!)));
+        Assert.AreEqual($"{placed.Module.Title}, {exit.Label}", layoutTexts.EndOfModule(ExitReference.To(placed.Id, ExitPlace.Of(placed.Module.Drawing, exit)!)));
+        Assert.AreEqual("left end 9", layoutTexts.End(ExitReference.To(placed.Id, new ExitPlace(ExitSide.Left, 9))), "an end that isn't in the drawing any more");
+    }
+    [TestMethod]
+    public void AnEndOnTheLowerSideIsCalledByItsLetterOnly()
+    {
+        using var context = new AppTestContext();
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslövshallen.locality.json")));
+        plan.Layout.CompleteEnds();
+        var station = plan.Layout.Modules.Single(m => m.Module.Name == "Charlottendal");
+        var lower = station.Module.Drawing.Exit("C")!;
+        var texts = new LayoutTexts(context.Services.GetRequiredService<Texts>(), plan);
+
+        Assert.AreEqual(ExitSide.Down, lower.Direction);
+        Assert.AreEqual("C", texts.End(ExitReference.To(station.Id, ExitPlace.Of(station.Module.Drawing, lower)!)));
     }
 }

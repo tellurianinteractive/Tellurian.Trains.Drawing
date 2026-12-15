@@ -9,7 +9,9 @@ Panelen *Ändar* visar modulens ändar och deras ändprofiler.
 
 ## Ändplattor utan ändprofiler
 
-En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. Varje platta visas då här som **Ändplatta 1**, **Ändplatta 2**.
+En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. En platta som inget spår når än visas här som **Ändplatta 1**, **Ändplatta 2**.
+
+Varje ände har en bokstav, A, B, C …, som skrivs vid den inne i modulen och visas här som till exempel **Ände C**. I en banritning kallas en ände vid sin bokstav, så bokstäverna i ritningen är de som står i listorna. En ändplatta får sin bokstav så snart ett spår når den, även innan den har en ändprofil.
 
 - Klicka på en ändplatta i ritningen för att markera den, och välj dess ändprofil här. Välj *Ingen ändprofil* för att ta bort den igen.
 - **Från övre kanten** placerar ändprofilen längs plattan, på bråkdelen av en millimeter: hur långt ändprofilens övre kant ligger från modulens övre kant. Övre kanten är samma sida av modulen i båda ändarna, överkanten när modulen ritas med sin första ände till vänster, så du mäter på samma sätt i varje ände. En plattas första ändprofil placeras vid övre kanten, på 0, och en annan ändprofil som väljs i dess ställe behåller sitt avstånd.

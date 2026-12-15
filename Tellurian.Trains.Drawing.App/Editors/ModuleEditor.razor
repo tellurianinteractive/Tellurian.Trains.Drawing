@@ -1,3 +1,4 @@
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
 @using System.Globalization
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Layout
@@ -26,7 +27,7 @@
     <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == ModuleTool.Select && !_selection.IsEmpty)" />
     <div class="editor-layout">
         <div class="editor-canvas">
-            <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="Shown.Module.Drawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
+            <ModuleView @ref="_moduleView" Json="@Draft.Json" Drawing="LetteredDrawing" Tracks="@([.. Shown.Module.Tracks])" Standard="@Standard" EndProfiles="FindEndProfile" PrintTitle="@Draft.Name"
                         ShowEndProfiles="_showEndProfiles" MissingEndProfileText="@T["EndProfileMissing"]"
                         FitText="@FitText" Error="@T["CannotShow"]" IsEditable="true" ViewChanged="OnViewChanged" InitialView="_initialView"
                         ShowGrid="@(_gridSpacing > 0)" GridSpacing="@(_gridSpacing > 0 ? _gridSpacing : null)" GridOrigin="ModuleCoordinates.Origin(Shown, _corner)"
@@ -1034,7 +1035,25 @@ else
 
     /// <summary>The end plate as named in the Ends pane: by its exit's label, or by its number before it has an end profile.</summary>
     private string PlateText(EndPlate plate) =>
-        plate.Exit is { } exit ? T.Format("ExitEnd", exit.Label) : T.Format("EndPlateNumber", plate.Id ?? 0);
+        (plate.Exit?.Label ?? (plate.Id is int id ? LetteredDrawing.ExitsOn(id).FirstOrDefault()?.Label : null)) is { } letter
+            ? T.Format("ExitEnd", letter) : T.Format("EndPlateNumber", plate.Id ?? 0);
+
+    private (ModuleFileContent Content, ModuleDrawing Drawing)? _lettered;
+
+    /// <summary>
+    /// The drawing as it is shown: with an end at every end plate that tracks reach, lettered as a layout drawing joins the
+    /// module by them (<see cref="LayoutEnds"/>), also before the plate has an end profile.
+    /// </summary>
+    private ModuleDrawing LetteredDrawing
+    {
+        get
+        {
+            if (_lettered is { } lettered && ReferenceEquals(lettered.Content, Shown)) return lettered.Drawing;
+            var drawing = Shown.Module.WithAllEnds().Drawing;
+            _lettered = (Shown, drawing);
+            return drawing;
+        }
+    }
 
     /// <summary>
     /// Gives <paramref name="exit"/> on the end plate the chosen end profile, or takes it away: a drawn plate keeps its width

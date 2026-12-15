@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.24.1
+Utgitt 2026-12-15
+- Hver ende av en modul har en bokstav, A, B, C …, som står ved den i moduleditoren og i anleggstegninger. I en anleggstegning kalles en ende bare ved bokstaven sin, for eksempel *Charlottendal, C*, så du ikke lenger må gjette hvilken ende som menes. En endeplate som et spor når, får bokstaven sin også før den har en endeprofil.
+- Versjonsmerknadene nevner ikke lenger endringer som senere ble endret igjen.
+
 ## Versjon 0.24.0
 Utgitt 2026-12-15
 - En modul har et antall bein, i sine egenskaper. Står feltet tomt, anslås det: ingen for en duck-under eller en modul kortere enn 500 mm, ellers fire.
@@ -8,7 +13,7 @@ Utgitt 2026-12-15
 ## Versjon 0.23.2
 Utgitt 2026-12-15
 - I modulredigereren står *Ingen endeprofil* først i listen over endeprofiler for en endeplate, der den er lett å finne når du vil fjerne en.
-- Et spor som er merket som *Framtidig utbygging*, tegnes som alle andre spor, med et kryss ved enden ved endeplaten, som ikke kobles til andre moduler. Før var hele sporet stiplet.
+- Et spor som er merket som *Framtidig utbygging*, tegnes som alle andre spor, med et kryss ved enden ved endeplaten, som ikke kobles til andre moduler.
 
 ## Versjon 0.23.1
 Utgitt 2026-12-14
@@ -21,7 +26,6 @@ Utgitt 2026-12-14
 Utgitt 2026-12-14
 - I en anleggstegning viser *Koblet til* ved den valgte modulen under *Strekninger* hvilken ende den er koblet til, og du kan velge en hvilken som helst annen fri ende, f.eks. en av de tre endene på en stasjon. Modulen flyttes dit med en gang, med det som er koblet til den.
 - En modul som legges til, kobles alltid til strekningen. Feltet for å begynne en separat strekning ligger for seg selv, og hver strekning har sitt eget felt for å legge til en modul sist.
-- Ender vises med navnene fra modulens tegning, også når du peker på et + i tegningen.
 
 ## Versjon 0.22.0
 Utgitt 2026-12-14
@@ -38,7 +42,6 @@ Utgitt 2026-12-14
 
 ## Versjon 0.20.0
 Utgitt 2026-12-14
-- I en anleggstegning plasseres modulene i lokalet. Trykk på *Plasser* ved en modul i listen, og dra den på plass eller skriv hvor den er. Trykk deretter på *Koble til* ved den neste: den kobles til den valgte frie enden, snudd slik det passer best.
 - Dra en modul for å flytte alt som er koblet til den. Klikk på en skjøt for å dele den eller sette inn en modul der. En plassert modul kan snus, bytte plass med naboen eller tas ut.
 - Hver skjøt er merket med hvordan den passer, og *Kontroller* viser hva som er galt, for eksempel moduler som overlapper hverandre, og ganger som er for smale.
 - *Modulenes rekkefølge* viser de plasserte modulene i den rekkefølgen de er koblet, med grenene.
@@ -52,7 +55,7 @@ Utgitt 2026-12-12
 
 ## Versjon 0.18.0
 Utgitt 2026-12-12
-- *Ny anleggstegning…* på startsiden: velg en lokaletegning, og legg til moduler fra filer, et ZIP-arkiv eller en mappe. Velg en modul for å rette den i modulredigereren, og ta endringene tilbake til anleggstegningen med *Oppdater anleggstegningen*. Å plassere modulene i lokalet kommer i en senere versjon.
+- *Ny anleggstegning…* på startsiden: velg en lokaletegning, og legg til moduler fra filer, et ZIP-arkiv eller en mappe. Velg en modul for å rette den i modulredigereren, og ta endringene tilbake til anleggstegningen med *Oppdater anleggstegningen*.
 - <registry>I en anleggstegning henter *Hent fra et treff…* alle moduler som er påmeldt et treff, også de uten tegning, som du kan tegne. En rettet modul lagres i Modulregisteret og leses tilbake til anleggstegningen.</registry>
 - <registry>*Moduler i Modulregisteret…* på startsiden: søk etter en eier, åpne en moduls tegning fra registeret eller lag en som mangler, og last den opp, uten filer imellom.</registry>
 - <registry>*Lagre i Modulregisteret som…* i panelet *Arkiv* lagrer en egen tegning som tegningen av en endeprofil, en modul eller et møtelokale som finnes der.</registry>
@@ -69,7 +72,7 @@ Utgitt 2026-12-11
 - På en modul med tegnede spor, for eksempel en importert fra en DXF- eller SketchUp-fil, plasseres en endeprofil du velger, legger til eller bytter for en endeplate der sporene møter sporene tegnet til platen, også snudd hvis det er slik den passer. Et dobbeltspor med 46 mm og et med 57 mm på samme plate får hver sin endeprofil.
 - *Intern endeplate* i panelet *Ender*: for en plate som kobles til en bestemt annen modul, for eksempel neste del av en stasjon bygget som flere moduler, uten standard endeprofil. Den trenger ingen endeprofil, og i en anleggstegning vil skjøten bli kontrollert ved at sporene flukter.
 - *Sporvidde* i panelet *Spor*: sporets sporvidder, for eksempel H0, H0m eller H0e, og to for spor med blandet sporvidde på tre skinner. Smalspor tegnes i en lysere tone.
-- *Framtidig utbygging* i panelet *Spor*: et spor som skal fortsette på en modul som ikke er bygget ennå, trenger ingen endeprofil der det slutter ved en endeplate. Det tegnes stiplet.
+- *Framtidig utbygging* i panelet *Spor*: et spor som skal fortsette på en modul som ikke er bygget ennå, trenger ingen endeprofil der det slutter ved en endeplate.
 - Å lagre en tegning der filen er endret på disken, for eksempel av OneDrive, prøver først å lagre den på samme sted igjen og spør bare hvor den skal lagres hvis det mislykkes.
 - SketchUp-brukere kan laste ned verktøyet *skp2module* fra siden *Importer modul fra DXF* og slippe SketchUp-filene sine på det for å få modultegninger.
 - Sidetittelen er på språket du har valgt, også på sider som ikke hadde noen, og siden for en ukjent adresse er oversatt.
@@ -127,17 +130,15 @@ Utgitt 2026-11-30
 - Siden *Katalog* har faner for *Standarder* (hver med tilleggene sine under seg), *Endeprofiler* (med unntak) og *Lokaler*, og viser alt etter skala (den største først), deretter standard, deretter endeprofil eller lokale, slik som listene å velge i andre steder.
 - <registry>*Hent fra Modulregisteret* importerer med en gang, uten forhåndsvisning å velge i: registeret er sannheten, og feil rettes der.</registry>
 - *Lagring i denne nettleseren* er nå på velkomstsiden i stedet for i *Innstillinger*, fordi den gjelder alle dataene dine i nettleseren: utkast, siste filer, katalog og innstillinger.
-- <registry>*Hent fra Modulregisteret* og *Last opp til Modulregisteret* krever API-nøkkelen din til Modulregisteret i *Innstillinger*, og er deaktivert uten den. Hjelpen for *Innstillinger* forteller hvordan du får en nøkkel: en landsadministrator for registeret gir kontoen din API-tilgang, og nøkkelen vises i brukerinnstillingene dine der.</registry>
 - <registry>Katalogen har *Lokaler*: *Hent fra Modulregisteret* henter også inn møtelokalene i landet i *Innstillinger*, med lokaletegningene sine. *Lag tegning* tegner et lokale som ennå ikke har tegning, med navnet, adressen og referansen i registeret.</registry>
 - <registry>En lokaletegning kan lagres i katalogen din med *Lagre i min katalog*, og en tegning av et av registerets lokaler lastes opp med *Last opp til Modulregisteret*, hvis registeret tillater deg å redigere lokalet.</registry>
 - Et skruehull i en endeprofil er for en *skjøtebolt* eller en *styrepinne*, og kan merkes som *valgfritt* når standarden anbefaler, men ikke krever det. Hull for styrepinner er fylt med grått, og valgfrie hull tegnes prikket. Styrepinner i tidligere filer åpnes som hull for styrepinner.
 - En anleggstegning teller bare obligatoriske hull for skjøtebolter når den kontrollerer om to ender kan boltes sammen, og nå er to hull som passer, nok (tidligere tre).
-- En hall heter nå *lokaletegning* og en hallplan *anleggstegning*, med de samme ordene som i de andre Tellurian Trains-appene.
 - Lokaletegninger lagres som *.locality.json* og anleggstegninger som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (til og med versjon 0.12), åpnes fortsatt og lagres under det nye navnet.
 - Hver fil Modultegneren lagrer, inneholder versjonen av Modultegneren som lagret den.
 - Den felles modellen, filformatet og tegningsvisningene kommer nå fra pakkene Tellurian.Trains.Models, felles med de andre Tellurian Trains-appene. Filer leses og skrives som før.
 - En endeprofil eller lokaletegning som lagres med *Lagre som…* under en ny betegnelse eller et nytt navn, blir en ny endeprofil eller lokaletegning med sin egen id, og begge vises blant de siste filene. <registry>Den opprinnelige filen forblir uendret, og Modulregisteret får den nye som en ny endeprofil eller lokaletegning.</registry> Moduler beholder sin id.
-- En modul kan tegnes med endeplatene før den har endeprofiler: velg *Ingen ennå: bare endeplater* på siden *Ny modul* og angi bredden på platene. Klikk på en endeplate i moduleditoren, velg endeprofilen i panelet *Ender*, og plasser den langs platen på millimeteren med *Midtlinje fra venstre hjørne*. En endeprofil kan være smalere eller bredere enn platen: delen som ligger utenfor platen, tegnes ikke og kontrolleres ikke når moduler kobles sammen i en anleggstegning.
+- En modul kan tegnes med endeplatene før den har endeprofiler: velg *Ingen ennå: bare endeplater* på siden *Ny modul* og angi bredden på platene. Klikk på en endeplate i moduleditoren og velg endeprofilen i panelet *Ender*. En endeprofil kan være smalere eller bredere enn platen: delen som ligger utenfor platen, tegnes ikke og kontrolleres ikke når moduler kobles sammen i en anleggstegning.
 - En annen endeprofil i en ende beholder bredden på endeplaten; tidligere fikk modulen bredden til den nye endeprofilen.
 - Et spor i en endeprofil er *Toskinne*, *Treskinne* eller *To- og treskinne*: et treskinnespor som også toskinnemateriell kan kjøre på. En anleggstegning er toskinne med mindre den sier treskinne, og et toskinneanlegg tar to- og treskinnemoduler bare hvis det tillater dem. Skjøter kontrolleres mot anleggets skinnesystem i begge ender, og moduler som ikke passer anleggets skinnesystem, rapporteres.
 - Menylinjen blir værende øverst i vinduet når du ruller en lang side.
@@ -169,7 +170,7 @@ Utgitt 2026-11-26
 Utgitt 2026-11-24
 - Appen har ikke lenger en egen katalog: katalogen er din. Importer en katalogfil (.catalogue.json) på siden *Katalog*, f.eks. fra klubben din; den tar med seg skalaene, standardene, tilleggene og kompatibilitetsunntakene sine sammen med endeprofilene du velger. Alle oppføringer kan endres og slettes.
 - Endeprofiler i en modul som katalogen din mangler, vises i panelet *Arkiv*, der du kan lagre dem i katalogen.
-- Modulredigering, panelet *Seksjoner*: *Antall seksjoner* deler modulen i seksjoner som er like lange langs sporet, i en kurve også med samme vinkel. *Gjør like lange* jevner ut seksjonene modulen har. En skjøt i en kurve kan også plasseres med *Vinkel fra starten av kurven*.
+- Modulredigering, panelet *Seksjoner*: *Antall seksjoner* deler modulen i seksjoner som er like lange langs sporet, i en kurve også med samme vinkel. *Gjør like lange* jevner ut seksjonene modulen har. En seksjonsgrense i en kurve kan også plasseres med *Vinkel fra starten av kurven*.
 - Bare et driftssted har spor i panelet *Spor*; en linjemodul får ingen med mindre du legger dem til. Betegnelsen til hvert spor skrives i tegningen.
 - Under en tittel med prefiks, som allerede sier hvem som eier modulen, utelates eiernes navn.
 - Hurtigtaster virker hvor som helst på siden i alle redigeringsvinduer, unntatt mens du skriver i et felt: 1–9 velger et verktøy, 0 tilpasser tegningen til visningen, Ctrl+Z og Ctrl+Y angrer og gjør om, Delete sletter, piltastene flytter markeringen 1 mm (10 mm med Shift) og Escape avbryter. Hjelpen til hver redigering viser dem.
@@ -180,7 +181,7 @@ Utgitt 2026-11-24
 ## Versjon 0.9.0
 Utgitt 2026-11-18
 - Modulredigering: et nytt panel *Ender*. Gi ende A eller ende B en annen endeprofil i modulens skala, så tegnes modulen på nytt med den. *Snu* snur platen til en asymmetrisk endeprofil med den andre siden ut; *Endevender* følger med av seg selv.
-- *Snu kurven* i panelet *Rediger* får en kurvet modul til å svinge den andre veien. Seksjonsskjøtene beholder plasseringen langs sporet; ligger sporene utenfor midten av endeplaten, blir du spurt først, siden knekkene flyttes.
+- *Snu kurven* i panelet *Rediger* får en kurvet modul til å svinge den andre veien. Seksjonsgrensene beholder plasseringen langs sporet; ligger sporene utenfor midten av endeplaten, blir du spurt først, siden knekkene flyttes.
 - Når du åpner en modul, oppdateres endeprofiler som er endret i katalogen din. Panelet *Arkiv* viser hvilke; lagre modulen for å beholde dem i filen.
 - Tittelen på en endeprofiltegning utelater ord som gjentas, f.eks. *FREMO/H0-RE B96L* i stedet for *FREMO/H0-RE H0 FREMO H0 B96L*.
 - Hjelp: et *?* på startsiden, i katalogen, i innstillingene og i hvert panel i redigeringene åpner hjelp om det, og mange felt har et tips under seg.
@@ -189,9 +190,9 @@ Utgitt 2026-11-18
 
 ## Versjon 0.8.0
 Utgitt 2026-11-17
-- Modulredigering: del en modul i seksjoner. Velg *Seksjonsskjøt* og klikk der modulen er delt; en rett skjøt legges til på tvers av sporet der. Seksjonene trenger ikke være like lange, og lengden langs sporet vises.
-- Merk en skjøt for å skrive inn nøyaktig avstand fra starten langs sporet, eller nøyaktig plassering av hvert punkt. Legg til punkter for å få skjøten til å knekke, og dra skjøter og punkter i tegningen; endene blir på modulens kant.
-- Skjøter mellom seksjoner passer alltid; endeprofiler sammenlignes bare der moduler møtes i en hallplan.
+- Modulredigering: del en modul i seksjoner. Velg *Seksjonsgrense* og klikk der modulen er delt; en rett seksjonsgrense legges til på tvers av sporet der. Seksjonene trenger ikke være like lange, og lengden langs sporet vises.
+- Merk en seksjonsgrense for å skrive inn nøyaktig avstand fra starten langs sporet, eller nøyaktig plassering av hvert punkt. Legg til punkter for å få seksjonsgrensen til å knekke, og dra seksjonsgrenser og punkter i tegningen; endene blir på modulens kant.
+- Seksjoner passer alltid sammen; endeprofiler sammenlignes bare der moduler møtes i en anleggstegning.
 - Modulens identifikasjon endres ved siden av tegningen og kan angres.
 
 ## Versjon 0.7.2
@@ -206,20 +207,20 @@ Utgitt 2026-11-17
 
 ## Versjon 0.7.0
 Utgitt 2026-11-17
-- Hallredigering: *Ny hall…* på startsiden starter med et rektangel. Tegn andre vegger, dra hjørner og vegger, eller skriv hjørnene, veggenes lengder og buer i panelet *Vegger*. Hallens mål er i meter; du kan også skrive f.eks. 450 mm.
+- Lokaletegningsredigering: *Ny lokaletegning…* på startsiden starter med et rektangel. Tegn andre vegger, dra hjørner og vegger, eller skriv hjørnene, veggenes lengder og buer i panelet *Vegger*. Målene er i meter; du kan også skrive f.eks. 450 mm.
 - Legg til runde og firkantede søyler, inventar, dører, nødutganger og sperrede områder. Merk noe for å endre størrelsen med håndtakene, og dra inni det for å flytte det. Et festerutenett, 0,1 m hvis du ikke velger et annet, gjør det lett å tegne rektangler.
 - Dører blir i veggen sin. En merket dør viser avstandene fra hjørnene til åpningen, som du også kan skrive.
 - Merk dørene der moduler kan bæres inn og ut; de får en blå dobbeltpil. Nødutganger er grønne, med et nødutgangsskilt som peker mot utgangen. Etiketter står alltid øverst.
-- Hallen viser gulvarealet og det brukbare gulvarealet: uten søyler, inventar, områdene som skal holdes frie foran dører, og sperrede områder.
-- *Skriv ut* skriver ut hallen på en side i liggende format, med størrelsen og gulvarealene i midten.
+- Lokaletegningen viser gulvarealet og det brukbare gulvarealet: uten søyler, inventar, områdene som skal holdes frie foran dører, og sperrede områder.
+- *Skriv ut* skriver ut lokaletegningen på en side i liggende format, med størrelsen og gulvarealene i midten.
 - Tall vises og skrives slik språket ditt skriver dem, f.eks. 12,5 på norsk og 12.5 på engelsk.
 - En knapp øverst til høyre i hver tegning viser hele tegningen igjen, også for modultegninger.
 
 ## Versjon 0.6.0
 Utgitt 2026-11-16
 - Ny modul: ende B kan ha en annen endeprofil enn ende A, også av en annen standard i samme skala, for eksempel FREMO i den ene enden og MMM i den andre. Merk modulen som endevender når en asymmetrisk endeprofil bytter side. En asymmetrisk endeprofil, som FREMO-H0-B96, speiles nå i ende B, slik at den høye siden blir på samme side av sporet og to slike moduler passer uten avvik.
-- Modultegninger viser typen endeprofil slik DWG- og SKP-tegninger gjør: endeprofilens form brettes inn i modulen ved hver ende, mørk der profilen ligger over skinneoverkant, og lys der den ligger under. Endeprofilens navn står langs hver ende, inne i modulen. Endenes betegnelser og piler tegnes ikke lenger.
-- Endeprofiler har et kortnavn, for eksempel *B96*, som vises i modultegninger. Uten kortnavn vises betegnelsen. De innebygde FREMO-endeprofilene har kortnavnene *B96*, *B96f* og *2E96*.
+- Modultegninger viser typen endeprofil slik DWG- og SKP-tegninger gjør: endeprofilens form brettes inn i modulen ved hver ende, mørk der profilen ligger over skinneoverkant, og lys der den ligger under. Endeprofilens navn står langs hver ende, inne i modulen.
+- Endeprofiler har et kortnavn, for eksempel *B96*, som vises i modultegninger. Uten kortnavn vises betegnelsen.
 - Modultegninger fyller vinduet, med filhandlingene ved siden av, og kan skrives ut: *Skriv ut* skriver ut tegningen alene med modulens navn, tilpasset en liggende side.
 - En modul identifiseres med eierens FREMO-prefiks og et FREMO-nummer, for eksempel *SFjä 012*, med et navn eller med begge deler. Et FREMO-nummer krever prefikset; uten nummer må modulen ha et navn. Eierens fulle navn kan også oppgis; eieren kan være en annen enn deg. Oppgi dem i *Ny modul*, og endre dem i ruten *Egenskaper* ved siden av modultegningen. Appen viser FREMO-betegnelsen sammen med navnet.
 - Modulens FREMO-betegnelse, for eksempel *SFjä 7900*, eller ellers navnet, står på modulen, med eierens navn i mindre tekst under. Teksten går langs sporet, midt mellom endene, over sporet slik du leser den.
@@ -253,11 +254,10 @@ Utgitt 2026-11-15
 - En informasjonsside når appen starter, som også åpnes fra "Modultegneren" i toppmenyen.
 - Redigering av endeprofiler: tegn endeprofilens overkant etter en målsatt tegning med linjer, buer og avrundinger (med hvilken side avrundingens sentrum ligger på), plasser spor og skruehull, med automatiske mål fra skinnetopp eller fra endeprofilens nedre venstre hjørne.
 - Skriv ut en endeprofil på en liggende A4-side, med mål i papirstørrelse og tittelen "Standard Skala Betegnelse".
-- Opprett moduler fra maler, med en ventemelding mens modulen tegnes, og vis endeprofiler, moduler og haller.
-- Katalog over standarder og endeprofiler (FREMO, MMM), med egne standarder, tillegg og unntak for tilpasning; importer endeprofiler fra filer.
+- Opprett moduler fra maler, med en ventemelding mens modulen tegnes, og vis endeprofiler, moduler og lokaletegninger.
+- Katalog over standarder og endeprofiler med egne standarder, tillegg og unntak for tilpasning; importer endeprofiler fra filer.
 - Fortsett arbeidet: knappene Lagre, Rediger og Forkast utkastet for hvert utkast. Utkast lagres automatisk i nettleseren; lagre tegningene dine i filer for å beholde og dele dem.
 - Virker uten nett og kan installeres som en app; tekster på engelsk, svensk, tysk, dansk og norsk.
-- Kjente begrensninger: redigeringen av moduler, haller og hallplaner er ikke ferdig ennå. Filformatet kan fortsatt endres før versjon 1.0. Lagring og åpning av filer fungerer best i Chrome eller Edge på en datamaskin.
 
 ## Versjon 0.1.0
 Utgitt 2026-11-13

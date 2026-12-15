@@ -12,27 +12,24 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
     /// <summary>The module's name; a question mark when it isn't there any more.</summary>
     public string Module(int moduleId) => plan.Layout.FindModule(moduleId)?.Module.Title ?? "?";
 
-    /// <summary>An end by its side, with its number when the side has more than one: "right end 2".</summary>
+    /// <summary>
+    /// An end by its label in the module's drawing, which is drawn at it: "C". An end that isn't in the drawing any more, by its
+    /// side, with its number when the side has more than one: "right end 2".
+    /// </summary>
     public string End(ExitReference exit)
     {
         ArgumentNullException.ThrowIfNull(exit);
+        var label = plan.Layout.FindModule(exit.ModuleId) is { } placed ? exit.Place.In(placed.Module.Drawing)?.Label : null;
+        if (!string.IsNullOrWhiteSpace(label)) return label;
         var side = texts[$"LayoutEnd_{exit.Side}"];
         return exit.Number > 1 ? $"{side} {exit.Number.ToString(CultureInfo.CurrentCulture)}" : side;
     }
 
-    /// <summary>An end with its module: "Grönköping, right end 2".</summary>
+    /// <summary>An end with its module: "Grönköping, C".</summary>
     public string EndOfModule(ExitReference exit)
     {
         ArgumentNullException.ThrowIfNull(exit);
         return $"{Module(exit.ModuleId)}, {End(exit)}";
-    }
-
-    /// <summary>An end with its module and what it is called in the module's drawing, when it has a name there: "Grönköping, right end 2 (Lillköping)".</summary>
-    public string LabelledEnd(ExitReference exit)
-    {
-        var text = EndOfModule(exit);
-        var label = plan.Layout.FindModule(exit.ModuleId) is { } placed ? exit.Place.In(placed.Module.Drawing)?.Label : null;
-        return string.IsNullOrWhiteSpace(label) ? text : $"{text} ({label})";
     }
 
     /// <summary>Why a module can't be put where the user wants it.</summary>
@@ -75,12 +72,12 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         };
     }
 
-    /// <summary>A point that the position of a module is given by.</summary>
-    public string Reference(AnchorReferencePoint reference)
+    /// <summary>A point of the module <paramref name="moduleId"/> that its position is given by.</summary>
+    public string Reference(AnchorReferencePoint reference, int moduleId)
     {
         ArgumentNullException.ThrowIfNull(reference);
         if (reference.Exit is not { } exit) return "?";
-        var end = End(ExitReference.To(0, exit));
+        var end = End(ExitReference.To(moduleId, exit));
         return reference.Corner is { } corner ? texts.Format($"ReferenceCorner_{corner}", end) : texts.Format("ReferenceCentre", end);
     }
 

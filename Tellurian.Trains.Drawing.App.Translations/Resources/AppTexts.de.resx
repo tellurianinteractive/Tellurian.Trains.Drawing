@@ -858,6 +858,9 @@
   <data name="AnchorLocked" xml:space="preserve"><value>Die Gruppe ist an ihrem Platz gesperrt</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>linkes Ende</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>rechtes Ende</value></data>
+  <data name="LayoutEnd_Up" xml:space="preserve"><value>oberes Ende</value></data>
+  <data name="LayoutEnd_Down" xml:space="preserve"><value>unteres Ende</value></data>
+  <data name="LayoutEnd_Undefined" xml:space="preserve"><value>Ende</value></data>
   <data name="ReferenceCentre" xml:space="preserve"><value>{0}, Mitte</value></data>
   <data name="ReferenceCorner_Left" xml:space="preserve"><value>{0}, linke Ecke</value></data>
   <data name="ReferenceCorner_Right" xml:space="preserve"><value>{0}, rechte Ecke</value></data>

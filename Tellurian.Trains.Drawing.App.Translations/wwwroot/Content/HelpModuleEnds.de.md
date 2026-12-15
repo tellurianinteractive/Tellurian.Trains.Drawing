@@ -9,7 +9,9 @@ Der Bereich *Enden* zeigt die Enden des Moduls und ihre Endprofile.
 
 ## Kopfstücke ohne Endprofile
 
-Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Jedes Kopfstück steht dann hier als **Kopfstück 1**, **Kopfstück 2**.
+Ein Modul kann mit seinen Kopfstücken gezeichnet werden, bevor es Endprofile hat: Wähle auf der Seite *Neues Modul* *Noch keins: nur Kopfstücke* und gib die Breite der Kopfstücke ein. Ein Kopfstück, das noch kein Gleis erreicht, steht hier als **Kopfstück 1**, **Kopfstück 2**.
+
+Jedes Ende hat einen Buchstaben, A, B, C …, der innen im Modul daneben steht und hier zum Beispiel als **Ende C** aufgeführt ist. In einer Anlagenzeichnung wird ein Ende mit seinem Buchstaben benannt, sodass die Buchstaben in der Zeichnung die in den Listen sind. Ein Kopfstück bekommt seinen Buchstaben, sobald ein Gleis es erreicht, auch bevor es ein Endprofil hat.
 
 - Klicke in der Zeichnung auf ein Kopfstück, um es auszuwählen, und wähle hier sein Endprofil. Wähle *Kein Endprofil*, um es wieder zu entfernen.
 - **Ab oberer Kante** setzt das Endprofil auf Bruchteile eines Millimeters genau auf das Kopfstück: wie weit die obere Kante des Endprofils von der oberen Kante des Moduls entfernt ist. Die obere Kante ist an beiden Enden dieselbe Seite des Moduls, die Oberkante, wenn das Modul mit seinem ersten Ende links gezeichnet wird; du misst also an jedem Ende gleich. Das erste Endprofil eines Kopfstücks wird an die obere Kante gesetzt, auf 0, und ein anderes Endprofil, das an seiner Stelle gewählt wird, behält seinen Abstand.

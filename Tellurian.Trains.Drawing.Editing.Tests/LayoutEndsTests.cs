@@ -109,4 +109,19 @@ public sealed class LayoutEndsTests
         Assert.AreEqual(new(PlacingObstacle.NoFreeEnd, junction), PlacingProblem.Of(plan, single, junction));
         Assert.AreEqual(new(PlacingObstacle.OwnBranch, junction), PlacingProblem.Of(plan, junction, other));
     }
+    [TestMethod]
+    public void TheModuleEditorShowsTheSameLettersAsTheLayout()
+    {
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "ImportedModules.layoutdrawing.json")));
+        var module = plan.Layout.Modules.Single(m => m.Module.Name == "Charlottendal").Module;
+        var before = module.Drawing.Exits.Count;
+
+        var shown = module.WithAllEnds().Drawing;
+        Assert.AreEqual(before, module.Drawing.Exits.Count, "the module itself isn't changed");
+        plan.Layout.CompleteEnds();
+        CollectionAssert.AreEqual(
+            module.Drawing.Exits.Select(e => (e.PlateId, e.Label)).ToList(),
+            shown.Exits.Select(e => (e.PlateId, e.Label)).ToList());
+        Assert.IsTrue(shown.Exits.All(e => e.Label.Length > 0));
+    }
 }

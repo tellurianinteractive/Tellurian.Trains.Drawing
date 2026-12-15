@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.24.1
+Utgiven 2026-12-15
+- Varje ände av en modul har en bokstav, A, B, C …, som skrivs vid den i modulredigeraren och i banritningar. I en banritning kallas en ände bara vid sin bokstav, till exempel *Charlottendal, C*, så du behöver inte längre gissa vilken ände som menas. En ändplatta som ett spår når får sin bokstav även innan den har en ändprofil.
+- Versionsnyheterna nämner inte längre ändringar som senare ändrats igen.
+
 ## Version 0.24.0
 Utgiven 2026-12-15
 - En modul har ett antal ben, i sina egenskaper. Lämnas det tomt uppskattas det: inga för en duck-under eller en modul kortare än 500 mm, annars fyra.
@@ -8,7 +13,7 @@ Utgiven 2026-12-15
 ## Version 0.23.2
 Utgiven 2026-12-15
 - I modulredigeraren ligger *Ingen ändprofil* först i listan över ändprofiler för en ändplatta, där den är lätt att hitta när du vill ta bort en.
-- Ett spår som är markerat som *Framtida utbyggnad* ritas som alla andra spår, med ett kryss vid sin ände vid ändplattan, som inte kopplas till andra moduler. Förut var hela spåret streckat.
+- Ett spår som är markerat som *Framtida utbyggnad* ritas som alla andra spår, med ett kryss vid sin ände vid ändplattan, som inte kopplas till andra moduler.
 
 ## Version 0.23.1
 Utgiven 2026-12-14
@@ -21,7 +26,6 @@ Utgiven 2026-12-14
 Utgiven 2026-12-14
 - I en banritning visar *Kopplad till* vid den valda modulen under *Linjer* vilken ände den är kopplad till, och du kan välja vilken annan fri ände som helst, t.ex. en av en stations tre ändar. Modulen flyttas genast dit, med det som sitter ihop med den.
 - En modul som läggs till kopplas alltid till linjen. Rutan för att börja en separat linje ligger för sig, och varje linje har en egen ruta för att lägga till en modul sist.
-- Ändar visas med sina namn från modulens ritning, även när du pekar på ett + i ritningen.
 
 ## Version 0.22.0
 Utgiven 2026-12-14
@@ -38,7 +42,6 @@ Utgiven 2026-12-14
 
 ## Version 0.20.0
 Utgiven 2026-12-14
-- I en banritning placeras modulerna i lokalen. Tryck på *Placera* vid en modul i listan, och dra den till sin plats eller skriv var den är. Tryck sedan på *Koppla* vid nästa: den kopplas till den valda fria änden, vänd så som det passar bäst.
 - Dra en modul för att flytta allt som sitter ihop med den. Klicka på en skarv för att dela den eller sätta in en modul där. En placerad modul kan vändas, byta plats med sin granne eller tas ut.
 - Varje skarv är märkt med hur den passar, och *Kontroller* listar vad som är fel, till exempel moduler som överlappar varandra och gångar som är för smala.
 - *Modulernas ordning* listar de placerade modulerna i den ordning de är kopplade, med sina grenar.
@@ -52,7 +55,7 @@ Utgiven 2026-12-12
 
 ## Version 0.18.0
 Utgiven 2026-12-12
-- *Ny banritning…* på startsidan: välj en lokalritning och lägg till moduler från filer, ett ZIP-arkiv eller en mapp. Välj en modul för att rätta den i modulredigeraren, och ta tillbaka ändringarna till banritningen med *Uppdatera banritningen*. Att placera modulerna i lokalen kommer i en senare version.
+- *Ny banritning…* på startsidan: välj en lokalritning och lägg till moduler från filer, ett ZIP-arkiv eller en mapp. Välj en modul för att rätta den i modulredigeraren, och ta tillbaka ändringarna till banritningen med *Uppdatera banritningen*.
 - <registry>I en banritning hämtar *Hämta från en träff…* alla moduler som är anmälda till en träff, även de utan ritning, som du kan rita. En rättad modul sparas i Modulregistret och läses tillbaka till banritningen.</registry>
 - <registry>*Moduler i Modulregistret…* på startsidan: sök en ägare, öppna en moduls ritning från registret eller skapa en som saknas, och ladda upp den, utan filer däremellan.</registry>
 - <registry>*Spara i Modulregistret som…* i panelen *Arkiv* sparar en egen ritning som ritningen av en ändprofil, modul eller möteslokal som finns där.</registry>
@@ -69,7 +72,7 @@ Utgiven 2026-12-11
 - På en modul med ritade spår, till exempel en importerad från en DXF- eller SketchUp-fil, placeras en ändprofil du väljer, lägger till eller byter för en ändplatta där dess spår möter spåren som är ritade till plattan, även vänd om det är så den passar. Ett dubbelspår med 46 mm och ett med 57 mm på samma platta får var sin ändprofil.
 - *Intern ändplatta* i panelen *Ändar*: för en platta som kopplas till en viss annan modul, till exempel nästa del av en station byggd som flera moduler, utan standardändprofil. Den behöver ingen ändprofil, och i en banritning kommer skarven att kontrolleras genom att spåren ska linjera.
 - *Spårvidd* i panelen *Spår*: spårets spårvidder, till exempel H0, H0m eller H0e, och två för spår med blandad spårvidd på tre räler. Smalspår ritas i en ljusare ton.
-- *Framtida utbyggnad* i panelen *Spår*: ett spår som ska fortsätta på en modul som inte är byggd än behöver ingen ändprofil där det slutar vid en ändplatta. Det ritas streckat.
+- *Framtida utbyggnad* i panelen *Spår*: ett spår som ska fortsätta på en modul som inte är byggd än behöver ingen ändprofil där det slutar vid en ändplatta.
 - Att spara en ritning vars fil har ändrats på disken, till exempel av OneDrive, försöker först spara den på samma ställe igen och frågar var den ska sparas bara om det misslyckas.
 - SketchUp-användare kan ladda ner verktyget *skp2module* från sidan *Importera modul från DXF* och släppa sina SketchUp-filer på det för att få modulritningar.
 - Sidans titel är på det språk du har valt, även på sidor som saknade titel, och sidan för en okänd adress är översatt.
@@ -127,17 +130,15 @@ Utgiven 2026-11-30
 - Sidan *Katalog* har flikar för *Standarder* (var och en med sina tillägg under sig), *Ändprofiler* (med undantag) och *Lokaler*, och listar allt efter skala (den största först), sedan standard, sedan ändprofil eller lokal, liksom listorna att välja i på andra ställen.
 - <registry>*Hämta från Modulregistret* importerar direkt, utan förhandsvisning att välja i: registret är sanningen, och fel rättas där.</registry>
 - *Lagring i den här webbläsaren* finns nu på välkomstsidan i stället för i *Inställningar*, eftersom den gäller alla dina data i webbläsaren: utkast, senaste filer, katalog och inställningar.
-- <registry>*Hämta från Modulregistret* och *Ladda upp till Modulregistret* kräver din API-nyckel till Modulregistret i *Inställningar*, och är inaktiva utan den. Hjälpen för *Inställningar* berättar hur du får en nyckel: en landsadministratör för registret ger ditt konto API-åtkomst, och nyckeln visas i dina användarinställningar där.</registry>
 - <registry>Katalogen har *Lokaler*: *Hämta från Modulregistret* tar också in möteslokalerna i landet i *Inställningar*, med deras lokalritningar. *Skapa ritning* ritar en lokal som saknar ritning, med dess namn, adress och referens i registret.</registry>
 - <registry>En lokalritning kan sparas i din katalog med *Spara i min katalog*, och en ritning av en av registrets lokaler laddas upp med *Ladda upp till Modulregistret*, om registret tillåter dig att redigera lokalen.</registry>
 - Ett skruvhål i en ändprofil är för en *skarvbult* eller en *styrpinne*, och kan markeras som *valfritt* när standarden rekommenderar men inte kräver det. Hål för styrpinnar fylls med grått och valfria hål ritas prickade. Styrpinnar i tidigare filer öppnas som hål för styrpinnar.
 - En banritning räknar bara obligatoriska hål för skarvbultar när den kontrollerar om två ändar kan skruvas ihop, och nu räcker det att två hål stämmer (tidigare tre).
-- En hall heter nu *lokalritning* och en hallplan *banritning*, med samma ord som i de andra Tellurian Trains-apparna.
 - Lokalritningar sparas som *.locality.json* och banritningar som *.layoutdrawing.json*. Filer som heter *.hall.json* eller *.hallplan.json* (till och med version 0.12) öppnas fortfarande och sparas under det nya namnet.
 - Varje fil som Modulritaren sparar innehåller versionen av Modulritaren som sparade den.
 - Den gemensamma modellen, filformatet och ritningsvyerna kommer nu från paketen Tellurian.Trains.Models, gemensamma med de andra Tellurian Trains-apparna. Filer läses och skrivs som förut.
 - En ändprofil eller lokalritning som sparas med *Spara som…* med en ny beteckning eller ett nytt namn blir en ny ändprofil eller lokalritning med ett eget id, och båda visas bland de senaste filerna. <registry>Originalfilen lämnas orörd, och Modulregistret får den nya som en ny ändprofil eller lokalritning.</registry> Moduler behåller sitt id.
-- En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. Klicka i modulredigeraren på en ändplatta och välj dess ändprofil i panelen *Ändar*, och placera den längs plattan på millimetern med *Mittlinje från vänster hörn*. En ändprofil får vara smalare eller bredare än sin platta: den del som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop i en banritning.
+- En modul kan ritas med sina ändplattor innan den har ändprofiler: välj *Ingen än: bara ändplattor* på sidan *Ny modul* och ange plattornas bredd. Klicka i modulredigeraren på en ändplatta och välj dess ändprofil i panelen *Ändar*. En ändprofil får vara smalare eller bredare än sin platta: den del som ligger utanför plattan ritas inte och kontrolleras inte när moduler kopplas ihop i en banritning.
 - En annan ändprofil i en ände behåller ändplattans bredd; tidigare fick modulen den nya ändprofilens bredd.
 - Ett spår i en ändprofil är *Tvåräls*, *Treräls* eller *Två- och treräls*: ett trerälsspår som även tvårälsmateriel kan köra på. En banritning är tvåräls om den inte säger treräls, och en tvårälsbana tar två- och trerälsmoduler bara om den tillåter dem. Skarvar kontrolleras mot banans rälssystem i båda ändarna, och moduler som inte passar banans rälssystem rapporteras.
 - Menyraden stannar överst i fönstret när du rullar en lång sida.
@@ -169,7 +170,7 @@ Utgiven 2026-11-26
 Utgiven 2026-11-24
 - Appen har inte längre någon egen katalog: katalogen är din. Importera en katalogfil (.catalogue.json) på sidan *Katalog*, t.ex. från din klubb; den tar med sig sina skalor, standarder, tillägg och kompatibilitetsundantag tillsammans med de ändprofiler du väljer. Alla poster kan ändras och tas bort.
 - Ändprofiler i en modul som din katalog saknar listas i panelen *Arkiv*, där du kan spara dem i katalogen.
-- Modulredigerare, panelen *Sektioner*: *Antal sektioner* delar modulen i sektioner som är lika långa längs spåret, i en kurva också med samma vinkel. *Gör lika långa* jämnar ut de sektioner modulen har. En skarv i en kurva kan också placeras med sin *Vinkel från kurvans början*.
+- Modulredigerare, panelen *Sektioner*: *Antal sektioner* delar modulen i sektioner som är lika långa längs spåret, i en kurva också med samma vinkel. *Gör lika långa* jämnar ut de sektioner modulen har. En sektionsgräns i en kurva kan också placeras med sin *Vinkel från kurvans början*.
 - Bara en driftplats har spår i panelen *Spår*; en modul med linje får inga om du inte lägger till dem. Varje spårs beteckning skrivs i ritningen.
 - Under en rubrik med prefix, som redan säger vem som äger modulen, utelämnas ägarnas namn.
 - Kortkommandon fungerar var du än är på sidan i alla redigerare, utom när du skriver i ett fält: 1–9 väljer verktyg, 0 anpassar ritningen till vyn, Ctrl+Z och Ctrl+Y ångrar och gör om, Delete tar bort, piltangenterna flyttar markeringen 1 mm (10 mm med Shift) och Escape avbryter. Hjälpen för varje redigerare listar dem.
@@ -180,7 +181,7 @@ Utgiven 2026-11-24
 ## Version 0.9.0
 Utgiven 2026-11-18
 - Modulredigerare: en ny panel *Ändar*. Ge ände A eller ände B en annan ändprofil i modulens skala, så ritas modulen om med den. *Vänd* vänder en osymmetrisk ändprofils platta andra sidan ut; *Ändevändare* följer med av sig själv.
-- *Vänd kurvan* i panelen *Redigera* får en kurvad modul att svänga åt andra hållet. Sektionsskarvarna behåller sitt läge längs spåret; har ändplattan spåren vid sidan av mitten får du frågan först, eftersom deras brytpunkter flyttas.
+- *Vänd kurvan* i panelen *Redigera* får en kurvad modul att svänga åt andra hållet. Sektionsgränserna behåller sitt läge längs spåret; har ändplattan spåren vid sidan av mitten får du frågan först, eftersom deras brytpunkter flyttas.
 - När du öppnar en modul uppdateras ändprofiler som har ändrats i din katalog. Panelen *Arkiv* visar vilka; spara modulen för att behålla dem i dess fil.
 - Rubriken på en ändprofilritning utelämnar ord som upprepas, t.ex. *FREMO/H0-RE B96L* i stället för *FREMO/H0-RE H0 FREMO H0 B96L*.
 - Hjälp: ett *?* på startsidan, i katalogen, i inställningarna och i varje panel i redigerarna öppnar hjälp om den, och många fält har en ledtråd under sig.
@@ -189,9 +190,9 @@ Utgiven 2026-11-18
 
 ## Version 0.8.0
 Utgiven 2026-11-17
-- Modulredigerare: dela en modul i sektioner. Välj *Sektionsskarv* och klicka där modulen delas; en rak skarv läggs till tvärs över spåret där. Sektionerna behöver inte vara lika långa, och deras längd längs spåret visas.
-- Markera en skarv för att skriva dess exakta avstånd från början längs spåret, eller det exakta läget för var och en av dess punkter. Lägg till punkter för att få skarven att bryta, och dra skarvar och punkter i ritningen; ändarna stannar på modulens kant.
-- Skarvar mellan sektioner passar alltid; ändprofiler jämförs bara där moduler möts i en hallplan.
+- Modulredigerare: dela en modul i sektioner. Välj *Sektionsgräns* och klicka där modulen delas; en rak sektionsgräns läggs till tvärs över spåret där. Sektionerna behöver inte vara lika långa, och deras längd längs spåret visas.
+- Markera en sektionsgräns för att skriva dess exakta avstånd från början längs spåret, eller det exakta läget för var och en av dess punkter. Lägg till punkter för att få sektionsgränsen att bryta, och dra sektionsgränser och punkter i ritningen; ändarna stannar på modulens kant.
+- Sektioner passar alltid ihop; ändprofiler jämförs bara där moduler möts i en banritning.
 - Modulens identifiering ändras bredvid ritningen och kan ångras.
 
 ## Version 0.7.2
@@ -206,20 +207,20 @@ Utgiven 2026-11-17
 
 ## Version 0.7.0
 Utgiven 2026-11-17
-- Hallredigerare: *Ny hall…* på startsidan börjar med en rektangel. Rita andra väggar, dra hörn och väggar, eller skriv hörnen, väggarnas längder och bågar i panelen *Väggar*. Hallens mått anges i meter; du kan också skriva t.ex. 450 mm.
+- Lokalritningsredigerare: *Ny lokalritning…* på startsidan börjar med en rektangel. Rita andra väggar, dra hörn och väggar, eller skriv hörnen, väggarnas längder och bågar i panelen *Väggar*. Måtten anges i meter; du kan också skriva t.ex. 450 mm.
 - Lägg till runda och fyrkantiga pelare, inredning, dörrar, nödutgångar och spärrade ytor. Markera något för att ändra storleken med dess handtag, och dra inuti det för att flytta det. Ett fästrutnät, 0,1 m om du inte väljer ett annat, gör det lätt att rita rektanglar.
 - Dörrar stannar i sin vägg. En markerad dörr visar avstånden från hörnen till öppningen, som du också kan skriva.
 - Markera dörrarna där moduler kan bäras in och ut; de får en blå dubbelpil. Nödutgångar är gröna, med en nödutgångsskylt som pekar mot utgången. Etiketter syns alltid överst.
-- Hallen visar sin golvyta och sin användbara golvyta: utan pelare, inredning, ytorna som ska hållas fria framför dörrar och spärrade ytor.
-- *Skriv ut* skriver ut hallen på en liggande sida, med storleken och golvytorna i mitten.
+- Lokalritningen visar sin golvyta och sin användbara golvyta: utan pelare, inredning, ytorna som ska hållas fria framför dörrar och spärrade ytor.
+- *Skriv ut* skriver ut lokalritningen på en liggande sida, med storleken och golvytorna i mitten.
 - Tal visas och skrivs som ditt språk skriver dem, t.ex. 12,5 på svenska och 12.5 på engelska.
 - En knapp i övre högra hörnet av varje ritning visar hela ritningen igen, även för modulritningar.
 
 ## Version 0.6.0
 Utgiven 2026-11-16
 - Ny modul: ände B kan ha en annan ändprofil än ände A, även av en annan standard i samma skala, till exempel FREMO i ena änden och MMM i den andra. Markera modulen som ändevändare när en osymmetrisk ändprofil byter sida. En osymmetrisk ändprofil, som FREMO-H0-B96, speglas nu i ände B, så att den höga sidan stannar på samma sida om spåret och två sådana moduler passar utan avvikelser.
-- Modulritningar visar typen av ändprofil som DWG- och SKP-ritningar gör: ändprofilens form viks in i modulen vid varje ände, mörk där profilen ligger över rälsöverkant och ljus där den ligger under. Ändprofilens namn står längs varje ände, inne i modulen. Ändarnas beteckningar och pilar ritas inte längre.
-- Ändprofiler har ett kortnamn, till exempel *B96*, som visas i modulritningar. Utan kortnamn visas beteckningen. De inbyggda FREMO-ändprofilerna har kortnamnen *B96*, *B96f* och *2E96*.
+- Modulritningar visar typen av ändprofil som DWG- och SKP-ritningar gör: ändprofilens form viks in i modulen vid varje ände, mörk där profilen ligger över rälsöverkant och ljus där den ligger under. Ändprofilens namn står längs varje ände, inne i modulen.
+- Ändprofiler har ett kortnamn, till exempel *B96*, som visas i modulritningar. Utan kortnamn visas beteckningen.
 - Modulritningar fyller fönstret, med filåtgärderna bredvid, och kan skrivas ut: *Skriv ut* skriver ut ritningen ensam med modulens namn, anpassad till en liggande sida.
 - En modul identifieras med ägarens FREMO-prefix och ett FREMO-nummer, till exempel *SFjä 012*, med ett namn eller med båda. Ett FREMO-nummer kräver prefixet; utan nummer behöver modulen ett namn. Ägarens fullständiga namn kan också anges; ägaren kan vara någon annan än du. Ange dem i *Ny modul* och ändra dem i rutan *Egenskaper* bredvid modulritningen. Appen visar FREMO-beteckningen tillsammans med namnet.
 - Modulens FREMO-beteckning, till exempel *SFjä 7900*, eller annars dess namn, står på modulen, med ägarens namn i mindre text under. Texten går längs spåret, centrerad mellan ändarna, ovanför spåret som du läser den.
@@ -253,11 +254,10 @@ Utgiven 2026-11-15
 - En informationssida när appen startar, som också öppnas från "Modulritaren" i toppmenyn.
 - Redigerare för ändprofiler: rita ändprofilens överkant efter en måttsatt ritning med linjer, bågar och avrundningar (med vilken sida avrundningens centrum ligger på), placera spår och skruvhål, med automatiska mått från RÖK eller från ändprofilens nedre vänstra hörn.
 - Skriv ut en ändprofil på en liggande A4-sida, med mått i pappersstorlek och titeln "Standard Skala Beteckning".
-- Skapa moduler från mallar, med ett vänta-meddelande medan modulen ritas, och visa ändprofiler, moduler och hallar.
-- Katalog med standarder och ändprofiler (FREMO, MMM), med egna standarder, tillägg och undantag för passning; importera ändprofiler från filer.
+- Skapa moduler från mallar, med ett vänta-meddelande medan modulen ritas, och visa ändprofiler, moduler och lokalritningar.
+- Katalog med standarder och ändprofiler med egna standarder, tillägg och undantag för passning; importera ändprofiler från filer.
 - Fortsätt arbeta: knapparna Spara, Redigera och Släng utkastet för varje utkast. Utkast sparas automatiskt i webbläsaren; spara dina ritningar till filer för att behålla och dela dem.
 - Fungerar utan uppkoppling och kan installeras som en app; texter på engelska, svenska, tyska, danska och norska.
-- Kända begränsningar: redigerarna för moduler, hallar och hallplaner är inte klara än. Filformatet kan ändras före version 1.0. Att spara och öppna filer fungerar bäst i Chrome eller Edge på en dator.
 
 ## Version 0.1.0
 Utgiven 2026-11-13

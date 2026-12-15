@@ -25,7 +25,7 @@
             <select id="placement-reference" value="@_references.IndexOf(reference).ToString(CultureInfo.InvariantCulture)" @onchange="ChooseReference">
                 @for (var i = 0; i < _references.Count; i++)
                 {
-                    <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i])</option>
+                    <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i], ModuleId)</option>
                 }
             </select>
             <NumberField Id="placement-x" Label="X" Value="position.X" ReadOnly="anchor.IsLocked" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.PlaceAt(ModuleId, reference, new(v, position.Y)))" />
@@ -53,7 +53,7 @@
                 <select id="setup-reference" value="@_references.IndexOf(dimensions.ReferencePoint).ToString(CultureInfo.InvariantCulture)" @onchange="e => ChooseAsync(e, i => dimensions with { ReferencePoint = _references[i] })">
                     @for (var i = 0; i < _references.Count; i++)
                     {
-                        <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i])</option>
+                        <option value="@i.ToString(CultureInfo.InvariantCulture)">@_texts.Reference(_references[i], ModuleId)</option>
                     }
                 </select>
                 @foreach (var isFirst in new[] { true, false })

@@ -51,6 +51,17 @@ public static class LayoutEnds
             }
         }
 
+        /// <summary>
+        /// A copy of the module with the ends that a layout drawing joins it by (<see cref="CompleteEnds(Module)"/>), so that
+        /// the module editor shows every end with the label it is called by in layout drawings.
+        /// </summary>
+        public Module WithAllEnds()
+        {
+            var copy = module.Copy();
+            copy.CompleteEnds();
+            return copy;
+        }
+
         /// <summary>Takes away what <see cref="CompleteEnds(Module)"/> added, for the module editor, where the user gives the plates their end profiles.</summary>
         public void RemoveAddedEnds()
         {
