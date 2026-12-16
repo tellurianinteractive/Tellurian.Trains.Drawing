@@ -1,5 +1,17 @@
 # Versionsinformation
 
+## Version 0.26.1
+Utgiven 2026-12-16
+- Menyerna i toppraden är vanlig text som Start, Katalog och Inställningar bredvid dem, utan pilar, och deras val är vanliga rader, inte knappar; en meny är lika bred som sitt bredaste val.
+- En ny meny **Senaste** i toppraden visar utkasten, det senast ändrade först, och de senast öppnade filerna: ritningen du arbetade med senast, till exempel en layoutritning, är ett val bort från varje sida. De senaste filerna har flyttat dit från startsidan.
+- Menyn **Arkiv** finns i toppraden på varje sida, med **Öppna…** och undermenyerna **Ny** (modul, ändprofil, lokalritning, banritning) och **Importera** (modul eller ändprofil från DXF<registry>, moduler från Modulregistret</registry>); en redigerare lägger till det som gäller dess ritning under dem. Knapparna på startsidan är borta.
+- **Rensa senaste filer** i menyn *Senaste* glömmer de senast öppnade filerna, utan att röra dem.
+- **Släng alla utkast**, i menyn *Senaste* och på startsidan, slänger alla utkast på en gång; den frågar först om några har osparade ändringar.
+- <registry>Modulregistrets val i menyn *Arkiv* visas också utan giltig API-nyckel, men kan inte väljas förrän nyckeln har godtagits.</registry>
+- <registry>En ritning som sparats i Modulregistret räknas som sparad, också när den öppnades från en fil.</registry>
+- I en banritning ritas spåren en pixel breda, på skärmen och vid utskrift, så att en stations spår går att skilja åt i stället för att bli ett blått band.
+- I en banritnings listor kallas en modul så som den skrivs på den: dess namn med beteckningen efter, t.ex. *Tellby SFjä 7900*.
+
 ## Version 0.26.0
 Utgiven 2026-12-16
 - En moduls namn skrivs på den, med prefix och nummer, t.ex. *SFjä 7900*, under namnet i stället för ägarna; utan prefix står ägarna under som förut. Ett namn som skulle nå utanför en böjd eller oregelbunden modul görs mindre så att det stannar på den.

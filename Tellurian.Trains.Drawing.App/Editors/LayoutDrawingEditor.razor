@@ -167,7 +167,7 @@
                                 {
                                     <button type="button" class="place-module" data-module="@placed.Id" disabled="@(!placed.Module.HasDrawing)" title="@(placed.Module.HasDrawing ? T[PlaceHelpKey] : T["PlaceNeedsDrawing"])" @onclick="() => Place(placed.Id)">@T[PlaceKey]</button>
                                 }
-                                <button type="button" class="link" aria-pressed="@(placed.Id == SelectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@placed.Module.Title</button>
+                                <button type="button" class="link" aria-pressed="@(placed.Id == SelectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@LayoutTexts.Name(placed.Module)</button>
                                 @if (!placed.Module.HasDrawing)
                                 {
                                     <span class="badge unsaved">@T["NoDrawing"]</span>
@@ -200,7 +200,7 @@
             @if (Selected is { } selected)
             {
                 <EditorPane Class="layout-module-pane" Title="@T["LayoutModulePane"]" Help="LayoutModule">
-                    <p id="selected-module"><b>@selected.Module.Title</b></p>
+                    <p id="selected-module"><b>@LayoutTexts.Name(selected.Module)</b></p>
                     @if (IsPlaced(selected.Id))
                     {
                         <PlacementProperties @key="selected.Id" Plan="Plan" Scene="_scene" ModuleId="selected.Id" Change="Do" />
@@ -356,7 +356,7 @@
 
     private PlacedModule? Selected => SelectedId is int id ? Plan.Layout.FindModule(id) : null;
 
-    private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => m.Module.Title, StringComparer.CurrentCultureIgnoreCase);
+    private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => LayoutTexts.Name(m.Module), StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>What is typed in the search box above the collection.</summary>
     private string? _search;

@@ -55,11 +55,26 @@ public sealed class RegistryDrawingTests
         var (method, address, _, body) = context.Registry.Requests.Single();
         Assert.AreEqual((HttpMethod.Post, ModuleRegistryClient.ModuleDrawingAddress(ModuleId)), (method, address));
         Assert.AreEqual(5, DrawingFileSerializer.DeserializeModule(body!).Module.Revision);
-        Assert.IsFalse(context.Workbench.Drafts[draft.Id].HasUnsavedChanges, "there is no file that lacks the changes");
+        Assert.IsFalse(context.Workbench.Drafts[draft.Id].HasUnsavedChanges, "saved in the Registry");
 
         page.Find("#upload-to-registry").Click();
         page.WaitForAssertion(() => Assert.HasCount(2, context.Registry.Requests));
         Assert.AreEqual(6, DrawingFileSerializer.DeserializeModule(context.Registry.Requests[^1].Body!).Module.Revision, "the editor goes on from the uploaded revision");
+    }
+
+    [TestMethod]
+    public async Task SavedInTheRegistryCountsAsSavedAlsoWhenItHasAFile()
+    {
+        await using var context = new AppTestContext();
+        context.UseApiKey();
+        var (draft, page) = await OpenAsync(context, Module(ModuleId, revision: 4));
+        context.Workbench.Drafts[draft.Id] = context.Workbench.Drafts[draft.Id] with { FileName = "tellby.module.json", HasUnsavedChanges = true };
+        page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+
+        page.Find("#upload-to-registry").Click();
+
+        page.WaitForAssertion(() => Assert.IsFalse(context.Workbench.Drafts[draft.Id].HasUnsavedChanges));
+        Assert.IsNotNull(page.Find(".badge.saved"));
     }
 
     [TestMethod]
@@ -178,11 +193,15 @@ public sealed class RegistryDrawingTests
     }
 
     [TestMethod]
-    public async Task WithoutAnApiKeyTheRegistryIsNotMentioned()
+    public async Task WithoutAnApiKeyTheRegistryItemIsShownButCantBeChosen()
     {
         await using var context = new AppTestContext();
         var (_, page) = await OpenAsync(context, Module(null));
 
-        Assert.IsEmpty(page.FindAll("#choose-registry-target, #upload-to-registry"));
+        Assert.IsEmpty(page.FindAll("#upload-to-registry"));
+        Assert.IsTrue(page.Find("#choose-registry-target").HasAttribute("disabled"));
+        page.Find("#choose-registry-target").Click();
+        Assert.IsEmpty(page.FindAll("#registry-choice"));
+        Assert.IsEmpty(context.Registry.Requests);
     }
 }

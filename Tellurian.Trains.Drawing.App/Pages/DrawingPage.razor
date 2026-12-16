@@ -130,13 +130,14 @@ else
         {
             <BusyButton Busy="busy" Key="save-to-catalogue" id="save-to-catalogue" OnClick="SaveLocalityToCatalogueAsync">@T["SaveToCatalogue"]</BusyButton>
         }
+        @* The Module Registry's items are shown to everyone, but can be chosen only with an API key it has accepted. *@
         @if (CanUpload(current))
         {
-            <BusyButton Busy="busy" Key="upload" id="upload-to-registry" OnClick="() => UploadAsync(null)">@T["UploadToRegistry"]</BusyButton>
+            <BusyButton Busy="busy" Key="upload" id="upload-to-registry" Disabled="!HasApiKey" title="@RegistryItemTitle" OnClick="() => UploadAsync(null)">@T["UploadToRegistry"]</BusyButton>
         }
         else if (CanChooseTarget(current))
         {
-            <BusyButton Busy="busy" Key="choose-target" id="choose-registry-target" aria-expanded="@(_choosesTarget ? "true" : "false")" OnClick="ChooseTargetAsync">@T["SaveAsRegistryDrawing"]</BusyButton>
+            <BusyButton Busy="busy" Key="choose-target" id="choose-registry-target" Disabled="!HasApiKey" title="@RegistryItemTitle" aria-expanded="@(_choosesTarget ? "true" : "false")" OnClick="ChooseTargetAsync">@T["SaveAsRegistryDrawing"]</BusyButton>
         }
         <BusyButton Busy="busy" Key="discard" id="discard" OnClick="DiscardAsync">@T["Discard"]</BusyButton>
     </div>
@@ -158,7 +159,7 @@ else
 
     /// <summary>What saving and sharing tell, and the choice of what a drawing is in the Module Registry: below the editors' menu bar, outside the File menu.</summary>
     private RenderFragment NoticesFragment(Draft current) => @<text>
-    @if (_choosesTarget && CanChooseTarget(current))
+    @if (_choosesTarget && HasApiKey && CanChooseTarget(current))
     {
         <Tellurian.Trains.Drawing.App.Catalogues.RegistryTargetChoice Draft="current" Busy="busy" OnChosen="UploadAsync" OnCancelled="() => _choosesTarget = false" />
     }
@@ -188,15 +189,18 @@ else
     /// <summary>Whether the settings have an API key that the Module Registry has accepted, which everything that uses it needs.</summary>
     private bool HasApiKey => Settings.HasValidApiKey;
 
+    /// <summary>Why a Module Registry item of the File menu can't be chosen, if it can't.</summary>
+    private string? RegistryItemTitle => HasApiKey ? null : T["ApiKeyNeeded"];
+
     /// <summary>
-    /// Whether the drawing shown is the Module Registry's and the user has a valid API key, so that it can be uploaded there. A module opened from a layout
+    /// Whether the drawing shown is the Module Registry's, so that it can be uploaded there with a valid API key. A module opened from a layout
     /// drawing that got it from the Registry is saved through the layout drawing's button instead, which reads it back too.
     /// </summary>
-    private bool CanUpload(Draft current) => HasApiKey && _unreadable is null && current.Layout is not { IsFromRegistry: true } && RegistryId(current) is not null;
+    private bool CanUpload(Draft current) => _unreadable is null && current.Layout is not { IsFromRegistry: true } && RegistryId(current) is not null;
 
-    /// <summary>Whether the user can choose what in the Registry the drawing is of, since it doesn't say; only for users of the Registry.</summary>
+    /// <summary>Whether the user can choose what in the Registry the drawing is of, since it doesn't say; with a valid API key only.</summary>
     private bool CanChooseTarget(Draft current) =>
-        HasApiKey && _unreadable is null && current.Layout is not { IsFromRegistry: true } && current.Kind is DrawingFileKind.EndProfile or DrawingFileKind.Locality or DrawingFileKind.Module && RegistryId(current) is null;
+        _unreadable is null && current.Layout is not { IsFromRegistry: true } && current.Kind is DrawingFileKind.EndProfile or DrawingFileKind.Locality or DrawingFileKind.Module && RegistryId(current) is null;
 
     /// <summary>The Registry's id of what is drawn, worked out again only when the draft changes.</summary>
     private int? RegistryId(Draft current)
@@ -391,7 +395,8 @@ else
         _status = null;
         try
         {
-            if (draft is null || !await FlushEditorAsync()) return;
+            // Never a call to the Registry without a key it has accepted (CLAUDE.md).
+            if (draft is null || !HasApiKey || !await FlushEditorAsync()) return;
             if (choice is not null)
             {
                 if (choice.HasDrawing && !await Dialogs.ConfirmAsync(T.Format("ConfirmReplaceRegistryDrawing", choice.Title))) return;
@@ -432,7 +437,7 @@ else
     /// <summary>Shows or hides the choice of what in the Registry the drawing is of, for the drawing as edited now.</summary>
     private async Task ChooseTargetAsync()
     {
-        if (!_choosesTarget && !await FlushEditorAsync()) return;
+        if (!HasApiKey || !_choosesTarget && !await FlushEditorAsync()) return;
         _choosesTarget = !_choosesTarget;
     }
 

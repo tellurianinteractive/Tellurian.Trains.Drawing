@@ -1,0 +1,161 @@
+@inject IWorkbench Workbench
+@inject DrawingDocuments Documents
+@inject DraftCleanup Cleanup
+@inject NavigationManager Navigation
+@inject BrowserDialogs Dialogs
+@using Tellurian.Trains.Drawing.App.Pages
+
+@* The Recent menu of the top bar, on every page: the drafts, most recently changed first, so that the drawing worked on last,
+   such as a layout drawing left for a module, is one choice away; the files opened lately; and forgetting those files, or throwing all drafts away. It
+   stays open when something goes wrong, to tell what. *@
+<DrawingMenu @ref="_menu" Id="recent-menu" Label="@T["RecentMenu"]" KeepsOpen="true" Opened="LoadAsync">
+    <div class="menu-items" id="recent-drafts" role="group" aria-label="@T["Drafts"]">
+        <p class="menu-heading">@T["Drafts"]</p>
+        @if (_drafts is { Count: > 0 })
+        {
+            @foreach (var draft in _drafts)
+            {
+                <a class="menu-item" href="@DrawingPage.Url(draft.Id)" @onclick="Close">
+                    <span>@draft.Name</span>
+                    <span class="kind">@T[$"Kind_{draft.Kind}"]</span>
+                    @if (draft.HasUnsavedChanges)
+                    {
+                        <span class="badge unsaved" title="@T["UnsavedChanges"]">*</span>
+                    }
+                </a>
+            }
+        }
+        else if (_drafts is not null)
+        {
+            <p class="menu-empty">@T["NoDrafts"]</p>
+        }
+    </div>
+    <div class="menu-items" id="recent-files" role="group" aria-label="@T["RecentFiles"]">
+        <p class="menu-heading">@T["RecentFiles"]</p>
+        @if (_recent is { Count: > 0 })
+        {
+            @foreach (var file in _recent)
+            {
+                <BusyButton Busy="_busy" Key="@($"reopen-{file.Id}")" Class="menu-item" OnClick="() => ReopenAsync(file)">
+                    <span>@file.FileName</span>
+                    <span class="kind">@T[$"Kind_{file.Kind}"]</span>
+                </BusyButton>
+            }
+        }
+        else if (_recent is not null)
+        {
+            <p class="menu-empty">@T["NoRecentFiles"]</p>
+        }
+    </div>
+    <div class="menu-items">
+        <hr />
+        <BusyButton Busy="_busy" Key="clear-recent" Class="menu-item" id="clear-recent-files" Disabled="@(_recent is not { Count: > 0 })" OnClick="ClearRecentAsync">@T["ClearRecentFiles"]</BusyButton>
+        <BusyButton Busy="_busy" Key="discard-all" Class="menu-item" id="discard-all-drafts" Disabled="@(_drafts is not { Count: > 0 })" OnClick="DiscardAllAsync">@T["DiscardAllDrafts"]</BusyButton>
+    </div>
+    @if (_message is not null)
+    {
+        <p class="error" role="alert">@_message</p>
+    }
+    @if (_problems.Count > 0)
+    {
+        <div class="error" role="alert">
+            <p>@T["CouldNotOpen"]</p>
+            <ul>
+                @foreach (var problem in _problems)
+                {
+                    <li><b>@problem.Name</b>: @problem.Message</li>
+                }
+            </ul>
+        </div>
+    }
+</DrawingMenu>
+
+@code {
+    private readonly BusyState _busy = new();
+    private DrawingMenu? _menu;
+    private IReadOnlyList<Draft>? _drafts;
+    private IReadOnlyList<RecentFile>? _recent;
+    private IReadOnlyList<ImportProblem> _problems = [];
+    private string? _message;
+
+    private async Task LoadAsync()
+    {
+        _message = null;
+        _problems = [];
+        try
+        {
+            _drafts = await Workbench.GetDraftsAsync();
+            _recent = await Workbench.GetRecentFilesAsync();
+        }
+        catch (StorageException ex)
+        {
+            _message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private void Close() => _menu?.Close();
+
+    private async Task ReopenAsync(RecentFile file)
+    {
+        _message = null;
+        _problems = [];
+        if (!Documents.CanReopen || file.HandleId is null)
+        {
+            _message = T.Format("PickAgain", file.FileName);
+            return;
+        }
+        try
+        {
+            var result = await Documents.ReopenAsync(file);
+            if (result is null) _message = T.Format("FileNotAvailable", file.FileName);
+            else if (result.Problems.Count > 0) _problems = result.Problems;
+            else
+            {
+                Close();
+                Navigation.NavigateTo(result.Drafts.Count == 1 ? DrawingPage.Url(result.Drafts[0].Id) : Home.Url);
+            }
+        }
+        catch (FileOperationException ex)
+        {
+            _message = T.Format("FileError", ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            _message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private async Task ClearRecentAsync()
+    {
+        _message = null;
+        try
+        {
+            await Cleanup.ClearRecentFilesAsync();
+            _recent = [];
+        }
+        catch (StorageException ex)
+        {
+            _message = T.Format("StorageError", ex.Message);
+        }
+    }
+
+    private async Task DiscardAllAsync()
+    {
+        _message = null;
+        if (_drafts is not { Count: > 0 } drafts) return;
+        var unsaved = drafts.Count(d => d.HasUnsavedChanges);
+        if (unsaved > 0 && !await Dialogs.ConfirmAsync(T.Format("DiscardAllUnsaved", unsaved))) return;
+        try
+        {
+            await Cleanup.DiscardAllAsync();
+            _drafts = [];
+            Close();
+            // The page of a draft that is gone can't stay.
+            if (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("drawing/", StringComparison.Ordinal)) Navigation.NavigateTo(Home.Url);
+        }
+        catch (StorageException ex)
+        {
+            _message = T.Format("StorageError", ex.Message);
+        }
+    }
+}

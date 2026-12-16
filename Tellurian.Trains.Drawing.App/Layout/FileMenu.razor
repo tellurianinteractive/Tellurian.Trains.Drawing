@@ -1,0 +1,101 @@
+@inject DrawingDocuments Documents
+@inject NavigationManager Navigation
+@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
+@using Tellurian.Trains.Drawing.App.Pages
+
+@* The File menu of the top bar, on every page: opening files, and New and Import, each a submenu, shown when pointed at or
+   chosen. An editor adds what concerns its drawing below them (DrawingMenuBar.FileSection). Importing from the Module
+   Registry is shown to everyone, but can be chosen only with an API key it has accepted. When files can't be opened, the
+   menu opens again to tell why. *@
+<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="() => { }" />
+<DrawingMenu @ref="_menu" Id="file-menu" Label="@T["FileMenu"]" Opened="Opened">
+    <div class="menu-items">
+        <BusyButton Busy="_busy" Key="open" Class="menu-item" id="open-file" OnClick="OpenAsync">@T["Open"]</BusyButton>
+        <div class="@SubmenuClass("new")" id="new-menu">
+            <button type="button" class="menu-item submenu-label" aria-haspopup="true" aria-expanded="@Expanded("new")" @onclick='() => Toggle("new")' @onclick:stopPropagation>@T["NewMenu"]</button>
+            <div class="submenu-panel menu-items" role="group" aria-label="@T["NewMenu"]">
+                <a class="menu-item" id="new-module" href="new/module">@T["Kind_Module"]…</a>
+                <a class="menu-item" id="new-end-profile" href="new/endprofile">@T["Kind_EndProfile"]…</a>
+                <a class="menu-item" id="new-locality-drawing" href="@NewLocalityDrawingPage.Url">@T["Kind_Locality"]…</a>
+                <a class="menu-item" id="new-layout-drawing" href="@NewLayoutDrawingPage.Url">@T["Kind_Layout"]…</a>
+            </div>
+        </div>
+        <div class="@SubmenuClass("import")" id="import-menu">
+            <button type="button" class="menu-item submenu-label" aria-haspopup="true" aria-expanded="@Expanded("import")" @onclick='() => Toggle("import")' @onclick:stopPropagation>@T["ImportMenu"]</button>
+            <div class="submenu-panel menu-items" role="group" aria-label="@T["ImportMenu"]">
+                <a class="menu-item" id="import-module" href="@ImportModulePage.Url">@T["ImportModuleMenu"]</a>
+                <a class="menu-item" id="import-end-profile" href="@ImportEndProfilePage.Url">@T["ImportEndProfileMenu"]</a>
+                @if (Settings.HasValidApiKey)
+                {
+                    <a class="menu-item" id="registry-modules-link" href="@RegistryModulesPage.Url">@T["ImportRegistryMenu"]</a>
+                }
+                else
+                {
+                    <button type="button" class="menu-item" id="registry-modules-link" disabled title="@T["ApiKeyNeeded"]">@T["ImportRegistryMenu"]</button>
+                }
+            </div>
+        </div>
+    </div>
+    <SectionOutlet SectionName="@DrawingMenuBar.FileSection" />
+    @if (_message is not null)
+    {
+        <p class="error" role="alert">@_message</p>
+    }
+    @if (_problems.Count > 0)
+    {
+        <div class="error" role="alert">
+            <p>@T["CouldNotOpen"]</p>
+            <ul>
+                @foreach (var problem in _problems)
+                {
+                    <li><b>@problem.Name</b>: @problem.Message</li>
+                }
+            </ul>
+        </div>
+    }
+</DrawingMenu>
+
+@code {
+    private readonly BusyState _busy = new();
+    private DrawingMenu? _menu;
+    private IReadOnlyList<ImportProblem> _problems = [];
+    private string? _message;
+
+    /// <summary>The submenu opened by choosing it, for screens without pointing; none when closed.</summary>
+    private string? _submenu;
+
+    private string SubmenuClass(string name) => _submenu == name ? "submenu open" : "submenu";
+
+    private string Expanded(string name) => _submenu == name ? "true" : "false";
+
+    private void Toggle(string name) => _submenu = _submenu == name ? null : name;
+
+    private void Opened()
+    {
+        _submenu = null;
+        _message = null;
+        _problems = [];
+    }
+
+    private async Task OpenAsync()
+    {
+        _message = null;
+        _problems = [];
+        try
+        {
+            var result = await Documents.OpenAsync();
+            _problems = result.Problems;
+            if (result.Drafts.Count == 1 && result.Problems.Count == 0) Navigation.NavigateTo(DrawingPage.Url(result.Drafts[0].Id));
+            else if (result.Drafts.Count > 1) Navigation.NavigateTo(Home.Url);
+        }
+        catch (FileOperationException ex)
+        {
+            _message = T.Format("FileError", ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            _message = T.Format("StorageError", ex.Message);
+        }
+        if (_message is not null || _problems.Count > 0) _menu?.Show();
+    }
+}

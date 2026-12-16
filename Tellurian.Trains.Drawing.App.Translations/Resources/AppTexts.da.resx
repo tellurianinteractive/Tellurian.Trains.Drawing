@@ -954,4 +954,13 @@
   <data name="EndPlateFixed" xml:space="preserve"><value>Endepladen møder buede sider, så den kan ikke flyttes eller gøres bredere her.</value></data>
   <data name="DeleteEndPlate" xml:space="preserve"><value>Slet endepladen</value></data>
   <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Sletter endepladen og dens ender: modulets side går lige hen over, hvor den var. Sporene bliver, som de er tegnet.</value></data>
+  <data name="RecentMenu" xml:space="preserve"><value>Seneste</value></data>
+  <data name="DiscardAllDrafts" xml:space="preserve"><value>Kassér alle kladder</value></data>
+  <data name="DiscardAllUnsaved" xml:space="preserve"><value>{0} af kladderne har ikke-gemte ændringer. Kassér alle kladder alligevel?</value></data>
+  <data name="NewMenu" xml:space="preserve"><value>Ny</value></data>
+  <data name="ImportMenu" xml:space="preserve"><value>Importér</value></data>
+  <data name="ImportModuleMenu" xml:space="preserve"><value>Modul (DXF)…</value></data>
+  <data name="ImportEndProfileMenu" xml:space="preserve"><value>Endeprofil (DXF)…</value></data>
+  <data name="ImportRegistryMenu" xml:space="preserve"><value>Modulregistret…</value></data>
+  <data name="ClearRecentFiles" xml:space="preserve"><value>Ryd seneste filer</value></data>
 </root>

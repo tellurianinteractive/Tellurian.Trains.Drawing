@@ -17,7 +17,8 @@
     </span>
     <nav class="app-nav">
         <NavLink href="@Pages.Home.Url" Match="NavLinkMatch.All">@T["Start"]</NavLink>
-        <SectionOutlet SectionName="@DrawingMenuBar.FileSection" />
+        <FileMenu />
+        <RecentMenu />
         <NavLink href="catalogue">@T["Catalogue"]</NavLink>
         <SectionOutlet SectionName="@DrawingMenuBar.PropertiesSection" />
         <NavLink href="@Pages.SettingsPage.Url">@T["Settings"]</NavLink>

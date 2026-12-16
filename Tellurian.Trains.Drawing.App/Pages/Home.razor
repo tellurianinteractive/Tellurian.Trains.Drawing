@@ -1,12 +1,11 @@
 @page "/start"
 @inject IWorkbench Workbench
 @inject DrawingDocuments Documents
-@inject NavigationManager Navigation
 @inject BrowserDialogs Dialogs
-@inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
+@inject DraftCleanup Cleanup
+@implements IDisposable
 
 <PageTitle>@T["AppName"]</PageTitle>
-<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="() => { }" />
 
 @* The page waits for the user's work to be read from the browser's storage, which takes a moment at start. *@
 @if (drafts is null && message is null)
@@ -18,35 +17,10 @@ else
     <h1>@T["AppName"] <HelpButton For="Start" /></h1>
     <p>@T["AppDescription"]</p>
 
-    <div class="toolbar">
-        <BusyButton Busy="busy" Key="open" Class="primary" OnClick="OpenAsync">@T["Open"]</BusyButton>
-        <a class="button" href="new/module">@T["NewModule"]</a>
-        <a class="button" href="@ImportModulePage.Url">@T["ImportModule"]</a>
-        <a class="button" href="new/endprofile">@T["NewEndProfile"]</a>
-        <a class="button" href="@ImportEndProfilePage.Url">@T["ImportEndProfile"]</a>
-        <a class="button" href="@NewLocalityDrawingPage.Url">@T["NewLocalityDrawing"]</a>
-        <a class="button" href="@NewLayoutDrawingPage.Url">@T["NewLayoutDrawing"]</a>
-        @if (Settings.HasValidApiKey)
-        {
-            <a class="button" id="registry-modules-link" href="@RegistryModulesPage.Url">@T["OpenFromRegistry"]</a>
-        }
-    </div>
 
     @if (message is not null)
     {
         <p class="error" role="alert">@message</p>
-    }
-    @if (problems.Count > 0)
-    {
-        <div class="error" role="alert">
-            <p>@T["CouldNotOpen"]</p>
-            <ul>
-                @foreach (var problem in problems)
-                {
-                    <li><b>@problem.Name</b>: @problem.Message</li>
-                }
-            </ul>
-        </div>
     }
 
     <section class="drafts">
@@ -64,6 +38,9 @@ else
             {
                 <p class="reminder">@T["SaveReminder"]</p>
             }
+            <div class="toolbar">
+                <BusyButton Busy="busy" Key="discard-all" Class="danger" id="discard-all" OnClick="DiscardAllAsync">@T["DiscardAllDrafts"]</BusyButton>
+            </div>
             <ul class="item-list">
                 @foreach (var draft in drafts)
                 {
@@ -90,30 +67,6 @@ else
         }
     </section>
 
-    <section class="recent">
-        <h2>@T["RecentFiles"]</h2>
-        @if (recent is null)
-        {
-        }
-        else if (recent.Count == 0)
-        {
-            <p class="empty">@T["NoRecentFiles"]</p>
-        }
-        else
-        {
-            <ul class="item-list">
-                @foreach (var file in recent)
-                {
-                    <li>
-                        <BusyButton Busy="busy" Key="@($"reopen-{file.Id}")" Class="link" OnClick="() => ReopenAsync(file)">@file.FileName</BusyButton>
-                        <span class="kind">@T[$"Kind_{file.Kind}"]</span>
-                        <span class="detail">@file.Name</span>
-                        <time class="detail" datetime="@file.Used.ToString("o")">@file.Used.ToLocalTime().ToString("g")</time>
-                    </li>
-                }
-            </ul>
-        }
-    </section>
 }
 
 @code {
@@ -123,13 +76,29 @@ else
     public const string Url = "start";
 
     private IReadOnlyList<Draft>? drafts;
-    private IReadOnlyList<RecentFile>? recent;
-    private IReadOnlyList<ImportProblem> problems = [];
     private string? message;
 
     protected override async Task OnInitializedAsync()
     {
+        Cleanup.Discarded += OnDiscarded;
         await LoadAsync();
+    }
+
+    /// <summary>All drafts were thrown away from the Recent menu while the page is shown.</summary>
+    private void OnDiscarded() => InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => Cleanup.Discarded -= OnDiscarded;
+
+    private async Task DiscardAllAsync()
+    {
+        if (drafts is not { Count: > 0 }) return;
+        var unsaved = drafts.Count(d => d.HasUnsavedChanges);
+        if (unsaved > 0 && !await Dialogs.ConfirmAsync(T.Format("DiscardAllUnsaved", unsaved))) return;
+        await RunAsync(() => Cleanup.DiscardAllAsync());
     }
 
     private async Task SaveAsync(Draft draft)
@@ -148,7 +117,6 @@ else
         try
         {
             drafts = await Workbench.GetDraftsAsync();
-            recent = await Workbench.GetRecentFilesAsync();
         }
         catch (StorageException ex)
         {
@@ -156,36 +124,9 @@ else
         }
     }
 
-    private async Task OpenAsync()
-    {
-        await RunAsync(async () => Show(await Documents.OpenAsync()));
-    }
-
-    private async Task ReopenAsync(RecentFile file)
-    {
-        if (!Documents.CanReopen || file.HandleId is null)
-        {
-            message = T.Format("PickAgain", file.FileName);
-            return;
-        }
-        await RunAsync(async () =>
-        {
-            var result = await Documents.ReopenAsync(file);
-            if (result is null) message = T.Format("FileNotAvailable", file.FileName);
-            else Show(result);
-        });
-    }
-
-    private void Show(OpenResult result)
-    {
-        problems = result.Problems;
-        if (result.Drafts.Count == 1 && result.Problems.Count == 0) Navigation.NavigateTo(DrawingPage.Url(result.Drafts[0].Id));
-    }
-
     private async Task RunAsync(Func<Task> action)
     {
         message = null;
-        problems = [];
         try
         {
             await action();

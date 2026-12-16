@@ -128,15 +128,14 @@ public sealed class ApiKeyCheckerTests
         await using var context = new AppTestContext();
         await EnterAsync(context, Key);
         context.Registry.Json = "[]";
-        var page = context.Render<Home>();
-        page.WaitForElement(".toolbar");
-        Assert.IsEmpty(page.FindAll("#registry-modules-link"));
+        var page = context.Render<Tellurian.Trains.Drawing.App.Layout.FileMenu>();
+        Assert.IsTrue(page.Find("#registry-modules-link").HasAttribute("disabled"), "shown, but can't be chosen");
         var catalogue = context.Render<CataloguePage>();
         Assert.IsEmpty(catalogue.FindAll("#fetch-registry"));
 
         await Checker(context).CheckAtStartAsync();
 
-        page.WaitForAssertion(() => Assert.IsNotEmpty(page.FindAll("#registry-modules-link")));
+        page.WaitForAssertion(() => Assert.AreEqual("registry/modules", page.Find("#registry-modules-link").GetAttribute("href")));
         catalogue.WaitForAssertion(() => Assert.IsNotEmpty(catalogue.FindAll("#fetch-registry")));
     }
 }

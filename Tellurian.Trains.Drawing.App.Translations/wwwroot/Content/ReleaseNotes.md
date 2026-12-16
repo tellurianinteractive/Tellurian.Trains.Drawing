@@ -1,5 +1,17 @@
 # Release Notes
 
+## Release 0.26.1
+Released 2026-12-16
+- The menus in the top bar are plain texts like Start, Catalogue and Settings beside them, without arrows, and their items are plain lines, not buttons; a menu is as wide as its widest item.
+- A new menu **Recent** in the top bar lists the drafts, last changed first, and the files opened lately: the drawing you worked on last, such as a layout drawing, is one choice away on every page. The recent files have moved there from the Start page.
+- The **File** menu is in the top bar on every page, with **Open…** and the submenus **New** (module, end profile, locality drawing, layout drawing) and **Import** (module or end profile from DXF<registry>, modules from the Module Registry</registry>); an editor adds what concerns its drawing below them. The buttons on the Start page are gone.
+- **Clear recent files** in the *Recent* menu forgets the files opened lately, without touching them.
+- **Discard all drafts**, in the *Recent* menu and on the Start page, throws all drafts away at once; it asks first if some have unsaved changes.
+- <registry>The Module Registry's items in the *File* menu are shown also without a valid API key, but can't be chosen until the key is accepted.</registry>
+- <registry>A drawing saved in the Module Registry counts as saved, also when it was opened from a file.</registry>
+- In a layout drawing, tracks are drawn one pixel wide, on screen and when printed, so that the tracks of a station are told apart instead of making one blue band.
+- In a layout drawing's lists, a module is called as it is written on it: its name with its designation after it, e.g. *Tellby SFjä 7900*.
+
 ## Release 0.26.0
 Released 2026-12-16
 - A module's name is written on it, with its prefix and number, e.g. *SFjä 7900*, under the name instead of the owners; without a prefix the owners are under it as before. A name that would reach beyond a curved or irregular module is made smaller so that it stays on it.

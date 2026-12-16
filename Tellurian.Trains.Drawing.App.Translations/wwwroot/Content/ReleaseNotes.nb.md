@@ -1,5 +1,17 @@
 # Versjonsmerknader
 
+## Versjon 0.26.1
+Utgitt 2026-12-16
+- Menyene i topplinjen er vanlig tekst som Start, Katalog og Innstillinger ved siden av dem, uten piler, og valgene deres er vanlige linjer, ikke knapper; en meny er like bred som sitt bredeste valg.
+- En ny meny **Siste** i topplinjen viser utkastene, det sist endrede først, og de sist åpnede filene: tegningen du arbeidet med sist, for eksempel en layouttegning, er ett valg unna fra hver side. De nylige filene er flyttet dit fra startsiden.
+- Menyen **Fil** er i topplinjen på hver side, med **Åpne…** og undermenyene **Ny** (modul, endeprofil, lokaletegning, anleggstegning) og **Importer** (modul eller endeprofil fra DXF<registry>, moduler fra Modulregisteret</registry>); en editor legger til det som gjelder tegningen dens, under dem. Knappene på startsiden er borte.
+- **Tøm nylige filer** i menyen *Siste* glemmer de sist åpnede filene, uten å røre dem.
+- **Forkast alle utkast**, i menyen *Siste* og på startsiden, kaster alle utkast på én gang; den spør først hvis noen har ulagrede endringer.
+- <registry>Modulregisterets valg i menyen *Fil* vises også uten gyldig API-nøkkel, men kan ikke velges før nøkkelen er godtatt.</registry>
+- <registry>En tegning som er lagret i Modulregisteret, regnes som lagret, også når den ble åpnet fra en fil.</registry>
+- I en anleggstegning tegnes sporene én piksel brede, på skjermen og ved utskrift, slik at sporene på en stasjon kan skilles fra hverandre i stedet for å bli et blått bånd.
+- I listene i en anleggstegning kalles en modul slik den er skrevet på den: navnet med betegnelsen etter, f.eks. *Tellby SFjä 7900*.
+
 ## Versjon 0.26.0
 Utgitt 2026-12-16
 - En moduls navn skrives på den, med prefiks og nummer, f.eks. *SFjä 7900*, under navnet i stedet for eierne; uten prefiks står eierne under som før. Et navn som ville nå utenfor en buet eller uregelmessig modul gjøres mindre slik at det blir på den.

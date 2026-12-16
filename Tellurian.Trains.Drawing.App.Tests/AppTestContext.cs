@@ -42,6 +42,7 @@ internal sealed class AppTestContext : BunitContext
         Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Editors.DrawingProblems>();
         Services.AddSingleton<IFileService>(Files);
         Services.AddSingleton<DrawingDocuments>();
+        Services.AddSingleton<DraftCleanup>();
         Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Settings.SettingsService>();
         Services.AddSingleton(new ModuleRegistryClient(new HttpClient(Registry)));
         Services.AddSingleton<CatalogueService>();

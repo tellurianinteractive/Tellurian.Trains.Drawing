@@ -28,7 +28,9 @@ public sealed class HomeTests
         using var context = new AppTestContext();
         var home = context.Render<Home>();
         Assert.AreEqual("There is no work in progress.", home.Find(".drafts .empty").TextContent);
-        Assert.AreEqual("No files opened yet.", home.Find(".recent .empty").TextContent);
+        Assert.IsEmpty(home.FindAll(".recent"), "The recent files are in the Recent menu.");
+        Assert.IsEmpty(home.FindAll(".toolbar a, #open-file"), "Opening and making drawings are in the File menu.");
+        Assert.IsEmpty(home.FindAll("#discard-all"), "Nothing to discard.");
     }
 
     [TestMethod]
@@ -46,44 +48,6 @@ public sealed class HomeTests
         Assert.AreEqual("Module", item.QuerySelector(".kind")!.TextContent);
         Assert.AreEqual("Unsaved changes", item.QuerySelector(".unsaved")!.TextContent);
         Assert.IsNotNull(home.Find(".reminder"));
-    }
-
-    [TestMethod]
-    public void OpeningOneFileGoesToIt()
-    {
-        using var context = new AppTestContext();
-        var (id, json) = TestDrawings.LocalityDrawing();
-        context.Files.FilesToOpen = [new OpenedFile("club.tdhall", json)];
-
-        var home = context.Render<Home>();
-        home.Find(".toolbar button").Click();
-
-        Assert.EndsWith($"drawing/{id}", context.Services.GetRequiredService<NavigationManager>().Uri);
-        Assert.AreEqual("club.tdhall", context.Workbench.Recent.Single().FileName);
-    }
-
-    [TestMethod]
-    public void FilesThatCantBeOpenedAreListed()
-    {
-        using var context = new AppTestContext();
-        context.Files.FilesToOpen = [new OpenedFile("bad.tdmodule", "{")];
-
-        var home = context.Render<Home>();
-        home.Find(".toolbar button").Click();
-
-        StringAssert.Contains(home.Find(".error li").TextContent, "bad.tdmodule");
-    }
-
-    [TestMethod]
-    public void RecentFileWithoutReopenAsksToPickItAgain()
-    {
-        using var context = new AppTestContext(canSaveInPlace: false);
-        context.Workbench.Recent.Add(new RecentFile { Id = Guid.NewGuid(), Kind = DrawingFileKind.Locality, Name = "Club hall", FileName = "club.tdhall", Used = context.Time.GetUtcNow() });
-
-        var home = context.Render<Home>();
-        home.Find(".recent button").Click();
-
-        StringAssert.Contains(home.Find(".error").TextContent, "club.tdhall");
     }
 
     [TestMethod]
@@ -139,5 +103,25 @@ public sealed class HomeTests
         home.Find(".drafts button.discard").Click();
         Assert.IsEmpty(context.Workbench.Drafts);
         Assert.IsNotNull(home.Find(".drafts .empty"));
+    }
+
+    [TestMethod]
+    public void DiscardAllAsksFirstWhenSomeHaveUnsavedChanges()
+    {
+        using var context = new AppTestContext();
+        Guid unsaved = Guid.NewGuid(), saved = Guid.NewGuid();
+        context.Workbench.Drafts[unsaved] = new() { Id = unsaved, Kind = DrawingFileKind.Module, Name = "A", Json = "{}", HasUnsavedChanges = true, Modified = context.Time.GetUtcNow() };
+        context.Workbench.Drafts[saved] = new() { Id = saved, Kind = DrawingFileKind.Layout, Name = "B", Json = "{}", HasUnsavedChanges = false, Modified = context.Time.GetUtcNow() };
+        var confirm = context.JSInterop.Setup<bool>("confirm", _ => true);
+        confirm.SetResult(false);
+
+        var home = context.Render<Home>();
+        home.Find("#discard-all").Click();
+        Assert.HasCount(2, context.Workbench.Drafts, "Declined: the drafts are kept.");
+
+        confirm.SetResult(true);
+        home.Find("#discard-all").Click();
+        Assert.IsEmpty(context.Workbench.Drafts);
+        Assert.AreEqual("There is no work in progress.", home.Find(".drafts .empty").TextContent);
     }
 }

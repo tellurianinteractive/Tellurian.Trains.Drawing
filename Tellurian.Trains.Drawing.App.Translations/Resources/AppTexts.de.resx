@@ -954,4 +954,13 @@
   <data name="EndPlateFixed" xml:space="preserve"><value>Dieses Kopfstück trifft auf gebogene Seiten und kann hier nicht verschoben oder verbreitert werden.</value></data>
   <data name="DeleteEndPlate" xml:space="preserve"><value>Kopfstück löschen</value></data>
   <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Löscht das Kopfstück und seine Enden: Die Seite des Moduls geht gerade dort entlang, wo es war. Die Gleise bleiben, wie sie gezeichnet sind.</value></data>
+  <data name="RecentMenu" xml:space="preserve"><value>Zuletzt</value></data>
+  <data name="DiscardAllDrafts" xml:space="preserve"><value>Alle Entwürfe verwerfen</value></data>
+  <data name="DiscardAllUnsaved" xml:space="preserve"><value>{0} der Entwürfe haben ungespeicherte Änderungen. Trotzdem alle Entwürfe verwerfen?</value></data>
+  <data name="NewMenu" xml:space="preserve"><value>Neu</value></data>
+  <data name="ImportMenu" xml:space="preserve"><value>Importieren</value></data>
+  <data name="ImportModuleMenu" xml:space="preserve"><value>Modul (DXF)…</value></data>
+  <data name="ImportEndProfileMenu" xml:space="preserve"><value>Endprofil (DXF)…</value></data>
+  <data name="ImportRegistryMenu" xml:space="preserve"><value>Modulregister…</value></data>
+  <data name="ClearRecentFiles" xml:space="preserve"><value>Zuletzt verwendete Dateien leeren</value></data>
 </root>

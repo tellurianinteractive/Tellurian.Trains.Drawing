@@ -40,7 +40,9 @@ public sealed class ApiKeyTests
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
         page.WaitForElement("#save-to-catalogue");
-        Assert.IsEmpty(page.FindAll("#upload-to-registry, #choose-registry-target, #api-key-needed"));
+        AssertDisabled(page.Find("#upload-to-registry"));
+        Assert.IsEmpty(page.FindAll("#choose-registry-target, #api-key-needed"));
+        page.Find("#upload-to-registry").Click();
         Assert.IsEmpty(context.Registry.Requests);
     }
 
@@ -54,7 +56,15 @@ public sealed class ApiKeyTests
         var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
 
         page.WaitForElement("#save-to-catalogue");
-        Assert.IsEmpty(page.FindAll("#upload-to-registry, #choose-registry-target, #api-key-needed"));
+        AssertDisabled(page.Find("#upload-to-registry"));
+        Assert.IsEmpty(page.FindAll("#choose-registry-target, #api-key-needed"));
+    }
+
+    /// <summary>A Module Registry item of the File menu is shown without a valid key, but can't be chosen, and tells why.</summary>
+    private static void AssertDisabled(AngleSharp.Dom.IElement item)
+    {
+        Assert.IsTrue(item.HasAttribute("disabled"));
+        Assert.Contains("API key", item.GetAttribute("title"));
     }
 
     [TestMethod]

@@ -1,5 +1,17 @@
 # Versionshinweise
 
+## Version 0.26.1
+Veröffentlicht am 2026-12-16
+- Die Menüs in der oberen Leiste sind schlichter Text wie Start, Katalog und Einstellungen daneben, ohne Pfeile, und ihre Einträge sind schlichte Zeilen, keine Schaltflächen; ein Menü ist so breit wie sein breitester Eintrag.
+- Ein neues Menü **Zuletzt** in der oberen Leiste zeigt die Entwürfe, den zuletzt geänderten zuerst, und die zuletzt geöffneten Dateien: die Zeichnung, an der du zuletzt gearbeitet hast, etwa eine Anlagenzeichnung, ist von jeder Seite aus eine Wahl entfernt. Die zuletzt verwendeten Dateien sind von der Startseite dorthin umgezogen.
+- Das Menü **Datei** ist auf jeder Seite in der oberen Leiste, mit **Öffnen…** und den Untermenüs **Neu** (Modul, Endprofil, Raumzeichnung, Anlagenzeichnung) und **Importieren** (Modul oder Endprofil aus DXF<registry>, Module aus dem Modulregister</registry>); ein Editor fügt darunter hinzu, was seine Zeichnung betrifft. Die Schaltflächen auf der Startseite sind weg.
+- **Zuletzt verwendete Dateien leeren** im Menü *Zuletzt* vergisst die zuletzt geöffneten Dateien, ohne sie anzurühren.
+- **Alle Entwürfe verwerfen**, im Menü *Zuletzt* und auf der Startseite, wirft alle Entwürfe auf einmal weg; es fragt vorher, wenn einige ungespeicherte Änderungen haben.
+- <registry>Die Einträge des Modulregisters im Menü *Datei* werden auch ohne gültigen API-Schlüssel gezeigt, können aber erst gewählt werden, wenn der Schlüssel akzeptiert ist.</registry>
+- <registry>Eine im Modulregister gespeicherte Zeichnung gilt als gespeichert, auch wenn sie aus einer Datei geöffnet wurde.</registry>
+- In einer Anlagenzeichnung werden Gleise ein Pixel breit gezeichnet, am Bildschirm und im Druck, sodass die Gleise eines Bahnhofs zu unterscheiden sind statt ein blaues Band zu bilden.
+- In den Listen einer Anlagenzeichnung heißt ein Modul so, wie es darauf geschrieben steht: sein Name mit der Bezeichnung dahinter, z. B. *Tellby SFjä 7900*.
+
 ## Version 0.26.0
 Veröffentlicht am 2026-12-16
 - Der Name eines Moduls steht darauf, mit Präfix und Nummer, z. B. *SFjä 7900*, unter dem Namen statt der Besitzer; ohne Präfix stehen die Besitzer wie bisher darunter. Ein Name, der über ein gebogenes oder unregelmäßiges Modul hinausreichen würde, wird kleiner, damit er darauf bleibt.

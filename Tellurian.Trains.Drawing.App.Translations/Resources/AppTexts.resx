@@ -954,4 +954,13 @@
   <data name="EndPlateFixed" xml:space="preserve"><value>This end plate meets curved sides, so it can't be moved or made wider here.</value></data>
   <data name="DeleteEndPlate" xml:space="preserve"><value>Delete end plate</value></data>
   <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Deletes the end plate and its ends: the module's side goes straight across where it was. The tracks stay as they are drawn.</value></data>
+  <data name="RecentMenu" xml:space="preserve"><value>Recent</value></data>
+  <data name="DiscardAllDrafts" xml:space="preserve"><value>Discard all drafts</value></data>
+  <data name="DiscardAllUnsaved" xml:space="preserve"><value>{0} of the drafts have unsaved changes. Discard all drafts anyway?</value></data>
+  <data name="NewMenu" xml:space="preserve"><value>New</value></data>
+  <data name="ImportMenu" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportModuleMenu" xml:space="preserve"><value>Module (DXF)…</value></data>
+  <data name="ImportEndProfileMenu" xml:space="preserve"><value>End profile (DXF)…</value></data>
+  <data name="ImportRegistryMenu" xml:space="preserve"><value>Module Registry…</value></data>
+  <data name="ClearRecentFiles" xml:space="preserve"><value>Clear recent files</value></data>
 </root>

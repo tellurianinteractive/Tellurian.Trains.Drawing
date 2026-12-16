@@ -210,8 +210,8 @@ public sealed class RegistryDrawingService(IWorkbench workbench, CatalogueServic
             SavedName = choice is null ? draft.SavedName : identity.Name,
             Json = json,
             Revision = identity.Revision,
-            // A drawing that also is in a file has changes that the file lacks; one without a file is safe in the Registry.
-            HasUnsavedChanges = draft.FileName is not null,
+            // Saved in the Registry counts as saved, also when a file of it lacks the changes (decided 2026-12-16).
+            HasUnsavedChanges = false,
             Modified = time.GetUtcNow(),
         };
         await workbench.SaveDraftAsync(saved, cancellationToken);

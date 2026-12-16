@@ -4,7 +4,7 @@
    (MainLayout's outlets); without that layout, as in tests, in a bar above the editor. *@
 @if (InHeader)
 {
-    <SectionContent SectionName="@FileSection">@FileMenu</SectionContent>
+    <SectionContent SectionName="@FileSection">@FileItems</SectionContent>
     <SectionContent SectionName="@PropertiesSection">@PropertiesMenu</SectionContent>
     <SectionContent SectionName="@ToolsSection">@ToolsMenu</SectionContent>
     <SectionContent SectionName="@DocumentSection">@Document</SectionContent>
@@ -27,7 +27,7 @@ else
 
 @code {
     /// <summary>
-    /// The outlets in the app's top bar: the File menu after Start, Properties after Catalogue, the tools after Settings,
+    /// The outlets in the app's top bar: the drawing's items in the File menu (FileMenu), below New and Import, Properties after Catalogue, the tools after Settings,
     /// and the drawing's name and whether it is kept in the middle, after the menus when the bar wraps.
     /// </summary>
     public const string FileSection = "drawing-file-menu", PropertiesSection = "drawing-properties-menu", ToolsSection = "drawing-tools", DocumentSection = "drawing-document";
@@ -35,10 +35,18 @@ else
     /// <summary>Whether the app's top bar has the outlets for the menus.</summary>
     [CascadingParameter(Name = FileSection)] public bool InHeader { get; set; }
 
+    /// <summary>Without the app's layout, the drawing's File menu of its own.</summary>
     private RenderFragment FileMenu => @<DrawingMenu Id="file-menu" Label="@T["FileMenu"]">
         <HelpButton For="Archive" Title="@T["FileMenu"]" />
         @File
     </DrawingMenu>;
+
+    /// <summary>What the drawing adds to the app's File menu.</summary>
+    private RenderFragment FileItems => @<text>
+        <hr />
+        <HelpButton For="Archive" Title="@T["FileMenu"]" />
+        @File
+    </text>;
 
     private RenderFragment PropertiesMenu => @<text>
         @if (Properties is not null)

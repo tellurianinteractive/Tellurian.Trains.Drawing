@@ -9,8 +9,20 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
 {
     private const double MillimetresPerMetre = 1000;
 
-    /// <summary>The module's name; a question mark when it isn't there any more.</summary>
-    public string Module(int moduleId) => plan.Layout.FindModule(moduleId)?.Module.Title ?? "?";
+    /// <summary>The module's name in the lists (<see cref="Name"/>); a question mark when it isn't there any more.</summary>
+    public string Module(int moduleId) => plan.Layout.FindModule(moduleId)?.Module is { } module ? Name(module) : "?";
+
+    /// <summary>
+    /// A module's name on one line, by the rule it is written on the module by (<see cref="ModuleNameLabel"/>): its name with
+    /// its designation after it when it has a prefix and a number, e.g. "Tellby SFjä 7900", or the designation alone; else
+    /// its title, without the owners.
+    /// </summary>
+    public static string Name(Module module)
+    {
+        ArgumentNullException.ThrowIfNull(module);
+        if (ModuleNameLabel.Text(module) is not { } text) return module.Title;
+        return module.Prefix is not null && module.Number is not null && text.Subtitle is { } designation ? $"{text.Title} {designation}" : text.Title;
+    }
 
     /// <summary>
     /// An end by its label in the module's drawing, which is drawn at it: "C". An end that isn't in the drawing any more, by its

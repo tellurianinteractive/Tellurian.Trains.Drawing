@@ -1,9 +1,10 @@
-@* One menu of the menu bar above an editor (DrawingMenuBar): a button that opens a panel below it. A click outside or Escape
-   closes it, and so does a click on a button in it, unless the menu holds a form (KeepsOpen). The panel is always rendered,
-   hidden while the menu is closed, so that what is in it keeps its state. *@
+@* One menu of the top bar, such as File, Recent or Properties (DrawingMenuBar): its name, shown as plain text like the links
+   beside it, opens a panel below it, as wide as its widest item. A click outside or Escape closes it, and so does a click on
+   an item in it, unless the menu holds a form (KeepsOpen). The panel is always rendered, hidden while the menu is closed, so
+   that what is in it keeps its state. *@
 <div class="drawing-menu" @onkeydown="OnKey">
     <button type="button" class="@(_isOpen ? "menu-button open" : "menu-button")" id="@Id" aria-haspopup="true" aria-expanded="@(_isOpen ? "true" : "false")" @onclick="Toggle">
-        @Label <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
+        @Label
     </button>
     @if (_isOpen)
     {
@@ -27,9 +28,30 @@
     /// <summary>Whether the menu stays open when something in it is clicked, as for a form.</summary>
     [Parameter] public bool KeepsOpen { get; set; }
 
-    private void Toggle() => _isOpen = !_isOpen;
+    /// <summary>Called when the menu opens, e.g. to read what it lists.</summary>
+    [Parameter] public EventCallback Opened { get; set; }
 
-    private void Close() => _isOpen = false;
+    private async Task Toggle()
+    {
+        _isOpen = !_isOpen;
+        if (_isOpen && Opened.HasDelegate) await Opened.InvokeAsync();
+    }
+
+    /// <summary>Opens the menu, e.g. to tell what went wrong with what was chosen in it.</summary>
+    public void Show()
+    {
+        if (_isOpen) return;
+        _isOpen = true;
+        StateHasChanged();
+    }
+
+    /// <summary>Closes the menu, e.g. when what was chosen in a menu that <see cref="KeepsOpen"/> is done.</summary>
+    public void Close()
+    {
+        if (!_isOpen) return;
+        _isOpen = false;
+        StateHasChanged();
+    }
 
     private void ClickedInside(MouseEventArgs e)
     {

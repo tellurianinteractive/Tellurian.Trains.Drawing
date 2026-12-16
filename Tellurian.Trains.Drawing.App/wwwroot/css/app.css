@@ -1960,33 +1960,32 @@ button.danger, a.button.danger {
     margin-bottom: 0.75rem;
 }
 
-/* An editor's menus, File and Properties, and Undo and Redo, in the top bar between its links (or, without
-   the app's layout, in a bar of their own above the editor). */
+/* The menus, File, Recent and Properties, and Undo and Redo, in the top bar between its links, which are the tabs (or,
+   without the app's layout, in a bar of their own above the editor): plain text like the links, underlined when pointed at
+   or open, as the current tab is. */
 .drawing-menubar-tools {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.5rem;
+    gap: 0.25rem 1rem;
 }
 
-.app-header .drawing-menu > .menu-button,
-.app-header .drawing-menubar-tools > button {
-    padding: 0.1rem 0.4rem;
+.drawing-menu > .menu-button,
+.drawing-menubar-tools > button {
+    padding: 0;
     color: inherit;
     font: inherit;
     background: none;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    border: none;
     cursor: pointer;
 }
 
-    .app-header .drawing-menu > .menu-button.open, .app-header .drawing-menu > .menu-button:hover,
-    .app-header .drawing-menubar-tools > button:hover:not(:disabled) {
-        border-color: rgba(255, 255, 255, 0.6);
-        background: rgba(255, 255, 255, 0.15);
+    .drawing-menu > .menu-button.open, .drawing-menu > .menu-button:hover,
+    .drawing-menubar-tools > button:hover:not(:disabled) {
+        text-decoration: underline;
     }
 
-    .app-header .drawing-menubar-tools > button:disabled {
+    .drawing-menubar-tools > button:disabled {
         opacity: 0.5;
         cursor: default;
     }
@@ -2027,16 +2026,6 @@ button.danger, a.button.danger {
     position: relative;
 }
 
-    .drawing-menu > .menu-button {
-        background: none;
-        border: 1px solid transparent;
-    }
-
-        .drawing-menu > .menu-button.open, .drawing-menu > .menu-button:hover {
-            border-color: var(--border, #d0d7de);
-            background: var(--pane-background, #f6f8fa);
-        }
-
 .menu-backdrop {
     position: fixed;
     inset: 0;
@@ -2049,11 +2038,8 @@ button.danger, a.button.danger {
     top: calc(100% + 0.25rem);
     left: 0;
     width: max-content;
-    min-width: 16rem;
     max-width: min(34rem, 92vw);
-    max-height: 75vh;
-    overflow-y: auto;
-    padding: 0.75rem;
+    padding: 0.35rem 0;
     background: var(--background, #fff);
     border: 1px solid var(--border, #d0d7de);
     border-radius: 6px;
@@ -2064,11 +2050,133 @@ button.danger, a.button.danger {
         display: none;
     }
 
-    .menu-panel .pane-buttons {
+    /* What a menu tells, such as the drawing's file, beside its items; notes and errors wrap at the items' width. */
+    .menu-panel p {
+        margin: 0.35rem 0;
+        padding: 0 0.9rem;
+    }
+
+        .menu-panel p.note, .menu-panel p.error, .menu-panel div.error, .menu-panel p.menu-empty {
+            width: 0;
+            min-width: calc(100% - 1.8rem);
+        }
+
+    .menu-panel div.error {
+        margin: 0.35rem 0.9rem;
+    }
+
+    .menu-panel > .help-anchor {
+        float: right;
+        margin: 0.2rem 0.5rem 0 0;
+    }
+
+    .menu-panel hr {
+        margin: 0.35rem 0;
+        border: none;
+        border-top: 1px solid var(--border, #d0d7de);
+    }
+
+    /* The items of a menu: plain text on a line each, the whole line pointed at, never buttons. */
+    .menu-panel .pane-buttons, .menu-items {
+        display: flex;
         flex-direction: column;
         align-items: stretch;
+        gap: 0;
+        margin: 0;
+    }
+
+    .menu-panel .pane-buttons > button, .menu-panel .pane-buttons > a.button,
+    .menu-panel .menu-item, .app-header .menu-panel a.menu-item {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0.3rem 0.9rem;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+        white-space: nowrap;
+        background: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        cursor: pointer;
+    }
+
+        .menu-panel .pane-buttons > button:hover:not(:disabled), .menu-panel .pane-buttons > a.button:hover,
+        .menu-panel .menu-item:hover:not(:disabled), .menu-panel .menu-item:focus-visible {
+            background: var(--pane-background, #eef2f6);
+        }
+
+        .menu-panel .pane-buttons > button:disabled, .menu-panel .menu-item:disabled {
+            color: var(--app-muted);
+            background: none;
+            cursor: default;
+        }
+
+        .menu-panel .menu-item .kind {
+            margin-left: auto;
+            font-size: 0.85em;
+        }
+
+    .menu-heading {
+        font-size: 0.8em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--app-muted);
+    }
+
+    /* A submenu, such as New and Import, opens beside its item when pointed at or chosen; the panels don't scroll,
+       so that it isn't cut off, but a long form or list does. */
+    .menu-panel .submenu {
+        position: relative;
+    }
+
+        .menu-panel .submenu-label::after {
+            content: "\203A";
+            margin-left: auto;
+            padding-left: 1.5rem;
+            color: var(--app-muted);
+        }
+
+        .menu-panel .submenu-panel {
+            display: none;
+            position: absolute;
+            top: -0.35rem;
+            left: 100%;
+            width: max-content;
+            padding: 0.35rem 0;
+            background: var(--background, #fff);
+            border: 1px solid var(--border, #d0d7de);
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-panel .submenu:hover > .submenu-panel, .menu-panel .submenu:focus-within > .submenu-panel,
+        .menu-panel .submenu.open > .submenu-panel {
+            display: flex;
+        }
+
+        .menu-panel .submenu:hover > .submenu-label, .menu-panel .submenu.open > .submenu-label {
+            background: var(--pane-background, #eef2f6);
+        }
+
+    #recent-drafts {
+        max-height: 50vh;
+        overflow-y: auto;
     }
 
     .menu-form {
         width: min(30rem, 86vw);
+        max-height: 75vh;
+        overflow-y: auto;
+        padding: 0.4rem 0.9rem;
     }
+
+        .menu-form p {
+            padding: 0;
+        }

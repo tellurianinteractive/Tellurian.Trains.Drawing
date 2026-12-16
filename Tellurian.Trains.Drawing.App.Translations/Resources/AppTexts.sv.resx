@@ -954,4 +954,13 @@
   <data name="EndPlateFixed" xml:space="preserve"><value>Ändplattan möter böjda sidor, så den kan inte flyttas eller göras bredare här.</value></data>
   <data name="DeleteEndPlate" xml:space="preserve"><value>Ta bort ändplattan</value></data>
   <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Tar bort ändplattan och dess ändar: modulens sida går rakt över där den var. Spåren blir kvar som de är ritade.</value></data>
+  <data name="RecentMenu" xml:space="preserve"><value>Senaste</value></data>
+  <data name="DiscardAllDrafts" xml:space="preserve"><value>Släng alla utkast</value></data>
+  <data name="DiscardAllUnsaved" xml:space="preserve"><value>{0} av utkasten har osparade ändringar. Släng alla utkast ändå?</value></data>
+  <data name="NewMenu" xml:space="preserve"><value>Ny</value></data>
+  <data name="ImportMenu" xml:space="preserve"><value>Importera</value></data>
+  <data name="ImportModuleMenu" xml:space="preserve"><value>Modul (DXF)…</value></data>
+  <data name="ImportEndProfileMenu" xml:space="preserve"><value>Ändprofil (DXF)…</value></data>
+  <data name="ImportRegistryMenu" xml:space="preserve"><value>Modulregistret…</value></data>
+  <data name="ClearRecentFiles" xml:space="preserve"><value>Rensa senaste filer</value></data>
 </root>

@@ -1,5 +1,17 @@
 # Udgivelsesnoter
 
+## Version 0.26.1
+Udgivet 2026-12-16
+- Menuerne i toplinjen er almindelig tekst som Start, Katalog og Indstillinger ved siden af dem, uden pile, og deres punkter er almindelige linjer, ikke knapper; en menu er lige så bred som sit bredeste punkt.
+- En ny menu **Seneste** i toplinjen viser kladderne, den senest ændrede først, og de senest åbnede filer: tegningen, du arbejdede med sidst, f.eks. en layouttegning, er ét valg væk fra hver side. De seneste filer er flyttet dertil fra startsiden.
+- Menuen **Filer** er i toplinjen på hver side, med **Åbn…** og undermenuerne **Ny** (modul, endeprofil, lokaletegning, anlægstegning) og **Importér** (modul eller endeprofil fra DXF<registry>, moduler fra Modulregistret</registry>); en editor tilføjer det, der angår dens tegning, under dem. Knapperne på startsiden er væk.
+- **Ryd seneste filer** i menuen *Seneste* glemmer de senest åbnede filer uden at røre dem.
+- **Kassér alle kladder**, i menuen *Seneste* og på startsiden, smider alle kladder væk på én gang; den spørger først, hvis nogle har ikke-gemte ændringer.
+- <registry>Modulregistrets punkter i menuen *Filer* vises også uden gyldig API-nøgle, men kan ikke vælges, før nøglen er godkendt.</registry>
+- <registry>En tegning, der er gemt i Modulregistret, regnes som gemt, også når den blev åbnet fra en fil.</registry>
+- I en anlægstegning tegnes sporene én pixel brede, på skærmen og ved udskrift, så en stations spor kan skelnes i stedet for at blive et blåt bånd.
+- I en anlægstegnings lister kaldes et modul, som det er skrevet på det: dets navn med betegnelsen efter, f.eks. *Tellby SFjä 7900*.
+
 ## Version 0.26.0
 Udgivet 2026-12-16
 - Et moduls navn skrives på det, med præfiks og nummer, f.eks. *SFjä 7900*, under navnet i stedet for ejerne; uden præfiks står ejerne under som før. Et navn, der ville nå ud over et buet eller uregelmæssigt modul, gøres mindre, så det bliver på det.
