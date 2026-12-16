@@ -123,6 +123,66 @@ public sealed class ModuleEndPlatesTests
     }
 
     [TestMethod]
+    public void SelectedEndPlateShowsItsCornersAsHandles()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        Assert.IsEmpty(page.FindAll("rect.editor-handle"));
+
+        Click(page, Point.Origin);
+
+        Assert.HasCount(2, page.FindAll("rect.editor-handle"));
+    }
+
+    [TestMethod]
+    public void EndPlateIsMadeWiderInTheEndsPane()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        var middle = Drawing(page).EndPlate(1)!.Pose.Position;
+
+        page.Find("#end-plate-width-1").Change("700");
+
+        var plate = Drawing(page).EndPlate(1)!;
+        Assert.AreEqual(700, plate.Width, TestTolerance.Precision);
+        Assert.AreEqual(0, middle.DistanceTo(plate.Pose.Position), TestTolerance.Precision, "It keeps its middle.");
+        Assert.AreEqual(PlateWidth, Drawing(page).EndPlate(2)!.Width, TestTolerance.Precision, "The other plate is as it was.");
+    }
+
+    [TestMethod]
+    public void SelectedEndPlateIsDeleted()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        Assert.IsEmpty(page.FindAll("#delete-end-plate-1"), "Only a selected plate can be deleted.");
+        Click(page, Point.Origin);
+
+        page.Find("#delete-end-plate-1").Click();
+
+        Assert.IsNull(Drawing(page).EndPlate(1));
+        Assert.HasCount(1, Drawing(page).EndPlates);
+        Assert.IsEmpty(page.FindAll("#delete-end-plate-2"), "The last plate can't be deleted.");
+    }
+
+    [TestMethod]
+    public void DraggedEndPlateMovesAlongItself()
+    {
+        using var context = new AppTestContext();
+        var page = OpenPlatesOnly(context);
+        var plate = Drawing(page).EndPlate(1)!;
+        Click(page, Point.Origin);
+
+        var canvas = page.FindComponent<DrawingCanvas>();
+        canvas.InvokeAsync(() => canvas.Instance.PointerDown(0, 0, 0, 0, 0, 1, 0, "mouse")).Wait();
+        canvas.InvokeAsync(() => canvas.Instance.PointerMove(30, 100, 0, 0, 0, 1, 0, "mouse")).Wait();
+        canvas.InvokeAsync(() => canvas.Instance.PointerUp(30, 100, 0, 0, 0, 0, 0, "mouse")).Wait();
+
+        var moved = Drawing(page).EndPlate(1)!;
+        Assert.AreEqual(0, (plate.Pose.Position + new Vector(0, 100)).DistanceTo(moved.Pose.Position), TestTolerance.Precision, "Only along the plate.");
+        Assert.AreEqual(plate.Width, moved.Width, TestTolerance.Precision);
+    }
+
+    [TestMethod]
     public void NewOperationLocationIsDrawnWithOnlyTheStraightTracksFromTheEnds()
     {
         using var context = new AppTestContext();

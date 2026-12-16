@@ -20,6 +20,15 @@ Jedes Ende hat einen Buchstaben, A, B, C …, der innen im Modul daneben steht u
 - Auf einem Modul mit gezeichneten Gleisen, etwa einem aus einer SketchUp- oder DXF-Datei umgewandelten, wird ein Endprofil, das du wählst, hinzufügst oder änderst, dort platziert, wo alle seine Gleise auf Gleise treffen, die zum Kopfstück gezeichnet sind und die kein anderes Endprofil darauf trifft, auch umgedreht, wenn es so passt. Nur wenn es keine solche Stelle gibt, wird es wie oben beschrieben platziert. Gleise, die als *Künftige Erweiterung* markiert sind, werden nicht angepasst.
 - **Internes Kopfstück**: Kreuze es für ein Kopfstück an, das an ein bestimmtes anderes Modul angeschlossen wird, etwa den nächsten Teil eines Bahnhofs aus mehreren Modulen, ohne Norm-Endprofil, oft mit Gleisen, die es schräg kreuzen. Es braucht kein Endprofil und steht nicht unter den Problemen. In einer Anlagenzeichnung wird der Stoß stattdessen daran geprüft, ob die Gleise fluchten: gleich viele Gleise, an denselben Stellen und in denselben Winkeln.
 
+## Ein Kopfstück verschieben, verbreitern und löschen
+
+Klicke auf ein Kopfstück in der Zeichnung, um es auszuwählen; seine Ecken bekommen Griffe.
+
+- Ziehe das Kopfstück, um es entlang seiner Linie zu verschieben, oder nimm die Pfeiltasten. Ziehe eine seiner Ecken, um es auf dieser Seite breiter oder schmaler zu machen; die Ecken rasten an den Ecken des Umrisses ein. **Breite des Kopfstücks** macht es so breit, wie du eingibst; seine Mitte bleibt.
+- Die Seiten, die an das Kopfstück stoßen, folgen seinen Ecken, und seine Enden bleiben, wo die Gleise es erreichen, sodass seine Endprofile ihren Platz an den Gleisen behalten.
+- Nur ein Kopfstück zwischen geraden Seiten kann verschoben oder verbreitert werden; eines zwischen gebogenen Seiten bleibt, wo es ist.
+- **Kopfstück löschen** oder die Entf-Taste entfernt das ausgewählte Kopfstück mit seinen Enden: Die Seite des Moduls geht gerade dort entlang, wo es war. Die Gleise bleiben, wie sie gezeichnet sind. Das letzte Kopfstück eines Moduls kann nicht gelöscht werden.
+
 ## Mehrere Endprofile auf einem Kopfstück
 
 Ein Kopfstück kann mehrere Endprofile nebeneinander tragen, z. B. die Strecke und ein Nebengleis einer anderen Norm. **Endprofil hinzufügen** unter den Endprofilen eines Kopfstücks fügt ein weiteres hinzu, unterhalb des untersten, als Kopie des letzten, als eigenes Ende aufgeführt, z. B. *Ende C*. Wähle sein Endprofil und gib **Ab oberer Kante** ein: Mit einem 296 mm breiten Endprofil bei 0 lässt das nächste bei 300 4 mm dazwischen. Wähle *Kein Endprofil*, um eines wieder zu entfernen.

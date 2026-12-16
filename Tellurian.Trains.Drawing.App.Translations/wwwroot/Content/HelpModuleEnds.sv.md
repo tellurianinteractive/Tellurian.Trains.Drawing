@@ -20,6 +20,15 @@ Varje ände har en bokstav, A, B, C …, som skrivs vid den inne i modulen och v
 - På en modul vars spår är ritade, till exempel en konverterad från en SketchUp- eller DXF-fil, placeras en ändprofil du väljer, lägger till eller byter där alla dess spår möter spår som är ritade till plattan och som ingen annan ändprofil på den möter, även vänd om det är så den passar. Bara när det inte finns någon sådan plats placeras den som beskrivs ovan. Spår markerade som *Framtida utbyggnad* passas inte.
 - **Intern ändplatta**: kryssa i den för en platta som kopplas till en viss annan modul, till exempel nästa del av en station byggd som flera moduler, utan standardändprofil, ofta med spår som korsar den snett. Den behöver ingen ändprofil och visas inte bland problemen. I en banritning kontrolleras skarven i stället genom att spåren ska linjera: lika många spår, på samma ställen och i samma vinklar.
 
+## Flytta, bredda och ta bort en ändplatta
+
+Klicka på en ändplatta i ritningen för att markera den; dess hörn får handtag.
+
+- Dra plattan för att flytta den längs sin linje, eller använd piltangenterna. Dra ett av dess hörn för att göra den bredare eller smalare på den sidan; hörnen fäster mot konturens hörn. **Plattans bredd** gör den så bred som du skriver, med mitten kvar.
+- Sidorna som möter plattan följer dess hörn, och dess ändar blir kvar där spåren når den, så att ändprofilerna behåller sin plats vid spåren.
+- Bara en platta som möts av raka sidor kan flyttas eller breddas; en platta mellan böjda sidor blir kvar där den är.
+- **Ta bort ändplattan**, eller Delete-tangenten, tar bort den markerade plattan och dess ändar: modulens sida går rakt över där den var. Spåren blir kvar som de är ritade. En moduls sista ändplatta kan inte tas bort.
+
 ## Flera ändprofiler på en platta
 
 En ändplatta kan bära flera ändprofiler bredvid varandra, t.ex. linjen och ett sidospår av en annan standard. **Lägg till ändprofil** under en plattas ändprofiler lägger till en till, nedanför den nedersta, som en kopia av den sista, listad som en egen ände, t.ex. *Ände C*. Välj dess ändprofil och ange **Från övre kanten**: med en 296 mm bred ändprofil på 0 lämnar nästa på 300 4 mm mellan dem. Välj *Ingen ändprofil* för att ta bort en igen.

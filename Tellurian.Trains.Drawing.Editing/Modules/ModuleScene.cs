@@ -12,7 +12,8 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 /// dividers' lines, then the tracks, then the drawn end plates. A click near a crossing selects it, to mark it as a slip;
 /// further away, the track. snap targets on those points, on the tracks' lines, on the end profiles' track positions and on the
 /// module's outline; and moves. An item's points move with it, so dragging doesn't snap it to itself. End plates are
-/// selected to give them end profiles; they aren't moved.
+/// selected to give them end profiles, and dragged along their lines; their corners are dragged to make them wider or
+/// narrower (<see cref="ModuleOutline.MoveEndPlates"/>).
 /// </summary>
 public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem>
 {
@@ -42,6 +43,11 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             for (var p = points.Count - 1; p >= 0; p--)
                 if (point.DistanceTo(points[p]) <= tolerance) return Found(ModuleItem.OfTrackPoint(tracks[t].Id, p), out id);
         }
+        foreach (var plate in document.Module.Drawing.EndPlates)
+        {
+            if (point.DistanceTo(plate.LeftCorner) <= tolerance) return Found(ModuleItem.OfPlateCorner(plate.Id, 0), out id);
+            if (point.DistanceTo(plate.RightCorner) <= tolerance) return Found(ModuleItem.OfPlateCorner(plate.Id, 1), out id);
+        }
         for (var j = joints.Count - 1; j >= 0; j--)
             if (Measure.PointToPolyline(point, new Polyline(joints[j].Points, isClosed: false)) <= tolerance) return Found(ModuleItem.OfJoint(j), out id);
         for (var t = tracks.Count - 1; t >= 0; t--)
@@ -61,6 +67,8 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             return TrackCrossings.Of(document.Module.Drawing) is var crossings && index < crossings.Count ? new(crossings[index].At, crossings[index].At) : BoundingBox.Empty;
         if (id.PlateId is { } plateId)
             return document.Module.Drawing.EndPlate(plateId) is { } plate ? BoundingBox.FromPoints([plate.LeftCorner, plate.RightCorner]) : BoundingBox.Empty;
+        if (id.Kind == ModuleItemKind.EndPlateCorner)
+            return document.Module.Drawing.EndPlate(id.Joint) is { } plate && PlateCorner(plate, id.Point) is var corner ? new(corner, corner) : BoundingBox.Empty;
         if (id.IsOutline)
         {
             var corners = ModuleOutline.Corners(document.Module.Drawing, id.Joint);
@@ -101,6 +109,13 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             if (id.Point < corners.Count) yield return new PointTarget(corners[id.Point], id);
             yield break;
         }
+        if (id.PlateOrCornerPlateId is { } plateId)
+        {
+            if (document.Module.Drawing.EndPlate(plateId) is not { } plate) yield break;
+            for (var c = 0; c < 2; c++)
+                if (id.Kind == ModuleItemKind.EndPlate || id.Point == c) yield return new PointTarget(PlateCorner(plate, c), ModuleItem.OfPlateCorner(plateId, c));
+            yield break;
+        }
         if (id.IsOutline || id.Kind == ModuleItemKind.Crossing) yield break;
         if (id.TrackElementId is { } trackId)
         {
@@ -139,16 +154,26 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         {
             var corners = ModuleOutline.Corners(drawing, side);
             var segments = drawing.Sides[side].Path.ToPath().Segments;
-            for (var c = 0; c < corners.Count; c++) yield return new PointTarget(corners[c], c > 0 && c < corners.Count - 1 ? ModuleItem.OfSideCorner(side, c) : OutlineSource);
+            var (fromPlate, toPlate) = (drawing.Sides[side].FromPlate, drawing.Sides[side].ToPlate);
+            for (var c = 0; c < corners.Count; c++)
+                yield return new PointTarget(corners[c], c > 0 && c < corners.Count - 1 ? ModuleItem.OfSideCorner(side, c)
+                    : (c == 0 ? fromPlate : toPlate) is { } plateId ? new AtPlate(ModuleItem.OfSideCorner(side, c), plateId) : OutlineSource);
             for (var l = 0; l < segments.Count; l++)
-                if (segments[l] is LineSegment line) yield return new EdgeTarget(line.Start, line.End, ModuleItem.OfSideLine(side, l));
+            {
+                if (segments[l] is not LineSegment line) continue;
+                var lineItem = ModuleItem.OfSideLine(side, l);
+                var plateId = l == 0 ? fromPlate : l == segments.Count - 1 ? toPlate : null;
+                yield return new EdgeTarget(line.Start, line.End, plateId is { } id ? new AtPlate(lineItem, id) : lineItem);
+            }
         }
-        foreach (var plate in drawing.EndPlates) yield return new EdgeTarget(plate.LeftCorner, plate.RightCorner, OutlineSource);
+        foreach (var plate in drawing.EndPlates) yield return new EdgeTarget(plate.LeftCorner, plate.RightCorner, new AtPlate(ModuleItem.OfPlate(plate.Id), plate.Id));
     }
 
     /// <summary>A point moves with itself and with its divider or track; a track's lines move with the track and its points.</summary>
     public bool MovesWith(SnapTarget target, IReadOnlySet<ModuleItem> dragged) => target.Source switch
     {
+        AtPlate atPlate => dragged.Any(d => d.PlateOrCornerPlateId == atPlate.PlateId) || MovesWith(target with { Source = atPlate.Item }, dragged),
+        ModuleItem { Kind: ModuleItemKind.EndPlateCorner } item => dragged.Contains(item) || dragged.Contains(ModuleItem.OfPlate(item.Joint)),
         ModuleItem { IsDivider: true } item => dragged.Contains(item) || dragged.Contains(ModuleItem.OfJoint(item.Joint)),
         ModuleItem { Kind: ModuleItemKind.TrackPoint } item => dragged.Contains(item) || dragged.Contains(ModuleItem.OfTrack(item.Joint)),
         ModuleItem { Kind: ModuleItemKind.Track } item => dragged.Contains(item) || dragged.Any(d => d.Kind == ModuleItemKind.TrackPoint && d.Joint == item.Joint),
@@ -157,13 +182,17 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         _ => false,
     };
 
-    /// <summary>Moves the selected dividers and their points, and the selected tracks and their points.</summary>
+    /// <summary>
+    /// Moves the selected dividers and their points, the selected tracks and their points, the selected outline corners,
+    /// and the selected end plates and their corners along the plates.
+    /// </summary>
     public IEditCommand<ModuleFileContent> Move(IReadOnlyList<ModuleItem> ids, Vector offset)
     {
         var dividers = ModuleJoints.Move([.. ids.Where(i => i.IsDivider)], offset);
         var tracks = ModuleTrackPlan.Move([.. ids.Where(i => i.TrackElementId is not null)], offset);
         var outline = ModuleOutline.Move([.. ids.Where(i => i.IsOutline)], offset);
-        return new EditCommand<ModuleFileContent>("Move", content => outline.Apply(tracks.Apply(dividers.Apply(content))));
+        var plates = ModuleOutline.MoveEndPlates([.. ids.Where(i => i.PlateOrCornerPlateId is not null)], offset);
+        return new EditCommand<ModuleFileContent>("Move", content => plates.Apply(outline.Apply(tracks.Apply(dividers.Apply(content)))));
     }
 
     public static IEnumerable<ModuleItem> Items(ModuleFileContent document)
@@ -174,7 +203,12 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
             yield return ModuleItem.OfJoint(j);
             for (var p = 0; p < joints[j].Points.Count; p++) yield return ModuleItem.OfPoint(j, p);
         }
-        foreach (var plate in document.Module.Drawing.EndPlates) yield return ModuleItem.OfPlate(plate.Id);
+        foreach (var plate in document.Module.Drawing.EndPlates)
+        {
+            yield return ModuleItem.OfPlate(plate.Id);
+            yield return ModuleItem.OfPlateCorner(plate.Id, 0);
+            yield return ModuleItem.OfPlateCorner(plate.Id, 1);
+        }
         foreach (var track in document.Module.Drawing.TrackElements.Where(t => t is not BufferStop))
         {
             yield return ModuleItem.OfTrack(track.Id);
@@ -208,6 +242,12 @@ public sealed class ModuleScene : ISelectableScene<ModuleFileContent, ModuleItem
         id = default;
         return false;
     }
+
+    /// <summary>Corner 0 (left) or 1 (right) of <paramref name="plate"/>.</summary>
+    public static Point PlateCorner(ModuleEndPlate plate, int corner) => corner == 0 ? plate.LeftCorner : plate.RightCorner;
+
+    /// <summary>The source of a snap target that moves with end plate <paramref name="PlateId"/>, and else as <paramref name="Item"/>.</summary>
+    private sealed record AtPlate(ModuleItem Item, int PlateId);
 
     /// <summary>The source of the outline's snap targets, which nothing drags.</summary>
     private const string OutlineSource = "outline";

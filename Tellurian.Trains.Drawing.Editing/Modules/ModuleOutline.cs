@@ -140,6 +140,182 @@ public static class ModuleOutline
             return WithSectionsCut(content, changed) ?? content;
         });
 
+    /// <summary>
+    /// Whether end plate <paramref name="plateId"/> can be moved along its line and made wider or narrower: the sides meet
+    /// it with straight lines, which follow its corners. A side that meets it with an arc would change its curve.
+    /// </summary>
+    public static bool CanChangeEndPlate(ModuleDrawing drawing, int plateId)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        return drawing.EndPlate(plateId) is not null && drawing.Sides.All(s =>
+            (s.FromPlate != plateId || s.Path.Steps is [LineStep, ..]) && (s.ToPlate != plateId || s.Path.Steps is [.., LineStep]));
+    }
+
+    /// <summary>Makes end plate <paramref name="plateId"/> <paramref name="width"/> mm wide, keeping its middle.</summary>
+    public static IEditCommand<ModuleFileContent> SetEndPlateWidth(int plateId, double width) =>
+        new EditCommand<ModuleFileContent>("Change end plate width", content =>
+            content.Module.Drawing.EndPlate(plateId) is { } plate && WithEndPlateChanged(content, plateId, (plate.Width - width) / 2, (width - plate.Width) / 2) is { } changed ? changed : content);
+
+    /// <summary>
+    /// Moves the selected end plates along their lines, and the selected corners of end plates, making them wider or
+    /// narrower, by as much of <paramref name="offset"/> as is along the plate. The sides that meet them follow their corners;
+    /// their ends keep where they are on the tracks (<see cref="WithEndPlateChanged"/>).
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> MoveEndPlates(IReadOnlyList<ModuleItem> items, Vector offset) =>
+        new EditCommand<ModuleFileContent>("Move end plates", content =>
+        {
+            var result = content;
+            foreach (var plateItems in items.Where(i => i.PlateOrCornerPlateId is not null).GroupBy(i => i.Joint))
+            {
+                if (result.Module.Drawing.EndPlate(plateItems.Key) is not { } plate) continue;
+                var along = offset.Dot(plate.Pose.Left);
+                var whole = plateItems.Any(i => i.Kind == ModuleItemKind.EndPlate);
+                var left = whole || plateItems.Contains(ModuleItem.OfPlateCorner(plate.Id, 0)) ? along : 0;
+                var right = whole || plateItems.Contains(ModuleItem.OfPlateCorner(plate.Id, 1)) ? along : 0;
+                result = WithEndPlateChanged(result, plate.Id, left, right) ?? result;
+            }
+            return result;
+        });
+
+    /// <summary>
+    /// The content with end plate <paramref name="plateId"/>'s left corner moved <paramref name="leftMove"/> mm and its right
+    /// corner <paramref name="rightMove"/> mm along it (towards <see cref="Pose.Left"/>): the sides that meet it start or end
+    /// at its new corners, a line that gets no length is left out, things attached to a side keep their place, and its ends
+    /// keep theirs, a new offset on the plate. Null when the plate can't be changed or gets no width, or the outline can't be
+    /// used.
+    /// </summary>
+    private static ModuleFileContent? WithEndPlateChanged(ModuleFileContent content, int plateId, double leftMove, double rightMove)
+    {
+        var drawing = content.Module.Drawing;
+        if (drawing.EndPlate(plateId) is not { } plate || !CanChangeEndPlate(drawing, plateId)) return null;
+        var width = plate.Width + rightMove - leftMove;
+        if (width < Tolerance.Written || Math.Abs(leftMove) + Math.Abs(rightMove) < Tolerance.Length) return null;
+        var shift = (leftMove + rightMove) / 2;
+        var moved = plate.With(p => { p.Pose = p.Pose with { Position = p.Pose.Position + p.Pose.Left * shift }; p.Width = width; });
+        Point NewCorner(Point old) => old.DistanceTo(plate.LeftCorner) <= old.DistanceTo(plate.RightCorner) ? moved.LeftCorner : moved.RightCorner;
+
+        var sides = drawing.Sides.ToList();
+        var startMoves = new Dictionary<int, double>();
+        for (var i = 0; i < sides.Count; i++)
+        {
+            var side = sides[i];
+            if (side.FromPlate != plateId && side.ToPlate != plateId) continue;
+            var start = side.Path.Start;
+            var steps = side.Path.Steps.ToList();
+            if (side.FromPlate == plateId)
+            {
+                var oldLength = side.Path.ToPath().Length;
+                start = NewCorner(start);
+                if (steps.Count > 1 && steps[0] is LineStep first && first.End.DistanceTo(start) < Tolerance.Written) steps.RemoveAt(0);
+                startMoves[i] = new PathDrawing { Start = start, Steps = [.. steps] }.ToPath().Length - oldLength;
+            }
+            if (side.ToPlate == plateId && steps[^1] is LineStep last)
+            {
+                var end = NewCorner(last.End);
+                steps[^1] = new LineStep(end);
+                var points = Corners(new PathDrawing { Start = start, Steps = [.. steps] });
+                if (steps.Count > 1 && points[^2].DistanceTo(end) < Tolerance.Written) steps.RemoveAt(steps.Count - 1);
+            }
+            sides[i] = side.With(s => { s.Path = new PathDrawing { Start = start, Steps = [.. steps] }; s.Mode = SideMode.Custom; });
+        }
+
+        SideAttachment? Kept(SideAttachment? attachment)
+        {
+            if (attachment is null || !startMoves.TryGetValue(attachment.SideIndex, out var startMove)) return attachment;
+            var length = sides[attachment.SideIndex].Path.ToPath().Length;
+            return attachment with
+            {
+                From = Math.Clamp(attachment.From + startMove, 0, length),
+                To = attachment.To is { } to ? Math.Clamp(to + startMove, 0, length) : null,
+            };
+        }
+
+        var changed = drawing.With(d =>
+        {
+            d.EndPlates = [.. d.EndPlates.Select(p => p.Id == plateId ? moved : p)];
+            d.Sides = sides;
+            d.Exits = [.. d.Exits.Select(e => e.PlateId != plateId ? e : e.With(x =>
+            {
+                x.PlateOffset -= shift;
+                x.Pose = moved.ExitPose(x.PlateOffset);
+            }))];
+            d.OperatorSpaces = [.. d.OperatorSpaces.Select(o => o with { Attachment = Kept(o.Attachment) })];
+            d.PublicSides = [.. d.PublicSides.Select(p => p with { Attachment = Kept(p.Attachment)! })];
+        });
+        return WithSectionsCut(content, changed);
+    }
+
+    /// <summary>
+    /// Whether end plate <paramref name="plateId"/> can be deleted: one side ends at it and another starts there, which
+    /// become one side. The last plate of a module whose outline goes round from it back to it can't.
+    /// </summary>
+    public static bool CanDeleteEndPlate(ModuleDrawing drawing, int plateId)
+    {
+        ArgumentNullException.ThrowIfNull(drawing);
+        if (drawing.EndPlate(plateId) is null) return false;
+        var ending = Enumerable.Range(0, drawing.Sides.Count).Where(i => drawing.Sides[i].ToPlate == plateId).ToList();
+        var starting = Enumerable.Range(0, drawing.Sides.Count).Where(i => drawing.Sides[i].FromPlate == plateId).ToList();
+        return ending is [var before] && starting is [var after] && before != after;
+    }
+
+    /// <summary>
+    /// Deletes the selected end plates that can be (<see cref="CanDeleteEndPlate"/>), with their ends: the side that ends at
+    /// a plate and the one that starts there become one, with a straight line where the plate was. Things attached to the
+    /// sides keep their place.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> DeleteEndPlates(IReadOnlyList<ModuleItem> items) =>
+        new EditCommand<ModuleFileContent>("Delete end plates", content =>
+        {
+            var result = content;
+            foreach (var plateId in items.Where(i => i.Kind == ModuleItemKind.EndPlate).Select(i => i.Joint).Distinct())
+                result = WithoutEndPlate(result, plateId) ?? result;
+            return result;
+        });
+
+    private static ModuleFileContent? WithoutEndPlate(ModuleFileContent content, int plateId)
+    {
+        var drawing = content.Module.Drawing;
+        if (!CanDeleteEndPlate(drawing, plateId)) return null;
+        var before = Enumerable.Range(0, drawing.Sides.Count).Single(i => drawing.Sides[i].ToPlate == plateId);
+        var after = Enumerable.Range(0, drawing.Sides.Count).Single(i => drawing.Sides[i].FromPlate == plateId);
+        var (first, second) = (drawing.Sides[before], drawing.Sides[after]);
+        var firstLength = first.Path.ToPath().Length;
+        var across = Corners(first.Path)[^1].DistanceTo(second.Path.Start);
+        var joined = first.With(s =>
+        {
+            s.ToPlate = second.ToPlate;
+            s.ToExit = second.ToExit;
+            s.Mode = SideMode.Custom;
+            s.Path = new PathDrawing { Start = first.Path.Start, Steps = [.. first.Path.Steps, new LineStep(second.Path.Start), .. second.Path.Steps] };
+        });
+        // The joined side takes the first one's place; the second one's is taken out.
+        int NewIndex(int old) => old == after ? NewIndex(before) : old > after ? old - 1 : old;
+        SideAttachment? Kept(SideAttachment? attachment) => attachment switch
+        {
+            null => null,
+            { SideIndex: var i } when i == after => attachment with
+            {
+                SideIndex = NewIndex(i),
+                From = attachment.From + firstLength + across,
+                To = (attachment.To ?? second.Path.ToPath().Length) + firstLength + across,
+            },
+            { SideIndex: var i } when i == before => attachment with { SideIndex = NewIndex(i), To = attachment.To ?? firstLength },
+            _ => attachment with { SideIndex = NewIndex(attachment.SideIndex) },
+        };
+        var changed = drawing.With(d =>
+        {
+            d.EndPlates = [.. d.EndPlates.Where(p => p.Id != plateId)];
+            d.Exits = [.. d.Exits.Where(e => e.PlateId != plateId)];
+            d.Sides = [.. d.Sides.Select((s, i) => i == before ? joined : s).Where((_, i) => i != after)];
+            d.OperatorSpaces = [.. d.OperatorSpaces.Select(o => o with { Attachment = Kept(o.Attachment) })];
+            d.PublicSides = [.. d.PublicSides.Select(p => p with { Attachment = Kept(p.Attachment)! })];
+        });
+        return WithSectionsCut(content, changed);
+    }
+
+    private static IReadOnlyList<Point> Corners(PathDrawing path) =>
+        path.ToPath() is { Segments.Count: > 0 } segments ? [segments.Start, .. segments.Segments.Select(s => s.End)] : [path.Start];
+
     /// <summary>The content with the corners moved, each side drawn by hand; null when the new outline can't be used.</summary>
     private static ModuleFileContent? WithCornersMoved(ModuleFileContent content, IReadOnlyList<(int Side, int Corner, Point To)> moves)
     {

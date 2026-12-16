@@ -797,6 +797,9 @@
   <data name="RegistryModuleUploadConflict" xml:space="preserve"><value>Modulregisteret har en tegning av denne modulen med samme eller senere revisjon, kanskje lagret av noen andre ({0}), så ingenting er erstattet. Sammenlign med den på modulens side i Modulregisteret; er din den riktige, lagrer du den i en fil og laster den opp der.</value></data>
   <data name="SearchOwner" xml:space="preserve"><value>Hvem sine moduler</value></data>
   <data name="SearchOwnerHint" xml:space="preserve"><value>Søk på navn eller sted</value></data>
+  <data name="SearchModules" xml:space="preserve"><value>Søk moduler</value></data>
+  <data name="SearchModulesHint" xml:space="preserve"><value>Navn, betegnelse, eier eller stasjon</value></data>
+  <data name="NoModulesFound" xml:space="preserve"><value>Ingen moduler passer til søket</value></data>
   <data name="OwnerIsGroup" xml:space="preserve"><value>gruppe</value></data>
   <data name="Searching" xml:space="preserve"><value>Søker…</value></data>
   <data name="NoOwnersFound" xml:space="preserve"><value>Fant ingen hvis moduler du får redigere.</value></data>
@@ -934,4 +937,9 @@
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gjennom en vegg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det er en hindring i operatørområdet for {0}: {1}.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Velg bort</value></data>
+  <data name="EndPlateWidthField" xml:space="preserve"><value>Endeplatens bredde (mm)</value></data>
+  <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hvor bred endeplaten er; den beholder midten sin. Dra platen i tegningen for å flytte den langs linjen sin, eller et av hjørnene for å gjøre den bredere eller smalere på den siden.</value></data>
+  <data name="EndPlateFixed" xml:space="preserve"><value>Endeplaten møter buede sider, så den kan ikke flyttes eller gjøres bredere her.</value></data>
+  <data name="DeleteEndPlate" xml:space="preserve"><value>Slett endeplaten</value></data>
+  <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Sletter endeplaten og endene på den: modulens side går rett over der den var. Sporene blir værende slik de er tegnet.</value></data>
 </root>

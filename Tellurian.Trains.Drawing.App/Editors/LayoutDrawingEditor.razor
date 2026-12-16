@@ -148,8 +148,10 @@
                 {
                     <p class="detail" id="module-count">@T.Format("LayoutModuleCount", Plan.Layout.Modules.Count, Plan.Layout.Modules.Count(m => !m.Module.HasDrawing))</p>
                     <label class="inline"><input type="checkbox" id="only-unplaced" @bind="_showsOnlyUnplaced" /> @T.Format("OnlyUnplaced", Plan.Layout.Modules.Count(m => !IsPlaced(m.Id)))</label>
+                    <input type="search" id="module-search" class="module-search" value="@_search" placeholder="@T["SearchModulesHint"]" aria-label="@T["SearchModules"]" autocomplete="off"
+                           @oninput="e => _search = e.Value?.ToString()" />
                     <ul class="item-list layout-modules" @ondragover="Ignored" @ondragover:preventDefault @ondrop="TakeOutDropped" @ondrop:preventDefault>
-                        @foreach (var placed in Sorted.Where(m => !_showsOnlyUnplaced || !IsPlaced(m.Id)))
+                        @foreach (var placed in Shown)
                         {
                             <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)" draggable="@(placed.Module.HasDrawing ? "true" : "false")" data-drag-module="@placed.Id"
                                 title="@(placed.Module.HasDrawing ? T["DragModuleHelp"] : null)" @ondragstart="() => _dragged = placed.Module.HasDrawing ? placed.Id : null" @ondragend="() => _dragged = null">
@@ -177,6 +179,10 @@
                             </li>
                         }
                     </ul>
+                    @if (!string.IsNullOrWhiteSpace(_search) && !Shown.Any())
+                    {
+                        <p class="empty" id="no-modules-found">@T["NoModulesFound"]</p>
+                    }
                 }
             </EditorPane>
             </div>
@@ -347,6 +353,12 @@
     private PlacedModule? Selected => SelectedId is int id ? Plan.Layout.FindModule(id) : null;
 
     private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => m.Module.Title, StringComparer.CurrentCultureIgnoreCase);
+
+    /// <summary>What is typed in the search box above the collection.</summary>
+    private string? _search;
+
+    /// <summary>The modules of the collection that are shown: those not placed, unless all are asked for, that the search finds.</summary>
+    private IEnumerable<PlacedModule> Shown => Sorted.Where(m => (!_showsOnlyUnplaced || !IsPlaced(m.Id)) && LayoutModuleSearch.Matches(m.Module, _search));
 
     /// <summary>The Registry's meeting layouts that modules were downloaded from.</summary>
     private IReadOnlyList<int> RegistryLayoutIds => [.. Plan.Layout.Modules.Where(m => m.IsFromRegistry).Select(m => m.RegistryLayoutId!.Value).Distinct()];

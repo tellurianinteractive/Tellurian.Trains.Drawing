@@ -20,6 +20,15 @@ Each end has a letter, A, B, C …, written at it inside the module, and listed 
 - On a module whose tracks are drawn, such as one converted from a SketchUp or DXF file, an end profile you choose, add or change is placed where all its tracks meet tracks drawn to the plate that no other end profile on it meets, also turned round when that is how it fits. Only when no such place exists is it placed as described above. Tracks marked as a *Future extension* aren't matched.
 - **Internal end plate**: tick it for a plate that joins a particular other module, such as the next part of a station built as several modules, without a standard end profile, often with tracks crossing it at an angle. It needs no end profile and isn't listed among the problems. In a layout drawing its joint is checked by how the tracks line up instead: as many tracks, at the same places and angles.
 
+## Moving, widening and deleting an end plate
+
+Click an end plate in the drawing to select it; its corners get handles.
+
+- Drag the plate to move it along its line, or use the arrow keys. Drag one of its corners to make it wider or narrower on that side; corners snap to the outline's corners. **Plate width** makes it as wide as you type, keeping its middle.
+- The sides that meet the plate follow its corners, and its ends stay where the tracks reach it, so its end profiles keep their place on the tracks.
+- Only a plate met by straight sides can be moved or widened; a plate between curved sides keeps its place.
+- **Delete end plate**, or the Delete key, takes the selected plate and its ends away: the module's side goes straight across where it was. The tracks stay as they are drawn. A module's last end plate can't be deleted.
+
 ## Several end profiles on one plate
 
 An end plate can carry several end profiles side by side, e.g. the line and a siding of another standard. **Add end profile** below a plate's end profiles adds one more, below the lowest, as a copy of the last one, listed as an end of its own, e.g. *End C*. Choose its end profile and give its **From upper edge**: with a 296 mm wide end profile at 0, the next one at 300 leaves 4 mm between them. Choose *No end profile* to take one away again.

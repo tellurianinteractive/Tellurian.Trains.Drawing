@@ -1,0 +1,369 @@
+{
+  "format": "tellurian-drawing",
+  "kind": "Module",
+  "schemaVersion": 3,
+  "appVersion": "0.25.1",
+  "content": {
+    "module": {
+      "id": "972c039c-da47-4a69-bc3c-f9f405524f1f",
+      "name": "Elisabethtown",
+      "hasFremoDesignation": false,
+      "moduleOwners": "Christer Kedstr\u00f6m",
+      "standard": {
+        "id": "68532471-8a48-5f33-a674-03775cb74904",
+        "shortName": "FREMO/H0-RE",
+        "scale": {
+          "shortName": "H0",
+          "denominator": 87
+        },
+        "trackSystem": "CODE 75-100",
+        "couplings": "FL6511, FL6515, OBK, Weinert hook",
+        "wheelset": "NEM310, RP25",
+        "externalReferences": {
+          "moduleRegistry": {
+            "standardId": 2
+          }
+        }
+      },
+      "operationLocation": {
+        "kind": "Station",
+        "isShadow": false,
+        "isManned": true,
+        "hasTurntable": false,
+        "hasSignals": false,
+        "hasPassengerExchange": true,
+        "hasCargoExchange": true,
+        "id": 0,
+        "name": "Elisabeth",
+        "signature": "Ebh",
+        "countryCode": "SE",
+        "isChangingTrainDirectionPossible": false,
+        "isTerminus": false,
+        "isHarbour": false,
+        "isKeyRequired": false,
+        "tracks": [
+          {
+            "id": 1,
+            "designation": "1",
+            "displayOrder": 1,
+            "isScheduled": true,
+            "isMain": true,
+            "length": 0,
+            "isLengthEntered": false,
+            "isStub": false,
+            "isStubEntered": false,
+            "platformLength": 2,
+            "isLockable": false,
+            "usage": "",
+            "direction": "Both"
+          },
+          {
+            "id": 2,
+            "designation": "2",
+            "displayOrder": 2,
+            "isScheduled": true,
+            "isMain": false,
+            "length": 0,
+            "isLengthEntered": false,
+            "isStub": false,
+            "isStubEntered": false,
+            "platformLength": 2,
+            "isLockable": false,
+            "usage": "",
+            "direction": "Both"
+          }
+        ],
+        "externalReferences": {
+          "moduleRegistry": {
+            "stationId": 205
+          }
+        }
+      },
+      "addOns": [],
+      "representsFromYear": 1950,
+      "representsUptoYear": 2024,
+      "isTurntable": false,
+      "isEndProfileSwitcher": false,
+      "isSignalModule": false,
+      "isStandAlone": true,
+      "functionalState": 5,
+      "landscapeState": 6,
+      "note": "\u00c4ndrar kr\u00e4ver infartsmoduler.",
+      "revision": 0,
+      "revisionLog": [
+        {
+          "name": "Stefan",
+          "date": "2026-12-15"
+        }
+      ],
+      "externalReferences": {
+        "moduleRegistry": {
+          "moduleId": 637
+        }
+      },
+      "drawing": {
+        "exits": [
+          {
+            "label": "A",
+            "direction": "Left",
+            "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
+            "railTopOffset": 0,
+            "plateId": 1,
+            "pose": {
+              "x": 3000,
+              "y": -175,
+              "heading": 0
+            },
+            "isPositionProvisional": false
+          },
+          {
+            "label": "B",
+            "direction": "Right",
+            "orientation": "Normal",
+            "railSystems": [
+              "TwoRail"
+            ],
+            "railTopOffset": 0,
+            "plateId": 2,
+            "pose": {
+              "x": 0,
+              "y": -175,
+              "heading": -180
+            },
+            "isPositionProvisional": false
+          }
+        ],
+        "endPlates": [
+          {
+            "id": 1,
+            "pose": {
+              "x": 3000,
+              "y": -175,
+              "heading": 0
+            },
+            "width": 600,
+            "isInternal": true
+          },
+          {
+            "id": 2,
+            "pose": {
+              "x": 0,
+              "y": -175,
+              "heading": -180
+            },
+            "width": 600,
+            "isInternal": true
+          }
+        ],
+        "sides": [
+          {
+            "fromPlate": 1,
+            "toPlate": 2,
+            "mode": "Custom",
+            "path": {
+              "start": {
+                "x": 3000,
+                "y": 125.0
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 0,
+                    "y": 125.0
+                  }
+                }
+              ],
+              "isClosed": false
+            }
+          },
+          {
+            "fromPlate": 2,
+            "toPlate": 1,
+            "mode": "Custom",
+            "path": {
+              "start": {
+                "x": 0,
+                "y": -475.0
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 3000,
+                    "y": -475.0
+                  }
+                }
+              ],
+              "isClosed": false
+            }
+          }
+        ],
+        "sections": [
+          {
+            "label": "1",
+            "outline": {
+              "start": {
+                "x": 3000,
+                "y": -475.0
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 3000,
+                    "y": 125.0
+                  }
+                },
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 0,
+                    "y": 125.0
+                  }
+                },
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 0,
+                    "y": -475.0
+                  }
+                },
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 3000,
+                    "y": -475.0
+                  }
+                }
+              ],
+              "isClosed": true
+            }
+          }
+        ],
+        "internalJoints": [],
+        "trackElements": [
+          {
+            "type": "flex",
+            "path": {
+              "start": {
+                "x": 0,
+                "y": -125
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 3000,
+                    "y": -125
+                  }
+                }
+              ],
+              "isClosed": false
+            },
+            "id": 2,
+            "isNarrowGauge": false,
+            "isGenerated": false
+          },
+          {
+            "type": "flex",
+            "path": {
+              "start": {
+                "x": 2901.2686,
+                "y": -65
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 2465.9371,
+                    "y": -125
+                  }
+                }
+              ],
+              "isClosed": false
+            },
+            "id": 3,
+            "isNarrowGauge": false,
+            "isGenerated": false
+          },
+          {
+            "type": "flex",
+            "path": {
+              "start": {
+                "x": 0,
+                "y": -65
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 3000,
+                    "y": -65
+                  }
+                }
+              ],
+              "isClosed": false
+            },
+            "id": 4,
+            "isNarrowGauge": false,
+            "isGenerated": false
+          },
+          {
+            "type": "flex",
+            "path": {
+              "start": {
+                "x": 106.0957,
+                "y": -125
+              },
+              "steps": [
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 532.8067,
+                    "y": -185
+                  }
+                },
+                {
+                  "type": "line",
+                  "end": {
+                    "x": 2901.2686,
+                    "y": -185
+                  }
+                }
+              ],
+              "isClosed": false
+            },
+            "id": 5,
+            "isNarrowGauge": false,
+            "isGenerated": false
+          },
+          {
+            "type": "bufferStop",
+            "pose": {
+              "x": 2901.2686,
+              "y": -185,
+              "heading": 180
+            },
+            "id": 6,
+            "isNarrowGauge": false,
+            "isGenerated": false
+          }
+        ],
+        "crossingSlips": [],
+        "operatorSpaces": [],
+        "publicSides": [],
+        "duckUnderAreas": [],
+        "labels": []
+      }
+    },
+    "endProfiles": [],
+    "measures": {
+      "trackLength": 9238.8174,
+      "numberOfSections": 1
+    }
+  }
+}

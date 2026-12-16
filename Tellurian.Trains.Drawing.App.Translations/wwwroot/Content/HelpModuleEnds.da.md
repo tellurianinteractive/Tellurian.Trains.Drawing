@@ -20,6 +20,15 @@ Hver ende har et bogstav, A, B, C …, der står ved den inde i modulet og vises
 - På et modul med tegnede spor, fx et konverteret fra en SketchUp- eller DXF-fil, placeres en endeprofil, du vælger, tilføjer eller skifter, hvor alle dens spor møder spor tegnet til pladen, som ingen anden endeprofil på den møder, også vendt, hvis det er sådan, den passer. Kun når der ikke findes et sådant sted, placeres den som beskrevet ovenfor. Spor markeret som *Fremtidig udbygning* tilpasses ikke.
 - **Intern endeplade**: sæt kryds for en plade, der sættes sammen med et bestemt andet modul, fx næste del af en station bygget som flere moduler, uden standard-endeprofil, ofte med spor, der krydser den skråt. Den behøver ingen endeprofil og står ikke blandt problemerne. I en anlægstegning kontrolleres samlingen i stedet ved, at sporene flugter: lige mange spor, på samme steder og i samme vinkler.
 
+## Flyt, gør bredere og slet en endeplade
+
+Klik på en endeplade i tegningen for at vælge den; dens hjørner får håndtag.
+
+- Træk pladen for at flytte den langs sin linje, eller brug piletasterne. Træk et af dens hjørner for at gøre den bredere eller smallere i den side; hjørnerne fanges af omridsets hjørner. **Endepladens bredde** gør den så bred, som du skriver, og den beholder sin midte.
+- Siderne, der møder pladen, følger dens hjørner, og dens ender bliver, hvor sporene når den, så dens endeprofiler beholder deres plads ved sporene.
+- Kun en plade, som mødes af lige sider, kan flyttes eller gøres bredere; en plade mellem buede sider bliver, hvor den er.
+- **Slet endepladen**, eller Delete-tasten, fjerner den valgte plade og dens ender: modulets side går lige hen over, hvor den var. Sporene bliver, som de er tegnet. Et moduls sidste endeplade kan ikke slettes.
+
 ## Flere endeprofiler på én plade
 
 En endeplade kan bære flere endeprofiler ved siden af hinanden, f.eks. strækningen og et sidespor af en anden standard. **Tilføj endeprofil** under en plades endeprofiler tilføjer endnu en, under den nederste, som en kopi af den sidste, vist som sin egen ende, f.eks. *Ende C*. Vælg dens endeprofil, og angiv **Fra øverste kant**: med en 296 mm bred endeprofil på 0 efterlader den næste på 300 4 mm imellem dem. Vælg *Ingen endeprofil* for at fjerne en igen.

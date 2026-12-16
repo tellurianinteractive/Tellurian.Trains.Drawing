@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.25.2
+Released 2026-12-15
+- In a layout drawing, a search box above the modules narrows the list to those whose name, designation, package, owners or station has every word typed, in any case and with or without accents. A module with a designation is listed by it, so "Salsborg" finds "HLin 0001 Salsborg förgrening".
+- In the module editor, a selected end plate can be moved along its line by dragging it, made wider or narrower by dragging a corner or by **Plate width** in the *Ends* pane, and deleted with **Delete end plate**. The sides follow the plate's corners, and its ends stay where the tracks reach it.
+
 ## Release 0.25.1
 Released 2026-12-15
 - The menus *File* and *Properties* and *Undo* and *Redo* are in the blue top bar, in the order Start, File, Catalogue, Properties, Settings, and the drawing's name and whether it is saved in the browser are in the middle of it, after the menus on a narrow screen. The row under the top bar is gone, so the drawing gets more room.

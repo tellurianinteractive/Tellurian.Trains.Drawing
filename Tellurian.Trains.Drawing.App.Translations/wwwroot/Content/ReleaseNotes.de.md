@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.25.2
+Veröffentlicht am 2026-12-15
+- In einer Anlagenzeichnung schränkt ein Suchfeld über den Modulen die Liste auf die ein, deren Name, Bezeichnung, Paket, Besitzer oder Bahnhof jedes eingegebene Wort enthält, unabhängig von Groß- und Kleinschreibung und mit oder ohne Akzente. Ein Modul mit Bezeichnung wird unter ihr aufgeführt, sodass „Salsborg“ „HLin 0001 Salsborg förgrening“ findet.
+- Im Moduleditor kann ein ausgewähltes Kopfstück durch Ziehen entlang seiner Linie verschoben, durch Ziehen einer Ecke oder mit **Breite des Kopfstücks** im Bereich *Enden* breiter oder schmaler gemacht und mit **Kopfstück löschen** gelöscht werden. Die Seiten folgen den Ecken des Kopfstücks, und seine Enden bleiben, wo die Gleise es erreichen.
+
 ## Version 0.25.1
 Veröffentlicht am 2026-12-15
 - Die Menüs *Datei* und *Eigenschaften* sowie *Rückgängig* und *Wiederholen* sind in der blauen Leiste oben, in der Reihenfolge Start, Datei, Katalog, Eigenschaften, Einstellungen, und der Name der Zeichnung und ob sie im Browser gespeichert ist, stehen in ihrer Mitte, auf einem schmalen Bildschirm nach den Menüs. Die Zeile unter der blauen Leiste ist weg, sodass die Zeichnung mehr Platz bekommt.

@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.25.2
+Utgiven 2026-12-15
+- I en banritning finns en sökruta ovanför modulerna som begränsar listan till dem vars namn, beteckning, paket, ägare eller station innehåller varje ord du skriver, oavsett versaler och med eller utan accenter. En modul med beteckning listas med den, så "Salsborg" hittar "HLin 0001 Salsborg förgrening".
+- I modulredigeraren kan en markerad ändplatta flyttas längs sin linje genom att dra den, göras bredare eller smalare genom att dra ett hörn eller med **Plattans bredd** i panelen *Ändar*, och tas bort med **Ta bort ändplattan**. Sidorna följer plattans hörn, och dess ändar blir kvar där spåren når den.
+
 ## Version 0.25.1
 Utgiven 2026-12-15
 - Menyerna *Arkiv* och *Egenskaper* och *Ångra* och *Gör om* finns i den blå raden överst, i ordningen Start, Arkiv, Katalog, Egenskaper, Inställningar, och ritningens namn och om den är sparad i webbläsaren står mitt i den, efter menyerna på en smal skärm. Raden under den blå raden är borta, så ritningen får mer plats.

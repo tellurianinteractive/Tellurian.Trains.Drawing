@@ -797,6 +797,9 @@
   <data name="RegistryModuleUploadConflict" xml:space="preserve"><value>Das Modulregister hat eine Zeichnung dieses Moduls mit derselben oder einer späteren Revision, vielleicht von jemand anderem gespeichert ({0}); es wurde nichts ersetzt. Vergleiche mit ihr auf der Seite des Moduls im Modulregister; ist deine die richtige, speichere sie in einer Datei und lade sie dort hoch.</value></data>
   <data name="SearchOwner" xml:space="preserve"><value>Wessen Module</value></data>
   <data name="SearchOwnerHint" xml:space="preserve"><value>Nach Name oder Ort suchen</value></data>
+  <data name="SearchModules" xml:space="preserve"><value>Module suchen</value></data>
+  <data name="SearchModulesHint" xml:space="preserve"><value>Name, Bezeichnung, Besitzer oder Bahnhof</value></data>
+  <data name="NoModulesFound" xml:space="preserve"><value>Kein Modul passt zur Suche</value></data>
   <data name="OwnerIsGroup" xml:space="preserve"><value>Gruppe</value></data>
   <data name="Searching" xml:space="preserve"><value>Suche…</value></data>
   <data name="NoOwnersFound" xml:space="preserve"><value>Niemand gefunden, dessen Module du bearbeiten darfst.</value></data>
@@ -934,4 +937,9 @@
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Der Bedienerbereich von {0} geht durch eine Wand.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Im Bedienerbereich von {0} ist ein Hindernis: {1}.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Auswahl aufheben</value></data>
+  <data name="EndPlateWidthField" xml:space="preserve"><value>Breite des Kopfstücks (mm)</value></data>
+  <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Wie breit das Kopfstück ist; seine Mitte bleibt. Ziehe das Kopfstück in der Zeichnung, um es entlang seiner Linie zu verschieben, oder eine seiner Ecken, um es auf dieser Seite breiter oder schmaler zu machen.</value></data>
+  <data name="EndPlateFixed" xml:space="preserve"><value>Dieses Kopfstück trifft auf gebogene Seiten und kann hier nicht verschoben oder verbreitert werden.</value></data>
+  <data name="DeleteEndPlate" xml:space="preserve"><value>Kopfstück löschen</value></data>
+  <data name="DeleteEndPlateHelp" xml:space="preserve"><value>Löscht das Kopfstück und seine Enden: Die Seite des Moduls geht gerade dort entlang, wo es war. Die Gleise bleiben, wie sie gezeichnet sind.</value></data>
 </root>

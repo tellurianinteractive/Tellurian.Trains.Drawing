@@ -1343,6 +1343,13 @@ button.danger, a.button.danger {
     color: #fff;
 }
 
+/* Narrows the modules of a layout drawing by what is typed. */
+.module-search {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.3rem;
+}
+
 /* The modules of a layout drawing, many of them, in the side pane. */
 .layout-modules {
     max-height: 24rem;

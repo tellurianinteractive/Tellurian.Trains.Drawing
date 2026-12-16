@@ -129,14 +129,17 @@ public sealed class LayoutEndsTests
     {
         var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslöv H0.layoutdrawing.json")));
         plan.Layout.CompleteEnds();
-        var duckUnder = Id(plan, "Dubbelduckunder");
+        LayoutPlanCommands.FreeUnplaced(plan);
+        // A module saved in a line of its own, without an anchor, as older versions could leave it.
+        var alone = plan.Layout.Modules.First(m => !plan.Layout.Lines.Any(l => l.Entries.Any(e => e.ModuleId == m.Id))).Id;
+        plan.Layout.Add(new Line { Entries = [new() { ModuleId = alone }] });
         var before = LayoutScene.Of(plan).Modules.ToDictionary(m => m.Id, m => m.Placement);
-        Assert.IsTrue(LayoutJoints.Of(plan.Layout).Members.Contains(duckUnder) && !before.ContainsKey(duckUnder), "saved in a line of its own, without an anchor");
+        Assert.IsTrue(LayoutJoints.Of(plan.Layout).Members.Contains(alone) && !before.ContainsKey(alone), "saved in a line of its own, without an anchor");
 
         Assert.IsTrue(LayoutPlanCommands.FreeUnplaced(plan));
 
         var scene = LayoutScene.Of(plan);
-        Assert.IsFalse(plan.Layout.Lines.Any(l => l.Entries.Any(e => e.ModuleId == duckUnder)), "among the modules not in the layout");
+        Assert.IsFalse(plan.Layout.Lines.Any(l => l.Entries.Any(e => e.ModuleId == alone)), "among the modules not in the layout");
         Assert.IsTrue(scene.Connections.Members.All(m => scene.Find(m) is not null), "every module in a line is placed");
         foreach (var module in scene.Modules) Assert.IsTrue(before[module.Id].IsCloseTo(module.Placement), "the others stay where they are");
     }

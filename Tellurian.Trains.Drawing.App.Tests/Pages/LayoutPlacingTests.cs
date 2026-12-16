@@ -212,6 +212,23 @@ public sealed class LayoutPlacingTests
     }
 
     [TestMethod]
+    public void TheCollectionIsNarrowedByWhatIsTyped()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        string[] Shown() => [.. page.FindAll(".layout-modules .link").Select(b => b.TextContent)];
+        Assert.HasCount(4, Shown());
+
+        page.Find("#module-search").Input("bet");
+        CollectionAssert.AreEqual(new[] { "Beta" }, Shown());
+        page.Find("#module-search").Input("Rotebro");
+        Assert.IsEmpty(Shown());
+        Assert.HasCount(1, page.FindAll("#no-modules-found"));
+        page.Find("#module-search").Input("");
+        Assert.HasCount(4, Shown());
+    }
+
+    [TestMethod]
     public async Task AGroupIsDraggedToAnotherAndJoinedToIt()
     {
         await using var context = new AppTestContext();

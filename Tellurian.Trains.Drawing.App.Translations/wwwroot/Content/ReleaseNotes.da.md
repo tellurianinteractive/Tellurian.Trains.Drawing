@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.25.2
+Udgivet 2026-12-15
+- I en anlægstegning er der et søgefelt over modulerne, der begrænser listen til dem, hvis navn, betegnelse, pakke, ejere eller station indeholder hvert ord, du skriver, uanset store og små bogstaver og med eller uden accenter. Et modul med betegnelse vises under den, så "Salsborg" finder "HLin 0001 Salsborg förgrening".
+- I moduleditoren kan en valgt endeplade flyttes langs sin linje ved at trække i den, gøres bredere eller smallere ved at trække i et hjørne eller med **Endepladens bredde** i panelet *Ender*, og slettes med **Slet endepladen**. Siderne følger pladens hjørner, og dens ender bliver, hvor sporene når den.
+
 ## Version 0.25.1
 Udgivet 2026-12-15
 - Menuerne *Filer* og *Egenskaber* og *Fortryd* og *Gentag* er i den blå linje øverst, i rækkefølgen Start, Filer, Katalog, Egenskaber, Indstillinger, og tegningens navn og om den er gemt i browseren står midt i den, efter menuerne på en smal skærm. Linjen under den blå linje er væk, så tegningen får mere plads.

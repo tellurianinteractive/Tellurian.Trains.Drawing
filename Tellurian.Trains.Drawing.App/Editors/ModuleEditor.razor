@@ -63,6 +63,16 @@
                     {
                         <line class="editor-selected-joint editor-selected-plate" x1="@SvgPath.Number(plate.LeftCorner.X)" y1="@SvgPath.Number(plate.LeftCorner.Y)" x2="@SvgPath.Number(plate.RightCorner.X)" y2="@SvgPath.Number(plate.RightCorner.Y)" />
                     }
+                    @* The corners of a selected end plate, or of one whose corner is selected, as handles to make it wider or narrower. *@
+                    @foreach (var plate in Shown.Module.Drawing.EndPlates.Where(p => _selection.Items.Any(i => i.PlateOrCornerPlateId == p.Id) && ModuleOutline.CanChangeEndPlate(Shown.Module.Drawing, p.Id)))
+                    {
+                        for (var c = 0; c < 2; c++)
+                        {
+                            var at = ModuleScene.PlateCorner(plate, c);
+                            <rect class="@(_selection.Contains(ModuleItem.OfPlateCorner(plate.Id, c)) ? "editor-handle selected" : "editor-handle")"
+                                  x="@SvgPath.Number(at.X - half)" y="@SvgPath.Number(at.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
+                        }
+                    }
                     @if (SelectedCrossing is { } selectedCrossing)
                     {
                         <circle class="editor-selected-crossing" cx="@SvgPath.Number(selectedCrossing.At.X)" cy="@SvgPath.Number(selectedCrossing.At.Y)" r="@SvgPath.Number(2 * half)" />
@@ -280,6 +290,24 @@
                                 {
                                     <p class="error grid-row" id="@($"track-beyond-{key}")" role="alert">@T["TrackBeyondPlate"]</p>
                                 }
+                            }
+                        }
+                        @if (plateId is { } sizedId && current.Module.Drawing.EndPlate(sizedId) is { } drawnPlate)
+                        {
+                            @if (ModuleOutline.CanChangeEndPlate(current.Module.Drawing, sizedId))
+                            {
+                                <NumberField Id="@($"end-plate-width-{sizedId}")" Label="@T["EndPlateWidthField"]" Help="@T.Help("EndPlateWidthField")" Value="drawnPlate.Width" Decimals="1" Min="1"
+                                             InvalidText="@T["InvalidNumber"]" ValueChanged="v => SetEndPlateWidth(sizedId, v)" />
+                            }
+                            else if (isSelected)
+                            {
+                                <p class="pane-help grid-row" id="@($"end-plate-fixed-{sizedId}")">@T["EndPlateFixed"]</p>
+                            }
+                            @if (isSelected && ModuleOutline.CanDeleteEndPlate(current.Module.Drawing, sizedId))
+                            {
+                                <div class="grid-row">
+                                    <button type="button" id="@($"delete-end-plate-{sizedId}")" title="@T["DeleteEndPlateHelp"]" @onclick="() => DeleteEndPlate(sizedId)">@T["DeleteEndPlate"]</button>
+                                </div>
                             }
                         }
                         @if (plateId is { } internalId && Catalogue is not null)
@@ -1010,7 +1038,8 @@ else
         var dividers = ModuleJoints.Delete([.. items.Where(i => i.IsDivider)]);
         var tracks = ModuleTrackPlan.Delete([.. items.Where(i => i.TrackElementId is not null)]);
         var outline = ModuleOutline.Delete([.. items.Where(i => i.IsOutline)]);
-        Apply(WithTracksMeasured(new EditCommand<ModuleFileContent>("Delete", content => outline.Apply(tracks.Apply(dividers.Apply(content))))));
+        var plates = ModuleOutline.DeleteEndPlates([.. items.Where(i => i.Kind == ModuleItemKind.EndPlate)]);
+        Apply(WithTracksMeasured(new EditCommand<ModuleFileContent>("Delete", content => plates.Apply(outline.Apply(tracks.Apply(dividers.Apply(content)))))));
     }
 
     /// <summary>Adds a point after the selected point of the joint, or after its start, and selects it.</summary>
@@ -1041,6 +1070,20 @@ else
         _selection.Clear();
         Apply(WithTracksMeasured(ModuleEnds.SetInternalPlate(plateId, isInternal, Catalogue)));
         _selection.Select(ModuleItem.OfPlate(plateId));
+    }
+
+    /// <summary>Makes the end plate <paramref name="width"/> mm wide, keeping its middle; it stays selected.</summary>
+    private void SetEndPlateWidth(int plateId, double width)
+    {
+        Apply(WithTracksMeasured(ModuleOutline.SetEndPlateWidth(plateId, width)));
+        _selection.Select(ModuleItem.OfPlate(plateId));
+    }
+
+    /// <summary>Deletes the end plate with its ends; the sides on either side of it become one.</summary>
+    private void DeleteEndPlate(int plateId)
+    {
+        _selection.Clear();
+        Apply(WithTracksMeasured(ModuleOutline.DeleteEndPlates([ModuleItem.OfPlate(plateId)])));
     }
 
     /// <summary>The end plate as named in the Ends pane: by its exit's label, or by its number before it has an end profile.</summary>
