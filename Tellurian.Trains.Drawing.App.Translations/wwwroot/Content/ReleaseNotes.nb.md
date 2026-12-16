@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.26.2
+Utgitt 2026-12-16
+- En utskrevet tegning fyller papiret som velges ved utskrift, f.eks. A1 eller A0, ikke bare A4; i en anleggstegning vokser sporene med papiret som alt annet.
+
 ## Versjon 0.26.1
 Utgitt 2026-12-16
 - Menyene i topplinjen er vanlig tekst som Start, Katalog og Innstillinger ved siden av dem, uten piler, og valgene deres er vanlige linjer, ikke knapper; en meny er like bred som sitt bredeste valg.

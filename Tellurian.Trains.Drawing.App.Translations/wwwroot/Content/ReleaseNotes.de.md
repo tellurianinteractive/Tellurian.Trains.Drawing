@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.26.2
+Veröffentlicht am 2026-12-16
+- Eine gedruckte Zeichnung füllt das beim Drucken gewählte Papier, z. B. A1 oder A0, nicht nur A4; in einer Anlagenzeichnung wachsen die Gleise mit dem Papier wie alles andere.
+
 ## Version 0.26.1
 Veröffentlicht am 2026-12-16
 - Die Menüs in der oberen Leiste sind schlichter Text wie Start, Katalog und Einstellungen daneben, ohne Pfeile, und ihre Einträge sind schlichte Zeilen, keine Schaltflächen; ein Menü ist so breit wie sein breitester Eintrag.

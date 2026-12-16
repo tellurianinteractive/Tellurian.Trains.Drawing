@@ -1121,9 +1121,12 @@ label.stacked {
         margin: 0;
     }
 
+    /* The sheet fills the page area of whatever paper is chosen when printing, A4 to A0: in print, a fixed box is
+       placed on the page, and nothing else is printed. */
     .print-sheet {
         display: block;
-        height: 185mm;
+        position: fixed;
+        inset: 0;
         break-inside: avoid;
     }
 
@@ -1136,6 +1139,12 @@ label.stacked {
         /* Line widths in print points, whatever the drawing's scale. */
         .print-drawing * {
             vector-effect: non-scaling-stroke;
+        }
+
+        /* But tracks are as wide as the drawing's scale lets them be told apart (LayoutSheet.PrintTrackWidth), in drawing
+           units, so that they grow with the paper like everything else. */
+        .print-drawing .lm-track, .print-drawing .lm-turntable {
+            vector-effect: none;
         }
 }
 

@@ -35,17 +35,27 @@ public static class LayoutSheet
     public const double MillimetresPerPixel = 25.4 / 96;
 
     /// <summary>
-    /// How wide tracks are printed on <paramref name="sheet"/>, CSS pixels (with strokes that don't scale): a share of the
+    /// How wide tracks are printed on <paramref name="sheet"/> on A4, CSS pixels: a share of the
     /// distance between parallel tracks as it is on paper, so that the tracks of a station are told apart also when a large
     /// locality is printed small, but never thinner than prints well nor wider than on screen.
     /// </summary>
     public static double PrintTrackWidth(LayoutDrawing plan, LocalityDrawingSheetLayout sheet)
     {
         ArgumentNullException.ThrowIfNull(sheet);
-        var paperPerWorld = Math.Min(EndProfileSheet.PageWidth / sheet.Bounds.Width, EndProfileSheet.PageHeight / sheet.Bounds.Height);
-        var width = TrackSpacing(plan) * paperPerWorld * PrintTrackShare / MillimetresPerPixel;
+        var width = TrackSpacing(plan) * PaperPerWorld(sheet) * PrintTrackShare / MillimetresPerPixel;
         return Math.Clamp(width, LeastPrintTrackWidth, MostPrintTrackWidth);
     }
+
+    /// <summary>
+    /// <see cref="PrintTrackWidth"/> in the drawing's millimetres, for strokes that scale with the drawing, so that a sheet
+    /// printed on larger paper than A4 has tracks as much wider as everything else.
+    /// </summary>
+    public static double PrintTrackStroke(LayoutDrawing plan, LocalityDrawingSheetLayout sheet) =>
+        PrintTrackWidth(plan, sheet) * MillimetresPerPixel / PaperPerWorld(sheet);
+
+    /// <summary>How long a millimetre of the drawing is on an A4 page, mm.</summary>
+    private static double PaperPerWorld(LocalityDrawingSheetLayout sheet) =>
+        Math.Min(EndProfileSheet.PageWidth / sheet.Bounds.Width, EndProfileSheet.PageHeight / sheet.Bounds.Height);
 
     /// <summary>
     /// The distance between parallel tracks in <paramref name="plan"/>, mm: the narrowest between neighbouring tracks of its

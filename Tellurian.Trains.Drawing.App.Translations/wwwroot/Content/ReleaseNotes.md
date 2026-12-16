@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.26.2
+Released 2026-12-16
+- A printed drawing fills the paper chosen when printing, e.g. A1 or A0, not only A4; in a layout drawing the tracks grow with the paper as everything else does.
+
 ## Release 0.26.1
 Released 2026-12-16
 - The menus in the top bar are plain texts like Start, Catalogue and Settings beside them, without arrows, and their items are plain lines, not buttons; a menu is as wide as its widest item.

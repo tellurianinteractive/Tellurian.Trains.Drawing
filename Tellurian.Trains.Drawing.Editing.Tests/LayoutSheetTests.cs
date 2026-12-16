@@ -48,4 +48,14 @@ public sealed class LayoutSheetTests
         Assert.AreEqual(LayoutSheet.MostPrintTrackWidth, PrintTrackWidth(InLocality(3000, 2000)), TestTolerance.Precision);
         Assert.AreEqual(LayoutSheet.LeastPrintTrackWidth, PrintTrackWidth(InLocality(300000, 200000)), TestTolerance.Precision);
     }
+
+    [TestMethod]
+    public void TheStrokeIsTheWidthInTheDrawingsMillimetres()
+    {
+        var plan = InLocality(20000, 10000);
+        var sheet = LocalityDrawingSheet.Create(plan.Locality);
+        var paperPerWorld = Math.Min(Tellurian.Trains.Models.Drawings.Components.EndProfileSheet.PageWidth / sheet.Bounds.Width, Tellurian.Trains.Models.Drawings.Components.EndProfileSheet.PageHeight / sheet.Bounds.Height);
+
+        Assert.AreEqual(LayoutSheet.PrintTrackWidth(plan, sheet) * LayoutSheet.MillimetresPerPixel, LayoutSheet.PrintTrackStroke(plan, sheet) * paperPerWorld, TestTolerance.Precision);
+    }
 }

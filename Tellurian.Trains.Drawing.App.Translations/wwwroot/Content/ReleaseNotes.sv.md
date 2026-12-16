@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.26.2
+Utgiven 2026-12-16
+- En utskriven ritning fyller det papper som väljs vid utskrift, t.ex. A1 eller A0, inte bara A4; i en banritning växer spåren med papperet som allt annat.
+
 ## Version 0.26.1
 Utgiven 2026-12-16
 - Menyerna i toppraden är vanlig text som Start, Katalog och Inställningar bredvid dem, utan pilar, och deras val är vanliga rader, inte knappar; en meny är lika bred som sitt bredaste val.
