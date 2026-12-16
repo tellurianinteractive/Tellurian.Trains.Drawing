@@ -133,13 +133,22 @@ public sealed class ModuleMeasurementTests
     }
 
     [TestMethod]
-    public void WithoutMainPathOnlyDrawingMeasuresAreDerived()
+    public void WithoutMainPathTheModuleIsMeasuredAlongItsTrack()
     {
         var measures = Measure(Draw(Parameters(straight: 1000)).With(edited => edited.MainPath = null));
+        Assert.AreEqual(1000, measures.Length!.Value, Precision, "Along the track from one end plate to the other.");
+        Assert.IsNull(measures.Width, "The width is measured square to a main path only.");
+        Assert.IsNull(measures.Angle, "Straight and curve are only known from a main path.");
+        Assert.AreEqual(1000, measures.TrackLength, Precision);
+    }
+
+    [TestMethod]
+    public void WithoutMainPathOrTracksBetweenTheEndPlatesOnlyDrawingMeasuresAreDerived()
+    {
+        var measures = Measure(Draw(Parameters(straight: 1000)).With(edited => { edited.MainPath = null; edited.TrackElements = []; }));
         Assert.IsNull(measures.Length);
         Assert.IsNull(measures.Width);
         Assert.IsNull(measures.Angle);
-        Assert.AreEqual(1000, measures.TrackLength, Precision);
     }
 
     // ModuleDrawing §8, step 6: an auto-drawn module agrees with the parameters it was drawn from.

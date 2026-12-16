@@ -66,6 +66,18 @@
   <data name="StraightPosition_Before" xml:space="preserve"><value>Før kurven</value></data>
   <data name="StraightPosition_After" xml:space="preserve"><value>Efter kurven</value></data>
   <data name="StraightPosition_Split" xml:space="preserve"><value>Halvt før, halvt efter</value></data>
+  <data name="CurveSides" xml:space="preserve"><value>Langsider</value></data>
+  <data name="CurveSides_Curved" xml:space="preserve"><value>Buede</value></data>
+  <data name="CurveSides_Straight" xml:space="preserve"><value>Lige</value></data>
+  <data name="LabelSize" xml:space="preserve"><value>Etikettens tekststørrelse</value></data>
+  <data name="LabelSizeHelp" xml:space="preserve"><value>Højden på modulnavne i svævende etiketter, som bruges hvor et navn ikke kan læses på sit modul.</value></data>
+  <data name="LabelPlacement" xml:space="preserve"><value>Navnet skrives</value></data>
+  <data name="LabelPlacementHelp" xml:space="preserve"><value>Hvor modulets navn skrives i anlægstegningen. Hvor der er plads: på modulet, når det kan læses der, ellers i en etiket ved siden af, som du kan trække derhen, hvor den passer bedst.</value></data>
+  <data name="LabelPlacement_Automatic" xml:space="preserve"><value>Hvor der er plads</value></data>
+  <data name="LabelPlacement_OnModule" xml:space="preserve"><value>På modulet</value></data>
+  <data name="LabelPlacement_Floating" xml:space="preserve"><value>I en etiket ved siden af</value></data>
+  <data name="PlaceLabel" xml:space="preserve"><value>Placer etiketten igen</value></data>
+  <data name="PlaceLabelHelp" xml:space="preserve"><value>Sætter etiketten, du har flyttet, tilbage hvor den placeres automatisk.</value></data>
   <data name="Create" xml:space="preserve"><value>Opret</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuller</value></data>
   <data name="NotDrawn" xml:space="preserve"><value>Modulet kunne ikke tegnes:</value></data>

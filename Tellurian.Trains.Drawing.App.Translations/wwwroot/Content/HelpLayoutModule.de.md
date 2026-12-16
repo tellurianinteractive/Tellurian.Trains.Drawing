@@ -8,6 +8,7 @@ Hier korrigierst du ein Modul der Anlagenzeichnung oder zeichnest eines, das kei
 - **Herausnehmen** (Entf) nimmt es aus der Anlage. Die Module auf beiden Seiten werden verbunden, und es bleibt in der Liste. Soll die Lücke offen bleiben, trenne zuerst den Stoß.
 - **Platz im Raum**: X, Y und Drehung, in denselben Koordinaten wie die Wände, des Punktes am Modul, den du wählst. Alles, was mit dem Modul verbunden ist, bewegt sich mit.
 - **Beinverstellung** ist für ein Modul, das nicht auf der Normhöhe steht.
+- **Name steht**: auf dem Modul, in einer Beschriftung daneben oder, als Vorgabe, wo er passt: auf dem Modul, wenn er dort lesbar ist, sonst in einer Beschriftung.
 - **Gruppe nach diesem Modul platzieren** macht es zu dem, das stehen bleibt, wenn andere geändert werden. **Sperre die Gruppe**, damit sie nicht versehentlich verschoben wird.
 - **Aufbaumaße**, an dem Modul, nach dem die Gruppe platziert wird, sagen, wohin es beim Aufbau gehört: die Abstände von einer Ecke zu zwei Wänden oder Säulen und sein Winkel zur ersten Wand. Gib sie ein, wenn du im Raum gemessen hast; die Gruppe kommt dann dorthin. Sie werden gedruckt.
 

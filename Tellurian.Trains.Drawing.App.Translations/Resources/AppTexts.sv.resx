@@ -66,6 +66,18 @@
   <data name="StraightPosition_Before" xml:space="preserve"><value>Före kurvan</value></data>
   <data name="StraightPosition_After" xml:space="preserve"><value>Efter kurvan</value></data>
   <data name="StraightPosition_Split" xml:space="preserve"><value>Hälften före, hälften efter</value></data>
+  <data name="CurveSides" xml:space="preserve"><value>Långsidor</value></data>
+  <data name="CurveSides_Curved" xml:space="preserve"><value>Böjda</value></data>
+  <data name="CurveSides_Straight" xml:space="preserve"><value>Raka</value></data>
+  <data name="LabelSize" xml:space="preserve"><value>Etikettens textstorlek</value></data>
+  <data name="LabelSizeHelp" xml:space="preserve"><value>Höjden på modulnamnen i flytande etiketter, som används där ett namn inte kan läsas på sin modul.</value></data>
+  <data name="LabelPlacement" xml:space="preserve"><value>Namnet skrivs</value></data>
+  <data name="LabelPlacementHelp" xml:space="preserve"><value>Var modulens namn skrivs i banritningen. Där det får plats: på modulen när det kan läsas där, annars i en etikett bredvid, som du kan dra dit den passar bäst.</value></data>
+  <data name="LabelPlacement_Automatic" xml:space="preserve"><value>Där det får plats</value></data>
+  <data name="LabelPlacement_OnModule" xml:space="preserve"><value>På modulen</value></data>
+  <data name="LabelPlacement_Floating" xml:space="preserve"><value>I en etikett bredvid</value></data>
+  <data name="PlaceLabel" xml:space="preserve"><value>Placera etiketten på nytt</value></data>
+  <data name="PlaceLabelHelp" xml:space="preserve"><value>Flyttar etiketten du har flyttat tillbaka dit den placeras automatiskt.</value></data>
   <data name="Create" xml:space="preserve"><value>Skapa</value></data>
   <data name="Cancel" xml:space="preserve"><value>Avbryt</value></data>
   <data name="NotDrawn" xml:space="preserve"><value>Modulen kunde inte ritas:</value></data>

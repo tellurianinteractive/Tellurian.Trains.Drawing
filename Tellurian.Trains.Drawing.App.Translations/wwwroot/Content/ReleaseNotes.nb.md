@@ -1,5 +1,12 @@
 # Versjonsmerknader
 
+## Versjon 0.26.0
+Utgitt 2026-12-16
+- En moduls navn skrives på den, med prefiks og nummer, f.eks. *SFjä 7900*, under navnet i stedet for eierne; uten prefiks står eierne under som før. Et navn som ville nå utenfor en buet eller uregelmessig modul gjøres mindre slik at det blir på den.
+- I en anleggstegning skrives et navn som ikke kan leses på sin modul, i en etikett ved siden av, med en linje til modulen, der den ikke dekker noen modul, noen hindring eller noen annen etikett. Dra en etikett dit den passer best; den følger så sin modul. I ruten *Valgt modul* velger **Navnet skrives** mellom på modulen, i en etikett og der det får plass, og **Plasser etiketten på nytt** setter en flyttet etikett tilbake. Etikettenes tekststørrelse finnes under anleggstegningens *Egenskaper*.
+- En buet modul kan tegnes med rette langsider, fra endeplatehjørne til endeplatehjørne, under **Langsider** på siden *Ny modul*. En side som kommer for nær et spor, noteres.
+- En modul som ikke er tegnet ut fra mål, f.eks. en stasjon tegnet for hånd eller importert, får lengden målt langs sporet fra den ene endeplaten til den andre, uten å rygge eller svinge skarpt, og navnet sentreres på det sporet.
+
 ## Versjon 0.25.2
 Utgitt 2026-12-15
 - I en anleggstegning er det et søkefelt over modulene som begrenser listen til dem der navn, betegnelse, pakke, eiere eller stasjon inneholder hvert ord du skriver, uansett store og små bokstaver og med eller uten aksenter. En modul med betegnelse vises under den, så "Salsborg" finner "HLin 0001 Salsborg förgrening".

@@ -18,6 +18,7 @@ A module with three or more ends has a **+** at each of them. Work outwards from
 
 - **Drag a module**, or the anchor mark, to move everything that is joined to it.
 - **Turn the group** by dragging the round arrow that stands out from its anchor module. It turns around that module, held at every 15°; the angle is shown while you turn. You can do both at any time while the layout grows. A locked group has no round arrow.
+- **Drag a module's label** to where it fits best; it follows the module from then on. **Place label anew**, in the *Selected module* pane, puts it back where it is placed automatically. A label with a dashed frame covers something.
 - **Click a joint**, and the *Joining* pane shows how it fits; there you can **split** it, or **insert** a module from the list between the two.
 - **Click a module** to turn it around, move it along the line or take it out, in the *Selected module* pane.
 - **Undo**, in the menu bar above the drawing, takes back one change at a time, also with Ctrl+Z; **Redo**, Ctrl+Y, does it again. Escape chooses nothing.

@@ -199,8 +199,8 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
             MainPath = PathDrawing.From(main),
             Sides =
             [
-                Side(ends, firstPlate, firstExit, secondPlate, secondExit, SideBuilder.Build(main, right, 0, length)),
-                Side(ends, secondPlate, secondExit, firstPlate, firstExit, SideBuilder.Build(main, left, 0, length).Reversed()),
+                Side(ends, firstPlate, firstExit, secondPlate, secondExit, SidePath(main, right, 0, length)),
+                Side(ends, secondPlate, secondExit, firstPlate, firstExit, SidePath(main, left, 0, length).Reversed()),
             ],
             TrackElements = [.. ThroughTracks(standard, main, atFirst, first.Label, atSecond, second.Label)],
         };
@@ -213,8 +213,8 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         var exit = Exit(only, plate);
         var length = main.Length;
         var (right, left) = SideProfiles(main, only.PlateWidth / 2, only.PlateWidth / 2, only.PlateWidth, isEndOfLine: true);
-        var rightSide = SideBuilder.Build(main, right, 0, length);
-        var leftSide = SideBuilder.Build(main, left, 0, length).Reversed();
+        var rightSide = SidePath(main, right, 0, length);
+        var leftSide = SidePath(main, left, 0, length).Reversed();
         var side = new SegmentPath([.. rightSide.Segments, new LineSegment(rightSide.End, leftSide.Start), .. leftSide.Segments]);
 
         var isLoop = Math.Abs(_p.Angle ?? 0) >= LoopAngle - Tolerance.Angle;
@@ -290,8 +290,8 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         var joints = new List<InternalJoint>();
         for (var k = 0; k < count; k++)
         {
-            var r = SideBuilder.Build(main, right, cuts[k], cuts[k + 1]);
-            var l = SideBuilder.Build(main, left, cuts[k], cuts[k + 1]).Reversed();
+            var r = SidePath(main, right, cuts[k], cuts[k + 1]);
+            var l = SidePath(main, left, cuts[k], cuts[k + 1]).Reversed();
             var outline = new SegmentPath([.. r.Segments, new LineSegment(r.End, l.Start), .. l.Segments, new LineSegment(l.End, r.Start)], isClosed: true);
             sections.Add(new() { Label = $"{k + 1}", Outline = PathDrawing.From(outline) });
             if (k > 0)
@@ -300,8 +300,8 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
                 {
                     FirstSection = $"{k}",
                     SecondSection = $"{k + 1}",
-                    Start = SideBuilder.Beside(main, cuts[k], right.At(cuts[k])),
-                    End = SideBuilder.Beside(main, cuts[k], left.At(cuts[k])),
+                    Start = SidePoint(main, right, cuts[k]),
+                    End = SidePoint(main, left, cuts[k]),
                 });
             }
         }
@@ -311,13 +311,51 @@ internal sealed class AutoDrawGenerator(AutoDrawParameters parameters, Catalogue
         {
             var depth = standard.OperatorSpaceDepthOrDefault;
             // Counter-clockwise, like all areas: along the outer edge, then back along the side.
-            var outer = SideBuilder.Build(main, right.Shifted(-depth), 0, length);
-            var inner = SideBuilder.Build(main, right, 0, length).Reversed();
+            var outer = SidePath(main, right.Shifted(-depth), 0, length);
+            var inner = SidePath(main, right, 0, length).Reversed();
             var area = new SegmentPath([.. outer.Segments, new LineSegment(outer.End, inner.Start), .. inner.Segments, new LineSegment(inner.End, outer.Start)], isClosed: true);
             drawing = drawing.With(edited => edited.OperatorSpaces = [new() { Attachment = new() { SideIndex = 0, To = operatorSideLength }, Depth = depth, Area = PathDrawing.From(area) }]);
         }
+        CheckStraightSides(drawing);
         return WithDuckUnder(drawing, ModuleGeometry.Outline(drawing, Lookup)!);
     }
+
+    /// <summary>Notes a straight side of a curve that comes closer to a track than half its track bed (<see cref="CurveSides.Straight"/>).</summary>
+    private void CheckStraightSides(ModuleDrawing drawing)
+    {
+        if (_p.CurveSides != CurveSides.Straight || drawing.MainPath?.ToPath().Segments.OfType<ArcSegment>().Any() != true) return;
+        var halfBed = _profiles.Values.SelectMany(p => p.Tracks).Select(t => t.EffectiveBedWidth).DefaultIfEmpty(0).Max() / 2;
+        var tracks = drawing.TrackElements.SelectMany(t => t.Routes()).Select(r => r.Tessellate()).ToList();
+        foreach (var side in drawing.Sides.Select(s => s.Path.Tessellate()))
+        {
+            if (!tracks.Any(track => Measure.PolylineToPolyline(side, track) < halfBed - Tolerance.Length)) continue;
+            Note(AutoDrawNoteCode.StraightSideNearTrack, $"A straight side comes closer to a track than half its track bed ({halfBed:0.#} mm); check the module's width.", AutoDrawStatus.Check);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// The side beside <paramref name="main"/> from distance <paramref name="from"/> to <paramref name="to"/> along it:
+    /// following the curve, or, with straight sides (<see cref="CurveSides.Straight"/>), the part of the whole side, with
+    /// each curve made a straight line, between where lines square to the main path at those distances cross it.
+    /// </summary>
+    private SegmentPath SidePath(SegmentPath main, OffsetProfile profile, double from, double to)
+    {
+        if (_p.CurveSides != CurveSides.Straight) return SideBuilder.Build(main, profile, from, to);
+        var side = SideBuilder.Straightened(SideBuilder.Build(main, profile, 0, main.Length));
+        return side.Between(DistanceAlong(main, side, from), DistanceAlong(main, side, to));
+    }
+
+    /// <summary>The point of the side beside <paramref name="main"/> at <paramref name="at"/> along it, as <see cref="SidePath"/> draws it.</summary>
+    private Point SidePoint(SegmentPath main, OffsetProfile profile, double at)
+    {
+        if (_p.CurveSides != CurveSides.Straight) return SideBuilder.Beside(main, at, profile.At(at));
+        var side = SideBuilder.Straightened(SideBuilder.Build(main, profile, 0, main.Length));
+        return side.PoseAt(DistanceAlong(main, side, at)).Position;
+    }
+
+    private static double DistanceAlong(SegmentPath main, SegmentPath side, double at) =>
+        at <= Tolerance.Length ? 0 : at >= main.Length - Tolerance.Length ? side.Length : SideBuilder.Across(side, main.PoseAt(at));
 
     private ModuleDrawing WithDuckUnder(ModuleDrawing drawing, SegmentPath outline) =>
         _p.IsDuckunder ? drawing.With(edited => edited.DuckUnderAreas = [new() { Area = PathDrawing.From(outline) }]) : drawing;

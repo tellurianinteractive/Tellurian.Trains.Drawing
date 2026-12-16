@@ -133,6 +133,15 @@ else
                     }
                 </select>
             </label>
+            <label>
+                <span>@T["CurveSides"]</span>
+                <select id="curve-sides" @bind="form.CurveSides">
+                    @foreach (var sides in Enum.GetValues<CurveSides>())
+                    {
+                        <option value="@sides">@T[$"CurveSides_{sides}"]</option>
+                    }
+                </select>
+            </label>
         }
         @if (form.Kind == ModuleTemplateKind.StraightAndCurve)
         {
@@ -360,6 +369,7 @@ else
             Width = form.Width,
             CurveDirection = form.CurveDirection,
             StraightPosition = form.StraightPosition,
+            CurveSides = form.CurveSides,
         };
         var result = template.Create(catalogue);
         notes = result.Notes;
@@ -429,5 +439,6 @@ else
         public double? Width { get; set; }
         public CurveDirection CurveDirection { get; set; }
         public StraightPosition StraightPosition { get; set; }
+        public CurveSides CurveSides { get; set; }
     }
 }

@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.26.0
+Veröffentlicht am 2026-12-16
+- Der Name eines Moduls steht darauf, mit Präfix und Nummer, z. B. *SFjä 7900*, unter dem Namen statt der Besitzer; ohne Präfix stehen die Besitzer wie bisher darunter. Ein Name, der über ein gebogenes oder unregelmäßiges Modul hinausreichen würde, wird kleiner, damit er darauf bleibt.
+- In einer Anlagenzeichnung steht ein Name, der auf seinem Modul nicht lesbar ist, in einer Beschriftung daneben, mit einer Linie zum Modul, dort, wo sie kein Modul, kein Hindernis und keine andere Beschriftung verdeckt. Ziehe eine Beschriftung dorthin, wo sie am besten passt; sie folgt dann ihrem Modul. Im Bereich *Ausgewähltes Modul* wählt **Name steht** zwischen auf dem Modul, in einer Beschriftung und wo er passt, und **Beschriftung neu platzieren** setzt eine verschobene Beschriftung zurück. Die Textgröße der Beschriftungen steht in den *Eigenschaften* der Anlagenzeichnung.
+- Ein gebogenes Modul kann mit geraden Längsseiten gezeichnet werden, von Kopfstückecke zu Kopfstückecke, unter **Längsseiten** auf der Seite *Neues Modul*. Eine Seite, die einem Gleis zu nahe kommt, wird vermerkt.
+- Ein Modul, das nicht aus Maßen gezeichnet ist, etwa ein von Hand gezeichneter oder importierter Bahnhof, wird entlang seines Gleises von einem Kopfstück zum anderen gemessen, ohne Zurücksetzen oder scharfe Kurven, und sein Name wird auf diesem Gleis zentriert.
+
 ## Version 0.25.2
 Veröffentlicht am 2026-12-15
 - In einer Anlagenzeichnung schränkt ein Suchfeld über den Modulen die Liste auf die ein, deren Name, Bezeichnung, Paket, Besitzer oder Bahnhof jedes eingegebene Wort enthält, unabhängig von Groß- und Kleinschreibung und mit oder ohne Akzente. Ein Modul mit Bezeichnung wird unter ihr aufgeführt, sodass „Salsborg“ „HLin 0001 Salsborg förgrening“ findet.

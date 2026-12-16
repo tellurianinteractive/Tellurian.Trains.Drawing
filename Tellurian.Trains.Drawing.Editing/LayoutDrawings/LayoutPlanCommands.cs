@@ -290,6 +290,23 @@ public static class LayoutPlanCommands
         return true;
     });
 
+    /// <summary>Puts the floating label of a module at <paramref name="position"/>, its centre in the module's coordinates (HP-9).</summary>
+    public static IEditCommand<LayoutDrawing> PlaceLabel(int moduleId, Point position) =>
+        Command("Move label", plan => ChangeLabel(plan, moduleId, placed => placed.WithLabel(placed.LabelPlacement, position)));
+
+    /// <summary>Chooses how a module's name is written (HP-9); a label put by hand is then placed anew.</summary>
+    public static IEditCommand<LayoutDrawing> SetLabelPlacement(int moduleId, ModuleLabelPlacement placement) =>
+        Command("Change label", plan => ChangeLabel(plan, moduleId, placed => placed.WithLabel(placement, null)));
+
+    /// <summary>Puts a changed copy of a placed module in the edited plan, which shares its placed modules with the one before.</summary>
+    private static bool ChangeLabel(LayoutDrawing plan, int moduleId, Func<PlacedModule, PlacedModule> change)
+    {
+        if (plan.Layout.FindModule(moduleId) is not { } placed) return false;
+        var changed = change(placed);
+        plan.Layout.Modules = [.. plan.Layout.Modules.Select(m => m.Id == moduleId ? changed : m)];
+        return true;
+    }
+
     /// <summary>Changes what is decided for the joint at <paramref name="at"/> (HP-11): the join method and the clamps.</summary>
     public static IEditCommand<LayoutDrawing> ChangeJoint(ExitReference at, Action<Joint> change) => Command("Change joint", plan =>
     {

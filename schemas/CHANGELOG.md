@@ -4,6 +4,17 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-16 (Models packages 1.7.0): straight sides of curves, floating module labels
+In module and hall plan files; no new schema version.
+- **`curveSides`** in a module's auto-draw parameters, written only when `Straight`: the long sides of a curve run
+  straight from where the curve starts to where it ends, e.g. from end-plate corner to end-plate corner, instead of
+  following it. Without it they follow the curve, as before. Older readers ignore it.
+- **`labelPlacement`** on a placed module in a layout drawing, written only when not `Automatic`: whether the module's
+  name is written on it (`OnModule`) or in a floating label (`Floating`); automatic writes it in a floating label when it
+  can't be read on the module. **`labelPosition`**, written only when the planner has moved the label: the centre of the
+  floating label, in the module's coordinates. **`labelSize`** in the layout drawing's settings: the height of the name in
+  floating labels, mm (100 when not given). Older readers ignore them.
+
 ## 2026-12-15 (Models packages 1.6.0): number of legs
 In module and hall plan files; no new schema version.
 - **`numberOfLegs`** on a module drawing, written only when given: how many legs the module stands on, of all its

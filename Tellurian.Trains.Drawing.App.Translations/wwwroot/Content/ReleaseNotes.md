@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.26.0
+Released 2026-12-16
+- A module's name is written on it, with its prefix and number, e.g. *SFjä 7900*, under the name instead of the owners; without a prefix the owners are under it as before. A name that would reach beyond a curved or irregular module is made smaller so that it stays on it.
+- In a layout drawing, a name that can't be read on its module is written in a label beside it, with a line to the module, where it covers no module, obstacle or other label. Drag a label to where it fits best; it then follows its module. In the *Selected module* pane, **Name written** chooses between on the module, in a label, and where it fits, and **Place label anew** puts a moved label back. The text size of the labels is in the layout drawing's *Properties*.
+- A curved module can be drawn with straight long sides, from end-plate corner to end-plate corner, under **Long sides** on the *New module* page. A side that comes too close to a track is noted.
+- A module that isn't drawn from measures, such as a station drawn by hand or imported, has its length measured along its track from one end plate to the other, without reversing or sharp turns, and its name is centred on that track.
+
 ## Release 0.25.2
 Released 2026-12-15
 - In a layout drawing, a search box above the modules narrows the list to those whose name, designation, package, owners or station has every word typed, in any case and with or without accents. A module with a designation is listed by it, so "Salsborg" finds "HLin 0001 Salsborg förgrening".

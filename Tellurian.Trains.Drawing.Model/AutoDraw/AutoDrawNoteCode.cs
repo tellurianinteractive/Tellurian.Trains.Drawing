@@ -43,4 +43,6 @@ public enum AutoDrawNoteCode
     SectionsNotGenerated,
     /// <summary>The parameters don't give a valid drawing; nothing is drawn.</summary>
     InvalidGeometry,
+    /// <summary>A straight side of a curve comes closer to a track than half its track bed; check the module's width.</summary>
+    StraightSideNearTrack,
 }

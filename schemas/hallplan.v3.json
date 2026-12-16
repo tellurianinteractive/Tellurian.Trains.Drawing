@@ -324,6 +324,12 @@
             "Right"
           ]
         },
+        "curveSides": {
+          "enum": [
+            "Curved",
+            "Straight"
+          ]
+        },
         "taperAngle": {
           "type": "number"
         }
@@ -1035,6 +1041,9 @@
           "type": "boolean"
         },
         "walkingPathWidth": {
+          "type": "number"
+        },
+        "labelSize": {
           "type": "number"
         }
       }
@@ -2291,6 +2300,14 @@
         "module": {
           "$ref": "#/$defs/Module"
         },
+        "labelPlacement": {
+          "enum": [
+            "Automatic",
+            "OnModule",
+            "Floating"
+          ]
+        },
+        "labelPosition": true,
         "externalReferences": {
           "type": [
             "object",

@@ -33,7 +33,23 @@
             <NumberField Id="placement-rotation" Label="@T["Rotation"]" Help="@T.Help("Rotation")" Value="module.Placement.Rotation.Signed.Degrees" ReadOnly="anchor.IsLocked" Unit="°" Quantity="Quantity.Angle" Decimals="2" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.TurnTo(ModuleId, reference, new(v)))" />
         }
         <NumberField Id="leg-adjustment" Label="@T["LegAdjustment"]" Help="@T.Help("LegAdjustment")" Value="Entry?.LegAdjustment ?? 0" InvalidText="@T["InvalidNumber"]" ValueChanged="v => DoAsync(LayoutPlanCommands.ChangeEntry(ModuleId, e => e.LegAdjustment = v))" />
+        @if (Plan.Layout.FindModule(ModuleId) is { } placed)
+        {
+            <label class="property-label" for="label-placement">@T["LabelPlacement"]<FieldHelp Text="@T.Help("LabelPlacement")" /></label>
+            <select id="label-placement" value="@placed.LabelPlacement" @onchange="e => DoAsync(LayoutPlanCommands.SetLabelPlacement(ModuleId, Enum.Parse<ModuleLabelPlacement>((string)e.Value!)))">
+                @foreach (var choice in Enum.GetValues<ModuleLabelPlacement>())
+                {
+                    <option value="@choice">@T[$"LabelPlacement_{choice}"]</option>
+                }
+            </select>
+        }
     </div>
+    @if (Scene.LabelOf(ModuleId) is { IsPlacedByHand: true })
+    {
+        <div class="pane-buttons">
+            <button type="button" id="place-label" title="@T["PlaceLabelHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.SetLabelPlacement(ModuleId, Plan.Layout.FindModule(ModuleId)!.LabelPlacement))">@T["PlaceLabel"]</button>
+        </div>
+    }
     <div class="pane-buttons">
         <button type="button" id="turn-left" disabled="@anchor.IsLocked" title="@T["TurnGroupHelp"]" @onclick="() => TurnAsync(module, TurnStep)">↺ @TurnStep.ToString(CultureInfo.CurrentCulture)°</button>
         <button type="button" id="turn-right" disabled="@anchor.IsLocked" title="@T["TurnGroupHelp"]" @onclick="() => TurnAsync(module, -TurnStep)">↻ @TurnStep.ToString(CultureInfo.CurrentCulture)°</button>

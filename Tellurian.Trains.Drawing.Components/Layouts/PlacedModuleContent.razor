@@ -3,7 +3,8 @@
 @using static Tellurian.Trains.Models.Drawings.ModuleExtensions
 
 @* A module where it stands in a layout drawing: its baseboard, tracks, end plates and the spaces around it, in one group that is
-   placed as a whole, and its name upright as seen in the locality. Drawn again only when the module or its place changes. *@
+   placed as a whole, and its name along the track, upright as seen in the locality, unless it is in a floating label (HP-9).
+   Drawn again only when the module or its place changes. *@
 <g class="@($"lm-module{(IsSelected ? " selected" : null)}{(HasError ? " error" : null)}")" data-module="@Module.Id" transform="@Matrix">
     @foreach (var space in Drawing.OperatorSpaces)
     {
@@ -59,43 +60,31 @@
     @* The end's letter, which it is called by in the lists, upright just inside its end plate. *@
     <WorldText At="Module.Placement.Apply(end.Pose.Position - end.Pose.Forward * EndLetterDepth)" Text="@end.Label" Size="EndLetterSize" FontWeight="bold" Class="lm-end-letter" />
 }
-@if (_name is { } name)
+@if (!IsNameFloating && _name is { } name && _namePlacement is { } placement)
 {
-    var rotation = _isNameUpright ? Angle.Zero : Module.Placement.Rotation + _namePlacement.Rotation;
-    <WorldText At="Module.Placement.Apply(_namePlacement.Title)" Text="@name.Title" Size="_namePlacement.TitleSize" Rotation="rotation" FontWeight="bold" Class="lm-name" />
-    @if (_namePlacement.Subtitle is { } ownerAt && _namePlacement.SubtitleSize is { } ownerSize)
+    var rotation = Module.Placement.Rotation + placement.Rotation;
+    <WorldText At="Module.Placement.Apply(placement.Title)" Text="@name.Title" Size="placement.TitleSize" Rotation="rotation" FontWeight="bold" Class="lm-name" />
+    @if (placement.Subtitle is { } subtitleAt && placement.SubtitleSize is { } subtitleSize)
     {
-        <WorldText At="Module.Placement.Apply(ownerAt)" Text="@name.Owner" Size="ownerSize" Rotation="rotation" Class="lm-name" />
+        <WorldText At="Module.Placement.Apply(subtitleAt)" Text="@name.Subtitle" Size="subtitleSize" Rotation="rotation" Class="lm-name" />
     }
 }
 
 @code {
-    /// <summary>Half the sleeper length of a track without a known gauge, mm.</summary>
-    private const double DefaultTrackHalfWidth = 20;
-
-    private (SceneModule Module, bool IsSelected, bool HasError, string TrackColor)? _drawn;
+    private (SceneModule Module, bool IsSelected, bool HasError, string TrackColor, bool IsNameFloating)? _drawn;
     private Module? _measured;
     private Angle _measuredAt;
     private IReadOnlyList<EndPlate> _plates = [];
     private IReadOnlyList<SegmentPath> _publicSides = [];
     private Polyline? _outline;
     private ModuleNameText? _name;
-    private ModuleNamePlacement _namePlacement;
-
-    /// <summary>Whether the name is written straight, in the middle of the module, as there is no room for it along the track.</summary>
-    private bool _isNameUpright;
-
-    /// <summary>The smallest text height that a name can be read by among other modules, mm.</summary>
-    private const double LeastNameSize = 45;
+    private ModuleNamePlacement? _namePlacement;
 
     /// <summary>The text height of an end's letter, mm.</summary>
     private const double EndLetterSize = 60;
 
     /// <summary>How far inside its end plate an end's letter is, mm.</summary>
     private const double EndLetterDepth = EndLetterSize * 1.2;
-
-    /// <summary>The text height of a name in the middle of the module, mm.</summary>
-    private const double MiddleNameSize = 150;
 
     /// <summary>The module and where it stands.</summary>
     [Parameter, EditorRequired] public SceneModule Module { get; set; } = default!;
@@ -111,6 +100,9 @@
     /// <summary>Whether it can't stand where it does.</summary>
     [Parameter] public bool HasError { get; set; }
 
+    /// <summary>Whether its name is written in a floating label instead of on it (<see cref="LayoutLabels"/>).</summary>
+    [Parameter] public bool IsNameFloating { get; set; }
+
     private ModuleDrawing Drawing => Module.Placed.Module.Drawing;
 
     private string Matrix
@@ -124,8 +116,8 @@
 
     protected override bool ShouldRender()
     {
-        var shown = (Module, IsSelected, HasError, TrackColor);
-        if (_drawn is { } drawn && IsSame(drawn.Module, Module) && (drawn.IsSelected, drawn.HasError, drawn.TrackColor) == (IsSelected, HasError, TrackColor)) return false;
+        var shown = (Module, IsSelected, HasError, TrackColor, IsNameFloating);
+        if (_drawn is { } drawn && IsSame(drawn.Module, Module) && (drawn.IsSelected, drawn.HasError, drawn.TrackColor, drawn.IsNameFloating) == (IsSelected, HasError, TrackColor, IsNameFloating)) return false;
         _drawn = shown;
         return true;
     }
@@ -144,12 +136,7 @@
         _publicSides = [.. PublicSides()];
         _outline = LayoutShapes.OutlineOf(module, EndProfiles);
         _name = ModuleNameLabel.Text(module);
-        if (_name is null) return;
-        var gauge = Drawing.Exits.Select(e => e.EndProfileFrom(EndProfiles)?.Tracks.FirstOrDefault()?.WidestGauge).FirstOrDefault(g => g is not null);
-        _namePlacement = ModuleNameLabel.Place(Drawing, _name, rotation, gauge is { } g ? TrackCrossSection.SleeperLength(g) / 2 : DefaultTrackHalfWidth);
-        _isNameUpright = _namePlacement.TitleSize < LeastNameSize && Drawing.Sections.Count > 0;
-        if (_isNameUpright)
-            _namePlacement = new(Drawing.Sections.Select(s => s.Outline.Tessellate(Tolerance.AreaChord)).MaxBy(o => Math.Abs(o.SignedArea))!.Centroid, null, Angle.Zero, MiddleNameSize, null);
+        _namePlacement = LayoutLabels.OnModule(Module, EndProfiles);
     }
 
     private IEnumerable<SegmentPath> PublicSides()

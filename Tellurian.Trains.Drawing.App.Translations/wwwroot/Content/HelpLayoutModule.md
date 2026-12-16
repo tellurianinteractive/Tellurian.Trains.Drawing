@@ -8,6 +8,7 @@ Here you correct a module of the layout drawing, or draw one that has no drawing
 - **Take out** (Delete) takes it out of the layout. The modules on either side are joined to each other, and it stays in the list. To leave the gap open, split the joint first.
 - **Place in the locality**: X, Y and rotation, in the same coordinates as the walls, of the point of the module that you choose. Everything that is joined to the module moves along.
 - **Leg adjustment** is for a module that doesn't stand at the standard height.
+- **Name written**: on the module, in a label beside it, or, by default, where it fits: on the module when it can be read there, otherwise in a label.
 - **Place the group by this module** makes it the one that stays where it is when others are changed. **Lock the group** to keep it from being moved by mistake.
 - **Set-up measures**, on the module the group is placed by, tell where to put it when the layout is set up: the distances from a corner of it to two walls or pillars, and its angle to the first wall. Type them if you have measured in the locality; the group then moves there. They are printed.
 

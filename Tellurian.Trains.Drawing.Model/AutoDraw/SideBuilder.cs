@@ -47,6 +47,39 @@ internal static class SideBuilder
         return pose.Position + pose.Left * offset;
     }
 
+    /// <summary>
+    /// <paramref name="side"/> with each of its arcs made one straight line from where it starts to where it ends, as the
+    /// side of a curve built with straight sides (<see cref="CurveSides.Straight"/>).
+    /// </summary>
+    public static SegmentPath Straightened(SegmentPath side) =>
+        new(side.Segments.Select(s => s is ArcSegment ? new LineSegment(s.Start, s.End) : s));
+
+    /// <summary>
+    /// How far along the straightened <paramref name="side"/> a line square to the main path at <paramref name="pose"/>
+    /// crosses it, as a section divider does; the nearest crossing to the main path, or the nearest end of the side when
+    /// there is none.
+    /// </summary>
+    public static double Across(SegmentPath side, Pose pose)
+    {
+        var best = (Distance: double.NaN, Offset: double.PositiveInfinity);
+        var start = 0.0;
+        foreach (var segment in side.Segments)
+        {
+            var direction = segment.End - segment.Start;
+            var denominator = pose.Left.Cross(direction);
+            if (Math.Abs(denominator) > Tolerance.Length * Tolerance.Length)
+            {
+                var toStart = segment.Start - pose.Position;
+                var offset = toStart.Cross(direction) / denominator;
+                var along = toStart.Cross(pose.Left) / denominator;
+                if (along >= -Tolerance.Length / segment.Length && along <= 1 + Tolerance.Length / segment.Length && Math.Abs(offset) < Math.Abs(best.Offset))
+                    best = (start + Math.Clamp(along, 0, 1) * segment.Length, offset);
+            }
+            start += segment.Length;
+        }
+        return double.IsNaN(best.Distance) ? side.Project(pose.Position).Distance : best.Distance;
+    }
+
     private static List<double> Samples(SegmentPath main, double from, double to)
     {
         var samples = new List<double> { from };

@@ -8,6 +8,7 @@ Här rättar du en modul i banritningen, eller ritar en som saknar ritning.
 - **Ta ut** (Delete) tar ut den ur banan. Modulerna på ömse sidor kopplas till varandra, och den finns kvar i listan. Vill du lämna luckan öppen delar du skarven först.
 - **Plats i lokalen**: X, Y och rotation, i samma koordinater som väggarna, för den punkt på modulen som du väljer. Allt som sitter ihop med modulen flyttas med.
 - **Benjustering** är för en modul som inte står på standardhöjden.
+- **Namnet skrivs**: på modulen, i en etikett bredvid, eller, som standard, där det får plats: på modulen när det kan läsas där, annars i en etikett.
 - **Placera gruppen efter den här modulen** gör den till den som står kvar när andra ändras. **Lås gruppen** så att den inte flyttas av misstag.
 - **Uppbyggnadsmått**, på modulen som gruppen placeras efter, talar om var den ska stå när banan byggs upp: avstånden från ett hörn på den till två väggar eller pelare, och dess vinkel mot första väggen. Skriv dem om du har mätt i lokalen, så flyttas gruppen dit. De skrivs ut.
 

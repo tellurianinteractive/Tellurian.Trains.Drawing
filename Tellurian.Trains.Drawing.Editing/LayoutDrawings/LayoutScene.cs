@@ -42,9 +42,10 @@ public sealed class LayoutScene
     /// <summary>How much a moved group is turned at most to meet another, degrees.</summary>
     private const double LargestSnapTurn = 45;
 
-    private LayoutScene(IReadOnlyList<SceneModule> modules, IReadOnlyList<SceneEnd> freeEnds, IReadOnlyList<SceneJoint> joints, LayoutJoints connections)
+    private LayoutScene(IReadOnlyList<SceneModule> modules, IReadOnlyList<SceneEnd> freeEnds, IReadOnlyList<SceneJoint> joints, LayoutJoints connections, IReadOnlyList<SceneLabel> labels)
     {
         Modules = modules;
+        Labels = labels;
         FreeEnds = freeEnds;
         Joints = joints;
         Connections = connections;
@@ -52,6 +53,15 @@ public sealed class LayoutScene
 
     /// <summary>The modules that are placed.</summary>
     public IReadOnlyList<SceneModule> Modules { get; }
+
+    /// <summary>The floating labels of the modules whose names aren't written on them (HP-9).</summary>
+    public IReadOnlyList<SceneLabel> Labels { get; }
+
+    /// <summary>The floating label of the module with <paramref name="moduleId"/>; null when its name is written on it.</summary>
+    public SceneLabel? LabelOf(int moduleId) => Labels.FirstOrDefault(l => l.ModuleId == moduleId);
+
+    /// <summary>The floating label at <paramref name="point"/>; the one drawn last when they overlap.</summary>
+    public SceneLabel? LabelAt(Point point) => Labels.LastOrDefault(l => l.Box.Contains(point));
 
     /// <summary>Their ends that nothing is joined to.</summary>
     public IReadOnlyList<SceneEnd> FreeEnds { get; }
@@ -80,7 +90,8 @@ public sealed class LayoutScene
             modules,
             [.. modules.SelectMany(m => connections.FreeExits(m.Id).Select(e => PoseOf(e) is { } pose ? new SceneEnd(e, pose, m.Group) : null).OfType<SceneEnd>())],
             [.. connections.All.Select(j => PoseOf(j.First) is { } first && PoseOf(j.Second) is { } second ? Joint(plan, j, first, second) : null).OfType<SceneJoint>()],
-            connections);
+            connections,
+            LayoutLabels.Of(plan, modules));
     }
 
     /// <summary>

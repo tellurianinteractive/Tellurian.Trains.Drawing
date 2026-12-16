@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.26.0
+Utgiven 2026-12-16
+- En moduls namn skrivs på den, med prefix och nummer, t.ex. *SFjä 7900*, under namnet i stället för ägarna; utan prefix står ägarna under som förut. Ett namn som skulle nå utanför en böjd eller oregelbunden modul görs mindre så att det stannar på den.
+- I en banritning skrivs ett namn som inte kan läsas på sin modul i en etikett bredvid den, med en linje till modulen, där den inte täcker någon modul, något hinder eller någon annan etikett. Dra en etikett dit den passar bäst; den följer sedan sin modul. I rutan *Vald modul* väljer **Namnet skrivs** mellan på modulen, i en etikett och där det får plats, och **Placera etiketten på nytt** sätter tillbaka en flyttad etikett. Etiketternas textstorlek finns i banritningens *Egenskaper*.
+- En böjd modul kan ritas med raka långsidor, från ändplattans hörn till ändplattans hörn, under **Långsidor** på sidan *Ny modul*. En sida som kommer för nära ett spår noteras.
+- En modul som inte ritats från mått, t.ex. en station som ritats för hand eller importerats, får sin längd mätt längs spåret från den ena ändplattan till den andra, utan att backa eller svänga skarpt, och namnet centreras på det spåret.
+
 ## Version 0.25.2
 Utgiven 2026-12-15
 - I en banritning finns en sökruta ovanför modulerna som begränsar listan till dem vars namn, beteckning, paket, ägare eller station innehåller varje ord du skriver, oavsett versaler och med eller utan accenter. En modul med beteckning listas med den, så "Salsborg" hittar "HLin 0001 Salsborg förgrening".

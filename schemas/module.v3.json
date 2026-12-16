@@ -204,6 +204,12 @@
             "Right"
           ]
         },
+        "curveSides": {
+          "enum": [
+            "Curved",
+            "Straight"
+          ]
+        },
         "taperAngle": {
           "type": "number"
         }

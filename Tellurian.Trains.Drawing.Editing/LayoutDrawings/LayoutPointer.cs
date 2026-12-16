@@ -7,12 +7,14 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// What is chosen in a layout drawing and what the pointer does in it: a click chooses a free end (where the next module is
 /// joined), a joint or a module, and a drag of any of them, or of the mark of the anchor, moves the whole connected group (HP-5),
 /// which snaps to a free end of another group and is joined to it when released. A drag of the group's handle turns it.
+/// A drag of a module's floating label moves the label (HP-9).
 /// </summary>
 public sealed class LayoutPointer
 {
     private SceneModule? _pressed;
     private Point _from;
     private TurnHandle? _handle;
+    private (SceneLabel Label, SceneModule Module)? _label;
 
     /// <summary>The chosen module, placed or not.</summary>
     public int? ModuleId { get; private set; }
@@ -31,6 +33,12 @@ public sealed class LayoutPointer
 
     /// <summary>The handle that a group is being turned by; null when none is.</summary>
     public TurnHandle? Turning => MovingGroup is null ? null : _handle;
+
+    /// <summary>The module whose floating label is being dragged; null when none is.</summary>
+    public int? MovingLabel { get; private set; }
+
+    /// <summary>How far the dragged label is moved now.</summary>
+    public Vector LabelOffset { get; private set; } = Vector.Zero;
 
     /// <summary>The ends that the dragged group is joined by when it is released here.</summary>
     public LayoutSnap? Snap { get; private set; }
@@ -126,6 +134,12 @@ public sealed class LayoutPointer
                 _pressed = placedBy;
                 return;
         }
+        if (scene.LabelAt(point) is { } label && scene.Find(label.ModuleId) is { } labelled)
+        {
+            SelectModule(label.ModuleId);
+            _label = (label, labelled);
+            return;
+        }
         if (scene.ModuleAt(point) is not { } module)
         {
             Cancel();
@@ -141,6 +155,14 @@ public sealed class LayoutPointer
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
+        if (_label is { } label)
+        {
+            var moved = point - _from;
+            if (MovingLabel is null && moved.Length <= tolerance) return false;
+            MovingLabel = label.Label.ModuleId;
+            LabelOffset = moved;
+            return true;
+        }
         if (_pressed is null) return false;
         var offset = point - _from;
         if (MovingGroup is null && (offset.Length <= tolerance || LayoutPlanCommands.AnchorOf(plan, _pressed.Id) is not { IsLocked: false })) return false;
@@ -158,7 +180,8 @@ public sealed class LayoutPointer
     /// <summary>The pointer is released: the command that makes the drag, or null when nothing was dragged.</summary>
     public IEditCommand<LayoutDrawing>? Up()
     {
-        var command = _pressed is null || MovingGroup is null ? null
+        var command = _label is { } label ? (MovingLabel is null ? null : LayoutPlanCommands.PlaceLabel(label.Label.ModuleId, label.Module.Placement.Inverse().Apply(label.Label.Box.Center + LabelOffset)))
+            : _pressed is null || MovingGroup is null ? null
             : _handle is { } handle ? LayoutPlanCommands.TurnGroup(_pressed.Id, Movement.Rotation, handle.Centre)
             : Snap is { } snap ? LayoutPlanCommands.Join(snap.Moving, snap.Stationary)
             : LayoutPlanCommands.MoveGroup(_pressed.Id, Movement.Translation);
@@ -170,6 +193,9 @@ public sealed class LayoutPointer
     {
         _pressed = null;
         _handle = null;
+        _label = null;
+        MovingLabel = null;
+        LabelOffset = Vector.Zero;
         MovingGroup = null;
         Movement = Transform.Identity;
         Snap = null;

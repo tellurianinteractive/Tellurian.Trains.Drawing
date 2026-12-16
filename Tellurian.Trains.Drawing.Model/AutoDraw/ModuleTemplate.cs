@@ -68,6 +68,8 @@ public sealed record ModuleTemplate
     public CurveDirection CurveDirection { get; init; }
     /// <summary>Where the straight part of a straight + curve module is.</summary>
     public StraightPosition StraightPosition { get; init; }
+    /// <summary>Whether the sides of the curve follow it or run straight between its ends.</summary>
+    public CurveSides CurveSides { get; init; }
 
     /// <summary>The auto-draw parameters for this template.</summary>
     public AutoDrawParameters ToParameters()
@@ -93,6 +95,7 @@ public sealed record ModuleTemplate
             IsEndProfileSwitcher = IsEndProfileSwitcher,
             CurveDirection = CurveDirection,
             StraightPosition = StraightPosition,
+            CurveSides = hasCurve ? CurveSides : default,
         };
     }
 

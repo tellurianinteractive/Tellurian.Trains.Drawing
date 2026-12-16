@@ -158,7 +158,7 @@ Auto sides follow the **main path** (§6.1), the module's centre line from the f
 | Situation | Auto side |
 |---|---|
 | Straight | Straight lines parallel to the main path, offset by ± plate width / 2. |
-| Curve | Arcs concentric with the main path arc (radius R ± plate width / 2). |
+| Curve | Arcs concentric with the main path arc (radius R ± plate width / 2). With **straight sides** (parameter *Curve sides*), each arc of a side is one straight line from where it starts to where it ends, so a curve is a trapezoid; section dividers stay square to the track, between the straight sides (decided 2026-12-16). |
 | Straight + curve | Line + arc, tangent at the junction, offset as above. |
 | Plate widths differ at the two exits | Straight lines (or tangent arcs on curves) that change linearly from one half-width to the other. |
 | **Widened body** (Width > plate width) | The side runs out from the plate corner at 45° (default; the taper length is a parameter), keeps the body width, and comes back at the other end. By default it widens **on the non-operator side**: station modules usually have their track work towards the back and the operator at the front. *To be checked against Registry data.* |
@@ -167,7 +167,7 @@ Auto sides follow the **main path** (§6.1), the module's centre line from the f
 
 ### 5.4 Width and derived measures
 - **Width** (Registry: "the widest part of the module") is derived from the outline as its maximum extent perpendicular to the main path. It is compared with the entered value (MD-10).
-- **Length** is derived from the main path: arc length + straight length (Registry *TotalLength*: R·angle·π/180, rounded to whole mm, plus *Straight*).
+- **Length** is derived from the main path: arc length + straight length (Registry *TotalLength*: R·angle·π/180, rounded to whole mm, plus *Straight*). Without a main path it is the length of the shortest route along the tracks from one of the two end plates to the other, never reversing or turning more than 45° where tracks join (`ModuleTrackGraph`, decided 2026-12-16); width is then not derived.
 
 ## 6. Tracks
 
@@ -267,6 +267,7 @@ The parameters map one-to-one to Module Registry data. The ones marked *new* are
 | *new* **Curve direction** | – | **Left**, seen travelling from the first exit to the second |
 | *new* **Straight position** | – | **Before** the curve, seen from the first exit (alternatives: *after*, *split equally*) |
 | *new* Widening side, taper length | – | the non-operator side; 45° |
+| *new* **Curve sides** | – | **Curved**: following the curve (alternative: *straight*, from end-plate corner to end-plate corner) |
 
 ### 8.2 Pass-through: straight, curve, straight + curve
 1. Place exit 1 (the first Left exit, otherwise the first exit) at the origin with heading 180°.

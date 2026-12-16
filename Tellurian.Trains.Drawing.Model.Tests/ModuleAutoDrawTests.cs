@@ -107,6 +107,40 @@ public sealed class ModuleAutoDrawTests
     }
 
     [TestMethod]
+    public void ACurveWithStraightSidesIsATrapezoid()
+    {
+        var result = Draw(Parameters(radius: 2000, angle: 30, exits: [West, East]) with { CurveSides = CurveSides.Straight, NumberOfSections = 2 });
+        Assert.AreEqual(AutoDrawStatus.Complete, result.Status, string.Join(" ", result.Notes));
+        var drawing = Drawing(result);
+        Assert.IsTrue(drawing.Sides.All(s => s.Path.Steps.Single() is LineStep), "Each side is one straight line from plate corner to plate corner.");
+        Assert.IsTrue(drawing.TrackElements.OfType<FlexTrack>().All(t => t.Path.Steps.Any(step => step is ArcStep)), "The tracks still curve.");
+        Assert.AreEqual(CurveSides.Straight, drawing.AutoDraw!.Parameters!.CurveSides);
+
+        var joint = drawing.InternalJoints.Single();
+        var sides = drawing.Sides.Select(s => s.Path.ToPath()).ToList();
+        foreach (var end in new[] { joint.Start, joint.End })
+            Assert.IsTrue(sides.Any(side => side.Project(end).Pose.Position.IsCloseTo(end, Precision)), $"The section divider ends on a straight side, not at {end}.");
+    }
+
+    [TestMethod]
+    public void StraightSidesOfAStationCurveHaveAnOperatorSpaceAlongThem()
+    {
+        var drawing = Drawing(Draw(Parameters(500, 2500, 15, West, East) with { CurveSides = CurveSides.Straight, IsOperationPlace = true, NumberOfSections = 3 }));
+        Assert.IsTrue(drawing.Sides.All(s => s.Path.Steps.All(step => step is LineStep)));
+        Assert.IsTrue(drawing.OperatorSpaces.Single().Area.Steps.All(step => step is LineStep));
+        Assert.HasCount(3, drawing.Sections);
+    }
+
+    [TestMethod]
+    public void AStraightSideThatComesTooCloseToTheTrackIsNoted()
+    {
+        var sharp = Draw(Parameters(radius: 1000, angle: 90, exits: [West, East]) with { CurveSides = CurveSides.Straight });
+        Assert.AreEqual(AutoDrawStatus.Check, sharp.Status);
+        Assert.AreEqual(AutoDrawNoteCode.StraightSideNearTrack, sharp.Notes.Single().Code);
+        Assert.IsEmpty(Draw(Parameters(radius: 2000, angle: 15, exits: [West, East]) with { CurveSides = CurveSides.Straight }).Notes);
+    }
+
+    [TestMethod]
     public void RightCurveTurnsRight()
     {
         var exit = Drawing(Draw(Parameters(radius: 2000, angle: 30) with { CurveDirection = CurveDirection.Right })).Exits[1];

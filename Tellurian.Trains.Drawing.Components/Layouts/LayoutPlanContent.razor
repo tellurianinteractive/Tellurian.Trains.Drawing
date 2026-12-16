@@ -9,7 +9,22 @@
         @foreach (var module in group)
         {
             <PlacedModuleContent @key="module.Id" Module="module" EndProfiles="Plan.Layout.FindEndProfile" TrackColor="@(TrackColorOf?.Invoke(module.Placed.Module) ?? ModuleStandard.DefaultTrackColor)"
-                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" />
+                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" IsNameFloating="Scene.LabelOf(module.Id) is not null" />
+        }
+    </g>
+}
+@* The floating labels on top of the modules, each with a line to its module (HP-9). *@
+@foreach (var label in Scene.Labels.Select(Shown))
+{
+    var (box, anchor) = (label.Box, label.Anchor);
+    <g @key="label.ModuleId" class="@($"lm-label{(label.ModuleId == SelectedId ? " selected" : null)}{(label.Overlaps ? " overlaps" : null)}")" data-label="@label.ModuleId">
+        <line class="lm-label-line" x1="@SvgPath.Number(anchor.X)" y1="@SvgPath.Number(anchor.Y)" x2="@SvgPath.Number(box.Center.X)" y2="@SvgPath.Number(box.Center.Y)" />
+        <circle class="lm-label-anchor" cx="@SvgPath.Number(anchor.X)" cy="@SvgPath.Number(anchor.Y)" r="@SvgPath.Number(label.TitleSize / 5)" />
+        <rect class="lm-label-frame" x="@SvgPath.Number(box.Min.X)" y="@SvgPath.Number(box.Min.Y)" width="@SvgPath.Number(box.Width)" height="@SvgPath.Number(box.Height)" rx="@SvgPath.Number(label.TitleSize / 4)" />
+        <WorldText At="label.Title" Text="@label.Text.Title" Size="label.TitleSize" FontWeight="bold" Class="lm-label-text" />
+        @if (label.Subtitle is { } subtitle)
+        {
+            <WorldText At="subtitle" Text="@label.Text.Subtitle" Size="label.SubtitleSize" Class="lm-label-text" />
         }
     </g>
 }
@@ -39,6 +54,18 @@
     /// <summary>The group that is being dragged, and how far.</summary>
     [Parameter] public int? MovingGroup { get; set; }
     [Parameter] public Transform Movement { get; set; } = Transform.Identity;
+
+    /// <summary>The module whose floating label is being dragged, and how far.</summary>
+    [Parameter] public int? MovingLabel { get; set; }
+    [Parameter] public Vector LabelOffset { get; set; } = Vector.Zero;
+
+    /// <summary>A label as it is shown now: moved with a dragged label, or with its module's dragged group, line and all.</summary>
+    private SceneLabel Shown(SceneLabel label)
+    {
+        if (label.ModuleId == MovingLabel) return label.MovedBy(LabelOffset);
+        if (MovingGroup is null || Scene.Find(label.ModuleId)?.Group != MovingGroup) return label;
+        return label.MovedBy(Movement.Apply(label.Box.Center) - label.Box.Center) with { Anchor = Movement.Apply(label.Anchor) };
+    }
 
     private static string Matrix(Transform movement)
     {

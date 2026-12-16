@@ -38,6 +38,8 @@ public sealed partial class AppTextsTests
             .Concat(Keys<ModuleTemplateKind>("Template"))
             .Concat(Keys<CurveDirection>("CurveDirection"))
             .Concat(Keys<StraightPosition>("StraightPosition"))
+            .Concat(Keys<CurveSides>("CurveSides"))
+            .Concat(Keys<ModuleLabelPlacement>("LabelPlacement"))
             .Concat(Keys<JointFit>("Fit"))
             .Concat(Keys<RailSystem>("RailSystem"))
             .Concat(Keys<CatalogueProblemCode>("Problem"))

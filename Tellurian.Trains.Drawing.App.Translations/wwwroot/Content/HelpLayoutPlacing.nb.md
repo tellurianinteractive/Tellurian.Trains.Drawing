@@ -18,6 +18,7 @@ En modul med tre eller flere ender har et **+** ved hver av dem. Arbeid utover f
 
 - **Dra en modul**, eller ankermerket, for å flytte alt som er koblet til den.
 - **Drei gruppen** ved å dra i den runde pilen som stikker ut fra ankermodulen. Den dreier rundt den modulen og holdes fast for hver 15°; vinkelen vises mens du dreier. Du kan gjøre begge deler når som helst mens anlegget vokser. En låst gruppe har ingen rund pil.
+- **Dra en moduls etikett** dit den passer best; den følger modulen etter det. **Plasser etiketten på nytt**, i ruten *Valgt modul*, setter den tilbake der den plasseres automatisk. En etikett med stiplet ramme dekker noe.
 - **Klikk på en skjøt**, så viser panelet *Sammenkobling* hvordan den passer; der kan du **dele** den eller **sette inn** en modul fra listen mellom de to.
 - **Klikk på en modul** for å snu den, flytte den langs strekningen eller ta den ut, i panelet *Valgt modul*.
 - **Angre**, i menylinjen over tegningen, tar tilbake én endring om gangen, også med Ctrl+Z; **Gjør om**, Ctrl+Y, gjør den igjen. Escape velger bort alt.

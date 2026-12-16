@@ -1614,6 +1614,36 @@ button.danger, a.button.danger {
     stroke-linejoin: round;
 }
 
+/* A module's floating label in a layout drawing: a frame with its name and a line to the module (HP-9). */
+.lm-label {
+    cursor: move;
+}
+
+.lm-label-frame {
+    fill: #ffffff;
+    fill-opacity: 0.92;
+    stroke: #1d232b;
+    stroke-width: 1.5px;
+}
+
+.lm-label-line {
+    stroke: #1d232b;
+    stroke-width: 1px;
+}
+
+.lm-label-anchor {
+    fill: #1d232b;
+}
+
+.lm-label.selected .lm-label-frame {
+    stroke: var(--drawing-focus, #1b6ec2);
+    stroke-width: 3px;
+}
+
+.lm-label.overlaps .lm-label-frame {
+    stroke-dasharray: 6 4;
+}
+
 /* The search for whose modules to work with. */
 .owner-matches {
     list-style: none;

@@ -66,6 +66,18 @@
   <data name="StraightPosition_Before" xml:space="preserve"><value>Before the curve</value></data>
   <data name="StraightPosition_After" xml:space="preserve"><value>After the curve</value></data>
   <data name="StraightPosition_Split" xml:space="preserve"><value>Half before, half after</value></data>
+  <data name="CurveSides" xml:space="preserve"><value>Long sides</value></data>
+  <data name="CurveSides_Curved" xml:space="preserve"><value>Curved</value></data>
+  <data name="CurveSides_Straight" xml:space="preserve"><value>Straight</value></data>
+  <data name="LabelSize" xml:space="preserve"><value>Label text size</value></data>
+  <data name="LabelSizeHelp" xml:space="preserve"><value>The height of module names in floating labels, which are used where a name can't be read on its module.</value></data>
+  <data name="LabelPlacement" xml:space="preserve"><value>Name written</value></data>
+  <data name="LabelPlacementHelp" xml:space="preserve"><value>Where the module's name is written in the layout drawing. Where it fits: on the module when it can be read there, else in a label beside it, which you can drag to where it fits best.</value></data>
+  <data name="LabelPlacement_Automatic" xml:space="preserve"><value>Where it fits</value></data>
+  <data name="LabelPlacement_OnModule" xml:space="preserve"><value>On the module</value></data>
+  <data name="LabelPlacement_Floating" xml:space="preserve"><value>In a label beside it</value></data>
+  <data name="PlaceLabel" xml:space="preserve"><value>Place label anew</value></data>
+  <data name="PlaceLabelHelp" xml:space="preserve"><value>Puts the label you have moved back where it is placed automatically.</value></data>
   <data name="Create" xml:space="preserve"><value>Create</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="NotDrawn" xml:space="preserve"><value>The module couldn't be drawn:</value></data>

@@ -42,6 +42,10 @@
             <TextField Label="@T["Field_Note"]" Value="@Plan.Note" ValueChanged="SetNote" />
             <p>@T["Standard"]: <b id="layout-standard-name">@Plan.PrimaryStandard?.ShortName</b></p>
             <LocalityChoice Busy="_busy" Value="Plan.Locality" ValueChanged="SetLocality" />
+            <div class="property-grid">
+                <NumberField Id="label-size" Label="@T["LabelSize"]" Help="@T.Help("LabelSize")" Value="Plan.Settings.LabelSize" Min="1" Unit="mm" InvalidText="@T["InvalidNumber"]"
+                             ValueChanged="SetLabelSize" />
+            </div>
             <label class="inline"><input type="checkbox" id="check-aisles" checked="@Plan.Settings.IsClearanceChecked" @onchange="e => SetAisles(Plan.Settings with { IsClearanceChecked = e.Value is true })" /> @T["CheckAisles"]</label>
             @if (Plan.Settings.IsClearanceChecked)
             {
@@ -594,6 +598,8 @@
         _document!.Apply(new EditCommand<LayoutDrawing>(description, plan => plan.With(change)));
 
     private void SetAisles(LayoutDrawingSettings settings) => ChangePlan("Aisles", plan => plan.Settings = settings);
+
+    private void SetLabelSize(double size) => ChangePlan("Label size", plan => plan.Settings = plan.Settings with { LabelSize = size });
 
     private void Rename(string? name)
     {

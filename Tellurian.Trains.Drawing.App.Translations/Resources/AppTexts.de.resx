@@ -66,6 +66,18 @@
   <data name="StraightPosition_Before" xml:space="preserve"><value>Vor der Kurve</value></data>
   <data name="StraightPosition_After" xml:space="preserve"><value>Nach der Kurve</value></data>
   <data name="StraightPosition_Split" xml:space="preserve"><value>Halb davor, halb danach</value></data>
+  <data name="CurveSides" xml:space="preserve"><value>Längsseiten</value></data>
+  <data name="CurveSides_Curved" xml:space="preserve"><value>Gebogen</value></data>
+  <data name="CurveSides_Straight" xml:space="preserve"><value>Gerade</value></data>
+  <data name="LabelSize" xml:space="preserve"><value>Textgröße der Beschriftung</value></data>
+  <data name="LabelSizeHelp" xml:space="preserve"><value>Die Höhe der Modulnamen in schwebenden Beschriftungen, die verwendet werden, wo ein Name auf seinem Modul nicht lesbar ist.</value></data>
+  <data name="LabelPlacement" xml:space="preserve"><value>Name steht</value></data>
+  <data name="LabelPlacementHelp" xml:space="preserve"><value>Wo der Name des Moduls in der Anlagenzeichnung steht. Wo er passt: auf dem Modul, wenn er dort lesbar ist, sonst in einer Beschriftung daneben, die du dorthin ziehen kannst, wo sie am besten passt.</value></data>
+  <data name="LabelPlacement_Automatic" xml:space="preserve"><value>Wo er passt</value></data>
+  <data name="LabelPlacement_OnModule" xml:space="preserve"><value>Auf dem Modul</value></data>
+  <data name="LabelPlacement_Floating" xml:space="preserve"><value>In einer Beschriftung daneben</value></data>
+  <data name="PlaceLabel" xml:space="preserve"><value>Beschriftung neu platzieren</value></data>
+  <data name="PlaceLabelHelp" xml:space="preserve"><value>Setzt die Beschriftung, die du verschoben hast, wieder dorthin, wo sie automatisch platziert wird.</value></data>
   <data name="Create" xml:space="preserve"><value>Erstellen</value></data>
   <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="NotDrawn" xml:space="preserve"><value>Das Modul konnte nicht gezeichnet werden:</value></data>
