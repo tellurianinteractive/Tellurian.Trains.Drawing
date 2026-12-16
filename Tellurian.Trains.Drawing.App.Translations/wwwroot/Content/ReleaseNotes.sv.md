@@ -9,7 +9,7 @@ Utgiven 2026-12-16
 - **Släng alla utkast**, i menyn *Senaste* och på startsidan, slänger alla utkast på en gång; den frågar först om några har osparade ändringar.
 - <registry>Modulregistrets val i menyn *Arkiv* visas också utan giltig API-nyckel, men kan inte väljas förrän nyckeln har godtagits.</registry>
 - <registry>En ritning som sparats i Modulregistret räknas som sparad, också när den öppnades från en fil.</registry>
-- I en banritning ritas spåren en pixel breda, på skärmen och vid utskrift, så att en stations spår går att skilja åt i stället för att bli ett blått band.
+- I en banritning ritas spåren en pixel breda på skärmen, och vid utskrift så tunna som skalan kräver för att en stations spår ska gå att skilja åt i stället för att bli ett blått band: ju större lokal, desto tunnare, ner till ungefär 0,08 mm.
 - I en banritnings listor kallas en modul så som den skrivs på den: dess namn med beteckningen efter, t.ex. *Tellby SFjä 7900*.
 
 ## Version 0.26.0

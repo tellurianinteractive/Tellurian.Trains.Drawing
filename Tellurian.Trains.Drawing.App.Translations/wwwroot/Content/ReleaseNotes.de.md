@@ -9,7 +9,7 @@ Veröffentlicht am 2026-12-16
 - **Alle Entwürfe verwerfen**, im Menü *Zuletzt* und auf der Startseite, wirft alle Entwürfe auf einmal weg; es fragt vorher, wenn einige ungespeicherte Änderungen haben.
 - <registry>Die Einträge des Modulregisters im Menü *Datei* werden auch ohne gültigen API-Schlüssel gezeigt, können aber erst gewählt werden, wenn der Schlüssel akzeptiert ist.</registry>
 - <registry>Eine im Modulregister gespeicherte Zeichnung gilt als gespeichert, auch wenn sie aus einer Datei geöffnet wurde.</registry>
-- In einer Anlagenzeichnung werden Gleise ein Pixel breit gezeichnet, am Bildschirm und im Druck, sodass die Gleise eines Bahnhofs zu unterscheiden sind statt ein blaues Band zu bilden.
+- In einer Anlagenzeichnung werden Gleise am Bildschirm ein Pixel breit gezeichnet und im Druck so dünn, wie der Maßstab es verlangt, damit die Gleise eines Bahnhofs zu unterscheiden sind statt ein blaues Band zu bilden: je größer der Raum, desto dünner, bis etwa 0,08 mm.
 - In den Listen einer Anlagenzeichnung heißt ein Modul so, wie es darauf geschrieben steht: sein Name mit der Bezeichnung dahinter, z. B. *Tellby SFjä 7900*.
 
 ## Version 0.26.0

@@ -9,7 +9,7 @@ Udgivet 2026-12-16
 - **Kassér alle kladder**, i menuen *Seneste* og på startsiden, smider alle kladder væk på én gang; den spørger først, hvis nogle har ikke-gemte ændringer.
 - <registry>Modulregistrets punkter i menuen *Filer* vises også uden gyldig API-nøgle, men kan ikke vælges, før nøglen er godkendt.</registry>
 - <registry>En tegning, der er gemt i Modulregistret, regnes som gemt, også når den blev åbnet fra en fil.</registry>
-- I en anlægstegning tegnes sporene én pixel brede, på skærmen og ved udskrift, så en stations spor kan skelnes i stedet for at blive et blåt bånd.
+- I en anlægstegning tegnes sporene én pixel brede på skærmen og ved udskrift så tynde, som målestokken kræver, for at en stations spor kan skelnes i stedet for at blive et blåt bånd: jo større lokale, desto tyndere, ned til omkring 0,08 mm.
 - I en anlægstegnings lister kaldes et modul, som det er skrevet på det: dets navn med betegnelsen efter, f.eks. *Tellby SFjä 7900*.
 
 ## Version 0.26.0

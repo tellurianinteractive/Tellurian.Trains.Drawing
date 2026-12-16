@@ -9,7 +9,7 @@ Released 2026-12-16
 - **Discard all drafts**, in the *Recent* menu and on the Start page, throws all drafts away at once; it asks first if some have unsaved changes.
 - <registry>The Module Registry's items in the *File* menu are shown also without a valid API key, but can't be chosen until the key is accepted.</registry>
 - <registry>A drawing saved in the Module Registry counts as saved, also when it was opened from a file.</registry>
-- In a layout drawing, tracks are drawn one pixel wide, on screen and when printed, so that the tracks of a station are told apart instead of making one blue band.
+- In a layout drawing, tracks are drawn one pixel wide on screen, and when printed as thin as the scale needs for the tracks of a station to be told apart, instead of making one blue band: the larger the locality, the thinner, down to about 0.08 mm.
 - In a layout drawing's lists, a module is called as it is written on it: its name with its designation after it, e.g. *Tellby SFjä 7900*.
 
 ## Release 0.26.0

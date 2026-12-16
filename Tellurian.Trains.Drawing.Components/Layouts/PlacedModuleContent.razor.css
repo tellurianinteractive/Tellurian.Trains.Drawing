@@ -22,12 +22,12 @@
     stroke-width: 2;
 }
 
-/* Tracks are one pixel wide, on screen and in print, so that the tracks of a station are told apart and not drawn as
-   one band. */
+/* Tracks are one pixel wide on screen, and in print as wide as the scale lets the tracks of a station be told apart
+   (--lm-track-width, set by the print sheet), so that they are not drawn as one band. */
 .lm-track {
     fill: none;
     stroke: var(--track-color, #1f5fbf);
-    stroke-width: 1;
+    stroke-width: var(--lm-track-width, 1px);
 }
 
 .lm-end-not-joined {
@@ -40,7 +40,7 @@
     fill: var(--track-color, #1f5fbf);
     fill-opacity: 0.08;
     stroke: var(--track-color, #1f5fbf);
-    stroke-width: 1;
+    stroke-width: var(--lm-track-width, 1px);
 }
 
 .lm-operator-space {

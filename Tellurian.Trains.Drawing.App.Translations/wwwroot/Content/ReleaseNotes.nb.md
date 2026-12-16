@@ -9,7 +9,7 @@ Utgitt 2026-12-16
 - **Forkast alle utkast**, i menyen *Siste* og på startsiden, kaster alle utkast på én gang; den spør først hvis noen har ulagrede endringer.
 - <registry>Modulregisterets valg i menyen *Fil* vises også uten gyldig API-nøkkel, men kan ikke velges før nøkkelen er godtatt.</registry>
 - <registry>En tegning som er lagret i Modulregisteret, regnes som lagret, også når den ble åpnet fra en fil.</registry>
-- I en anleggstegning tegnes sporene én piksel brede, på skjermen og ved utskrift, slik at sporene på en stasjon kan skilles fra hverandre i stedet for å bli et blått bånd.
+- I en anleggstegning tegnes sporene én piksel brede på skjermen, og ved utskrift så tynne som målestokken krever for at sporene på en stasjon skal kunne skilles fra hverandre i stedet for å bli et blått bånd: jo større lokale, desto tynnere, ned til omkring 0,08 mm.
 - I listene i en anleggstegning kalles en modul slik den er skrevet på den: navnet med betegnelsen etter, f.eks. *Tellby SFjä 7900*.
 
 ## Versjon 0.26.0

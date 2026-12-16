@@ -27,7 +27,9 @@
         var barEnd = sheet.ScaleBarStart + new Vector(sheet.ScaleBarLength, 0);
         var tick = new Vector(0, sheet.TextSize / 2);
     }
-    <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet">
+    @* Tracks as wide as the scale lets them be told apart on paper (LayoutSheet.PrintTrackWidth). *@
+    <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet"
+         style="@($"--lm-track-width: {LayoutSheet.PrintTrackWidth(Plan, sheet).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}px")">
         <g transform="scale(1,-1)">
             <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" />
             @* Only what must be brought or looked at when setting up: not the joints that just fit. *@
