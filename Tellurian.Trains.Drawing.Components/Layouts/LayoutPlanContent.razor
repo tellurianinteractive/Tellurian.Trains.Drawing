@@ -4,14 +4,15 @@
 @* A locality with the modules placed in it, in its coordinates: on screen, where a group can be shown as it is dragged, and as printed. *@
 <LocalityDrawingContent Drawing="Plan.Locality" TextSize="TextSize" />
 @* The walking paths under the modules, which they may pass under (HP-18). Drawn opaque in a group that is see-through as a whole, so that
-   paths joined to each other look like one. *@
+   paths joined to each other look like one. Their width is in drawing units, so their strokes scale with the zoom and the paper, unlike
+   the other lines of a drawing (vector-effect). *@
 @if (Plan.WalkingPaths.Count > 0)
 {
     <g class="walking-paths" opacity="0.5">
         @foreach (var path in Plan.WalkingPaths)
         {
             <path @key="path.Id" class="@(path.Id == SelectedWalkingPath ? "walking-path selected" : "walking-path")" data-walking-path="@path.Id" d="@SvgPath.From(path.CentreLine)"
-                  fill="none" stroke="@(path.Id == SelectedWalkingPath ? "#1b6ec2" : "#d4a72c")" stroke-width="@SvgPath.Number(Plan.WidthOf(path))" stroke-linejoin="round" />
+                  fill="none" stroke="@(path.Id == SelectedWalkingPath ? "#1b6ec2" : "#d4a72c")" stroke-width="@SvgPath.Number(Plan.WidthOf(path))" stroke-linejoin="round" style="vector-effect: none" />
         }
     </g>
     <g class="walking-path-centres">

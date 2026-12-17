@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.27.3
+Udgivet 2026-12-17
+- Gangveje er lige så brede som deres bredde i tegningen ved hvert zoomniveau og ved udskrift. De var lige så mange skærmpixel brede som deres bredde i millimeter.
+- En gang mellem to moduler måles mellem selve modulerne, ikke fra deres operatørområder. Et operatørområde, der ligger på et andet modul eller overlapper et andet moduls, bliver stadig vist.
+
 ## Version 0.27.2
 Udgivet 2026-12-17
 - Vedligeholdelsesopdatering.

@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.27.3
+Released 2026-12-17
+- Walking paths are as wide as their width in the drawing at every zoom level and when printed. They were as many screen pixels wide as their width in millimetres.
+- An aisle between two modules is measured between the modules themselves, not from their operator spaces. An operator space that lies on another module, or overlaps another module's, is still pointed out.
+
 ## Release 0.27.2
 Released 2026-12-17
 - Maintenance update.

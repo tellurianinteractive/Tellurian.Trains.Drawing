@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.27.3
+Utgiven 2026-12-17
+- Gångvägar är lika breda som sin bredd i ritningen vid varje zoomnivå och vid utskrift. De var lika många bildpunkter breda på skärmen som sin bredd i millimeter.
+- En gång mellan två moduler mäts mellan själva modulerna, inte från deras operatörsytor. En operatörsyta som ligger på en annan modul eller överlappar en annan moduls pekas fortfarande ut.
+
 ## Version 0.27.2
 Utgiven 2026-12-17
 - Underhållsuppdatering.

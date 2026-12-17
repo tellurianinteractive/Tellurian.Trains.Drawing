@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.27.3
+Utgitt 2026-12-17
+- Gangveier er like brede som sin bredde i tegningen på hvert zoomnivå og ved utskrift. De var like mange skjermpiksler brede som sin bredde i millimeter.
+- En gang mellom to moduler måles mellom selve modulene, ikke fra operatørområdene deres. Et operatørområde som ligger på en annen modul eller overlapper en annen moduls, blir fortsatt vist.
+
 ## Versjon 0.27.2
 Utgitt 2026-12-17
 - Vedlikeholdsoppdatering.

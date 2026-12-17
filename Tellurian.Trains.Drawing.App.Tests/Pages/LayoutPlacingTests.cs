@@ -305,7 +305,7 @@ public sealed class LayoutPlacingTests
 
         await page.InvokeAsync(() => canvas.PointerDown(1000, 1000, 0, 0, 0, 1, 0, "mouse"));
         await page.InvokeAsync(() => canvas.PointerMove(4000, 1000, 100, 0, -1, 0, 0, "mouse"));
-        Assert.HasCount(1, page.FindAll(".walking-path-preview"));
+        Assert.AreEqual("vector-effect: none", page.Find(".walking-path-preview").GetAttribute("style"));
         await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
         await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
 
@@ -313,6 +313,7 @@ public sealed class LayoutPlacingTests
         Assert.IsNull(path.Width);
         Assert.AreEqual(1000, Current(page).Settings.WalkingPathWidth, 1e-6, "the file tells the width of paths without one");
         Assert.AreEqual("1000", page.Find(".walking-path").GetAttribute("stroke-width"));
+        Assert.AreEqual("vector-effect: none", page.Find(".walking-path").GetAttribute("style"), "as wide in the drawing at every zoom, not in pixels");
 
         page.Find("#stop-walking-paths").Click();
         await page.InvokeAsync(() => canvas.PointerDown(2500, 1300, 0, 0, 0, 1, 0, "mouse"));

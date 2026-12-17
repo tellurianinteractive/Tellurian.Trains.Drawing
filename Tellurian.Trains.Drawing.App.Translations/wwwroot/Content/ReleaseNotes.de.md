@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.27.3
+Veröffentlicht am 2026-12-17
+- Laufwege sind in jeder Zoomstufe und beim Drucken so breit wie ihre Breite in der Zeichnung. Sie waren so viele Bildschirmpixel breit wie ihre Breite in Millimetern.
+- Ein Gang zwischen zwei Modulen wird zwischen den Modulen selbst gemessen, nicht ab ihren Bedienerbereichen. Ein Bedienerbereich, der auf einem anderen Modul liegt oder den eines anderen Moduls überlappt, wird weiterhin angezeigt.
+
 ## Version 0.27.2
 Veröffentlicht am 2026-12-17
 - Wartungsupdate.
