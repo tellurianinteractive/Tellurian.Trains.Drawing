@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.27.2
+Udgivet 2026-12-17
+- Vedligeholdelsesopdatering.
+
 ## Version 0.27.1
 Udgivet 2026-12-17
 - <registry>Når du vælger *Hvis moduler* du arbejder med i Modulregistret, husker appen valget og vælger det igen næste gang, også efter at appen er lukket. De moduler, der senest blev hentet for en ejer, vises med det samme, mens de hentes igen, og også når Modulregistret ikke kan nås.</registry>

@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.27.2
+Veröffentlicht am 2026-12-17
+- Wartungsupdate.
+
 ## Version 0.27.1
 Veröffentlicht am 2026-12-17
 - <registry>Wenn du *Wessen Module* du im Modulregister bearbeitest wählst, merkt sich die App die Wahl und trifft sie beim nächsten Mal wieder, auch nachdem die App geschlossen wurde. Die zuletzt geholten Module eines Besitzers werden sofort gezeigt, während sie neu geholt werden, und auch, wenn das Modulregister nicht erreichbar ist.</registry>

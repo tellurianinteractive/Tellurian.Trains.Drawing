@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.27.2
+Utgiven 2026-12-17
+- Underhållsuppdatering.
+
 ## Version 0.27.1
 Utgiven 2026-12-17
 - <registry>När du väljer *Vems moduler* du arbetar med i Modulregistret kommer appen ihåg valet och väljer samma igen nästa gång, också efter att appen har stängts. De moduler som senast hämtades för en ägare visas direkt medan de hämtas på nytt, och också när Modulregistret inte kan nås.</registry>

@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.27.2
+Utgitt 2026-12-17
+- Vedlikeholdsoppdatering.
+
 ## Versjon 0.27.1
 Utgitt 2026-12-17
 - <registry>Når du velger *Hvem sine moduler* du arbeider med i Modulregisteret, husker appen valget og velger det igjen neste gang, også etter at appen er lukket. Modulene som sist ble hentet for en eier, vises med en gang mens de hentes på nytt, og også når Modulregisteret ikke kan nås.</registry>

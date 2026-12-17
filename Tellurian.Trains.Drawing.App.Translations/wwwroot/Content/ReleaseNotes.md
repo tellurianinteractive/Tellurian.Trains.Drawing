@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.27.2
+Released 2026-12-17
+- Maintenance update.
+
 ## Release 0.27.1
 Released 2026-12-17
 - <registry>When choosing *Whose modules* to work with in the Module Registry, the choice is remembered and made again the next time, also after the app has been closed. The modules last fetched for an owner are shown at once while they are fetched again, and also when the Registry can't be reached.</registry>
