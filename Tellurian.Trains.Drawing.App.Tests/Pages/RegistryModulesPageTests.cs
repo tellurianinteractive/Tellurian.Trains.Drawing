@@ -85,6 +85,63 @@ public sealed class RegistryModulesPageTests
     }
 
     [TestMethod]
+    public void TheOwnerChosenIsChosenAgainNextTime()
+    {
+        using var context = Context();
+        var page = context.Render<RegistryModulesPage>();
+        page.WaitForElement("#registry-modules");
+        page.Find("#owner-search").Input("anna");
+        page.Find("#owner-matches button").Click();
+        page.WaitForAssertion(() => Assert.Contains("Other", page.Find("#registry-modules").TextContent));
+        page.Dispose();
+
+        var again = context.Render<RegistryModulesPage>();
+
+        again.WaitForAssertion(() => Assert.Contains("Other", again.Find("#registry-modules").TextContent));
+        Assert.AreEqual(Anna.Name, again.Find("#owner-search").GetAttribute("value"));
+        Assert.HasCount(1, context.Registry.Requested.Where(r => r.Query.Contains("personId=1", StringComparison.Ordinal)), "the user's own modules aren't fetched again");
+    }
+
+    [TestMethod]
+    public void TheModulesFetchedLastTimeAreShownWhenTheRegistryCantBeReached()
+    {
+        using var context = Context();
+        context.Render<RegistryModulesPage>().WaitForElement("#open-12");
+        var owners = context.Registry.Requested.Count(r => r.AbsolutePath.EndsWith("modules/owners", StringComparison.Ordinal));
+        context.Registry.Answers["GET modules"] = () => (HttpStatusCode.InternalServerError, "");
+
+        var again = context.Render<RegistryModulesPage>();
+
+        again.WaitForElement("[role=alert]");
+        Assert.HasCount(2, again.FindAll("#registry-modules li"));
+        Assert.HasCount(owners, context.Registry.Requested.Where(r => r.AbsolutePath.EndsWith("modules/owners", StringComparison.Ordinal)), "the owners are kept while the app runs");
+    }
+
+    [TestMethod]
+    public void WhatIsRememberedBelongsToTheApiKeyItWasFetchedWith()
+    {
+        var memory = RegistryModuleMemory.For("key-1").WithOwner(Anna).WithModules(Anna, "H0", [new(30, "Other", HasDrawing: false)]);
+
+        Assert.IsTrue(memory.IsFor(" key-1 "));
+        Assert.IsFalse(memory.IsFor("key-2"));
+        Assert.DoesNotContain("key-1", memory.KeyFingerprint);
+        Assert.IsNull(memory.ModulesOf(Anna, null), "another scale");
+        Assert.IsTrue(memory.WithDrawingOf(30).ModulesOf(Anna, "h0")!.Single().HasDrawing);
+    }
+
+    [TestMethod]
+    public void OnlyTheMostRecentOwnersAreRemembered()
+    {
+        var memory = RegistryModuleMemory.For("key");
+        for (var id = 1; id <= RegistryModuleMemory.MaxOwners + 1; id++) memory = memory.WithModules(new("Person", id, $"P{id}"), null, []);
+        memory = memory.WithModules(new("Person", 5, "P5"), null, [new(1, "M", HasDrawing: true)]);
+
+        Assert.HasCount(RegistryModuleMemory.MaxOwners, memory.Modules);
+        Assert.AreEqual(5, memory.Modules[0].OwnerId);
+        Assert.IsNull(memory.ModulesOf(new("Person", 1, "P1"), null), "the oldest is forgotten");
+    }
+
+    [TestMethod]
     public void ADrawingIsOpenedFromTheRegistry()
     {
         using var context = Context();

@@ -69,7 +69,9 @@
     {
         _chosenId = 0;
         _owner = owner;
-        _choices = null;
+        // Those fetched last time are shown at once, and replaced when the Registry has answered.
+        _choices = await Drawings.RememberedModulesAsync(owner, _scale);
+        StateHasChanged();
         var modules = await Drawings.ModulesAsync(owner, _scale);
         if (_owner == owner) _choices = modules;
     });

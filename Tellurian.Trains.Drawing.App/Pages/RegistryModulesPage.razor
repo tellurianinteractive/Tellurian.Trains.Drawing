@@ -30,6 +30,10 @@
         {
             <LoadingRing Text="@T["LoadingModules"]" />
         }
+        else if (_isRefreshing)
+        {
+            <p class="pane-help" id="refreshing-modules" role="status">@T["LoadingModules"]</p>
+        }
         else if (_modules.Count == 0)
         {
             <p class="empty" id="no-registry-modules">@T["NoRegistryTargets_Module"]</p>
@@ -68,6 +72,7 @@
     private readonly BusyState _busy = new();
     private RegistryModuleOwner? _owner;
     private IReadOnlyList<RegistryChoice>? _modules;
+    private bool _isRefreshing;
     private string? _scale;
     private string? _error;
 
@@ -86,9 +91,11 @@
     private Task LoadAsync(RegistryModuleOwner owner) => RunAsync(async () =>
     {
         _owner = owner;
-        _modules = null;
+        // Those fetched last time are shown at once, and replaced when the Registry has answered.
+        _modules = await Drawings.RememberedModulesAsync(owner, _scale);
+        _isRefreshing = _modules is not null;
         StateHasChanged();
-        IReadOnlyList<RegistryChoice> modules = [];
+        var modules = _modules;
         try
         {
             modules = await Drawings.ModulesAsync(owner, _scale);
@@ -96,7 +103,11 @@
         finally
         {
             // Another owner may have been chosen meanwhile.
-            if (_owner == owner) _modules = modules;
+            if (_owner == owner)
+            {
+                _modules = modules ?? [];
+                _isRefreshing = false;
+            }
         }
     });
 

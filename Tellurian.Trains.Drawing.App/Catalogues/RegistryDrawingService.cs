@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Tellurian.Trains.Drawing.App.Settings;
 using Tellurian.Trains.Drawing.App.Storage;
 using Tellurian.Trains.Models.Layouts;
@@ -12,6 +13,7 @@ namespace Tellurian.Trains.Drawing.App.Catalogues;
 public sealed record RegistryChoice(int Id, string Name, bool HasDrawing, string? ConfigurationLabel = null)
 {
     /// <summary>The name with the configuration, or the id for a module registered without a name.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public string Title => $"{(string.IsNullOrWhiteSpace(Name) ? $"#{Id}" : Name)} {ConfigurationLabel}".Trim();
 }
 
@@ -24,6 +26,12 @@ public sealed class RegistryDrawingService(IWorkbench workbench, CatalogueServic
 {
     /// <summary>The fewest characters the Registry searches for among owners.</summary>
     public const int MinimumQueryLength = 3;
+
+    /// <summary>The workbench value with what is remembered of the Registry's modules.</summary>
+    public const string MemoryKey = "registry-modules";
+
+    private readonly Dictionary<(string ApiKey, string? Scale), IReadOnlyList<RegistryModuleOwner>> _owners = [];
+    private RegistryModuleMemory? _memory;
 
     /// <summary>The Registry's id of what the draft is a drawing of; null when it doesn't say.</summary>
     public static int? RegistryIdOf(Draft draft)
@@ -60,17 +68,75 @@ public sealed class RegistryDrawingService(IWorkbench workbench, CatalogueServic
     }
 
     /// <summary>Whose modules the user may edit: the user first, then those the Registry gives the user; administrators find others by <paramref name="query"/>.</summary>
+    /// <remarks>Without a query, the answer is kept while the app runs: who the user may work for seldom changes.</remarks>
     /// <exception cref="ModuleRegistryException">There is no valid API key, or the Registry couldn't be reached.</exception>
-    public async Task<IReadOnlyList<RegistryModuleOwner>> OwnersAsync(string? query, string? scale, CancellationToken cancellationToken = default) =>
-        await registry.ModuleOwnersAsync(query, scale, await ApiKeyAsync(cancellationToken), cancellationToken);
+    public async Task<IReadOnlyList<RegistryModuleOwner>> OwnersAsync(string? query, string? scale, CancellationToken cancellationToken = default)
+    {
+        var apiKey = await ApiKeyAsync(cancellationToken);
+        var isOwn = string.IsNullOrWhiteSpace(query);
+        var key = (apiKey, scale?.ToUpperInvariant());
+        if (isOwn && _owners.TryGetValue(key, out var own)) return own;
+        var owners = await registry.ModuleOwnersAsync(query, scale, apiKey, cancellationToken);
+        if (isOwn) _owners[key] = owners;
+        return owners;
+    }
 
-    /// <summary>The modules of <paramref name="owner"/> that the user may edit, in <paramref name="scale"/> when given.</summary>
+    /// <summary>The owner whose modules the user last chose to work with; null when none has been chosen with the current API key.</summary>
+    public async Task<RegistryModuleOwner?> ChosenOwnerAsync(CancellationToken cancellationToken = default) =>
+        (await MemoryAsync(cancellationToken))?.Owner;
+
+    /// <summary>Remembers <paramref name="owner"/> as the one whose modules the user works with, also after the app is closed.</summary>
+    public Task ChooseOwnerAsync(RegistryModuleOwner owner, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        return RememberAsync(m => m.WithOwner(owner), cancellationToken);
+    }
+
+    /// <summary>The modules of <paramref name="owner"/> in <paramref name="scale"/> as last fetched, to show while they are fetched again; null when they never have been.</summary>
+    public async Task<IReadOnlyList<RegistryChoice>?> RememberedModulesAsync(RegistryModuleOwner owner, string? scale, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        return (await MemoryAsync(cancellationToken))?.ModulesOf(owner, scale);
+    }
+
+    /// <summary>The modules of <paramref name="owner"/> that the user may edit, in <paramref name="scale"/> when given; remembered for the next time.</summary>
     /// <exception cref="ModuleRegistryException">There is no valid API key, or the Registry couldn't be reached.</exception>
-    public async Task<IReadOnlyList<RegistryChoice>> ModulesAsync(RegistryModuleOwner owner, string? scale, CancellationToken cancellationToken = default) =>
-        [.. (await registry.ModulesAsync(owner, scale, await ApiKeyAsync(cancellationToken), cancellationToken))
+    public async Task<IReadOnlyList<RegistryChoice>> ModulesAsync(RegistryModuleOwner owner, string? scale, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        IReadOnlyList<RegistryChoice> modules = [.. (await registry.ModulesAsync(owner, scale, await ApiKeyAsync(cancellationToken), cancellationToken))
             .Where(m => scale is null || string.Equals(m.Scale, scale, StringComparison.OrdinalIgnoreCase))
             .Select(m => new RegistryChoice(m.Id, m.Name ?? string.Empty, m.HasDrawing, m.ConfigurationLabel))
             .OrderBy(c => c.Title, StringComparer.CurrentCultureIgnoreCase)];
+        await RememberAsync(m => m.WithModules(owner, scale, modules), cancellationToken);
+        return modules;
+    }
+
+    /// <summary>The memory of the Registry's modules for the current API key; null without a valid key or when nothing is remembered with it.</summary>
+    private async Task<RegistryModuleMemory?> MemoryAsync(CancellationToken cancellationToken)
+    {
+        if (await settings.ApiKeyAsync(cancellationToken) is not { } apiKey) return null;
+        if (_memory is null)
+        {
+            var json = await workbench.GetValueAsync(MemoryKey, cancellationToken);
+            try
+            {
+                _memory = json is null ? null : JsonSerializer.Deserialize(json, RegistryJsonContext.Default.RegistryModuleMemory);
+            }
+            catch (JsonException)
+            {
+                _memory = null; // Only a memory: it is fetched again.
+            }
+        }
+        return _memory?.IsFor(apiKey) == true ? _memory : null;
+    }
+
+    private async Task RememberAsync(Func<RegistryModuleMemory, RegistryModuleMemory> change, CancellationToken cancellationToken)
+    {
+        if (await settings.ApiKeyAsync(cancellationToken) is not { } apiKey) return;
+        _memory = change(await MemoryAsync(cancellationToken) ?? RegistryModuleMemory.For(apiKey));
+        await workbench.SetValueAsync(MemoryKey, JsonSerializer.Serialize(_memory, RegistryJsonContext.Default.RegistryModuleMemory), cancellationToken);
+    }
 
     /// <summary>The scale of the module in a draft; null when it isn't stated.</summary>
     public static string? ScaleOf(Draft draft)
@@ -233,6 +299,7 @@ public sealed class RegistryDrawingService(IWorkbench workbench, CatalogueServic
         module.Revision = Math.Max(module.Revision, replacedRevision ?? 0) + 1;
         var json = ModuleDrawFiles.Serialize(file);
         var result = await registry.UploadModuleDrawingAsync(registryId, json, apiKey, cancellationToken);
+        if (result.Status == DrawingUploadStatus.Saved && await MemoryAsync(cancellationToken) is not null) await RememberAsync(m => m.WithDrawingOf(registryId), cancellationToken);
         return (result, result.Status == DrawingUploadStatus.Saved ? json : null);
     }
 

@@ -59,4 +59,5 @@ public sealed record RegistryModule(int Id, string? Name, string? ConfigurationL
 [JsonSerializable(typeof(List<RegistryModuleOwner>))]
 [JsonSerializable(typeof(List<RegistryModule>))]
 [JsonSerializable(typeof(JsonDocument))]
+[JsonSerializable(typeof(RegistryModuleMemory))]
 internal sealed partial class RegistryJsonContext : JsonSerializerContext;

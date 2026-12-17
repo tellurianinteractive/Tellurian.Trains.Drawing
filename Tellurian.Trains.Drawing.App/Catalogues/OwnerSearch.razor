@@ -3,7 +3,8 @@
 @inject TimeProvider Time
 
 @* Searches whose modules to work with: the user, and the persons and groups that the Module Registry gives the user, which
-   depends on what the user may do there. The list narrows while typing. *@
+   depends on what the user may do there. The list narrows while typing. The owner chosen is remembered and chosen again
+   the next time. *@
 <div class="owner-search">
     <label class="stacked">
         <span>@T["SearchOwner"]</span>
@@ -62,14 +63,17 @@
     /// <summary>The short name of the scale that the owners have modules in; null for any.</summary>
     [Parameter] public string? Scale { get; set; }
 
-    /// <summary>Raised with the owner chosen; with the user when the list has been read.</summary>
+    /// <summary>Raised with the owner chosen; at first with the one chosen last time, else with the user when the list has been read.</summary>
     [Parameter] public EventCallback<RegistryModuleOwner> OnSelected { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
+        RegistryModuleOwner? remembered = null;
+        await RunAsync(async () => remembered = await Drawings.ChosenOwnerAsync());
+        if (remembered is not null) await SelectAsync(remembered, remember: false);
         await RunAsync(async () => _matches = _own = await Drawings.OwnersAsync(null, Scale));
         // The Registry gives the user first.
-        if (_own.Count > 0) await SelectAsync(_own[0]);
+        if (remembered is null && _own.Count > 0) await SelectAsync(_own[0], remember: false);
     }
 
     private async Task TypeAsync(ChangeEventArgs e)
@@ -109,7 +113,7 @@
         else if (e.Key == "Enter" && _isOpen && _matches.Count > 0) await SelectAsync(_matches[0]);
     }
 
-    private async Task SelectAsync(RegistryModuleOwner owner)
+    private async Task SelectAsync(RegistryModuleOwner owner, bool remember = true)
     {
         _search?.Cancel();
         _isSearching = false;
@@ -117,6 +121,7 @@
         _text = owner.Name;
         _isOpen = false;
         _matches = _own;
+        if (remember) await RunAsync(() => Drawings.ChooseOwnerAsync(owner));
         await OnSelected.InvokeAsync(owner);
     }
 
@@ -130,6 +135,10 @@
         catch (ModuleRegistryException ex)
         {
             _error = T.Format(ex.TextKey, ex.Message);
+        }
+        catch (StorageException ex)
+        {
+            _error = T.Format("StorageError", ex.Message);
         }
     }
 
