@@ -504,6 +504,9 @@
   <data name="JointDistance" xml:space="preserve"><value>Avstånd från början längs spåret</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Lägg till punkt</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Ta bort punkt</value></data>
+  <data name="TrackMenuProperties" xml:space="preserve"><value>Spår…</value></data>
+  <data name="SplitTrack" xml:space="preserve"><value>Dela</value></data>
+  <data name="SplitTrackHelp" xml:space="preserve"><value>Delar spåret i egna spår mellan de ställen där något möter det: dess punkter, där andra spår grenar av, enkla och dubbla korsningsväxlar, och där det korsar modulens kontur. Inte vid spårkorsningar.</value></data>
   <data name="JointPointsHelp" xml:space="preserve"><value>Skriv punkternas lägen, eller dra dem i ritningen. En ny punkt läggs till efter den markerade; flytta den för att få gränsen att bryta. Ändarna stannar på modulens kant.</value></data>
   <data name="SectionsHelp" xml:space="preserve"><value>En modul med flera sektioner delas av sektionsgränser. Välj Sektionsgräns och klicka där modulen delas, markera sedan gränsen för att ange dess exakta läge. Gränser mellan sektioner passar alltid.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Den här modulen har ingen kontur att dela i sektioner.</value></data>

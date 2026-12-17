@@ -504,6 +504,9 @@
   <data name="JointDistance" xml:space="preserve"><value>Abstand vom Anfang entlang des Gleises</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Punkt hinzufügen</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Punkt löschen</value></data>
+  <data name="TrackMenuProperties" xml:space="preserve"><value>Gleis…</value></data>
+  <data name="SplitTrack" xml:space="preserve"><value>Teilen</value></data>
+  <data name="SplitTrackHelp" xml:space="preserve"><value>Teilt das Gleis in eigene Gleise zwischen den Stellen, an denen etwas darauf trifft: seinen Punkten, Abzweigungen anderer Gleise, einfachen und doppelten Kreuzungsweichen und wo es den Umriss des Moduls kreuzt. Nicht an Kreuzungen ohne Weichen.</value></data>
   <data name="JointPointsHelp" xml:space="preserve"><value>Gib die Lage der Punkte ein oder ziehe sie in der Zeichnung. Ein neuer Punkt kommt nach dem ausgewählten; verschiebe ihn, damit die Grenze abknickt. Die Enden bleiben am Modulrand.</value></data>
   <data name="SectionsHelp" xml:space="preserve"><value>Ein Modul aus mehreren Segmenten wird durch Segmentgrenzen geteilt. Wähle Segmentgrenze und klicke dort, wo das Modul geteilt ist, und wähle dann die Grenze aus, um ihre genaue Lage einzugeben. Grenzen zwischen Segmenten passen immer.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Dieses Modul hat keinen Umriss, der in Segmente geteilt werden kann.</value></data>

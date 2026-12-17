@@ -6,6 +6,7 @@ Veröffentlicht am 2026-12-17
 - Das Menü **Zuletzt** beginnt mit **Zuletzt verwendete leeren…**, das fragt, wie viele der zuletzt verwendeten Dateien bleiben (10, wenn du es nicht änderst), und **Entwürfe entfernen…**, das die gespeicherten Entwürfe entfernt, und die mit ungespeicherten Änderungen nur, wenn du das ankreuzt.
 - Die Mindestbreite der Gänge und die Breite der Laufwege werden in Zentimetern angegeben, nicht in Metern. Eine Breite von 2 m oder mehr in einer gespeicherten Anlagen- oder Raumzeichnung, in Zentimetern ins Meterfeld eingegeben, wird als Zentimeter gelesen: Aus 80 m werden 80 cm.
 - Beim Zeichnen von Laufwegen löscht die Entf-Taste den gerade gezeichneten Laufweg. Um einen Laufweg zu wählen und mit der Entf-Taste zu löschen, beende zuerst das Zeichnen.
+- Im Moduleditor hat ein Gleis ein Menü, wenn du mit der rechten Maustaste darauf klickst: **Teilen** teilt es in eigene Gleise an seinen Punkten, wo andere Gleise abzweigen, an einfachen und doppelten Kreuzungsweichen und wo es den Umriss des Moduls kreuzt, aber nicht an Kreuzungen ohne Weichen; **Gleis…** zeigt den Bereich *Gleis*. **Teilen** gibt es auch im Bereich *Gleis*. Die Teile bleiben verbunden, sodass sie verschiedene Spurweiten oder Bahnhofsgleise bekommen können.
 
 ## Version 0.27.0
 Veröffentlicht am 2026-12-17

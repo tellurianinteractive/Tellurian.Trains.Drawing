@@ -736,10 +736,20 @@ label.inline {
     }
 
 .editor-canvas {
+    position: relative;
     min-height: 0;
     border: 1px solid var(--app-border);
     border-radius: 4px;
 }
+
+    /* A menu opened with the right button in the drawing, where it was clicked (its left and top are set where it is shown). */
+    .editor-canvas .context-menu {
+        min-width: 11rem;
+    }
+
+        .editor-canvas .context-menu:focus {
+            outline: none;
+        }
 
 /* The panes stack in as many columns as fit, each at its own height, balanced so that the columns end about level. */
 .editor-panes {

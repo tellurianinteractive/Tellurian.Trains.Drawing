@@ -5,7 +5,8 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>
 /// The points where tracks drawn as polylines (<see cref="ModuleTrackPlan"/>) cross: where the lines of two tracks meet
-/// and both go on. Where a track ends on another, they meet as a turnout, not a crossing.
+/// and both go on, also as two tracks each split there, their parts going on straight. Where a track ends on another,
+/// they meet as a turnout, not a crossing.
 /// </summary>
 public static class TrackCrossings
 {
@@ -54,8 +55,52 @@ public static class TrackCrossings
                 }
             }
         }
+        // Where tracks end, two going on straight from each other are one track through the point, as a track split at a
+        // slip: four such ends, two straight tracks, are a crossing too.
+        foreach (var at in tracks.SelectMany(t => new[] { t.Points[0], t.Points[^1] }))
+        {
+            if (crossings.Exists(c => c.At.IsCloseTo(at, ModuleGeometry.CornerTolerance))) continue;
+            if (Throughs([.. tracks.SelectMany(t => Arms(t.Id, t.Points, at))]) is [var first, var second])
+                crossings.Add(new(at, first.Track, second.Track, first.Heading, second.Heading));
+        }
         return [.. crossings.OrderBy(c => c.At.X).ThenBy(c => c.At.Y)];
     }
+
+    /// <summary>Two directions are one track through a point when they are this close to opposite, degrees.</summary>
+    private const double StraightOn = 1;
+
+    /// <summary>The directions track <paramref name="id"/> leaves <paramref name="at"/> in: one from an end, two from a point or a line between them.</summary>
+    private static IEnumerable<(int Track, Angle Heading)> Arms(int id, IReadOnlyList<Point> points, Point at)
+    {
+        for (var i = 0; i < points.Count; i++)
+        {
+            if (!points[i].IsCloseTo(at, ModuleGeometry.CornerTolerance)) continue;
+            if (i > 0) yield return (id, (points[i - 1] - at).Direction);
+            if (i < points.Count - 1) yield return (id, (points[i + 1] - at).Direction);
+            yield break;
+        }
+        for (var i = 0; i + 1 < points.Count; i++)
+        {
+            if (!Measure.ClosestPointOnSegment(at, points[i], points[i + 1]).IsCloseTo(at, ModuleGeometry.CornerTolerance)) continue;
+            var heading = (points[i + 1] - points[i]).Direction;
+            yield return (id, heading);
+            yield return (id, heading + Angle.Half);
+            yield break;
+        }
+    }
+
+    /// <summary>Four directions as two tracks through a point, at an angle to each other; none for other directions.</summary>
+    private static IReadOnlyList<(int Track, Angle Heading)> Throughs(IReadOnlyList<(int Track, Angle Heading)> arms)
+    {
+        if (arms.Count != 4) return [];
+        var opposite = Enumerable.Range(1, 3).Where(j => IsStraightOn(arms[0].Heading, arms[j].Heading)).ToList();
+        if (opposite is not [var j]) return [];
+        var others = Enumerable.Range(1, 3).Where(k => k != j).ToList();
+        if (!IsStraightOn(arms[others[0]].Heading, arms[others[1]].Heading) || IsStraightOn(arms[0].Heading, arms[others[0]].Heading + Angle.Half)) return [];
+        return [arms[0], arms[others[0]]];
+    }
+
+    private static bool IsStraightOn(Angle a, Angle b) => Math.Abs((a - b - Angle.Half).Signed.Degrees) <= StraightOn;
 
     private static bool IsEnd(IReadOnlyList<Point> points, Point at) =>
         points[0].IsCloseTo(at, ModuleGeometry.CornerTolerance) || points[^1].IsCloseTo(at, ModuleGeometry.CornerTolerance);

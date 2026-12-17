@@ -6,6 +6,7 @@ Released 2026-12-17
 - The **Recent** menu starts with **Clear recent…**, which asks how many of the latest files to keep (10 unless you change it), and **Remove drafts…**, which removes the drafts that are saved, and those with unsaved changes too only when you tick that box.
 - The minimum aisle width and the width of walking paths are given in centimetres, not metres. A width of 2 m or more in a saved layout drawing or locality drawing, typed in centimetres into the metre field, is read as centimetres: 80 m becomes 80 cm.
 - While walking paths are drawn, the Delete key deletes the path just drawn. To choose a path and delete it with the Delete key, stop drawing first.
+- In the module editor, right-click a track for its menu: **Split** divides it into tracks of their own at its points, where other tracks branch off it, at single and double slips and where it crosses the module's outline, but not at flat crossings; **Track…** shows the *Track* pane. **Split** is also in the *Track* pane. The parts stay joined, so they can be given different gauges or station tracks.
 
 ## Release 0.27.0
 Released 2026-12-17

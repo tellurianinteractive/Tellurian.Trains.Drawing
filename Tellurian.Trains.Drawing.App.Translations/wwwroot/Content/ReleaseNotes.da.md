@@ -6,6 +6,7 @@ Udgivet 2026-12-17
 - Menuen **Seneste** begynder med **Ryd seneste…**, der spørger, hvor mange af de seneste filer der skal beholdes (10, medmindre du ændrer det), og **Fjern kladder…**, der fjerner de gemte kladder, og kun også dem med ikke-gemte ændringer, hvis du sætter kryds ved det.
 - Mindste gangbredde og gangvejenes bredde angives i centimeter, ikke meter. En bredde på 2 m eller mere i en gemt anlægstegning eller lokaletegning, skrevet i centimeter i meterfeltet, læses som centimeter: 80 m bliver til 80 cm.
 - Mens gangveje tegnes, sletter Delete-tasten den gangvej, der lige er tegnet. For at vælge en gangvej og slette den med Delete-tasten holder du først op med at tegne.
+- I moduleditoren har et spor en menu, når du højreklikker på det: **Del** deler det i egne spor ved dets punkter, hvor andre spor grener af fra det, ved enkelte og dobbelte krydsningssporskifter og hvor det krydser modulets omrids, men ikke ved sporkrydsninger; **Spor…** viser panelet *Spor*. **Del** findes også i panelet *Spor*. Delene forbliver forbundet, så de kan få forskellige sporvidder eller stationsspor.
 
 ## Version 0.27.0
 Udgivet 2026-12-17

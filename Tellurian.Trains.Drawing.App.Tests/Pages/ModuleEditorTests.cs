@@ -83,6 +83,48 @@ public sealed class ModuleEditorTests
         canvas.InvokeAsync(() => canvas.Instance.PointerUp(at.X, at.Y, 0, 0, 0, 0, 0, "mouse")).Wait();
     }
 
+    /// <summary>A right-click in the drawing at <paramref name="at"/>, module millimetres, and <paramref name="screen"/>, canvas pixels.</summary>
+    private static void RightClick(IRenderedComponent<DrawingPage> page, Point at, Point screen)
+    {
+        var canvas = page.FindComponent<DrawingCanvas>();
+        canvas.InvokeAsync(() => canvas.Instance.PointerDown(at.X, at.Y, screen.X, screen.Y, 2, 2, 0, "mouse")).Wait();
+        canvas.InvokeAsync(() => canvas.Instance.PointerUp(at.X, at.Y, screen.X, screen.Y, 2, 0, 0, "mouse")).Wait();
+    }
+
+    [TestMethod]
+    public void ATrackIsSplitFromItsMenuAtItsPoints()
+    {
+        using var context = new AppTestContext();
+        var catalogue = TestCatalogue.Instance;
+        AutoDrawExit west = new() { Label = "W", Direction = ExitSide.Left, EndProfile = TestCatalogue.FremoSingleTrack };
+        var module = ModuleAutoDraw.Create(new() { Name = "Tellby", Standard = "FREMO/H0-RE", Straight = Length, Exits = [west, west with { Label = "E", Direction = ExitSide.Right }] }, catalogue).Module!;
+        module = module.With(m => m.Drawing = m.Drawing.With(d =>
+            d.TrackElements = [new FlexTrack { Id = 1, Path = PathDrawing.Polyline([new Point(100, 0), new Point(1000, 0), new Point(1900, 0)]) }]));
+        var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(ModuleFileContent.Create(module, catalogue.FindEndProfile))).Result;
+        var page = context.Render<DrawingPage>(p => p.Add(x => x.Id, draft.Id));
+        page.WaitForElement(".sections-pane");
+        IReadOnlyList<TrackElement> Tracks() => page.FindComponent<ModuleEditor>().Instance.Current!.Module.Drawing.TrackElements;
+
+        RightClick(page, new(500, 0), new(120, 80));
+        var menu = page.WaitForElement("#track-menu");
+        StringAssert.Contains(menu.GetAttribute("style"), "left: 120px; top: 80px", StringComparison.Ordinal);
+        Assert.IsNotNull(page.Find(".track-pane"), "The track is selected.");
+        Press(page, "Escape");
+        Assert.IsEmpty(page.FindAll("#track-menu"));
+
+        RightClick(page, new(500, 0), new(120, 80));
+        page.Find("#track-menu-split").Click();
+        Assert.HasCount(2, Tracks());
+        Assert.AreSequenceEqual(new Point[] { new(100, 0), new(1000, 0) }, Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(Tracks()[0]), "Split at its point, not where it was clicked.");
+        Assert.IsEmpty(page.FindAll("#track-menu"));
+
+        RightClick(page, new(1500, 0), new(300, 80));
+        Assert.IsTrue(page.Find("#track-menu-split").HasAttribute("disabled"), "Nothing meets the line between its ends.");
+        page.Find("#track-menu-track").Click();
+        Assert.IsEmpty(page.FindAll("#track-menu"));
+        Assert.IsNotNull(page.Find(".track-pane #track-length"));
+    }
+
     [TestMethod]
     public void ASlipFollowsItsCrossingWhileATrackIsDragged()
     {

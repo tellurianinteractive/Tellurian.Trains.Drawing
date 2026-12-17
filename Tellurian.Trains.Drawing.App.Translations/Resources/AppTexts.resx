@@ -504,6 +504,9 @@
   <data name="JointDistance" xml:space="preserve"><value>Distance from the start along the track</value></data>
   <data name="AddJointPoint" xml:space="preserve"><value>Add point</value></data>
   <data name="DeleteJointPoint" xml:space="preserve"><value>Delete point</value></data>
+  <data name="TrackMenuProperties" xml:space="preserve"><value>Track…</value></data>
+  <data name="SplitTrack" xml:space="preserve"><value>Split</value></data>
+  <data name="SplitTrackHelp" xml:space="preserve"><value>Splits the track into tracks of their own between the places where something meets it: its points, where other tracks branch off, single and double slips, and where it crosses the module's outline. Not at flat crossings.</value></data>
   <data name="JointPointsHelp" xml:space="preserve"><value>Type the points' positions, or drag them in the drawing. A new point is added after the selected one; move it to make the divider bend. The ends stay on the module's edge.</value></data>
   <data name="SectionsHelp" xml:space="preserve"><value>A module of several sections is divided by section dividers. Choose Section divider and click where the module is divided, then select the divider to set its exact position. Dividers between sections always fit.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>This module has no outline to divide into sections.</value></data>

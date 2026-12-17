@@ -6,6 +6,7 @@ Utgiven 2026-12-17
 - Menyn **Senaste** börjar med **Rensa senaste…**, som frågar hur många av de senaste filerna som ska behållas (10 om du inte ändrar det), och **Ta bort utkast…**, som tar bort de utkast som är sparade, och även de med osparade ändringar bara om du kryssar i det.
 - Minsta gångbredd och gångvägarnas bredd anges i centimeter, inte meter. En bredd på 2 m eller mer i en sparad banritning eller lokalritning, inskriven i centimeter i meterfältet, läses som centimeter: 80 m blir 80 cm.
 - Medan gångvägar ritas tar Delete-tangenten bort gångvägen som just ritats. För att välja en gångväg och ta bort den med Delete-tangenten slutar du först rita.
+- I modulredigeraren har ett spår en meny när du högerklickar på det: **Dela** delar det i egna spår vid dess punkter, där andra spår grenar av från det, vid enkla och dubbla korsningsväxlar och där det korsar modulens kontur, men inte vid spårkorsningar; **Spår…** visar panelen *Spår*. **Dela** finns också i panelen *Spår*. Delarna förblir sammanfogade, så att de kan få olika spårvidder eller stationsspår.
 
 ## Version 0.27.0
 Utgiven 2026-12-17

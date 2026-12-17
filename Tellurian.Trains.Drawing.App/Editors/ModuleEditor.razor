@@ -19,12 +19,13 @@
 @inject IJSRuntime JS
 @inject BrowserDialogs Dialogs
 @inject DrawingProblems DrawingProblems
+@inject PaneStates Panes
 
 @* The module editor (Phase 6): for now its sections (MD-4, MD-4a), defined by section joints, polylines across the
    module, and the module's identification. End profiles are only assigned here, never compared for fit. *@
 @if (_document is not null)
 {
-    <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == ModuleTool.Select && !_selection.IsEmpty)" />
+    <EditorKeyboard OnShortcut="OnShortcut" CanNudge="@(_activeTool == ModuleTool.Select && !_selection.IsEmpty && _trackMenu is null)" />
     <DrawingMenuBar Title="@Draft.Name" Status="@AutosaveText" StatusIsProblem="HasStorageProblem" Notices="NoticeContent">
         <File>
             @ArchiveContent
@@ -168,6 +169,18 @@
                     }
                 </Overlay>
             </ModuleView>
+            @if (_trackMenu is { } menu)
+            {
+                @* The track's menu, opened with the right button where the track was clicked; a press outside or Escape closes it. The
+                   browser's own menu, asked for on the backdrop once the button is released (on Windows), is not shown. *@
+                <div class="menu-backdrop" @onpointerdown="CloseTrackMenu" @oncontextmenu:preventDefault="true"></div>
+                <div class="menu-panel context-menu" id="track-menu" role="menu" aria-label="@T["TrackPane"]" style="@menu.Style" tabindex="-1" @ref="_trackMenuPanel"
+                     @oncontextmenu:preventDefault="true">
+                    <button type="button" class="menu-item" role="menuitem" id="track-menu-split" disabled="@(!menu.CanSplit)" title="@T["SplitTrackHelp"]"
+                            @onclick="() => SplitTrack(menu.TrackId)">@T["SplitTrack"]</button>
+                    <button type="button" class="menu-item" role="menuitem" id="track-menu-track" @onclick="ShowTrackPaneAsync">@T["TrackMenuProperties"]</button>
+                </div>
+            }
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" />
         <aside class="editor-side">
@@ -492,7 +505,7 @@
                 var trackId = track.Id;
                 var shownPoints = ModuleTrackPlan.Points(track).Select(p => ModuleCoordinates.ToShown(_document.Current, p, _corner)).ToList();
                 <EditorPane Class="track-pane" Title="@T["TrackPane"]" Help="ModuleTrack">
-                    <p class="detail" id="track-length">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
+                    <p class="detail" id="track-length" tabindex="-1" @ref="_trackPaneStart">@T.Format("TrackPartLength", Mm(track.TrackLength))</p>
                     @if (TrackGauges.Of(_document.Current.Module.Standard?.Scale) is { Count: > 0 } scaleGauges)
                     {
                         var hasGauges = TrackGauges.EffectiveGauges(track, _document.Current.Module.Standard?.Scale) is { Count: > 0 } stated ? stated : [scaleGauges[0].Millimetres];
@@ -531,6 +544,8 @@
                             <button type="button" id="add-track-point" @onclick="() => AddTrackPoint(trackId, shownPoints.Count)">@T["AddJointPoint"]</button>
                             <button type="button" id="delete-track-point" disabled="@(SelectedTrackPoint(trackId) is null || shownPoints.Count <= 2)"
                                     @onclick="() => DeleteTrackPoint(trackId)">@T["DeleteJointPoint"]</button>
+                            <button type="button" id="split-track" disabled="@(!CanSplit(trackId))" title="@T["SplitTrackHelp"]"
+                                    @onclick="() => SplitTrack(trackId)">@T["SplitTrack"]</button>
                         </div>
                         <p class="pane-help">@T["TrackPointsHelp"]</p>
                         <h3>@T["ParallelTrack"]</h3>
@@ -565,6 +580,9 @@ else
 
 @code {
     private const double HandlePixels = 8;
+
+    /// <summary>The right button, which opens a menu.</summary>
+    private const int SecondaryButton = 2;
     private static readonly double SnapPixels = SnapEngine.DefaultTolerancePixels;
 
     private readonly SelectionSet<ModuleItem> _selection = new();
@@ -832,6 +850,82 @@ else
         Apply(WithTracksMeasured(ModuleTrackPlan.Delete([ModuleItem.OfTrack(trackId)])));
     }
 
+    /// <summary>
+    /// The menu of track <paramref name="TrackId"/>, opened with the right button at <paramref name="Screen"/> in the canvas;
+    /// whether it can be split.
+    /// </summary>
+    private sealed record TrackMenu(int TrackId, Point Screen, bool CanSplit)
+    {
+        public string Style => FormattableString.Invariant($"left: {Screen.X:0}px; top: {Screen.Y:0}px");
+    }
+
+    private TrackMenu? _trackMenu;
+    private ElementReference _trackMenuPanel;
+    private ElementReference _trackPaneStart;
+    private bool _focusTrackMenu;
+    private bool _focusTrackPane;
+
+    /// <summary>Opens the menu of the track right-clicked, with the track, or its point there, selected; nothing for other items.</summary>
+    private void OpenTrackMenu(CanvasPointerEventArgs e)
+    {
+        var current = _document!.Current;
+        if (!_scene.TryHitTest(current, e.World, SnapTolerance, out var item) || item.TrackElementId is not { } id
+            || current.Module.Drawing.TrackElements.FirstOrDefault(t => t.Id == id) is null or Turntable) return;
+        if (!_selection.Contains(item)) _selection.Select(item);
+        _trackMenu = new(id, e.Screen, CanSplit(id));
+        _focusTrackMenu = true;
+    }
+
+    private void CloseTrackMenu() => _trackMenu = null;
+
+    /// <summary>Whether track <paramref name="trackId"/> has anywhere to be split (<see cref="ModuleTrackPlan.Split"/>).</summary>
+    private bool CanSplit(int trackId) => !ReferenceEquals(ModuleTrackPlan.Split(trackId).Apply(_document!.Current), _document.Current);
+
+    /// <summary>Splits the track into tracks between the places where something meets it, and selects its first part, which keeps its id.</summary>
+    private void SplitTrack(int trackId)
+    {
+        CloseTrackMenu();
+        Apply(WithTracksMeasured(ModuleTrackPlan.Split(trackId)));
+        _selection.Select(ModuleItem.OfTrack(trackId));
+    }
+
+    /// <summary>Shows the Track pane of the selected track, expanded and scrolled to.</summary>
+    private async Task ShowTrackPaneAsync()
+    {
+        CloseTrackMenu();
+        if (Panes.IsCollapsed(TrackPaneName)) await Panes.ToggleAsync(TrackPaneName);
+        _focusTrackPane = true;
+    }
+
+    /// <summary>The Track pane's name, its help topic.</summary>
+    private const string TrackPaneName = "ModuleTrack";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusTrackMenu && _trackMenu is not null)
+        {
+            _focusTrackMenu = false;
+            await FocusAsync(_trackMenuPanel);
+        }
+        if (_focusTrackPane)
+        {
+            _focusTrackPane = false;
+            await FocusAsync(_trackPaneStart);
+        }
+    }
+
+    /// <summary>Moves the focus to <paramref name="element"/>, scrolling it into view; nothing when it isn't shown.</summary>
+    private static async Task FocusAsync(ElementReference element)
+    {
+        try
+        {
+            await element.FocusAsync(preventScroll: false);
+        }
+        catch (Exception ex) when (ex is JSException or InvalidOperationException)
+        {
+        }
+    }
+
     /// <summary>The selected bend of a joint, if one is selected; its ends aren't bends.</summary>
     private int? SelectedBend(int joint)
     {
@@ -942,6 +1036,12 @@ else
 
     private void OnDown(CanvasPointerEventArgs e)
     {
+        CloseTrackMenu();
+        if (e.Button == SecondaryButton)
+        {
+            if (_activeTool == ModuleTool.Select) OpenTrackMenu(e);
+            return;
+        }
         if (_activeTool == ModuleTool.Track)
         {
             _trackTool.PointerDown(e.ToToolPointer(SnapTolerance));
@@ -972,6 +1072,7 @@ else
 
     private void OnUp(CanvasPointerEventArgs e)
     {
+        if (e.Button == SecondaryButton) return;
         if (_activeTool is ModuleTool.Select or ModuleTool.Outline) _select.PointerUp(e.ToToolPointer(SnapTolerance));
         else if (_activeTool == ModuleTool.Track) _trackTool.PointerUp(e.ToToolPointer(SnapTolerance));
     }
@@ -996,6 +1097,9 @@ else
             case EditorAction.Finish:
                 if (_activeTool == ModuleTool.Track) _trackTool.KeyDown(shortcut.Key);
                 break;
+            case EditorAction.Cancel when _trackMenu is not null:
+                CloseTrackMenu();
+                break;
             case EditorAction.Cancel:
                 if (_activeTool is ModuleTool.Select or ModuleTool.Outline && _select.KeyDown(shortcut.Key)) break;
                 if (_activeTool == ModuleTool.Track && _trackTool.KeyDown(shortcut.Key)) break;
@@ -1014,18 +1118,21 @@ else
 
     private void Apply(IEditCommand<ModuleFileContent> command)
     {
+        CloseTrackMenu();
         _select.Cancel();
         _document!.Apply(command);
     }
 
     private void Undo()
     {
+        CloseTrackMenu();
         _select.Cancel();
         _document!.Undo();
     }
 
     private void Redo()
     {
+        CloseTrackMenu();
         _select.Cancel();
         _document!.Redo();
     }

@@ -209,6 +209,91 @@ public sealed class ModuleTrackPlanTests
         CollectionAssert.AreEqual(before.ToArray(), ModuleTrackPlan.Points(Track(content, id)).ToArray());
     }
 
+    private static readonly bool[] OnlyTheOuterParts = [true, false, true];
+
+    [TestMethod]
+    public void TrackIsSplitAtItsPointsIntoTracksJoinedEndToEnd()
+    {
+        var (content, id) = WithMainTrack();
+        content = ModuleTrackPlan.InsertPoint(id, 0).Apply(content);
+        content = ModuleTrackPlan.SetGauge(id, 12, hasIt: true).Apply(content);
+        content = ModuleTrackPlan.SetFutureExtension(id, true).Apply(content);
+        var points = ModuleTrackPlan.Points(Track(content, id));
+        var count = content.Module.Drawing.TrackElements.Count;
+        var problems = TrackPlanCheck.Problems(content.Module.Drawing, content.FindEndProfile, 0.5).Count;
+
+        content = ModuleTrackPlan.Split(id).Apply(content);
+
+        var parts = content.Module.Drawing.TrackElements.Skip(count - 1).Cast<FlexTrack>().ToList();
+        Assert.HasCount(count + 2, content.Module.Drawing.TrackElements);
+        Assert.AreEqual(id, parts[0].Id, "The first part keeps the track's id.");
+        Assert.HasCount(3, parts.Select(p => p.Id).Distinct());
+        for (var p = 0; p < parts.Count; p++)
+        {
+            Assert.AreSequenceEqual(new[] { points[p], points[p + 1] }, ModuleTrackPlan.Points(parts[p]));
+            Assert.Contains(12.0, parts[p].Gauges!, "Each part keeps the gauges.");
+        }
+        Assert.AreSequenceEqual(OnlyTheOuterParts, parts.Select(p => p.IsFutureExtension), "Only the parts with the track's ends.");
+        Assert.HasCount(problems, TrackPlanCheck.Problems(content.Module.Drawing, content.FindEndProfile, 0.5), "The parts stay joined.");
+        Assert.AreSame(content, ModuleTrackPlan.Split(parts[0].Id).Apply(content), "A line with nothing meeting it between its ends.");
+    }
+
+    // A siding branching off a quarter along the main track's first line: the main track is split there and at its bend.
+    [TestMethod]
+    public void TrackIsSplitWhereATrackBranchesOff()
+    {
+        var (content, id) = WithMainTrack();
+        var main = ModuleTrackPlan.Points(Track(content, id));
+        var branch = Point.Lerp(main[0], main[1], 0.25);
+        content = ModuleTrackPlan.Add([branch, branch + new Vector(100, 80)]).Apply(content);
+
+        content = ModuleTrackPlan.Split(id).Apply(content);
+
+        Assert.AreSequenceEqual(new[] { main[0], branch }, ModuleTrackPlan.Points(Track(content, id)));
+        Assert.IsEmpty(TrackPlanCheck.Problems(content.Module.Drawing, content.FindEndProfile, 0.5), "A turnout where the parts and the siding meet.");
+    }
+
+    // A track from inside the module to 100 mm beyond its lower side: split where it crosses the side.
+    [TestMethod]
+    public void TrackIsSplitWhereItCrossesTheOutline()
+    {
+        var content = Station();
+        var outline = ModuleJoints.Outline(content)!.Bounds;
+        var (inside, outside) = (new Point(300, outline.Min.Y + 100), new Point(300, outline.Min.Y - 100));
+        content = ModuleTrackPlan.Add([inside, outside]).Apply(content);
+        var id = content.Module.Drawing.TrackElements[^1].Id;
+
+        content = ModuleTrackPlan.Split(id).Apply(content);
+
+        var parts = ModuleTrackPlan.Points(Track(content, id));
+        Assert.AreEqual(inside, parts[0]);
+        Assert.AreEqual(outline.Min.Y, parts[1].Y, TestTolerance.Precision);
+    }
+
+    // A diagonal crossing the main track at its bend, and another crossing its first line: split at a slip, not at a flat crossing.
+    [TestMethod]
+    public void TrackIsSplitAtASlipButNotAtAFlatCrossing()
+    {
+        var (content, id) = WithMainTrack();
+        var main = ModuleTrackPlan.Points(Track(content, id));
+        var slipAt = Point.Lerp(main[0], main[1], 0.5);
+        content = ModuleTrackPlan.Add([main[1] + new Vector(-60, -100), main[1] + new Vector(60, 100)]).Apply(content);
+        content = ModuleTrackPlan.Add([slipAt + new Vector(-60, -100), slipAt + new Vector(60, 100)]).Apply(content);
+        var crossings = TrackCrossings.Of(content.Module.Drawing);
+        Assert.HasCount(2, crossings);
+        var slipIndex = crossings.ToList().FindIndex(c => c.At.IsCloseTo(slipAt));
+        content = ModuleCrossings.SetKind(slipIndex, CrossingKind.DoubleSlip).Apply(content);
+
+        var split = ModuleTrackPlan.Split(id).Apply(content);
+
+        Assert.AreSequenceEqual(new[] { main[0], slipAt }, ModuleTrackPlan.Points(Track(split, id)), "Split at the slip.");
+        Assert.AreSequenceEqual(new[] { slipAt, main[1], main[2] }, ModuleTrackPlan.Points(split.Module.Drawing.TrackElements[^3]), "Not at the flat crossing at the bend.");
+        Assert.HasCount(2, TrackCrossings.Of(split.Module.Drawing), "The slip is still a crossing.");
+        var followed = ModuleCrossings.Follow(content, split);
+        Assert.HasCount(1, followed.Module.Drawing.CrossingSlips, "and keeps its slips.");
+        Assert.HasCount(2, followed.Module.Drawing.CrossingSlips.Single().Bars(followed.Module.Drawing));
+    }
+
     [TestMethod]
     public void PointCanBePlacedOnAnother()
     {

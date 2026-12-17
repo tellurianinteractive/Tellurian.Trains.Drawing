@@ -76,7 +76,8 @@ public static class ModuleCrossings
         foreach (var slips in drawing.CrossingSlips)
         {
             var was = oldCrossings.FirstOrDefault(c => c.At.IsCloseTo(slips.At, ModuleGeometry.CornerTolerance));
-            if (was is null || newCrossings.Any(c => c.At.IsCloseTo(slips.At, ModuleGeometry.CornerTolerance) && IsSamePair(c, was)))
+            // A crossing still there stays, also when a track was split there and its part has another id.
+            if (was is null || newCrossings.Any(c => c.At.IsCloseTo(slips.At, ModuleGeometry.CornerTolerance)))
             {
                 followed.Add(slips);
                 continue;

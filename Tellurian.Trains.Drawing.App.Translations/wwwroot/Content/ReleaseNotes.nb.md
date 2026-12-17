@@ -6,6 +6,7 @@ Utgitt 2026-12-17
 - Menyen **Siste** begynner med **Tøm siste…**, som spør hvor mange av de nyeste filene som skal beholdes (10 hvis du ikke endrer det), og **Fjern utkast…**, som fjerner utkastene som er lagret, og også de med ulagrede endringer bare hvis du krysser av for det.
 - Minste gangbredde og bredden på gangveiene oppgis i centimeter, ikke meter. En bredde på 2 m eller mer i en lagret anleggstegning eller lokaletegning, skrevet i centimeter i meterfeltet, leses som centimeter: 80 m blir 80 cm.
 - Mens gangveier tegnes, sletter Delete-tasten gangveien som nettopp ble tegnet. For å velge en gangvei og slette den med Delete-tasten slutter du først å tegne.
+- I moduleditoren har et spor en meny når du høyreklikker på det: **Del** deler det i egne spor ved punktene, der andre spor greiner av fra det, ved enkle og doble kryssveksler og der det krysser modulens omriss, men ikke ved sporkryss; **Spor…** viser panelet *Spor*. **Del** finnes også i panelet *Spor*. Delene forblir koblet sammen, så de kan få ulike sporvidder eller stasjonsspor.
 
 ## Versjon 0.27.0
 Utgitt 2026-12-17

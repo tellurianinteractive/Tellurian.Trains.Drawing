@@ -78,6 +78,93 @@ public static class ModuleTrackPlan
         });
 
     /// <summary>
+    /// Splits track <paramref name="id"/> into tracks of their own, each from one place where something meets it to the
+    /// next: its points, the ends of other tracks on it, as where a branch starts, single and double slips where it crosses
+    /// another track, and the module's outline where it crosses it. Not at a flat crossing (one without slips), which stays
+    /// two tracks crossing. The parts end where the next starts, so they stay joined. The first part keeps the track's id;
+    /// each part keeps its gauges and station track, and the parts with the track's ends its mark as a future extension.
+    /// Nothing changes when there is no such place between its ends.
+    /// </summary>
+    public static IEditCommand<ModuleFileContent> Split(int id) =>
+        new EditCommand<ModuleFileContent>("Split track", content =>
+        {
+            var drawing = content.Module.Drawing;
+            if (Track(drawing, id) is not { } track) return content;
+            var points = Points(track);
+            var crossings = TrackCrossings.Of(drawing).Where(c => c.FirstTrack == id || c.SecondTrack == id).ToList();
+            bool IsFlatCrossing(Point at) =>
+                crossings.Exists(c => c.At.IsCloseTo(at, ModuleGeometry.CornerTolerance) && ModuleCrossings.SlipsOf(drawing, c) is null);
+
+            // The places between the points: other tracks' ends, slips and the outline, each on its line.
+            var places = OtherEnds(drawing, track)
+                .Concat(crossings.Where(c => ModuleCrossings.SlipsOf(drawing, c) is not null).Select(c => c.At))
+                .Concat(OutlineCrossings(ModuleJoints.Outline(content), points));
+            var between = Enumerable.Range(0, points.Count - 1).Select(_ => new List<Point>()).ToList();
+            foreach (var place in places)
+            {
+                if (points.Any(p => p.IsCloseTo(place, ModuleGeometry.CornerTolerance))) continue;
+                for (var line = 0; line + 1 < points.Count; line++)
+                {
+                    if (!Measure.ClosestPointOnSegment(place, points[line], points[line + 1]).IsCloseTo(place, ModuleGeometry.CornerTolerance)) continue;
+                    if (!between[line].Exists(p => p.IsCloseTo(place, ModuleGeometry.CornerTolerance))) between[line].Add(place);
+                    break;
+                }
+            }
+
+            var split = new List<Point> { points[0] };
+            var cuts = new List<int>();
+            for (var line = 0; line + 1 < points.Count; line++)
+            {
+                foreach (var place in between[line].OrderBy(p => p.DistanceTo(points[line])))
+                {
+                    cuts.Add(split.Count);
+                    split.Add(place);
+                }
+                if (line + 2 < points.Count && !IsFlatCrossing(points[line + 1])) cuts.Add(split.Count);
+                split.Add(points[line + 1]);
+            }
+            return cuts.Count == 0 ? content : WithDrawing(content, Split(drawing, track, split, cuts));
+        });
+
+    /// <summary>Where the lines through <paramref name="points"/> cross <paramref name="outline"/>, their ends left out.</summary>
+    private static IEnumerable<Point> OutlineCrossings(SegmentPath? outline, IReadOnlyList<Point> points)
+    {
+        if (outline is null) yield break;
+        var edges = outline.Tessellate();
+        var corners = edges.Points;
+        for (var line = 0; line + 1 < points.Count; line++)
+            for (var e = 0; e < edges.EdgeCount; e++)
+                if (Measure.SegmentIntersection(points[line], points[line + 1], corners[e], corners[(e + 1) % corners.Count]) is { } at) yield return at;
+    }
+
+    /// <summary>
+    /// <paramref name="drawing"/> with <paramref name="track"/>, going through <paramref name="points"/>, split at the
+    /// points <paramref name="cuts"/>, by their indexes, none of them an end.
+    /// </summary>
+    private static ModuleDrawing Split(ModuleDrawing drawing, FlexTrack track, IReadOnlyList<Point> points, IReadOnlyList<int> cuts)
+    {
+        var bounds = cuts.Prepend(0).Append(points.Count - 1).ToList();
+        var parts = new List<TrackElement>();
+        for (var p = 0; p + 1 < bounds.Count; p++)
+        {
+            var (first, last) = (bounds[p], bounds[p + 1]);
+            var isPartWithEnd = first == 0 || last == points.Count - 1;
+            parts.Add(track.With(part =>
+            {
+                part.Path = PathDrawing.Polyline([.. points.Skip(first).Take(last - first + 1)]);
+                part.IsGenerated = false;
+                part.IsFutureExtension = track.IsFutureExtension && isPartWithEnd;
+                if (first > 0) part.Id = 0;
+            }));
+        }
+        return drawing.With(edited =>
+        {
+            edited.TrackElements = [.. edited.TrackElements.SelectMany(e => e.Id == track.Id ? parts : [e])];
+            edited.NumberTrackElements();
+        });
+    }
+
+    /// <summary>
     /// Moves the selected tracks and track points by <paramref name="offset"/>: a point with what is joined there, a whole
     /// track with all its points.
     /// </summary>
