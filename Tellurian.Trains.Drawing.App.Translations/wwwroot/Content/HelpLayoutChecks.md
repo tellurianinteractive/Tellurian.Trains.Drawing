@@ -12,7 +12,7 @@ What is found when the placed modules are checked, a moment after each change. C
 
 - joints that need clamps, or whose end profiles differ
 - two modules joined to each other that both have fewer than two legs, so that they can't stand. A module without legs can be joined to one with two. Give the number of legs in the module's properties where the estimate is wrong.
-- an aisle between two modules narrower than the minimum, measured from the operator spaces where the modules have them. You set the minimum in the *Properties* menu.
+- an aisle between two modules narrower than the minimum, measured between the modules themselves, not from their operator spaces. You set the minimum in the *Properties* menu.
 - an operator space that overlaps another one, another module, a wall or an obstacle
 - a walking path given a width narrower than the minimum clearance
 

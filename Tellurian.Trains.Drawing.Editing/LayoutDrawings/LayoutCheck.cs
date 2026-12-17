@@ -43,8 +43,6 @@ public static class LayoutCheck
         public static Body Of(SceneModule module) =>
             new(module.Id, module.Outline!, [.. module.Placed.Module.Drawing.OperatorSpaces.Select(s => s.Area.Tessellate(Tolerance.AreaChord).Placed(module.Placement))]);
 
-        public IEnumerable<Polyline> Shapes => Spaces.Prepend(Outline);
-
         public BoundingBox Bounds { get; } = Spaces.Aggregate(Outline.Bounds, (box, s) => box.Union(s.Bounds));
     }
 
@@ -109,7 +107,8 @@ public static class LayoutCheck
                     yield return new(LayoutFindingCode.OperatorSpacesOverlap, a.Id, shared.Bounds.Center, b.Id);
                 else if (!isNear && least is double aisle)
                 {
-                    var (from, to) = a.Shapes.SelectMany(s => b.Shapes.Select(t => Between(s, t))).MinBy(d => d.From.DistanceTo(d.To));
+                    // An aisle is measured between the modules themselves, not their operator spaces (decided 2026-12-17).
+                    var (from, to) = Between(a.Outline, b.Outline);
                     var width = from.DistanceTo(to);
                     var middle = Point.Lerp(from, to, 0.5);
                     if (width < aisle && !bodies.Any(c => c.Id != a.Id && c.Id != b.Id && IsAt(c.Outline, middle)))

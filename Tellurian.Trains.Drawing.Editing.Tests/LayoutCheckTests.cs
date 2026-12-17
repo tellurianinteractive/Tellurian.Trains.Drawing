@@ -116,7 +116,7 @@ public sealed class LayoutCheckTests
     }
 
     [TestMethod]
-    public void SpacesForOperatorsAreCounted()
+    public void SpacesForOperatorsAreCheckedButAislesAreMeasuredBetweenTheModules()
     {
         var plan = WithAisle(Empty());
         var (a, b) = (plan.Straight(), plan.Straight());
@@ -126,9 +126,10 @@ public sealed class LayoutCheckTests
         LayoutFinding? Find(double y) => LayoutCheck.Findings(plan, LayoutScene.Of(plan.Do(Place(a, At(5000, 3000)), Place(b, At(5000, y))))).SingleOrDefault();
 
         Assert.AreEqual(LayoutFindingCode.OperatorSpaceOnModule, Find(3700)!.Code);
-        var narrow = Find(4500)!;
+        Assert.IsNull(Find(4500), "the modules are 1100 mm apart, though the operator space is only 500 mm from the other module");
+        var narrow = Find(4100)!;
         Assert.AreEqual(LayoutFindingCode.NarrowAisle, narrow.Code);
-        Assert.AreEqual(500, narrow.Value!.Value, Precision);
+        Assert.AreEqual(700, narrow.Value!.Value, Precision);
 
         plan.Layout.FindModule(b)!.Module.Drawing.OperatorSpaces.Add(space);
         var facing = plan.Do(Place(a, At(5000, 3000)), Place(b, At(6000, 4400, 180)));
