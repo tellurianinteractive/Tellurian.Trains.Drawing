@@ -117,7 +117,7 @@ public sealed class LayoutPointer
         if (ModuleId is int id && plan.Layout.FindModule(id) is null) ModuleId = null;
         if (scene.FindFreeEnd(FreeEnd) is null) FreeEnd = null;
         if (scene.FindJoint(Joint) is null) Joint = null;
-        if (WalkingPaths.Find(plan, WalkingPathId) is null) WalkingPathId = null;
+        if (plan.FindWalkingPath(WalkingPathId) is null) WalkingPathId = null;
     }
 
     /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them.</summary>
@@ -158,7 +158,7 @@ public sealed class LayoutPointer
             _label = (label, labelled);
             return;
         }
-        if (WalkingPaths.At(plan, scene, point, tolerance) is { } path)
+        if (plan.WalkingPathAt(scene, point, tolerance) is { } path)
         {
             SelectWalkingPath(path.Id);
             return;

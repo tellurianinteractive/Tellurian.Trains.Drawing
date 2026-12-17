@@ -20,24 +20,14 @@ public static class LayoutCheck
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
         var bodies = scene.Modules.Where(m => m.Outline is not null).Select(Body.Of).ToList();
-        return [.. Joints(plan, scene).Concat(InLocality(plan.Locality, bodies)).Concat(BetweenModules(plan, scene, bodies)).Concat(WalkingPaths.Findings(plan)).OrderByDescending(f => f.IsError)];
+        return [.. Joints(plan, scene).Concat(InLocality(plan.Locality, bodies)).Concat(BetweenModules(plan, scene, bodies)).Concat(plan.WalkingPathFindings()).OrderByDescending(f => f.IsError)];
     }
 
     /// <summary>The least width of an aisle in <paramref name="plan"/>, mm: its own, or the locality's, or the standard's; null when it isn't checked.</summary>
     public static double? LeastAisle(LayoutDrawing plan)
     {
         ArgumentNullException.ThrowIfNull(plan);
-        return plan.Settings.IsClearanceChecked ? Clearance(plan) : null;
-    }
-
-    /// <summary>
-    /// The minimum clearance between modules in <paramref name="plan"/>, mm, whether aisles are checked or not: its own, or the
-    /// locality's, or the standard's; null when none of them has one.
-    /// </summary>
-    public static double? Clearance(LayoutDrawing plan)
-    {
-        ArgumentNullException.ThrowIfNull(plan);
-        return (plan.Settings.MinimumClearance ?? plan.Locality.MinimumAisleWidth ?? plan.PrimaryStandard?.MinimumClearance) is double least && least > 0 ? least : null;
+        return plan.Settings.IsClearanceChecked ? plan.Clearance : null;
     }
 
     /// <summary>The modules that <paramref name="findings"/> say can't stand where they do, as opposed to how they are joined.</summary>

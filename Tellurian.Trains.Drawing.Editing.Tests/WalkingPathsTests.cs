@@ -24,19 +24,19 @@ public sealed class WalkingPathsTests
     [TestMethod]
     public void APathIsAsWideAsTheMinimumClearance()
     {
-        var plan = WithClearance(Empty()).Do(WalkingPaths.Add(Along));
+        var plan = WithClearance(Empty()).Do(WalkingPathCommands.Add(Along));
 
-        Assert.AreEqual(Clearance, WalkingPaths.WidthOf(plan, plan.WalkingPaths.Single()), TestTolerance.Precision);
+        Assert.AreEqual(Clearance, plan.WidthOf(plan.WalkingPaths.Single()), TestTolerance.Precision);
     }
 
     [TestMethod]
     public void APathWithoutAWidthOfItsOwnFollowsTheClearance()
     {
-        var plan = WithClearance(Empty()).Do(WalkingPaths.Add(Along));
+        var plan = WithClearance(Empty()).Do(WalkingPathCommands.Add(Along));
 
         plan = WithClearance(plan, 1200);
 
-        Assert.AreEqual(1200, WalkingPaths.WidthOf(plan, plan.WalkingPaths.Single()), TestTolerance.Precision);
+        Assert.AreEqual(1200, plan.WidthOf(plan.WalkingPaths.Single()), TestTolerance.Precision);
     }
 
     [TestMethod]
@@ -45,26 +45,26 @@ public sealed class WalkingPathsTests
         var plan = Empty();
         plan.Locality.MinimumAisleWidth = 900;
 
-        Assert.AreEqual(900, WalkingPaths.DefaultWidth(plan), TestTolerance.Precision);
+        Assert.AreEqual(900, plan.DefaultWalkingPathWidth, TestTolerance.Precision);
     }
 
     [TestMethod]
     public void WithoutAnyClearanceAPathHasTheModelsDefaultWidth()
     {
-        Assert.AreEqual(LayoutDrawingSettings.DefaultWalkingPathWidth, WalkingPaths.DefaultWidth(Empty()), TestTolerance.Precision);
+        Assert.AreEqual(LayoutDrawingSettings.DefaultWalkingPathWidth, Empty().DefaultWalkingPathWidth, TestTolerance.Precision);
     }
 
     [TestMethod]
     public void AWidthOfItsOwnStaysWhenTheClearanceIsChanged()
     {
-        var plan = WithClearance(Empty()).Do(WalkingPaths.Add(Along));
+        var plan = WithClearance(Empty()).Do(WalkingPathCommands.Add(Along));
         var id = plan.WalkingPaths.Single().Id;
 
-        plan = WithClearance(plan.Do(WalkingPaths.SetWidth(id, 1500)), 1000);
+        plan = WithClearance(plan.Do(WalkingPathCommands.SetWidth(id, 1500)), 1000);
 
-        Assert.AreEqual(1500, WalkingPaths.WidthOf(plan, plan.WalkingPaths.Single()), TestTolerance.Precision);
-        plan = plan.Do(WalkingPaths.SetWidth(id, null));
-        Assert.AreEqual(1000, WalkingPaths.WidthOf(plan, plan.WalkingPaths.Single()), TestTolerance.Precision);
+        Assert.AreEqual(1500, plan.WidthOf(plan.WalkingPaths.Single()), TestTolerance.Precision);
+        plan = plan.Do(WalkingPathCommands.SetWidth(id, null));
+        Assert.AreEqual(1000, plan.WidthOf(plan.WalkingPaths.Single()), TestTolerance.Precision);
     }
 
     [TestMethod]
@@ -72,10 +72,10 @@ public sealed class WalkingPathsTests
     {
         var plan = WithClearance(Empty());
 
-        var told = WalkingPaths.WithDefaultWidth(plan);
+        var told = plan.WithDefaultWalkingPathWidth();
 
         Assert.AreEqual(Clearance, told.Settings.WalkingPathWidth, TestTolerance.Precision);
-        Assert.AreSame(told, WalkingPaths.WithDefaultWidth(told), "nothing to change");
+        Assert.AreSame(told, told.WithDefaultWalkingPathWidth(), "nothing to change");
         Assert.AreEqual(LayoutDrawingSettings.DefaultWalkingPathWidth, plan.Settings.WalkingPathWidth, TestTolerance.Precision, "the plan itself isn't changed");
     }
 
@@ -85,10 +85,10 @@ public sealed class WalkingPathsTests
     [DataRow(1000, false, DisplayName = "wider than the clearance")]
     public void APathNarrowerThanTheClearanceIsAWarning(double width, bool isWarned)
     {
-        var plan = WithClearance(Empty()).Do(WalkingPaths.Add(Along));
+        var plan = WithClearance(Empty()).Do(WalkingPathCommands.Add(Along));
         var id = plan.WalkingPaths.Single().Id;
 
-        plan = plan.Do(WalkingPaths.SetWidth(id, width));
+        plan = plan.Do(WalkingPathCommands.SetWidth(id, width));
 
         var findings = LayoutCheck.Findings(plan, LayoutScene.Of(plan));
         Assert.HasCount(isWarned ? 1 : 0, findings);
@@ -104,20 +104,20 @@ public sealed class WalkingPathsTests
     [TestMethod]
     public void APathIsNotWarnedWithoutAnyClearance()
     {
-        var plan = Empty().Do(WalkingPaths.Add(Along));
+        var plan = Empty().Do(WalkingPathCommands.Add(Along));
 
-        plan = plan.Do(WalkingPaths.SetWidth(plan.WalkingPaths.Single().Id, 300));
+        plan = plan.Do(WalkingPathCommands.SetWidth(plan.WalkingPaths.Single().Id, 300));
 
-        Assert.IsEmpty(WalkingPaths.Findings(plan));
+        Assert.IsEmpty(plan.WalkingPathFindings());
     }
 
     [TestMethod]
     public void APathIsAddedLabelledAndRemoved()
     {
-        var plan = Empty().Do(WalkingPaths.Add(Along), WalkingPaths.Add(PathDrawing.Polyline([new(2000, 1000), new(2000, 4000)])));
+        var plan = Empty().Do(WalkingPathCommands.Add(Along), WalkingPathCommands.Add(PathDrawing.Polyline([new(2000, 1000), new(2000, 4000)])));
         var (first, second) = (plan.WalkingPaths[0].Id, plan.WalkingPaths[1].Id);
 
-        plan = plan.Do(WalkingPaths.SetLabel(second, "  Drivers  "), WalkingPaths.Remove(first));
+        plan = plan.Do(WalkingPathCommands.SetLabel(second, "  Drivers  "), WalkingPathCommands.Remove(first));
 
         Assert.AreEqual("Drivers", plan.WalkingPaths.Single().Label);
         Assert.AreEqual(second, plan.WalkingPaths.Single().Id);
@@ -128,7 +128,7 @@ public sealed class WalkingPathsTests
     {
         var plan = Empty();
 
-        Assert.AreSame(plan, WalkingPaths.Add(PathDrawing.Polyline([new(1000, 1000), new(1000, 1000)])).Apply(plan));
+        Assert.AreSame(plan, WalkingPathCommands.Add(PathDrawing.Polyline([new(1000, 1000), new(1000, 1000)])).Apply(plan));
     }
 
     [TestMethod]
@@ -136,7 +136,7 @@ public sealed class WalkingPathsTests
     {
         var plan = Empty();
 
-        Assert.AreSame(plan, WalkingPaths.SetWidth(7, 500).Apply(plan));
+        Assert.AreSame(plan, WalkingPathCommands.SetWidth(7, 500).Apply(plan));
     }
 
     [TestMethod]
@@ -160,7 +160,7 @@ public sealed class WalkingPathsTests
     [TestMethod]
     public void APathSnapsToAnotherPathSoThatTheyAreJoined()
     {
-        var plan = Empty().Do(WalkingPaths.Add(Along));
+        var plan = Empty().Do(WalkingPathCommands.Add(Along));
         var snap = Snapping(plan);
 
         var onIt = snap.Snap(new(2000, 1030), 50);
@@ -175,7 +175,7 @@ public sealed class WalkingPathsTests
     [TestMethod]
     public void APathIsChosenByAClickOnIt()
     {
-        var plan = WithClearance(Empty()).Do(WalkingPaths.Add(Along));
+        var plan = WithClearance(Empty()).Do(WalkingPathCommands.Add(Along));
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
@@ -192,7 +192,7 @@ public sealed class WalkingPathsTests
     {
         var plan = WithClearance(Empty());
         var a = plan.Straight();
-        plan = plan.Do(Place(a, At(1500, 900)), WalkingPaths.Add(Along));
+        plan = plan.Do(Place(a, At(1500, 900)), WalkingPathCommands.Add(Along));
         var scene = LayoutScene.Of(plan);
         var pointer = new LayoutPointer();
 
@@ -208,11 +208,11 @@ public sealed class WalkingPathsTests
     [TestMethod]
     public void AChosenPathThatIsRemovedIsNoLongerChosen()
     {
-        var plan = Empty().Do(WalkingPaths.Add(Along));
+        var plan = Empty().Do(WalkingPathCommands.Add(Along));
         var pointer = new LayoutPointer();
         pointer.SelectWalkingPath(plan.WalkingPaths.Single().Id);
 
-        plan = plan.Do(WalkingPaths.Remove(plan.WalkingPaths.Single().Id));
+        plan = plan.Do(WalkingPathCommands.Remove(plan.WalkingPaths.Single().Id));
         pointer.Refresh(plan, LayoutScene.Of(plan));
 
         Assert.IsNull(pointer.WalkingPathId);
@@ -221,7 +221,7 @@ public sealed class WalkingPathsTests
     private static SnapEngine Snapping(LayoutDrawing plan)
     {
         var snap = new SnapEngine();
-        snap.AddRange(WalkingPaths.SnapTargets(plan, LayoutScene.Of(plan), WalkingPaths.DefaultWidth(plan)));
+        snap.AddRange(plan.WalkingPathSnapTargets(LayoutScene.Of(plan), plan.DefaultWalkingPathWidth));
         return snap;
     }
 }

@@ -11,7 +11,7 @@
         @foreach (var path in Plan.WalkingPaths)
         {
             <path @key="path.Id" class="@(path.Id == SelectedWalkingPath ? "walking-path selected" : "walking-path")" data-walking-path="@path.Id" d="@SvgPath.From(path.CentreLine)"
-                  fill="none" stroke="@(path.Id == SelectedWalkingPath ? "#1b6ec2" : "#d4a72c")" stroke-width="@SvgPath.Number(WalkingPaths.WidthOf(Plan, path))" stroke-linejoin="round" />
+                  fill="none" stroke="@(path.Id == SelectedWalkingPath ? "#1b6ec2" : "#d4a72c")" stroke-width="@SvgPath.Number(Plan.WidthOf(path))" stroke-linejoin="round" />
         }
     </g>
     <g class="walking-path-centres">

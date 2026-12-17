@@ -321,8 +321,6 @@ public sealed class LayoutPlacingTests
         page.Find("#walking-path-width").Change("0.6");
         Assert.AreEqual(600, Current(page).WalkingPaths.Single().Width!.Value, 1e-6);
         Assert.HasCount(1, page.FindAll("#walking-path-narrow"));
-        context.Time.Advance(TimeSpan.FromSeconds(1));
-        page.WaitForAssertion(() => StringAssert.StartsWith(page.Find("#layout-findings li").TextContent.Trim(), "Walking path 1 is only"));
 
         page.Find("#walking-path-default-width").Change(true);
         Assert.IsNull(Current(page).WalkingPaths.Single().Width);
@@ -333,6 +331,12 @@ public sealed class LayoutPlacingTests
         Assert.IsEmpty(Current(page).WalkingPaths);
         page.Find("#undo").Click();
         Assert.HasCount(1, Current(page).WalkingPaths);
+
+        // Last, since the time that runs the checks also saves the draft, whose showing can come between finding a control and using it.
+        await page.InvokeAsync(() => canvas.PointerDown(2500, 1300, 0, 0, 0, 1, 0, "mouse"));
+        page.Find("#walking-path-width").Change("0.6");
+        context.Time.Advance(TimeSpan.FromSeconds(1));
+        page.WaitForAssertion(() => StringAssert.StartsWith(page.Find("#layout-findings li").TextContent.Trim(), "Walking path 1 is only"));
     }
 
     [TestMethod]
