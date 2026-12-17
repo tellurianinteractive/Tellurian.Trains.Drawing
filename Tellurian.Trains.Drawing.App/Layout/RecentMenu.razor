@@ -2,13 +2,38 @@
 @inject DrawingDocuments Documents
 @inject DraftCleanup Cleanup
 @inject NavigationManager Navigation
-@inject BrowserDialogs Dialogs
 @using Tellurian.Trains.Drawing.App.Pages
 
 @* The Recent menu of the top bar, on every page: the drafts, most recently changed first, so that the drawing worked on last,
-   such as a layout drawing left for a module, is one choice away; the files opened lately; and forgetting those files, or throwing all drafts away. It
-   stays open when something goes wrong, to tell what. *@
+   such as a layout drawing left for a module, is one choice away, and the files opened lately; first, forgetting all but the
+   latest of those files, and throwing drafts away, those with unsaved changes only when asked to. It stays open when
+   something goes wrong, to tell what. *@
 <DrawingMenu @ref="_menu" Id="recent-menu" Label="@T["RecentMenu"]" KeepsOpen="true" Opened="LoadAsync">
+    <div class="menu-items">
+        <button type="button" class="menu-item" id="clear-recent-files" disabled="@(_recent is not { Count: > 0 })" aria-expanded="@(_form == Form.ClearRecent ? "true" : "false")" @onclick="() => Toggle(Form.ClearRecent)">@T["ClearRecent"]</button>
+        @if (_form == Form.ClearRecent)
+        {
+            <div class="menu-form" id="clear-recent-form">
+                <label class="inline"><span>@T["KeepRecentFiles"]</span> <input type="number" id="keep-recent" min="0" max="@RecentFiles.MaxCount" step="1" @bind="_keep" /></label>
+                <div class="pane-buttons">
+                    <BusyButton Busy="_busy" Key="clear-recent" id="confirm-clear-recent" OnClick="ClearRecentAsync">@T["Clear"]</BusyButton>
+                    <button type="button" id="cancel-clear-recent" @onclick="() => _form = Form.None">@T["Cancel"]</button>
+                </div>
+            </div>
+        }
+        <button type="button" class="menu-item" id="remove-drafts" disabled="@(_drafts is not { Count: > 0 })" aria-expanded="@(_form == Form.RemoveDrafts ? "true" : "false")" @onclick="() => Toggle(Form.RemoveDrafts)">@T["RemoveDrafts"]</button>
+        @if (_form == Form.RemoveDrafts)
+        {
+            <div class="menu-form" id="remove-drafts-form">
+                <label class="inline"><input type="checkbox" id="remove-unsaved" @bind="_includeUnsaved" /> @T["AlsoUnsavedDrafts"]</label>
+                <div class="pane-buttons">
+                    <BusyButton Busy="_busy" Key="remove-drafts" id="confirm-remove-drafts" OnClick="RemoveDraftsAsync">@T["Remove"]</BusyButton>
+                    <button type="button" id="cancel-remove-drafts" @onclick="() => _form = Form.None">@T["Cancel"]</button>
+                </div>
+            </div>
+        }
+        <hr />
+    </div>
     <div class="menu-items" id="recent-drafts" role="group" aria-label="@T["Drafts"]">
         <p class="menu-heading">@T["Drafts"]</p>
         @if (_drafts is { Count: > 0 })
@@ -47,11 +72,6 @@
             <p class="menu-empty">@T["NoRecentFiles"]</p>
         }
     </div>
-    <div class="menu-items">
-        <hr />
-        <BusyButton Busy="_busy" Key="clear-recent" Class="menu-item" id="clear-recent-files" Disabled="@(_recent is not { Count: > 0 })" OnClick="ClearRecentAsync">@T["ClearRecentFiles"]</BusyButton>
-        <BusyButton Busy="_busy" Key="discard-all" Class="menu-item" id="discard-all-drafts" Disabled="@(_drafts is not { Count: > 0 })" OnClick="DiscardAllAsync">@T["DiscardAllDrafts"]</BusyButton>
-    </div>
     @if (_message is not null)
     {
         <p class="error" role="alert">@_message</p>
@@ -77,11 +97,15 @@
     private IReadOnlyList<RecentFile>? _recent;
     private IReadOnlyList<ImportProblem> _problems = [];
     private string? _message;
+    private Form _form;
+    private int _keep = DraftCleanup.DefaultRecentFilesKept;
+    private bool _includeUnsaved;
 
     private async Task LoadAsync()
     {
         _message = null;
         _problems = [];
+        _form = Form.None;
         try
         {
             _drafts = await Workbench.GetDraftsAsync();
@@ -125,13 +149,16 @@
         }
     }
 
+    private void Toggle(Form form) => _form = _form == form ? Form.None : form;
+
     private async Task ClearRecentAsync()
     {
         _message = null;
         try
         {
-            await Cleanup.ClearRecentFilesAsync();
-            _recent = [];
+            await Cleanup.ClearRecentFilesAsync(_keep);
+            _recent = await Workbench.GetRecentFilesAsync();
+            _form = Form.None;
         }
         catch (StorageException ex)
         {
@@ -139,23 +166,27 @@
         }
     }
 
-    private async Task DiscardAllAsync()
+    private async Task RemoveDraftsAsync()
     {
         _message = null;
-        if (_drafts is not { Count: > 0 } drafts) return;
-        var unsaved = drafts.Count(d => d.HasUnsavedChanges);
-        if (unsaved > 0 && !await Dialogs.ConfirmAsync(T.Format("DiscardAllUnsaved", unsaved))) return;
         try
         {
-            await Cleanup.DiscardAllAsync();
-            _drafts = [];
-            Close();
+            var removed = await Cleanup.RemoveDraftsAsync(_includeUnsaved);
+            _drafts = await Workbench.GetDraftsAsync();
+            _form = Form.None;
+            _includeUnsaved = false;
             // The page of a draft that is gone can't stay.
-            if (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("drawing/", StringComparison.Ordinal)) Navigation.NavigateTo(Home.Url);
+            if (Navigation.ToBaseRelativePath(Navigation.Uri) is var path && removed.Any(id => path.StartsWith(DrawingPage.Url(id), StringComparison.OrdinalIgnoreCase)))
+            {
+                Close();
+                Navigation.NavigateTo(Home.Url);
+            }
         }
         catch (StorageException ex)
         {
             _message = T.Format("StorageError", ex.Message);
         }
     }
+
+    private enum Form { None, ClearRecent, RemoveDrafts }
 }

@@ -46,7 +46,7 @@ public sealed class RecentMenuTests
         Assert.Contains("Meeting", items[0].TextContent);
         Assert.IsNotNull(items[0].QuerySelector(".unsaved"));
         Assert.IsNull(items[1].QuerySelector(".unsaved"));
-        Assert.IsFalse(menu.Find("#discard-all-drafts").HasAttribute("disabled"));
+        Assert.IsFalse(menu.Find("#remove-drafts").HasAttribute("disabled"));
     }
 
     [TestMethod]
@@ -58,7 +58,7 @@ public sealed class RecentMenuTests
 
         Assert.AreEqual("There is no work in progress.", menu.Find("#recent-drafts .menu-empty").TextContent);
         Assert.AreEqual("No files opened yet.", menu.Find("#recent-files .menu-empty").TextContent);
-        Assert.IsTrue(menu.Find("#discard-all-drafts").HasAttribute("disabled"));
+        Assert.IsTrue(menu.Find("#remove-drafts").HasAttribute("disabled"));
     }
 
     [TestMethod]
@@ -92,54 +92,64 @@ public sealed class RecentMenuTests
     }
 
     [TestMethod]
-    public void DiscardAllThrowsAwayEveryDraftAndTheStartPageShowsIt()
+    public void ClearingAndRemovingComeFirst()
+    {
+        using var context = new AppTestContext();
+
+        var items = Open(context).FindAll("#recent-menu-panel button.menu-item, #recent-menu-panel a.menu-item");
+
+        Assert.AreEqual(("clear-recent-files", "remove-drafts"), (items[0].Id, items[1].Id));
+        Assert.AreEqual(("Clear recent…", "Remove drafts…"), (items[0].TextContent, items[1].TextContent));
+    }
+
+    [TestMethod]
+    public void RemoveDraftsKeepsThoseWithUnsavedChangesUnlessAskedTo()
     {
         using var context = new AppTestContext();
         Guid unsaved = Guid.NewGuid(), saved = Guid.NewGuid();
         context.Workbench.Drafts[unsaved] = new() { Id = unsaved, Kind = DrawingFileKind.Module, Name = "A", Json = "{}", HasUnsavedChanges = true, Modified = context.Time.GetUtcNow() };
         context.Workbench.Drafts[saved] = new() { Id = saved, Kind = DrawingFileKind.Layout, Name = "B", Json = "{}", Modified = context.Time.GetUtcNow() };
-        var confirm = context.JSInterop.Setup<bool>("confirm", _ => true);
-        confirm.SetResult(false);
         var home = context.Render<Home>();
-
         var menu = Open(context);
-        menu.Find("#discard-all-drafts").Click();
-        Assert.HasCount(2, context.Workbench.Drafts, "Declined: the drafts are kept.");
 
-        confirm.SetResult(true);
-        menu.Find("#discard-all-drafts").Click();
+        menu.Find("#remove-drafts").Click();
+        Assert.IsFalse(menu.Find("#remove-unsaved").HasAttribute("checked"), "unchecked at first");
+        menu.Find("#confirm-remove-drafts").Click();
 
-        Assert.IsEmpty(context.Workbench.Drafts);
+        menu.WaitForAssertion(() => CollectionAssert.AreEqual(new[] { unsaved }, context.Workbench.Drafts.Keys.ToArray()));
+        Assert.IsEmpty(menu.FindAll("#remove-drafts-form"));
+        menu.Find("#remove-drafts").Click();
+        menu.Find("#remove-unsaved").Change(true);
+        menu.Find("#confirm-remove-drafts").Click();
+
+        menu.WaitForAssertion(() => Assert.IsEmpty(context.Workbench.Drafts));
+        Assert.IsEmpty(context.JSInterop.Invocations.Where(i => i.Identifier == "confirm"), "the check box is the question");
         home.WaitForAssertion(() => Assert.IsNotNull(home.Find(".drafts .empty")));
     }
 
     [TestMethod]
-    public void DiscardAllAsksNothingWhenAllAreSaved()
+    public void ClearRecentKeepsTheChosenNumberOfLatestFilesAndTheDrafts()
     {
         using var context = new AppTestContext();
         var id = Guid.NewGuid();
         context.Workbench.Drafts[id] = new() { Id = id, Kind = DrawingFileKind.Module, Name = "A", Json = "{}", Modified = context.Time.GetUtcNow() };
-
-        var menu = Open(context);
-        menu.Find("#discard-all-drafts").Click();
-
-        Assert.IsEmpty(context.Workbench.Drafts);
-        Assert.IsEmpty(context.JSInterop.Invocations.Where(i => i.Identifier == "confirm"));
-    }
-
-    [TestMethod]
-    public void ClearRecentFilesForgetsThemButKeepsTheDrafts()
-    {
-        using var context = new AppTestContext();
-        var id = Guid.NewGuid();
-        context.Workbench.Drafts[id] = new() { Id = id, Kind = DrawingFileKind.Module, Name = "A", Json = "{}", Modified = context.Time.GetUtcNow() };
-        context.Workbench.Recent.Add(new RecentFile { Id = Guid.NewGuid(), Kind = DrawingFileKind.Locality, Name = "Club hall", FileName = "club.tdhall", Used = context.Time.GetUtcNow() });
+        for (var n = 1; n <= 12; n++)
+            context.Workbench.Recent.Add(new RecentFile { Id = Guid.NewGuid(), Kind = DrawingFileKind.Locality, Name = $"Hall {n}", FileName = $"hall{n}.locality.json", Used = context.Time.GetUtcNow().AddMinutes(-n) });
+        var latest = context.Workbench.Recent.Take(DraftCleanup.DefaultRecentFilesKept).Select(f => f.Id).ToArray();
 
         var menu = Open(context);
         menu.Find("#clear-recent-files").Click();
+        Assert.AreEqual("10", menu.Find("#keep-recent").GetAttribute("value"));
+        menu.Find("#confirm-clear-recent").Click();
 
-        Assert.IsEmpty(context.Workbench.Recent);
+        menu.WaitForAssertion(() => CollectionAssert.AreEqual(latest, context.Workbench.Recent.Select(f => f.Id).ToArray()));
         Assert.HasCount(1, context.Workbench.Drafts);
+
+        menu.Find("#clear-recent-files").Click();
+        menu.Find("#keep-recent").Change(0);
+        menu.Find("#confirm-clear-recent").Click();
+
+        menu.WaitForAssertion(() => Assert.IsEmpty(context.Workbench.Recent));
         Assert.AreEqual("No files opened yet.", menu.Find("#recent-files .menu-empty").TextContent);
         Assert.IsTrue(menu.Find("#clear-recent-files").HasAttribute("disabled"));
     }

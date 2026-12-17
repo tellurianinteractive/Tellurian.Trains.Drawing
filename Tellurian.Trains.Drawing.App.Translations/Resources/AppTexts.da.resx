@@ -974,5 +974,10 @@
   <data name="ImportModuleMenu" xml:space="preserve"><value>Modul (DXF)…</value></data>
   <data name="ImportEndProfileMenu" xml:space="preserve"><value>Endeprofil (DXF)…</value></data>
   <data name="ImportRegistryMenu" xml:space="preserve"><value>Modulregistret…</value></data>
-  <data name="ClearRecentFiles" xml:space="preserve"><value>Ryd seneste filer</value></data>
+  <data name="ClearRecent" xml:space="preserve"><value>Ryd seneste…</value></data>
+  <data name="KeepRecentFiles" xml:space="preserve"><value>Antal seneste filer, der beholdes</value></data>
+  <data name="Clear" xml:space="preserve"><value>Ryd</value></data>
+  <data name="RemoveDrafts" xml:space="preserve"><value>Fjern kladder…</value></data>
+  <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Også kladder med ikke-gemte ændringer</value></data>
+  <data name="Remove" xml:space="preserve"><value>Fjern</value></data>
 </root>

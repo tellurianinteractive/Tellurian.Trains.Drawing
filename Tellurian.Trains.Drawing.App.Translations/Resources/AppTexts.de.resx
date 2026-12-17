@@ -974,5 +974,10 @@
   <data name="ImportModuleMenu" xml:space="preserve"><value>Modul (DXF)…</value></data>
   <data name="ImportEndProfileMenu" xml:space="preserve"><value>Endprofil (DXF)…</value></data>
   <data name="ImportRegistryMenu" xml:space="preserve"><value>Modulregister…</value></data>
-  <data name="ClearRecentFiles" xml:space="preserve"><value>Zuletzt verwendete Dateien leeren</value></data>
+  <data name="ClearRecent" xml:space="preserve"><value>Zuletzt verwendete leeren…</value></data>
+  <data name="KeepRecentFiles" xml:space="preserve"><value>Anzahl der zuletzt verwendeten Dateien, die bleiben</value></data>
+  <data name="Clear" xml:space="preserve"><value>Leeren</value></data>
+  <data name="RemoveDrafts" xml:space="preserve"><value>Entwürfe entfernen…</value></data>
+  <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Auch Entwürfe mit ungespeicherten Änderungen</value></data>
+  <data name="Remove" xml:space="preserve"><value>Entfernen</value></data>
 </root>
