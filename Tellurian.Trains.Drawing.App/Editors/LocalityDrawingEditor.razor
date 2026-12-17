@@ -34,7 +34,7 @@
             <TextField Label="@T["Name"]" Value="@locality.Name" ValueChanged="v => { if (!string.IsNullOrWhiteSpace(v)) Apply(LocalityDrawingCommands.SetProperties(h => h.With(edited => edited.Name = v.Trim()))); }" />
             <TextField Label="@T["LocalityDrawingAddress"]" Value="@locality.Address" ValueChanged="v => Apply(LocalityDrawingCommands.SetProperties(h => h.With(edited => edited.Address = Trimmed(v))))" />
             <TextField Label="@T["Field_Note"]" Value="@locality.Note" ValueChanged="v => Apply(LocalityDrawingCommands.SetProperties(h => h.With(edited => edited.Note = Trimmed(v))))" />
-            <NumberField Label="@T["MinimumAisleWidth"]" Help="@T.Help("MinimumAisleWidth")" Value="locality.MinimumAisleWidth ?? 0" Min="0" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+            <NumberField Label="@T["MinimumAisleWidth"]" Help="@T.Help("MinimumAisleWidth")" Value="locality.MinimumAisleWidth ?? 0" Min="0" Decimals="1" InCentimetres="true" InvalidText="@T["InvalidNumber"]"
                          ValueChanged="v => Apply(LocalityDrawingCommands.SetProperties(h => h.With(edited => edited.MinimumAisleWidth = v > 0 ? v : null)))" />
             <RevisionLogList Log="RevisionLog" Title="@T["RevisionLog"]" EmptyText="@T["NoRevisions"]" />
         </Properties>
@@ -469,7 +469,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        var locality = DrawingFileSerializer.DeserializeLocalityDrawing(Draft.Json);
+        var locality = DrawingFileSerializer.DeserializeLocalityDrawing(Draft.Json).WithAisleWidthTypedAsCentimetres();
         _document = new(locality, comparer: LocalityDrawingContentComparer.Comparer);
         var bounds = locality.Outline.ToPath().Bounds;
         _view = Viewport.Fit(bounds.Inflated(Math.Max(bounds.Width, bounds.Height) * MarginPerExtent), 800, 500);

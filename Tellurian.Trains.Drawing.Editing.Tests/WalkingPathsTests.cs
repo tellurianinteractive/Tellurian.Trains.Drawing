@@ -1,3 +1,4 @@
+using Tellurian.Trains.Drawing.Editing.LocalityDrawings;
 using Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 using Tellurian.Trains.Drawing.Editing.Snapping;
 using static Tellurian.Trains.Drawing.Editing.LayoutDrawings.LayoutPlanCommands;
@@ -81,6 +82,21 @@ public sealed class WalkingPathsTests
         Assert.AreEqual(700, fixedPlan.FindWalkingPath(wide)!.Width!.Value, TestTolerance.Precision);
         Assert.AreEqual(1_500, fixedPlan.FindWalkingPath(right)!.Width!.Value, TestTolerance.Precision, "less than 2 m was typed in metres");
         Assert.AreSame(fixedPlan, fixedPlan.WithWidthsTypedAsCentimetres(), "nothing more to change");
+    }
+
+    [TestMethod]
+    public void ALocalityAisleWidthTypedInCentimetresIsMadeWhatWasMeant()
+    {
+        var plan = WithClearance(Empty(), null);
+        plan.Locality = plan.Locality.With(l => l.MinimumAisleWidth = 90_000);
+
+        var fixedPlan = plan.WithWidthsTypedAsCentimetres();
+
+        Assert.AreEqual(900, fixedPlan.Locality.MinimumAisleWidth!.Value, TestTolerance.Precision);
+        Assert.AreEqual(900, fixedPlan.Clearance!.Value, TestTolerance.Precision);
+        Assert.AreEqual(90_000, plan.Locality.MinimumAisleWidth!.Value, TestTolerance.Precision, "the plan itself isn't changed");
+        var right = plan.Locality.With(l => l.MinimumAisleWidth = 1_200);
+        Assert.AreSame(right, right.WithAisleWidthTypedAsCentimetres(), "less than 2 m was typed in metres");
     }
 
     [TestMethod]

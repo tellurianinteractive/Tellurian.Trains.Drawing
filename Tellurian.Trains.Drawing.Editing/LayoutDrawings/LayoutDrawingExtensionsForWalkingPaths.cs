@@ -1,3 +1,5 @@
+using Tellurian.Trains.Drawing.Editing.Input;
+using Tellurian.Trains.Drawing.Editing.LocalityDrawings;
 using Tellurian.Trains.Drawing.Editing.Snapping;
 using Tellurian.Trains.Models.Drawings.Geometry;
 
@@ -15,15 +17,6 @@ public static class LayoutDrawingExtensionsForWalkingPaths
 
     /// <summary>How sharp a corner of a module may be for that place to be snapped to, degrees: around a sharper one it is far off.</summary>
     private const double LargestCornerTurn = 120;
-
-    /// <summary>
-    /// The least width, mm, that tells an aisle or walking path width typed in centimetres into the field that took metres up to
-    /// 0.27.0: 80 meant 80 cm, not 80 m. No aisle is 2 m or wider.
-    /// </summary>
-    public const double LeastWidthTypedAsCentimetres = 2000;
-
-    /// <summary>How much too wide such a width is: metres taken for centimetres.</summary>
-    private const double CentimetresPerMetre = 100;
 
     extension(LayoutDrawing plan)
     {
@@ -64,17 +57,17 @@ public static class LayoutDrawingExtensionsForWalkingPaths
         }
 
         /// <summary>
-        /// This layout drawing, or a copy of it, with the minimum clearance and the widths of walking paths that were typed in
-        /// centimetres into the fields that took metres (<see cref="LeastWidthTypedAsCentimetres"/>) made what was meant.
+        /// This layout drawing, or a copy of it, with the minimum clearance, that of its locality and the widths of walking paths
+        /// that were typed in centimetres into the fields that took metres (<see cref="CentimetreWidths"/>) made what was meant.
         /// </summary>
         public LayoutDrawing WithWidthsTypedAsCentimetres()
         {
-            static bool IsTypedAsCentimetres(double? width) => width >= LeastWidthTypedAsCentimetres;
-            if (!IsTypedAsCentimetres(plan.Settings.MinimumClearance) && !plan.WalkingPaths.Any(p => IsTypedAsCentimetres(p.Width))) return plan;
+            if (!CentimetreWidths.IsTypedAsCentimetres(plan.Settings.MinimumClearance) && !CentimetreWidths.IsTypedAsCentimetres(plan.Locality.MinimumAisleWidth)
+                && !plan.WalkingPaths.Any(p => CentimetreWidths.IsTypedAsCentimetres(p.Width))) return plan;
             var edited = plan.EditedPlan();
-            if (IsTypedAsCentimetres(edited.Settings.MinimumClearance))
-                edited.Settings = edited.Settings with { MinimumClearance = edited.Settings.MinimumClearance / CentimetresPerMetre };
-            foreach (var path in edited.WalkingPaths.Where(p => IsTypedAsCentimetres(p.Width))) path.Width /= CentimetresPerMetre;
+            edited.Settings = edited.Settings with { MinimumClearance = CentimetreWidths.Meant(edited.Settings.MinimumClearance) };
+            edited.Locality = edited.Locality.WithAisleWidthTypedAsCentimetres();
+            foreach (var path in edited.WalkingPaths) path.Width = CentimetreWidths.Meant(path.Width);
             return edited.WithDefaultWalkingPathWidth();
         }
 
