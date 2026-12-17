@@ -5,7 +5,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// <summary>
 /// Finds modules in the collection of a layout drawing by what is typed: every word must be found in what the module is
 /// called, its designation, name, package, owners or the name or signature of its operation location, in any case and
-/// with or without accents, so that "salsborg" finds "HLin 0001 Salsborg förgrening".
+/// with or without accents, so that "salsborg" finds "Px02 0001 Salsborg förgrening".
 /// </summary>
 public static class LayoutModuleSearch
 {

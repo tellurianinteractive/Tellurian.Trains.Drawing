@@ -66,7 +66,7 @@ public sealed class LayoutLabelsTests
     {
         var plan = Grimslöv();
         var scene = LayoutScene.Of(plan);
-        var label = scene.Labels[0];
+        var label = scene.Labels.First(l => !l.IsPlacedByHand);
         var pointer = new LayoutPointer();
         var from = label.Box.Center;
         var to = from + new Vector(1000, 500);

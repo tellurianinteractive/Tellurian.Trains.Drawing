@@ -1616,7 +1616,7 @@
         "revision": 0,
         "revisionLog": [
           {
-            "name": "Toni",
+            "name": "Editor 1",
             "date": "2026-12-03"
           },
           {
@@ -4410,7 +4410,7 @@
             "date": "2026-11-29"
           },
           {
-            "name": "Toni",
+            "name": "Editor 1",
             "date": "2026-11-26"
           }
         ]
@@ -9423,7 +9423,7 @@
         "revision": 2,
         "revisionLog": [
           {
-            "name": "Fredrik Pettersson",
+            "name": "Editor 2",
             "date": "2026-11-17"
           }
         ]

@@ -6,14 +6,14 @@ namespace Tellurian.Trains.Drawing.Editing.Tests;
 [TestClass]
 public sealed class LayoutModuleSearchTests
 {
-    /// <summary>A module whose title is its designation and location, "HLin 0001 Salsborg förgrening", not its name.</summary>
+    /// <summary>A module whose title is its designation and location, "Px02 0001 Salsborg förgrening", not its name.</summary>
     private static Module Salsborg => new()
     {
         Name = "Salsborgs förgrening",
-        Prefix = "HLin",
+        Prefix = "Px02",
         Number = 1,
         PackageLabel = "Södra",
-        ModuleOwners = "Hugo Lindahl",
+        ModuleOwners = "Owner 1",
         OperationLocation = new Station { Name = "Salsborg förgrening", Signature = "Sgf" },
     };
 
@@ -26,10 +26,10 @@ public sealed class LayoutModuleSearchTests
 
     [TestMethod]
     [DataRow("salsborgs", DisplayName = "name")]
-    [DataRow("hlin 0001", DisplayName = "designation")]
+    [DataRow("px02 0001", DisplayName = "designation")]
     [DataRow("SGF", DisplayName = "signature")]
     [DataRow("södra", DisplayName = "package")]
-    [DataRow("lindahl", DisplayName = "owner")]
+    [DataRow("owner 1", DisplayName = "owner")]
     [DataRow("forgrening", DisplayName = "without accents")]
     [DataRow("grening sals", DisplayName = "words in any order")]
     public void IsFoundByWhatItIsCalled(string text) => Assert.IsTrue(LayoutModuleSearch.Matches(Salsborg, text));

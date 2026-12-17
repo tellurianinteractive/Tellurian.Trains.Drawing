@@ -2,7 +2,7 @@
   "format": "tellurian-drawing",
   "kind": "HallPlan",
   "schemaVersion": 3,
-  "appVersion": "0.25.1",
+  "appVersion": "0.26.2",
   "content": {
     "id": "762250c4-b3a4-4fb9-8dcd-c460d98986c0",
     "name": "Grimsl\u00F6v H0",
@@ -1655,11 +1655,11 @@
           "module": {
             "id": "40009508-b7cb-4e65-9226-ba5316d312a5",
             "name": "Berget sammansatt",
-            "prefix": "FPet",
+            "prefix": "Px01",
             "number": 7261,
             "hasFremoDesignation": true,
             "configurationLabel": "1",
-            "moduleOwners": "Fredrik Pettersson",
+            "moduleOwners": "Owner 8",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -1978,7 +1978,7 @@
             "id": "bbcd3f76-9e99-40f5-927f-657903a756b7",
             "name": "Charlottendal",
             "packageLabel": "Cda",
-            "moduleOwners": "Casper Winsnes",
+            "moduleOwners": "Owner 5",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -4282,8 +4282,8 @@
           "module": {
             "id": "d3d2e340-d82c-432e-9dbd-471a0cb0ac65",
             "name": "Devsj\u00F6",
-            "prefix": "\u00C5Nor",
-            "moduleOwners": "\u00C5ke Nordin",
+            "prefix": "Px07",
+            "moduleOwners": "Owner 26",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -5037,7 +5037,7 @@
           "module": {
             "id": "45e67d94-ce5b-4234-b0f4-63b88f915ab9",
             "name": "D\u00F6dskalle \u00D6st",
-            "moduleOwners": "Per-Agne Manfredsson",
+            "moduleOwners": "Owner 19",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -5267,7 +5267,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "D\u00F6dskalle \u00D6st",
-                  "moduleOwners": "Per-Agne Manfredsson",
+                  "moduleOwners": "Owner 19",
                   "standard": "FREMO/H0-RE",
                   "straight": 250,
                   "length": 250,
@@ -5303,7 +5303,7 @@
           "module": {
             "id": "8314671f-4243-4f26-a287-7e161456a4ce",
             "name": "D\u00F6dskalle V\u00E4st",
-            "moduleOwners": "Per-Agne Manfredsson",
+            "moduleOwners": "Owner 19",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -5533,7 +5533,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "D\u00F6dskalle V\u00E4st",
-                  "moduleOwners": "Per-Agne Manfredsson",
+                  "moduleOwners": "Owner 19",
                   "standard": "FREMO/H0-RE",
                   "straight": 250,
                   "length": 250,
@@ -5569,7 +5569,7 @@
           "module": {
             "id": "92b23da8-54b8-4879-a9cc-685e74879b79",
             "name": "Dubbelduckunder",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -5792,7 +5792,7 @@
           "module": {
             "id": "6410df63-df34-40cd-9a04-7528b5423bdd",
             "name": "Dubbelsp\u00E5rig bro \u00F6ver liten flod",
-            "moduleOwners": "Christer Kedstr\u00F6m",
+            "moduleOwners": "Owner 6",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -6008,7 +6008,7 @@
           "module": {
             "id": "72aafce3-60b0-4f2e-81dc-141699920258",
             "name": "Dubbelsp\u00E5rsbro",
-            "moduleOwners": "Oscar Abrahamsson",
+            "moduleOwners": "Owner 18",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -6390,7 +6390,7 @@
           "module": {
             "id": "3ff01aed-8dcf-48a0-846e-ce6882607fb1",
             "name": "Duckunder bro",
-            "moduleOwners": "Lars Nordlander",
+            "moduleOwners": "Owner 15",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -6633,7 +6633,7 @@
           "module": {
             "id": "972c039c-da47-4a69-bc3c-f9f405524f1f",
             "name": "Elisabethtown",
-            "moduleOwners": "Christer Kedstr\u00F6m",
+            "moduleOwners": "Owner 6",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -6658,7 +6658,13 @@
             "functionalState": 5,
             "landscapeState": 6,
             "note": "\u00C4ndrar kr\u00E4ver infartsmoduler.",
-            "revisionLog": [],
+            "revision": 1,
+            "revisionLog": [
+              {
+                "name": "Stefan",
+                "date": "2026-12-15"
+              }
+            ],
             "externalReferences": {
               "moduleRegistry": {
                 "moduleId": 637
@@ -6669,21 +6675,27 @@
                 {
                   "label": "A",
                   "direction": "Left",
-                  "plateId": 2,
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 1,
                   "pose": {
-                    "x": 0,
-                    "y": 0,
-                    "heading": -180
+                    "x": 3000,
+                    "y": -175,
+                    "heading": 0
                   }
                 },
                 {
                   "label": "B",
                   "direction": "Right",
-                  "plateId": 1,
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 2,
                   "pose": {
-                    "x": 3000,
-                    "y": 0,
-                    "heading": 0
+                    "x": 0,
+                    "y": -175,
+                    "heading": -180
                   }
                 }
               ],
@@ -6692,19 +6704,21 @@
                   "id": 1,
                   "pose": {
                     "x": 3000,
-                    "y": 0,
+                    "y": -175,
                     "heading": 0
                   },
-                  "width": 550
+                  "width": 600,
+                  "isInternal": true
                 },
                 {
                   "id": 2,
                   "pose": {
                     "x": 0,
-                    "y": 0,
+                    "y": -175,
                     "heading": -180
                   },
-                  "width": 550
+                  "width": 600,
+                  "isInternal": true
                 }
               ],
               "sides": [
@@ -6715,28 +6729,14 @@
                   "path": {
                     "start": {
                       "x": 3000,
-                      "y": 275
+                      "y": 125
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
-                          "x": 3000,
-                          "y": 625
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
                           "x": 0,
-                          "y": 625
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 0,
-                          "y": 275
+                          "y": 125
                         }
                       }
                     ]
@@ -6749,28 +6749,14 @@
                   "path": {
                     "start": {
                       "x": 0,
-                      "y": -275
+                      "y": -475
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
-                          "x": 0,
-                          "y": -475
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
                           "x": 3000,
                           "y": -475
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 3000,
-                          "y": -275
                         }
                       }
                     ]
@@ -6783,42 +6769,21 @@
                   "outline": {
                     "start": {
                       "x": 3000,
-                      "y": -275
+                      "y": -475
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
                           "x": 3000,
-                          "y": 275
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 3000,
-                          "y": 625
+                          "y": 125
                         }
                       },
                       {
                         "type": "line",
                         "end": {
                           "x": 0,
-                          "y": 625
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 0,
-                          "y": 275
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 0,
-                          "y": -275
+                          "y": 125
                         }
                       },
                       {
@@ -6833,13 +6798,6 @@
                         "end": {
                           "x": 3000,
                           "y": -475
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 3000,
-                          "y": -275
                         }
                       }
                     ],
@@ -6849,25 +6807,6 @@
               ],
               "internalJoints": [],
               "trackElements": [
-                {
-                  "type": "flex",
-                  "path": {
-                    "start": {
-                      "x": 0,
-                      "y": 125
-                    },
-                    "steps": [
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 3000,
-                          "y": 125
-                        }
-                      }
-                    ]
-                  },
-                  "id": 1
-                },
                 {
                   "type": "flex",
                   "path": {
@@ -6979,7 +6918,7 @@
           "module": {
             "id": "3ad725e2-25ec-4c27-aaaa-48339b413a88",
             "name": "Elisabethtown infart h\u00F6ger",
-            "moduleOwners": "Christer Kedstr\u00F6m",
+            "moduleOwners": "Owner 6",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -7203,8 +7142,9 @@
         {
           "id": 12,
           "module": {
+            "id": "1b4852d8-aae3-4897-ae2b-67645e010664",
             "name": "Elisabethtown infart v\u00E4nster",
-            "moduleOwners": "Christer Kedstr\u00F6m",
+            "moduleOwners": "Owner 6",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -7217,15 +7157,203 @@
             "addOns": [],
             "representsFromYear": 1950,
             "representsUptoYear": 2024,
-            "numberOfThroughTracks": 1,
             "isStandAlone": true,
             "functionalState": 5,
             "landscapeState": 5,
+            "revision": 1,
             "revisionLog": [],
             "externalReferences": {
               "moduleRegistry": {
                 "moduleId": 813
               }
+            },
+            "drawing": {
+              "exits": [
+                {
+                  "label": "A",
+                  "direction": "Left",
+                  "endProfile": {
+                    "id": "b943e7ca-172d-57da-b26d-2579ea55d822",
+                    "name": "1A00H"
+                  },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 1,
+                  "pose": {
+                    "x": 625,
+                    "y": 50,
+                    "heading": 0
+                  }
+                },
+                {
+                  "label": "B",
+                  "direction": "Right",
+                  "plateId": 2,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": -180
+                  }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 625,
+                    "y": 50,
+                    "heading": 0
+                  },
+                  "width": 500
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": -180
+                  },
+                  "width": 600
+                }
+              ],
+              "sides": [
+                {
+                  "fromPlate": 1,
+                  "toPlate": 2,
+                  "mode": "Custom",
+                  "path": {
+                    "start": {
+                      "x": 625,
+                      "y": 300
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 300
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fromPlate": 2,
+                  "toPlate": 1,
+                  "mode": "Custom",
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": -300
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 625,
+                          "y": -200
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "sections": [
+                {
+                  "label": "1",
+                  "outline": {
+                    "start": {
+                      "x": 625,
+                      "y": -200
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 625,
+                          "y": 300
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 300
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": -300
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 625,
+                          "y": -200
+                        }
+                      }
+                    ],
+                    "isClosed": true
+                  }
+                }
+              ],
+              "internalJoints": [],
+              "trackElements": [
+                {
+                  "type": "flex",
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": 50
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 625,
+                          "y": 50
+                        }
+                      }
+                    ]
+                  },
+                  "id": 1
+                },
+                {
+                  "type": "flex",
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": 110
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 128,
+                          "y": 110
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 448.7576,
+                          "y": 50
+                        }
+                      }
+                    ]
+                  },
+                  "id": 2
+                }
+              ],
+              "crossingSlips": [],
+              "operatorSpaces": [],
+              "publicSides": [],
+              "duckUnderAreas": [],
+              "labels": []
             }
           },
           "externalReferences": {
@@ -7239,7 +7367,7 @@
           "module": {
             "id": "bcc722a1-59dc-4add-aacd-445ddb2d8619",
             "name": "Esset",
-            "moduleOwners": "Benny Tj\u00E4der",
+            "moduleOwners": "Owner 4",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -7647,7 +7775,7 @@
           "module": {
             "id": "125c8e65-64da-4543-a535-650b4b69e714",
             "name": "F\u00E5gelby",
-            "moduleOwners": "Staffan Wiman",
+            "moduleOwners": "Owner 21",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -8040,7 +8168,7 @@
           "module": {
             "id": "9ba70dc5-3496-4998-9b44-1599e5becf11",
             "name": "Ferdinand Lundquist",
-            "moduleOwners": "Sven Edelberg, Bengt Andr\u00E9n",
+            "moduleOwners": "Owner 23, Owner 2",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -8395,7 +8523,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Ferdinand Lundquist",
-                  "moduleOwners": "Sven Edelberg, Bengt Andr\u00E9n",
+                  "moduleOwners": "Owner 23, Owner 2",
                   "standard": "MMM-2R",
                   "straight": 2400,
                   "length": 2400,
@@ -8433,7 +8561,7 @@
             "id": "4901dadd-800d-4a26-a8b8-e7d8ece3cb4a",
             "name": "FREMO-MMM 1",
             "packageLabel": "FREMO-MMM",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -8664,7 +8792,7 @@
             "id": "bfd6548b-6fcb-4cc4-b60f-960e913977cc",
             "name": "FREMO-MMM 2",
             "packageLabel": "FREMO-MMM",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -8894,10 +9022,10 @@
           "module": {
             "id": "2234a0b2-b0ec-42ad-ac9e-e3b9432e8ba7",
             "name": "G\u00E5rden",
-            "prefix": "RoSp",
+            "prefix": "Px04",
             "number": 7308,
             "hasFremoDesignation": true,
-            "moduleOwners": "Roland Sp\u00E5ngberg",
+            "moduleOwners": "Owner 20",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -9646,7 +9774,7 @@
           "module": {
             "id": "e4abace2-8f5e-4e5c-890a-d34fa0a0a24c",
             "name": "Haugfjell",
-            "moduleOwners": "Henrik Maude",
+            "moduleOwners": "Owner 9",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -9929,7 +10057,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Haugfjell",
-                  "moduleOwners": "Henrik Maude",
+                  "moduleOwners": "Owner 9",
                   "standard": "MMM-2R",
                   "straight": 2295,
                   "length": 2295,
@@ -9966,8 +10094,8 @@
           "module": {
             "id": "77a0f953-4e00-4b5d-b6f2-a4daf2a59dc2",
             "name": "HGL 1",
-            "prefix": "HLin",
-            "moduleOwners": "Hugo Lindahl",
+            "prefix": "Px02",
+            "moduleOwners": "Owner 11",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -10560,8 +10688,8 @@
           "module": {
             "id": "6880b7a9-f000-4e06-ad0f-a4dbffe71170",
             "name": "HGL 2",
-            "prefix": "HLin",
-            "moduleOwners": "Hugo Lindahl",
+            "prefix": "Px02",
+            "moduleOwners": "Owner 11",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -11154,7 +11282,7 @@
           "module": {
             "id": "46c3cd0c-6cb7-4a8d-ae86-9811dfd45729",
             "name": "Id\u00E5n",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -11807,7 +11935,7 @@
           "id": 23,
           "module": {
             "name": "J\u00E4stbolaget",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -11842,10 +11970,10 @@
           "module": {
             "id": "73278efb-7375-4a3d-b669-644f1c468d38",
             "name": "Kristinebergskurvan",
-            "prefix": "FPet",
+            "prefix": "Px01",
             "number": 7258,
             "hasFremoDesignation": true,
-            "moduleOwners": "Fredrik Pettersson",
+            "moduleOwners": "Owner 8",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -12552,7 +12680,7 @@
           "module": {
             "id": "3dd5d2e4-69cc-42bf-aa46-25f4555ea11e",
             "name": "Kruttr\u00E4sk",
-            "moduleOwners": "Curt-Ove Svensson",
+            "moduleOwners": "Owner 7",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -14095,7 +14223,7 @@
           "module": {
             "id": "3e427f16-da63-459f-801d-397707c79631",
             "name": "Krysshult",
-            "moduleOwners": "Per-Agne Manfredsson",
+            "moduleOwners": "Owner 19",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -14325,7 +14453,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Krysshult",
-                  "moduleOwners": "Per-Agne Manfredsson",
+                  "moduleOwners": "Owner 19",
                   "standard": "FREMO/H0-RE",
                   "straight": 500,
                   "length": 500,
@@ -14360,7 +14488,7 @@
           "id": 27,
           "module": {
             "name": "Kungsfors station",
-            "moduleOwners": "Oscar Abrahamsson",
+            "moduleOwners": "Owner 18",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -14396,10 +14524,10 @@
           "module": {
             "id": "8bd83d55-d3c9-43bc-9a45-1a9b345bd872",
             "name": "Kurva 1",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7243,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -14636,7 +14764,7 @@
                 "parameters": {
                   "name": "Kurva 1",
                   "number": 7243,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -14674,10 +14802,10 @@
           "module": {
             "id": "b7e98e22-8fae-42b8-9d77-b97bd4fccbd4",
             "name": "Kurva 2",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7244,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -14913,7 +15041,7 @@
                 "parameters": {
                   "name": "Kurva 2",
                   "number": 7244,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -14950,7 +15078,7 @@
           "module": {
             "id": "b0b816b1-2281-44ce-bbac-f253025f7bb4",
             "name": "Kurva 3",
-            "moduleOwners": "Staffan Wiman",
+            "moduleOwners": "Owner 21",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -15265,10 +15393,10 @@
           "module": {
             "id": "6a4daedb-748f-483d-8649-2389464c1352",
             "name": "Kurva 3",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7245,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -15504,7 +15632,7 @@
                 "parameters": {
                   "name": "Kurva 3",
                   "number": 7245,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -15541,10 +15669,10 @@
           "module": {
             "id": "27db2237-a844-46f5-a6d4-b9b442965858",
             "name": "Kurva 4",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7246,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -15780,7 +15908,7 @@
                 "parameters": {
                   "name": "Kurva 4",
                   "number": 7246,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -15817,10 +15945,10 @@
           "module": {
             "id": "3673cb92-bce7-4b7b-80af-00acb96e94a2",
             "name": "Kurva 5",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7247,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -16056,7 +16184,7 @@
                 "parameters": {
                   "name": "Kurva 5",
                   "number": 7247,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -16093,10 +16221,10 @@
           "module": {
             "id": "6cfb3e13-7737-45e3-99e7-4091ce3c2901",
             "name": "Kurva 6",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7248,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -16332,7 +16460,7 @@
                 "parameters": {
                   "name": "Kurva 6",
                   "number": 7248,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -16369,10 +16497,10 @@
           "module": {
             "id": "4b646479-a2ab-4eff-92d8-c8bfcb0bade6",
             "name": "Kurva 7",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7249,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -16608,7 +16736,7 @@
                 "parameters": {
                   "name": "Kurva 7",
                   "number": 7249,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -16645,10 +16773,10 @@
           "module": {
             "id": "ae690dd9-199c-4f2a-9db7-563f9e0684d7",
             "name": "Kurva 8",
-            "prefix": "TFre",
+            "prefix": "Px06",
             "number": 7251,
             "hasFremoDesignation": true,
-            "moduleOwners": "Thomas Fredman",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -16884,7 +17012,7 @@
                 "parameters": {
                   "name": "Kurva 8",
                   "number": 7251,
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 23.5,
@@ -16921,7 +17049,7 @@
           "module": {
             "id": "62c77be9-2f77-4a41-abdc-778197777dea",
             "name": "Lekby",
-            "moduleOwners": "Henry Leuchovius",
+            "moduleOwners": "Owner 10",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -17393,7 +17521,7 @@
           "module": {
             "id": "07e51d4d-9a98-4e4b-8c3f-c21b676a3df2",
             "name": "Lekby bondg\u00E5rden",
-            "moduleOwners": "Henry Leuchovius",
+            "moduleOwners": "Owner 10",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -17632,7 +17760,7 @@
           "module": {
             "id": "5cfbb8b3-4877-4dbf-a1c8-7f6309d5511f",
             "name": "Lekby duckunder",
-            "moduleOwners": "Henry Leuchovius",
+            "moduleOwners": "Owner 10",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -17843,7 +17971,7 @@
             "id": "d4471e75-43f4-4189-94b7-ecc3ca312a79",
             "name": "LGV Bro",
             "packageLabel": "LGVsk\u00E5p1",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -18208,7 +18336,7 @@
             "id": "141934ca-8a3c-4f7b-8aab-938112c4810b",
             "name": "LGV Hemmakurva1",
             "packageLabel": "LGVsk\u00E5p2",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -19082,7 +19210,7 @@
             "id": "8306cc98-387c-4065-8ebb-fb12321cf5f2",
             "name": "LGV1",
             "packageLabel": "LGVsk\u00E5p1",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -19541,7 +19669,7 @@
             "id": "9b62f3ec-01a9-414e-834c-e03d55000657",
             "name": "LGV2",
             "packageLabel": "LGVsk\u00E5p2",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -19911,7 +20039,7 @@
             "id": "46ae5c85-7fa7-415f-b1b9-e203d51de866",
             "name": "LGV3",
             "packageLabel": "LGVsk\u00E5p2",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -21980,7 +22108,7 @@
             "id": "c4ae89ec-42d9-4caf-bf36-7cf8d2b52ab7",
             "name": "LGV4",
             "packageLabel": "LGVsk\u00E5p2",
-            "moduleOwners": "Jonas Hjelm",
+            "moduleOwners": "Owner 14",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -22420,7 +22548,7 @@
             "id": "de49f589-aeeb-423a-9168-a36733efbb07",
             "name": "Margretetorp 1",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -22650,7 +22778,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Margretetorp 1",
-                  "moduleOwners": "Anders \u00D6stvall",
+                  "moduleOwners": "Owner 1",
                   "standard": "MMM-2R",
                   "straight": 900,
                   "length": 900,
@@ -22688,7 +22816,7 @@
             "id": "810f1c70-3f01-496a-a291-428c7bd64514",
             "name": "Margretetorp 2",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -22918,7 +23046,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Margretetorp 2",
-                  "moduleOwners": "Anders \u00D6stvall",
+                  "moduleOwners": "Owner 1",
                   "standard": "MMM-2R",
                   "straight": 900,
                   "length": 900,
@@ -22956,7 +23084,7 @@
             "id": "d257c351-5690-45d5-9e08-814761d15386",
             "name": "Margretetorp 3",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -23186,7 +23314,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Margretetorp 3",
-                  "moduleOwners": "Anders \u00D6stvall",
+                  "moduleOwners": "Owner 1",
                   "standard": "MMM-2R",
                   "straight": 900,
                   "length": 900,
@@ -23224,7 +23352,7 @@
             "id": "fc6d0d0c-2ce2-45f9-a5ba-391cd777bb2e",
             "name": "Margretetorp 4",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -23436,7 +23564,7 @@
             "id": "5c78d626-2490-4a41-ad9f-252cbe147cfe",
             "name": "Margretetorp 5",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -23648,7 +23776,7 @@
             "id": "57d44ef3-f695-4efb-8048-7533edb67351",
             "name": "Margretetorp 6",
             "packageLabel": "Marg",
-            "moduleOwners": "Anders \u00D6stvall",
+            "moduleOwners": "Owner 1",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -23859,7 +23987,7 @@
           "module": {
             "id": "da9d4656-6918-4669-a4e3-b06f2431589f",
             "name": "Markim",
-            "moduleOwners": "H\u00E5kan Grundstedt",
+            "moduleOwners": "Owner 12",
             "standard": {
               "id": "1f97b7c1-a0ff-54e1-b83d-65973f09c6af",
               "shortName": "MMM-2R/SSM",
@@ -24092,7 +24220,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Markim",
-                  "moduleOwners": "H\u00E5kan Grundstedt",
+                  "moduleOwners": "Owner 12",
                   "standard": "MMM-2R/SSM",
                   "straight": 900,
                   "length": 900,
@@ -24129,9 +24257,9 @@
           "module": {
             "id": "bc860eb0-e7d7-47a2-9c9f-2ca4dd6b26a5",
             "name": "MMM-FREMO \u00F6verg\u00E5ng #1",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "MMM/FREMO",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -24368,9 +24496,9 @@
           "module": {
             "id": "3851e6a7-17e1-405a-8994-a832fc95dace",
             "name": "MMM-FREMO \u00F6verg\u00E5ng #2",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "MMM/FREMO",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -24607,8 +24735,8 @@
           "module": {
             "id": "fcb55a49-c372-4dbc-afe1-3ef36e2e383c",
             "name": "Mohult",
-            "prefix": "HLin",
-            "moduleOwners": "Hugo Lindahl, Bengt Ohliv",
+            "prefix": "Px02",
+            "moduleOwners": "Owner 11, Owner 3",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -25859,8 +25987,8 @@
           "module": {
             "id": "18fe7787-8eeb-4868-bd37-6a14f9069d8b",
             "name": "Mohult FREMO-MMM",
-            "prefix": "HLin",
-            "moduleOwners": "Hugo Lindahl, Bengt Ohliv",
+            "prefix": "Px02",
+            "moduleOwners": "Owner 11, Owner 3",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -26069,9 +26197,9 @@
           "module": {
             "id": "ed4a6401-d077-4d6c-8d5e-3bbd848910a1",
             "name": "Munker\u00F6d",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "Mkd",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -26094,7 +26222,7 @@
             "isStandAlone": true,
             "functionalState": 5,
             "landscapeState": 1,
-            "revision": 1,
+            "revision": 2,
             "revisionLog": [
               {
                 "name": "Stefan",
@@ -27319,9 +27447,9 @@
           "module": {
             "id": "92803b2d-2984-4f1a-bfa6-32a0b10b2a6c",
             "name": "Munker\u00F6d infart #1",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "Mkd#1",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -27857,9 +27985,9 @@
           "module": {
             "id": "925efe65-82dd-4e20-ae73-dc57b920c401",
             "name": "Munker\u00F6d infart #2",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "Mkd#1",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -28206,18 +28334,18 @@
         {
           "id": 60,
           "module": {
+            "id": "79a7d61d-38d6-445c-a417-0debd3dcbec6",
             "name": "\u00D6verm\u00E5la \u00C4ng",
-            "prefix": "JAir",
+            "prefix": "Px03",
             "number": 7235,
             "hasFremoDesignation": true,
             "packageLabel": "\u00D6m",
-            "moduleOwners": "Jerker Andersson",
+            "moduleOwners": "Owner 13",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
-                "shortName": "H0",
-                "denominator": 87
+                "shortName": "H0"
               }
             },
             "tracks": [],
@@ -28229,10 +28357,247 @@
             "functionalState": 5,
             "landscapeState": 5,
             "note": "F.d. Raiserbach 1",
+            "revision": 1,
             "revisionLog": [],
             "externalReferences": {
               "moduleRegistry": {
                 "moduleId": 119
+              }
+            },
+            "drawing": {
+              "exits": [
+                {
+                  "label": "Gavel-2",
+                  "direction": "Left",
+                  "endProfile": {
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
+                  },
+                  "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  }
+                },
+                {
+                  "label": "Gavel-1",
+                  "direction": "Right",
+                  "endProfile": {
+                    "id": "bbcc6f36-698a-5a4b-9f7f-880c45304462",
+                    "name": "B96L"
+                  },
+                  "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 2,
+                  "pose": {
+                    "x": 1000,
+                    "y": 267.9492,
+                    "heading": 30
+                  }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 1000,
+                    "y": 267.9492,
+                    "heading": 30
+                  },
+                  "width": 500
+                }
+              ],
+              "mainPath": {
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "steps": [
+                  {
+                    "type": "arc",
+                    "center": {
+                      "x": 0,
+                      "y": 2000
+                    },
+                    "sweep": 30
+                  }
+                ]
+              },
+              "sides": [
+                {
+                  "fromExit": {
+                    "number": 1
+                  },
+                  "toExit": {
+                    "number": 2
+                  },
+                  "fromPlate": 1,
+                  "toPlate": 2,
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": -250
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1125,
+                          "y": 51.4428
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fromExit": {
+                    "number": 2
+                  },
+                  "toExit": {
+                    "number": 1
+                  },
+                  "fromPlate": 2,
+                  "toPlate": 1,
+                  "path": {
+                    "start": {
+                      "x": 875,
+                      "y": 484.4555
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 250
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "sections": [
+                {
+                  "label": "1",
+                  "outline": {
+                    "start": {
+                      "x": 0,
+                      "y": -250
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1125,
+                          "y": 51.4428
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 875,
+                          "y": 484.4555
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 250
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": -250
+                        }
+                      }
+                    ],
+                    "isClosed": true
+                  }
+                }
+              ],
+              "internalJoints": [],
+              "trackElements": [
+                {
+                  "type": "flex",
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "steps": [
+                      {
+                        "type": "arc",
+                        "center": {
+                          "x": 0,
+                          "y": 2000
+                        },
+                        "sweep": 30
+                      }
+                    ]
+                  },
+                  "id": 1,
+                  "isGenerated": true
+                }
+              ],
+              "crossingSlips": [],
+              "operatorSpaces": [],
+              "publicSides": [],
+              "duckUnderAreas": [],
+              "labels": [],
+              "registryMeasures": {
+                "radius": 2000,
+                "angle": 30,
+                "length": 1047,
+                "width": 500,
+                "numberOfSections": 1
+              },
+              "autoDraw": {
+                "generatorVersion": "1.3",
+                "parameters": {
+                  "name": "\u00D6verm\u00E5la \u00C4ng",
+                  "number": 7235,
+                  "moduleOwners": "Owner 13",
+                  "standard": "FREMO/H0-RE",
+                  "radius": 2000,
+                  "angle": 30,
+                  "length": 1047,
+                  "width": 500,
+                  "numberOfThroughTracks": 1,
+                  "numberOfSections": 1,
+                  "exits": [
+                    {
+                      "label": "Gavel-2",
+                      "endProfile": "B96L",
+                      "endProfileId": "bbcc6f36-698a-5a4b-9f7f-880c45304462"
+                    },
+                    {
+                      "label": "Gavel-1",
+                      "endProfile": "B96L",
+                      "endProfileId": "bbcc6f36-698a-5a4b-9f7f-880c45304462"
+                    }
+                  ],
+                  "isEndProfileSwitcher": true,
+                  "curveSides": "Straight",
+                  "taperAngle": 45
+                }
               }
             }
           },
@@ -28247,11 +28612,11 @@
           "module": {
             "id": "31206e6f-879c-4500-a0c6-62c8e7a1192d",
             "name": "\u00D6verm\u00E5la Backe",
-            "prefix": "JAir",
+            "prefix": "Px03",
             "number": 7236,
             "hasFremoDesignation": true,
             "packageLabel": "\u00D6m",
-            "moduleOwners": "Jerker Andersson",
+            "moduleOwners": "Owner 13",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -28484,7 +28849,7 @@
                 "parameters": {
                   "name": "\u00D6verm\u00E5la Backe",
                   "number": 7236,
-                  "moduleOwners": "Jerker Andersson",
+                  "moduleOwners": "Owner 13",
                   "standard": "FREMO/H0-RE",
                   "radius": 2000,
                   "angle": 30,
@@ -28518,11 +28883,11 @@
           "id": 62,
           "module": {
             "name": "\u00D6verm\u00E5la Lada",
-            "prefix": "JAir",
+            "prefix": "Px03",
             "number": 7271,
             "hasFremoDesignation": true,
             "packageLabel": "\u00D6m",
-            "moduleOwners": "Jerker Andersson",
+            "moduleOwners": "Owner 13",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -28554,11 +28919,11 @@
           "id": 63,
           "module": {
             "name": "\u00D6verm\u00E5la Smedja",
-            "prefix": "JAir",
+            "prefix": "Px03",
             "number": 7268,
             "hasFremoDesignation": true,
             "packageLabel": "\u00D6m",
-            "moduleOwners": "Jerker Andersson",
+            "moduleOwners": "Owner 13",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -28589,18 +28954,18 @@
         {
           "id": 64,
           "module": {
+            "id": "16eaf8ae-11c8-47ec-b8f6-3ae268f0fd24",
             "name": "\u00D6verm\u00E5la Stuga",
-            "prefix": "JAir",
+            "prefix": "Px03",
             "number": 7269,
             "hasFremoDesignation": true,
             "packageLabel": "\u00D6m",
-            "moduleOwners": "Jerker Andersson",
+            "moduleOwners": "Owner 13",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
               "scale": {
-                "shortName": "H0",
-                "denominator": 87
+                "shortName": "H0"
               }
             },
             "tracks": [],
@@ -28609,10 +28974,245 @@
             "isStandAlone": true,
             "functionalState": 5,
             "landscapeState": 5,
+            "revision": 1,
             "revisionLog": [],
             "externalReferences": {
               "moduleRegistry": {
                 "moduleId": 122
+              }
+            },
+            "drawing": {
+              "exits": [
+                {
+                  "label": "A",
+                  "direction": "Left",
+                  "endProfile": {
+                    "id": "9bad5c9d-3826-5a52-a143-0054a2ffa44d",
+                    "name": "B09L"
+                  },
+                  "orientation": "Mirrored",
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  }
+                },
+                {
+                  "label": "B",
+                  "direction": "Right",
+                  "endProfile": {
+                    "id": "9bad5c9d-3826-5a52-a143-0054a2ffa44d",
+                    "name": "B09L"
+                  },
+                  "railSystems": [
+                    "TwoRail"
+                  ],
+                  "plateId": 2,
+                  "pose": {
+                    "x": 1000,
+                    "y": 267.9492,
+                    "heading": 30
+                  }
+                }
+              ],
+              "endPlates": [
+                {
+                  "id": 1,
+                  "pose": {
+                    "x": 0,
+                    "y": 0,
+                    "heading": 180
+                  },
+                  "width": 500
+                },
+                {
+                  "id": 2,
+                  "pose": {
+                    "x": 1000,
+                    "y": 267.9492,
+                    "heading": 30
+                  },
+                  "width": 500
+                }
+              ],
+              "mainPath": {
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "steps": [
+                  {
+                    "type": "arc",
+                    "center": {
+                      "x": 0,
+                      "y": 2000
+                    },
+                    "sweep": 30
+                  }
+                ]
+              },
+              "sides": [
+                {
+                  "fromExit": {
+                    "side": "Left",
+                    "number": 1
+                  },
+                  "toExit": {
+                    "side": "Right",
+                    "number": 1
+                  },
+                  "fromPlate": 1,
+                  "toPlate": 2,
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": -250
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1125,
+                          "y": 51.4428
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fromExit": {
+                    "side": "Right",
+                    "number": 1
+                  },
+                  "toExit": {
+                    "side": "Left",
+                    "number": 1
+                  },
+                  "fromPlate": 2,
+                  "toPlate": 1,
+                  "path": {
+                    "start": {
+                      "x": 875,
+                      "y": 484.4555
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 250
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "sections": [
+                {
+                  "label": "1",
+                  "outline": {
+                    "start": {
+                      "x": 0,
+                      "y": -250
+                    },
+                    "steps": [
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1125,
+                          "y": 51.4428
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 875,
+                          "y": 484.4555
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": 250
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 0,
+                          "y": -250
+                        }
+                      }
+                    ],
+                    "isClosed": true
+                  }
+                }
+              ],
+              "internalJoints": [],
+              "trackElements": [
+                {
+                  "type": "flex",
+                  "path": {
+                    "start": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "steps": [
+                      {
+                        "type": "arc",
+                        "center": {
+                          "x": 0,
+                          "y": 2000
+                        },
+                        "sweep": 30
+                      }
+                    ]
+                  },
+                  "id": 1,
+                  "isGenerated": true
+                }
+              ],
+              "crossingSlips": [],
+              "operatorSpaces": [],
+              "publicSides": [],
+              "duckUnderAreas": [],
+              "labels": [],
+              "registryMeasures": {
+                "radius": 2000,
+                "angle": 30
+              },
+              "autoDraw": {
+                "generatorVersion": "1.3",
+                "parameters": {
+                  "name": "\u00D6verm\u00E5la Stuga",
+                  "number": 7269,
+                  "moduleOwners": "Owner 13",
+                  "standard": "FREMO/H0-RE",
+                  "radius": 2000,
+                  "angle": 30,
+                  "numberOfThroughTracks": 1,
+                  "exits": [
+                    {
+                      "label": "A",
+                      "direction": "Left",
+                      "endProfile": "B09L",
+                      "endProfileId": "9bad5c9d-3826-5a52-a143-0054a2ffa44d"
+                    },
+                    {
+                      "label": "B",
+                      "direction": "Right",
+                      "endProfile": "B09L",
+                      "endProfileId": "9bad5c9d-3826-5a52-a143-0054a2ffa44d"
+                    }
+                  ],
+                  "curveSides": "Straight",
+                  "taperAngle": 45
+                }
               }
             }
           },
@@ -28627,8 +29227,8 @@
           "module": {
             "id": "3a193539-bb5b-4f82-b88b-7cc7880dc1d7",
             "name": "Raksp\u00E5r 1, anslutning Devsj\u00F6 sticksp\u00E5r.",
-            "prefix": "\u00C5Nor",
-            "moduleOwners": "\u00C5ke Nordin",
+            "prefix": "Px07",
+            "moduleOwners": "Owner 26",
             "tracks": [],
             "addOns": [],
             "speedLimit": 160,
@@ -28809,8 +29409,8 @@
           "module": {
             "id": "b6f90e09-8055-41b5-bf58-b410f689f805",
             "name": "Raksp\u00E5r 2, anslutning Devsj\u00F6 sticksp\u00E5r.",
-            "prefix": "\u00C5Nor",
-            "moduleOwners": "\u00C5ke Nordin",
+            "prefix": "Px07",
+            "moduleOwners": "Owner 26",
             "tracks": [],
             "addOns": [],
             "speedLimit": 160,
@@ -28992,7 +29592,7 @@
             "id": "848062f1-04b1-4e76-a28d-f64f3654c49d",
             "name": "Rotebro",
             "packageLabel": "Rotebro",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -30033,6 +30633,10 @@
               "labels": []
             }
           },
+          "labelPosition": {
+            "x": 2268.4533,
+            "y": 2030.1926
+          },
           "externalReferences": {
             "moduleRegistry": {
               "layoutId": 126
@@ -30045,7 +30649,7 @@
             "id": "c2684dc0-9ece-4b2c-b0da-5969c401abec",
             "name": "Rotebro Terminal",
             "packageLabel": "Terminal",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -30618,7 +31222,7 @@
           "module": {
             "id": "d57e979f-187f-4ede-8e5f-2c0877942188",
             "name": "Ryr Timmer",
-            "moduleOwners": "Lennart Stensson",
+            "moduleOwners": "Owner 16",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -31513,10 +32117,10 @@
           "module": {
             "id": "7c101592-9765-44fc-b3a5-65488e7aeaeb",
             "name": "Salsborgs f\u00F6rgrening",
-            "prefix": "HLin",
+            "prefix": "Px02",
             "number": 1,
             "hasFremoDesignation": true,
-            "moduleOwners": "Hugo Lindahl",
+            "moduleOwners": "Owner 11",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -32085,7 +32689,7 @@
           "module": {
             "id": "850e2f5b-4511-4483-a795-6fe321040033",
             "name": "Sankmarken",
-            "moduleOwners": "Toni D\u0027Angelo",
+            "moduleOwners": "Owner 25",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -32322,10 +32926,10 @@
           "module": {
             "id": "5de67ee8-63ad-4360-86ff-2c1cda0676a6",
             "name": "Skogen",
-            "prefix": "RoSp",
+            "prefix": "Px04",
             "number": 7292,
             "hasFremoDesignation": true,
-            "moduleOwners": "Roland Sp\u00E5ngberg",
+            "moduleOwners": "Owner 20",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -32920,7 +33524,7 @@
           "module": {
             "id": "5d4f8bf7-a57d-43a0-86fb-78bbef52707c",
             "name": "S-kurvan",
-            "moduleOwners": "Oscar Abrahamsson",
+            "moduleOwners": "Owner 18",
             "tracks": [],
             "addOns": [],
             "isStandAlone": true,
@@ -33253,7 +33857,7 @@
           "module": {
             "id": "96f7f147-0427-4d36-be15-2c6eeeb0561c",
             "name": "Sundet",
-            "moduleOwners": "H\u00E5kan Grundstedt",
+            "moduleOwners": "Owner 12",
             "standard": {
               "id": "1f97b7c1-a0ff-54e1-b83d-65973f09c6af",
               "shortName": "MMM-2R/SSM",
@@ -33485,7 +34089,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Sundet",
-                  "moduleOwners": "H\u00E5kan Grundstedt",
+                  "moduleOwners": "Owner 12",
                   "standard": "MMM-2R/SSM",
                   "straight": 900,
                   "length": 900,
@@ -33522,10 +34126,10 @@
           "module": {
             "id": "40381168-93f3-4e4b-a885-ef8cedf9a82d",
             "name": "Sura By",
-            "prefix": "RoSp",
+            "prefix": "Px04",
             "number": 7290,
             "hasFremoDesignation": true,
-            "moduleOwners": "Roland Sp\u00E5ngberg",
+            "moduleOwners": "Owner 20",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -33913,10 +34517,10 @@
           "module": {
             "id": "c7111113-58ae-403d-8f35-fbb231f48ced",
             "name": "Torpet",
-            "prefix": "RoSp",
+            "prefix": "Px04",
             "number": 7291,
             "hasFremoDesignation": true,
-            "moduleOwners": "Roland Sp\u00E5ngberg",
+            "moduleOwners": "Owner 20",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -34513,7 +35117,7 @@
             "id": "ba07ec88-39cc-4287-a7f4-442e3cc5386d",
             "name": "Umg\u00E4nge",
             "prefix": "MMM",
-            "moduleOwners": "M\u00E4larmodulm\u00F6te",
+            "moduleOwners": "M\u00e4larmodulm\u00f6te",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -35157,7 +35761,7 @@
           "module": {
             "id": "4752b9b8-f945-4239-90c6-89bc05b50891",
             "name": "Vagnsta",
-            "moduleOwners": "Lars Nordlander, Martin Nordlander",
+            "moduleOwners": "Owner 15, Owner 17",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -36548,25 +37152,42 @@
         {
           "id": 79,
           "module": {
-            "id": "08bf7005-e7a1-4b39-b863-3bfea973f8f6",
+            "id": "4f27abec-ecb0-4c9b-ab59-bfeb652de638",
             "name": "Vammars-520-kurva",
-            "moduleOwners": "H\u00E5kan Grundstedt",
+            "moduleOwners": "Owner 12",
             "standard": {
-              "id": "1f97b7c1-a0ff-54e1-b83d-65973f09c6af",
-              "shortName": "MMM-2R/SSM",
+              "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
+              "shortName": "MMM-2R",
               "scale": {
-                "shortName": "H0"
-              }
+                "shortName": "H0",
+                "denominator": 87
+              },
+              "extendsStandardId": "4ecee3cf-b123-565f-aab9-28687df1c103",
+              "trackSystem": "CODE 70-83",
+              "couplings": "FL6511",
+              "wheelset": "NEM310, RP25",
+              "source": {
+                "title": "MMM-2R",
+                "url": "https://www.malarmodulmote.se/wp-content/uploads/2019/04/M%C3%A4larModulM%C3%B6te-norm-2R-2.3.pdf"
+              },
+              "externalReferences": {
+                "moduleRegistry": {
+                  "standardId": 1
+                }
+              },
+              "countries": [
+                "SE"
+              ]
             },
             "tracks": [],
             "addOns": [],
             "representsFromYear": 1900,
             "representsUptoYear": 1967,
-            "numberOfThroughTracks": 1,
             "isStandAlone": true,
             "functionalState": 6,
             "landscapeState": 6,
             "note": "M\u00E5tten \u00E4r: 325cm l\u00E5ng, 175cm bred",
+            "revision": 1,
             "revisionLog": [],
             "externalReferences": {
               "moduleRegistry": {
@@ -36576,38 +37197,23 @@
             "drawing": {
               "exits": [
                 {
-                  "label": "a",
+                  "label": "A",
                   "direction": "Left",
-                  "endProfile": {
-                    "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
-                    "name": "1F480"
-                  },
-                  "railSystems": [
-                    "TwoRail"
-                  ],
                   "plateId": 1,
                   "pose": {
                     "x": 0,
                     "y": 0,
-                    "heading": 180
+                    "heading": -180
                   }
                 },
                 {
-                  "label": "b",
+                  "label": "B",
                   "direction": "Right",
-                  "endProfile": {
-                    "id": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a",
-                    "name": "1F480"
-                  },
-                  "orientation": "Mirrored",
-                  "railSystems": [
-                    "TwoRail"
-                  ],
                   "plateId": 2,
                   "pose": {
-                    "x": 1650,
-                    "y": 1650,
-                    "heading": 90
+                    "x": 1550,
+                    "y": -1550,
+                    "heading": -90
                   }
                 }
               ],
@@ -36617,16 +37223,16 @@
                   "pose": {
                     "x": 0,
                     "y": 0,
-                    "heading": 180
+                    "heading": -180
                   },
                   "width": 480
                 },
                 {
                   "id": 2,
                   "pose": {
-                    "x": 1650,
-                    "y": 1650,
-                    "heading": 90
+                    "x": 1550,
+                    "y": -1550,
+                    "heading": -90
                   },
                   "width": 480
                 }
@@ -36641,22 +37247,17 @@
                     "type": "arc",
                     "center": {
                       "x": 0,
-                      "y": 1650
+                      "y": -1550
                     },
-                    "sweep": 90
+                    "sweep": -90
                   }
                 ]
               },
               "sides": [
                 {
-                  "fromExit": {
-                    "number": 1
-                  },
-                  "toExit": {
-                    "number": 2
-                  },
                   "fromPlate": 1,
                   "toPlate": 2,
+                  "mode": "Custom",
                   "path": {
                     "start": {
                       "x": 0,
@@ -36664,352 +37265,177 @@
                     },
                     "steps": [
                       {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 90
+                        "type": "line",
+                        "end": {
+                          "x": 170.9893,
+                          "y": -251.2072
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 339.0529,
+                          "y": -284.6372
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 501.3153,
+                          "y": -339.7178
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 655,
+                          "y": -415.5067
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 797.4775,
+                          "y": -510.7071
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 926.3099,
+                          "y": -623.6901
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1039.2929,
+                          "y": -752.5225
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1134.4933,
+                          "y": -895
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1210.2822,
+                          "y": -1048.6847
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1265.3628,
+                          "y": -1210.9471
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1298.7928,
+                          "y": -1379.0107
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1310,
+                          "y": -1550
+                        }
                       }
                     ]
                   }
                 },
                 {
-                  "fromExit": {
-                    "number": 2
-                  },
-                  "toExit": {
-                    "number": 1
-                  },
                   "fromPlate": 2,
                   "toPlate": 1,
+                  "mode": "Custom",
                   "path": {
                     "start": {
-                      "x": 1410,
-                      "y": 1650
+                      "x": 1790,
+                      "y": -1550
                     },
                     "steps": [
                       {
                         "type": "line",
                         "end": {
-                          "x": 1354.0241,
-                          "y": 1604.6705
+                          "x": 1774.6863,
+                          "y": -1316.3581
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 1296.6555,
-                          "y": 1563.0848
+                          "x": 1729.0072,
+                          "y": -1086.7139
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 1238.0821,
-                          "y": 1525.2831
+                          "x": 1653.7444,
+                          "y": -864.9967
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 1178.4926,
-                          "y": 1491.2975
+                          "x": 1550.1855,
+                          "y": -655
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 1118.0765,
-                          "y": 1461.1516
+                          "x": 1420.1025,
+                          "y": -460.317
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 1057.0238,
-                          "y": 1434.8606
+                          "x": 1265.7211,
+                          "y": -284.2789
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 995.5244,
-                          "y": 1412.4313
+                          "x": 1089.683,
+                          "y": -129.8975
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 933.7679,
-                          "y": 1393.8621
+                          "x": 895,
+                          "y": 0.1855
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 871.9432,
-                          "y": 1379.1431
+                          "x": 685.0033,
+                          "y": 103.7444
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 810.2382,
-                          "y": 1368.2561
+                          "x": 463.2861,
+                          "y": 179.0072
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 748.8395,
-                          "y": 1361.1747
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 687.932,
-                          "y": 1357.8641
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 627.6983,
-                          "y": 1358.2818
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 568.3191,
-                          "y": 1362.3769
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 509.9719,
-                          "y": 1370.091
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 452.8316,
-                          "y": 1381.3577
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 397.0695,
-                          "y": 1396.1031
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 342.8532,
-                          "y": 1414.2459
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 290.3467,
-                          "y": 1435.6973
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 239.7093,
-                          "y": 1460.3616
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 191.096,
-                          "y": 1488.1361
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 144.6569,
-                          "y": 1518.9114
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 100.537,
-                          "y": 1552.5715
-                        }
-                      },
-                      {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": -1.7992
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 131.0886,
-                          "y": 1505.3431
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 161.8639,
-                          "y": 1458.904
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 189.6384,
-                          "y": 1410.2907
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 214.3027,
-                          "y": 1359.6533
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 235.7541,
-                          "y": 1307.1468
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 253.8969,
-                          "y": 1252.9305
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 268.6423,
-                          "y": 1197.1684
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 279.909,
-                          "y": 1140.0281
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 287.6231,
-                          "y": 1081.6809
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 291.7182,
-                          "y": 1022.3017
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 292.1359,
-                          "y": 962.068
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 288.8253,
-                          "y": 901.1605
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 281.7439,
-                          "y": 839.7618
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 270.8569,
-                          "y": 778.0568
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 256.1379,
-                          "y": 716.2321
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 237.5687,
-                          "y": 654.4756
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 215.1394,
-                          "y": 592.9762
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 188.8484,
-                          "y": 531.9235
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 158.7025,
-                          "y": 471.5074
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 124.7169,
-                          "y": 411.9179
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 86.9152,
-                          "y": 353.3445
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 45.3295,
-                          "y": 295.9759
+                          "x": 233.6419,
+                          "y": 224.6863
                         }
                       },
                       {
@@ -37028,79 +37454,29 @@
                   "label": "1",
                   "outline": {
                     "start": {
-                      "x": 0,
-                      "y": -240
+                      "x": 895,
+                      "y": 0.1855
                     },
                     "steps": [
                       {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 18
-                      },
-                      {
                         "type": "line",
                         "end": {
-                          "x": 275.5311,
-                          "y": 802.0026
+                          "x": 685.0033,
+                          "y": 103.7444
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 261.6441,
-                          "y": 737.5386
+                          "x": 463.2861,
+                          "y": 179.0072
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 243.574,
-                          "y": 673.0782
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 221.3064,
-                          "y": 608.8354
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 194.8368,
-                          "y": 545.0253
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 164.1709,
-                          "y": 481.8634
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 129.3239,
-                          "y": 419.5652
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 90.3213,
-                          "y": 358.3458
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 47.1982,
-                          "y": 298.4197
+                          "x": 233.6419,
+                          "y": 224.6863
                         }
                       },
                       {
@@ -37116,6 +37492,41 @@
                           "x": 0,
                           "y": -240
                         }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 170.9893,
+                          "y": -251.2072
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 339.0529,
+                          "y": -284.6372
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 501.3153,
+                          "y": -339.7178
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 655,
+                          "y": -415.5067
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 895,
+                          "y": 0.1855
+                        }
                       }
                     ],
                     "isClosed": true
@@ -37125,93 +37536,78 @@
                   "label": "2",
                   "outline": {
                     "start": {
-                      "x": 584.0421,
-                      "y": -147.4968
+                      "x": 655,
+                      "y": -415.5067
                     },
                     "steps": [
                       {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 18
-                      },
-                      {
                         "type": "line",
                         "end": {
-                          "x": 219.4052,
-                          "y": 1348.0146
+                          "x": 797.4775,
+                          "y": -510.7071
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 240.9396,
-                          "y": 1292.7923
+                          "x": 926.3099,
+                          "y": -623.6901
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 258.8476,
-                          "y": 1235.7572
+                          "x": 1039.2929,
+                          "y": -752.5225
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 273.031,
-                          "y": 1177.0964
+                          "x": 1134.4933,
+                          "y": -895
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 283.4002,
-                          "y": 1117.0017
+                          "x": 1550.1855,
+                          "y": -655
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 289.8746,
-                          "y": 1055.6691
+                          "x": 1420.1025,
+                          "y": -460.317
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 292.3825,
-                          "y": 993.2982
+                          "x": 1265.7211,
+                          "y": -284.2789
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 290.8616,
-                          "y": 930.0923
+                          "x": 1089.683,
+                          "y": -129.8975
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 285.2589,
-                          "y": 866.2575
+                          "x": 895,
+                          "y": 0.1855
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 275.5311,
-                          "y": 802.0026
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 584.0421,
-                          "y": -147.4968
+                          "x": 655,
+                          "y": -415.5067
                         }
                       }
                     ],
@@ -37222,302 +37618,78 @@
                   "label": "3",
                   "outline": {
                     "start": {
-                      "x": 1110.9141,
-                      "y": 120.9579
+                      "x": 1134.4933,
+                      "y": -895
                     },
                     "steps": [
                       {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 18
-                      },
-                      {
                         "type": "line",
                         "end": {
-                          "x": 301.9854,
-                          "y": 1430.5948
+                          "x": 1210.2822,
+                          "y": -1048.6847
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 258.7074,
-                          "y": 1450.624
+                          "x": 1265.3628,
+                          "y": -1210.9471
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 216.833,
-                          "y": 1472.9021
+                          "x": 1298.7928,
+                          "y": -1379.0107
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 176.454,
-                          "y": 1497.365
+                          "x": 1310,
+                          "y": -1550
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 137.6597,
-                          "y": 1523.9451
+                          "x": 1790,
+                          "y": -1550
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 100.537,
-                          "y": 1552.5715
-                        }
-                      },
-                      {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": -1.7992
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 126.0549,
-                          "y": 1512.3403
+                          "x": 1774.6863,
+                          "y": -1316.3581
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 152.635,
-                          "y": 1473.546
+                          "x": 1729.0072,
+                          "y": -1086.7139
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 177.0979,
-                          "y": 1433.167
+                          "x": 1653.7444,
+                          "y": -864.9967
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 199.376,
-                          "y": 1391.2926
+                          "x": 1550.1855,
+                          "y": -655
                         }
                       },
                       {
                         "type": "line",
                         "end": {
-                          "x": 219.4052,
-                          "y": 1348.0146
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1110.9141,
-                          "y": 120.9579
-                        }
-                      }
-                    ],
-                    "isClosed": true
-                  }
-                },
-                {
-                  "label": "4",
-                  "outline": {
-                    "start": {
-                      "x": 1529.0421,
-                      "y": 539.0859
-                    },
-                    "steps": [
-                      {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 18
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 847.9974,
-                          "y": 1374.4689
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 783.7425,
-                          "y": 1364.7411
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 719.9077,
-                          "y": 1359.1384
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 656.7018,
-                          "y": 1357.6175
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 594.3309,
-                          "y": 1360.1254
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 532.9983,
-                          "y": 1366.5998
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 472.9036,
-                          "y": 1376.969
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 414.2428,
-                          "y": 1391.1524
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 357.2077,
-                          "y": 1409.0604
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 301.9854,
-                          "y": 1430.5948
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1529.0421,
-                          "y": 539.0859
-                        }
-                      }
-                    ],
-                    "isClosed": true
-                  }
-                },
-                {
-                  "label": "5",
-                  "outline": {
-                    "start": {
-                      "x": 1797.4968,
-                      "y": 1065.9579
-                    },
-                    "steps": [
-                      {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 18
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1410,
-                          "y": 1650
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1351.5803,
-                          "y": 1602.8018
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1291.6542,
-                          "y": 1559.6787
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1230.4348,
-                          "y": 1520.6761
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1168.1366,
-                          "y": 1485.8291
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1104.9747,
-                          "y": 1455.1632
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1041.1646,
-                          "y": 1428.6936
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 976.9218,
-                          "y": 1406.426
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 912.4614,
-                          "y": 1388.3559
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 847.9974,
-                          "y": 1374.4689
-                        }
-                      },
-                      {
-                        "type": "line",
-                        "end": {
-                          "x": 1797.4968,
-                          "y": 1065.9579
+                          "x": 1134.4933,
+                          "y": -895
                         }
                       }
                     ],
@@ -37527,51 +37699,27 @@
               ],
               "internalJoints": [
                 {
-                  "firstSection": "1",
-                  "secondSection": "2",
-                  "start": {
-                    "x": 584.0421,
-                    "y": -147.4968
-                  },
-                  "end": {
-                    "x": 275.5311,
-                    "y": 802.0026
-                  }
-                },
-                {
                   "firstSection": "2",
                   "secondSection": "3",
                   "start": {
-                    "x": 1110.9141,
-                    "y": 120.9579
+                    "x": 1134.4933,
+                    "y": -895
                   },
                   "end": {
-                    "x": 219.4052,
-                    "y": 1348.0146
+                    "x": 1550.1855,
+                    "y": -655
                   }
                 },
                 {
-                  "firstSection": "3",
-                  "secondSection": "4",
+                  "firstSection": "1",
+                  "secondSection": "2",
                   "start": {
-                    "x": 1529.0421,
-                    "y": 539.0859
+                    "x": 895,
+                    "y": 0.1855
                   },
                   "end": {
-                    "x": 301.9854,
-                    "y": 1430.5948
-                  }
-                },
-                {
-                  "firstSection": "4",
-                  "secondSection": "5",
-                  "start": {
-                    "x": 1797.4968,
-                    "y": 1065.9579
-                  },
-                  "end": {
-                    "x": 847.9974,
-                    "y": 1374.4689
+                    "x": 655,
+                    "y": -415.5067
                   }
                 }
               ],
@@ -37585,58 +37733,99 @@
                     },
                     "steps": [
                       {
-                        "type": "arc",
-                        "center": {
-                          "x": 0,
-                          "y": 1650
-                        },
-                        "sweep": 90
+                        "type": "line",
+                        "end": {
+                          "x": 215.3682,
+                          "y": 85.884
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 427.0514,
+                          "y": 43.7776
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 631.4277,
+                          "y": -25.5988
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 825,
+                          "y": -121.0581
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1004.4564,
+                          "y": -240.967
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1166.7262,
+                          "y": -383.2738
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1309.033,
+                          "y": -545.5436
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1428.9419,
+                          "y": -725
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1524.4012,
+                          "y": -918.5723
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1593.7776,
+                          "y": -1122.9486
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1635.884,
+                          "y": -1334.6318
+                        }
+                      },
+                      {
+                        "type": "line",
+                        "end": {
+                          "x": 1650,
+                          "y": -1550
+                        }
                       }
                     ]
                   },
-                  "id": 1,
-                  "isGenerated": true
+                  "id": 1
                 }
               ],
               "crossingSlips": [],
               "operatorSpaces": [],
               "publicSides": [],
               "duckUnderAreas": [],
-              "labels": [],
-              "registryMeasures": {
-                "radius": 1650,
-                "angle": 90,
-                "length": 2592,
-                "width": 1750,
-                "numberOfSections": 5
-              },
-              "autoDraw": {
-                "generatorVersion": "1.3",
-                "parameters": {
-                  "name": "Vammars-520-kurva",
-                  "moduleOwners": "H\u00E5kan Grundstedt",
-                  "standard": "MMM-2R/SSM",
-                  "radius": 1650,
-                  "angle": 90,
-                  "length": 2592,
-                  "width": 1750,
-                  "numberOfThroughTracks": 1,
-                  "numberOfSections": 5,
-                  "exits": [
-                    {
-                      "label": "a",
-                      "endProfile": "1F480",
-                      "endProfileId": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a"
-                    },
-                    {
-                      "label": "b",
-                      "endProfile": "1F480",
-                      "endProfileId": "66d8c50d-ca4f-5d2c-ab22-76336a8dd34a"
-                    }
-                  ],
-                  "taperAngle": 45
-                }
-              }
+              "labels": []
             }
           },
           "externalReferences": {
@@ -37650,8 +37839,8 @@
           "module": {
             "id": "6bada02b-1762-4089-9600-df27b80e204f",
             "name": "V\u00E4nsterv\u00E4xlar dubbelsp\u00E5r",
-            "prefix": "\u00C5Nor",
-            "moduleOwners": "\u00C5ke Nordin",
+            "prefix": "Px07",
+            "moduleOwners": "Owner 26",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -37900,7 +38089,7 @@
           "module": {
             "id": "e67b412e-130e-43c6-8a25-37582b632dd0",
             "name": "VskStart \u00D6st",
-            "moduleOwners": "Per-Agne Manfredsson",
+            "moduleOwners": "Owner 19",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -38130,7 +38319,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "VskStart \u00D6st",
-                  "moduleOwners": "Per-Agne Manfredsson",
+                  "moduleOwners": "Owner 19",
                   "standard": "FREMO/H0-RE",
                   "straight": 500,
                   "length": 500,
@@ -38166,7 +38355,7 @@
           "module": {
             "id": "b9d25528-974b-48d3-89bc-43899beb0f88",
             "name": "VskStart V\u00E4st",
-            "moduleOwners": "Per-Agne Manfredsson",
+            "moduleOwners": "Owner 19",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -38396,7 +38585,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "VskStart V\u00E4st",
-                  "moduleOwners": "Per-Agne Manfredsson",
+                  "moduleOwners": "Owner 19",
                   "standard": "FREMO/H0-RE",
                   "straight": 500,
                   "length": 500,
@@ -38432,10 +38621,10 @@
           "module": {
             "id": "91b1b8ee-2040-4ae1-ae74-15005d910b32",
             "name": "Westra",
-            "prefix": "FPet",
+            "prefix": "Px01",
             "number": 7307,
             "hasFremoDesignation": true,
-            "moduleOwners": "Fredrik Pettersson",
+            "moduleOwners": "Owner 8",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -39306,8 +39495,8 @@
           "module": {
             "id": "9dac56a2-995e-4ad9-99bb-3122f0a01e90",
             "name": "TF1",
-            "prefix": "TFre",
-            "moduleOwners": "Thomas Fredman",
+            "prefix": "Px06",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -39564,7 +39753,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "TF1",
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "MMM-2R",
                   "radius": 1885,
                   "angle": 45,
@@ -39602,8 +39791,8 @@
           "module": {
             "id": "957c006e-b4a6-4fb4-82b1-3231aa64f34d",
             "name": "TF2",
-            "prefix": "TFre",
-            "moduleOwners": "Thomas Fredman",
+            "prefix": "Px06",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "5d5d92f3-0198-5713-8691-71eb2671011d",
               "shortName": "MMM-2R",
@@ -39860,7 +40049,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "TF2",
-                  "moduleOwners": "Thomas Fredman",
+                  "moduleOwners": "Owner 24",
                   "standard": "MMM-2R",
                   "radius": 1885,
                   "angle": 45,
@@ -39898,8 +40087,8 @@
           "module": {
             "id": "4f8b14df-0d1d-4dd7-ae16-1a78653ead9d",
             "name": "TF3",
-            "prefix": "TFre",
-            "moduleOwners": "Thomas Fredman",
+            "prefix": "Px06",
+            "moduleOwners": "Owner 24",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -40284,9 +40473,9 @@
           "module": {
             "id": "e0b39b08-be32-4701-ace5-b38c37e482b8",
             "name": "Kurva 11",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "11-14",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -40539,7 +40728,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Dubbelkurva 1",
-                  "moduleOwners": "Stefan Fj\u00E4llemark",
+                  "moduleOwners": "Owner 22",
                   "standard": "FREMO/H0-RE",
                   "straight": 0,
                   "radius": 2000,
@@ -40576,9 +40765,9 @@
           "module": {
             "id": "b0a59c9f-fa6c-4619-8ade-e3a5711eb4ff",
             "name": "Kurva 12",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "11-14",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -40831,7 +41020,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Kurva 12",
-                  "moduleOwners": "Stefan Fj\u00E4llemark",
+                  "moduleOwners": "Owner 22",
                   "standard": "FREMO/H0-RE",
                   "straight": 0,
                   "radius": 2000,
@@ -40868,9 +41057,9 @@
           "module": {
             "id": "8a27000e-0847-4bba-afa0-c2d411c9028e",
             "name": "Kurva 13",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "11-14",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -41123,7 +41312,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Kurva 13",
-                  "moduleOwners": "Stefan Fj\u00E4llemark",
+                  "moduleOwners": "Owner 22",
                   "standard": "FREMO/H0-RE",
                   "straight": 0,
                   "radius": 2000,
@@ -41160,9 +41349,9 @@
           "module": {
             "id": "028e5f29-91ed-42e7-bb39-b7d724df1ab2",
             "name": "Kurva 14",
-            "prefix": "SFj\u00E4",
+            "prefix": "Px05",
             "packageLabel": "11-14",
-            "moduleOwners": "Stefan Fj\u00E4llemark",
+            "moduleOwners": "Owner 22",
             "standard": {
               "id": "68532471-8a48-5f33-a674-03775cb74904",
               "shortName": "FREMO/H0-RE",
@@ -41415,7 +41604,7 @@
                 "generatorVersion": "1.3",
                 "parameters": {
                   "name": "Kurva 14",
-                  "moduleOwners": "Stefan Fj\u00E4llemark",
+                  "moduleOwners": "Owner 22",
                   "standard": "FREMO/H0-RE",
                   "straight": 0,
                   "radius": 2000,
@@ -41453,7 +41642,7 @@
             "id": "ae08d5e4-7371-4568-b3c7-7a3c585bd4ad",
             "name": "Vangsta f\u00F6rsignal #1",
             "packageLabel": "Vagnsta",
-            "moduleOwners": "Lars Nordlander",
+            "moduleOwners": "Owner 15",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -41685,7 +41874,7 @@
             "id": "5b4e6290-f20d-4864-9395-96be15da40d2",
             "name": "Vangsta f\u00F6rsignal #2",
             "packageLabel": "Vagnsta",
-            "moduleOwners": "Lars Nordlander",
+            "moduleOwners": "Owner 15",
             "standard": {
               "id": "4ecee3cf-b123-565f-aab9-28687df1c103",
               "shortName": "MMM",
@@ -41917,12 +42106,58 @@
           "id": 1,
           "entries": [
             {
+              "moduleId": 22,
+              "isTurned": true
+            },
+            {
+              "moduleId": 12
+            },
+            {
+              "moduleId": 7,
+              "isTurned": true
+            },
+            {
+              "moduleId": 10
+            },
+            {
+              "moduleId": 11,
+              "isTurned": true
+            },
+            {
+              "moduleId": 21
+            },
+            {
+              "moduleId": 83
+            },
+            {
+              "moduleId": 20
+            },
+            {
+              "moduleId": 69
+            },
+            {
+              "moduleId": 39
+            },
+            {
+              "moduleId": 14
+            },
+            {
+              "moduleId": 30
+            },
+            {
+              "moduleId": 43,
+              "isTurned": true
+            },
+            {
               "moduleId": 67,
               "isTurned": true
             },
             {
               "moduleId": 68,
               "isTurned": true
+            },
+            {
+              "moduleId": 45
             },
             {
               "moduleId": 84,
@@ -41946,6 +42181,9 @@
             },
             {
               "moduleId": 3
+            },
+            {
+              "moduleId": 71
             }
           ]
         },
@@ -41954,6 +42192,9 @@
           "entries": [
             {
               "moduleId": 42
+            },
+            {
+              "moduleId": 40
             },
             {
               "moduleId": 41
@@ -41998,29 +42239,113 @@
               "moduleId": 9
             },
             {
-              "moduleId": 91,
-              "isTurned": true
+              "moduleId": 91
             },
             {
-              "moduleId": 78,
-              "isTurned": true
+              "moduleId": 78
             },
             {
-              "moduleId": 92
+              "moduleId": 92,
+              "isTurned": true
             },
             {
               "moduleId": 86
             },
             {
-              "moduleId": 38
+              "moduleId": 38,
+              "isTurned": true
             },
             {
-              "moduleId": 37
+              "moduleId": 37,
+              "isTurned": true
+            },
+            {
+              "moduleId": 70
+            },
+            {
+              "moduleId": 18
+            },
+            {
+              "moduleId": 56,
+              "isTurned": true
+            },
+            {
+              "moduleId": 55
+            },
+            {
+              "moduleId": 13
+            },
+            {
+              "moduleId": 52,
+              "isTurned": true
+            },
+            {
+              "moduleId": 19,
+              "isTurned": true
+            },
+            {
+              "moduleId": 74,
+              "isTurned": true
+            },
+            {
+              "moduleId": 25
+            },
+            {
+              "moduleId": 79,
+              "isTurned": true
             }
           ],
           "startAt": {
             "moduleId": 2,
             "side": "Down",
+            "number": 1
+          }
+        },
+        {
+          "id": 4,
+          "entries": [
+            {
+              "moduleId": 75
+            }
+          ],
+          "startAt": {
+            "moduleId": 70,
+            "number": 1
+          }
+        },
+        {
+          "id": 5,
+          "entries": [
+            {
+              "moduleId": 5
+            },
+            {
+              "moduleId": 76,
+              "isTurned": true
+            },
+            {
+              "moduleId": 82,
+              "isTurned": true
+            },
+            {
+              "moduleId": 26,
+              "isTurned": true
+            },
+            {
+              "moduleId": 81,
+              "isTurned": true
+            },
+            {
+              "moduleId": 4,
+              "isTurned": true
+            },
+            {
+              "moduleId": 77
+            }
+          ],
+          "startAt": {
+            "moduleId": 18,
+            "side": "Up",
             "number": 1
           }
         }
@@ -44928,6 +45253,387 @@
           },
           "revision": 1,
           "revisionLog": []
+        },
+        {
+          "id": "9bad5c9d-3826-5a52-a143-0054a2ffa44d",
+          "designation": "B09L",
+          "scale": "H0",
+          "standards": [
+            {
+              "id": "68532471-8a48-5f33-a674-03775cb74904",
+              "name": "FREMO/H0-RE"
+            }
+          ],
+          "outline": {
+            "start": {
+              "x": -250,
+              "y": -108
+            },
+            "steps": [
+              {
+                "type": "line",
+                "end": {
+                  "x": 250,
+                  "y": -108
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 250,
+                  "y": 43
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 326.9989,
+                  "y": -499.059
+                },
+                "sweep": 19.0683
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 72.5735,
+                  "y": -3.0002
+                },
+                "sweep": -27.1496
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 60,
+                  "y": -13
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 55,
+                  "y": -18
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 50,
+                  "y": -18
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 35,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 24,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 20,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -20,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -24,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -35,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -78,
+                  "y": -37
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -250,
+                  "y": -62
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -250,
+                  "y": -108
+                }
+              }
+            ],
+            "isClosed": true
+          },
+          "plate": {
+            "start": {
+              "x": -250,
+              "y": -62
+            },
+            "segments": [
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -78,
+                  "y": -37
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -35,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -24,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": -20,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 20,
+                  "y": -4
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 24,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 35,
+                  "y": -8
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 50,
+                  "y": -18
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 55,
+                  "y": -18
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 60,
+                  "y": -13
+                }
+              },
+              {
+                "kind": "Line",
+                "end": {
+                  "x": 72.574,
+                  "y": -13
+                }
+              },
+              {
+                "kind": "Arc",
+                "end": {
+                  "x": 77.137,
+                  "y": -11.898
+                },
+                "center": {
+                  "x": 72.574,
+                  "y": -3
+                }
+              },
+              {
+                "kind": "Arc",
+                "end": {
+                  "x": 250,
+                  "y": 43
+                },
+                "center": {
+                  "x": 326.999,
+                  "y": -499.059
+                }
+              }
+            ],
+            "bottom": -108
+          },
+          "groundLine": {
+            "start": {
+              "x": -250,
+              "y": -62
+            },
+            "steps": [
+              {
+                "type": "line",
+                "end": {
+                  "x": -78,
+                  "y": -37
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -35,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -24,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": -20,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 20,
+                  "y": -4
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 24,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 35,
+                  "y": -8
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 50,
+                  "y": -18
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 55,
+                  "y": -18
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 60,
+                  "y": -13
+                }
+              },
+              {
+                "type": "line",
+                "end": {
+                  "x": 72.574,
+                  "y": -13
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 72.5735,
+                  "y": -3.0002
+                },
+                "sweep": 27.1496
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 326.9989,
+                  "y": -499.059
+                },
+                "sweep": -19.0683
+              }
+            ]
+          },
+          "tracks": [
+            {
+              "offset": 0,
+              "gauges": [
+                16.5
+              ]
+            }
+          ],
+          "screwHoles": [
+            {
+              "center": {
+                "x": -180,
+                "y": -83
+              },
+              "diameter": 12
+            },
+            {
+              "center": {
+                "x": 0,
+                "y": -69
+              },
+              "diameter": 12
+            },
+            {
+              "center": {
+                "x": 180,
+                "y": -83
+              },
+              "diameter": 12
+            }
+          ],
+          "externalReferences": {
+            "moduleRegistry": {
+              "endProfileId": 22
+            }
+          },
+          "revision": 1,
+          "revisionLog": []
         }
       ],
       "standards": [
@@ -45015,8 +45721,8 @@
         "lineId": 1,
         "moduleId": 2,
         "pose": {
-          "x": 25859.8972,
-          "y": 1422.3988,
+          "x": 26976.7885,
+          "y": 1089.8812,
           "heading": 180
         },
         "isLocked": false
@@ -45028,8 +45734,10 @@
       "jointGap": 2,
       "jointAngle": 0.5,
       "height": 1,
+      "minimumClearance": 70000,
       "isClearanceChecked": true,
-      "walkingPathWidth": 600
+      "walkingPathWidth": 600,
+      "labelSize": 100
     },
     "publicAreas": [],
     "walkingPaths": [],
@@ -45038,7 +45746,7 @@
     "revisionLog": [
       {
         "name": "Stefan",
-        "date": "2026-12-15"
+        "date": "2026-12-17"
       }
     ]
   }
