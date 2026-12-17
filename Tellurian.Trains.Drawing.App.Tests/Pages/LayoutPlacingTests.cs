@@ -299,7 +299,7 @@ public sealed class LayoutPlacingTests
     {
         await using var context = new AppTestContext();
         var (_, page) = Open(context);
-        page.Find("#least-aisle").Change("1");
+        page.Find("#least-aisle").Change("100");
         page.Find("#draw-walking-paths").Click();
         var canvas = page.FindComponent<DrawingCanvas>().Instance;
 
@@ -318,13 +318,13 @@ public sealed class LayoutPlacingTests
         await page.InvokeAsync(() => canvas.PointerDown(2500, 1300, 0, 0, 0, 1, 0, "mouse"));
         Assert.AreEqual("Walking path 1", page.Find("#selected-walking-path").TextContent.Trim());
 
-        page.Find("#walking-path-width").Change("0.6");
+        page.Find("#walking-path-width").Change("60");
         Assert.AreEqual(600, Current(page).WalkingPaths.Single().Width!.Value, 1e-6);
         Assert.HasCount(1, page.FindAll("#walking-path-narrow"));
 
         page.Find("#walking-path-default-width").Change(true);
         Assert.IsNull(Current(page).WalkingPaths.Single().Width);
-        page.Find("#least-aisle").Change("1.2");
+        page.Find("#least-aisle").Change("120");
         Assert.AreEqual("1200", page.Find(".walking-path").GetAttribute("stroke-width"), "a path without a width of its own follows the clearance");
 
         page.Find("#delete-walking-path").Click();
@@ -334,9 +334,37 @@ public sealed class LayoutPlacingTests
 
         // Last, since the time that runs the checks also saves the draft, whose showing can come between finding a control and using it.
         await page.InvokeAsync(() => canvas.PointerDown(2500, 1300, 0, 0, 0, 1, 0, "mouse"));
-        page.Find("#walking-path-width").Change("0.6");
+        page.Find("#walking-path-width").Change("60");
         context.Time.Advance(TimeSpan.FromSeconds(1));
         page.WaitForAssertion(() => StringAssert.StartsWith(page.Find("#layout-findings li").TextContent.Trim(), "Walking path 1 is only"));
+    }
+
+    [TestMethod]
+    public async Task AChosenWalkingPathIsDeletedWithTheDeleteKey()
+    {
+        await using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        page.Find("#draw-walking-paths").Click();
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+        await page.InvokeAsync(() => canvas.PointerDown(1000, 1000, 0, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
+        Assert.HasCount(1, Current(page).WalkingPaths);
+
+        Press(page, "Delete");
+        Assert.IsEmpty(Current(page).WalkingPaths, "the path just drawn, also while drawing");
+        page.Find("#undo").Click();
+        page.Find("#stop-walking-paths").Click();
+        await page.InvokeAsync(() => canvas.PointerDown(2500, 1000, 0, 0, 0, 1, 0, "mouse"));
+        Press(page, "Delete");
+
+        Assert.IsEmpty(Current(page).WalkingPaths);
+    }
+
+    private static void Press(IRenderedComponent<DrawingPage> page, string key)
+    {
+        var keyboard = page.FindComponent<Tellurian.Trains.Drawing.Components.Keyboard.EditorKeyboard>().Instance;
+        page.InvokeAsync(() => keyboard.KeyDown(key, false, false, alt: false, meta: false)).Wait();
     }
 
     [TestMethod]

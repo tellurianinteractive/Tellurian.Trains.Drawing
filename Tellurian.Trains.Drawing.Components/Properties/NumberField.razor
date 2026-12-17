@@ -46,6 +46,9 @@
 
     /// <summary>The unit a length is shown and typed in; the value is always in millimetres.</summary>
     [Parameter] public LengthUnit LengthUnit { get; set; } = LengthUnit.Millimetre;
+
+    /// <summary>Shows and takes a length in centimetres, e.g. the width of an aisle, instead of <see cref="LengthUnit"/>; the value is still in millimetres.</summary>
+    [Parameter] public bool InCentimetres { get; set; }
     [Parameter] public double? Min { get; set; }
     [Parameter] public double? Max { get; set; }
     [Parameter] public bool ReadOnly { get; set; }
@@ -56,11 +59,18 @@
     /// <summary>The tooltip of invalid input; the host passes its translation.</summary>
     [Parameter] public string InvalidText { get; set; } = "Not a valid number.";
 
-    /// <summary>Millimetres per shown unit: 1000 for a length shown in metres, otherwise 1.</summary>
-    private double Factor => Quantity == Quantity.Length ? LengthUnit.Millimetres() : 1;
+    private const double MillimetresPerCentimetre = 10;
+
+    private bool IsCentimetres => Quantity == Quantity.Length && InCentimetres;
+
+    /// <summary>Millimetres per shown unit: 1000 for a length shown in metres, 10 in centimetres, otherwise 1.</summary>
+    private double Factor => IsCentimetres ? MillimetresPerCentimetre : Quantity == Quantity.Length ? LengthUnit.Millimetres() : 1;
 
     /// <summary>The unit after the field; the default "mm" follows <see cref="LengthUnit"/>.</summary>
-    private string? ShownUnit => Quantity == Quantity.Length && Unit == "mm" ? LengthUnit.Symbol() : Unit;
+    private string? ShownUnit => Quantity == Quantity.Length && Unit == "mm" ? (IsCentimetres ? "cm" : LengthUnit.Symbol()) : Unit;
+
+    /// <summary>The text to parse: a number typed without a unit in a field in centimetres is in centimetres.</summary>
+    private string Typed => IsCentimetres && _text.Trim() is { Length: > 0 } text && !char.IsLetter(text[^1]) ? $"{text} cm" : _text;
 
     private string Shown(double value) => NumberInput.Format(value / Factor, Decimals, CultureInfo.CurrentCulture);
 
@@ -100,7 +110,7 @@
             Restore();
             return;
         }
-        if (!NumberInput.TryParse(_text, Quantity, CultureInfo.CurrentCulture, out var parsed, LengthUnit) || parsed < Min || parsed > Max)
+        if (!NumberInput.TryParse(Typed, Quantity, CultureInfo.CurrentCulture, out var parsed, LengthUnit) || parsed < Min || parsed > Max)
         {
             _invalid = true;
             return;

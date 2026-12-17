@@ -8,4 +8,4 @@ Gangveier viser hvor lokførerne går langs anlegget når de følger togene sine
 
 **Bredde**: en gangvei er like bred som minste frie avstand mellom modulene, som du angir i menyen *Egenskaper*, eller som kommer fra lokalet eller standarden. Når minste frie avstand endres, følger slike gangveier med. Klikk på en gangvei for å velge den, og gi den en egen bredde; en gangvei som er smalere enn minste frie avstand, er en advarsel under *Kontroller*. Merk av for **Like bred som minste frie avstand**, så følger den avstanden igjen.
 
-En valgt gangvei kan få en etikett, som skrives langs den, eller slettes med **Slett gangvei** eller Delete-tasten. Vil du endre formen, sletter du den og tegner den på nytt.
+En valgt gangvei kan få en etikett, som skrives langs den, eller slettes med **Slett gangvei** eller Delete-tasten. Vil du endre formen, sletter du den og tegner den på nytt. For å velge en gangvei slutter du først å tegne med **Ferdig** eller Escape; mens du tegner, sletter Delete-tasten gangveien du nettopp tegnet. Bredder oppgis i centimeter.

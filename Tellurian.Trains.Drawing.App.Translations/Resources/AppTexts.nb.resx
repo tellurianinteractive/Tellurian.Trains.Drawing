@@ -926,7 +926,7 @@
   <data name="Fit_Unknown" xml:space="preserve"><value>Kan ikke kontrolleres</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Kontroller bredden på gangene</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 bruker lokalets eller ellers standardens minste frie avstand.</value></data>
-  <data name="AisleUsed" xml:space="preserve"><value>Ganger smalere enn {0} m meldes.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Ganger smalere enn {0} cm meldes.</value></data>
   <data name="NoAisleWidth" xml:space="preserve"><value>Verken lokalet eller standarden har en minste bredde, så ganger kontrolleres ikke før du skriver en.</value></data>
   <data name="FindingError" xml:space="preserve"><value>Feil</value></data>
   <data name="FindingWarning" xml:space="preserve"><value>Advarsel</value></data>
@@ -943,7 +943,7 @@
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>
   <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} står der det skal være fritt foran {1}.</value></data>
   <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} står i et sperret område: {1}.</value></data>
-  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bare {2} m mellom {0} og {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bare {2} cm mellom {0} og {1}.</value></data>
   <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Operatørene ved {0} og {1} trenger samme plass.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatørområdet for {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gjennom en vegg.</value></data>
@@ -956,10 +956,10 @@
   <data name="WalkingPathNumber" xml:space="preserve"><value>Gangvei {0}</value></data>
   <data name="WalkingPathWidth" xml:space="preserve"><value>Bredde</value></data>
   <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>Like bred som minste frie avstand</value></data>
-  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gangveier like brede som minste frie avstand er {0} m brede og følger med når den endres.</value></data>
-  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalere enn minste frie avstand på {0} m.</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gangveier like brede som minste frie avstand er {0} cm brede og følger med når den endres.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalere enn minste frie avstand på {0} cm.</value></data>
   <data name="DeleteWalkingPath" xml:space="preserve"><value>Slett gangvei</value></data>
-  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} er bare {2} m bred, smalere enn minste frie avstand på {1} m.</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} er bare {2} cm bred, smalere enn minste frie avstand på {1} cm.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Velg bort</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Endeplatens bredde (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hvor bred endeplaten er; den beholder midten sin. Dra platen i tegningen for å flytte den langs linjen sin, eller et av hjørnene for å gjøre den bredere eller smalere på den siden.</value></data>

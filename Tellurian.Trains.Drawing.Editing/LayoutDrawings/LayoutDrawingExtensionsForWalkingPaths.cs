@@ -16,6 +16,15 @@ public static class LayoutDrawingExtensionsForWalkingPaths
     /// <summary>How sharp a corner of a module may be for that place to be snapped to, degrees: around a sharper one it is far off.</summary>
     private const double LargestCornerTurn = 120;
 
+    /// <summary>
+    /// The least width, mm, that tells an aisle or walking path width typed in centimetres into the field that took metres up to
+    /// 0.27.0: 80 meant 80 cm, not 80 m. No aisle is 2 m or wider.
+    /// </summary>
+    public const double LeastWidthTypedAsCentimetres = 2000;
+
+    /// <summary>How much too wide such a width is: metres taken for centimetres.</summary>
+    private const double CentimetresPerMetre = 100;
+
     extension(LayoutDrawing plan)
     {
         /// <summary>
@@ -52,6 +61,21 @@ public static class LayoutDrawingExtensionsForWalkingPaths
             var edited = plan.EditedPlan();
             edited.Settings = edited.Settings with { WalkingPathWidth = width };
             return edited;
+        }
+
+        /// <summary>
+        /// This layout drawing, or a copy of it, with the minimum clearance and the widths of walking paths that were typed in
+        /// centimetres into the fields that took metres (<see cref="LeastWidthTypedAsCentimetres"/>) made what was meant.
+        /// </summary>
+        public LayoutDrawing WithWidthsTypedAsCentimetres()
+        {
+            static bool IsTypedAsCentimetres(double? width) => width >= LeastWidthTypedAsCentimetres;
+            if (!IsTypedAsCentimetres(plan.Settings.MinimumClearance) && !plan.WalkingPaths.Any(p => IsTypedAsCentimetres(p.Width))) return plan;
+            var edited = plan.EditedPlan();
+            if (IsTypedAsCentimetres(edited.Settings.MinimumClearance))
+                edited.Settings = edited.Settings with { MinimumClearance = edited.Settings.MinimumClearance / CentimetresPerMetre };
+            foreach (var path in edited.WalkingPaths.Where(p => IsTypedAsCentimetres(p.Width))) path.Width /= CentimetresPerMetre;
+            return edited.WithDefaultWalkingPathWidth();
         }
 
         /// <summary>

@@ -8,4 +8,4 @@ Gangveje viser, hvor lokomotivførerne går langs anlægget, når de følger der
 
 **Bredde**: en gangvej er lige så bred som mindste frie afstand mellem modulerne, som du angiver i menuen *Egenskaber*, eller som kommer fra lokalet eller standarden. Når mindste frie afstand ændres, følger sådanne gangveje med. Klik på en gangvej for at vælge den, og giv den sin egen bredde; en gangvej, der er smallere end mindste frie afstand, er en advarsel under *Kontroller*. Markér **Lige så bred som mindste frie afstand**, så følger den afstanden igen.
 
-En valgt gangvej kan få en etiket, som skrives langs den, eller slettes med **Slet gangvej** eller Delete-tasten. Vil du ændre dens form, sletter du den og tegner den igen.
+En valgt gangvej kan få en etiket, som skrives langs den, eller slettes med **Slet gangvej** eller Delete-tasten. Vil du ændre dens form, sletter du den og tegner den igen. For at vælge en gangvej holder du først op med at tegne med **Færdig** eller Escape; mens du tegner, sletter Delete-tasten den gangvej, du lige har tegnet. Bredder angives i centimeter.

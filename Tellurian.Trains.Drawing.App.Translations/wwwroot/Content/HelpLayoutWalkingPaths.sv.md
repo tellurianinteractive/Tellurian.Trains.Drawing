@@ -8,4 +8,4 @@ Gångvägar visar var lokförarna går längs banan när de följer sina tåg. D
 
 **Bredd**: en gångväg är lika bred som minsta fria avstånd mellan modulerna, som du anger i menyn *Egenskaper*, eller som kommer från lokalen eller standarden. När minsta fria avstånd ändras följer sådana gångvägar med. Klicka på en gångväg för att välja den, och ge den en egen bredd; en gångväg som är smalare än minsta fria avstånd är en varning under *Kontroller*. Markera **Lika bred som minsta fria avstånd** så följer den avståndet igen.
 
-En vald gångväg kan få en etikett, som skrivs längs den, eller tas bort med **Ta bort gångväg** eller Delete-tangenten. Vill du ändra dess form tar du bort den och ritar den igen.
+En vald gångväg kan få en etikett, som skrivs längs den, eller tas bort med **Ta bort gångväg** eller Delete-tangenten. Vill du ändra dess form tar du bort den och ritar den igen. För att välja en gångväg slutar du först rita med **Klar** eller Escape; medan du ritar tar Delete-tangenten bort gångvägen du just ritat. Bredder anges i centimeter.

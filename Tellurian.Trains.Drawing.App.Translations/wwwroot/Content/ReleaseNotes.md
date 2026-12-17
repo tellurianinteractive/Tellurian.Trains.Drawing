@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.27.1
+Released 2026-12-17
+- <registry>When choosing *Whose modules* to work with in the Module Registry, the choice is remembered and made again the next time, also after the app has been closed. The modules last fetched for an owner are shown at once while they are fetched again, and also when the Registry can't be reached.</registry>
+- The **Recent** menu starts with **Clear recent…**, which asks how many of the latest files to keep (10 unless you change it), and **Remove drafts…**, which removes the drafts that are saved, and those with unsaved changes too only when you tick that box.
+- The minimum aisle width and the width of walking paths are given in centimetres, not metres. A width of 2 m or more in a saved layout drawing, typed in centimetres into the metre field, is read as centimetres: 80 m becomes 80 cm.
+- While walking paths are drawn, the Delete key deletes the path just drawn. To choose a path and delete it with the Delete key, stop drawing first.
+
 ## Release 0.27.0
 Released 2026-12-17
 - Walking paths for the train drivers can be drawn in a layout drawing: click **Walking paths** in the top bar, then click the corners of a path. A path snaps with its side to the edges of the modules, and to other paths, so that paths are joined to each other.

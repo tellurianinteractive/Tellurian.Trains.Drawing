@@ -926,7 +926,7 @@
   <data name="Fit_Unknown" xml:space="preserve"><value>Kann nicht geprüft werden</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Breite der Gänge prüfen</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 verwendet die des Raums oder sonst den Mindestabstand der Norm.</value></data>
-  <data name="AisleUsed" xml:space="preserve"><value>Gänge unter {0} m werden gemeldet.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Gänge unter {0} cm werden gemeldet.</value></data>
   <data name="NoAisleWidth" xml:space="preserve"><value>Weder der Raum noch die Norm hat eine Mindestbreite; Gänge werden erst geprüft, wenn du eine eingibst.</value></data>
   <data name="FindingError" xml:space="preserve"><value>Fehler</value></data>
   <data name="FindingWarning" xml:space="preserve"><value>Warnung</value></data>
@@ -943,7 +943,7 @@
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} steht auf: {1}.</value></data>
   <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} steht im freizuhaltenden Bereich vor: {1}.</value></data>
   <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} steht in einer Sperrfläche: {1}.</value></data>
-  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Nur {2} m zwischen {0} und {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Nur {2} cm zwischen {0} und {1}.</value></data>
   <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Die Bediener von {0} und {1} brauchen denselben Platz.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} steht im Bedienerbereich von {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Der Bedienerbereich von {0} geht durch eine Wand.</value></data>
@@ -956,10 +956,10 @@
   <data name="WalkingPathNumber" xml:space="preserve"><value>Laufweg {0}</value></data>
   <data name="WalkingPathWidth" xml:space="preserve"><value>Breite</value></data>
   <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>So breit wie der Mindestabstand</value></data>
-  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Laufwege so breit wie der Mindestabstand sind {0} m breit und folgen ihm, wenn er geändert wird.</value></data>
-  <data name="WalkingPathNarrow" xml:space="preserve"><value>Schmaler als der Mindestabstand von {0} m.</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Laufwege so breit wie der Mindestabstand sind {0} cm breit und folgen ihm, wenn er geändert wird.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Schmaler als der Mindestabstand von {0} cm.</value></data>
   <data name="DeleteWalkingPath" xml:space="preserve"><value>Laufweg löschen</value></data>
-  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} ist nur {2} m breit, schmaler als der Mindestabstand von {1} m.</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} ist nur {2} cm breit, schmaler als der Mindestabstand von {1} cm.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Auswahl aufheben</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Breite des Kopfstücks (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Wie breit das Kopfstück ist; seine Mitte bleibt. Ziehe das Kopfstück in der Zeichnung, um es entlang seiner Linie zu verschieben, oder eine seiner Ecken, um es auf dieser Seite breiter oder schmaler zu machen.</value></data>

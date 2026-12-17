@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.27.1
+Utgiven 2026-12-17
+- <registry>När du väljer *Vems moduler* du arbetar med i Modulregistret kommer appen ihåg valet och väljer samma igen nästa gång, också efter att appen har stängts. De moduler som senast hämtades för en ägare visas direkt medan de hämtas på nytt, och också när Modulregistret inte kan nås.</registry>
+- Menyn **Senaste** börjar med **Rensa senaste…**, som frågar hur många av de senaste filerna som ska behållas (10 om du inte ändrar det), och **Ta bort utkast…**, som tar bort de utkast som är sparade, och även de med osparade ändringar bara om du kryssar i det.
+- Minsta gångbredd och gångvägarnas bredd anges i centimeter, inte meter. En bredd på 2 m eller mer i en sparad banritning, inskriven i centimeter i meterfältet, läses som centimeter: 80 m blir 80 cm.
+- Medan gångvägar ritas tar Delete-tangenten bort gångvägen som just ritats. För att välja en gångväg och ta bort den med Delete-tangenten slutar du först rita.
+
 ## Version 0.27.0
 Utgiven 2026-12-17
 - Gångvägar för lokförarna kan ritas i en banritning: klicka på **Gångvägar** i toppraden och klicka sedan på gångvägens hörn. En gångväg fäster med sin kant mot modulernas kanter, och mot andra gångvägar, så att gångvägarna hänger ihop.

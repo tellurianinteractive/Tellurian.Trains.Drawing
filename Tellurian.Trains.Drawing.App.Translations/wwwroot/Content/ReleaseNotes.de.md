@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.27.1
+Veröffentlicht am 2026-12-17
+- <registry>Wenn du *Wessen Module* du im Modulregister bearbeitest wählst, merkt sich die App die Wahl und trifft sie beim nächsten Mal wieder, auch nachdem die App geschlossen wurde. Die zuletzt geholten Module eines Besitzers werden sofort gezeigt, während sie neu geholt werden, und auch, wenn das Modulregister nicht erreichbar ist.</registry>
+- Das Menü **Zuletzt** beginnt mit **Zuletzt verwendete leeren…**, das fragt, wie viele der zuletzt verwendeten Dateien bleiben (10, wenn du es nicht änderst), und **Entwürfe entfernen…**, das die gespeicherten Entwürfe entfernt, und die mit ungespeicherten Änderungen nur, wenn du das ankreuzt.
+- Die Mindestbreite der Gänge und die Breite der Laufwege werden in Zentimetern angegeben, nicht in Metern. Eine Breite von 2 m oder mehr in einer gespeicherten Anlagenzeichnung, in Zentimetern ins Meterfeld eingegeben, wird als Zentimeter gelesen: Aus 80 m werden 80 cm.
+- Beim Zeichnen von Laufwegen löscht die Entf-Taste den gerade gezeichneten Laufweg. Um einen Laufweg zu wählen und mit der Entf-Taste zu löschen, beende zuerst das Zeichnen.
+
 ## Version 0.27.0
 Veröffentlicht am 2026-12-17
 - In einer Anlagenzeichnung können Laufwege für die Lokführer gezeichnet werden: Klicke in der oberen Leiste auf **Laufwege** und dann auf die Ecken eines Laufwegs. Ein Laufweg wird mit seiner Seite an den Kanten der Module gefangen und an anderen Laufwegen, sodass die Laufwege zusammenhängen.

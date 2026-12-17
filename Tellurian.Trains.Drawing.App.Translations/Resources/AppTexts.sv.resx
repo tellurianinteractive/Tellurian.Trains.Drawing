@@ -926,7 +926,7 @@
   <data name="Fit_Unknown" xml:space="preserve"><value>Kan inte kontrolleras</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Kontrollera gångarnas bredd</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 använder lokalens, eller annars standardens minsta fria avstånd.</value></data>
-  <data name="AisleUsed" xml:space="preserve"><value>Gångar smalare än {0} m rapporteras.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Gångar smalare än {0} cm rapporteras.</value></data>
   <data name="NoAisleWidth" xml:space="preserve"><value>Varken lokalen eller standarden har någon minsta bredd, så gångar kontrolleras inte förrän du skriver en.</value></data>
   <data name="FindingError" xml:space="preserve"><value>Fel</value></data>
   <data name="FindingWarning" xml:space="preserve"><value>Varning</value></data>
@@ -943,7 +943,7 @@
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} står på {1}.</value></data>
   <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} står där det ska vara fritt framför {1}.</value></data>
   <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} står i en spärrad yta: {1}.</value></data>
-  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bara {2} m mellan {0} och {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Bara {2} cm mellan {0} och {1}.</value></data>
   <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>Operatörerna vid {0} och {1} behöver samma plats.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatörsytan för {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatörsytan för {0} går genom en vägg.</value></data>
@@ -956,10 +956,10 @@
   <data name="WalkingPathNumber" xml:space="preserve"><value>Gångväg {0}</value></data>
   <data name="WalkingPathWidth" xml:space="preserve"><value>Bredd</value></data>
   <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>Lika bred som minsta fria avstånd</value></data>
-  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gångvägar lika breda som minsta fria avstånd är {0} m breda och följer med när det ändras.</value></data>
-  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalare än minsta fria avstånd {0} m.</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gångvägar lika breda som minsta fria avstånd är {0} cm breda och följer med när det ändras.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalare än minsta fria avstånd {0} cm.</value></data>
   <data name="DeleteWalkingPath" xml:space="preserve"><value>Ta bort gångväg</value></data>
-  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} är bara {2} m bred, smalare än minsta fria avstånd {1} m.</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} är bara {2} cm bred, smalare än minsta fria avstånd {1} cm.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Välj bort</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Plattans bredd (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hur bred ändplattan är; den behåller sin mitt. Dra plattan i ritningen för att flytta den längs sin linje, eller ett av dess hörn för att göra den bredare eller smalare på den sidan.</value></data>

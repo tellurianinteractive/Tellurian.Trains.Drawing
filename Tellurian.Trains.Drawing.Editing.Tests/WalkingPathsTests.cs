@@ -68,6 +68,22 @@ public sealed class WalkingPathsTests
     }
 
     [TestMethod]
+    public void WidthsTypedInCentimetresIntoTheMetreFieldsAreMadeWhatWasMeant()
+    {
+        var plan = WithClearance(Empty(), 80_000).Do(WalkingPathCommands.Add(Along)).Do(WalkingPathCommands.Add(Along));
+        var (wide, right) = (plan.WalkingPaths[0].Id, plan.WalkingPaths[1].Id);
+        plan = plan.Do(WalkingPathCommands.SetWidth(wide, 70_000)).Do(WalkingPathCommands.SetWidth(right, 1_500));
+
+        var fixedPlan = plan.WithWidthsTypedAsCentimetres();
+
+        Assert.AreEqual(800, fixedPlan.Settings.MinimumClearance!.Value, TestTolerance.Precision);
+        Assert.AreEqual(800, fixedPlan.Settings.WalkingPathWidth, TestTolerance.Precision, "the file tells the width that paths without one have");
+        Assert.AreEqual(700, fixedPlan.FindWalkingPath(wide)!.Width!.Value, TestTolerance.Precision);
+        Assert.AreEqual(1_500, fixedPlan.FindWalkingPath(right)!.Width!.Value, TestTolerance.Precision, "less than 2 m was typed in metres");
+        Assert.AreSame(fixedPlan, fixedPlan.WithWidthsTypedAsCentimetres(), "nothing more to change");
+    }
+
+    [TestMethod]
     public void TheFileTellsTheWidthOfPathsWithoutOne()
     {
         var plan = WithClearance(Empty());

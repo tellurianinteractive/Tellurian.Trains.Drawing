@@ -926,7 +926,7 @@
   <data name="Fit_Unknown" xml:space="preserve"><value>Can't be checked</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Check the width of the aisles</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 uses that of the locality, or else the minimum clearance of the standard.</value></data>
-  <data name="AisleUsed" xml:space="preserve"><value>Aisles narrower than {0} m are reported.</value></data>
+  <data name="AisleUsed" xml:space="preserve"><value>Aisles narrower than {0} cm are reported.</value></data>
   <data name="NoAisleWidth" xml:space="preserve"><value>Neither the locality nor the standard has a minimum width, so aisles aren't checked until you type one.</value></data>
   <data name="FindingError" xml:space="preserve"><value>Error</value></data>
   <data name="FindingWarning" xml:space="preserve"><value>Warning</value></data>
@@ -943,7 +943,7 @@
   <data name="LayoutFinding_OnObstacle" xml:space="preserve"><value>{0} stands on {1}.</value></data>
   <data name="LayoutFinding_InDoorZone" xml:space="preserve"><value>{0} stands where it must be free in front of {1}.</value></data>
   <data name="LayoutFinding_InNoGoZone" xml:space="preserve"><value>{0} stands in a no-go zone: {1}.</value></data>
-  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Only {2} m between {0} and {1}.</value></data>
+  <data name="LayoutFinding_NarrowAisle" xml:space="preserve"><value>Only {2} cm between {0} and {1}.</value></data>
   <data name="LayoutFinding_OperatorSpacesOverlap" xml:space="preserve"><value>The operators of {0} and {1} need the same space.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} stands in the operator space of {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>The operator space of {0} goes through a wall.</value></data>
@@ -956,10 +956,10 @@
   <data name="WalkingPathNumber" xml:space="preserve"><value>Walking path {0}</value></data>
   <data name="WalkingPathWidth" xml:space="preserve"><value>Width</value></data>
   <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>As wide as the minimum clearance</value></data>
-  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Paths as wide as the minimum clearance are {0} m wide, and follow it when it is changed.</value></data>
-  <data name="WalkingPathNarrow" xml:space="preserve"><value>Narrower than the minimum clearance of {0} m.</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Paths as wide as the minimum clearance are {0} cm wide, and follow it when it is changed.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Narrower than the minimum clearance of {0} cm.</value></data>
   <data name="DeleteWalkingPath" xml:space="preserve"><value>Delete walking path</value></data>
-  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} is only {2} m wide, narrower than the minimum clearance of {1} m.</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} is only {2} cm wide, narrower than the minimum clearance of {1} cm.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Deselect</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Plate width (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>How wide the end plate is; it keeps its middle. Drag the plate on the drawing to move it along its line, or one of its corners to make it wider or narrower on that side.</value></data>

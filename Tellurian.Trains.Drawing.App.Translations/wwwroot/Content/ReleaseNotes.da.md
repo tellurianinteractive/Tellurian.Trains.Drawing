@@ -1,5 +1,12 @@
 # Udgivelsesnoter
 
+## Version 0.27.1
+Udgivet 2026-12-17
+- <registry>Når du vælger *Hvis moduler* du arbejder med i Modulregistret, husker appen valget og vælger det igen næste gang, også efter at appen er lukket. De moduler, der senest blev hentet for en ejer, vises med det samme, mens de hentes igen, og også når Modulregistret ikke kan nås.</registry>
+- Menuen **Seneste** begynder med **Ryd seneste…**, der spørger, hvor mange af de seneste filer der skal beholdes (10, medmindre du ændrer det), og **Fjern kladder…**, der fjerner de gemte kladder, og kun også dem med ikke-gemte ændringer, hvis du sætter kryds ved det.
+- Mindste gangbredde og gangvejenes bredde angives i centimeter, ikke meter. En bredde på 2 m eller mere i en gemt anlægstegning, skrevet i centimeter i meterfeltet, læses som centimeter: 80 m bliver til 80 cm.
+- Mens gangveje tegnes, sletter Delete-tasten den gangvej, der lige er tegnet. For at vælge en gangvej og slette den med Delete-tasten holder du først op med at tegne.
+
 ## Version 0.27.0
 Udgivet 2026-12-17
 - Gangveje for lokomotivførerne kan tegnes i en anlægstegning: klik på **Gangveje** i toplinjen, og klik så på gangvejens hjørner. En gangvej fastgøres med sin side til modulernes kanter og til andre gangveje, så gangvejene hænger sammen.

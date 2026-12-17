@@ -1,5 +1,12 @@
 # Versjonsmerknader
 
+## Versjon 0.27.1
+Utgitt 2026-12-17
+- <registry>Når du velger *Hvem sine moduler* du arbeider med i Modulregisteret, husker appen valget og velger det igjen neste gang, også etter at appen er lukket. Modulene som sist ble hentet for en eier, vises med en gang mens de hentes på nytt, og også når Modulregisteret ikke kan nås.</registry>
+- Menyen **Siste** begynner med **Tøm siste…**, som spør hvor mange av de nyeste filene som skal beholdes (10 hvis du ikke endrer det), og **Fjern utkast…**, som fjerner utkastene som er lagret, og også de med ulagrede endringer bare hvis du krysser av for det.
+- Minste gangbredde og bredden på gangveiene oppgis i centimeter, ikke meter. En bredde på 2 m eller mer i en lagret anleggstegning, skrevet i centimeter i meterfeltet, leses som centimeter: 80 m blir 80 cm.
+- Mens gangveier tegnes, sletter Delete-tasten gangveien som nettopp ble tegnet. For å velge en gangvei og slette den med Delete-tasten slutter du først å tegne.
+
 ## Versjon 0.27.0
 Utgitt 2026-12-17
 - Gangveier for lokførerne kan tegnes i en anleggstegning: klikk på **Gangveier** i topplinjen, og klikk så på hjørnene til gangveien. En gangvei festes med siden sin til kantene på modulene og til andre gangveier, slik at gangveiene henger sammen.

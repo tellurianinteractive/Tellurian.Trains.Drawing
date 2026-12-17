@@ -8,6 +8,7 @@ namespace Tellurian.Trains.Drawing.App.Layouts;
 public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
 {
     private const double MillimetresPerMetre = 1000;
+    private const double MillimetresPerCentimetre = 10;
 
     /// <summary>The module's name in the lists (<see cref="Name"/>); a question mark when it isn't there any more.</summary>
     public string Module(int moduleId) => plan.Layout.FindModule(moduleId)?.Module is { } module ? Name(module) : "?";
@@ -98,9 +99,9 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
     {
         ArgumentNullException.ThrowIfNull(finding);
         if (finding.WalkingPathId is int path)
-            return texts.Format($"LayoutFinding_{finding.Code}", WalkingPath(path), plan.Clearance is double clearance ? Metres(clearance) : "?", finding.Value is double width ? Metres(width) : "?");
+            return texts.Format($"LayoutFinding_{finding.Code}", WalkingPath(path), plan.Clearance is double clearance ? Centimetres(clearance) : "?", finding.Value is double width ? Centimetres(width) : "?");
         var other = finding.OtherModuleId is int id ? Module(id) : finding.Item is int item ? Item(finding.Code, item) : finding.Exit is { } exit ? End(exit) : string.Empty;
-        var value = finding.Value is not double measure ? string.Empty : finding.Code == LayoutFindingCode.NarrowAisle ? Metres(measure) : Number(measure, 1);
+        var value = finding.Value is not double measure ? string.Empty : finding.Code == LayoutFindingCode.NarrowAisle ? Centimetres(measure) : Number(measure, 1);
         return texts.Format($"LayoutFinding_{finding.Code}", finding.ModuleId is int module ? Module(module) : "?", other, value, finding.Angle is double angle ? Number(angle, 1) : string.Empty);
     }
 
@@ -109,6 +110,9 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
 
     /// <summary>A length in metres to the centimetre, without its unit.</summary>
     public static string Metres(double millimetres) => Number(millimetres / MillimetresPerMetre, 2);
+
+    /// <summary>A width of an aisle or walking path in centimetres, without its unit.</summary>
+    public static string Centimetres(double millimetres) => Number(millimetres / MillimetresPerCentimetre, 1);
 
     /// <summary>A set-up measure in metres to the millimetre.</summary>
     public static string Measure(double millimetres) => $"{Number(millimetres / MillimetresPerMetre, 3)} m";

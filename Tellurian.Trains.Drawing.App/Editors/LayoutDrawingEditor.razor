@@ -52,10 +52,10 @@
             @if (Plan.Settings.IsClearanceChecked)
             {
                 <div class="property-grid">
-                    <NumberField Id="least-aisle" Label="@T["MinimumAisleWidth"]" Help="@T.Help("LayoutAisleWidth")" Value="Plan.Settings.MinimumClearance ?? 0" Min="0" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                    <NumberField Id="least-aisle" Label="@T["MinimumAisleWidth"]" Help="@T.Help("LayoutAisleWidth")" Value="Plan.Settings.MinimumClearance ?? 0" Min="0" Decimals="1" InCentimetres="true" InvalidText="@T["InvalidNumber"]"
                                  ValueChanged="v => SetAisles(Plan.Settings with { MinimumClearance = v > 0 ? v : null })" />
                 </div>
-                <p class="pane-help" id="aisle-used">@(LayoutCheck.LeastAisle(Plan) is double aisle ? T.Format("AisleUsed", LayoutTexts.Metres(aisle)) : T["NoAisleWidth"])</p>
+                <p class="pane-help" id="aisle-used">@(LayoutCheck.LeastAisle(Plan) is double aisle ? T.Format("AisleUsed", LayoutTexts.Centimetres(aisle)) : T["NoAisleWidth"])</p>
             }
         </Properties>
         <Tools>
@@ -202,7 +202,7 @@
                     {
                         <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
                         <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
-                        <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Metres(Plan.DefaultWalkingPathWidth))</p>
+                        <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
                         <div class="pane-buttons">
                             <button type="button" id="stop-walking-paths" class="primary" @onclick="StopDrawingPaths">@T["StopDrawing"]</button>
                         </div>
@@ -214,16 +214,16 @@
                         <label class="inline"><input type="checkbox" id="walking-path-default-width" checked="@(path.Width is null)"
                                @onchange="e => UseDefaultWidth(path.Id, e.Value is true)" /> @T["WalkingPathDefaultWidth"]</label>
                         <div class="property-grid">
-                            <NumberField Id="walking-path-width" Label="@T["WalkingPathWidth"]" Value="Plan.WidthOf(path)" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                            <NumberField Id="walking-path-width" Label="@T["WalkingPathWidth"]" Value="Plan.WidthOf(path)" Min="1" Decimals="1" InCentimetres="true" InvalidText="@T["InvalidNumber"]"
                                          ValueChanged="v => Do(WalkingPathCommands.SetWidth(path.Id, v))" />
                         </div>
                         @if (path.Width is null)
                         {
-                            <p class="pane-help" id="walking-path-width-used">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Metres(Plan.DefaultWalkingPathWidth))</p>
+                            <p class="pane-help" id="walking-path-width-used">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
                         }
                         else if (Plan.Clearance is double clearance && Plan.WalkingPathFindings().Any(f => f.WalkingPathId == path.Id))
                         {
-                            <p class="error" role="alert" id="walking-path-narrow">@T.Format("WalkingPathNarrow", LayoutTexts.Metres(clearance))</p>
+                            <p class="error" role="alert" id="walking-path-narrow">@T.Format("WalkingPathNarrow", LayoutTexts.Centimetres(clearance))</p>
                         }
                         <div class="pane-buttons">
                             <button type="button" id="delete-walking-path" class="danger" @onclick="() => RemovePath(path.Id)">@T["DeleteWalkingPath"]</button>
@@ -313,6 +313,9 @@
     private readonly LayoutPointer _pointer = new();
     private readonly SnapEngine _snap = new();
     private PathTool<LayoutDrawing> _pathTool = default!;
+
+    /// <summary>The walking paths there were when drawing started, so that Delete while drawing takes back only paths drawn since.</summary>
+    private HashSet<int> _pathsBeforeDrawing = [];
 
     /// <summary>Whether walking paths are being drawn, when clicks in the drawing go to <see cref="_pathTool"/> instead of choosing.</summary>
     private bool _drawsPaths;
@@ -436,7 +439,7 @@
         // A module is placed or not in the layout, never in between, also in a drawing saved when it could be.
         LayoutPlanCommands.FreeUnplaced(plan);
         // The paths without a width of their own are as wide as the minimum clearance, which the file tells its readers.
-        plan = plan.WithDefaultWalkingPathWidth();
+        plan = plan.WithWidthsTypedAsCentimetres().WithDefaultWalkingPathWidth();
         _document = new(plan, consequences: (before, after) => LayoutPlanCommands.WithoutUnplaced(before, after).WithDefaultWalkingPathWidth());
         _pathTool = new(_document, _snap, WalkingPathCommands.Add) { AllowsClosed = false };
         _scene = LayoutScene.Of(plan);
@@ -544,6 +547,7 @@
         _pointer.Cancel();
         _pointed = null;
         _drawsPaths = true;
+        _pathsBeforeDrawing = [.. Plan.WalkingPaths.Select(p => p.Id)];
         RefreshSnap();
     }
 
@@ -847,7 +851,10 @@
                 if (!_pathTool.KeyDown(shortcut.Key)) StopDrawingPaths();
                 break;
             case EditorAction.Cancel: Deselect(); break;
-            case EditorAction.Delete when _drawsPaths: _pathTool.KeyDown(shortcut.Key); break;
+            // While drawing, the Delete key (not Backspace) with no path begun deletes the last path drawn since drawing started.
+            case EditorAction.Delete when _drawsPaths:
+                if (!_pathTool.KeyDown(shortcut.Key) && shortcut.Key == "Delete" && !_pathTool.IsDrawing && Plan.WalkingPaths.Where(p => !_pathsBeforeDrawing.Contains(p.Id)).MaxBy(p => p.Id) is { } drawn) RemovePath(drawn.Id);
+                break;
             case EditorAction.Delete when SelectedPath is { } path: RemovePath(path.Id); break;
             case EditorAction.Delete when SelectedId is int id && IsPlaced(id): Do(LayoutPlanCommands.TakeOut(id)); break;
             case EditorAction.Fit when _planView is not null: return _planView.FitAsync();
