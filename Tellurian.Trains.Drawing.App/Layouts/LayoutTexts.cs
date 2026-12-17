@@ -97,10 +97,15 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
     public string Finding(LayoutFinding finding)
     {
         ArgumentNullException.ThrowIfNull(finding);
+        if (finding.WalkingPathId is int path)
+            return texts.Format($"LayoutFinding_{finding.Code}", WalkingPath(path), LayoutCheck.Clearance(plan) is double clearance ? Metres(clearance) : "?", finding.Value is double width ? Metres(width) : "?");
         var other = finding.OtherModuleId is int id ? Module(id) : finding.Item is int item ? Item(finding.Code, item) : finding.Exit is { } exit ? End(exit) : string.Empty;
         var value = finding.Value is not double measure ? string.Empty : finding.Code == LayoutFindingCode.NarrowAisle ? Metres(measure) : Number(measure, 1);
-        return texts.Format($"LayoutFinding_{finding.Code}", Module(finding.ModuleId), other, value, finding.Angle is double angle ? Number(angle, 1) : string.Empty);
+        return texts.Format($"LayoutFinding_{finding.Code}", finding.ModuleId is int module ? Module(module) : "?", other, value, finding.Angle is double angle ? Number(angle, 1) : string.Empty);
     }
+
+    /// <summary>A walking path by its label, or else by its number: "Walking path 2".</summary>
+    public string WalkingPath(int id) => WalkingPaths.Find(plan, id) is { Label: { } label } ? label : texts.Format("WalkingPathNumber", id);
 
     /// <summary>A length in metres to the centimetre, without its unit.</summary>
     public static string Metres(double millimetres) => Number(millimetres / MillimetresPerMetre, 2);

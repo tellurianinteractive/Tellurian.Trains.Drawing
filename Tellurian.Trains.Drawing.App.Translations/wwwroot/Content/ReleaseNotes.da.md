@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.27.0
+Udgivet 2026-12-17
+- Gangveje for lokomotivførerne kan tegnes i en anlægstegning: klik på **Gangveje** i toplinjen, og klik så på gangvejens hjørner. En gangvej fastgøres med sin side til modulernes kanter og til andre gangveje, så gangvejene hænger sammen.
+- En gangvej er lige så bred som mindste frie afstand mellem modulerne og følger med, når den ændres, medmindre den får sin egen bredde; en gangvej smallere end mindste frie afstand er en advarsel under *Kontroller*. Klik på en gangvej for at ændre dens bredde eller etiket eller slette den.
+
 ## Version 0.26.2
 Udgivet 2026-12-16
 - En udskrevet tegning fylder det papir, der vælges ved udskrift, f.eks. A1 eller A0, ikke kun A4; i en anlægstegning vokser sporene med papiret som alt andet.

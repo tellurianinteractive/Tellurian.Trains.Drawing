@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.27.0
+Veröffentlicht am 2026-12-17
+- In einer Anlagenzeichnung können Laufwege für die Lokführer gezeichnet werden: Klicke in der oberen Leiste auf **Laufwege** und dann auf die Ecken eines Laufwegs. Ein Laufweg wird mit seiner Seite an den Kanten der Module gefangen und an anderen Laufwegen, sodass die Laufwege zusammenhängen.
+- Ein Laufweg ist so breit wie der Mindestabstand zwischen den Modulen und folgt ihm, wenn er geändert wird, sofern er keine eigene Breite bekommt; ein Laufweg schmaler als der Mindestabstand ist eine Warnung unter *Prüfungen*. Klicke auf einen Laufweg, um seine Breite oder Beschriftung zu ändern oder ihn zu löschen.
+
 ## Version 0.26.2
 Veröffentlicht am 2026-12-16
 - Eine gedruckte Zeichnung füllt das beim Drucken gewählte Papier, z. B. A1 oder A0, nicht nur A4; in einer Anlagenzeichnung wachsen die Gleise mit dem Papier wie alles andere.

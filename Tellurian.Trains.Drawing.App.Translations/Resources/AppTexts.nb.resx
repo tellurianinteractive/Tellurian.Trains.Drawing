@@ -948,6 +948,18 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatørområdet for {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gjennom en vegg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det er en hindring i operatørområdet for {0}: {1}.</value></data>
+  <data name="DrawWalkingPaths" xml:space="preserve"><value>Gangveier</value></data>
+  <data name="DrawWalkingPathsHelp" xml:space="preserve"><value>Tegn gangveier for lokførerne</value></data>
+  <data name="WalkingPathPane" xml:space="preserve"><value>Gangvei</value></data>
+  <data name="WalkingPathDrawingHelp" xml:space="preserve"><value>Klikk der gangveien begynner, og ved hvert hjørne. Dobbeltklikk eller trykk Enter for å avslutte den; Tilbake fjerner det siste hjørnet, Escape avbryter. En gangvei festes til andre gangveier, slik at de henger sammen, og med siden sin til kantene på modulene. Shift holder retningen i trinn på 15°, Alt fester ikke.</value></data>
+  <data name="StopDrawing" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="WalkingPathNumber" xml:space="preserve"><value>Gangvei {0}</value></data>
+  <data name="WalkingPathWidth" xml:space="preserve"><value>Bredde</value></data>
+  <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>Like bred som minste frie avstand</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gangveier like brede som minste frie avstand er {0} m brede og følger med når den endres.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalere enn minste frie avstand på {0} m.</value></data>
+  <data name="DeleteWalkingPath" xml:space="preserve"><value>Slett gangvei</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} er bare {2} m bred, smalere enn minste frie avstand på {1} m.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Velg bort</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Endeplatens bredde (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hvor bred endeplaten er; den beholder midten sin. Dra platen i tegningen for å flytte den langs linjen sin, eller et av hjørnene for å gjøre den bredere eller smalere på den siden.</value></data>

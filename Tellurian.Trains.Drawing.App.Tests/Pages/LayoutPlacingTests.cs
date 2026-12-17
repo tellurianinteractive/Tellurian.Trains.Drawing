@@ -295,6 +295,47 @@ public sealed class LayoutPlacingTests
     }
 
     [TestMethod]
+    public async Task AWalkingPathIsDrawnChosenAndGivenAWidthOfItsOwn()
+    {
+        await using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        page.Find("#least-aisle").Change("1");
+        page.Find("#draw-walking-paths").Click();
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+
+        await page.InvokeAsync(() => canvas.PointerDown(1000, 1000, 0, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerMove(4000, 1000, 100, 0, -1, 0, 0, "mouse"));
+        Assert.HasCount(1, page.FindAll(".walking-path-preview"));
+        await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
+        await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
+
+        var path = Current(page).WalkingPaths.Single();
+        Assert.IsNull(path.Width);
+        Assert.AreEqual(1000, Current(page).Settings.WalkingPathWidth, 1e-6, "the file tells the width of paths without one");
+        Assert.AreEqual("1000", page.Find(".walking-path").GetAttribute("stroke-width"));
+
+        page.Find("#stop-walking-paths").Click();
+        await page.InvokeAsync(() => canvas.PointerDown(2500, 1300, 0, 0, 0, 1, 0, "mouse"));
+        Assert.AreEqual("Walking path 1", page.Find("#selected-walking-path").TextContent.Trim());
+
+        page.Find("#walking-path-width").Change("0.6");
+        Assert.AreEqual(600, Current(page).WalkingPaths.Single().Width!.Value, 1e-6);
+        Assert.HasCount(1, page.FindAll("#walking-path-narrow"));
+        context.Time.Advance(TimeSpan.FromSeconds(1));
+        page.WaitForAssertion(() => StringAssert.StartsWith(page.Find("#layout-findings li").TextContent.Trim(), "Walking path 1 is only"));
+
+        page.Find("#walking-path-default-width").Change(true);
+        Assert.IsNull(Current(page).WalkingPaths.Single().Width);
+        page.Find("#least-aisle").Change("1.2");
+        Assert.AreEqual("1200", page.Find(".walking-path").GetAttribute("stroke-width"), "a path without a width of its own follows the clearance");
+
+        page.Find("#delete-walking-path").Click();
+        Assert.IsEmpty(Current(page).WalkingPaths);
+        page.Find("#undo").Click();
+        Assert.HasCount(1, Current(page).WalkingPaths);
+    }
+
+    [TestMethod]
     public void EveryFindingAndFitHasAText()
     {
         using var context = new AppTestContext();

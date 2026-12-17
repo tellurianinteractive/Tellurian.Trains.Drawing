@@ -7,6 +7,8 @@
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Drawing.Editing.Snapping
+@using Tellurian.Trains.Drawing.Editing.Tools
 @using Tellurian.Trains.Drawing.Components.Layouts
 @using Tellurian.Trains.Models.Drawings.Geometry
 @using static Tellurian.Trains.Models.Drawings.ModuleExtensions
@@ -24,7 +26,7 @@
 @inject IJSRuntime JS
 
 @* The layout drawing editor (Phase 9): the locality with the modules placed in it, joined end to end (HP-3 to HP-5, HP-19 to HP-21), the
-   collection of modules (HP-2), each opened in the module editor to be corrected or drawn (HP-16), and the checks (VA). *@
+   collection of modules (HP-2), each opened in the module editor to be corrected or drawn (HP-16), the walking paths (HP-18), and the checks (VA). *@
 <ApiKeyWatch OnChanged="Inform" />
 @if (_document is not null)
 {
@@ -59,12 +61,14 @@
         <Tools>
             <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
             <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
+            <button type="button" id="draw-walking-paths" class="@(_drawsPaths ? "primary" : null)" aria-pressed="@(_drawsPaths ? "true" : "false")" title="@T["DrawWalkingPathsHelp"]" @onclick="ToggleWalkingPaths">@T["DrawWalkingPaths"]</button>
         </Tools>
     </DrawingMenuBar>
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
-                            TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen" />
+                            TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen"
+                            PathTool="@(_drawsPaths ? _pathTool : null)" PathWidth="WalkingPaths.DefaultWidth(Plan)" />
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" WidthKey="tellurian-drawing.layout-side-width" />
         <aside class="editor-side">
@@ -191,6 +195,42 @@
             </EditorPane>
             </div>
             <div class="editor-panes">
+            @if (_drawsPaths || SelectedPath is not null)
+            {
+                <EditorPane Class="walking-path-pane" Title="@T["WalkingPathPane"]" Help="LayoutWalkingPaths">
+                    @if (_drawsPaths)
+                    {
+                        <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
+                        <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
+                        <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Metres(WalkingPaths.DefaultWidth(Plan)))</p>
+                        <div class="pane-buttons">
+                            <button type="button" id="stop-walking-paths" class="primary" @onclick="StopDrawingPaths">@T["StopDrawing"]</button>
+                        </div>
+                    }
+                    else if (SelectedPath is { } path)
+                    {
+                        <p id="selected-walking-path"><b>@Names.WalkingPath(path.Id)</b></p>
+                        <TextField Label="@T["Label"]" Value="@path.Label" ValueChanged="v => Do(WalkingPaths.SetLabel(path.Id, v))" />
+                        <label class="inline"><input type="checkbox" id="walking-path-default-width" checked="@(path.Width is null)"
+                               @onchange="e => Do(WalkingPaths.SetWidth(path.Id, e.Value is true ? null : WalkingPaths.DefaultWidth(Plan)))" /> @T["WalkingPathDefaultWidth"]</label>
+                        <div class="property-grid">
+                            <NumberField Id="walking-path-width" Label="@T["WalkingPathWidth"]" Value="WalkingPaths.WidthOf(Plan, path)" Min="1" Decimals="3" LengthUnit="LengthUnit.Metre" InvalidText="@T["InvalidNumber"]"
+                                         ValueChanged="v => Do(WalkingPaths.SetWidth(path.Id, v))" />
+                        </div>
+                        @if (path.Width is null)
+                        {
+                            <p class="pane-help" id="walking-path-width-used">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Metres(WalkingPaths.DefaultWidth(Plan)))</p>
+                        }
+                        else if (LayoutCheck.Clearance(Plan) is double clearance && WalkingPaths.Findings(Plan).Any(f => f.WalkingPathId == path.Id))
+                        {
+                            <p class="error" role="alert" id="walking-path-narrow">@T.Format("WalkingPathNarrow", LayoutTexts.Metres(clearance))</p>
+                        }
+                        <div class="pane-buttons">
+                            <button type="button" id="delete-walking-path" class="danger" @onclick="() => RemovePath(path.Id)">@T["DeleteWalkingPath"]</button>
+                        </div>
+                    }
+                </EditorPane>
+            }
             @if (_pointer.FreeEnd is not null || _pointer.Joint is not null)
             {
                 <EditorPane Class="layout-joining-pane" Title="@T["LayoutJoiningPane"]" Help="LayoutPlacing">
@@ -239,7 +279,7 @@
                     <p class="pane-help">@(selected.IsFromRegistry && HasApiKey ? T["EditRegistryModuleHelp"] : T["EditFileModuleHelp"])</p>
                 </EditorPane>
             }
-            @if (_scene.Connections.Members.Count > 0)
+            @if (_scene.Connections.Members.Count > 0 || Plan.WalkingPaths.Count > 0)
             {
                 <EditorPane Class="layout-checks-pane" Title="@T["LayoutChecksPane"]" Help="LayoutChecks" Problems="_findings.Count(f => f.IsError)">
                     @if (_findings.Count == 0)
@@ -271,6 +311,11 @@
     private EditorSession<LayoutDrawing>? _session;
     private Catalogue? _catalogue;
     private readonly LayoutPointer _pointer = new();
+    private readonly SnapEngine _snap = new();
+    private PathTool<LayoutDrawing> _pathTool = default!;
+
+    /// <summary>Whether walking paths are being drawn, when clicks in the drawing go to <see cref="_pathTool"/> instead of choosing.</summary>
+    private bool _drawsPaths;
     private LayoutPlanView? _planView;
     private LayoutScene _scene = default!;
     private Viewport _view = default!;
@@ -356,6 +401,8 @@
 
     private PlacedModule? Selected => SelectedId is int id ? Plan.Layout.FindModule(id) : null;
 
+    private WalkingPath? SelectedPath => WalkingPaths.Find(Plan, _pointer.WalkingPathId);
+
     private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => LayoutTexts.Name(m.Module), StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>What is typed in the search box above the collection.</summary>
@@ -388,7 +435,10 @@
         plan.Layout.CompleteEnds();
         // A module is placed or not in the layout, never in between, also in a drawing saved when it could be.
         LayoutPlanCommands.FreeUnplaced(plan);
-        _document = new(plan, consequences: LayoutPlanCommands.WithoutUnplaced);
+        // The paths without a width of their own are as wide as the minimum clearance, which the file tells its readers.
+        plan = WalkingPaths.WithDefaultWidth(plan);
+        _document = new(plan, consequences: (before, after) => WalkingPaths.WithDefaultWidth(LayoutPlanCommands.WithoutUnplaced(before, after)));
+        _pathTool = new(_document, _snap, WalkingPaths.Add) { AllowsClosed = false };
         _scene = LayoutScene.Of(plan);
         _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
         // What was known of the API key when the drawing was opened; ApiKeyWatch tells when that changes.
@@ -442,6 +492,7 @@
     {
         _scene = LayoutScene.Of(Plan);
         _pointer.Refresh(Plan, _scene);
+        if (_drawsPaths) RefreshSnap();
         _pointed = null;
         Inform();
         _ = CheckSoonAsync();
@@ -480,6 +531,41 @@
         if (_document is null) return;
         var count = HasApiKey ? 0 : Plan.Layout.Modules.Count(m => m.RegistryModuleId is not null);
         DrawingProblems.SetInformation(count == 0 ? [] : [new(T.Format("LayoutHasRegistryModules", count), SettingsPage.Url)]);
+    }
+
+    /// <summary>Starts or stops drawing walking paths.</summary>
+    private void ToggleWalkingPaths()
+    {
+        if (_drawsPaths)
+        {
+            StopDrawingPaths();
+            return;
+        }
+        _pointer.Cancel();
+        _pointed = null;
+        _drawsPaths = true;
+        RefreshSnap();
+    }
+
+    private void StopDrawingPaths()
+    {
+        _pathTool.Cancel();
+        _drawsPaths = false;
+    }
+
+    /// <summary>What a walking path being drawn snaps to, as the drawing is now.</summary>
+    private void RefreshSnap()
+    {
+        _snap.Clear();
+        _snap.AddRange(WalkingPaths.SnapTargets(Plan, _scene, WalkingPaths.DefaultWidth(Plan)));
+    }
+
+    private void ToggleArc(ChangeEventArgs e) => _pathTool.Mode = e.Value is true ? PathStepMode.TangentArc : PathStepMode.Line;
+
+    private void RemovePath(int id)
+    {
+        _pointer.SelectWalkingPath(null);
+        Do(WalkingPaths.Remove(id));
     }
 
     private void Select(int? id)
@@ -553,7 +639,12 @@
     /// <summary>Shows where a finding is.</summary>
     private async Task ShowAsync(LayoutFinding finding)
     {
-        if (finding.Exit is { } exit && _scene.FindJoint(exit) is not null) _pointer.SelectJoint(exit);
+        if (finding.WalkingPathId is int path)
+        {
+            StopDrawingPaths();
+            _pointer.SelectWalkingPath(path);
+        }
+        else if (finding.Exit is { } exit && _scene.FindJoint(exit) is not null) _pointer.SelectJoint(exit);
         else _pointer.SelectModule(finding.ModuleId);
         _pointed = finding.To is { } to ? Point.Lerp(finding.At, to, 0.5) : finding.At;
         if (_planView is not null) await _planView.ShowAsync(new BoundingBox(_pointed.Value, _pointed.Value).Inflated(FindingSurroundings));
@@ -747,7 +838,14 @@
         {
             case EditorAction.Undo: _document!.Undo(); break;
             case EditorAction.Redo: _document!.Redo(); break;
+            // While a walking path is drawn, Enter finishes it, Escape abandons it and Backspace takes back its last corner.
+            case EditorAction.Finish when _drawsPaths: _pathTool.KeyDown(shortcut.Key); break;
+            case EditorAction.Cancel when _drawsPaths:
+                if (!_pathTool.KeyDown(shortcut.Key)) StopDrawingPaths();
+                break;
             case EditorAction.Cancel: Deselect(); break;
+            case EditorAction.Delete when _drawsPaths: _pathTool.KeyDown(shortcut.Key); break;
+            case EditorAction.Delete when SelectedPath is { } path: RemovePath(path.Id); break;
             case EditorAction.Delete when SelectedId is int id && IsPlaced(id): Do(LayoutPlanCommands.TakeOut(id)); break;
             case EditorAction.Fit when _planView is not null: return _planView.FitAsync();
         }

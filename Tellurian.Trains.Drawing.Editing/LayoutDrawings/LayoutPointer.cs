@@ -7,7 +7,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// What is chosen in a layout drawing and what the pointer does in it: a click chooses a free end (where the next module is
 /// joined), a joint or a module, and a drag of any of them, or of the mark of the anchor, moves the whole connected group (HP-5),
 /// which snaps to a free end of another group and is joined to it when released. A drag of the group's handle turns it.
-/// A drag of a module's floating label moves the label (HP-9).
+/// A drag of a module's floating label moves the label (HP-9). A click on a walking path outside the modules chooses it (HP-18).
 /// </summary>
 public sealed class LayoutPointer
 {
@@ -18,6 +18,9 @@ public sealed class LayoutPointer
 
     /// <summary>The chosen module, placed or not.</summary>
     public int? ModuleId { get; private set; }
+
+    /// <summary>The chosen walking path; nothing else is chosen with it.</summary>
+    public int? WalkingPathId { get; private set; }
 
     /// <summary>The chosen free end, where the next module is joined.</summary>
     public ExitReference? FreeEnd { get; private set; }
@@ -65,6 +68,17 @@ public sealed class LayoutPointer
     {
         ModuleId = moduleId;
         Joint = null;
+        if (moduleId is not null) WalkingPathId = null;
+    }
+
+    /// <summary>Chooses a walking path, and nothing else; null chooses nothing.</summary>
+    public void SelectWalkingPath(int? id)
+    {
+        EndDrag();
+        WalkingPathId = id;
+        ModuleId = null;
+        FreeEnd = null;
+        Joint = null;
     }
 
     /// <summary>Chooses a free end; its module isn't chosen, so that the one to be joined can be.</summary>
@@ -72,6 +86,7 @@ public sealed class LayoutPointer
     {
         FreeEnd = exit;
         Joint = null;
+        if (exit is not null) WalkingPathId = null;
     }
 
     /// <summary>Chooses the joint of <paramref name="exit"/>.</summary>
@@ -81,6 +96,7 @@ public sealed class LayoutPointer
         if (exit is null) return;
         FreeEnd = null;
         ModuleId = null;
+        WalkingPathId = null;
     }
 
     /// <summary>Chooses nothing, and puts a dragged group back.</summary>
@@ -90,6 +106,7 @@ public sealed class LayoutPointer
         ModuleId = null;
         FreeEnd = null;
         Joint = null;
+        WalkingPathId = null;
     }
 
     /// <summary>Lets go of what isn't there any more in <paramref name="scene"/>, e.g. after undo.</summary>
@@ -100,6 +117,7 @@ public sealed class LayoutPointer
         if (ModuleId is int id && plan.Layout.FindModule(id) is null) ModuleId = null;
         if (scene.FindFreeEnd(FreeEnd) is null) FreeEnd = null;
         if (scene.FindJoint(Joint) is null) Joint = null;
+        if (WalkingPaths.Find(plan, WalkingPathId) is null) WalkingPathId = null;
     }
 
     /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them.</summary>
@@ -138,6 +156,11 @@ public sealed class LayoutPointer
         {
             SelectModule(label.ModuleId);
             _label = (label, labelled);
+            return;
+        }
+        if (WalkingPaths.At(plan, scene, point, tolerance) is { } path)
+        {
+            SelectWalkingPath(path.Id);
             return;
         }
         if (scene.ModuleAt(point) is not { } module)

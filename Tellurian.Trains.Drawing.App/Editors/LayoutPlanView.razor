@@ -2,19 +2,30 @@
 @using Tellurian.Trains.Drawing.Components.Layouts
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Drawing.Editing.Snapping
+@using Tellurian.Trains.Drawing.Editing.Tools
 @using Tellurian.Trains.Models.Drawings.Geometry
 
 @* The drawing of a layout drawing: the locality with the placed modules, where free ends, joints and modules are chosen and groups
-   dragged (LayoutPointer), and the page to set up by, which the print styles show instead of it. *@
+   dragged (LayoutPointer), or walking paths drawn (PathTool), and the page to set up by, which the print styles show instead of it. *@
 <DrawingCanvas @ref="_canvas" Viewport="View" ViewportChanged="ViewChanged" AutoFit="@(KeepsView ? null : _bounds)" FitArea="_bounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@Plan.Name"
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
         <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf"
-                           SelectedId="Pointer.ModuleId" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
+                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
                      MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@(end => $"{_texts.EndOfModule(end)}. {T["FreeEndHelp"]}")" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
+        @if (PathTool?.Preview is { } preview)
+        {
+            <path class="walking-path-preview" d="@SvgPath.From(preview)" fill="none" stroke="#d4a72c" stroke-opacity="0.5" stroke-width="@SvgPath.Number(PathWidth)" stroke-linejoin="round" />
+            <path class="editor-preview" d="@SvgPath.From(preview)" />
+        }
+        @if (PathTool?.Snapped is { } snap)
+        {
+            <circle class="editor-snap" cx="@SvgPath.Number(snap.Point.X)" cy="@SvgPath.Number(snap.Point.Y)" r="@SvgPath.Number(View.ToWorld(SnapMarkPixels))" />
+        }
         @if (Pointed is { } at)
         {
             <circle class="layout-pointed" cx="@SvgPath.Number(at.X)" cy="@SvgPath.Number(at.Y)" r="@SvgPath.Number(View.ToWorld(PointedPixels))" />
@@ -57,6 +68,7 @@
     private const double MarkPixels = 8;
     private const double TolerancePixels = 12;
     private const double PointedPixels = 22;
+    private const double SnapMarkPixels = 5;
 
     /// <summary>How much room is shown around the locality, in parts of its larger side.</summary>
     private const double Margin = 0.04;
@@ -90,6 +102,12 @@
     /// <summary>Raised with the change that a drag makes.</summary>
     [Parameter] public EventCallback<IEditCommand<LayoutDrawing>> OnChange { get; set; }
 
+    /// <summary>The tool that draws a walking path; null when the pointer chooses and drags instead.</summary>
+    [Parameter] public PathTool<LayoutDrawing>? PathTool { get; set; }
+
+    /// <summary>The width of the walking path being drawn, mm.</summary>
+    [Parameter] public double PathWidth { get; set; } = LayoutDrawingSettings.DefaultWalkingPathWidth;
+
     /// <summary>Raised when something else is chosen.</summary>
     [Parameter] public EventCallback OnChosen { get; set; }
 
@@ -117,14 +135,23 @@
 
     private Task OnDown(CanvasPointerEventArgs e)
     {
+        if (PathTool is { } tool)
+        {
+            tool.PointerDown(e.ToToolPointer(View.ToWorld(SnapEngine.DefaultTolerancePixels)));
+            return Task.CompletedTask;
+        }
         if (e.Button != 0) return Task.CompletedTask;
         Pointer.Down(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
         return OnChosen.InvokeAsync();
     }
 
-    private void OnMove(CanvasPointerEventArgs e) => Pointer.Move(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
+    private void OnMove(CanvasPointerEventArgs e)
+    {
+        if (PathTool is { } tool) tool.PointerMove(e.ToToolPointer(View.ToWorld(SnapEngine.DefaultTolerancePixels)));
+        else Pointer.Move(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
+    }
 
-    private Task OnUpAsync(CanvasPointerEventArgs e) => Pointer.Up() is { } command ? OnChange.InvokeAsync(command) : Task.CompletedTask;
+    private Task OnUpAsync(CanvasPointerEventArgs e) => PathTool is null && Pointer.Up() is { } command ? OnChange.InvokeAsync(command) : Task.CompletedTask;
 
     private static string Mark(Point at, double size) => $"translate({SvgPath.Number(at.X)} {SvgPath.Number(at.Y)}) scale({SvgPath.Number(size)} {SvgPath.Number(-size)})";
 }

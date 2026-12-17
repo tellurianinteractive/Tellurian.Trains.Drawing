@@ -948,6 +948,18 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} stands in the operator space of {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>The operator space of {0} goes through a wall.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>There is an obstacle in the operator space of {0}: {1}.</value></data>
+  <data name="DrawWalkingPaths" xml:space="preserve"><value>Walking paths</value></data>
+  <data name="DrawWalkingPathsHelp" xml:space="preserve"><value>Draw walking paths for the train drivers</value></data>
+  <data name="WalkingPathPane" xml:space="preserve"><value>Walking path</value></data>
+  <data name="WalkingPathDrawingHelp" xml:space="preserve"><value>Click where the path starts and at each corner. Double-click or press Enter to finish it; Backspace takes back the last corner, Escape stops. A path snaps to other paths, which joins them, and with its side to the edges of the modules. Shift keeps the direction to steps of 15°, Alt doesn't snap.</value></data>
+  <data name="StopDrawing" xml:space="preserve"><value>Done</value></data>
+  <data name="WalkingPathNumber" xml:space="preserve"><value>Walking path {0}</value></data>
+  <data name="WalkingPathWidth" xml:space="preserve"><value>Width</value></data>
+  <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>As wide as the minimum clearance</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Paths as wide as the minimum clearance are {0} m wide, and follow it when it is changed.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Narrower than the minimum clearance of {0} m.</value></data>
+  <data name="DeleteWalkingPath" xml:space="preserve"><value>Delete walking path</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} is only {2} m wide, narrower than the minimum clearance of {1} m.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Deselect</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Plate width (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>How wide the end plate is; it keeps its middle. Drag the plate on the drawing to move it along its line, or one of its corners to make it wider or narrower on that side.</value></data>

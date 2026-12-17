@@ -948,6 +948,18 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatörsytan för {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatörsytan för {0} går genom en vägg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Det finns ett hinder i operatörsytan för {0}: {1}.</value></data>
+  <data name="DrawWalkingPaths" xml:space="preserve"><value>Gångvägar</value></data>
+  <data name="DrawWalkingPathsHelp" xml:space="preserve"><value>Rita gångvägar för lokförarna</value></data>
+  <data name="WalkingPathPane" xml:space="preserve"><value>Gångväg</value></data>
+  <data name="WalkingPathDrawingHelp" xml:space="preserve"><value>Klicka där gångvägen börjar och vid varje hörn. Dubbelklicka eller tryck Enter för att avsluta den; Backsteg tar bort det senaste hörnet, Escape avbryter. En gångväg fäster mot andra gångvägar, så att de hänger ihop, och med sin kant mot modulernas kanter. Skift håller riktningen i steg om 15°, Alt fäster inte.</value></data>
+  <data name="StopDrawing" xml:space="preserve"><value>Klar</value></data>
+  <data name="WalkingPathNumber" xml:space="preserve"><value>Gångväg {0}</value></data>
+  <data name="WalkingPathWidth" xml:space="preserve"><value>Bredd</value></data>
+  <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>Lika bred som minsta fria avstånd</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gångvägar lika breda som minsta fria avstånd är {0} m breda och följer med när det ändras.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smalare än minsta fria avstånd {0} m.</value></data>
+  <data name="DeleteWalkingPath" xml:space="preserve"><value>Ta bort gångväg</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} är bara {2} m bred, smalare än minsta fria avstånd {1} m.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Välj bort</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Plattans bredd (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hur bred ändplattan är; den behåller sin mitt. Dra plattan i ritningen för att flytta den längs sin linje, eller ett av dess hörn för att göra den bredare eller smalare på den sidan.</value></data>

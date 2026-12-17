@@ -948,6 +948,18 @@
   <data name="LayoutFinding_OperatorSpaceOnModule" xml:space="preserve"><value>{0} står i operatørområdet for {1}.</value></data>
   <data name="LayoutFinding_OperatorSpaceOutsideWalls" xml:space="preserve"><value>Operatørområdet for {0} går gennem en væg.</value></data>
   <data name="LayoutFinding_OperatorSpaceOnObstacle" xml:space="preserve"><value>Der er en forhindring i operatørområdet for {0}: {1}.</value></data>
+  <data name="DrawWalkingPaths" xml:space="preserve"><value>Gangveje</value></data>
+  <data name="DrawWalkingPathsHelp" xml:space="preserve"><value>Tegn gangveje for lokomotivførerne</value></data>
+  <data name="WalkingPathPane" xml:space="preserve"><value>Gangvej</value></data>
+  <data name="WalkingPathDrawingHelp" xml:space="preserve"><value>Klik, hvor gangvejen begynder, og ved hvert hjørne. Dobbeltklik eller tryk Enter for at afslutte den; Backspace fjerner det sidste hjørne, Escape stopper. En gangvej fastgøres til andre gangveje, så de hænger sammen, og med sin side til modulernes kanter. Skift holder retningen i trin på 15°, Alt fastgør ikke.</value></data>
+  <data name="StopDrawing" xml:space="preserve"><value>Færdig</value></data>
+  <data name="WalkingPathNumber" xml:space="preserve"><value>Gangvej {0}</value></data>
+  <data name="WalkingPathWidth" xml:space="preserve"><value>Bredde</value></data>
+  <data name="WalkingPathDefaultWidth" xml:space="preserve"><value>Lige så bred som mindste frie afstand</value></data>
+  <data name="WalkingPathDefaultWidthUsed" xml:space="preserve"><value>Gangveje lige så brede som mindste frie afstand er {0} m brede og følger med, når den ændres.</value></data>
+  <data name="WalkingPathNarrow" xml:space="preserve"><value>Smallere end mindste frie afstand på {0} m.</value></data>
+  <data name="DeleteWalkingPath" xml:space="preserve"><value>Slet gangvej</value></data>
+  <data name="LayoutFinding_NarrowWalkingPath" xml:space="preserve"><value>{0} er kun {2} m bred, smallere end mindste frie afstand på {1} m.</value></data>
   <data name="Deselect" xml:space="preserve"><value>Fravælg</value></data>
   <data name="EndPlateWidthField" xml:space="preserve"><value>Endepladens bredde (mm)</value></data>
   <data name="EndPlateWidthFieldHelp" xml:space="preserve"><value>Hvor bred endepladen er; den beholder sin midte. Træk pladen i tegningen for at flytte den langs sin linje, eller et af dens hjørner for at gøre den bredere eller smallere i den side.</value></data>

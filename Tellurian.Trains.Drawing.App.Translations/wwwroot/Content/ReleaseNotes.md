@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.27.0
+Released 2026-12-17
+- Walking paths for the train drivers can be drawn in a layout drawing: click **Walking paths** in the top bar, then click the corners of a path. A path snaps with its side to the edges of the modules, and to other paths, so that paths are joined to each other.
+- A walking path is as wide as the minimum clearance between the modules, and follows it when it is changed, unless it is given a width of its own; a path narrower than the minimum clearance is a warning in *Checks*. Click a path to change its width or label, or to delete it.
+
 ## Release 0.26.2
 Released 2026-12-16
 - A printed drawing fills the paper chosen when printing, e.g. A1 or A0, not only A4; in a layout drawing the tracks grow with the paper as everything else does.

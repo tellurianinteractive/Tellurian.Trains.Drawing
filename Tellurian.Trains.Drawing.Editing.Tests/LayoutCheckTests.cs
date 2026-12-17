@@ -71,7 +71,7 @@ public sealed class LayoutCheckTests
 
         plan = plan.Do(Place(a, At(5000, 3000)), Place(b, At(5000, 3400)), Place(c, At(5000, 3800)));
 
-        var pairs = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Select(f => (f.ModuleId, f.OtherModuleId!.Value)).ToList();
+        var pairs = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Select(f => (f.ModuleId!.Value, f.OtherModuleId!.Value)).ToList();
         CollectionAssert.AreEquivalent(new[] { (a, b), (b, c) }, pairs);
     }
 
@@ -96,7 +96,7 @@ public sealed class LayoutCheckTests
 
         plan = plan.Do(Place(pillar, At(5000, 3000)), Place(zone, At(9500, 5000)), Place(door, At(14500, 500)), Place(wall, At(19500, 3000)), Place(outside, At(30000, 3000)), Place(free, At(2000, 8000)));
 
-        var findings = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Select(f => (f.Code, f.ModuleId)).ToList();
+        var findings = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Select(f => (f.Code, f.ModuleId!.Value)).ToList();
         CollectionAssert.AreEquivalent(
             new[]
             {

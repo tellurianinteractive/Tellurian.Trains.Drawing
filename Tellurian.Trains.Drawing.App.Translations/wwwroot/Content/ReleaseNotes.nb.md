@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.27.0
+Utgitt 2026-12-17
+- Gangveier for lokførerne kan tegnes i en anleggstegning: klikk på **Gangveier** i topplinjen, og klikk så på hjørnene til gangveien. En gangvei festes med siden sin til kantene på modulene og til andre gangveier, slik at gangveiene henger sammen.
+- En gangvei er like bred som minste frie avstand mellom modulene og følger med når den endres, med mindre den får en egen bredde; en gangvei smalere enn minste frie avstand er en advarsel under *Kontroller*. Klikk på en gangvei for å endre bredden eller etiketten, eller slette den.
+
 ## Versjon 0.26.2
 Utgitt 2026-12-16
 - En utskrevet tegning fyller papiret som velges ved utskrift, f.eks. A1 eller A0, ikke bare A4; i en anleggstegning vokser sporene med papiret som alt annet.

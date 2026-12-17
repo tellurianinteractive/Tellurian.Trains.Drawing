@@ -1,0 +1,11 @@
+# Gångvägar
+
+Gångvägar visar var lokförarna går längs banan när de följer sina tåg. De ritas under modulerna, i ritningen och på utskriften.
+
+**Rita en gångväg**: klicka på **Gångvägar** i toppraden, bredvid Ångra och Gör om. Klicka där gångvägen börjar och vid varje hörn. Dubbelklicka, eller tryck Enter, för att avsluta den; Backsteg tar bort det senaste hörnet, och Escape slutar rita. Markera **Bågar** för att rita bågar som fortsätter från linjen före dem. Skift håller riktningen i steg om 15°, och Alt ritar utan att fästa.
+
+**Fästa**: nära en modul fäster gångvägen så att dess kant löper längs modulens kant, även där den svänger runt ett hörn. Nära en annan gångväg fäster den mot den gångvägens mittlinje eller hörn, så att gångvägar som slutar mot varandra hänger ihop till ett nät av gångvägar.
+
+**Bredd**: en gångväg är lika bred som minsta fria avstånd mellan modulerna, som du anger i menyn *Egenskaper*, eller som kommer från lokalen eller standarden. När minsta fria avstånd ändras följer sådana gångvägar med. Klicka på en gångväg för att välja den, och ge den en egen bredd; en gångväg som är smalare än minsta fria avstånd är en varning under *Kontroller*. Markera **Lika bred som minsta fria avstånd** så följer den avståndet igen.
+
+En vald gångväg kan få en etikett, som skrivs längs den, eller tas bort med **Ta bort gångväg** eller Delete-tangenten. Vill du ändra dess form tar du bort den och ritar den igen.

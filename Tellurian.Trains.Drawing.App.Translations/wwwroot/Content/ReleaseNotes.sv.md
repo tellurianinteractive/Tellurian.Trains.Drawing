@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.27.0
+Utgiven 2026-12-17
+- Gångvägar för lokförarna kan ritas i en banritning: klicka på **Gångvägar** i toppraden och klicka sedan på gångvägens hörn. En gångväg fäster med sin kant mot modulernas kanter, och mot andra gångvägar, så att gångvägarna hänger ihop.
+- En gångväg är lika bred som minsta fria avstånd mellan modulerna och följer med när det ändras, om den inte får en egen bredd; en gångväg smalare än minsta fria avstånd är en varning under *Kontroller*. Klicka på en gångväg för att ändra dess bredd eller etikett, eller ta bort den.
+
 ## Version 0.26.2
 Utgiven 2026-12-16
 - En utskriven ritning fyller det papper som väljs vid utskrift, t.ex. A1 eller A0, inte bara A4; i en banritning växer spåren med papperet som allt annat.
