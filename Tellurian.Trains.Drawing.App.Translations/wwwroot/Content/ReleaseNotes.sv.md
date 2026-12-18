@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.28.1
+Utgiven 2026-12-18
+- **Rita ▸ Gångvägar genom duck-under** lägger till en gångväg genom varje duck-under på redan placerade moduler som saknar en, till exempel i banritningar gjorda före 0.28.0.
+
 ## Version 0.28.0
 Utgiven 2026-12-18
 - I en banritning följs modulernas ändbokstäver av namnen på deras ändprofiler, längre in på modulen. De kan stängas av med **Visa ändprofilernas namn** under *Egenskaper*. Meddelandena om ändar som inte passar, och panelerna för skarvar och koppling, nämner båda ändarna med sina ändprofiler.

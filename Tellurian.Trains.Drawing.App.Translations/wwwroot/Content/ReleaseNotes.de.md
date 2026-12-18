@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.28.1
+Veröffentlicht am 2026-12-18
+- **Zeichnen ▸ Laufwege durch Duck-under** fügt einen Laufweg durch jedes Duck-under der schon gesetzten Module hinzu, das keinen hat, etwa in Anlagenzeichnungen von vor 0.28.0.
+
 ## Version 0.28.0
 Veröffentlicht am 2026-12-18
 - In einer Anlagenzeichnung folgen auf die Endbuchstaben der Module die Namen ihrer Endprofile, weiter innen auf dem Modul. Sie lassen sich mit **Namen der Endprofile anzeigen** unter *Eigenschaften* ausschalten. Die Meldungen über Enden, die nicht passen, und die Bereiche für Stöße und Verbinden nennen beide Enden mit ihren Endprofilen.

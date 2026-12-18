@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.28.1
+Utgitt 2026-12-18
+- **Tegn ▸ Gangveier gjennom duck-under** legger til en gangvei gjennom hver duck-under på allerede plasserte moduler som mangler en, for eksempel i anleggstegninger laget før 0.28.0.
+
 ## Versjon 0.28.0
 Utgitt 2026-12-18
 - I en anleggstegning følges modulenes endebokstaver av navnene på endeprofilene deres, lenger inn på modulen. De kan slås av med **Vis endeprofilenes navn** under *Egenskaper*. Meldingene om ender som ikke passer, og panelene for skjøter og sammenkobling, nevner begge endene med endeprofilene sine.

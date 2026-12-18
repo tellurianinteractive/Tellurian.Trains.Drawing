@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.28.1
+Released 2026-12-18
+- **Draw ▸ Paths through duck-unders** adds a walking path through each duck-under of the modules already placed that has none, e.g. in layout drawings made before 0.28.0.
+
 ## Release 0.28.0
 Released 2026-12-18
 - In a layout drawing, the end letters of the modules are followed by the names of their end profiles, further in on the module. They can be switched off with **Show the end profile names** in *Properties*. The messages about ends that don't fit, and the joint and join panes, name both ends with their end profiles.
