@@ -96,6 +96,28 @@ public sealed class ModuleWalkingPathsTests
     }
 
     [TestMethod]
+    public void ADuckUnderGetsAPathAcrossItWhenItIsPlaced()
+    {
+        var plan = Empty();
+        var (a, duckUnder) = (plan.Straight(), plan.Straight());
+        plan.Layout.FindModule(duckUnder)!.Module.Drawing.DuckUnderAreas.Add(new() { Area = PathDrawing.Rectangle(new Point(ModuleLength / 2, 0), 400, ModuleWidth, Angle.Zero) });
+
+        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), Append(Right(a), duckUnder));
+
+        var path = plan.WalkingPaths.Single();
+        Assert.AreEqual(WalkingPathAttachment.ThroughDuckUnder(duckUnder, 0), path.Attachment);
+        var (start, end) = Ends(path);
+        var middle = X + ModuleLength + ModuleLength / 2;
+        Assert.AreEqual(middle, start.X, Precision, "at right angles to the track");
+        Assert.AreEqual(middle, end.X, Precision);
+        var reach = ModuleWidth / 2 + plan.DefaultWalkingPathWidth / 2;
+        CollectionAssert.AreEquivalent(new[] { Y - reach, Y + reach }, new[] { Math.Round(start.Y, 6), Math.Round(end.Y, 6) }, "out to where paths along the sides run");
+
+        plan = Then(plan, WalkingPathCommands.Remove(path.Id), MoveGroup(a, new Vector(0, 500)));
+        Assert.IsEmpty(plan.WalkingPaths, "a path through a duck-under that was deleted stays deleted");
+    }
+
+    [TestMethod]
     public void TheSideNearestAClickIsFound()
     {
         var plan = Empty();

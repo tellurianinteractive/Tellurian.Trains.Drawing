@@ -7,7 +7,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// The walking paths that belong to modules (HP-18, <see cref="WalkingPathAttachment"/>): along a side, outside the spaces for its
 /// operators, or through a duck-under area. They are worked out from where the modules stand after every change, so that they
 /// follow the layout; a module that is joined to modules with paths along the sides that its own sides go on from gets paths
-/// there too (decided 2026-12-18).
+/// there too, and a module with duck-under areas gets a path through each, across the track, when it is placed (decided 2026-12-18).
 /// </summary>
 public static class ModuleWalkingPaths
 {
@@ -42,7 +42,7 @@ public static class ModuleWalkingPaths
 
         /// <summary>
         /// This layout drawing, or a copy of it, where each module that is placed now but wasn't in <paramref name="before"/> has
-        /// paths along its sides that go on from sides of modules it is joined to that have paths.
+        /// paths along its sides that go on from sides of modules it is joined to that have paths, and through its duck-under areas.
         /// For an editor, after any change; the paths are worked out by <see cref="WithModulePathsFollowing"/>.
         /// </summary>
         public LayoutDrawing WithPathsOfNewModules(LayoutDrawing before)
@@ -90,11 +90,12 @@ public static class ModuleWalkingPaths
             return line is null || line.Points.Count < 2 ? null : PathDrawing.Polyline(line.Points.Select(placement.Apply));
         }
 
-        /// <summary>The paths that a module just placed gets: along each side that goes on from a side with a path of a module it is joined to.</summary>
+        /// <summary>The paths that a module just placed gets: through each duck-under area, and along each side that goes on from a side with a path of a module it is joined to.</summary>
         private IEnumerable<WalkingPathAttachment> PathsOfNewModule(int moduleId, IReadOnlyDictionary<int, Transform> placements)
         {
             if (plan.Layout.FindModule(moduleId) is not { } placed || !placements.TryGetValue(moduleId, out var placement)) yield break;
             var drawing = placed.Module.Drawing;
+            for (var i = 0; i < drawing.DuckUnderAreas.Count; i++) yield return WalkingPathAttachment.ThroughDuckUnder(moduleId, i);
             var withPaths = plan.WalkingPaths.Select(p => p.Attachment).OfType<WalkingPathAttachment>()
                 .Where(a => a.ModuleId != moduleId && a.SideIndex is not null)
                 .Select(a => plan.SideCorners(a.ModuleId, a.SideIndex!.Value, placements)).OfType<(Point, Point)>().ToList();

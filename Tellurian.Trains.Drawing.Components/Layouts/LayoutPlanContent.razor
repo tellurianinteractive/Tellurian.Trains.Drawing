@@ -52,6 +52,12 @@
         }
     </g>
 }
+@* The walking paths through duck-under areas again on top of the modules, faint and dashed, so that it is clear where people pass under. *@
+@foreach (var path in Plan.WalkingPaths.Where(p => p.Attachment is { DuckUnderIndex: not null }))
+{
+    <path class="duck-under-passage" d="@SvgPath.From(path.CentreLine)" fill="none" stroke="#d4a72c" stroke-opacity="0.35" stroke-width="@SvgPath.Number(Plan.WidthOf(path))" style="vector-effect: none" />
+    <path class="duck-under-passage-centre" d="@SvgPath.From(path.CentreLine)" fill="none" stroke="#7a5c00" stroke-width="1.5" stroke-dasharray="8 5" vector-effect="non-scaling-stroke" />
+}
 @* The floating labels on top of the modules, each with a line to its module (HP-9). *@
 @foreach (var label in Scene.Labels.Select(Shown))
 {
