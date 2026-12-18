@@ -118,6 +118,26 @@ public sealed class ModuleWalkingPathsTests
     }
 
     [TestMethod]
+    public void DuckUndersPlacedWithoutPathsGetThemOnRequest()
+    {
+        var plan = Empty();
+        var (a, duckUnder, unplaced) = (plan.Straight(), plan.Straight(), plan.Straight());
+        foreach (var id in new[] { duckUnder, unplaced })
+            plan.Layout.FindModule(id)!.Module.Drawing.DuckUnderAreas.Add(new() { Area = PathDrawing.Rectangle(new Point(ModuleLength / 2, 0), 400, ModuleWidth, Angle.Zero) });
+        // Placed without what an editor does after a change, as in a layout drawing saved before modules got their paths.
+        plan = plan.Do(Place(a, new Pose(new(X, Y), Angle.Zero)), Append(Right(a), duckUnder));
+        Assert.IsEmpty(plan.WalkingPaths);
+        Assert.IsTrue(ModuleWalkingPaths.LacksDuckUnderPaths(plan));
+
+        plan = plan.Do(ModuleWalkingPaths.AddDuckUnderPaths());
+
+        Assert.AreEqual(WalkingPathAttachment.ThroughDuckUnder(duckUnder, 0), plan.WalkingPaths.Single().Attachment, "only the placed module");
+        Assert.AreEqual(X + ModuleLength * 1.5, Ends(plan.WalkingPaths.Single()).Start.X, Precision);
+        Assert.IsFalse(ModuleWalkingPaths.LacksDuckUnderPaths(plan));
+        Assert.AreSame(plan, plan.Do(ModuleWalkingPaths.AddDuckUnderPaths()), "none twice");
+    }
+
+    [TestMethod]
     public void TheSideNearestAClickIsFound()
     {
         var plan = Empty();

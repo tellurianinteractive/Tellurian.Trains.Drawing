@@ -67,6 +67,7 @@
             <div class="menu-items">
                 <button type="button" id="draw-walking-paths" title="@T["DrawWalkingPathsHelp"]" @onclick="StartDrawingPaths">@T["DrawWalkingPaths"]</button>
                 <button type="button" id="draw-zones" title="@T["DrawZonesHelp"]" @onclick="StartDrawingZones">@T["DrawZones"]</button>
+                <button type="button" id="add-duck-under-paths" title="@T["AddDuckUnderPathsHelp"]" disabled="@(!ModuleWalkingPaths.LacksDuckUnderPaths(Plan))" @onclick="() => Do(ModuleWalkingPaths.AddDuckUnderPaths())">@T["AddDuckUnderPaths"]</button>
             </div>
         </Draw>
     </DrawingMenuBar>

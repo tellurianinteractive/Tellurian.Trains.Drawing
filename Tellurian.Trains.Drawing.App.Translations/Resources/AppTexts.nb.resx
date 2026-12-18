@@ -1002,4 +1002,6 @@
   <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klikk nær en side av en modul for å legge til en gangvei langs den. Den går rundt operatørområdene, følger modulen når anlegget endres, og moduler som kobles til senere, får gangveier langs samme side.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Langs {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Gjennom duck-under på {0}</value></data>
+  <data name="AddDuckUnderPaths" xml:space="preserve"><value>Gangveier gjennom duck-under</value></data>
+  <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Legger til en gangvei gjennom hver duck-under på de plasserte modulene som mangler en</value></data>
 </root>

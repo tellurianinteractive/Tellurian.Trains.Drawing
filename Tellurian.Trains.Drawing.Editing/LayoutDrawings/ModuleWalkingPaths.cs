@@ -135,6 +135,33 @@ public static class ModuleWalkingPaths
         });
     }
 
+    /// <summary>
+    /// Adds a walking path through each duck-under area of the placed modules that has none, e.g. of modules placed before they got
+    /// one when placed, or whose path was deleted; it is worked out where the module stands.
+    /// </summary>
+    public static IEditCommand<LayoutDrawing> AddDuckUnderPaths() => new EditCommand<LayoutDrawing>("Add walking paths through duck-unders", plan =>
+    {
+        var placements = LayoutPlanCommands.PlacementsOf(plan, LayoutJoints.Of(plan.Layout));
+        var wanted = plan.Layout.Modules.Where(m => placements.ContainsKey(m.Id))
+            .SelectMany(m => Enumerable.Range(0, m.Module.Drawing.DuckUnderAreas.Count).Select(i => WalkingPathAttachment.ThroughDuckUnder(m.Id, i)))
+            .Where(a => !plan.WalkingPaths.Any(p => p.Attachment == a))
+            .Select(a => (Attachment: a, Line: plan.CentreLineOf(a, plan.DefaultWalkingPathWidth, placements)))
+            .Where(w => w.Line is not null).ToList();
+        if (wanted.Count == 0) return plan;
+        var edited = plan.EditedPlan();
+        foreach (var (attachment, line) in wanted) edited.Add(new WalkingPath { CentreLine = line!, Attachment = attachment });
+        return edited;
+    });
+
+    /// <summary>Whether <paramref name="plan"/> has a placed module with a duck-under area without a walking path through it.</summary>
+    public static bool LacksDuckUnderPaths(LayoutDrawing plan)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        var members = LayoutJoints.Of(plan.Layout).Members.ToHashSet();
+        return plan.Layout.Modules.Where(m => members.Contains(m.Id))
+            .Any(m => Enumerable.Range(0, m.Module.Drawing.DuckUnderAreas.Count).Any(i => !plan.WalkingPaths.Any(p => p.Attachment == WalkingPathAttachment.ThroughDuckUnder(m.Id, i))));
+    }
+
     private static bool IsSame(PathDrawing a, PathDrawing b)
     {
         var (first, second) = (a.Tessellate().Points, b.Tessellate().Points);

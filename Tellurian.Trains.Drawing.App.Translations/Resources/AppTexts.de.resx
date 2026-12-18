@@ -1002,4 +1002,6 @@
   <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klicke nahe an eine Seite eines Moduls, um einen Laufweg entlang dieser Seite hinzuzufügen. Er führt um die Bedienerbereiche herum, folgt dem Modul, wenn die Anlage geändert wird, und Module, die später angeschlossen werden, bekommen Laufwege an derselben Seite.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Entlang {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Durch das Duck-under von {0}</value></data>
+  <data name="AddDuckUnderPaths" xml:space="preserve"><value>Laufwege durch Duck-under</value></data>
+  <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Fügt einen Laufweg durch jedes Duck-under der gesetzten Module hinzu, das keinen hat</value></data>
 </root>
