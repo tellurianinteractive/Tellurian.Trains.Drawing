@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.28.3
+Released 2026-12-18
+- The text of a zone stays inside it also when the zone is shaped like an L, and is never larger than fits. The zone's area in square metres is written under it, and shown in the *Zone* pane. The locality's no-go zones show their area too.
+
 ## Release 0.28.2
 Released 2026-12-18
 - A zone in a layout drawing is moved by dragging it from where no module stands. Its measures can then be typed from where it is.

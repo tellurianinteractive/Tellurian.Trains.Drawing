@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.28.3
+Veröffentlicht am 2026-12-18
+- Der Text einer Zone bleibt auch in einer L-förmigen Zone innerhalb von ihr und wird nie größer, als hineinpasst. Die Fläche der Zone in Quadratmetern steht darunter und wird im Bereich *Zone* angezeigt. Auch die Sperrflächen des Raums zeigen ihre Fläche.
+
 ## Version 0.28.2
 Veröffentlicht am 2026-12-18
 - Eine Zone in einer Anlagenzeichnung wird verschoben, indem du sie dort ziehst, wo kein Modul steht. Ihre Maße lassen sich dann von dort aus eingeben.

@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.28.3
+Utgiven 2026-12-18
+- En zons text håller sig inom den även när zonen är formad som ett L, och blir aldrig större än vad som får plats. Zonens yta i kvadratmeter skrivs under, och visas i panelen *Zon*. Lokalens spärrade ytor visar också sin yta.
+
 ## Version 0.28.2
 Utgiven 2026-12-18
 - En zon i en banritning flyttas genom att dra den där ingen modul står. Dess mått kan sedan skrivas in utifrån där den är.

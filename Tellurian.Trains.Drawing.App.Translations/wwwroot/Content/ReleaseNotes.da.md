@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.28.3
+Udgivet 2026-12-18
+- En zones tekst holder sig inden for den, også når zonen er formet som et L, og bliver aldrig større end der er plads til. Zonens areal i kvadratmeter skrives under og vises i panelet *Zone*. Lokalets spærrede områder viser også deres areal.
+
 ## Version 0.28.2
 Udgivet 2026-12-18
 - En zone i en anlægstegning flyttes ved at trække den, hvor intet modul står. Dens mål kan derefter skrives ud fra, hvor den er.

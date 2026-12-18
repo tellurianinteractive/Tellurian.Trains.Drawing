@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.28.3
+Utgitt 2026-12-18
+- Teksten i en sone holder seg innenfor den også når sonen er formet som en L, og blir aldri større enn det er plass til. Sonens areal i kvadratmeter skrives under og vises i panelet *Sone*. Lokalets sperrede områder viser også arealet sitt.
+
 ## Versjon 0.28.2
 Utgitt 2026-12-18
 - En sone i en anleggstegning flyttes ved å dra den der ingen modul står. Målene kan så skrives inn ut fra der den er.
