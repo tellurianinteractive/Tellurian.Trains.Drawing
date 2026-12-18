@@ -999,7 +999,7 @@
   <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} stands in a public area: {1}.</value></data>
   <data name="WalkingPathsAlongSides" xml:space="preserve"><value>Along the sides of the modules</value></data>
   <data name="WalkingPathsFree" xml:space="preserve"><value>Freely</value></data>
-  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Click near a side of a module to add a walking path along it. It goes round the operator spaces, follows the module when the layout is changed, and modules joined to it later get paths along the same side.</value></data>
+  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Click near a side of a module to add a walking path along it, and again to remove it. It goes round the operator spaces, follows the module when the layout is changed, and modules joined to it later get paths along the same side.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Along {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Through the duck-under of {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Paths through duck-unders</value></data>

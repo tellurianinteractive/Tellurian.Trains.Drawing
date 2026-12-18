@@ -999,7 +999,7 @@
   <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} står i et publikumsområde: {1}.</value></data>
   <data name="WalkingPathsAlongSides" xml:space="preserve"><value>Langs modulenes sider</value></data>
   <data name="WalkingPathsFree" xml:space="preserve"><value>Fritt</value></data>
-  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klikk nær en side av en modul for å legge til en gangvei langs den. Den går rundt operatørområdene, følger modulen når anlegget endres, og moduler som kobles til senere, får gangveier langs samme side.</value></data>
+  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klikk nær en side av en modul for å legge til en gangvei langs den, og igjen for å fjerne den. Den går rundt operatørområdene, følger modulen når anlegget endres, og moduler som kobles til senere, får gangveier langs samme side.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Langs {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Gjennom duck-under på {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Gangveier gjennom duck-under</value></data>

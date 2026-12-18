@@ -999,7 +999,7 @@
   <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} står på en publik yta: {1}.</value></data>
   <data name="WalkingPathsAlongSides" xml:space="preserve"><value>Längs modulernas sidor</value></data>
   <data name="WalkingPathsFree" xml:space="preserve"><value>Fritt</value></data>
-  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klicka nära en sida av en modul för att lägga till en gångväg längs den. Den går runt operatörsytorna, följer modulen när banan ändras, och moduler som kopplas till den senare får gångvägar längs samma sida.</value></data>
+  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klicka nära en sida av en modul för att lägga till en gångväg längs den, och igen för att ta bort den. Den går runt operatörsytorna, följer modulen när banan ändras, och moduler som kopplas till den senare får gångvägar längs samma sida.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Längs {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Genom duck-under på {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Gångvägar genom duck-under</value></data>

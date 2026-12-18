@@ -999,7 +999,7 @@
   <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} steht in einem Publikumsbereich: {1}.</value></data>
   <data name="WalkingPathsAlongSides" xml:space="preserve"><value>Entlang der Modulseiten</value></data>
   <data name="WalkingPathsFree" xml:space="preserve"><value>Frei</value></data>
-  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klicke nahe an eine Seite eines Moduls, um einen Laufweg entlang dieser Seite hinzuzufügen. Er führt um die Bedienerbereiche herum, folgt dem Modul, wenn die Anlage geändert wird, und Module, die später angeschlossen werden, bekommen Laufwege an derselben Seite.</value></data>
+  <data name="WalkingPathAlongSidesHelp" xml:space="preserve"><value>Klicke nahe an eine Seite eines Moduls, um einen Laufweg entlang dieser Seite hinzuzufügen, und noch einmal, um ihn zu entfernen. Er führt um die Bedienerbereiche herum, folgt dem Modul, wenn die Anlage geändert wird, und Module, die später angeschlossen werden, bekommen Laufwege an derselben Seite.</value></data>
   <data name="WalkingPathAlongModule" xml:space="preserve"><value>Entlang {0}</value></data>
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Durch das Duck-under von {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Laufwege durch Duck-under</value></data>

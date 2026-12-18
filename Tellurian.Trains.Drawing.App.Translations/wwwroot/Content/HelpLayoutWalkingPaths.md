@@ -2,7 +2,7 @@
 
 Walking paths show where the train drivers walk along the layout while following their trains. They are drawn under the modules, in the drawing and when printed.
 
-**Along the sides of the modules**: when you choose **Draw ▸ Walking paths**, a click near a side of a module adds a path along that side. It runs outside the module, and goes round the operator spaces on that side. It belongs to the module: it follows it when the layout is changed, and goes when the module is taken out. A module that is joined or inserted next to one with such a path gets a path along the same side too, so that a path along a whole line is made by adding it to the first module.
+**Along the sides of the modules**: when you choose **Draw ▸ Walking paths**, a click near a side of a module adds a path along that side, and another click there removes it. It runs outside the module, and goes round the operator spaces on that side. It belongs to the module: it follows it when the layout is changed, and goes when the module is taken out. A module that is joined or inserted next to one with such a path gets a path along the same side too, so that a path along a whole line is made by adding it to the first module.
 
 **Duck-unders**: a module with a duck-under gets a walking path through it, at right angles to the track, when it is placed in the layout. It is also drawn faintly across the module, so that it is clear where people pass under, even where no other paths are drawn. Delete it like any other path if it isn't wanted. **Draw ▸ Paths through duck-unders** adds the missing ones to all placed modules, e.g. in a layout drawing made before they were added.
 

@@ -633,7 +633,7 @@
     private bool AddPathAlongSide(Point point, double tolerance)
     {
         if (Plan.ModuleSideAt(_scene, point, Math.Max(tolerance, Plan.DefaultWalkingPathWidth)) is not { } side) return false;
-        Do(ModuleWalkingPaths.AddModulePath(side));
+        Do(ModuleWalkingPaths.ToggleModulePath(side));
         return true;
     }
 

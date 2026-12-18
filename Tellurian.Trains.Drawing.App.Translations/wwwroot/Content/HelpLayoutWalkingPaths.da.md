@@ -2,7 +2,7 @@
 
 Gangveje viser, hvor lokomotivførerne går langs anlægget, når de følger deres tog. De tegnes under modulerne, i tegningen og på udskriften.
 
-**Langs modulernes sider**: når du vælger **Tegn ▸ Gangveje**, tilføjer et klik nær en side af et modul en gangvej langs den side. Den løber uden for modulet og går uden om operatørområderne på den side. Den hører til modulet: den følger med, når anlægget ændres, og forsvinder, når modulet tages ud. Et modul, der kobles til eller sættes ind ved siden af et med sådan en gangvej, får også en gangvej langs samme side, så en gangvej langs en hel linje laves ved at tilføje den til det første modul.
+**Langs modulernes sider**: når du vælger **Tegn ▸ Gangveje**, tilføjer et klik nær en side af et modul en gangvej langs den side, og endnu et klik der fjerner den. Den løber uden for modulet og går uden om operatørområderne på den side. Den hører til modulet: den følger med, når anlægget ændres, og forsvinder, når modulet tages ud. Et modul, der kobles til eller sættes ind ved siden af et med sådan en gangvej, får også en gangvej langs samme side, så en gangvej langs en hel linje laves ved at tilføje den til det første modul.
 
 **Duck-under**: et modul med duck-under får en gangvej igennem, vinkelret på sporet, når det placeres i anlægget. Den tegnes også svagt hen over modulet, så det er tydeligt, hvor man går under, også hvor der ikke er tegnet andre gangveje. Slet den som enhver anden gangvej, hvis den ikke er nødvendig. **Tegn ▸ Gangveje gennem duck-under** tilføjer de manglende på alle placerede moduler, for eksempel i en anlægstegning lavet, før de blev tilføjet.
 

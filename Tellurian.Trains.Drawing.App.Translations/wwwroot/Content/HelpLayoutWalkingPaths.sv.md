@@ -2,7 +2,7 @@
 
 Gångvägar visar var lokförarna går längs banan när de följer sina tåg. De ritas under modulerna, i ritningen och på utskriften.
 
-**Längs modulernas sidor**: när du väljer **Rita ▸ Gångvägar** lägger ett klick nära en sida av en modul till en gångväg längs den sidan. Den löper utanför modulen och går runt operatörsytorna på den sidan. Den hör till modulen: den följer med när banan ändras, och försvinner när modulen tas ut. En modul som kopplas eller sätts in bredvid en med en sådan gångväg får också en gångväg längs samma sida, så att en gångväg längs en hel linje görs genom att lägga till den på den första modulen.
+**Längs modulernas sidor**: när du väljer **Rita ▸ Gångvägar** lägger ett klick nära en sida av en modul till en gångväg längs den sidan, och ett klick till där tar bort den. Den löper utanför modulen och går runt operatörsytorna på den sidan. Den hör till modulen: den följer med när banan ändras, och försvinner när modulen tas ut. En modul som kopplas eller sätts in bredvid en med en sådan gångväg får också en gångväg längs samma sida, så att en gångväg längs en hel linje görs genom att lägga till den på den första modulen.
 
 **Duck-under**: en modul med duck-under får en gångväg genom den, i rät vinkel mot spåret, när den placeras i banan. Den ritas också svagt över modulen, så att det syns var man går under, även där inga andra gångvägar är ritade. Ta bort den som vilken gångväg som helst om den inte behövs. **Rita ▸ Gångvägar genom duck-under** lägger till de som saknas på alla placerade moduler, till exempel i en banritning gjord innan de lades till.
 

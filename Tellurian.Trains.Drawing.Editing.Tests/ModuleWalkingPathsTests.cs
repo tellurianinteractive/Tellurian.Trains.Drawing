@@ -26,14 +26,14 @@ public sealed class ModuleWalkingPathsTests
     {
         var plan = Empty();
         var a = plan.Straight();
-        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(a, 0)));
+        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(a, 0)));
 
         var path = plan.WalkingPaths.Single();
         var below = Y - ModuleWidth / 2 - plan.DefaultWalkingPathWidth / 2;
         Assert.AreEqual((new Point(X, below), new Point(X + ModuleLength, below)), Ends(path));
         Assert.AreEqual(WalkingPathAttachment.AlongSide(a, 0), path.Attachment);
 
-        Assert.AreSame(plan, Then(plan, ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(a, 0))), "one path along a side");
+        Assert.IsEmpty(Then(plan, ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(a, 0))).WalkingPaths, "another click on the side takes its path away");
     }
 
     [TestMethod]
@@ -41,7 +41,7 @@ public sealed class ModuleWalkingPathsTests
     {
         var plan = Empty();
         var a = plan.Straight();
-        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(a, 1)));
+        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(a, 1)));
 
         plan = Then(plan, TurnGroup(a, Angle.Quarter, new Point(X, Y)));
         var above = ModuleWidth / 2 + plan.DefaultWalkingPathWidth / 2;
@@ -59,7 +59,7 @@ public sealed class ModuleWalkingPathsTests
     {
         var plan = Empty();
         var (a, curve, b) = (plan.Straight(), plan.Curve(30), plan.Straight());
-        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(a, 0)));
+        plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(a, 0)));
 
         plan = Then(plan, Append(Right(a), curve), Append(Right(curve), b));
 
@@ -77,7 +77,7 @@ public sealed class ModuleWalkingPathsTests
         var plan = Empty();
         var (a, b, inserted) = (plan.Straight(), plan.Straight(), plan.Straight(300));
         plan = Then(plan, Place(a, new Pose(new(X, Y), Angle.Zero)), Append(Right(a), b),
-            ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(a, 1)), ModuleWalkingPaths.AddModulePath(WalkingPathAttachment.AlongSide(b, 1)));
+            ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(a, 1)), ModuleWalkingPaths.ToggleModulePath(WalkingPathAttachment.AlongSide(b, 1)));
 
         plan = Then(plan, Insert(Right(a), inserted));
 

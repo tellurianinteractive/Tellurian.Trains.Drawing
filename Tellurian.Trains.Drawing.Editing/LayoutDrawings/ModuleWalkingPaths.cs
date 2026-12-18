@@ -119,13 +119,21 @@ public static class ModuleWalkingPaths
         }
     }
 
-    /// <summary>Adds a walking path along side <paramref name="attachment"/> of a placed module, unless it has one; it is worked out where the module stands.</summary>
-    public static IEditCommand<LayoutDrawing> AddModulePath(WalkingPathAttachment attachment)
+    /// <summary>
+    /// Adds a walking path along side <paramref name="attachment"/> of a placed module, worked out where the module stands, or removes it
+    /// when the side has one: a click on a side adds its path, and another click takes it away.
+    /// </summary>
+    public static IEditCommand<LayoutDrawing> ToggleModulePath(WalkingPathAttachment attachment)
     {
         ArgumentNullException.ThrowIfNull(attachment);
-        return new EditCommand<LayoutDrawing>("Add walking path along module", plan =>
+        return new EditCommand<LayoutDrawing>("Walking path along module", plan =>
         {
-            if (plan.WalkingPaths.Any(p => p.Attachment == attachment)) return plan;
+            if (plan.WalkingPaths.FirstOrDefault(p => p.Attachment == attachment) is { } existing)
+            {
+                var without = plan.EditedPlan();
+                without.WalkingPaths.RemoveAll(p => p.Id == existing.Id);
+                return without;
+            }
             var placements = LayoutPlanCommands.PlacementsOf(plan, LayoutJoints.Of(plan.Layout));
             var width = plan.DefaultWalkingPathWidth;
             if (plan.CentreLineOf(attachment, width, placements) is not { } line) return plan;

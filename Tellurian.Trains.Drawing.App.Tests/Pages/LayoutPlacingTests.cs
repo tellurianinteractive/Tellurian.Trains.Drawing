@@ -387,6 +387,10 @@ public sealed class LayoutPlacingTests
         page.Find("#stop-walking-paths").Click();
         await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
         Assert.AreEqual("Along Alfa", page.Find("#walking-path-module").TextContent.Trim());
+
+        page.Find("#draw-walking-paths").Click();
+        await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
+        Assert.IsEmpty(Current(page).WalkingPaths, "another click on the side takes its path away");
     }
 
     [TestMethod]
