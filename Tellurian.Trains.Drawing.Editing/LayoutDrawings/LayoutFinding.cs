@@ -74,8 +74,12 @@ public enum LayoutFindingCode
 /// <param name="Angle">An angle in degrees, by the code.</param>
 /// <param name="To">The other end of a distance from <paramref name="At"/>.</param>
 /// <param name="WalkingPathId">The walking path it is about.</param>
-public sealed record LayoutFinding(LayoutFindingCode Code, int? ModuleId, Point At, int? OtherModuleId = null, ExitReference? Exit = null, int? Item = null, double? Value = null, double? Angle = null, Point? To = null, int? WalkingPathId = null)
+/// <param name="OtherExit">The other end, when it is about a joint: the end of <paramref name="OtherModuleId"/> that <paramref name="Exit"/> is joined to.</param>
+public sealed record LayoutFinding(LayoutFindingCode Code, int? ModuleId, Point At, int? OtherModuleId = null, ExitReference? Exit = null, int? Item = null, double? Value = null, double? Angle = null, Point? To = null, int? WalkingPathId = null, ExitReference? OtherExit = null)
 {
+    /// <summary>Whether it is about how the end profiles or tracks of two joined ends fit, so that it is told by the ends and their end profiles.</summary>
+    public bool IsAboutFit => Code is LayoutFindingCode.JointDoesNotFit or LayoutFindingCode.JointTracksDoNotAlign or LayoutFindingCode.JointHasMismatch or LayoutFindingCode.JointNeedsClamps;
+
     /// <summary>Whether the layout can't be set up like this; otherwise it is a warning, which can be as intended.</summary>
     public bool IsError => Code is not (LayoutFindingCode.JointHasMismatch or LayoutFindingCode.JointNeedsClamps or LayoutFindingCode.TooFewLegs or LayoutFindingCode.NarrowAisle
         or LayoutFindingCode.OperatorSpacesOverlap or LayoutFindingCode.OperatorSpaceOnModule or LayoutFindingCode.OperatorSpaceOutsideWalls or LayoutFindingCode.OperatorSpaceOnObstacle

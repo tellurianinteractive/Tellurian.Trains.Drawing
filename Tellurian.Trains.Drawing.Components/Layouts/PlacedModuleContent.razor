@@ -55,10 +55,14 @@
         <path class="lm-selected" d="@SvgPath.Polyline(selected.Points, isClosed: true)" />
     }
 </g>
-@foreach (var end in Drawing.Exits.Where(e => !string.IsNullOrWhiteSpace(e.Label)))
+@foreach (var end in EndText.Of(Module, EndProfiles, ShowsEndProfiles))
 {
-    @* The end's letter, which it is called by in the lists, upright just inside its end plate. *@
-    <WorldText At="Module.Placement.Apply(end.Pose.Position - end.Pose.Forward * EndLetterDepth)" Text="@end.Label" Size="EndLetterSize" FontWeight="bold" Class="lm-end-letter" />
+    @* The end's letter, which it is called by in the lists, upright just inside its end plate, and its end profile further in. *@
+    <WorldText At="end.LetterAt" Text="@end.Letter" Size="EndText.LetterSize" FontWeight="bold" Class="lm-end-letter" />
+    @if (end.Profile is { } profile)
+    {
+        <WorldText At="end.ProfileAt" Text="@profile" Size="EndText.ProfileSize" Rotation="end.ProfileDirection" Anchor="@(end.ProfileReadsInward ? "start" : "end")" Class="lm-end-profile" />
+    }
 }
 @if (!IsNameFloating && _name is { } name && _namePlacement is { } placement)
 {
@@ -71,7 +75,7 @@
 }
 
 @code {
-    private (SceneModule Module, bool IsSelected, bool HasError, string TrackColor, bool IsNameFloating)? _drawn;
+    private (SceneModule Module, bool IsSelected, bool HasError, string TrackColor, bool IsNameFloating, bool ShowsEndProfiles)? _drawn;
     private Module? _measured;
     private Angle _measuredAt;
     private IReadOnlyList<EndPlate> _plates = [];
@@ -79,12 +83,6 @@
     private Polyline? _outline;
     private ModuleNameText? _name;
     private ModuleNamePlacement? _namePlacement;
-
-    /// <summary>The text height of an end's letter, mm.</summary>
-    private const double EndLetterSize = 60;
-
-    /// <summary>How far inside its end plate an end's letter is, mm.</summary>
-    private const double EndLetterDepth = EndLetterSize * 1.2;
 
     /// <summary>The module and where it stands.</summary>
     [Parameter, EditorRequired] public SceneModule Module { get; set; } = default!;
@@ -103,6 +101,9 @@
     /// <summary>Whether its name is written in a floating label instead of on it (<see cref="LayoutLabels"/>).</summary>
     [Parameter] public bool IsNameFloating { get; set; }
 
+    /// <summary>Whether the names of the end profiles are written at its ends, after their letters.</summary>
+    [Parameter] public bool ShowsEndProfiles { get; set; }
+
     private ModuleDrawing Drawing => Module.Placed.Module.Drawing;
 
     private string Matrix
@@ -116,8 +117,9 @@
 
     protected override bool ShouldRender()
     {
-        var shown = (Module, IsSelected, HasError, TrackColor, IsNameFloating);
-        if (_drawn is { } drawn && IsSame(drawn.Module, Module) && (drawn.IsSelected, drawn.HasError, drawn.TrackColor, drawn.IsNameFloating) == (IsSelected, HasError, TrackColor, IsNameFloating)) return false;
+        var shown = (Module, IsSelected, HasError, TrackColor, IsNameFloating, ShowsEndProfiles);
+        if (_drawn is { } drawn && IsSame(drawn.Module, Module)
+            && (drawn.IsSelected, drawn.HasError, drawn.TrackColor, drawn.IsNameFloating, drawn.ShowsEndProfiles) == (IsSelected, HasError, TrackColor, IsNameFloating, ShowsEndProfiles)) return false;
         _drawn = shown;
         return true;
     }

@@ -927,6 +927,8 @@
   <data name="Fit_TracksAligned" xml:space="preserve"><value>Die Gleise fluchten (ohne Endprofil)</value></data>
   <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Die Gleise fluchten nicht (ohne Endprofil)</value></data>
   <data name="Fit_Unknown" xml:space="preserve"><value>Kann nicht geprüft werden</value></data>
+  <data name="ShowEndProfileNames" xml:space="preserve"><value>Namen der Endprofile anzeigen</value></data>
+  <data name="ShowEndProfileNamesHelp" xml:space="preserve"><value>Schreibt den Namen des Endprofils jedes Endes hinter seinen Buchstaben, auf dem Bildschirm und beim Drucken. Die Wahl gilt für alle Anlagenzeichnungen.</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Breite der Gänge prüfen</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 verwendet die des Raums oder sonst den Mindestabstand der Norm.</value></data>
   <data name="AisleUsed" xml:space="preserve"><value>Gänge unter {0} cm werden gemeldet.</value></data>

@@ -52,7 +52,7 @@ public static class LayoutCheck
         {
             var check = joint.Check;
             LayoutFinding Found(LayoutFindingCode code, double? value = null, double? angle = null) =>
-                new(code, check.First.ModuleId, joint.Pose.Position, check.Second.ModuleId, check.First, Value: value, Angle: angle);
+                new(code, check.First.ModuleId, joint.Pose.Position, check.Second.ModuleId, check.First, Value: value, Angle: angle, OtherExit: check.Second);
             if (check.Marker == JointMarker.Incompatible) yield return Found(LayoutFindingCode.JointDoesNotFit);
             if (check.Marker == JointMarker.TracksNotAligned) yield return Found(LayoutFindingCode.JointTracksDoNotAlign);
             if (check.Marker == JointMarker.FitsWithMismatch) yield return Found(LayoutFindingCode.JointHasMismatch);

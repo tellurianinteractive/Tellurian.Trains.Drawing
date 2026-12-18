@@ -927,6 +927,8 @@
   <data name="Fit_TracksAligned" xml:space="preserve"><value>Spåren linjerar (ändprofil saknas)</value></data>
   <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Spåren linjerar inte (ändprofil saknas)</value></data>
   <data name="Fit_Unknown" xml:space="preserve"><value>Kan inte kontrolleras</value></data>
+  <data name="ShowEndProfileNames" xml:space="preserve"><value>Visa ändprofilernas namn</value></data>
+  <data name="ShowEndProfileNamesHelp" xml:space="preserve"><value>Skriver namnet på varje ändes ändprofil efter dess bokstav, på skärmen och vid utskrift. Valet gäller alla banritningar.</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Kontrollera gångarnas bredd</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 använder lokalens, eller annars standardens minsta fria avstånd.</value></data>
   <data name="AisleUsed" xml:space="preserve"><value>Gångar smalare än {0} cm rapporteras.</value></data>

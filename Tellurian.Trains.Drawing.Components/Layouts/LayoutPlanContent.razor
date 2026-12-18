@@ -33,7 +33,7 @@
         @foreach (var module in group)
         {
             <PlacedModuleContent @key="module.Id" Module="module" EndProfiles="Plan.Layout.FindEndProfile" TrackColor="@(TrackColorOf?.Invoke(module.Placed.Module) ?? ModuleStandard.DefaultTrackColor)"
-                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" IsNameFloating="Scene.LabelOf(module.Id) is not null" />
+                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" IsNameFloating="Scene.LabelOf(module.Id) is not null" ShowsEndProfiles="ShowsEndProfiles" />
         }
     </g>
 }
@@ -71,6 +71,9 @@
     [Parameter] public Func<Module, string?>? TrackColorOf { get; set; }
 
     [Parameter] public int? SelectedId { get; set; }
+
+    /// <summary>Whether the names of the end profiles are written at the modules' ends.</summary>
+    [Parameter] public bool ShowsEndProfiles { get; set; }
 
     /// <summary>The chosen walking path.</summary>
     [Parameter] public int? SelectedWalkingPath { get; set; }

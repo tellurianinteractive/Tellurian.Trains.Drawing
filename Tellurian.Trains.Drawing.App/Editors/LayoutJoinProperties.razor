@@ -8,7 +8,7 @@
    where it can be split. *@
 @if (FreeEnd is { } end)
 {
-    <p id="chosen-end"><b>@_texts.EndOfModule(end.Exit)</b></p>
+    <p id="chosen-end"><b>@_texts.EndOfModuleAndProfile(end.Exit)</b></p>
     <p class="pane-help">@T["FreeEndChosenHelp"]</p>
     @if (Others(end) is { Count: > 0 } others)
     {
@@ -18,7 +18,7 @@
             <select id="other-end" value="@chosen.Exit.ToString()" @onchange="e => _other = e.Value as string">
                 @foreach (var other in others)
                 {
-                    <option value="@other.Exit.ToString()">@_texts.EndOfModule(other.Exit) (@LayoutTexts.Metres(other.Pose.Position.DistanceTo(end.Pose.Position)) m)</option>
+                    <option value="@other.Exit.ToString()">@_texts.EndOfModuleAndProfile(other.Exit) (@LayoutTexts.Metres(other.Pose.Position.DistanceTo(end.Pose.Position)) m)</option>
                 }
             </select>
         </label>
@@ -32,7 +32,7 @@ else if (Joint is { } joint)
     var check = joint.Check;
     <p id="chosen-joint">
         <svg class="joint-icon" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><JointMarkerSymbol Marker="joint.Marker" /></svg>
-        <b>@_texts.EndOfModule(check.First) – @_texts.EndOfModule(check.Second)</b>
+        <b>@_texts.EndOfModuleAndProfile(check.First) – @_texts.EndOfModuleAndProfile(check.Second)</b>
     </p>
     <p id="joint-fit">@_texts.Fit(joint)@(check.HeightStep is double step && Math.Abs(step) > Plan.Settings.Height ? $", {T.Format("HeightStepOf", NumberInput.Format(step, 1, CultureInfo.CurrentCulture))}" : null)</p>
     @if (joint is { IsApart: false, Closure: { } closure })

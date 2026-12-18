@@ -45,6 +45,18 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         return $"{Module(exit.ModuleId)}, {End(exit)}";
     }
 
+    /// <summary>The name of an end's end profile: its designation in the layout drawing, else the name the module refers to it by; null when it has none.</summary>
+    public string? EndProfile(ExitReference exit)
+    {
+        ArgumentNullException.ThrowIfNull(exit);
+        if (plan.Layout.FindModule(exit.ModuleId) is not { } placed || exit.Place.In(placed.Module.Drawing) is not { EndProfile: { } reference } end) return null;
+        return end.EndProfileFrom(plan.Layout.FindEndProfile)?.Designation ?? reference.Name;
+    }
+
+    /// <summary>An end with its module and its end profile: "Grönköping, C (FREMO H0 1)"; without the end profile when it has none.</summary>
+    public string EndOfModuleAndProfile(ExitReference exit) =>
+        EndProfile(exit) is { } profile ? $"{EndOfModule(exit)} ({profile})" : EndOfModule(exit);
+
     /// <summary>Why a module can't be put where the user wants it.</summary>
     public string Problem(PlacingProblem problem, int moduleId)
     {
@@ -52,11 +64,11 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         return texts.Format($"PlacingObstacle_{problem.Obstacle}", Module(moduleId), Module(problem.ModuleId));
     }
 
-    /// <summary>The two modules that a joint joins and how they fit.</summary>
+    /// <summary>The two ends that a joint joins, with their end profiles, and how they fit.</summary>
     public string Joint(SceneJoint joint)
     {
         ArgumentNullException.ThrowIfNull(joint);
-        return $"{Module(joint.Check.First.ModuleId)} – {Module(joint.Check.Second.ModuleId)}: {Fit(joint)}";
+        return $"{EndOfModuleAndProfile(joint.Check.First)} – {EndOfModuleAndProfile(joint.Check.Second)}: {Fit(joint)}";
     }
 
     /// <summary>How a joint fits, or how far apart its ends are when they don't meet.</summary>
@@ -100,6 +112,8 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         ArgumentNullException.ThrowIfNull(finding);
         if (finding.WalkingPathId is int path)
             return texts.Format($"LayoutFinding_{finding.Code}", WalkingPath(path), plan.Clearance is double clearance ? Centimetres(clearance) : "?", finding.Value is double width ? Centimetres(width) : "?");
+        if (finding is { IsAboutFit: true, Exit: { } first, OtherExit: { } second })
+            return texts.Format($"LayoutFinding_{finding.Code}", EndOfModuleAndProfile(first), EndOfModuleAndProfile(second));
         var other = finding.OtherModuleId is int id ? Module(id) : finding.Item is int item ? Item(finding.Code, item) : finding.Exit is { } exit ? End(exit) : string.Empty;
         var value = finding.Value is not double measure ? string.Empty : finding.Code == LayoutFindingCode.NarrowAisle ? Centimetres(measure) : Number(measure, 1);
         return texts.Format($"LayoutFinding_{finding.Code}", finding.ModuleId is int module ? Module(module) : "?", other, value, finding.Angle is double angle ? Number(angle, 1) : string.Empty);

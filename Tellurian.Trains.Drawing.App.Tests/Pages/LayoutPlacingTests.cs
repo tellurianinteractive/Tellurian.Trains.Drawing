@@ -395,6 +395,26 @@ public sealed class LayoutPlacingTests
         Assert.AreEqual("left end 9", layoutTexts.End(ExitReference.To(placed.Id, new ExitPlace(ExitSide.Left, 9))), "an end that isn't in the drawing any more");
     }
     [TestMethod]
+    public void EndsThatDoNotFitAreToldWithTheirEndProfiles()
+    {
+        using var context = new AppTestContext();
+        var layout = new LayoutDrawingContent { PreferredStandard = Standard };
+        layout.Include(Standard);
+        var (alfa, beta) = (layout.Take(Module("Alfa")).Placed!.Id, layout.Take(Module("Beta")).Placed!.Id);
+        var plan = new LayoutDrawing { Id = Guid.NewGuid(), Name = "Autumn", Locality = LocalityDrawing.Rectangle("Club hall", 10000, 6000), Layout = layout };
+        var (first, second) = (ExitReference.To(alfa, ExitPlace.Right), ExitReference.To(beta, ExitPlace.Left));
+        var texts = new LayoutTexts(context.Services.GetRequiredService<Texts>(), plan);
+        var profile = layout.FindEndProfile(layout.FindModule(alfa)!.Module.Drawing.Exits[0].EndProfile!.Id)!.Designation;
+
+        Assert.AreEqual(profile, texts.EndProfile(first));
+        Assert.AreEqual($"Alfa, {texts.End(first)} ({profile})", texts.EndOfModuleAndProfile(first));
+        Assert.AreEqual($"Alfa, {texts.End(first)} ({profile}) and Beta, {texts.End(second)} ({profile}) don't fit each other.",
+            texts.Finding(new(LayoutFindingCode.JointDoesNotFit, alfa, Point.Origin, beta, first, OtherExit: second)));
+        Assert.AreEqual("Alfa and Beta have too few legs to stand together.",
+            texts.Finding(new(LayoutFindingCode.TooFewLegs, alfa, Point.Origin, beta, first, OtherExit: second)), "not about the end profiles");
+    }
+
+    [TestMethod]
     public void AnEndOnTheLowerSideIsCalledByItsLetterOnly()
     {
         using var context = new AppTestContext();

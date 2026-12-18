@@ -927,6 +927,8 @@
   <data name="Fit_TracksAligned" xml:space="preserve"><value>The tracks line up (no end profile)</value></data>
   <data name="Fit_TracksNotAligned" xml:space="preserve"><value>The tracks don't line up (no end profile)</value></data>
   <data name="Fit_Unknown" xml:space="preserve"><value>Can't be checked</value></data>
+  <data name="ShowEndProfileNames" xml:space="preserve"><value>Show the end profile names</value></data>
+  <data name="ShowEndProfileNamesHelp" xml:space="preserve"><value>Writes the name of each end's end profile after its letter, on screen and when printed. The choice is kept for all layout drawings.</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Check the width of the aisles</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 uses that of the locality, or else the minimum clearance of the standard.</value></data>
   <data name="AisleUsed" xml:space="preserve"><value>Aisles narrower than {0} cm are reported.</value></data>

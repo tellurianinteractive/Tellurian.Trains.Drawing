@@ -11,12 +11,12 @@
 <DrawingCanvas @ref="_canvas" Viewport="View" ViewportChanged="ViewChanged" AutoFit="@(KeepsView ? null : _bounds)" FitArea="_bounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@Plan.Name"
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
-        <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf"
+        <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles"
                            SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
-                     MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@(end => $"{_texts.EndOfModule(end)}. {T["FreeEndHelp"]}")" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
+                     MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@(end => $"{_texts.EndOfModuleAndProfile(end)}. {T["FreeEndHelp"]}")" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
         @if (PathTool?.Preview is { } preview)
         {
             <path class="walking-path-preview" d="@SvgPath.From(preview)" fill="none" stroke="#d4a72c" stroke-opacity="0.5" stroke-width="@SvgPath.Number(PathWidth)" stroke-linejoin="round" style="vector-effect: none" />
@@ -42,7 +42,7 @@
     <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet"
          style="@($"--lm-track-width: {LayoutSheet.PrintTrackStroke(Plan, sheet).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}px")">
         <g transform="scale(1,-1)">
-            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" />
+            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" />
             @* Only what must be brought or looked at when setting up: not the joints that just fit. *@
             @foreach (var joint in Scene.Joints.Where(j => j.Marker != JointMarker.Fits))
             {
@@ -92,6 +92,9 @@
 
     /// <summary>The track colour of a module, by its standard.</summary>
     [Parameter] public Func<Module, string?>? TrackColorOf { get; set; }
+
+    /// <summary>Whether the names of the end profiles are written at the modules' ends, on screen and printed.</summary>
+    [Parameter] public bool ShowsEndProfiles { get; set; }
 
     /// <summary>A place to point out, e.g. of the finding chosen in the list.</summary>
     [Parameter] public Point? Pointed { get; set; }

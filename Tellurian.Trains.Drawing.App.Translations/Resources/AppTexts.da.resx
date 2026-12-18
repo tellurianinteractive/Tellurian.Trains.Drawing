@@ -927,6 +927,8 @@
   <data name="Fit_TracksAligned" xml:space="preserve"><value>Sporene flugter (uden endeprofil)</value></data>
   <data name="Fit_TracksNotAligned" xml:space="preserve"><value>Sporene flugter ikke (uden endeprofil)</value></data>
   <data name="Fit_Unknown" xml:space="preserve"><value>Kan ikke kontrolleres</value></data>
+  <data name="ShowEndProfileNames" xml:space="preserve"><value>Vis endeprofilernes navne</value></data>
+  <data name="ShowEndProfileNamesHelp" xml:space="preserve"><value>Skriver navnet på hver endes endeprofil efter dens bogstav, på skærmen og ved udskrift. Valget gælder alle anlægstegninger.</value></data>
   <data name="CheckAisles" xml:space="preserve"><value>Kontrollér gangenes bredde</value></data>
   <data name="LayoutAisleWidthHelp" xml:space="preserve"><value>0 bruger lokalets eller ellers standardens mindste frie afstand.</value></data>
   <data name="AisleUsed" xml:space="preserve"><value>Gange smallere end {0} cm meldes.</value></data>

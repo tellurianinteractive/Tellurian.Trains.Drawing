@@ -53,7 +53,7 @@
                                         <option value="">@T["StandsByItself"]</option>
                                         @foreach (var end in targets.Prepend(now).OfType<ExitReference>())
                                         {
-                                            <option value="@end.ToString()">@_texts.EndOfModule(end)</option>
+                                            <option value="@end.ToString()">@_texts.EndOfModuleAndProfile(end)</option>
                                         }
                                     </select>
                                 </label>

@@ -148,6 +148,9 @@ public sealed class LayoutCheckTests
         plan = plan.Do(Place(a, At(5000, 3000)), Append(Right(a), b), Append(Left(a), c), ChangeEntry(c, e => e.LegAdjustment = 5));
 
         CollectionAssert.AreEquivalent(new[] { LayoutFindingCode.JointDoesNotFit, LayoutFindingCode.HeightStep }, Codes(plan));
+        var misfit = LayoutCheck.Findings(plan, LayoutScene.Of(plan)).Single(f => f.Code == LayoutFindingCode.JointDoesNotFit);
+        Assert.IsTrue(misfit.IsAboutFit);
+        CollectionAssert.AreEquivalent(new[] { Right(a), Left(b) }, new[] { misfit.Exit, misfit.OtherExit }, "both ends, so that their end profiles can be told");
     }
 
     [TestMethod]
