@@ -74,7 +74,7 @@
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
                             TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen"
-                            PathTool="ActiveTool" PathWidth="@(_drawsZones ? 0 : Plan.DefaultWalkingPathWidth)" ShowsEndProfiles="_showsEndProfiles" ZoneText="@(kind => T[$"ZoneKind_{kind}"])" />
+                            PathTool="ActiveTool" OnClick="@(_drawsPaths && _pathsAlongSides ? AddPathAlongSide : null)" PathWidth="@(_drawsZones ? 0 : Plan.DefaultWalkingPathWidth)" ShowsEndProfiles="_showsEndProfiles" ZoneText="@(kind => T[$"ZoneKind_{kind}"])" />
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" WidthKey="tellurian-drawing.layout-side-width" />
         <aside class="editor-side">
@@ -84,8 +84,17 @@
                 <EditorPane Class="walking-path-pane" Title="@T["WalkingPathPane"]" Help="LayoutWalkingPaths">
                     @if (_drawsPaths)
                     {
-                        <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
-                        <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
+                        <label class="inline"><input type="radio" name="walking-path-mode" id="paths-along-sides" checked="@_pathsAlongSides" @onchange="() => SetPathsAlongSides(true)" /> @T["WalkingPathsAlongSides"]</label>
+                        <label class="inline"><input type="radio" name="walking-path-mode" id="paths-free" checked="@(!_pathsAlongSides)" @onchange="() => SetPathsAlongSides(false)" /> @T["WalkingPathsFree"]</label>
+                        @if (_pathsAlongSides)
+                        {
+                            <p class="pane-help" id="walking-path-drawing">@T["WalkingPathAlongSidesHelp"]</p>
+                        }
+                        else
+                        {
+                            <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
+                            <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
+                        }
                         <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
                         <div class="pane-buttons">
                             <button type="button" id="stop-walking-paths" class="primary" @onclick="StopDrawingPaths">@T["StopDrawing"]</button>
@@ -94,6 +103,10 @@
                     else if (SelectedPath is { } path)
                     {
                         <p id="selected-walking-path"><b>@Names.WalkingPath(path.Id)</b></p>
+                        @if (path.Attachment is { } attachment)
+                        {
+                            <p class="detail" id="walking-path-module">@Names.Attachment(attachment)</p>
+                        }
                         <TextField Label="@T["Label"]" Value="@path.Label" ValueChanged="v => Do(WalkingPathCommands.SetLabel(path.Id, v))" />
                         <label class="inline"><input type="checkbox" id="walking-path-default-width" checked="@(path.Width is null)"
                                @onchange="e => UseDefaultWidth(path.Id, e.Value is true)" /> @T["WalkingPathDefaultWidth"]</label>
@@ -372,8 +385,11 @@
     /// <summary>The kind of the zones being drawn.</summary>
     private ZoneKind _newZoneKind = ZoneKind.Reserved;
 
-    /// <summary>The tool that clicks in the drawing go to; null when they choose and drag.</summary>
-    private PathTool<LayoutDrawing>? ActiveTool => _drawsPaths ? _pathTool : _drawsZones ? _zoneTool : null;
+    /// <summary>Whether walking paths are added along the sides of the modules, by a click near a side, rather than drawn freely.</summary>
+    private bool _pathsAlongSides = true;
+
+    /// <summary>The tool that clicks in the drawing go to; null when they choose and drag, or add paths along module sides.</summary>
+    private PathTool<LayoutDrawing>? ActiveTool => _drawsPaths ? (_pathsAlongSides ? null : _pathTool) : _drawsZones ? _zoneTool : null;
     private LayoutPlanView? _planView;
     private LayoutScene _scene = default!;
     private Viewport _view = default!;
@@ -497,7 +513,7 @@
         LayoutPlanCommands.FreeUnplaced(plan);
         // The paths without a width of their own are as wide as the minimum clearance, which the file tells its readers.
         plan = plan.WithWidthsTypedAsCentimetres().WithDefaultWalkingPathWidth();
-        _document = new(plan, consequences: (before, after) => LayoutPlanCommands.WithoutUnplaced(before, after).WithDefaultWalkingPathWidth());
+        _document = new(plan, consequences: (before, after) => LayoutPlanCommands.WithoutUnplaced(before, after).WithPathsOfNewModules(before).WithModulePathsFollowing().WithDefaultWalkingPathWidth());
         _pathTool = new(_document, _snap, WalkingPathCommands.Add) { AllowsClosed = false };
         _zoneTool = new(_document, _snap, area => ZoneCommands.Add(_newZoneKind, area)) { RequiresClosed = true };
         _scene = LayoutScene.Of(plan);
@@ -604,6 +620,20 @@
         _drawsPaths = true;
         _pathsBeforeDrawing = [.. Plan.WalkingPaths.Select(p => p.Id)];
         RefreshSnap();
+    }
+
+    private void SetPathsAlongSides(bool isAlong)
+    {
+        _pathTool.Cancel();
+        _pathsAlongSides = isAlong;
+    }
+
+    /// <summary>Adds a walking path along the module side nearest <paramref name="point"/>, within a path's width of it; false when there is none there.</summary>
+    private bool AddPathAlongSide(Point point, double tolerance)
+    {
+        if (Plan.ModuleSideAt(_scene, point, Math.Max(tolerance, Plan.DefaultWalkingPathWidth)) is not { } side) return false;
+        Do(ModuleWalkingPaths.AddModulePath(side));
+        return true;
     }
 
     /// <summary>Starts drawing zones, from the Draw menu.</summary>

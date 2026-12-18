@@ -2,7 +2,9 @@
 
 Laufwege zeigen, wo die Lokführer entlang der Anlage gehen, wenn sie ihre Züge begleiten. Sie werden unter den Modulen gezeichnet, in der Zeichnung und im Ausdruck.
 
-**Einen Laufweg zeichnen**: Wähle **Zeichnen ▸ Laufwege** in der oberen Leiste. Klicke, wo der Laufweg beginnt, und an jeder Ecke. Doppelklicke oder drücke Enter, um ihn abzuschließen; Rücktaste nimmt die letzte Ecke zurück, und Escape beendet das Zeichnen. Aktiviere **Bögen**, um Bögen zu zeichnen, die an die Linie davor anschließen. Umschalt hält die Richtung in Schritten von 15°, und Alt zeichnet ohne Fangen.
+**Entlang der Modulseiten**: Wenn du **Zeichnen ▸ Laufwege** wählst, fügt ein Klick nahe an einer Seite eines Moduls einen Laufweg entlang dieser Seite hinzu. Er verläuft außerhalb des Moduls und führt um die Bedienerbereiche an dieser Seite herum. Er gehört zum Modul: Er folgt ihm, wenn die Anlage geändert wird, und verschwindet, wenn das Modul herausgenommen wird. Ein Modul, das neben einem mit einem solchen Laufweg angeschlossen oder eingefügt wird, bekommt ebenfalls einen Laufweg an derselben Seite, sodass ein Laufweg entlang einer ganzen Strecke entsteht, wenn du ihn am ersten Modul hinzufügst.
+
+**Einen Laufweg frei zeichnen**: Wähle **Frei** im Bereich, für Laufwege an anderen Stellen, etwa zu einer Tür. Klicke, wo der Laufweg beginnt, und an jeder Ecke. Doppelklicke oder drücke Enter, um ihn abzuschließen; Rücktaste nimmt die letzte Ecke zurück, und Escape beendet das Zeichnen. Aktiviere **Bögen**, um Bögen zu zeichnen, die an die Linie davor anschließen. Umschalt hält die Richtung in Schritten von 15°, und Alt zeichnet ohne Fangen.
 
 **Fangen**: In der Nähe eines Moduls wird der Laufweg so gefangen, dass seine Seite an der Kante des Moduls entlangläuft, auch dort, wo er um eine Ecke biegt. In der Nähe eines anderen Laufwegs wird er an dessen Mittellinie oder Ecken gefangen, sodass Laufwege, die aneinander enden, zu einem Netz von Laufwegen zusammenhängen.
 

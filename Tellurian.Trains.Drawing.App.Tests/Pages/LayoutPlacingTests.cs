@@ -301,6 +301,7 @@ public sealed class LayoutPlacingTests
         var (_, page) = Open(context);
         page.Find("#least-aisle").Change("100");
         page.Find("#draw-walking-paths").Click();
+        page.Find("#paths-free").Change(true);
         var canvas = page.FindComponent<DrawingCanvas>().Instance;
 
         await page.InvokeAsync(() => canvas.PointerDown(1000, 1000, 0, 0, 0, 1, 0, "mouse"));
@@ -346,6 +347,7 @@ public sealed class LayoutPlacingTests
         await using var context = new AppTestContext();
         var (_, page) = Open(context);
         page.Find("#draw-walking-paths").Click();
+        page.Find("#paths-free").Change(true);
         var canvas = page.FindComponent<DrawingCanvas>().Instance;
         await page.InvokeAsync(() => canvas.PointerDown(1000, 1000, 0, 0, 0, 1, 0, "mouse"));
         await page.InvokeAsync(() => canvas.PointerDown(4000, 1000, 100, 0, 0, 1, 0, "mouse"));
@@ -360,6 +362,30 @@ public sealed class LayoutPlacingTests
         Press(page, "Delete");
 
         Assert.IsEmpty(Current(page).WalkingPaths);
+    }
+
+    [TestMethod]
+    public async Task AWalkingPathIsAddedAlongTheSideOfAModule()
+    {
+        await using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        Place(page, "Alfa");
+        var plan = Current(page);
+        var alfa = LayoutScene.Of(plan).Modules.Single();
+        var side = alfa.Placed.Module.Drawing.Sides[0].Path.ToPath().Transformed(alfa.Placement);
+        var middle = side.PoseAt(side.Length / 2);
+        var outside = middle.Position - middle.Left * 100;
+
+        page.Find("#draw-walking-paths").Click();
+        Assert.IsTrue(page.Find("#paths-along-sides").HasAttribute("checked"), "along the sides of the modules, unless chosen otherwise");
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+        await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
+
+        Assert.AreEqual(WalkingPathAttachment.AlongSide(alfa.Id, 0), Current(page).WalkingPaths.Single().Attachment);
+
+        page.Find("#stop-walking-paths").Click();
+        await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
+        Assert.AreEqual("Along Alfa", page.Find("#walking-path-module").TextContent.Trim());
     }
 
     [TestMethod]

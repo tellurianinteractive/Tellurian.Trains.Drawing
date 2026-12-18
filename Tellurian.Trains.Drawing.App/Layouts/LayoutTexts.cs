@@ -145,6 +145,13 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         };
     }
 
+    /// <summary>The module a walking path belongs to, and how: "Along Tellby", "Through the duck-under of Tellby".</summary>
+    public string Attachment(WalkingPathAttachment attachment)
+    {
+        ArgumentNullException.ThrowIfNull(attachment);
+        return texts.Format(attachment.DuckUnderIndex is null ? "WalkingPathAlongModule" : "WalkingPathThroughDuckUnder", Module(attachment.ModuleId));
+    }
+
     /// <summary>A zone by its label, or else by its kind: "Reserved area".</summary>
     public string Zone(ZoneReference zone)
     {

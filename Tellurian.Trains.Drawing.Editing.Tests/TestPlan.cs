@@ -50,16 +50,21 @@ internal static class TestPlan
         module.Drawing.Exits.Add(new() { Label = "R", Direction = ExitSide.Right, EndProfile = reference, Pose = mainPath.EndPose });
         module.Drawing.TrackElements.Add(new StraightTrack { Start = Pose.Origin, Length = 100 });
         module.Drawing.Sections.Add(new() { Label = "1", Outline = Outline(mainPath) });
+        // Counter-clockwise round the module: the right side (0) from L to R, the left side (1) back.
+        module.Drawing.Sides.Add(new() { FromExit = ExitPlace.Left, ToExit = ExitPlace.Right, Path = PathDrawing.From(mainPath.Offset(-ModuleWidth / 2)) });
+        module.Drawing.Sides.Add(new() { FromExit = ExitPlace.Right, ToExit = ExitPlace.Left, Path = PathDrawing.From(mainPath.Offset(ModuleWidth / 2).Reversed()) });
         return plan.Layout.Place(module).Id;
     }
 
     /// <summary>The main path with half the width on each side.</summary>
-    private static PathDrawing Outline(SegmentPath path)
+    private static PathDrawing Outline(SegmentPath path) =>
+        PathDrawing.Polyline([.. Beside(path, -ModuleWidth / 2), .. Beside(path, ModuleWidth / 2).Reverse()], isClosed: true);
+
+    /// <summary>Points along <paramref name="path"/> at <paramref name="offset"/> to its left, from its start to its end.</summary>
+    private static IEnumerable<Point> Beside(SegmentPath path, double offset)
     {
-        var n = 12;
-        var poses = Enumerable.Range(0, n + 1).Select(i => path.PoseAt(path.Length * i / n)).ToList();
-        Point Beside(Pose p, double offset) => new Transform(p.Heading, p.Position.AsVector).Apply(new Point(0, offset));
-        return PathDrawing.Polyline([.. poses.Select(p => Beside(p, -ModuleWidth / 2)), .. Enumerable.Reverse(poses).Select(p => Beside(p, ModuleWidth / 2))], isClosed: true);
+        const int n = 12;
+        return Enumerable.Range(0, n + 1).Select(i => path.PoseAt(path.Length * i / n)).Select(p => new Transform(p.Heading, p.Position.AsVector).Apply(new Point(0, offset)));
     }
 
     private static EndProfile Profile(string designation, params double[] offsets) => new()

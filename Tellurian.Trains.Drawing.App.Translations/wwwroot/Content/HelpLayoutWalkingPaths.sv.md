@@ -2,7 +2,9 @@
 
 Gångvägar visar var lokförarna går längs banan när de följer sina tåg. De ritas under modulerna, i ritningen och på utskriften.
 
-**Rita en gångväg**: välj **Rita ▸ Gångvägar** i toppraden. Klicka där gångvägen börjar och vid varje hörn. Dubbelklicka, eller tryck Enter, för att avsluta den; Backsteg tar bort det senaste hörnet, och Escape slutar rita. Markera **Bågar** för att rita bågar som fortsätter från linjen före dem. Skift håller riktningen i steg om 15°, och Alt ritar utan att fästa.
+**Längs modulernas sidor**: när du väljer **Rita ▸ Gångvägar** lägger ett klick nära en sida av en modul till en gångväg längs den sidan. Den löper utanför modulen och går runt operatörsytorna på den sidan. Den hör till modulen: den följer med när banan ändras, och försvinner när modulen tas ut. En modul som kopplas eller sätts in bredvid en med en sådan gångväg får också en gångväg längs samma sida, så att en gångväg längs en hel linje görs genom att lägga till den på den första modulen.
+
+**Rita en gångväg fritt**: välj **Fritt** i panelen, för gångvägar på andra ställen, till exempel till en dörr. Klicka där gångvägen börjar och vid varje hörn. Dubbelklicka, eller tryck Enter, för att avsluta den; Backsteg tar bort det senaste hörnet, och Escape slutar rita. Markera **Bågar** för att rita bågar som fortsätter från linjen före dem. Skift håller riktningen i steg om 15°, och Alt ritar utan att fästa.
 
 **Fästa**: nära en modul fäster gångvägen så att dess kant löper längs modulens kant, även där den svänger runt ett hörn. Nära en annan gångväg fäster den mot den gångvägens mittlinje eller hörn, så att gångvägar som slutar mot varandra hänger ihop till ett nät av gångvägar.
 

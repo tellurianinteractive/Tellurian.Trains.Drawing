@@ -114,6 +114,9 @@
     /// <summary>The width of the walking path being drawn, mm.</summary>
     [Parameter] public double PathWidth { get; set; } = LayoutDrawingSettings.DefaultWalkingPathWidth;
 
+    /// <summary>A click in the drawing, given where it is and the tolerance in mm, before it chooses anything; true when it was taken care of.</summary>
+    [Parameter] public Func<Point, double, bool>? OnClick { get; set; }
+
     /// <summary>Raised when something else is chosen.</summary>
     [Parameter] public EventCallback OnChosen { get; set; }
 
@@ -147,6 +150,7 @@
             return Task.CompletedTask;
         }
         if (e.Button != 0) return Task.CompletedTask;
+        if (OnClick is { } click && click(e.World, View.ToWorld(TolerancePixels))) return Task.CompletedTask;
         Pointer.Down(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
         return OnChosen.InvokeAsync();
     }
