@@ -37,6 +37,7 @@ public static class LayoutDrawingCopying
             PreferredAddOns = [.. plan.PreferredAddOns],
             Settings = plan.Settings,
             PublicAreas = [.. plan.PublicAreas.Select(a => a.Copy())],
+            ReservedAreas = [.. plan.ReservedAreas.Select(a => a.Copy())],
             WalkingPaths = [.. plan.WalkingPaths.Select(p => p.Copy())],
             Acknowledgements = [.. plan.Acknowledgements.Select(a => a.Copy())],
             Revision = plan.Revision,

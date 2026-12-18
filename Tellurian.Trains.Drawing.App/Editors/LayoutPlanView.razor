@@ -12,7 +12,7 @@
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
         <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles"
-                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
+                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
@@ -42,7 +42,7 @@
     <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet"
          style="@($"--lm-track-width: {LayoutSheet.PrintTrackStroke(Plan, sheet).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}px")">
         <g transform="scale(1,-1)">
-            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" />
+            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" ZoneText="ZoneText" />
             @* Only what must be brought or looked at when setting up: not the joints that just fit. *@
             @foreach (var joint in Scene.Joints.Where(j => j.Marker != JointMarker.Fits))
             {
@@ -95,6 +95,9 @@
 
     /// <summary>Whether the names of the end profiles are written at the modules' ends, on screen and printed.</summary>
     [Parameter] public bool ShowsEndProfiles { get; set; }
+
+    /// <summary>The text of a zone without a label of its own, by its kind.</summary>
+    [Parameter] public Func<ZoneKind, string>? ZoneText { get; set; }
 
     /// <summary>A place to point out, e.g. of the finding chosen in the list.</summary>
     [Parameter] public Point? Pointed { get; set; }

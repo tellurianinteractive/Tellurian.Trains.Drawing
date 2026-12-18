@@ -985,4 +985,16 @@
   <data name="RemoveDrafts" xml:space="preserve"><value>Remove drafts…</value></data>
   <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Also drafts with unsaved changes</value></data>
   <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="DrawMenu" xml:space="preserve"><value>Draw</value></data>
+  <data name="DrawZones" xml:space="preserve"><value>Zones</value></data>
+  <data name="DrawZonesHelp" xml:space="preserve"><value>Draw areas reserved for something else at the meeting, or where visitors are permitted</value></data>
+  <data name="ZonePane" xml:space="preserve"><value>Zone</value></data>
+  <data name="ZoneKind" xml:space="preserve"><value>Kind</value></data>
+  <data name="ZoneKind_Reserved" xml:space="preserve"><value>Reserved area</value></data>
+  <data name="ZoneKind_Public" xml:space="preserve"><value>Public area</value></data>
+  <data name="ZoneDrawingHelp" xml:space="preserve"><value>Click the corners of the zone, and the first corner again to close it; Backspace takes back the last corner, and Escape stops drawing. Or add it by measures and type its place and size.</value></data>
+  <data name="ZoneLabel" xml:space="preserve"><value>Text</value></data>
+  <data name="DeleteZone" xml:space="preserve"><value>Delete zone</value></data>
+  <data name="LayoutFinding_InReservedArea" xml:space="preserve"><value>{0} stands in a reserved area: {1}.</value></data>
+  <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} stands in a public area: {1}.</value></data>
 </root>

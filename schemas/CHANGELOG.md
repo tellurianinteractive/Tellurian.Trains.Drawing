@@ -4,6 +4,16 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-18 (Models packages 1.8.0): reserved areas, walking paths of modules
+In hall plan (layout drawing) files; no new schema version.
+- **`reservedAreas`** in a layout drawing: areas of the locality reserved for something else at the meeting, e.g. another
+  layout, where the modules shouldn't stand, each with `id`, `area` (a closed path in locality coordinates), and optional
+  `label` and `note`. Unlike the locality's no-go zones they are for one meeting only. Older readers ignore them.
+- **`attachment`** on a walking path, written only for a path that belongs to a module: `moduleId` (the placed module) and
+  either `sideIndex` (the path runs along that side of the module drawing, outside its operator spaces) or `duckUnderIndex`
+  (the path goes through that duck-under area, across the track). The path's `centreLine` is still written, worked out from
+  where the module stands, so readers that don't know `attachment` draw it as before.
+
 ## 2026-12-16 (Models packages 1.7.0): straight sides of curves, floating module labels
 In module and hall plan files; no new schema version.
 - **`curveSides`** in a module's auto-draw parameters, written only when `Straight`: the long sides of a curve run

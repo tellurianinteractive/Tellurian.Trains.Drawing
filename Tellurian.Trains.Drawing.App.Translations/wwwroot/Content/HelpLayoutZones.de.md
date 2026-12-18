@@ -1,0 +1,10 @@
+# Zonen
+
+Zonen markieren Teile des Raums nur für dieses Treffen. Was immer da ist, wie Wände, Säulen, Türen und Sperrflächen, gehört in die Raumzeichnung; Zonen gehören zur Anlagenzeichnung.
+
+- Eine **reservierte Fläche** ist beim Treffen für anderes freigehalten, etwa für eine andere Anlage oder einen Verkaufsstand. Ein Modul, das darauf steht, ist ein Fehler unter *Prüfungen*.
+- Ein **Publikumsbereich** ist dort, wo Besucher erlaubt sind. Ein Modul, das darin steht, ist eine Warnung unter *Prüfungen*.
+
+**Eine Zone zeichnen**: Wähle **Zeichnen ▸ Zonen** in der oberen Leiste und wähle die Art der Zone. Klicke auf ihre Ecken und noch einmal auf die erste Ecke, um sie zu schließen. Die Rücktaste nimmt die letzte Ecke zurück, und Escape beendet das Zeichnen. Oder klicke auf **Nach Maß hinzufügen**: Die Zone wird in die Mitte der Ansicht gelegt, und du gibst ihre Lage und Größe ein.
+
+**Eine Zone ändern**: Klicke auf sie, wo kein Modul steht, um sie zu wählen. Gib ihr einen Text, der so groß in sie geschrieben wird, wie er hineinpasst, ändere ihre Art, oder gib ihre Lage, Größe und Ecken ein. Lösche sie mit **Zone löschen** oder der Entf-Taste. Eine Zone ohne eigenen Text wird mit ihrer Art beschriftet.

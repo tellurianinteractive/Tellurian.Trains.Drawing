@@ -140,8 +140,16 @@ public sealed class LayoutTexts(Texts texts, LayoutDrawing plan)
         {
             LayoutFindingCode.InDoorZone => index < locality.Doors.Count ? locality.Doors[index].Label ?? texts[$"DoorKind_{locality.Doors[index].Kind}"] : "?",
             LayoutFindingCode.InNoGoZone => index < locality.NoGoZones.Count ? locality.NoGoZones[index].Reason : "?",
+            LayoutFindingCode.InReservedArea or LayoutFindingCode.InPublicArea => Zone(new(code == LayoutFindingCode.InReservedArea ? ZoneKind.Reserved : ZoneKind.Public, index)),
             _ => index < locality.Obstacles.Count ? Obstacle(locality.Obstacles[index]) : "?",
         };
+    }
+
+    /// <summary>A zone by its label, or else by its kind: "Reserved area".</summary>
+    public string Zone(ZoneReference zone)
+    {
+        ArgumentNullException.ThrowIfNull(zone);
+        return plan.FindZone(zone) is { Label: { } label } ? label : texts[$"ZoneKind_{zone.Kind}"];
     }
 
     private string Obstacle(Obstacle obstacle) => obstacle.Label ?? $"{texts[$"ObstacleKind_{obstacle.Kind}"]} {obstacle.Id.ToString(CultureInfo.CurrentCulture)}";

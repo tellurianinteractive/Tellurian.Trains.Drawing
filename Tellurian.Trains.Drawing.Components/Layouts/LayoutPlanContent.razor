@@ -3,6 +3,21 @@
 
 @* A locality with the modules placed in it, in its coordinates: on screen, where a group can be shown as it is dragged, and as printed. *@
 <LocalityDrawingContent Drawing="Plan.Locality" TextSize="TextSize" />
+@* The zones for the meeting: reserved for something else, or where visitors are permitted, with their texts as large as fits in them,
+   faint, under the walking paths and the modules. *@
+@foreach (var zone in Plan.Zones())
+{
+    <path @key="zone.Reference.ToString()" class="@ZoneClass(zone)" data-zone="@zone.Reference" d="@SvgPath.From(zone.Area)" />
+}
+<g class="lm-zone-labels" opacity="0.55">
+    @foreach (var zone in Plan.Zones())
+    {
+        var text = zone.Label ?? ZoneText?.Invoke(zone.Reference.Kind);
+        if (string.IsNullOrWhiteSpace(text)) continue;
+        var label = AreaLabel.Fit(zone.Area, text, TextSize);
+        <WorldText At="label.Center" Text="@text" Size="label.Size" Rotation="label.Rotation" FontWeight="bold" Fill="@(zone.Reference.Kind == ZoneKind.Reserved ? "#6b4f8f" : "#2f8f46")" />
+    }
+</g>
 @* The walking paths under the modules, which they may pass under (HP-18). Drawn opaque in a group that is see-through as a whole, so that
    paths joined to each other look like one. Their width is in drawing units, so their strokes scale with the zoom and the paper, unlike
    the other lines of a drawing (vector-effect). *@
@@ -75,6 +90,12 @@
     /// <summary>Whether the names of the end profiles are written at the modules' ends.</summary>
     [Parameter] public bool ShowsEndProfiles { get; set; }
 
+    /// <summary>The chosen zone.</summary>
+    [Parameter] public ZoneReference? SelectedZone { get; set; }
+
+    /// <summary>The text of a zone without a label of its own, by its kind; none without it.</summary>
+    [Parameter] public Func<ZoneKind, string>? ZoneText { get; set; }
+
     /// <summary>The chosen walking path.</summary>
     [Parameter] public int? SelectedWalkingPath { get; set; }
 
@@ -96,6 +117,9 @@
         if (MovingGroup is null || Scene.Find(label.ModuleId)?.Group != MovingGroup) return label;
         return label.MovedBy(Movement.Apply(label.Box.Center) - label.Box.Center) with { Anchor = Movement.Apply(label.Anchor) };
     }
+
+    private string ZoneClass(LayoutZone zone) =>
+        $"lm-zone {(zone.Reference.Kind == ZoneKind.Reserved ? "reserved" : "public")}{(zone.Reference == SelectedZone ? " selected" : null)}";
 
     private static string Matrix(Transform movement)
     {

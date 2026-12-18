@@ -62,17 +62,95 @@
         <Tools>
             <button type="button" id="undo" disabled="@(!_document.CanUndo)" title="Ctrl+Z" @onclick="() => _document.Undo()">@T["Undo"]</button>
             <button type="button" id="redo" disabled="@(!_document.CanRedo)" title="Ctrl+Y" @onclick="() => _document.Redo()">@T["Redo"]</button>
-            <button type="button" id="draw-walking-paths" class="@(_drawsPaths ? "primary" : null)" aria-pressed="@(_drawsPaths ? "true" : "false")" title="@T["DrawWalkingPathsHelp"]" @onclick="ToggleWalkingPaths">@T["DrawWalkingPaths"]</button>
         </Tools>
+        <Draw>
+            <div class="menu-items">
+                <button type="button" id="draw-walking-paths" title="@T["DrawWalkingPathsHelp"]" @onclick="StartDrawingPaths">@T["DrawWalkingPaths"]</button>
+                <button type="button" id="draw-zones" title="@T["DrawZonesHelp"]" @onclick="StartDrawingZones">@T["DrawZones"]</button>
+            </div>
+        </Draw>
     </DrawingMenuBar>
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
                             TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen"
-                            PathTool="@(_drawsPaths ? _pathTool : null)" PathWidth="Plan.DefaultWalkingPathWidth" ShowsEndProfiles="_showsEndProfiles" />
+                            PathTool="ActiveTool" PathWidth="@(_drawsZones ? 0 : Plan.DefaultWalkingPathWidth)" ShowsEndProfiles="_showsEndProfiles" ZoneText="@(kind => T[$"ZoneKind_{kind}"])" />
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" WidthKey="tellurian-drawing.layout-side-width" />
         <aside class="editor-side">
+            @* What is being drawn, or the walking path or zone chosen, comes first, where it is seen when Draw is chosen. *@
+            @if (_drawsPaths || SelectedPath is not null)
+            {
+                <EditorPane Class="walking-path-pane" Title="@T["WalkingPathPane"]" Help="LayoutWalkingPaths">
+                    @if (_drawsPaths)
+                    {
+                        <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
+                        <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
+                        <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
+                        <div class="pane-buttons">
+                            <button type="button" id="stop-walking-paths" class="primary" @onclick="StopDrawingPaths">@T["StopDrawing"]</button>
+                        </div>
+                    }
+                    else if (SelectedPath is { } path)
+                    {
+                        <p id="selected-walking-path"><b>@Names.WalkingPath(path.Id)</b></p>
+                        <TextField Label="@T["Label"]" Value="@path.Label" ValueChanged="v => Do(WalkingPathCommands.SetLabel(path.Id, v))" />
+                        <label class="inline"><input type="checkbox" id="walking-path-default-width" checked="@(path.Width is null)"
+                               @onchange="e => UseDefaultWidth(path.Id, e.Value is true)" /> @T["WalkingPathDefaultWidth"]</label>
+                        <div class="property-grid">
+                            <NumberField Id="walking-path-width" Label="@T["WalkingPathWidth"]" Value="Plan.WidthOf(path)" Min="1" Decimals="1" InCentimetres="true" InvalidText="@T["InvalidNumber"]"
+                                         ValueChanged="v => Do(WalkingPathCommands.SetWidth(path.Id, v))" />
+                        </div>
+                        @if (path.Width is null)
+                        {
+                            <p class="pane-help" id="walking-path-width-used">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
+                        }
+                        else if (Plan.Clearance is double clearance && Plan.WalkingPathFindings().Any(f => f.WalkingPathId == path.Id))
+                        {
+                            <p class="error" role="alert" id="walking-path-narrow">@T.Format("WalkingPathNarrow", LayoutTexts.Centimetres(clearance))</p>
+                        }
+                        <div class="pane-buttons">
+                            <button type="button" id="delete-walking-path" class="danger" @onclick="() => RemovePath(path.Id)">@T["DeleteWalkingPath"]</button>
+                        </div>
+                    }
+                </EditorPane>
+            }
+            @if (_drawsZones || SelectedZone is not null)
+            {
+                <EditorPane Class="zone-pane" Title="@T["ZonePane"]" Help="LayoutZones">
+                    @if (_drawsZones)
+                    {
+                        <label class="property-label" for="new-zone-kind">@T["ZoneKind"]</label>
+                        <select id="new-zone-kind" value="@_newZoneKind" @onchange="e => { if (Enum.TryParse<ZoneKind>(e.Value as string, out var kind)) _newZoneKind = kind; }">
+                            @foreach (var kind in Enum.GetValues<ZoneKind>())
+                            {
+                                <option value="@kind">@T[$"ZoneKind_{kind}"]</option>
+                            }
+                        </select>
+                        <p class="pane-help" id="zone-drawing">@T["ZoneDrawingHelp"]</p>
+                        <div class="pane-buttons">
+                            <button type="button" id="add-zone-by-measures" title="@T["AddByMeasuresHelp"]" @onclick="AddZoneByMeasures">@T["AddByMeasures"]</button>
+                            <button type="button" id="stop-zones" class="primary" @onclick="StopDrawingZones">@T["StopDrawing"]</button>
+                        </div>
+                    }
+                    else if (SelectedZone is { } zone)
+                    {
+                        <p id="selected-zone"><b>@Names.Zone(zone.Reference)</b></p>
+                        <label class="property-label" for="zone-kind">@T["ZoneKind"]</label>
+                        <select id="zone-kind" value="@zone.Reference.Kind" @onchange="e => ChangeZoneKind(zone.Reference, e)">
+                            @foreach (var kind in Enum.GetValues<ZoneKind>())
+                            {
+                                <option value="@kind">@T[$"ZoneKind_{kind}"]</option>
+                            }
+                        </select>
+                        <TextField Label="@T["ZoneLabel"]" Value="@zone.Label" ValueChanged="v => Do(ZoneCommands.SetLabel(zone.Reference, v))" />
+                        <AreaProperties @key="zone.Reference" Area="zone.Area" AreaChanged="area => Do(ZoneCommands.SetArea(zone.Reference, area))" />
+                        <div class="pane-buttons">
+                            <button type="button" id="delete-zone" class="danger" @onclick="() => RemoveZone(zone.Reference)">@T["DeleteZone"]</button>
+                        </div>
+                    }
+                </EditorPane>
+            }
             @* Side by side, so that a module is dragged a short way from one list to the other, each scrolled by itself. *@
             <div class="layout-lists">
             <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
@@ -196,42 +274,6 @@
             </EditorPane>
             </div>
             <div class="editor-panes">
-            @if (_drawsPaths || SelectedPath is not null)
-            {
-                <EditorPane Class="walking-path-pane" Title="@T["WalkingPathPane"]" Help="LayoutWalkingPaths">
-                    @if (_drawsPaths)
-                    {
-                        <p class="pane-help" id="walking-path-drawing">@T["WalkingPathDrawingHelp"]</p>
-                        <label class="inline"><input type="checkbox" id="arc-mode" checked="@(_pathTool.Mode == PathStepMode.TangentArc)" @onchange="ToggleArc" /> @T["ArcMode"]</label>
-                        <p class="detail">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
-                        <div class="pane-buttons">
-                            <button type="button" id="stop-walking-paths" class="primary" @onclick="StopDrawingPaths">@T["StopDrawing"]</button>
-                        </div>
-                    }
-                    else if (SelectedPath is { } path)
-                    {
-                        <p id="selected-walking-path"><b>@Names.WalkingPath(path.Id)</b></p>
-                        <TextField Label="@T["Label"]" Value="@path.Label" ValueChanged="v => Do(WalkingPathCommands.SetLabel(path.Id, v))" />
-                        <label class="inline"><input type="checkbox" id="walking-path-default-width" checked="@(path.Width is null)"
-                               @onchange="e => UseDefaultWidth(path.Id, e.Value is true)" /> @T["WalkingPathDefaultWidth"]</label>
-                        <div class="property-grid">
-                            <NumberField Id="walking-path-width" Label="@T["WalkingPathWidth"]" Value="Plan.WidthOf(path)" Min="1" Decimals="1" InCentimetres="true" InvalidText="@T["InvalidNumber"]"
-                                         ValueChanged="v => Do(WalkingPathCommands.SetWidth(path.Id, v))" />
-                        </div>
-                        @if (path.Width is null)
-                        {
-                            <p class="pane-help" id="walking-path-width-used">@T.Format("WalkingPathDefaultWidthUsed", LayoutTexts.Centimetres(Plan.DefaultWalkingPathWidth))</p>
-                        }
-                        else if (Plan.Clearance is double clearance && Plan.WalkingPathFindings().Any(f => f.WalkingPathId == path.Id))
-                        {
-                            <p class="error" role="alert" id="walking-path-narrow">@T.Format("WalkingPathNarrow", LayoutTexts.Centimetres(clearance))</p>
-                        }
-                        <div class="pane-buttons">
-                            <button type="button" id="delete-walking-path" class="danger" @onclick="() => RemovePath(path.Id)">@T["DeleteWalkingPath"]</button>
-                        </div>
-                    }
-                </EditorPane>
-            }
             @if (_pointer.FreeEnd is not null || _pointer.Joint is not null)
             {
                 <EditorPane Class="layout-joining-pane" Title="@T["LayoutJoiningPane"]" Help="LayoutPlacing">
@@ -320,6 +362,18 @@
 
     /// <summary>Whether walking paths are being drawn, when clicks in the drawing go to <see cref="_pathTool"/> instead of choosing.</summary>
     private bool _drawsPaths;
+
+    /// <summary>Draws the outline of a zone (<see cref="ZoneCommands"/>).</summary>
+    private PathTool<LayoutDrawing> _zoneTool = default!;
+
+    /// <summary>Whether zones are being drawn, when clicks in the drawing go to <see cref="_zoneTool"/> instead of choosing.</summary>
+    private bool _drawsZones;
+
+    /// <summary>The kind of the zones being drawn.</summary>
+    private ZoneKind _newZoneKind = ZoneKind.Reserved;
+
+    /// <summary>The tool that clicks in the drawing go to; null when they choose and drag.</summary>
+    private PathTool<LayoutDrawing>? ActiveTool => _drawsPaths ? _pathTool : _drawsZones ? _zoneTool : null;
     private LayoutPlanView? _planView;
     private LayoutScene _scene = default!;
     private Viewport _view = default!;
@@ -407,6 +461,8 @@
 
     private WalkingPath? SelectedPath => Plan.FindWalkingPath(_pointer.WalkingPathId);
 
+    private LayoutZone? SelectedZone => Plan.FindZone(_pointer.Zone);
+
     private IEnumerable<PlacedModule> Sorted => Plan.Layout.Modules.OrderBy(m => LayoutTexts.Name(m.Module), StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>What is typed in the search box above the collection.</summary>
@@ -443,6 +499,7 @@
         plan = plan.WithWidthsTypedAsCentimetres().WithDefaultWalkingPathWidth();
         _document = new(plan, consequences: (before, after) => LayoutPlanCommands.WithoutUnplaced(before, after).WithDefaultWalkingPathWidth());
         _pathTool = new(_document, _snap, WalkingPathCommands.Add) { AllowsClosed = false };
+        _zoneTool = new(_document, _snap, area => ZoneCommands.Add(_newZoneKind, area)) { RequiresClosed = true };
         _scene = LayoutScene.Of(plan);
         _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
         _showsEndProfiles = (await Settings.GetAsync()).ShowsEndProfiles;
@@ -497,7 +554,7 @@
     {
         _scene = LayoutScene.Of(Plan);
         _pointer.Refresh(Plan, _scene);
-        if (_drawsPaths) RefreshSnap();
+        if (ActiveTool is not null) RefreshSnap();
         _pointed = null;
         Inform();
         _ = CheckSoonAsync();
@@ -538,20 +595,58 @@
         DrawingProblems.SetInformation(count == 0 ? [] : [new(T.Format("LayoutHasRegistryModules", count), SettingsPage.Url)]);
     }
 
-    /// <summary>Starts or stops drawing walking paths.</summary>
-    private void ToggleWalkingPaths()
+    /// <summary>Starts drawing walking paths, from the Draw menu.</summary>
+    private void StartDrawingPaths()
     {
-        if (_drawsPaths)
-        {
-            StopDrawingPaths();
-            return;
-        }
+        StopDrawingZones();
         _pointer.Cancel();
         _pointed = null;
         _drawsPaths = true;
         _pathsBeforeDrawing = [.. Plan.WalkingPaths.Select(p => p.Id)];
         RefreshSnap();
     }
+
+    /// <summary>Starts drawing zones, from the Draw menu.</summary>
+    private void StartDrawingZones()
+    {
+        StopDrawingPaths();
+        _pointer.Cancel();
+        _pointed = null;
+        _drawsZones = true;
+        RefreshSnap();
+    }
+
+    private void StopDrawingZones()
+    {
+        _zoneTool.Cancel();
+        _drawsZones = false;
+    }
+
+    /// <summary>Adds a zone in the middle of the view, to be given its place and size by measures, and chooses it.</summary>
+    private void AddZoneByMeasures()
+    {
+        var before = Plan.Zones().Select(z => z.Reference).ToHashSet();
+        Do(ZoneCommands.Add(_newZoneKind, PathDrawing.Rectangle(_view.Center, NewZoneWidth, NewZoneDepth, Angle.Zero)));
+        StopDrawingZones();
+        _pointer.SelectZone(Plan.Zones().Select(z => z.Reference).FirstOrDefault(r => !before.Contains(r)));
+    }
+
+    private void ChangeZoneKind(ZoneReference zone, ChangeEventArgs e)
+    {
+        if (!Enum.TryParse<ZoneKind>(e.Value as string, out var kind) || kind == zone.Kind) return;
+        var before = Plan.Zones().Select(z => z.Reference).ToHashSet();
+        Do(ZoneCommands.SetKind(zone, kind));
+        _pointer.SelectZone(Plan.Zones().Select(z => z.Reference).FirstOrDefault(r => !before.Contains(r)));
+    }
+
+    private void RemoveZone(ZoneReference zone)
+    {
+        _pointer.SelectZone(null);
+        Do(ZoneCommands.Remove(zone));
+    }
+
+    /// <summary>The size of a zone added by measures, mm, before it is given its own.</summary>
+    private const double NewZoneWidth = 3000, NewZoneDepth = 2000;
 
     private void StopDrawingPaths()
     {
@@ -563,7 +658,8 @@
     private void RefreshSnap()
     {
         _snap.Clear();
-        _snap.AddRange(Plan.WalkingPathSnapTargets(_scene, Plan.DefaultWalkingPathWidth));
+        // A zone's outline snaps to the edges themselves, a walking path with its side.
+        _snap.AddRange(Plan.WalkingPathSnapTargets(_scene, _drawsZones ? 0 : Plan.DefaultWalkingPathWidth));
     }
 
     private void ToggleArc(ChangeEventArgs e) => _pathTool.Mode = e.Value is true ? PathStepMode.TangentArc : PathStepMode.Line;
@@ -857,16 +953,22 @@
             case EditorAction.Undo: _document!.Undo(); break;
             case EditorAction.Redo: _document!.Redo(); break;
             // While a walking path is drawn, Enter finishes it, Escape abandons it and Backspace takes back its last corner.
-            case EditorAction.Finish when _drawsPaths: _pathTool.KeyDown(shortcut.Key); break;
-            case EditorAction.Cancel when _drawsPaths:
-                if (!_pathTool.KeyDown(shortcut.Key)) StopDrawingPaths();
+            case EditorAction.Finish when ActiveTool is { } tool: tool.KeyDown(shortcut.Key); break;
+            case EditorAction.Cancel when ActiveTool is { } tool:
+                if (!tool.KeyDown(shortcut.Key))
+                {
+                    StopDrawingPaths();
+                    StopDrawingZones();
+                }
                 break;
             case EditorAction.Cancel: Deselect(); break;
             // While drawing, the Delete key (not Backspace) with no path begun deletes the last path drawn since drawing started.
             case EditorAction.Delete when _drawsPaths:
                 if (!_pathTool.KeyDown(shortcut.Key) && shortcut.Key == "Delete" && !_pathTool.IsDrawing && Plan.WalkingPaths.Where(p => !_pathsBeforeDrawing.Contains(p.Id)).MaxBy(p => p.Id) is { } drawn) RemovePath(drawn.Id);
                 break;
+            case EditorAction.Delete when _drawsZones: _zoneTool.KeyDown(shortcut.Key); break;
             case EditorAction.Delete when SelectedPath is { } path: RemovePath(path.Id); break;
+            case EditorAction.Delete when SelectedZone is { } zone: RemoveZone(zone.Reference); break;
             case EditorAction.Delete when SelectedId is int id && IsPlaced(id): Do(LayoutPlanCommands.TakeOut(id)); break;
             case EditorAction.Fit when _planView is not null: return _planView.FitAsync();
         }

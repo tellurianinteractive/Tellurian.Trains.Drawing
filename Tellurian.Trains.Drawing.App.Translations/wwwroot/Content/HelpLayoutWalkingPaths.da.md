@@ -2,7 +2,7 @@
 
 Gangveje viser, hvor lokomotivførerne går langs anlægget, når de følger deres tog. De tegnes under modulerne, i tegningen og på udskriften.
 
-**Tegn en gangvej**: klik på **Gangveje** i toplinjen ved siden af Fortryd og Gentag. Klik, hvor gangvejen begynder, og ved hvert hjørne. Dobbeltklik, eller tryk Enter, for at afslutte den; Backspace fjerner det sidste hjørne, og Escape stopper tegningen. Markér **Buer** for at tegne buer, der fortsætter fra linjen før dem. Skift holder retningen i trin på 15°, og Alt tegner uden at fastgøre.
+**Tegn en gangvej**: vælg **Tegn ▸ Gangveje** i topbjælken. Klik, hvor gangvejen begynder, og ved hvert hjørne. Dobbeltklik, eller tryk Enter, for at afslutte den; Backspace fjerner det sidste hjørne, og Escape stopper tegningen. Markér **Buer** for at tegne buer, der fortsætter fra linjen før dem. Skift holder retningen i trin på 15°, og Alt tegner uden at fastgøre.
 
 **Fastgørelse**: nær et modul fastgøres gangvejen, så dens side løber langs modulets kant, også hvor den drejer om et hjørne. Nær en anden gangvej fastgøres den til den gangvejs midterlinje eller hjørner, så gangveje, der ender på hinanden, hænger sammen i et net af gangveje.
 

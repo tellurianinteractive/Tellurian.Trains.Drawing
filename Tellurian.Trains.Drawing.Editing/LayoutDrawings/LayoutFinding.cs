@@ -61,6 +61,12 @@ public enum LayoutFindingCode
 
     /// <summary>A walking path is given a width narrower than the minimum clearance between the modules (HP-18); the value is its width in mm.</summary>
     NarrowWalkingPath,
+
+    /// <summary>A module stands in an area reserved for something else at the meeting (<see cref="ReservedArea"/>); the item is its id.</summary>
+    InReservedArea,
+
+    /// <summary>A module stands where visitors are permitted (<see cref="PublicArea"/>); the item is its id.</summary>
+    InPublicArea,
 }
 
 /// <summary>One thing found when the placed modules are checked.</summary>
@@ -69,7 +75,7 @@ public enum LayoutFindingCode
 /// <param name="At">Where it is in the locality.</param>
 /// <param name="OtherModuleId">The other module, when it is about two.</param>
 /// <param name="Exit">The end, when it is about a joint.</param>
-/// <param name="Item">The index of the obstacle, door or no-go zone in the locality's list of them.</param>
+/// <param name="Item">The index of the obstacle, door or no-go zone in the locality's list of them, or the id of the reserved or public area.</param>
 /// <param name="Value">A measure in mm, by the code.</param>
 /// <param name="Angle">An angle in degrees, by the code.</param>
 /// <param name="To">The other end of a distance from <paramref name="At"/>.</param>
@@ -83,5 +89,5 @@ public sealed record LayoutFinding(LayoutFindingCode Code, int? ModuleId, Point 
     /// <summary>Whether the layout can't be set up like this; otherwise it is a warning, which can be as intended.</summary>
     public bool IsError => Code is not (LayoutFindingCode.JointHasMismatch or LayoutFindingCode.JointNeedsClamps or LayoutFindingCode.TooFewLegs or LayoutFindingCode.NarrowAisle
         or LayoutFindingCode.OperatorSpacesOverlap or LayoutFindingCode.OperatorSpaceOnModule or LayoutFindingCode.OperatorSpaceOutsideWalls or LayoutFindingCode.OperatorSpaceOnObstacle
-        or LayoutFindingCode.NarrowWalkingPath);
+        or LayoutFindingCode.NarrowWalkingPath or LayoutFindingCode.InPublicArea);
 }

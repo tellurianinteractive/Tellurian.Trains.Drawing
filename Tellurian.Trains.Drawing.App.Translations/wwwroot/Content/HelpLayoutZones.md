@@ -1,0 +1,10 @@
+# Zones
+
+Zones mark parts of the locality for this meeting only. What is always there, such as walls, pillars, doors and no-go zones, belongs in the locality drawing; zones belong to the layout drawing.
+
+- A **reserved area** is kept for something else at the meeting, such as another layout or a sales stand. A module standing in it is an error in *Checks*.
+- A **public area** is where visitors are permitted. A module standing in it is a warning in *Checks*.
+
+**Drawing a zone**: choose **Draw ▸ Zones** in the top bar, and choose the kind of zone. Click its corners, and the first corner again to close it. Backspace takes back the last corner, and Escape stops drawing. Or click **Add by measures**: the zone is put in the middle of the view, and you type its place and size.
+
+**Changing a zone**: click it where no module stands, to choose it. Give it a text, which is written in it as large as fits, change its kind, or type its place, size and corners. Delete it with **Delete zone** or the Delete key. A zone without a text of its own is labelled by its kind.

@@ -362,6 +362,37 @@ public sealed class LayoutPlacingTests
         Assert.IsEmpty(Current(page).WalkingPaths);
     }
 
+    [TestMethod]
+    public void AZoneIsAddedFromTheDrawMenuAndChanged()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+
+        page.Find("#draw-zones").Click();
+        var side = page.Find(".editor-side").InnerHtml;
+        Assert.IsLessThan(side.IndexOf("layout-lists", StringComparison.Ordinal), side.IndexOf("zone-pane", StringComparison.Ordinal), "above the lists, where it is seen");
+        page.Find("#add-zone-by-measures").Click();
+
+        var reserved = Current(page).ReservedAreas.Single();
+        Assert.AreEqual("Reserved area", page.Find("#selected-zone").TextContent.Trim());
+        Assert.HasCount(1, page.FindAll(".lm-zone.reserved.selected"));
+        Assert.AreEqual("Reserved area", page.Find(".lm-zone-labels text").TextContent, "a zone without a text is labelled by its kind");
+
+        page.Find(".zone-pane input").Change("N scale layout");
+        Assert.AreEqual("N scale layout", Current(page).ReservedAreas.Single().Label);
+        Assert.AreEqual("N scale layout", page.Find(".lm-zone-labels text").TextContent);
+
+        page.Find("#zone-kind").Change("Public");
+        Assert.IsEmpty(Current(page).ReservedAreas);
+        Assert.AreEqual("N scale layout", Current(page).PublicAreas.Single().Label);
+        Assert.AreEqual("N scale layout", page.Find("#selected-zone").TextContent.Trim(), "still chosen");
+        Assert.AreEqual(reserved.Area, Current(page).PublicAreas.Single().Area);
+
+        page.Find("#delete-zone").Click();
+        Assert.IsEmpty(Current(page).PublicAreas);
+        Assert.IsEmpty(page.FindAll(".zone-pane"));
+    }
+
     private static void Press(IRenderedComponent<DrawingPage> page, string key)
     {
         var keyboard = page.FindComponent<Tellurian.Trains.Drawing.Components.Keyboard.EditorKeyboard>().Instance;

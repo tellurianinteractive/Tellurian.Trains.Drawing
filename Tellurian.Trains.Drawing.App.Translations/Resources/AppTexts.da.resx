@@ -985,4 +985,16 @@
   <data name="RemoveDrafts" xml:space="preserve"><value>Fjern kladder…</value></data>
   <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Også kladder med ikke-gemte ændringer</value></data>
   <data name="Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="DrawMenu" xml:space="preserve"><value>Tegn</value></data>
+  <data name="DrawZones" xml:space="preserve"><value>Zoner</value></data>
+  <data name="DrawZonesHelp" xml:space="preserve"><value>Tegn områder, der er reserveret til andet på træffet, eller hvor besøgende må være</value></data>
+  <data name="ZonePane" xml:space="preserve"><value>Zone</value></data>
+  <data name="ZoneKind" xml:space="preserve"><value>Slags</value></data>
+  <data name="ZoneKind_Reserved" xml:space="preserve"><value>Reserveret område</value></data>
+  <data name="ZoneKind_Public" xml:space="preserve"><value>Publikumsområde</value></data>
+  <data name="ZoneDrawingHelp" xml:space="preserve"><value>Klik i zonens hjørner, og i det første hjørne igen for at lukke den; Tilbage fjerner det seneste hjørne, og Escape stopper tegningen. Eller tilføj den efter mål og skriv dens placering og størrelse.</value></data>
+  <data name="ZoneLabel" xml:space="preserve"><value>Tekst</value></data>
+  <data name="DeleteZone" xml:space="preserve"><value>Slet zone</value></data>
+  <data name="LayoutFinding_InReservedArea" xml:space="preserve"><value>{0} står i et reserveret område: {1}.</value></data>
+  <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} står i et publikumsområde: {1}.</value></data>
 </root>

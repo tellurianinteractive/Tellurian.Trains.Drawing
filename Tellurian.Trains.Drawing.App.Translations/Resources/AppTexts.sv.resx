@@ -985,4 +985,16 @@
   <data name="RemoveDrafts" xml:space="preserve"><value>Ta bort utkast…</value></data>
   <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Även utkast med osparade ändringar</value></data>
   <data name="Remove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="DrawMenu" xml:space="preserve"><value>Rita</value></data>
+  <data name="DrawZones" xml:space="preserve"><value>Zoner</value></data>
+  <data name="DrawZonesHelp" xml:space="preserve"><value>Rita ytor som är reserverade för annat på träffen, eller där besökare får vara</value></data>
+  <data name="ZonePane" xml:space="preserve"><value>Zon</value></data>
+  <data name="ZoneKind" xml:space="preserve"><value>Slag</value></data>
+  <data name="ZoneKind_Reserved" xml:space="preserve"><value>Reserverad yta</value></data>
+  <data name="ZoneKind_Public" xml:space="preserve"><value>Publik yta</value></data>
+  <data name="ZoneDrawingHelp" xml:space="preserve"><value>Klicka i zonens hörn, och i det första hörnet igen för att stänga den; Backsteg tar bort det senaste hörnet, och Escape slutar rita. Eller lägg till den efter mått och skriv in dess plats och storlek.</value></data>
+  <data name="ZoneLabel" xml:space="preserve"><value>Text</value></data>
+  <data name="DeleteZone" xml:space="preserve"><value>Ta bort zon</value></data>
+  <data name="LayoutFinding_InReservedArea" xml:space="preserve"><value>{0} står på en reserverad yta: {1}.</value></data>
+  <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} står på en publik yta: {1}.</value></data>
 </root>

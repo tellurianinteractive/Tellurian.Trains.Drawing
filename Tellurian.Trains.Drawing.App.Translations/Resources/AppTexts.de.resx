@@ -985,4 +985,16 @@
   <data name="RemoveDrafts" xml:space="preserve"><value>Entwürfe entfernen…</value></data>
   <data name="AlsoUnsavedDrafts" xml:space="preserve"><value>Auch Entwürfe mit ungespeicherten Änderungen</value></data>
   <data name="Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="DrawMenu" xml:space="preserve"><value>Zeichnen</value></data>
+  <data name="DrawZones" xml:space="preserve"><value>Zonen</value></data>
+  <data name="DrawZonesHelp" xml:space="preserve"><value>Flächen zeichnen, die beim Treffen für anderes reserviert sind oder wo Besucher erlaubt sind</value></data>
+  <data name="ZonePane" xml:space="preserve"><value>Zone</value></data>
+  <data name="ZoneKind" xml:space="preserve"><value>Art</value></data>
+  <data name="ZoneKind_Reserved" xml:space="preserve"><value>Reservierte Fläche</value></data>
+  <data name="ZoneKind_Public" xml:space="preserve"><value>Publikumsbereich</value></data>
+  <data name="ZoneDrawingHelp" xml:space="preserve"><value>Klicke auf die Ecken der Zone und noch einmal auf die erste Ecke, um sie zu schließen; Rücktaste nimmt die letzte Ecke zurück, und Escape beendet das Zeichnen. Oder füge sie nach Maß hinzu und gib ihre Lage und Größe ein.</value></data>
+  <data name="ZoneLabel" xml:space="preserve"><value>Text</value></data>
+  <data name="DeleteZone" xml:space="preserve"><value>Zone löschen</value></data>
+  <data name="LayoutFinding_InReservedArea" xml:space="preserve"><value>{0} steht auf einer reservierten Fläche: {1}.</value></data>
+  <data name="LayoutFinding_InPublicArea" xml:space="preserve"><value>{0} steht in einem Publikumsbereich: {1}.</value></data>
 </root>

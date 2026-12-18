@@ -20,7 +20,7 @@ public static class LayoutCheck
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
         var bodies = scene.Modules.Where(m => m.Outline is not null).Select(Body.Of).ToList();
-        return [.. Joints(plan, scene).Concat(InLocality(plan.Locality, bodies)).Concat(BetweenModules(plan, scene, bodies)).Concat(plan.WalkingPathFindings()).OrderByDescending(f => f.IsError)];
+        return [.. Joints(plan, scene).Concat(InLocality(plan.Locality, bodies)).Concat(InZones(plan, bodies)).Concat(BetweenModules(plan, scene, bodies)).Concat(plan.WalkingPathFindings()).OrderByDescending(f => f.IsError)];
     }
 
     /// <summary>The least width of an aisle in <paramref name="plan"/>, mm: its own, or the locality's, or the standard's; null when it isn't checked.</summary>
@@ -83,6 +83,16 @@ public static class LayoutCheck
             for (var i = 0; i < obstacles.Count; i++)
                 if (body.Spaces.Any(s => Overlap(s, obstacles[i]))) yield return new(LayoutFindingCode.OperatorSpaceOnObstacle, body.Id, obstacles[i].Bounds.Center, Item: i);
         }
+    }
+
+    /// <summary>The modules that stand in the layout drawing's zones for the meeting: in a reserved area, or where visitors are permitted.</summary>
+    private static IEnumerable<LayoutFinding> InZones(LayoutDrawing plan, IReadOnlyList<Body> bodies)
+    {
+        var zones = plan.Zones().Select(z => (z.Reference, Outline: z.Area.Tessellate(Tolerance.AreaChord))).ToList();
+        foreach (var body in bodies)
+            foreach (var (zone, outline) in zones)
+                if (Overlap(body.Outline, outline))
+                    yield return new(zone.Kind == ZoneKind.Reserved ? LayoutFindingCode.InReservedArea : LayoutFindingCode.InPublicArea, body.Id, outline.Bounds.Center, Item: zone.Id);
     }
 
     private static IEnumerable<LayoutFinding> BetweenModules(LayoutDrawing plan, LayoutScene scene, IReadOnlyList<Body> bodies)

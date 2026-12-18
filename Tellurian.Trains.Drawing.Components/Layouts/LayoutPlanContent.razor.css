@@ -1,0 +1,21 @@
+/* The zones for the meeting, faint under the modules: reserved for something else, or where visitors are permitted. */
+.lm-zone {
+    stroke-width: 1.5;
+    stroke-dasharray: 8 4;
+}
+
+.lm-zone.reserved {
+    fill: rgba(107, 79, 143, 0.12);
+    stroke: rgba(107, 79, 143, 0.8);
+}
+
+.lm-zone.public {
+    fill: rgba(47, 143, 70, 0.1);
+    stroke: rgba(47, 143, 70, 0.8);
+}
+
+.lm-zone.selected {
+    stroke: var(--drawing-focus, #1b6ec2);
+    stroke-width: 3;
+    stroke-dasharray: none;
+}

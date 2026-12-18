@@ -984,6 +984,12 @@
             "$ref": "#/$defs/PublicArea"
           }
         },
+        "reservedAreas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReservedArea"
+          }
+        },
         "walkingPaths": {
           "type": "array",
           "items": {
@@ -2506,6 +2512,32 @@
         }
       }
     },
+    "ReservedArea": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "area": {
+          "$ref": "#/$defs/PathDrawing"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "area"
+      ]
+    },
     "ScrewHole": {
       "type": "object",
       "properties": {
@@ -3314,6 +3346,16 @@
         "centreLine": {
           "$ref": "#/$defs/PathDrawing"
         },
+        "attachment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WalkingPathAttachment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "width": {
           "type": [
             "number",
@@ -3329,6 +3371,29 @@
       },
       "required": [
         "centreLine"
+      ]
+    },
+    "WalkingPathAttachment": {
+      "type": "object",
+      "properties": {
+        "moduleId": {
+          "type": "integer"
+        },
+        "sideIndex": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "duckUnderIndex": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "moduleId"
       ]
     }
   }
