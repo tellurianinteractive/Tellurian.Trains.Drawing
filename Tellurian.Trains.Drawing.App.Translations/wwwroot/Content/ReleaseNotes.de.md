@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.28.2
+Veröffentlicht am 2026-12-18
+- Eine Zone in einer Anlagenzeichnung wird verschoben, indem du sie dort ziehst, wo kein Modul steht. Ihre Maße lassen sich dann von dort aus eingeben.
+- Während Laufwege entlang der Modulseiten hinzugefügt werden, entfernt ein weiterer Klick auf eine Seite ihren Laufweg.
+
 ## Version 0.28.1
 Veröffentlicht am 2026-12-18
 - **Zeichnen ▸ Laufwege durch Duck-under** fügt einen Laufweg durch jedes Duck-under der schon gesetzten Module hinzu, das keinen hat, etwa in Anlagenzeichnungen von vor 0.28.0.

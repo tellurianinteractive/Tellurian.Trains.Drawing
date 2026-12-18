@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.28.2
+Released 2026-12-18
+- A zone in a layout drawing is moved by dragging it from where no module stands. Its measures can then be typed from where it is.
+- While walking paths are added along the sides of the modules, another click on a side removes its path.
+
 ## Release 0.28.1
 Released 2026-12-18
 - **Draw ▸ Paths through duck-unders** adds a walking path through each duck-under of the modules already placed that has none, e.g. in layout drawings made before 0.28.0.

@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.28.2
+Utgitt 2026-12-18
+- En sone i en anleggstegning flyttes ved å dra den der ingen modul står. Målene kan så skrives inn ut fra der den er.
+- Mens gangveier legges til langs modulenes sider, fjerner et klikk til på en side gangveien.
+
 ## Versjon 0.28.1
 Utgitt 2026-12-18
 - **Tegn ▸ Gangveier gjennom duck-under** legger til en gangvei gjennom hver duck-under på allerede plasserte moduler som mangler en, for eksempel i anleggstegninger laget før 0.28.0.

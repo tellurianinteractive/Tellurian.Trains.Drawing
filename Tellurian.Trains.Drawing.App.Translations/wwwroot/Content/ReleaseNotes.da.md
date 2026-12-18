@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.28.2
+Udgivet 2026-12-18
+- En zone i en anlægstegning flyttes ved at trække den, hvor intet modul står. Dens mål kan derefter skrives ud fra, hvor den er.
+- Mens gangveje tilføjes langs modulernes sider, fjerner endnu et klik på en side dens gangvej.
+
 ## Version 0.28.1
 Udgivet 2026-12-18
 - **Tegn ▸ Gangveje gennem duck-under** tilføjer en gangvej gennem hver duck-under på allerede placerede moduler, der mangler en, for eksempel i anlægstegninger lavet før 0.28.0.

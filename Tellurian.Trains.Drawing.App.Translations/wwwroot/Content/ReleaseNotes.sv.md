@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.28.2
+Utgiven 2026-12-18
+- En zon i en banritning flyttas genom att dra den där ingen modul står. Dess mått kan sedan skrivas in utifrån där den är.
+- Medan gångvägar läggs till längs modulernas sidor tar ett klick till på en sida bort dess gångväg.
+
 ## Version 0.28.1
 Utgiven 2026-12-18
 - **Rita ▸ Gångvägar genom duck-under** lägger till en gångväg genom varje duck-under på redan placerade moduler som saknar en, till exempel i banritningar gjorda före 0.28.0.
