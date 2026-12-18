@@ -86,6 +86,32 @@ public sealed class LayoutZonesTests
     }
 
     [TestMethod]
+    public void AZoneIsDraggedToAnotherPlace()
+    {
+        var plan = Empty().Do(ZoneCommands.Add(ZoneKind.Public, Area(5000, 5000)));
+        var scene = LayoutScene.Of(plan);
+        var pointer = new LayoutPointer();
+        var zone = new ZoneReference(ZoneKind.Public, 1);
+
+        pointer.Down(plan, scene, new(5000, 5000), 10);
+        Assert.IsFalse(pointer.Move(plan, scene, new(5005, 5000), 10), "not moved within the tolerance");
+        Assert.IsTrue(pointer.Move(plan, scene, new(6000, 4500), 10));
+        Assert.AreEqual(zone, pointer.MovingZone);
+        Assert.AreEqual(new Vector(1000, -500), pointer.ZoneOffset);
+
+        plan = plan.Do(pointer.Up()!);
+
+        Assert.AreEqual(new Point(6000, 4500), plan.FindZone(zone)!.Area.ToPath().Bounds.Center);
+        Assert.IsTrue(plan.FindZone(zone)!.Area.TryGetRectangle(out _, out var width, out var depth, out _), "still a rectangle, so that its measures can be typed");
+        Assert.AreEqual((3000, 2000), (Math.Round(width, 6), Math.Round(depth, 6)));
+        Assert.AreEqual(zone, pointer.Zone, "still chosen");
+        Assert.IsNull(pointer.MovingZone);
+
+        pointer.Down(plan, scene, new(6000, 4500), 10);
+        Assert.IsNull(pointer.Up(), "a click moves nothing");
+    }
+
+    [TestMethod]
     public void AnEditedPlanHasCopiesOfTheReservedAreas()
     {
         var plan = Empty().Do(ZoneCommands.Add(ZoneKind.Reserved, Area(5000, 5000), "N scale"));

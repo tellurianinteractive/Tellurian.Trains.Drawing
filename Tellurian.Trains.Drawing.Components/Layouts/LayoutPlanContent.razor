@@ -5,12 +5,12 @@
 <LocalityDrawingContent Drawing="Plan.Locality" TextSize="TextSize" MeasureFormat="MeasureFormat" />
 @* The zones for the meeting: reserved for something else, or where visitors are permitted, with their texts as large as fits in them,
    faint, under the walking paths and the modules. *@
-@foreach (var zone in Plan.Zones())
+@foreach (var zone in Zones)
 {
     <path @key="zone.Reference.ToString()" class="@ZoneClass(zone)" data-zone="@zone.Reference" d="@SvgPath.From(zone.Area)" />
 }
 <g class="lm-zone-labels" opacity="0.55">
-    @foreach (var zone in Plan.Zones())
+    @foreach (var zone in Zones)
     {
         var text = zone.Label ?? ZoneText?.Invoke(zone.Reference.Kind);
         if (string.IsNullOrWhiteSpace(text)) continue;
@@ -19,7 +19,7 @@
     }
 </g>
 @* The zones' measures, so that they can be marked out where they are. *@
-@foreach (var zone in Plan.Zones())
+@foreach (var zone in Zones)
 {
     @foreach (var dimension in AreaDimensions.Of(zone.Area, TextSize * LocalityDrawingContent.MeasureOffsetPerText))
     {
@@ -110,6 +110,15 @@
 
     /// <summary>The chosen zone.</summary>
     [Parameter] public ZoneReference? SelectedZone { get; set; }
+
+    /// <summary>The zone that is being dragged, and how far.</summary>
+    [Parameter] public ZoneReference? MovingZone { get; set; }
+    [Parameter] public Vector ZoneOffset { get; set; } = Vector.Zero;
+
+    /// <summary>The zones as they are shown now: a dragged one where it is dragged to, with its text and measures.</summary>
+    private IEnumerable<LayoutZone> Zones => Plan.Zones().Select(z => z.Reference == MovingZone
+        ? z with { Area = PathDrawing.From(z.Area.ToPath().Transformed(new Transform(Angle.Zero, ZoneOffset))) }
+        : z);
 
     /// <summary>The text of a zone without a label of its own, by its kind; none without it.</summary>
     [Parameter] public Func<ZoneKind, string>? ZoneText { get; set; }
