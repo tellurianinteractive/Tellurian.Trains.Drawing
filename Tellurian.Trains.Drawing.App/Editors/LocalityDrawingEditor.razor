@@ -44,7 +44,7 @@
             <DrawingCanvas @ref="_canvas" Viewport="_view" ViewportChanged="OnViewChanged" FitArea="ZoomBounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@_document.Current.Name"
                            OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUp">
                 <ChildContent>
-                    <LocalityDrawingContent Drawing="Shown" TextSize="_view.ToWorld(12)" Selected="_selection.Items" ShowCorners="true" HandlesOf="owner => LocalityDrawingHandles.Of(Shown, owner)" HandleSize="_view.ToWorld(8)" />
+                    <LocalityDrawingContent Drawing="Shown" TextSize="_view.ToWorld(12)" MeasureFormat="Measure" Selected="_selection.Items" ShowCorners="true" HandlesOf="owner => LocalityDrawingHandles.Of(Shown, owner)" HandleSize="_view.ToWorld(8)" />
                     @if (SingleSelected is { Kind: LocalityDrawingItemKind.Door } selectedDoor)
                     {
                         @foreach (var dimension in LocalityDrawingScene.DoorDimensions(Shown, selectedDoor.Index, _view.ToWorld(DimensionOffsetPixels)))
@@ -280,7 +280,7 @@
         @* The locality as printed, fitted to a landscape page whatever the zoom; the print styles show it instead of the editor. *@
         <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet">
             <g transform="scale(1,-1)">
-                <LocalityDrawingContent Drawing="_document.Current" TextSize="sheet.TextSize" />
+                <LocalityDrawingContent Drawing="_document.Current" TextSize="sheet.TextSize" MeasureFormat="Measure" />
                 @* The size and floor areas, large in the middle of the locality, with a halo where they cross an item. *@
                 <g class="print-information" style="paint-order: stroke; stroke: #fbfaf7; stroke-width: 4px; stroke-linejoin: round">
                     @for (var i = 0; i < sheet.Information.Count; i++)
@@ -742,6 +742,9 @@ else
     private static string DimensionMetres(double millimetres) => NumberInput.Format(millimetres / 1000, 3, CultureInfo.CurrentCulture);
 
     private static string Metres(double millimetres, int decimals = 2) => NumberInput.Format(millimetres / 1000, decimals, CultureInfo.CurrentCulture);
+
+    /// <summary>A measure of a no-go zone in metres to the millimetre, as the measures of a layout drawing.</summary>
+    private static string Measure(double millimetres) => $"{Metres(millimetres, 3)} m";
 
     private static string SquareMetres(double squareMillimetres) => NumberInput.Format(squareMillimetres / 1_000_000, 1, CultureInfo.CurrentCulture);
 

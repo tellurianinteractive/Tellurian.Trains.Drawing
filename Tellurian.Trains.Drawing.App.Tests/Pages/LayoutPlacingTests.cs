@@ -382,6 +382,7 @@ public sealed class LayoutPlacingTests
         await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
 
         Assert.AreEqual(WalkingPathAttachment.AlongSide(alfa.Id, 0), Current(page).WalkingPaths.Single().Attachment);
+        Assert.IsEmpty(page.FindAll(".editor-canvas .walking-path-centre"), "a strip along the module, without a centre line");
 
         page.Find("#stop-walking-paths").Click();
         await page.InvokeAsync(() => canvas.PointerDown(outside.X, outside.Y, 0, 0, 0, 1, 0, "mouse"));
@@ -403,6 +404,7 @@ public sealed class LayoutPlacingTests
         Assert.AreEqual("Reserved area", page.Find("#selected-zone").TextContent.Trim());
         Assert.HasCount(1, page.FindAll(".lm-zone.reserved.selected"));
         Assert.AreEqual("Reserved area", page.Find(".lm-zone-labels text").TextContent, "a zone without a text is labelled by its kind");
+        CollectionAssert.AreEquivalent(new[] { "3 m", "2 m" }, page.FindAll(".editor-canvas .drawing-canvas .lm-zone-measure .dimension-text").Select(t => t.TextContent).ToArray(), "its width and depth");
 
         page.Find(".zone-pane input").Change("N scale layout");
         Assert.AreEqual("N scale layout", Current(page).ReservedAreas.Single().Label);
