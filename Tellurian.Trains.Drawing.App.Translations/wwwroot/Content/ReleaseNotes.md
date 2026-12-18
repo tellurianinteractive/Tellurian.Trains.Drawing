@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release 0.28.0
+Released 2026-12-18
+- In a layout drawing, the end letters of the modules are followed by the names of their end profiles, further in on the module. They can be switched off with **Show the end profile names** in *Properties*. The messages about ends that don't fit, and the joint and join panes, name both ends with their end profiles.
+- A layout drawing has a **Draw** menu, after *Properties*, with **Walking paths** and **Zones**. The pane of what is drawn comes first in the side panel.
+- **Zones** for the meeting: a *reserved area*, e.g. for another layout, and a *public area*, where visitors are permitted. They are drawn by their corners or added by measures. Their text is written as large as fits inside them, and their measures beside them, as are those of the locality's no-go zones. A module in a reserved area is an error, in a public area a warning.
+- **Walking paths along the sides of the modules**: a click near a side of a module adds a path along it, outside the operator spaces. It is drawn as a strip, without a centre line, follows the module when the layout is changed, and a module joined or inserted next to it gets a path along the same side. Paths can still be drawn freely.
+- A module with a **duck-under** gets a walking path through it, at right angles to the track, when it is placed. It is drawn faintly across the module too, so that it is clear where people pass under.
+
 ## Release 0.27.3
 Released 2026-12-17
 - Walking paths are as wide as their width in the drawing at every zoom level and when printed. They were as many screen pixels wide as their width in millimetres.

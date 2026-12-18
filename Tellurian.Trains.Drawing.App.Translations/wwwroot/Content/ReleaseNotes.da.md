@@ -1,5 +1,13 @@
 # Udgivelsesnoter
 
+## Version 0.28.0
+Udgivet 2026-12-18
+- I en anlægstegning følges modulernes endebogstaver af navnene på deres endeprofiler, længere inde på modulet. De kan slås fra med **Vis endeprofilernes navne** under *Egenskaber*. Meddelelserne om ender, der ikke passer, og panelerne for samlinger og sammenkobling nævner begge ender med deres endeprofiler.
+- En anlægstegning har en menu **Tegn**, efter *Egenskaber*, med **Gangveje** og **Zoner**. Panelet for det, der tegnes, kommer først i sidepanelet.
+- **Zoner** for træffet: et *reserveret område*, for eksempel til et andet anlæg, og et *publikumsområde*, hvor besøgende må være. De tegnes ved deres hjørner eller tilføjes efter mål. Deres tekst skrives så stor, som der er plads til i dem, og deres mål ved siden af, ligesom for lokalets spærrede områder. Et modul i et reserveret område er en fejl, i et publikumsområde en advarsel.
+- **Gangveje langs modulernes sider**: et klik nær en side af et modul tilføjer en gangvej langs den, uden for operatørområderne. Den tegnes som et bånd uden midterlinje, følger modulet, når anlægget ændres, og et modul, der kobles til eller sættes ind ved siden af, får en gangvej langs samme side. Gangveje kan stadig tegnes frit.
+- Et modul med **duck-under** får en gangvej igennem, vinkelret på sporet, når det placeres. Den tegnes også svagt hen over modulet, så det er tydeligt, hvor man går under.
+
 ## Version 0.27.3
 Udgivet 2026-12-17
 - Gangveje er lige så brede som deres bredde i tegningen ved hvert zoomniveau og ved udskrift. De var lige så mange skærmpixel brede som deres bredde i millimeter.

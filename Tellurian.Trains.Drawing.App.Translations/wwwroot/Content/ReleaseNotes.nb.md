@@ -1,5 +1,13 @@
 # Versjonsmerknader
 
+## Versjon 0.28.0
+Utgitt 2026-12-18
+- I en anleggstegning følges modulenes endebokstaver av navnene på endeprofilene deres, lenger inn på modulen. De kan slås av med **Vis endeprofilenes navn** under *Egenskaper*. Meldingene om ender som ikke passer, og panelene for skjøter og sammenkobling, nevner begge endene med endeprofilene sine.
+- En anleggstegning har en meny **Tegn**, etter *Egenskaper*, med **Gangveier** og **Soner**. Panelet for det som tegnes, kommer først i sidepanelet.
+- **Soner** for treffet: et *reservert område*, for eksempel for et annet anlegg, og et *publikumsområde*, der besøkende kan være. De tegnes med hjørnene sine eller legges til etter mål. Teksten skrives så stor som det er plass til i dem, og målene ved siden av, i likhet med lokalets sperrede områder. En modul i et reservert område er en feil, i et publikumsområde en advarsel.
+- **Gangveier langs modulenes sider**: et klikk nær en side av en modul legger til en gangvei langs den, utenfor operatørområdene. Den tegnes som et bånd uten midtlinje, følger modulen når anlegget endres, og en modul som kobles til eller settes inn ved siden av, får en gangvei langs samme side. Gangveier kan fortsatt tegnes fritt.
+- En modul med **duck-under** får en gangvei gjennom seg, vinkelrett på sporet, når den plasseres. Den tegnes også svakt over modulen, så det er tydelig hvor man går under.
+
 ## Versjon 0.27.3
 Utgitt 2026-12-17
 - Gangveier er like brede som sin bredde i tegningen på hvert zoomnivå og ved utskrift. De var like mange skjermpiksler brede som sin bredde i millimeter.

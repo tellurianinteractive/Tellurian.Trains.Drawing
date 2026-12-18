@@ -1,5 +1,13 @@
 # Versionshinweise
 
+## Version 0.28.0
+Veröffentlicht am 2026-12-18
+- In einer Anlagenzeichnung folgen auf die Endbuchstaben der Module die Namen ihrer Endprofile, weiter innen auf dem Modul. Sie lassen sich mit **Namen der Endprofile anzeigen** unter *Eigenschaften* ausschalten. Die Meldungen über Enden, die nicht passen, und die Bereiche für Stöße und Verbinden nennen beide Enden mit ihren Endprofilen.
+- Eine Anlagenzeichnung hat ein Menü **Zeichnen**, nach *Eigenschaften*, mit **Laufwege** und **Zonen**. Der Bereich dessen, was gezeichnet wird, steht in der Seitenleiste zuerst.
+- **Zonen** für das Treffen: eine *reservierte Fläche*, etwa für eine andere Anlage, und ein *Publikumsbereich*, wo Besucher erlaubt sind. Sie werden über ihre Ecken gezeichnet oder nach Maß hinzugefügt. Ihr Text wird so groß geschrieben, wie er hineinpasst, und ihre Maße stehen daneben, ebenso bei den Sperrflächen des Raums. Ein Modul auf einer reservierten Fläche ist ein Fehler, in einem Publikumsbereich eine Warnung.
+- **Laufwege entlang der Modulseiten**: Ein Klick nahe an einer Seite eines Moduls fügt einen Laufweg entlang dieser Seite hinzu, außerhalb der Bedienerbereiche. Er wird als Streifen ohne Mittellinie gezeichnet, folgt dem Modul, wenn die Anlage geändert wird, und ein daneben angeschlossenes oder eingefügtes Modul bekommt einen Laufweg an derselben Seite. Laufwege können weiterhin frei gezeichnet werden.
+- Ein Modul mit **Duck-under** bekommt einen Laufweg hindurch, im rechten Winkel zum Gleis, wenn es gesetzt wird. Er wird auch schwach über das Modul gezeichnet, damit klar ist, wo man darunter durchgeht.
+
 ## Version 0.27.3
 Veröffentlicht am 2026-12-17
 - Laufwege sind in jeder Zoomstufe und beim Drucken so breit wie ihre Breite in der Zeichnung. Sie waren so viele Bildschirmpixel breit wie ihre Breite in Millimetern.

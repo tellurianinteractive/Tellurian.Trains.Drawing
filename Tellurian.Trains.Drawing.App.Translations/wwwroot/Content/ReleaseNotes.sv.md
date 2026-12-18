@@ -1,5 +1,13 @@
 # Versionsinformation
 
+## Version 0.28.0
+Utgiven 2026-12-18
+- I en banritning följs modulernas ändbokstäver av namnen på deras ändprofiler, längre in på modulen. De kan stängas av med **Visa ändprofilernas namn** under *Egenskaper*. Meddelandena om ändar som inte passar, och panelerna för skarvar och koppling, nämner båda ändarna med sina ändprofiler.
+- En banritning har en meny **Rita**, efter *Egenskaper*, med **Gångvägar** och **Zoner**. Panelen för det som ritas kommer först i sidopanelen.
+- **Zoner** för träffen: en *reserverad yta*, till exempel för en annan bana, och en *publik yta*, där besökare får vara. De ritas med sina hörn eller läggs till efter mått. Deras text skrivs så stor som får plats i dem, och deras mått bredvid dem, liksom för lokalens spärrade ytor. En modul på en reserverad yta är ett fel, på en publik yta en varning.
+- **Gångvägar längs modulernas sidor**: ett klick nära en sida av en modul lägger till en gångväg längs den, utanför operatörsytorna. Den ritas som ett band, utan mittlinje, följer modulen när banan ändras, och en modul som kopplas eller sätts in bredvid får en gångväg längs samma sida. Gångvägar kan fortfarande ritas fritt.
+- En modul med **duck-under** får en gångväg genom den, i rät vinkel mot spåret, när den placeras. Den ritas också svagt över modulen, så att det syns var man går under.
+
 ## Version 0.27.3
 Utgiven 2026-12-17
 - Gångvägar är lika breda som sin bredd i ritningen vid varje zoomnivå och vid utskrift. De var lika många bildpunkter breda på skärmen som sin bredd i millimeter.
