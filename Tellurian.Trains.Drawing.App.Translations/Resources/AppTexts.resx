@@ -1004,4 +1004,5 @@
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Through the duck-under of {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Paths through duck-unders</value></data>
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Adds a walking path through each duck-under of the placed modules that has none</value></data>
+  <data name="ZoneArea" xml:space="preserve"><value>Area: {0}</value></data>
 </root>

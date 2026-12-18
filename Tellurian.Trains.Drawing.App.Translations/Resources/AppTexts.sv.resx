@@ -1004,4 +1004,5 @@
   <data name="WalkingPathThroughDuckUnder" xml:space="preserve"><value>Genom duck-under på {0}</value></data>
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Gångvägar genom duck-under</value></data>
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Lägger till en gångväg genom varje duck-under på de placerade modulerna som saknar en</value></data>
+  <data name="ZoneArea" xml:space="preserve"><value>Yta: {0}</value></data>
 </root>

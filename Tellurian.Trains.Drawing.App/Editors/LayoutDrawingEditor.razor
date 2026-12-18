@@ -150,6 +150,7 @@
                     else if (SelectedZone is { } zone)
                     {
                         <p id="selected-zone"><b>@Names.Zone(zone.Reference)</b></p>
+                        <p class="detail" id="zone-area">@T.Format("ZoneArea", AreaDimensions.SquareMetresText(zone.Area))</p>
                         <label class="property-label" for="zone-kind">@T["ZoneKind"]</label>
                         <select id="zone-kind" value="@zone.Reference.Kind" @onchange="e => ChangeZoneKind(zone.Reference, e)">
                             @foreach (var kind in Enum.GetValues<ZoneKind>())

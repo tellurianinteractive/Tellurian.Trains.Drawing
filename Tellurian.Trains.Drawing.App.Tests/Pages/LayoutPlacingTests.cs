@@ -408,6 +408,8 @@ public sealed class LayoutPlacingTests
         Assert.AreEqual("Reserved area", page.Find("#selected-zone").TextContent.Trim());
         Assert.HasCount(1, page.FindAll(".lm-zone.reserved.selected"));
         Assert.AreEqual("Reserved area", page.Find(".lm-zone-labels text").TextContent, "a zone without a text is labelled by its kind");
+        Assert.AreEqual("6 m²", page.Find(".editor-canvas .drawing-canvas .lm-zone-labels .lm-zone-area").TextContent, "its size under it");
+        Assert.AreEqual("Area: 6 m²", page.Find("#zone-area").TextContent.Trim());
         CollectionAssert.AreEquivalent(new[] { "3 m", "2 m" }, page.FindAll(".editor-canvas .drawing-canvas .lm-zone-measure .dimension-text").Select(t => t.TextContent).ToArray(), "its width and depth");
 
         page.Find(".zone-pane input").Change("N scale layout");

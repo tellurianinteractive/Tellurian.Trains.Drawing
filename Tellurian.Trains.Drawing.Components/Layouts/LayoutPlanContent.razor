@@ -14,8 +14,11 @@
     {
         var text = zone.Label ?? ZoneText?.Invoke(zone.Reference.Kind);
         if (string.IsNullOrWhiteSpace(text)) continue;
-        var label = AreaLabel.Fit(zone.Area, text, TextSize);
-        <WorldText At="label.Center" Text="@text" Size="label.Size" Rotation="label.Rotation" FontWeight="bold" Fill="@(zone.Reference.Kind == ZoneKind.Reserved ? "#6b4f8f" : "#2f8f46")" />
+        var squareMetres = AreaDimensions.SquareMetresText(zone.Area);
+        var label = AreaLabel.Fit(zone.Area, text, squareMetres);
+        var colour = zone.Reference.Kind == ZoneKind.Reserved ? "#6b4f8f" : "#2f8f46";
+        <WorldText At="label.Title" Text="@text" Size="label.Size" Rotation="label.Rotation" FontWeight="bold" Fill="@colour" />
+        <WorldText At="label.Subtitle" Text="@squareMetres" Size="label.SubtitleSize" Rotation="label.Rotation" Fill="@colour" Class="lm-zone-area" />
     }
 </g>
 @* The zones' measures, so that they can be marked out where they are. *@
