@@ -156,6 +156,8 @@ async function readFolder(folder, handleId, extensions) {
 
 // ---------- Upload and download ----------
 
+// The input is in the page while the dialog is open: Safari may discard one that isn't, and then neither 'change' nor
+// 'cancel' is raised and the app waits forever.
 function pick(accept, options = {}) {
     return new Promise(resolve => {
         const input = document.createElement('input');
@@ -163,8 +165,14 @@ function pick(accept, options = {}) {
         input.accept = accept;
         input.multiple = !!options.multiple;
         if (options.folder) input.webkitdirectory = true;
-        input.addEventListener('change', () => resolve([...input.files]));
-        input.addEventListener('cancel', () => resolve([]));
+        input.style.display = 'none';
+        const finish = files => {
+            input.remove();
+            resolve(files);
+        };
+        input.addEventListener('change', () => finish([...input.files]));
+        input.addEventListener('cancel', () => finish([]));
+        document.body.appendChild(input);
         input.click();
     });
 }
