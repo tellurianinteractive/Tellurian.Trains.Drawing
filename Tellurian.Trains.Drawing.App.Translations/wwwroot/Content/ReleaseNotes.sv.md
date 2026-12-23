@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.28.4
+Utgiven 2026-12-23
+- I Safari kunde **Arkiv ▸ Öppna** vänta för evigt efter att en fil valts eller dialogen avbrutits. Samma rättning gäller överallt där filer väljs, t.ex. vid import.
+
 ## Version 0.28.3
 Utgiven 2026-12-18
 - En zons text håller sig inom den även när zonen är formad som ett L, och blir aldrig större än vad som får plats. Zonens yta i kvadratmeter skrivs under, och visas i panelen *Zon*. Lokalens spärrade ytor visar också sin yta.

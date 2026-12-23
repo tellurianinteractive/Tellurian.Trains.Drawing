@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.28.4
+Udgivet 2026-12-23
+- I Safari kunne **Filer ▸ Åbn** vente for evigt, efter at en fil var valgt eller dialogen annulleret. Samme rettelse gælder overalt, hvor der vælges filer, f.eks. ved import.
+
 ## Version 0.28.3
 Udgivet 2026-12-18
 - En zones tekst holder sig inden for den, også når zonen er formet som et L, og bliver aldrig større end der er plads til. Zonens areal i kvadratmeter skrives under og vises i panelet *Zone*. Lokalets spærrede områder viser også deres areal.

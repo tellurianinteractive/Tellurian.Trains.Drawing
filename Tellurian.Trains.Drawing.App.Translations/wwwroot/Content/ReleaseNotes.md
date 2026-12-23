@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.28.4
+Released 2026-12-23
+- In Safari, **File ▸ Open** could wait forever after a file was chosen or the dialog was cancelled. The same correction applies wherever files are chosen, e.g. when importing.
+
 ## Release 0.28.3
 Released 2026-12-18
 - The text of a zone stays inside it also when the zone is shaped like an L, and is never larger than fits. The zone's area in square metres is written under it, and shown in the *Zone* pane. The locality's no-go zones show their area too.

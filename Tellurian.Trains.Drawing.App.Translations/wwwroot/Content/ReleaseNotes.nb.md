@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.28.4
+Utgitt 2026-12-23
+- I Safari kunne **Fil ▸ Åpne** vente for alltid etter at en fil var valgt eller dialogen avbrutt. Samme rettelse gjelder overalt der filer velges, f.eks. ved import.
+
 ## Versjon 0.28.3
 Utgitt 2026-12-18
 - Teksten i en sone holder seg innenfor den også når sonen er formet som en L, og blir aldri større enn det er plass til. Sonens areal i kvadratmeter skrives under og vises i panelet *Sone*. Lokalets sperrede områder viser også arealet sitt.
