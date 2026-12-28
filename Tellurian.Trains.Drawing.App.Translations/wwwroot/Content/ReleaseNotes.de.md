@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 0.29.0
+Veröffentlicht am 2026-12-28
+- **Modulgruppen**: Module, die in einer Strecke aufeinander folgen, z. B. die eines Bahnhofs, lassen sich zu einer Gruppe mit einem Namen machen. Verschiebst oder drehst du eines davon, folgt die ganze Gruppe als ein Stück. Eine Gruppe hat eine eigene Zeile unter *Strecken* und in der Zeichnung ein farbiges Band und ihren Namen.
+- Mehrere Module einer Anlagenzeichnung wählst du mit Strg (Cmd auf einem Mac) oder Umschalt und einem Klick aus, unter *Strecken* und in der Zeichnung. Sie werden zusammen herausgenommen und als ein Stück verschoben und umgedreht, wenn sie in einer Strecke aufeinander folgen.
+- **Berichte ▸ Module nach Besitzer** listet die in der Anlage platzierten Module nach Besitzer auf, auf A4-Seiten zum Drucken.
+- Die Ecken einer Zone haben nummerierte Griffe, die du in der Zeichnung ziehst, und eine angeklickte Ecke wird auch in der Liste der Ecken ausgewählt. Dasselbe gilt für Einbauten und Sperrflächen in einer Raumzeichnung.
+
 ## Version 0.28.4
 Veröffentlicht am 2026-12-23
 - In Safari konnte **Datei ▸ Öffnen** endlos warten, nachdem eine Datei gewählt oder der Dialog abgebrochen wurde. Dieselbe Korrektur gilt überall, wo Dateien gewählt werden, z. B. beim Import.

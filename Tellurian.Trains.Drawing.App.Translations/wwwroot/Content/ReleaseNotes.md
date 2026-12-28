@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release 0.29.0
+Released 2026-12-28
+- **Module groups**: modules that follow each other in a line, e.g. those of a station, can be made a group with a name. Move or turn around any of them, and the whole group follows as one piece. A group has a row of its own in *Lines*, and a coloured band and its name in the drawing.
+- Several modules in a layout drawing are selected with Ctrl (Cmd on a Mac) or Shift and a click, in *Lines* and in the drawing. They are taken out together, and moved and turned around as one piece when they follow each other in a line.
+- **Reports ▸ Modules by owner** lists the modules placed in the layout by owner, on A4 pages to print.
+- The corners of a zone have numbered handles to drag in the drawing, and a corner you click is chosen in the list of corners too. The same goes for furniture and no-go zones in a locality drawing.
+
 ## Release 0.28.4
 Released 2026-12-23
 - In Safari, **File ▸ Open** could wait forever after a file was chosen or the dialog was cancelled. The same correction applies wherever files are chosen, e.g. when importing.

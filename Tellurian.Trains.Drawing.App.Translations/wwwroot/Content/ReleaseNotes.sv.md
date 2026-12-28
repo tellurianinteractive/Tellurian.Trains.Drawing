@@ -1,5 +1,12 @@
 # Versionsinformation
 
+## Version 0.29.0
+Utgiven 2026-12-28
+- **Modulgrupper**: moduler som följer på varandra i en linje, t.ex. en stations, kan göras till en grupp med ett namn. Flytta eller vänd någon av dem, så följer hela gruppen med som ett stycke. En grupp har en egen rad i *Linjer*, och ett färgat band och sitt namn i ritningen.
+- Flera moduler i en banritning väljs med Ctrl (Cmd på en Mac) eller Skift och ett klick, i *Linjer* och i ritningen. De tas ut tillsammans, och flyttas och vänds som ett stycke när de följer på varandra i en linje.
+- **Rapporter ▸ Moduler per ägare** listar modulerna som är placerade i banan per ägare, på A4-sidor att skriva ut.
+- En zons hörn har numrerade handtag att dra i ritningen, och ett hörn du klickar på väljs också i listan över hörn. Detsamma gäller inredning och spärrade ytor i en lokalritning.
+
 ## Version 0.28.4
 Utgiven 2026-12-23
 - I Safari kunde **Arkiv ▸ Öppna** vänta för evigt efter att en fil valts eller dialogen avbrutits. Samma rättning gäller överallt där filer väljs, t.ex. vid import.

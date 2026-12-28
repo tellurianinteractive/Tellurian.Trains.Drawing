@@ -1,5 +1,12 @@
 # Versjonsmerknader
 
+## Versjon 0.29.0
+Utgitt 2026-12-28
+- **Modulgrupper**: moduler som følger etter hverandre i en strekning, f.eks. de på en stasjon, kan gjøres til en gruppe med et navn. Flytt eller snu en av dem, så følger hele gruppen med som ett stykke. En gruppe har sin egen rad i *Strekninger*, og et farget bånd og navnet i tegningen.
+- Flere moduler i en anleggstegning velges med Ctrl (Cmd på en Mac) eller Skift og et klikk, i *Strekninger* og i tegningen. De tas ut sammen, og flyttes og snus som ett stykke når de følger etter hverandre i en strekning.
+- **Rapporter ▸ Moduler per eier** viser modulene som er plassert i anlegget, etter eier, på A4-sider til utskrift.
+- Hjørnene i en sone har nummererte håndtak som dras i tegningen, og et hjørne du klikker på, velges også i listen over hjørner. Det samme gjelder inventar og sperrede områder i en lokaletegning.
+
 ## Versjon 0.28.4
 Utgitt 2026-12-23
 - I Safari kunne **Fil ▸ Åpne** vente for alltid etter at en fil var valgt eller dialogen avbrutt. Samme rettelse gjelder overalt der filer velges, f.eks. ved import.
