@@ -873,9 +873,9 @@
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Placed</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Only those not placed ({0})</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Free end. Click to join the next module here.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>Drag it to move the group. The group is placed by this module</value></data>
-  <data name="TurnHandleHelp" xml:space="preserve"><value>Drag to turn the group around this module</value></data>
-  <data name="AnchorLocked" xml:space="preserve"><value>The group is locked in its place</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Drag it to move all connected modules. They are placed by this module</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Drag to turn all connected modules around this one</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>The connected modules are locked in their place</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>left end</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>right end</value></data>
   <data name="LayoutEnd_Up" xml:space="preserve"><value>upper end</value></data>
@@ -897,11 +897,11 @@
   <data name="LegAdjustment" xml:space="preserve"><value>Leg adjustment</value></data>
   <data name="LegAdjustmentHelp" xml:space="preserve"><value>How much higher, or with a minus sign lower, than the standard height the module stands.</value></data>
   <data name="TurnGroupHelp" xml:space="preserve"><value>Turn the module with everything that is joined to it.</value></data>
-  <data name="SetAnchor" xml:space="preserve"><value>Place the group by this module</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Place the connected modules by this one</value></data>
   <data name="SetAnchorHelp" xml:space="preserve"><value>This module then stays where it is when others are changed, and is the one measured from the walls.</value></data>
-  <data name="LockGroup" xml:space="preserve"><value>Lock the group in its place</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lock the connected modules in their place</value></data>
   <data name="SetupMeasures" xml:space="preserve"><value>Set-up measures</value></data>
-  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Where to put this module when the layout is set up: the distances from a point on it to two walls, pillars or other fixtures. Type them to move the group. They are shown in the drawing and printed.</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Where to put this module when the layout is set up: the distances from a point on it to two walls, pillars or other fixtures. Type them to move the connected modules. They are shown in the drawing and printed.</value></data>
   <data name="AddSetupMeasures" xml:space="preserve"><value>Add measures</value></data>
   <data name="RemoveSetupMeasures" xml:space="preserve"><value>Remove the measures</value></data>
   <data name="MeasuredFrom" xml:space="preserve"><value>Measured from</value></data>
@@ -911,9 +911,9 @@
   <data name="CannotPlaceSo" xml:space="preserve"><value>The modules can't be placed like that.</value></data>
   <data name="FreeEndChosenHelp" xml:space="preserve"><value>Press Join beside a module in the list to join it here.</value></data>
   <data name="JoinToEnd" xml:space="preserve"><value>Or join to another free end</value></data>
-  <data name="JoinToEndHelp" xml:space="preserve"><value>An end of another group: that group moves here. An end of the same group: they close a loop, or a branch rejoins, and nothing moves; the gap is checked.</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>An end of modules that aren't connected to these: they move here. An end of modules connected to these: they close a loop, or a branch rejoins, and nothing moves; the gap is checked.</value></data>
   <data name="JoinEnds" xml:space="preserve"><value>Join the ends</value></data>
-  <data name="CannotJoinEnds" xml:space="preserve"><value>These ends can't be joined: one must be the first left or right end of its module, and at least one group must not be locked.</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>These ends can't be joined: one must be the first left or right end of its module, and the modules at one of them must not be locked.</value></data>
   <data name="HeightStepOf" xml:space="preserve"><value>height step {0} mm</value></data>
   <data name="ClosureGapOf" xml:space="preserve"><value>Gap {0} mm, {1}°</value></data>
   <data name="JoinMethod" xml:space="preserve"><value>Held together by</value></data>
@@ -1020,4 +1020,21 @@
   <data name="TakeOutModulesHelp" xml:space="preserve"><value>Take the selected modules out of the layout (Delete). The line closes up where they were, and they stay in the list.</value></data>
   <data name="ModulesInSequence" xml:space="preserve"><value>They follow each other in a line, and are moved and turned around as one piece.</value></data>
   <data name="ModulesNotInSequence" xml:space="preserve"><value>Only modules that follow each other in a line can be moved and turned around together.</value></data>
+  <data name="GroupModules" xml:space="preserve"><value>Group</value></data>
+  <data name="GroupModulesHelp" xml:space="preserve"><value>Make the selected modules a group with this name. They are then always moved and turned around as one piece.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Name of the group</value></data>
+  <data name="GroupNumber" xml:space="preserve"><value>Group {0}</value></data>
+  <data name="Ungroup" xml:space="preserve"><value>Ungroup</value></data>
+  <data name="UngroupHelp" xml:space="preserve"><value>Dissolve the group. Its modules stay where they are, and can be moved one by one.</value></data>
+  <data name="AlreadyGrouped" xml:space="preserve"><value>A module can be in only one group. To make another group, ungroup first.</value></data>
+  <data name="ModuleInGroup" xml:space="preserve"><value>In the group</value></data>
+  <data name="SelectGroupHelp" xml:space="preserve"><value>Select all modules of the group</value></data>
+  <data name="FoldGroup" xml:space="preserve"><value>Hide the modules of the group</value></data>
+  <data name="UnfoldGroup" xml:space="preserve"><value>Show the modules of the group</value></data>
+  <data name="MoveGroupEarlierHelp" xml:space="preserve"><value>Let the group change places with what is before it in the line.</value></data>
+  <data name="MoveGroupLaterHelp" xml:space="preserve"><value>Let the group change places with what is after it in the line.</value></data>
+  <data name="FlipGroupHelp" xml:space="preserve"><value>Turn the whole group around as one piece.</value></data>
+  <data name="TakeOutGroupHelp" xml:space="preserve"><value>Take all modules of the group out of the layout. The group is then dissolved, and the modules stay in the list.</value></data>
+  <data name="ShowModuleGroups" xml:space="preserve"><value>Show the module groups</value></data>
+  <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Marks each group of modules with a coloured band and its name, on screen and when printed. The choice is kept for all layout drawings.</value></data>
 </root>

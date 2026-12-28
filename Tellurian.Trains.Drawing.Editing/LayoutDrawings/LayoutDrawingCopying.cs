@@ -4,7 +4,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 public static class LayoutDrawingCopying
 {
     /// <summary>
-    /// A copy for changing the plan: lines, joints, anchors and what else belongs to it are copied, while the modules, their
+    /// A copy for changing the plan: lines, joints, module groups, anchors and what else belongs to it are copied, while the modules, their
     /// end profiles and the locality, which can be many megabytes, are the very same and must not be changed. A change to a
     /// module is made to a full copy instead (<c>plan.With(…)</c>).
     /// </summary>
@@ -25,6 +25,7 @@ public static class LayoutDrawingCopying
                 Modules = [.. layout.Modules],
                 Lines = [.. layout.Lines.Select(l => l.Copy())],
                 Joints = [.. layout.Joints.Select(j => j.Copy())],
+                ModuleGroups = [.. layout.ModuleGroups.Select(g => g.Copy())],
                 EndProfiles = [.. layout.EndProfiles],
                 Standards = [.. layout.Standards],
                 Overrides = [.. layout.Overrides],

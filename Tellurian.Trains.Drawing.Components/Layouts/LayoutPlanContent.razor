@@ -60,6 +60,19 @@
 @foreach (var group in Scene.Modules.GroupBy(m => m.Group))
 {
     <g @key="group.Key" class="layout-group" transform="@(group.Key == MovingGroup ? Matrix(Movement) : null)">
+        @* The module groups: a band around their modules, under them (HP-25). Opaque in a group that is see-through as a whole, so that the modules' bands look like one. *@
+        @if (ShowsModuleGroups)
+        {
+            @foreach (var grouped in Scene.ModuleGroups.Where(g => g.Modules[0].Group == group.Key))
+            {
+                <g @key="@($"group-{grouped.Group.Id}")" class="@GroupClass("lm-module-group", grouped)" data-module-group="@grouped.Group.Id">
+                    @foreach (var outline in grouped.Modules.Select(m => m.Outline).OfType<Polyline>())
+                    {
+                        <path d="@SvgPath.Polyline(outline.Points, isClosed: true)" stroke-width="@SvgPath.Number(2 * Math.Max(LeastGroupBand, TextSize * GroupBandPerText))" stroke-linejoin="round" style="vector-effect: none" />
+                    }
+                </g>
+            }
+        }
         @foreach (var module in group)
         {
             <PlacedModuleContent @key="module.Id" Module="module" EndProfiles="Plan.Layout.FindEndProfile" TrackColor="@(TrackColorOf?.Invoke(module.Placed.Module) ?? ModuleStandard.DefaultTrackColor)"
@@ -88,6 +101,18 @@
         }
     </g>
 }
+@if (ShowsModuleGroups)
+{
+    @foreach (var grouped in Scene.ModuleGroups)
+    {
+        var (label, box) = (MovedWithModule(grouped.Label), MovedWithModule(grouped.Label).Box);
+        <g @key="@($"group-label-{grouped.Group.Id}")" class="@GroupClass("lm-label module-group", grouped)" data-group-label="@grouped.Group.Id">
+            <line class="lm-label-line" x1="@SvgPath.Number(label.Anchor.X)" y1="@SvgPath.Number(label.Anchor.Y)" x2="@SvgPath.Number(box.Center.X)" y2="@SvgPath.Number(box.Center.Y)" />
+            <rect class="lm-label-frame" x="@SvgPath.Number(box.Min.X)" y="@SvgPath.Number(box.Min.Y)" width="@SvgPath.Number(box.Width)" height="@SvgPath.Number(box.Height)" rx="@SvgPath.Number(label.TitleSize / 4)" />
+            <WorldText At="label.Title" Text="@label.Text.Title" Size="label.TitleSize" FontWeight="bold" Class="lm-label-text" />
+        </g>
+    }
+}
 @foreach (var dimension in LayoutSheet.Measures(Plan))
 {
     <DimensionLine Dimension="dimension" TextSize="TextSize" Format="MeasureFormat" Stroke="#1d232b" Class="setup-measure" />
@@ -108,6 +133,15 @@
 
     /// <summary>The chosen modules.</summary>
     [Parameter] public IReadOnlyList<int> SelectedIds { get; set; } = [];
+
+    /// <summary>The least width of the band around a module group, mm.</summary>
+    private const double LeastGroupBand = 60;
+
+    /// <summary>The width of the band around a module group relative to the texts, so that it is seen also when much is shown.</summary>
+    private const double GroupBandPerText = 0.4;
+
+    /// <summary>Whether the module groups are marked, with their names (HP-25).</summary>
+    [Parameter] public bool ShowsModuleGroups { get; set; } = true;
 
     /// <summary>Whether the names of the end profiles are written at the modules' ends.</summary>
     [Parameter] public bool ShowsEndProfiles { get; set; }
@@ -142,10 +176,17 @@
     /// <summary>A label as it is shown now: moved with a dragged label, or with its module's dragged group, line and all.</summary>
     private SceneLabel Shown(SceneLabel label)
     {
-        if (label.ModuleId == MovingLabel) return label.MovedBy(LabelOffset);
+        return label.ModuleId == MovingLabel ? label.MovedBy(LabelOffset) : MovedWithModule(label);
+    }
+
+    /// <summary>A label where its module is dragged to, line and all.</summary>
+    private SceneLabel MovedWithModule(SceneLabel label)
+    {
         if (MovingGroup is null || Scene.Find(label.ModuleId)?.Group != MovingGroup) return label;
         return label.MovedBy(Movement.Apply(label.Box.Center) - label.Box.Center) with { Anchor = Movement.Apply(label.Anchor) };
     }
+
+    private string GroupClass(string name, SceneModuleGroup group) => group.Modules.Any(m => SelectedIds.Contains(m.Id)) ? $"{name} selected" : name;
 
     private string ZoneClass(LayoutZone zone) =>
         $"lm-zone {(zone.Reference.Kind == ZoneKind.Reserved ? "reserved" : "public")}{(zone.Reference == SelectedZone ? " selected" : null)}";

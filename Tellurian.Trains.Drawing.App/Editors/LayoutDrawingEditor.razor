@@ -50,6 +50,7 @@
                              ValueChanged="SetLabelSize" />
             </div>
             <label class="inline"><input type="checkbox" id="show-end-profile-names" checked="@_showsEndProfiles" @onchange="e => ShowEndProfilesAsync(e.Value is true)" /> @T["ShowEndProfileNames"]<FieldHelp Text="@T.Help("ShowEndProfileNames")" /></label>
+            <label class="inline"><input type="checkbox" id="show-module-groups" checked="@_pointer.ShowsModuleGroups" @onchange="e => ShowModuleGroupsAsync(e.Value is true)" /> @T["ShowModuleGroups"]<FieldHelp Text="@T.Help("ShowModuleGroups")" /></label>
             <label class="inline"><input type="checkbox" id="check-aisles" checked="@Plan.Settings.IsClearanceChecked" @onchange="e => SetAisles(Plan.Settings with { IsClearanceChecked = e.Value is true })" /> @T["CheckAisles"]</label>
             @if (Plan.Settings.IsClearanceChecked)
             {
@@ -179,7 +180,7 @@
             @* Side by side, so that a module is dragged a short way from one list to the other, each scrolled by itself. *@
             <div class="layout-lists">
             <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
-                <LayoutLines Plan="Plan" Scene="_scene" SelectedIds="_pointer.ModuleIds" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnToggle="ToggleInLine" OnSelectTo="SelectInLineTo" OnJoint="ChooseJoint" />
+                <LayoutLines Plan="Plan" Scene="_scene" SelectedIds="_pointer.ModuleIds" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnToggle="ToggleInLine" OnSelectTo="SelectInLineTo" OnSelectGroup="SelectGroup" OnJoint="ChooseJoint" />
             </EditorPane>
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
                 <details class="add-modules" open="@(Plan.Layout.Modules.Count == 0)">
@@ -317,6 +318,10 @@
                     <p id="selected-module"><b>@LayoutTexts.Name(selected.Module)</b></p>
                     @if (IsPlaced(selected.Id))
                     {
+                        @if (Plan.Layout.ModuleGroupOf(selected.Id) is { } group)
+                        {
+                            <p id="module-in-group">@T["ModuleInGroup"] <button type="button" class="link" id="select-group" title="@T["SelectGroupHelp"]" @onclick="() => SelectGroup(group.Id)">@group.Name</button></p>
+                        }
                         <PlacementProperties @key="selected.Id" Plan="Plan" Scene="_scene" ModuleId="selected.Id" Change="Do" />
                     }
                     else if (selected.Module.HasDrawing)
@@ -533,6 +538,7 @@
         plan.Layout.CompleteEnds();
         // A module is placed or not in the layout, never in between, also in a drawing saved when it could be.
         LayoutPlanCommands.FreeUnplaced(plan);
+        ModuleGrouping.Restore(plan.Layout);
         // The paths without a width of their own are as wide as the minimum clearance, which the file tells its readers.
         plan = plan.WithWidthsTypedAsCentimetres().WithDefaultWalkingPathWidth();
         _document = new(plan, consequences: (before, after) => LayoutPlanCommands.WithoutUnplaced(before, after).WithPathsOfNewModules(before).WithModulePathsFollowing().WithDefaultWalkingPathWidth());
@@ -540,7 +546,9 @@
         _zoneTool = new(_document, _snap, area => ZoneCommands.Add(_newZoneKind, area)) { RequiresClosed = true };
         _scene = LayoutScene.Of(plan);
         _view = Viewport.Fit(LayoutPlanView.BoundsOf(plan.Locality, _scene), AssumedWidth, AssumedHeight);
-        _showsEndProfiles = (await Settings.GetAsync()).ShowsEndProfiles;
+        var settings = await Settings.GetAsync();
+        _showsEndProfiles = settings.ShowsEndProfiles;
+        _pointer.ShowsModuleGroups = settings.ShowsModuleGroups;
         // What was known of the API key when the drawing was opened; ApiKeyWatch tells when that changes.
         Inform();
         _document.Changed += OnDocumentChanged;
@@ -754,6 +762,14 @@
         _pointer.SelectModulesTo(Plan, id);
     }
 
+    /// <summary>Chooses all modules of a module group (HP-25).</summary>
+    private void SelectGroup(int groupId)
+    {
+        _pointed = null;
+        _pointer.Cancel();
+        if (Plan.Layout.FindModuleGroup(groupId) is { } group) _pointer.SelectModules([.. group.ModuleIds]);
+    }
+
     /// <summary>Chooses nothing.</summary>
     private void Deselect()
     {
@@ -800,12 +816,12 @@
         if (!isInserted) _pointer.SelectFreeEnd(_scene.NextEnd(id)?.Exit);
     }
 
-    /// <summary>Takes out a module that is dragged from its line back to the collection, with the others that are chosen with it.</summary>
+    /// <summary>Takes out a module that is dragged from its line back to the collection, with the others that are dragged with it: those chosen with it, and its module group.</summary>
     private void TakeOutDropped()
     {
         var dragged = _dragged;
         _dragged = null;
-        if (dragged is int id && IsPlaced(id)) Do(LayoutPlanCommands.TakeOut(_pointer.ModuleIds.Contains(id) ? _pointer.ModuleIds : [id]));
+        if (dragged is int id && IsPlaced(id)) Do(LayoutPlanCommands.TakeOut(ModuleGrouping.WithGroups(Plan.Layout, _pointer.ModuleIds.Contains(id) ? _pointer.ModuleIds : [id])));
     }
 
     /// <summary>Shows where a finding is.</summary>
@@ -867,6 +883,13 @@
     {
         _showsEndProfiles = shows;
         await Settings.SaveAsync((await Settings.GetAsync()) with { ShowsEndProfiles = shows });
+    }
+
+    /// <summary>Whether module groups are marked is also the user's choice for all layout drawings.</summary>
+    private async Task ShowModuleGroupsAsync(bool shows)
+    {
+        _pointer.ShowsModuleGroups = shows;
+        await Settings.SaveAsync((await Settings.GetAsync()) with { ShowsModuleGroups = shows });
     }
 
     private void SetAisles(LayoutDrawingSettings settings) => ChangePlan("Aisles", plan => plan.Settings = settings);

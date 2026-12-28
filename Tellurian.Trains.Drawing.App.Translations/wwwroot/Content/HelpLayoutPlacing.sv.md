@@ -17,17 +17,17 @@ En modul med tre eller fler ändar har ett **+** vid var och en. Arbeta utåt fr
 ## Ändra den
 
 - **Dra en modul**, eller ankarmärket, för att flytta allt som sitter ihop med den.
-- **Vrid gruppen** genom att dra i den runda pilen som sticker ut från dess ankarmodul. Den vrids runt den modulen och hålls kvar vid var 15:e grad; vinkeln visas medan du vrider. Du kan göra båda när som helst medan banan växer. En låst grupp har ingen rund pil.
+- **Vrid alla sammankopplade moduler** genom att dra i den runda pilen som sticker ut från deras ankarmodul. De vrids runt den modulen och hålls kvar vid var 15:e grad; vinkeln visas medan du vrider. Du kan göra båda när som helst medan banan växer. Låsta moduler har ingen rund pil.
 - **Dra en moduls etikett** dit den passar bäst; den följer modulen sedan. **Placera etiketten på nytt**, i rutan *Vald modul*, sätter tillbaka den där den placeras automatiskt. En etikett med streckad ram täcker något.
 - **Klicka på en skarv**, så visar panelen *Koppling* hur den passar; där kan du **dela** den eller **sätta in** en modul från listan mellan de två.
 - **Klicka på en modul** för att vända den, flytta den längs linjen eller ta ut den, i panelen *Vald modul*.
 - **Ångra**, i menyraden ovanför ritningen, tar tillbaka en ändring i taget, även med Ctrl+Z; **Gör om**, Ctrl+Y, gör den igen. Escape väljer bort allt.
 
-## Flera grupper
+## Flera separata linjer
 
-En modul kopplas alltid till linjen. Vill du ha en separat linje drar du den till rutan längst ner under *Linjer*. Dra en grupp så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände** i panelen *Koppling*.
+En modul kopplas alltid till linjen. Vill du ha en separat linje drar du den till rutan längst ner under *Linjer*. Dra en linje så att en fri ände kommer nära en fri ände i en annan, så kopplas de ihop när du släpper; en grön ring visar var. Eller välj en fri ände, och en annan under **Eller koppla till en annan fri ände** i panelen *Koppling*.
 
-Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga eller låta en gren gå ihop igen. Då flyttas inget, och glappet som blir kvar kontrolleras.
+Två ändar på moduler som redan sitter ihop kan också kopplas ihop, för att sluta en slinga eller låta en gren gå ihop igen. Då flyttas inget, och glappet som blir kvar kontrolleras.
 
 ## Hur skarvarna passar
 

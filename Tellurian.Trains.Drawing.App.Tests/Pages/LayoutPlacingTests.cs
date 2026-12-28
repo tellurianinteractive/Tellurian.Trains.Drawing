@@ -155,6 +155,49 @@ public sealed class LayoutPlacingTests
     }
 
     [TestMethod]
+    public void AGroupOfModulesIsMadeMovedAndDissolved()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        foreach (var name in new[] { "Alfa", "Curve", "Beta" }) Place(page, name);
+        string[] Modules() => [.. page.FindAll(".line-module .link").Select(b => b.TextContent)];
+        page.FindAll("#layout-order .link")[1].Click();
+        page.FindAll("#layout-order .link")[2].Click(new MouseEventArgs { ShiftKey = true });
+        Assert.AreEqual("Group 1", page.Find("#new-group-name").GetAttribute("value"));
+        page.Find("#new-group-name").Change("Station");
+        page.Find("#group-modules").Click();
+
+        Assert.AreEqual("Station", Current(page).Layout.ModuleGroups.Single().Name);
+        Assert.AreEqual("Station", page.Find(".line-group .link").TextContent);
+        Assert.HasCount(2, page.FindAll(".line-module.in-group"));
+        Assert.HasCount(2, page.FindAll(".editor-canvas .lm-module-group.selected path"));
+        Assert.HasCount(1, page.FindAll(".drawing-canvas .lm-label.module-group"));
+
+        page.Find(".line-group .row-earlier").Click();
+        CollectionAssert.AreEqual(new[] { "Curve", "Beta", "Alfa" }, Modules());
+        Drag(page, "Beta", ".drop-last");
+        CollectionAssert.AreEqual(new[] { "Alfa", "Curve", "Beta" }, Modules(), "a dragged module brings its group");
+        page.Find(".line-group .row-flip").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta", "Curve" }, Modules());
+
+        page.Find(".group-fold").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa" }, Modules());
+        page.Find(".group-fold").Click();
+        page.FindAll(".line-module .link")[1].Click();
+        Assert.HasCount(1, page.FindAll(".line-module.selected"));
+        page.Find("#select-group").Click();
+        Assert.HasCount(2, page.FindAll(".line-module.selected"));
+
+        page.Find("#show-module-groups").Change(false);
+        Assert.IsEmpty(page.FindAll(".lm-module-group, .lm-label.module-group"));
+        page.Find("#ungroup-modules").Click();
+        Assert.IsEmpty(Current(page).Layout.ModuleGroups);
+        Assert.IsEmpty(page.FindAll(".line-group"));
+        page.Find("#undo").Click();
+        Assert.HasCount(1, page.FindAll(".line-group"));
+    }
+
+    [TestMethod]
     public void AModuleIsJoinedToTheEndChosenInItsList()
     {
         using var context = new AppTestContext();

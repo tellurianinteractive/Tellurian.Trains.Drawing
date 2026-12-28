@@ -873,9 +873,9 @@
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Platziert</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Nur nicht platzierte ({0})</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Freies Ende. Klicke, um das nächste Modul hier anzusetzen.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>Ziehe daran, um die Gruppe zu verschieben. Die Gruppe wird nach diesem Modul platziert</value></data>
-  <data name="TurnHandleHelp" xml:space="preserve"><value>Ziehen, um die Gruppe um dieses Modul zu drehen</value></data>
-  <data name="AnchorLocked" xml:space="preserve"><value>Die Gruppe ist an ihrem Platz gesperrt</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Ziehe daran, um alle verbundenen Module zu verschieben. Sie werden nach diesem Modul platziert</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Ziehen, um alle verbundenen Module um dieses zu drehen</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>Die verbundenen Module sind an ihrem Platz gesperrt</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>linkes Ende</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>rechtes Ende</value></data>
   <data name="LayoutEnd_Up" xml:space="preserve"><value>oberes Ende</value></data>
@@ -897,11 +897,11 @@
   <data name="LegAdjustment" xml:space="preserve"><value>Beinverstellung</value></data>
   <data name="LegAdjustmentHelp" xml:space="preserve"><value>Wie viel höher, oder mit Minuszeichen niedriger, als die Normhöhe das Modul steht.</value></data>
   <data name="TurnGroupHelp" xml:space="preserve"><value>Das Modul mit allem drehen, was mit ihm verbunden ist.</value></data>
-  <data name="SetAnchor" xml:space="preserve"><value>Gruppe nach diesem Modul platzieren</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Verbundene Module nach diesem platzieren</value></data>
   <data name="SetAnchorHelp" xml:space="preserve"><value>Dieses Modul bleibt dann stehen, wenn andere geändert werden, und wird von den Wänden aus gemessen.</value></data>
-  <data name="LockGroup" xml:space="preserve"><value>Gruppe an ihrem Platz sperren</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Verbundene Module an ihrem Platz sperren</value></data>
   <data name="SetupMeasures" xml:space="preserve"><value>Aufbaumaße</value></data>
-  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Wohin dieses Modul beim Aufbau gehört: die Abstände von einem Punkt an ihm zu zwei Wänden, Säulen oder anderen Einbauten. Gib sie ein, um die Gruppe zu verschieben. Sie werden in der Zeichnung gezeigt und gedruckt.</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Wohin dieses Modul beim Aufbau gehört: die Abstände von einem Punkt an ihm zu zwei Wänden, Säulen oder anderen Einbauten. Gib sie ein, um die verbundenen Module zu verschieben. Sie werden in der Zeichnung gezeigt und gedruckt.</value></data>
   <data name="AddSetupMeasures" xml:space="preserve"><value>Maße hinzufügen</value></data>
   <data name="RemoveSetupMeasures" xml:space="preserve"><value>Maße entfernen</value></data>
   <data name="MeasuredFrom" xml:space="preserve"><value>Gemessen von</value></data>
@@ -911,9 +911,9 @@
   <data name="CannotPlaceSo" xml:space="preserve"><value>So können die Module nicht platziert werden.</value></data>
   <data name="FreeEndChosenHelp" xml:space="preserve"><value>Drücke Ansetzen neben einem Modul in der Liste, um es hier anzusetzen.</value></data>
   <data name="JoinToEnd" xml:space="preserve"><value>Oder mit einem anderen freien Ende verbinden</value></data>
-  <data name="JoinToEndHelp" xml:space="preserve"><value>Ein Ende einer anderen Gruppe: Diese Gruppe kommt hierher. Ein Ende derselben Gruppe: Sie schließen eine Schleife, oder ein Zweig trifft wieder auf die Strecke, und nichts bewegt sich; der Spalt wird geprüft.</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>Ein Ende von Modulen, die nicht mit diesen verbunden sind: Sie kommen hierher. Ein Ende von Modulen, die mit diesen verbunden sind: Sie schließen eine Schleife, oder ein Zweig trifft wieder auf die Strecke, und nichts bewegt sich; der Spalt wird geprüft.</value></data>
   <data name="JoinEnds" xml:space="preserve"><value>Enden verbinden</value></data>
-  <data name="CannotJoinEnds" xml:space="preserve"><value>Diese Enden können nicht verbunden werden: Eines muss das erste linke oder rechte Ende seines Moduls sein, und mindestens eine Gruppe darf nicht gesperrt sein.</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>Diese Enden können nicht verbunden werden: Eines muss das erste linke oder rechte Ende seines Moduls sein, und die Module an mindestens einem davon dürfen nicht gesperrt sein.</value></data>
   <data name="HeightStepOf" xml:space="preserve"><value>Höhenunterschied {0} mm</value></data>
   <data name="ClosureGapOf" xml:space="preserve"><value>Spalt {0} mm, {1}°</value></data>
   <data name="JoinMethod" xml:space="preserve"><value>Verbunden mit</value></data>
@@ -1020,4 +1020,21 @@
   <data name="TakeOutModulesHelp" xml:space="preserve"><value>Die ausgewählten Module aus der Anlage herausnehmen (Entf). Die Strecke schließt sich, wo sie waren, und sie bleiben in der Liste.</value></data>
   <data name="ModulesInSequence" xml:space="preserve"><value>Sie folgen in einer Strecke aufeinander und werden als ein Stück verschoben und umgedreht.</value></data>
   <data name="ModulesNotInSequence" xml:space="preserve"><value>Nur Module, die in einer Strecke aufeinander folgen, können zusammen verschoben und umgedreht werden.</value></data>
+  <data name="GroupModules" xml:space="preserve"><value>Gruppieren</value></data>
+  <data name="GroupModulesHelp" xml:space="preserve"><value>Die ausgewählten Module zu einer Gruppe mit diesem Namen machen. Sie werden dann immer als ein Stück verschoben und umgedreht.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Name der Gruppe</value></data>
+  <data name="GroupNumber" xml:space="preserve"><value>Gruppe {0}</value></data>
+  <data name="Ungroup" xml:space="preserve"><value>Gruppierung aufheben</value></data>
+  <data name="UngroupHelp" xml:space="preserve"><value>Die Gruppe auflösen. Ihre Module bleiben, wo sie sind, und lassen sich einzeln verschieben.</value></data>
+  <data name="AlreadyGrouped" xml:space="preserve"><value>Ein Modul kann nur in einer Gruppe sein. Hebe zuerst die Gruppierung auf, um eine andere zu bilden.</value></data>
+  <data name="ModuleInGroup" xml:space="preserve"><value>In der Gruppe</value></data>
+  <data name="SelectGroupHelp" xml:space="preserve"><value>Alle Module der Gruppe auswählen</value></data>
+  <data name="FoldGroup" xml:space="preserve"><value>Module der Gruppe ausblenden</value></data>
+  <data name="UnfoldGroup" xml:space="preserve"><value>Module der Gruppe anzeigen</value></data>
+  <data name="MoveGroupEarlierHelp" xml:space="preserve"><value>Die Gruppe mit dem, was in der Strecke vor ihr steht, den Platz tauschen lassen.</value></data>
+  <data name="MoveGroupLaterHelp" xml:space="preserve"><value>Die Gruppe mit dem, was in der Strecke nach ihr steht, den Platz tauschen lassen.</value></data>
+  <data name="FlipGroupHelp" xml:space="preserve"><value>Die ganze Gruppe als ein Stück umdrehen.</value></data>
+  <data name="TakeOutGroupHelp" xml:space="preserve"><value>Alle Module der Gruppe aus der Anlage herausnehmen. Die Gruppe wird dann aufgelöst, und die Module bleiben in der Liste.</value></data>
+  <data name="ShowModuleGroups" xml:space="preserve"><value>Modulgruppen anzeigen</value></data>
+  <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Kennzeichnet jede Gruppe von Modulen mit einem farbigen Band und ihrem Namen, auf dem Bildschirm und beim Drucken. Die Wahl gilt für alle Anlagenzeichnungen.</value></data>
 </root>

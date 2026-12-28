@@ -4,6 +4,13 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-28 (Models packages 1.10.0): module groups
+In hall plan (layout drawing) files; no new schema version.
+- **`moduleGroups`** in the layout, written only when there are any: modules that belong together under a name, each group
+  with `id`, `name` and `moduleIds` (placed modules that follow each other in one line, in its order). An editor moves
+  them and turns them around as one piece. Where the modules stand doesn't depend on it, so older readers can ignore it.
+  A reader must accept modules that no longer follow each other, since an older version may have moved them.
+
 ## 2026-12-18 (Models packages 1.8.0): reserved areas, walking paths of modules
 In hall plan (layout drawing) files; no new schema version.
 - **`reservedAreas`** in a layout drawing: areas of the locality reserved for something else at the meeting, e.g. another

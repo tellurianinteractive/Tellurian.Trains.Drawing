@@ -9,8 +9,8 @@ Her retter du et modul i anlægstegningen eller tegner et, der ikke har en tegni
 - **Plads i lokalet**: X, Y og rotation, i samme koordinater som væggene, for det punkt på modulet, du vælger. Alt, hvad der er koblet til modulet, flytter med.
 - **Benjustering** er til et modul, der ikke står i standardhøjden.
 - **Navnet skrives**: på modulet, i en etiket ved siden af, eller, som standard, hvor der er plads: på modulet, når det kan læses der, ellers i en etiket.
-- **Placér gruppen efter dette modul** gør det til det, der bliver stående, når andre ændres. **Lås gruppen**, så den ikke flyttes ved en fejl.
-- **Opstillingsmål**, på det modul, gruppen placeres efter, fortæller, hvor det skal stå, når anlægget stilles op: afstandene fra et hjørne af det til to vægge eller søjler og dets vinkel til den første væg. Skriv dem, hvis du har målt i lokalet, så flytter gruppen derhen. De udskrives.
+- **Placér de sammenkoblede moduler efter dette** gør det til det, der bliver stående, når andre ændres. **Lås de sammenkoblede moduler**, så de ikke flyttes ved en fejl.
+- **Opstillingsmål**, på det modul, de andre placeres efter, fortæller, hvor det skal stå, når anlægget stilles op: afstandene fra et hjørne af det til to vægge eller søjler og dets vinkel til den første væg. Skriv dem, hvis du har målt i lokalet, så flytter de sammenkoblede moduler derhen. De udskrives.
 
 ## Redigér et modul
 

@@ -2,11 +2,12 @@
 @using Tellurian.Trains.Drawing.Editing.LayoutDrawings
 
 @* What can be done with several chosen modules (HP-6): taken out wherever they are, and moved along their line or turned around as one
-   piece when they follow each other in it. *@
+   piece when they follow each other in it. Then they can also be made a module group, which is renamed and dissolved here (HP-25). *@
 @{
-    var sequence = ModuleSequence.Of(Plan.Layout, ModuleIds);
+    var sequence = ModuleSequence.Of(Plan.Layout, ModuleGrouping.WithGroups(Plan.Layout, ModuleIds));
+    var group = ModuleGrouping.GroupOfExactly(Plan.Layout, ModuleIds);
 }
-<p id="selected-modules"><b>@T.Format("SelectedModulesCount", ModuleIds.Count)</b></p>
+<p id="selected-modules"><b>@(group is null ? null : $"{group.Name}: ")@T.Format("SelectedModulesCount", ModuleIds.Count)</b></p>
 <div class="pane-buttons" role="toolbar">
     <button type="button" id="flip-modules" title="@T["FlipModulesHelp"]" disabled="@(sequence is null)" @onclick="() => Do(LayoutPlanCommands.Flip(ModuleIds))">@T["FlipModule"]</button>
     <button type="button" id="move-modules-earlier" title="@T["MoveModulesEarlierHelp"]" disabled="@(sequence is not { Index: > 0 })" @onclick="() => Do(LayoutPlanCommands.MoveInLine(ModuleIds, isForward: false))">@T["MoveEarlier"]</button>
@@ -14,6 +15,25 @@
     <button type="button" id="take-out-modules" title="@T["TakeOutModulesHelp"]" @onclick="() => Do(LayoutPlanCommands.TakeOut(ModuleIds))">@T["TakeOut"]</button>
 </div>
 <p class="pane-help">@T[sequence is null ? "ModulesNotInSequence" : "ModulesInSequence"]</p>
+@if (group is not null)
+{
+    <TextField Label="@T["GroupName"]" Value="@group.Name" ValueChanged="name => { if (name is not null) Do(ModuleGrouping.Rename(group.Id, name)); }" />
+    <div class="pane-buttons">
+        <button type="button" id="ungroup-modules" title="@T["UngroupHelp"]" @onclick="() => Do(ModuleGrouping.Ungroup(group.Id))">@T["Ungroup"]</button>
+    </div>
+}
+else if (ModuleGrouping.CanGroup(Plan.Layout, ModuleIds))
+{
+    <label class="property-label" for="new-group-name">@T["GroupName"]</label>
+    <input id="new-group-name" type="text" class="text-field-input" value="@NewName" @onchange="e => _name = e.Value as string" />
+    <div class="pane-buttons">
+        <button type="button" id="group-modules" class="primary" title="@T["GroupModulesHelp"]" @onclick="() => Do(ModuleGrouping.Group(ModuleIds, NewName))">@T["GroupModules"]</button>
+    </div>
+}
+else if (sequence is not null)
+{
+    <p class="pane-help" id="already-grouped">@T["AlreadyGrouped"]</p>
+}
 @if (_isImpossible)
 {
     <p class="error" role="alert">@T["CannotPlaceSo"]</p>
@@ -21,6 +41,15 @@
 
 @code {
     private bool _isImpossible;
+
+    /// <summary>What the user has typed as the name of a new group.</summary>
+    private string? _name;
+
+    /// <summary>The name of a new group: what is typed, or else that of the station or other operation location in it, or a number.</summary>
+    private string NewName =>
+        !string.IsNullOrWhiteSpace(_name) ? _name
+        : ModuleIds.Select(id => Plan.Layout.FindModule(id)?.Module.OperationLocation?.Name).FirstOrDefault(n => !string.IsNullOrWhiteSpace(n))
+        ?? T.Format("GroupNumber", Plan.Layout.ModuleGroups.Select(g => g.Id).DefaultIfEmpty(0).Max() + 1);
 
     [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
 

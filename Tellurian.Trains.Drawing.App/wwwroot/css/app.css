@@ -1658,6 +1658,59 @@ button.danger, a.button.danger {
         line-height: 1.5;
     }
 
+/* A module group: its name above its modules, held together by a bar in the colour of its band in the drawing. */
+.line-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.1rem 0.3rem;
+    border: 1px solid #0f8b8d;
+    border-left-width: 5px;
+    border-radius: 4px;
+    background: #e3f3f3;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+}
+
+    .line-group.selected {
+        background: #c4e6e6;
+    }
+
+    .line-group.dragged {
+        opacity: 0.45;
+    }
+
+    .line-group .link {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+.group-fold {
+    padding: 0 0.25rem;
+    border: none;
+    background: none;
+    line-height: 1.5;
+}
+
+.layout-line li.in-group {
+    margin-left: 0.6rem;
+    position: relative;
+}
+
+    .layout-line li.in-group::before {
+        content: "";
+        position: absolute;
+        left: -0.65rem;
+        top: -0.3rem;
+        bottom: -0.3rem;
+        width: 5px;
+        background: #0f8b8d;
+    }
+
 /* The gaps keep their height while a module is dragged: a browser may end a drag whose source moves. */
 .layout-line li.drop-gap {
     height: 0.45rem;
@@ -1806,6 +1859,33 @@ button.danger, a.button.danger {
 .lm-label.selected .lm-label-frame {
     stroke: var(--drawing-focus, #1b6ec2);
     stroke-width: 3px;
+}
+
+/* The band around the modules of a group, and the group's name. */
+.lm-module-group {
+    opacity: 0.35;
+}
+
+    .lm-module-group.selected {
+        opacity: 0.7;
+    }
+
+    .lm-module-group path {
+        fill: #0f8b8d;
+        stroke: #0f8b8d;
+    }
+
+.lm-label.module-group {
+    cursor: pointer;
+}
+
+.lm-label.module-group .lm-label-frame {
+    fill: #e3f3f3;
+    stroke: #0f8b8d;
+}
+
+.lm-label.module-group .lm-label-line {
+    stroke: #0f8b8d;
 }
 
 .lm-label.overlaps .lm-label-frame {

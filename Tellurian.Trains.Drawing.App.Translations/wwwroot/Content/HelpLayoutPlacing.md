@@ -17,17 +17,17 @@ A module with three or more ends has a **+** at each of them. Work outwards from
 ## Change it
 
 - **Drag a module**, or the anchor mark, to move everything that is joined to it.
-- **Turn the group** by dragging the round arrow that stands out from its anchor module. It turns around that module, held at every 15°; the angle is shown while you turn. You can do both at any time while the layout grows. A locked group has no round arrow.
+- **Turn all connected modules** by dragging the round arrow that stands out from their anchor module. They turn around that module, held at every 15°; the angle is shown while you turn. You can do both at any time while the layout grows. Locked modules have no round arrow.
 - **Drag a module's label** to where it fits best; it follows the module from then on. **Place label anew**, in the *Selected module* pane, puts it back where it is placed automatically. A label with a dashed frame covers something.
 - **Click a joint**, and the *Joining* pane shows how it fits; there you can **split** it, or **insert** a module from the list between the two.
 - **Click a module** to turn it around, move it along the line or take it out, in the *Selected module* pane.
 - **Undo**, in the menu bar above the drawing, takes back one change at a time, also with Ctrl+Z; **Redo**, Ctrl+Y, does it again. Escape chooses nothing.
 
-## Several groups
+## Several separate lines
 
-A module is always joined to the line. For a separate line, drag it to the box at the bottom under *Lines*. Drag one group so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end** in the *Joining* pane.
+A module is always joined to the line. For a separate line, drag it to the box at the bottom under *Lines*. Drag one line so that a free end comes close to a free end of another, and they are joined when you let go; a green ring shows where. Or choose a free end, and another one under **Or join to another free end** in the *Joining* pane.
 
-Two ends of the same group can be joined too, to close a loop or let a branch rejoin. Nothing moves then, and the gap that is left is checked.
+Two ends of modules that are already connected can be joined too, to close a loop or let a branch rejoin. Nothing moves then, and the gap that is left is checked.
 
 ## How the joints fit
 

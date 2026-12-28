@@ -203,6 +203,8 @@ drawing as `hall`, and its
 - Module poses are **not stored**; they are computed from the `anchors`, one per main line: the `pose` of the module
   `moduleId` (its local origin and X axis in locality coordinates), with the `dimensions` that tell how to find it.
 - A module is in at most one line, once.
+- `layout.moduleGroups` lists modules that belong together under a name and are moved as one piece in an editor; where
+  they stand doesn't depend on it.
 - `layout.joints` only lists joints whose properties the planner has set (join-method override, number of clamps,
   note). Joint fit is evaluated from the end profiles with `layout.fitTolerances`, not stored.
 

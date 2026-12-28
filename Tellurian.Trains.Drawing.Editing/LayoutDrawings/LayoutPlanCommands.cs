@@ -106,7 +106,7 @@ public static partial class LayoutPlanCommands
     /// Turns a module around, so that its first left end is joined where its first right end was and the other way round (HP-4).
     /// One joined to nothing is turned half a turn where it stands.
     /// </summary>
-    public static IEditCommand<LayoutDrawing> Flip(int moduleId) => Command("Flip module", plan =>
+    private static IEditCommand<LayoutDrawing> FlipOne(int moduleId) => Command("Flip module", plan =>
     {
         var before = LayoutJoints.Of(plan.Layout);
         if (!before.Members.Contains(moduleId)) return false;
@@ -126,25 +126,20 @@ public static partial class LayoutPlanCommands
         }, fixedModule: isAnchor && neighbour.ModuleId != moduleId ? neighbour.ModuleId : null);
     });
 
-    /// <summary>Lets a module change places with the next one in its line, or the one before it (HP-3).</summary>
-    public static IEditCommand<LayoutDrawing> MoveInLine(int moduleId, bool isForward) => Command("Move in line", plan =>
-        plan.Layout.LineOf(moduleId) is { } line && line.Entries.FindIndex(e => e.ModuleId == moduleId) is var index
-        && Arrange(plan, moduleId, line, isForward ? index + 2 : index - 1));
-
     /// <summary>
     /// Puts a module, placed or not, in the line <paramref name="lineId"/> before the one that is number <paramref name="index"/> there, from 0, or
     /// last in it (HP-3). How the ends fit doesn't matter: that is only marked. A placed module is taken from where it was, where the line
     /// closes up, keeps the way it is turned and takes the branches from it along; one that isn't placed is turned the way that fits best.
     /// </summary>
-    public static IEditCommand<LayoutDrawing> Arrange(int moduleId, int lineId, int index) => Command("Arrange", plan =>
+    private static IEditCommand<LayoutDrawing> ArrangeOne(int moduleId, int lineId, int index) => Command("Arrange", plan =>
         plan.Layout.Lines.FirstOrDefault(l => l.Id == lineId) is { } line && Arrange(plan, moduleId, line, index));
 
     /// <summary>Starts a branch with a module, placed or not, at the free end <paramref name="start"/> (HP-19).</summary>
-    public static IEditCommand<LayoutDrawing> StartBranch(int moduleId, ExitReference start) => Command("Start branch", plan =>
+    private static IEditCommand<LayoutDrawing> StartBranchOne(int moduleId, ExitReference start) => Command("Start branch", plan =>
         LayoutJoints.Of(plan.Layout).At(start) is null && Put(plan, moduleId, start, isAfter: true, Without(plan, moduleId)));
 
     /// <summary>Starts a new line with a module, placed or not, with its middle at <paramref name="centre"/> or where there is room nearest to that.</summary>
-    public static IEditCommand<LayoutDrawing> StartLine(int moduleId, Point centre) => new EditCommand<LayoutDrawing>("Start line", plan =>
+    private static IEditCommand<LayoutDrawing> StartLineOne(int moduleId, Point centre) => new EditCommand<LayoutDrawing>("Start line", plan =>
         plan.Layout.FindEntry(moduleId) is null ? PlaceCentred(moduleId, centre).Apply(plan) : Command("Start line", edited =>
         {
             var entry = edited.Layout.FindEntry(moduleId)!;
@@ -357,6 +352,7 @@ public static partial class LayoutPlanCommands
     private static LayoutDrawing Freed(LayoutDrawing plan)
     {
         FreeUnplaced(plan);
+        ModuleGrouping.Restore(plan.Layout, takesInBetween: true);
         return plan;
     }
 
@@ -379,14 +375,15 @@ public static partial class LayoutPlanCommands
     }
 
     /// <summary>
-    /// <paramref name="after"/>, or a copy of it with the modules that can't be placed taken out of the lines (<see cref="FreeUnplaced"/>):
+    /// <paramref name="after"/>, or a copy of it with the modules that can't be placed taken out of the lines (<see cref="FreeUnplaced"/>) and the module groups as they can be (<see cref="ModuleGrouping.Restore"/>):
     /// for an editor, after any change.
     /// </summary>
     public static LayoutDrawing WithoutUnplaced(LayoutDrawing before, LayoutDrawing after)
     {
         ArgumentNullException.ThrowIfNull(after);
         var edited = after.EditedPlan();
-        return FreeUnplaced(edited) ? edited : after;
+        var isFreed = FreeUnplaced(edited);
+        return ModuleGrouping.Restore(edited.Layout) || isFreed ? edited : after;
     }
 
     /// <summary>

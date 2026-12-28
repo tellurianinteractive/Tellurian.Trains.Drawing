@@ -9,8 +9,8 @@ Hier korrigierst du ein Modul der Anlagenzeichnung oder zeichnest eines, das kei
 - **Platz im Raum**: X, Y und Drehung, in denselben Koordinaten wie die Wände, des Punktes am Modul, den du wählst. Alles, was mit dem Modul verbunden ist, bewegt sich mit.
 - **Beinverstellung** ist für ein Modul, das nicht auf der Normhöhe steht.
 - **Name steht**: auf dem Modul, in einer Beschriftung daneben oder, als Vorgabe, wo er passt: auf dem Modul, wenn er dort lesbar ist, sonst in einer Beschriftung.
-- **Gruppe nach diesem Modul platzieren** macht es zu dem, das stehen bleibt, wenn andere geändert werden. **Sperre die Gruppe**, damit sie nicht versehentlich verschoben wird.
-- **Aufbaumaße**, an dem Modul, nach dem die Gruppe platziert wird, sagen, wohin es beim Aufbau gehört: die Abstände von einer Ecke zu zwei Wänden oder Säulen und sein Winkel zur ersten Wand. Gib sie ein, wenn du im Raum gemessen hast; die Gruppe kommt dann dorthin. Sie werden gedruckt.
+- **Verbundene Module nach diesem platzieren** macht es zu dem, das stehen bleibt, wenn andere geändert werden. **Sperre die verbundenen Module**, damit sie nicht versehentlich verschoben werden.
+- **Aufbaumaße**, an dem Modul, nach dem die anderen platziert werden, sagen, wohin es beim Aufbau gehört: die Abstände von einer Ecke zu zwei Wänden oder Säulen und sein Winkel zur ersten Wand. Gib sie ein, wenn du im Raum gemessen hast; die verbundenen Module kommen dann dorthin. Sie werden gedruckt.
 
 ## Ein Modul bearbeiten
 

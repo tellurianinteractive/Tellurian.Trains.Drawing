@@ -23,11 +23,24 @@
                 @foreach (var row in list.Rows)
                 {
                     var after = row.Index + 1;
+                    var group = Plan.Layout.ModuleGroupOf(row.ModuleId);
+                    if (group is not null && group.ModuleIds[0] == row.ModuleId)
+                    {
+                        @GroupHeader(list, row, group)
+                    }
+                    if (group is not null && _folded.Contains(group.Id))
+                    {
+                        if (group.ModuleIds[^1] == row.ModuleId)
+                        {
+                            @Gap(line, after)
+                        }
+                        continue;
+                    }
                     var moved = MovedWith(row.ModuleId);
                     var several = moved.Count > 1;
                     // Chosen modules are taken out together wherever they are.
                     var takenOut = SelectedIds.Contains(row.ModuleId) ? SelectedIds : [row.ModuleId];
-                    <li @key="row.ModuleId" class="@RowClass(row)" draggable="true" data-drag-module="@row.ModuleId"
+                    <li @key="row.ModuleId" class="@RowClass(row, group)" draggable="true" data-drag-module="@row.ModuleId"
                         @ondragstart="() => DraggedChanged.InvokeAsync(row.ModuleId)" @ondragend="EndDragAsync"
                         @ondragenter="() => _over = (line.Id, after)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, after)" @ondrop:preventDefault>
                         <span class="drag-grip" aria-hidden="true">⠿</span>
@@ -37,9 +50,13 @@
                         }
                         <button type="button" class="link" aria-pressed="@(SelectedIds.Contains(row.ModuleId) ? "true" : "false")" @onclick="e => SelectAsync(e, row.ModuleId)">@_texts.Module(row.ModuleId)</button>
                         <span class="line-actions">
+                            @* A module in a group is moved and turned with it, by the buttons of the group. *@
+                            @if (group is null)
+                            {
                             <button type="button" class="row-earlier" title="@T[several ? "MoveModulesEarlierHelp" : "MoveEarlierHelp"]" aria-label="@T["MoveEarlier"]" disabled="@(list.Rows[0].ModuleId == moved[0])" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(moved, isForward: false), moved)">↑</button>
                             <button type="button" class="row-later" title="@T[several ? "MoveModulesLaterHelp" : "MoveLaterHelp"]" aria-label="@T["MoveLater"]" disabled="@(list.Rows[^1].ModuleId == moved[^1])" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(moved, isForward: true), moved)">↓</button>
                             <button type="button" class="row-flip" title="@T[several ? "FlipModulesHelp" : "FlipModuleHelp"]" aria-label="@T["FlipModule"]" @onclick="() => ApplyAsync(LayoutPlanCommands.Flip(moved), moved)">⇄</button>
+                            }
                             <button type="button" class="row-take-out" title="@T[takenOut.Count > 1 ? "TakeOutModulesHelp" : "TakeOutHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(takenOut), takenOut)">✕</button>
                         </span>
                     </li>
@@ -48,7 +65,8 @@
                         @* Beside the row rather than in it, since a row is dragged. *@
                         var now = attachments.Find(row.ModuleId)?.To;
                         var targets = attachments.Targets(row.ModuleId);
-                        @if (now is not null || targets.Count > 0)
+                        @* Inside a group modules stay joined to each other; the group is dissolved first. *@
+                        @if ((now is not null || targets.Count > 0) && (group is null || now is null || !group.ModuleIds.Contains(now.ModuleId)))
                         {
                             <li @key="@($"attached-{row.ModuleId}")" class="line-attached">
                                 <label>
@@ -91,6 +109,9 @@
 @code {
     private const string NewLine = "new";
 
+    /// <summary>The module groups whose modules aren't shown.</summary>
+    private readonly HashSet<int> _folded = [];
+
     /// <summary>A module may be dropped where the browser's own handling of this event is prevented. Nothing else happens then, so nothing is shown anew: the event comes many times a second.</summary>
     private static readonly Action<DragEventArgs> Ignored = _ => { };
 
@@ -130,6 +151,9 @@
     /// <summary>Raised when a joint is chosen.</summary>
     [Parameter] public EventCallback<SceneJoint> OnJoint { get; set; }
 
+    /// <summary>Raised when a module group is chosen.</summary>
+    [Parameter] public EventCallback<int> OnSelectGroup { get; set; }
+
     protected override void OnParametersSet()
     {
         _texts = new(T, Plan);
@@ -155,9 +179,9 @@
         id => [.. line.Entries.Select(e => e.ModuleId).Where((m, i) => m != id && (i == index - 1 || i == index))],
         ids => ModuleSequence.Of(Plan.Layout, ids) is { } sequence && sequence.Line.Id == line.Id && index >= sequence.Index && index <= sequence.End);
 
-    /// <summary>The modules that are moved when the module <paramref name="id"/> is: all the chosen ones when it is one of them and they follow each other, else only itself. In the order of their line.</summary>
+    /// <summary>The modules that are moved when the module <paramref name="id"/> is: all the chosen ones when it is one of them and they follow each other, else only itself, and the groups they are in. In the order of their line.</summary>
     private IReadOnlyList<int> MovedWith(int id) =>
-        SelectedIds.Count > 1 && SelectedIds.Contains(id) && ModuleSequence.Of(Plan.Layout, SelectedIds) is { } sequence ? sequence.ModuleIds : [id];
+        ModuleGrouping.WithGroups(Plan.Layout, SelectedIds.Count > 1 && SelectedIds.Contains(id) && ModuleSequence.Of(Plan.Layout, SelectedIds) is not null ? SelectedIds : [id]);
 
     /// <summary>Chooses a module, or several with the keys that do so in other programs.</summary>
     private Task SelectAsync(MouseEventArgs e, int id) =>
@@ -192,9 +216,42 @@
         if (_problem is null && moduleIds is [var moved]) await OnSelect.InvokeAsync(moved);
     }
 
-    /// <summary>The space between two modules, where one can be dropped.</summary>
+    /// <summary>The row above the modules of a group: its name, and what is done with all of it (HP-25).</summary>
+    private RenderFragment GroupHeader(LayoutList list, LayoutListRow first, ModuleGroup group)
+    {
+        var (line, ids) = (list.Line, group.ModuleIds);
+        var isFolded = _folded.Contains(group.Id);
+        var end = first.Index + ids.Count;
+        // Something dropped on it comes before the group, or after it when its modules aren't shown.
+        var place = isFolded ? end : first.Index;
+        var isChosen = ids.All(SelectedIds.Contains);
+        return
+            @<li @key="@($"group-{group.Id}")" class="@($"line-group{(isChosen ? " selected" : null)}{(Dragged is int dragged && MovedWith(dragged).Contains(ids[0]) ? " dragged" : null)}")" draggable="true" data-drag-module="@ids[0]" data-group="@group.Id"
+                 @ondragstart="() => DraggedChanged.InvokeAsync(ids[0])" @ondragend="EndDragAsync"
+                 @ondragenter="() => _over = (line.Id, place)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, place)" @ondrop:preventDefault>
+                <span class="drag-grip" aria-hidden="true">⠿</span>
+                <button type="button" class="group-fold" aria-expanded="@(isFolded ? "false" : "true")" title="@T[isFolded ? "UnfoldGroup" : "FoldGroup"]" aria-label="@T[isFolded ? "UnfoldGroup" : "FoldGroup"]" @onclick="() => { if (!_folded.Remove(group.Id)) _folded.Add(group.Id); }">@(isFolded ? "▸" : "▾")</button>
+                @if (isFolded && first.Joint is { } joint)
+                {
+                    @JointButton(joint)
+                }
+                <button type="button" class="link" aria-pressed="@(isChosen ? "true" : "false")" title="@T["SelectGroupHelp"]" @onclick="() => OnSelectGroup.InvokeAsync(group.Id)">@group.Name</button>
+                <span class="detail">@ids.Count.ToString(CultureInfo.CurrentCulture)</span>
+                <span class="line-actions">
+                    <button type="button" class="row-earlier" title="@T["MoveGroupEarlierHelp"]" aria-label="@T["MoveEarlier"]" disabled="@(first.Index == 0)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(ids, isForward: false), ids)">↑</button>
+                    <button type="button" class="row-later" title="@T["MoveGroupLaterHelp"]" aria-label="@T["MoveLater"]" disabled="@(end == list.Rows.Count)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(ids, isForward: true), ids)">↓</button>
+                    <button type="button" class="row-flip" title="@T["FlipGroupHelp"]" aria-label="@T["FlipModule"]" @onclick="() => ApplyAsync(LayoutPlanCommands.Flip(ids), ids)">⇄</button>
+                    <button type="button" class="row-take-out" title="@T["TakeOutGroupHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(ids), ids)">✕</button>
+                </span>
+            </li>;
+    }
+
+    /// <summary>The space between two modules, where one can be dropped; between two of a group what is dropped becomes part of it.</summary>
     private RenderFragment Gap(Line line, int index) =>
-        @<li @key="(line.Id, index)" class="@Zone("drop-gap", (line.Id, index))" aria-hidden="true" @ondragenter="() => _over = (line.Id, index)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, index)" @ondrop:preventDefault></li>;
+        @<li @key="(line.Id, index)" class="@Zone(IsInGroup(line, index) ? "drop-gap in-group" : "drop-gap", (line.Id, index))" aria-hidden="true" @ondragenter="() => _over = (line.Id, index)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, index)" @ondrop:preventDefault></li>;
+
+    private bool IsInGroup(Line line, int index) =>
+        index > 0 && index < line.Entries.Count && Plan.Layout.ModuleGroupOf(line.Entries[index].ModuleId) is { } group && group.ModuleIds.Contains(line.Entries[index - 1].ModuleId);
 
     private RenderFragment JointButton(SceneJoint joint) =>
         @<button type="button" class="joint-button" title="@_texts.Joint(joint)" aria-label="@_texts.Joint(joint)" @onclick="() => OnJoint.InvokeAsync(joint)">
@@ -203,7 +260,7 @@
 
     private string Zone(string name, object place) => Dragged is not null && place.Equals(_over) ? $"{name} over" : name;
 
-    private string RowClass(LayoutListRow row) => $"line-module{(SelectedIds.Contains(row.ModuleId) ? " selected" : null)}{(Dragged is int dragged && MovedWith(dragged).Contains(row.ModuleId) ? " dragged" : null)}";
+    private string RowClass(LayoutListRow row, ModuleGroup? group) => $"line-module{(group is null ? null : " in-group")}{(SelectedIds.Contains(row.ModuleId) ? " selected" : null)}{(Dragged is int dragged && MovedWith(dragged).Contains(row.ModuleId) ? " dragged" : null)}";
 
     public async ValueTask DisposeAsync()
     {

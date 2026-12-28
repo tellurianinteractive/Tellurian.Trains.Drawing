@@ -17,17 +17,17 @@ Et modul med tre eller flere ender har et **+** ved hver af dem. Arbejd udad fra
 ## Ændr det
 
 - **Træk et modul**, eller ankermærket, for at flytte alt, hvad der er koblet til det.
-- **Drej gruppen** ved at trække i den runde pil, der stikker ud fra dens ankermodul. Den drejer om det modul og holdes fast for hver 15°; vinklen vises, mens du drejer. Du kan gøre begge dele når som helst, mens anlægget vokser. En låst gruppe har ingen rund pil.
+- **Drej alle sammenkoblede moduler** ved at trække i den runde pil, der stikker ud fra deres ankermodul. De drejer om det modul og holdes fast for hver 15°; vinklen vises, mens du drejer. Du kan gøre begge dele når som helst, mens anlægget vokser. Låste moduler har ingen rund pil.
 - **Træk et moduls etiket** derhen, hvor den passer bedst; den følger modulet derefter. **Placer etiketten igen**, i ruden *Valgt modul*, sætter den tilbage, hvor den placeres automatisk. En etiket med stiplet ramme dækker noget.
 - **Klik på en samling**, så viser panelet *Sammenkobling*, hvordan den passer; der kan du **dele** den eller **indsætte** et modul fra listen mellem de to.
 - **Klik på et modul** for at vende det, flytte det langs strækningen eller tage det ud, i panelet *Valgt modul*.
 - **Fortryd**, i menulinjen over tegningen, tager én ændring tilbage ad gangen, også med Ctrl+Z; **Gentag**, Ctrl+Y, gør den igen. Escape fravælger alt.
 
-## Flere grupper
+## Flere separate strækninger
 
-Et modul kobles altid til strækningen. Vil du have en separat strækning, trækker du det til feltet nederst under *Strækninger*. Træk en gruppe, så en fri ende kommer tæt på en fri ende i en anden, så kobles de sammen, når du slipper; en grøn ring viser hvor. Eller vælg en fri ende og en anden under **Eller kobl til en anden fri ende** i panelet *Sammenkobling*.
+Et modul kobles altid til strækningen. Vil du have en separat strækning, trækker du det til feltet nederst under *Strækninger*. Træk en strækning, så en fri ende kommer tæt på en fri ende i en anden, så kobles de sammen, når du slipper; en grøn ring viser hvor. Eller vælg en fri ende og en anden under **Eller kobl til en anden fri ende** i panelet *Sammenkobling*.
 
-To ender i samme gruppe kan også kobles sammen, for at lukke en sløjfe eller lade en gren løbe sammen igen. Så flytter intet, og det mellemrum, der er tilbage, kontrolleres.
+To ender på moduler, der allerede er koblet sammen, kan også kobles sammen, for at lukke en sløjfe eller lade en gren løbe sammen igen. Så flytter intet, og det mellemrum, der er tilbage, kontrolleres.
 
 ## Hvordan samlingerne passer
 

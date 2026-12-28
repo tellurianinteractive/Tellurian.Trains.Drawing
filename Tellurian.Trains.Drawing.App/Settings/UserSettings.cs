@@ -29,6 +29,9 @@ public sealed record UserSettings
     /// <summary>Whether the names of the end profiles are written at the modules' ends in layout drawings, after their letters.</summary>
     public bool ShowsEndProfiles { get; init; } = true;
 
+    /// <summary>Whether module groups are marked in layout drawings, with their names.</summary>
+    public bool ShowsModuleGroups { get; init; } = true;
+
     /// <summary>What is known of <see cref="ApiKey"/>.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public ApiKeyState ApiKeyState =>

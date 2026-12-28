@@ -13,6 +13,12 @@ public sealed record SceneModule(PlacedModule Placed, Transform Placement, Polyl
     public int Id => Placed.Id;
 }
 
+/// <summary>A module group where it is in the locality (HP-25).</summary>
+/// <param name="Group">The group.</param>
+/// <param name="Modules">Its modules, in the order of their line.</param>
+/// <param name="Label">Its name in a label beside it, with a line to its middle module.</param>
+public sealed record SceneModuleGroup(ModuleGroup Group, IReadOnlyList<SceneModule> Modules, SceneLabel Label);
+
 /// <summary>An end that nothing is joined to, with its pose in the locality, facing out of the module.</summary>
 public sealed record SceneEnd(ExitReference Exit, Pose Pose, int Group);
 
@@ -42,10 +48,11 @@ public sealed class LayoutScene
     /// <summary>How much a moved group is turned at most to meet another, degrees.</summary>
     private const double LargestSnapTurn = 45;
 
-    private LayoutScene(IReadOnlyList<SceneModule> modules, IReadOnlyList<SceneEnd> freeEnds, IReadOnlyList<SceneJoint> joints, LayoutJoints connections, IReadOnlyList<SceneLabel> labels)
+    private LayoutScene(IReadOnlyList<SceneModule> modules, IReadOnlyList<SceneEnd> freeEnds, IReadOnlyList<SceneJoint> joints, LayoutJoints connections, IReadOnlyList<SceneLabel> labels, IReadOnlyList<SceneModuleGroup> moduleGroups)
     {
         Modules = modules;
         Labels = labels;
+        ModuleGroups = moduleGroups;
         FreeEnds = freeEnds;
         Joints = joints;
         Connections = connections;
@@ -56,6 +63,12 @@ public sealed class LayoutScene
 
     /// <summary>The floating labels of the modules whose names aren't written on them (HP-9).</summary>
     public IReadOnlyList<SceneLabel> Labels { get; }
+
+    /// <summary>The module groups, with their names (HP-25).</summary>
+    public IReadOnlyList<SceneModuleGroup> ModuleGroups { get; }
+
+    /// <summary>The module group whose name is at <paramref name="point"/>.</summary>
+    public SceneModuleGroup? ModuleGroupAt(Point point) => ModuleGroups.LastOrDefault(g => g.Label.Box.Contains(point));
 
     /// <summary>The floating label of the module with <paramref name="moduleId"/>; null when its name is written on it.</summary>
     public SceneLabel? LabelOf(int moduleId) => Labels.FirstOrDefault(l => l.ModuleId == moduleId);
@@ -86,12 +99,14 @@ public sealed class LayoutScene
         var modules = plan.Layout.Modules.Where(m => placements.ContainsKey(m.Id)).Select(m =>
             new SceneModule(m, placements[m.Id], LayoutShapes.OutlineOf(m.Module, plan.Layout.FindEndProfile)?.Placed(placements[m.Id]), groups.GetValueOrDefault(m.Id))).ToList();
         Pose? PoseOf(ExitReference exit) => placements.TryGetValue(exit.ModuleId, out var at) && connections.PoseOf(exit) is { } pose ? at.Apply(pose) : null;
+        var (labels, moduleGroups) = LayoutLabels.WithGroups(plan, modules);
         return new(
             modules,
             [.. modules.SelectMany(m => connections.FreeExits(m.Id).Select(e => PoseOf(e) is { } pose ? new SceneEnd(e, pose, m.Group) : null).OfType<SceneEnd>())],
             [.. connections.All.Select(j => PoseOf(j.First) is { } first && PoseOf(j.Second) is { } second ? Joint(plan, j, first, second) : null).OfType<SceneJoint>()],
             connections,
-            LayoutLabels.Of(plan, modules));
+            labels,
+            moduleGroups);
     }
 
     /// <summary>

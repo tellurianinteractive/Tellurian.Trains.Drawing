@@ -873,9 +873,9 @@
   <data name="ModuleIsPlaced" xml:space="preserve"><value>Plassert</value></data>
   <data name="OnlyUnplaced" xml:space="preserve"><value>Bare de som ikke er plassert ({0})</value></data>
   <data name="FreeEndHelp" xml:space="preserve"><value>Fri ende. Klikk for å koble neste modul til her.</value></data>
-  <data name="AnchorModule" xml:space="preserve"><value>Dra i det for å flytte gruppen. Gruppen plasseres etter denne modulen</value></data>
-  <data name="TurnHandleHelp" xml:space="preserve"><value>Dra for å dreie gruppen rundt denne modulen</value></data>
-  <data name="AnchorLocked" xml:space="preserve"><value>Gruppen er låst på plassen sin</value></data>
+  <data name="AnchorModule" xml:space="preserve"><value>Dra i det for å flytte alle sammenkoblede moduler. De plasseres etter denne modulen</value></data>
+  <data name="TurnHandleHelp" xml:space="preserve"><value>Dra for å dreie alle sammenkoblede moduler rundt denne</value></data>
+  <data name="AnchorLocked" xml:space="preserve"><value>De sammenkoblede modulene er låst på plassen sin</value></data>
   <data name="LayoutEnd_Left" xml:space="preserve"><value>venstre ende</value></data>
   <data name="LayoutEnd_Right" xml:space="preserve"><value>høyre ende</value></data>
   <data name="LayoutEnd_Up" xml:space="preserve"><value>øvre ende</value></data>
@@ -897,11 +897,11 @@
   <data name="LegAdjustment" xml:space="preserve"><value>Beinjustering</value></data>
   <data name="LegAdjustmentHelp" xml:space="preserve"><value>Hvor mye høyere, eller med minustegn lavere, enn standardhøyden modulen står.</value></data>
   <data name="TurnGroupHelp" xml:space="preserve"><value>Drei modulen med alt som er koblet til den.</value></data>
-  <data name="SetAnchor" xml:space="preserve"><value>Plasser gruppen etter denne modulen</value></data>
+  <data name="SetAnchor" xml:space="preserve"><value>Plasser de sammenkoblede modulene etter denne</value></data>
   <data name="SetAnchorHelp" xml:space="preserve"><value>Denne modulen blir da stående når andre endres, og er den som måles fra veggene.</value></data>
-  <data name="LockGroup" xml:space="preserve"><value>Lås gruppen på plassen sin</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lås de sammenkoblede modulene på plassen sin</value></data>
   <data name="SetupMeasures" xml:space="preserve"><value>Oppstillingsmål</value></data>
-  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Hvor modulen skal stå når anlegget settes opp: avstandene fra et punkt på den til to vegger, søyler eller annet inventar. Skriv dem for å flytte gruppen. De vises i tegningen og skrives ut.</value></data>
+  <data name="SetupMeasuresHelp" xml:space="preserve"><value>Hvor modulen skal stå når anlegget settes opp: avstandene fra et punkt på den til to vegger, søyler eller annet inventar. Skriv dem for å flytte de sammenkoblede modulene. De vises i tegningen og skrives ut.</value></data>
   <data name="AddSetupMeasures" xml:space="preserve"><value>Legg til mål</value></data>
   <data name="RemoveSetupMeasures" xml:space="preserve"><value>Fjern målene</value></data>
   <data name="MeasuredFrom" xml:space="preserve"><value>Måles fra</value></data>
@@ -911,9 +911,9 @@
   <data name="CannotPlaceSo" xml:space="preserve"><value>Modulene kan ikke plasseres slik.</value></data>
   <data name="FreeEndChosenHelp" xml:space="preserve"><value>Trykk på Koble til ved en modul i listen for å koble den til her.</value></data>
   <data name="JoinToEnd" xml:space="preserve"><value>Eller koble til en annen fri ende</value></data>
-  <data name="JoinToEndHelp" xml:space="preserve"><value>En ende i en annen gruppe: den gruppen flytter hit. En ende i samme gruppe: de lukker en sløyfe, eller en gren går sammen igjen, og ingenting flytter; glippen kontrolleres.</value></data>
+  <data name="JoinToEndHelp" xml:space="preserve"><value>En ende på moduler som ikke er koblet til disse: de flytter hit. En ende på moduler som er koblet til disse: de lukker en sløyfe, eller en gren går sammen igjen, og ingenting flytter; glippen kontrolleres.</value></data>
   <data name="JoinEnds" xml:space="preserve"><value>Koble sammen endene</value></data>
-  <data name="CannotJoinEnds" xml:space="preserve"><value>Endene kan ikke kobles sammen: den ene må være den første venstre eller høyre enden av modulen sin, og minst én gruppe må ikke være låst.</value></data>
+  <data name="CannotJoinEnds" xml:space="preserve"><value>Endene kan ikke kobles sammen: den ene må være den første venstre eller høyre enden av modulen sin, og modulene ved minst én av dem må ikke være låst.</value></data>
   <data name="HeightStepOf" xml:space="preserve"><value>høydeforskjell {0} mm</value></data>
   <data name="ClosureGapOf" xml:space="preserve"><value>Glippe {0} mm, {1}°</value></data>
   <data name="JoinMethod" xml:space="preserve"><value>Holdes sammen med</value></data>
@@ -1020,4 +1020,21 @@
   <data name="TakeOutModulesHelp" xml:space="preserve"><value>Ta de valgte modulene ut av anlegget (Delete). Strekningen lukker seg der de var, og de blir i listen.</value></data>
   <data name="ModulesInSequence" xml:space="preserve"><value>De følger etter hverandre i en strekning, og flyttes og snus som ett stykke.</value></data>
   <data name="ModulesNotInSequence" xml:space="preserve"><value>Bare moduler som følger etter hverandre i en strekning, kan flyttes og snus sammen.</value></data>
+  <data name="GroupModules" xml:space="preserve"><value>Grupper</value></data>
+  <data name="GroupModulesHelp" xml:space="preserve"><value>Gjør de valgte modulene til en gruppe med dette navnet. De flyttes og snus deretter alltid som ett stykke.</value></data>
+  <data name="GroupName" xml:space="preserve"><value>Navn på gruppen</value></data>
+  <data name="GroupNumber" xml:space="preserve"><value>Gruppe {0}</value></data>
+  <data name="Ungroup" xml:space="preserve"><value>Løs opp gruppen</value></data>
+  <data name="UngroupHelp" xml:space="preserve"><value>Løs opp gruppen. Modulene blir stående og kan flyttes én om gangen.</value></data>
+  <data name="AlreadyGrouped" xml:space="preserve"><value>En modul kan bare være i én gruppe. Løs opp gruppen først for å lage en annen.</value></data>
+  <data name="ModuleInGroup" xml:space="preserve"><value>I gruppen</value></data>
+  <data name="SelectGroupHelp" xml:space="preserve"><value>Velg alle modulene i gruppen</value></data>
+  <data name="FoldGroup" xml:space="preserve"><value>Skjul modulene i gruppen</value></data>
+  <data name="UnfoldGroup" xml:space="preserve"><value>Vis modulene i gruppen</value></data>
+  <data name="MoveGroupEarlierHelp" xml:space="preserve"><value>La gruppen bytte plass med det som er før den i strekningen.</value></data>
+  <data name="MoveGroupLaterHelp" xml:space="preserve"><value>La gruppen bytte plass med det som er etter den i strekningen.</value></data>
+  <data name="FlipGroupHelp" xml:space="preserve"><value>Snu hele gruppen som ett stykke.</value></data>
+  <data name="TakeOutGroupHelp" xml:space="preserve"><value>Ta alle modulene i gruppen ut av anlegget. Gruppen løses da opp, og modulene blir i listen.</value></data>
+  <data name="ShowModuleGroups" xml:space="preserve"><value>Vis modulgruppene</value></data>
+  <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerer hver gruppe av moduler med et farget bånd og navnet, på skjermen og ved utskrift. Valget gjelder alle anleggstegninger.</value></data>
 </root>

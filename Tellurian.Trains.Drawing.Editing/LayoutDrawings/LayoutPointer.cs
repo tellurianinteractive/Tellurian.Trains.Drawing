@@ -29,6 +29,9 @@ public sealed class LayoutPointer
     /// <summary>The chosen modules (HP-6): a single one, placed or not, or several placed ones.</summary>
     public IReadOnlyList<int> ModuleIds { get; private set; } = [];
 
+    /// <summary>Whether the module groups are shown, so that one can be chosen by its name.</summary>
+    public bool ShowsModuleGroups { get; set; } = true;
+
     /// <summary>The chosen walking path; nothing else is chosen with it.</summary>
     public int? WalkingPathId { get; private set; }
 
@@ -287,6 +290,11 @@ public sealed class LayoutPointer
         {
             SelectModule(label.ModuleId);
             _label = (label, labelled);
+            return;
+        }
+        if (ShowsModuleGroups && scene.ModuleGroupAt(point) is { } group)
+        {
+            SelectModules([.. group.Modules.Select(m => m.Id)]);
             return;
         }
         if (plan.WalkingPathAt(scene, point, tolerance) is { } path)

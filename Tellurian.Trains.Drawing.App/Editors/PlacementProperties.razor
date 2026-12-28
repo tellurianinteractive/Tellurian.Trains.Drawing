@@ -12,8 +12,8 @@
     var isAnchor = anchor.ModuleId == ModuleId;
     <div class="pane-buttons" role="toolbar">
         <button type="button" id="flip-module" title="@T["FlipModuleHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.Flip(ModuleId))">@T["FlipModule"]</button>
-        <button type="button" id="move-earlier" title="@T["MoveEarlierHelp"]" disabled="@(Index <= 0)" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: false))">@T["MoveEarlier"]</button>
-        <button type="button" id="move-later" title="@T["MoveLaterHelp"]" disabled="@(Index < 0 || Index + 1 >= LineLength)" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: true))">@T["MoveLater"]</button>
+        <button type="button" id="move-earlier" title="@T["MoveEarlierHelp"]" disabled="@(Moved is not { Index: > 0 })" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: false))">@T["MoveEarlier"]</button>
+        <button type="button" id="move-later" title="@T["MoveLaterHelp"]" disabled="@(Moved is null || Moved.End == Moved.Line.Entries.Count)" @onclick="() => DoAsync(LayoutPlanCommands.MoveInLine(ModuleId, isForward: true))">@T["MoveLater"]</button>
         <button type="button" id="take-out" title="@T["TakeOutHelp"]" @onclick="() => DoAsync(LayoutPlanCommands.TakeOut(ModuleId))">@T["TakeOut"]</button>
     </div>
     <h3>@T["GroupPosition"]<FieldHelp Text="@T.Help("GroupPosition")" /></h3>
@@ -133,8 +133,9 @@
     private Anchor? Anchor => LayoutPlanCommands.AnchorOf(Plan, ModuleId);
     private AnchorSetup? Setup => Anchor is { } anchor ? AnchorMeasures.Of(Plan, anchor) : null;
     private LineEntry? Entry => Plan.Layout.FindEntry(ModuleId);
-    private int Index => Plan.Layout.LineOf(ModuleId)?.Entries.FindIndex(e => e.ModuleId == ModuleId) ?? -1;
-    private int LineLength => Plan.Layout.LineOf(ModuleId)?.Entries.Count ?? 0;
+
+    /// <summary>What is moved and turned with the module: only itself, or its module group.</summary>
+    private ModuleSequence? Moved => ModuleSequence.Of(Plan.Layout, ModuleGrouping.WithGroups(Plan.Layout, [ModuleId]));
 
     /// <summary>The point that the position is of: the one chosen, or else the one measured from, or the first.</summary>
     private AnchorReferencePoint? Reference =>

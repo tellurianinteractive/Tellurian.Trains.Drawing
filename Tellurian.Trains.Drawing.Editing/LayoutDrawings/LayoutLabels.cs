@@ -107,8 +107,14 @@ public static class LayoutLabels
         };
     }
 
-    /// <summary>The floating labels of the modules in <paramref name="scene"/>, placed.</summary>
-    public static IReadOnlyList<SceneLabel> Of(LayoutDrawing plan, IReadOnlyList<SceneModule> modules)
+    /// <summary>How large the name of a module group is, relative to those of the modules.</summary>
+    public const double GroupTitlePerLabelSize = 1.5;
+
+    /// <summary>The floating labels of <paramref name="modules"/>, placed.</summary>
+    public static IReadOnlyList<SceneLabel> Of(LayoutDrawing plan, IReadOnlyList<SceneModule> modules) => WithGroups(plan, modules).Labels;
+
+    /// <summary>The floating labels of <paramref name="modules"/>, and the module groups (HP-25), each with its name in a label beside it, placed after the others.</summary>
+    public static (IReadOnlyList<SceneLabel> Labels, IReadOnlyList<SceneModuleGroup> Groups) WithGroups(LayoutDrawing plan, IReadOnlyList<SceneModule> modules)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(modules);
@@ -118,32 +124,50 @@ public static class LayoutLabels
             .Where(m => m.OnModule is { } on && Floats(m.Module.Placed, on))
             .Select(m => m.Module)
             .ToList();
-        if (floating.Count == 0) return [];
+        var groups = plan.Layout.ModuleGroups
+            .Select(g => (Group: g, Modules: (IReadOnlyList<SceneModule>)[.. g.ModuleIds.Select(id => modules.FirstOrDefault(m => m.Id == id)).OfType<SceneModule>()]))
+            .Where(g => g.Modules.Count > 0)
+            .ToList();
+        if (floating.Count == 0 && groups.Count == 0) return ([], []);
 
         var obstacles = Obstacles(plan, modules);
         var walls = plan.Locality.Outline.Tessellate(Tolerance.AreaChord);
         var labels = new List<SceneLabel>();
+        var groupLabels = new List<SceneLabel>();
+        bool IsFree(BoundingBox box) => IsInside(box, walls) && !obstacles.Any(o => Overlaps(box, o)) && !labels.Concat(groupLabels).Any(l => l.Box.Intersects(box));
+        SceneLabel Placed(int moduleId, ModuleNameText text, double titleSize, Point anchor, BoundingBox beside)
+        {
+            var (width, height) = Extent(text, titleSize);
+            var candidates = Candidates(beside, width, height).Select(c => Box(c, width, height));
+            var free = candidates.Cast<BoundingBox?>().FirstOrDefault(b => IsFree(b!.Value));
+            return new(moduleId, text, free ?? candidates.First(), anchor, titleSize, IsPlacedByHand: false, Overlaps: free is null);
+        }
         // Those put by hand first, as they are, so that the others are placed around them.
         foreach (var module in floating.OrderBy(m => m.Placed.LabelPosition is null))
         {
             var text = ModuleNameLabel.Text(module.Placed.Module)!;
-            var (width, height) = Extent(text, size);
             var anchor = AnchorOf(module);
-            bool IsFree(BoundingBox box) => IsInside(box, walls) && !obstacles.Any(o => Overlaps(box, o)) && !labels.Any(l => l.Box.Intersects(box));
-            BoundingBox At(Point centre) => new(new(centre.X - width / 2, centre.Y - height / 2), new(centre.X + width / 2, centre.Y + height / 2));
-
             if (module.Placed.LabelPosition is { } byHand)
             {
-                var box = At(module.Placement.Apply(byHand));
+                var (width, height) = Extent(text, size);
+                var box = Box(module.Placement.Apply(byHand), width, height);
                 labels.Add(new(module.Id, text, box, anchor, size, IsPlacedByHand: true, Overlaps: !IsFree(box)));
                 continue;
             }
-            var free = Candidates(module, anchor, width, height).Select(At).Cast<BoundingBox?>().FirstOrDefault(b => IsFree(b!.Value));
-            var placed = free ?? At(Candidates(module, anchor, width, height).First());
-            labels.Add(new(module.Id, text, placed, anchor, size, IsPlacedByHand: false, Overlaps: free is null));
+            labels.Add(Placed(module.Id, text, size, anchor, module.Outline?.Bounds ?? new BoundingBox(anchor, anchor)));
         }
-        return labels;
+        foreach (var group in groups)
+        {
+            // Beside its middle module, since a long or curved group has much else inside its bounds.
+            var middle = group.Modules[group.Modules.Count / 2];
+            var anchor = AnchorOf(middle);
+            groupLabels.Add(Placed(middle.Id, new(group.Group.Name, null), size * GroupTitlePerLabelSize, anchor, middle.Outline?.Bounds ?? new BoundingBox(anchor, anchor)));
+        }
+        return (labels, [.. groups.Zip(groupLabels, (g, label) => new SceneModuleGroup(g.Group, g.Modules, label))]);
     }
+
+    private static BoundingBox Box(Point centre, double width, double height) =>
+        new(new(centre.X - width / 2, centre.Y - height / 2), new(centre.X + width / 2, centre.Y + height / 2));
 
     /// <summary>The width and height of the frame of a label with <paramref name="text"/>, with a name <paramref name="size"/> mm high.</summary>
     public static (double Width, double Height) Extent(ModuleNameText text, double size)
@@ -171,12 +195,11 @@ public static class LayoutLabels
     }
 
     /// <summary>
-    /// The centres to try, nearest first: rings around the module's bounds (or its anchor when it has no outline), the
+    /// The centres to try, nearest first: rings around the module's bounds, the
     /// first just clear of them and each further one a label's height further out.
     /// </summary>
-    private static IEnumerable<Point> Candidates(SceneModule module, Point anchor, double width, double height)
+    private static IEnumerable<Point> Candidates(BoundingBox bounds, double width, double height)
     {
-        var bounds = module.Outline?.Bounds ?? new BoundingBox(anchor, anchor);
         for (var ring = 0; ring < Rings; ring++)
         {
             var (across, along) = (bounds.Width / 2 + width / 2 + ring * height, bounds.Height / 2 + height / 2 + ring * height);

@@ -12,7 +12,7 @@
 <DrawingCanvas @ref="_canvas" Viewport="View" ViewportChanged="ViewChanged" AutoFit="@(KeepsView ? null : _bounds)" FitArea="_bounds" FitText="@($"{T["ZoomToFit"]} (0)")" Label="@Plan.Name"
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
-        <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles"
+        <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" ShowsModuleGroups="Pointer.ShowsModuleGroups"
                            SelectedIds="Pointer.ModuleIds" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" MovingZone="Pointer.MovingZone" MovingZoneArea="Pointer.MovingZoneArea" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
@@ -55,7 +55,7 @@
     <svg class="print-drawing" viewBox="@sheet.ViewBox" preserveAspectRatio="xMidYMid meet"
          style="@($"--lm-track-width: {LayoutSheet.PrintTrackStroke(Plan, sheet).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}px")">
         <g transform="scale(1,-1)">
-            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" ZoneText="ZoneText" />
+            <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="sheet.TextSize" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles" ShowsModuleGroups="Pointer.ShowsModuleGroups" ZoneText="ZoneText" />
             @* Only what must be brought or looked at when setting up: not the joints that just fit. *@
             @foreach (var joint in Scene.Joints.Where(j => j.Marker != JointMarker.Fits))
             {
