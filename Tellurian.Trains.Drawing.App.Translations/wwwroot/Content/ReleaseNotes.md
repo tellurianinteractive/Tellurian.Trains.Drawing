@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.29.2
+Released 2026-12-28
+- In Safari and Firefox, the *File* menu and its help tell how to choose the folder when a file is saved: it is a setting in the browser.
+
 ## Release 0.29.1
 Released 2026-12-28
 - The welcome page tells what Module Draw can do now, layout drawings and tracks on modules included, and links to a new page, *Why Module Draw?*

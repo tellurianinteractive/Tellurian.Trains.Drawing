@@ -6,7 +6,9 @@ Meddelanden från sparandet, som ett fel eller ändprofiler som inte finns i din
 
 ## Knappar
 
-- **Spara** sparar ritningen i dess fil; första gången väljer du var. Webbläsare som inte kan spara direkt i filen, som Firefox och Safari, visar i stället **Spara (ladda ner)**: en ny fil laddas ner, och du väljer den gamla filen för att ersätta den.
+- **Spara** sparar ritningen i dess fil; första gången väljer du var. Webbläsare som inte kan spara direkt i filen, som Firefox och Safari, visar i stället **Spara (ladda ner)**: en ny fil laddas ner. Var den hamnar bestämmer webbläsaren, inte Modulritaren. Vill du välja mapp varje gång, och den gamla filen för att ersätta den, ändrar du webbläsarens inställningar:
+  - **Safari** på en Mac: välj *Safari ▸ Inställningar ▸ Allmänt*, och ställ in **Filhämtningsplats** på **Fråga för varje hämtning**.
+  - **Firefox**: kryssa för **Fråga var du vill spara filerna innan du hämtar** i inställningarna.
 - **Spara som…** sparar ritningen i en annan fil, och du fortsätter i den filen.
 - **Spara i min katalog**, för ändprofiler, lägger till ändprofilen i din katalog, så att dina moduler kan använda den. För en lokalritning sparas ritningen som ritningen av dess lokal i din katalog.
 - <registry>**Ladda upp till Modulregistret**, för en ändprofil som är registrets, sparar ritningen där som en ny revision, och i din katalog. Det kräver din API-nyckel i *Inställningar*, och registret måste tillåta dig att hantera ändprofiler. Om någon har laddat upp en nyare ritning avvisar registret din: hämta katalogen från registret och jämför först.</registry>

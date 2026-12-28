@@ -1038,4 +1038,6 @@
   <data name="ShowModuleGroups" xml:space="preserve"><value>Vis modulgrupperne</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerer hver gruppe af moduler med et farvet bånd og dens navn, på skærmen og ved udskrift. Valget gælder alle anlægstegninger.</value></data>
   <data name="WhyModuleDraw" xml:space="preserve"><value>Hvorfor Modultegneren?</value></data>
+  <data name="DownloadNote_Safari" xml:space="preserve"><value>Safari kan ikke gemme i den eksisterende fil: Gem downloader en ny fil. Vil du selv vælge mappen, på en Mac, vælger du Safari ▸ Indstillinger ▸ Generelt og sætter Placering af hentet arkiv til Spørg ved hver overførsel. Vælg derefter den gamle fil for at erstatte den.</value></data>
+  <data name="DownloadNote_Firefox" xml:space="preserve"><value>Firefox kan ikke gemme i den eksisterende fil: Gem downloader en ny fil. Vil du selv vælge mappen, sætter du flueben ved Spørg mig, hvor filer skal gemmes, inden de hentes i Firefox' indstillinger. Vælg derefter den gamle fil for at erstatte den.</value></data>
 </root>

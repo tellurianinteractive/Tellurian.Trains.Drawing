@@ -1038,4 +1038,6 @@
   <data name="ShowModuleGroups" xml:space="preserve"><value>Visa modulgrupperna</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerar varje grupp av moduler med ett färgat band och dess namn, på skärmen och vid utskrift. Valet gäller alla banritningar.</value></data>
   <data name="WhyModuleDraw" xml:space="preserve"><value>Varför Modulritaren?</value></data>
+  <data name="DownloadNote_Safari" xml:space="preserve"><value>Safari kan inte spara i den befintliga filen: Spara laddar ner en ny fil. Vill du välja mapp själv, på en Mac, väljer du Safari ▸ Inställningar ▸ Allmänt och ställer in Filhämtningsplats på Fråga för varje hämtning. Välj sedan den gamla filen för att ersätta den.</value></data>
+  <data name="DownloadNote_Firefox" xml:space="preserve"><value>Firefox kan inte spara i den befintliga filen: Spara laddar ner en ny fil. Vill du välja mapp själv kryssar du för Fråga var du vill spara filerna innan du hämtar i Firefox inställningar. Välj sedan den gamla filen för att ersätta den.</value></data>
 </root>

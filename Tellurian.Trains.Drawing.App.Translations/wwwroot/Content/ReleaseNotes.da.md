@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.29.2
+Udgivet 2026-12-28
+- I Safari og Firefox fortæller menuen *Filer* og dens hjælp, hvordan du vælger mappen, når en fil gemmes: det er en indstilling i browseren.
+
 ## Version 0.29.1
 Udgivet 2026-12-28
 - Velkomstsiden fortæller, hvad Modultegneren kan nu, også anlægstegninger og spor på moduler, og linker til en ny side, *Hvorfor Modultegneren?*

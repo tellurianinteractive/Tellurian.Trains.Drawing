@@ -6,7 +6,9 @@ Meddelelser fra gemning, f.eks. en fejl eller endeprofiler, der ikke er i dit ka
 
 ## Knapper
 
-- **Gem** gemmer tegningen i dens fil; første gang vælger du hvor. Browsere, der ikke kan gemme direkte i filen, som Firefox og Safari, viser i stedet **Gem (download)**: en ny fil downloades, og du vælger den gamle fil for at erstatte den.
+- **Gem** gemmer tegningen i dens fil; første gang vælger du hvor. Browsere, der ikke kan gemme direkte i filen, som Firefox og Safari, viser i stedet **Gem (download)**: en ny fil downloades. Hvor den havner, bestemmer browseren, ikke Modultegneren. Vil du vælge mappen hver gang, og den gamle fil for at erstatte den, ændrer du browserens indstillinger:
+  - **Safari** på en Mac: vælg *Safari ▸ Indstillinger ▸ Generelt*, og sæt **Placering af hentet arkiv** til **Spørg ved hver overførsel**.
+  - **Firefox**: sæt flueben ved **Spørg mig, hvor filer skal gemmes, inden de hentes** i indstillingerne.
 - **Gem som…** gemmer tegningen i en anden fil, og du fortsætter i den fil.
 - **Gem i mit katalog**, for endeprofiler, tilføjer endeprofilen til dit katalog, så dine moduler kan bruge den. En lokaletegning gemmes som tegningen af dens lokale i dit katalog.
 - <registry>**Upload til Modulregistret**, for en endeprofil, der er registrets, gemmer tegningen der som en ny revision, og i dit katalog. Det kræver din API-nøgle i *Indstillinger*, og registret skal tillade dig at administrere endeprofiler. Hvis nogen har uploadet en nyere tegning, afviser registret din: hent kataloget fra registret og sammenlign først.</registry>

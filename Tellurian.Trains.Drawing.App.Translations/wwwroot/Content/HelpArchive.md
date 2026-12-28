@@ -6,7 +6,9 @@ Messages from saving, such as an error or end profiles that are not in your cata
 
 ## Buttons
 
-- **Save** saves the drawing to its file; the first time, you choose where. Browsers that can't save in place, such as Firefox and Safari, show **Save (download)** instead: a new file is downloaded, and you choose the old file to replace it.
+- **Save** saves the drawing to its file; the first time, you choose where. Browsers that can't save in place, such as Firefox and Safari, show **Save (download)** instead: a new file is downloaded. Where it goes is decided by the browser, not by Module Draw. To choose the folder each time, and the old file to replace it, change the browser's settings:
+  - **Safari** on a Mac: choose *Safari ▸ Settings ▸ General*, and set **File download location** to **Ask for each download**.
+  - **Firefox**: tick **Ask where to save files before downloading** in the settings.
 - **Save as…** saves the drawing to another file, and you continue in that file.
 - **Save to my catalogue**, for end profiles, adds the end profile to your catalogue, so that your modules can use it. For a locality drawing, it saves the drawing as the drawing of its locality in your catalogue.
 - <registry>**Upload to the Module Registry**, for an end profile that is the Registry's, saves the drawing there as a new revision, and in your catalogue. It needs your API key in *Settings*, and the Registry must allow you to manage end profiles. If someone has uploaded a newer drawing, the Registry refuses yours: fetch the catalogue from the Registry and compare first.</registry>

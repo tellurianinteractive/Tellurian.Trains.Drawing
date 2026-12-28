@@ -6,7 +6,9 @@ Meldungen beim Speichern, etwa ein Fehler oder Endprofile, die nicht in deinem K
 
 ## Schaltflächen
 
-- **Speichern** speichert die Zeichnung in ihrer Datei; beim ersten Mal wählst du, wo. Browser, die nicht direkt in die Datei speichern können, wie Firefox und Safari, zeigen stattdessen **Speichern (herunterladen)**: Eine neue Datei wird heruntergeladen, und du wählst die alte Datei, um sie zu ersetzen.
+- **Speichern** speichert die Zeichnung in ihrer Datei; beim ersten Mal wählst du, wo. Browser, die nicht direkt in die Datei speichern können, wie Firefox und Safari, zeigen stattdessen **Speichern (herunterladen)**: Eine neue Datei wird heruntergeladen. Wohin sie kommt, bestimmt der Browser, nicht der Modulzeichner. Um jedes Mal den Ordner zu wählen, und die alte Datei, um sie zu ersetzen, ändere die Einstellungen des Browsers:
+  - **Safari** auf einem Mac: Wähle *Safari ▸ Einstellungen ▸ Allgemein* und stelle **Speicherort für Downloads** auf **Für jeden Download fragen**.
+  - **Firefox**: Setze in den Einstellungen den Haken bei **Jedes Mal nachfragen, wo eine Datei gespeichert werden soll**.
 - **Speichern unter…** speichert die Zeichnung in einer anderen Datei, und du arbeitest in dieser Datei weiter.
 - **In meinem Katalog speichern** fügt bei Endprofilen das Endprofil deinem Katalog hinzu, damit deine Module es verwenden können. Eine Raumzeichnung wird als Zeichnung ihres Raums in deinem Katalog gespeichert.
 - <registry>**Ins Modulregister hochladen**, für ein Endprofil des Registers, speichert die Zeichnung dort als neue Revision, und in deinem Katalog. Dafür braucht es deinen API-Schlüssel in den *Einstellungen*, und das Register muss dir erlauben, Endprofile zu verwalten. Hat jemand eine neuere Zeichnung hochgeladen, lehnt das Register deine ab: Hole zuerst den Katalog aus dem Register und vergleiche.</registry>

@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.29.2
+Utgiven 2026-12-28
+- I Safari och Firefox talar menyn *Arkiv* och dess hjälp om hur du väljer mapp när en fil sparas: det är en inställning i webbläsaren.
+
 ## Version 0.29.1
 Utgiven 2026-12-28
 - Välkomstsidan berättar vad Modulritaren kan göra nu, även banritningar och spår på moduler, och länkar till en ny sida, *Varför Modulritaren?*

@@ -6,7 +6,9 @@ Meldinger fra lagring, f.eks. en feil eller endeprofiler som ikke er i katalogen
 
 ## Knapper
 
-- **Lagre** lagrer tegningen i filen sin; første gang velger du hvor. Nettlesere som ikke kan lagre direkte i filen, som Firefox og Safari, viser i stedet **Lagre (last ned)**: en ny fil lastes ned, og du velger den gamle filen for å erstatte den.
+- **Lagre** lagrer tegningen i filen sin; første gang velger du hvor. Nettlesere som ikke kan lagre direkte i filen, som Firefox og Safari, viser i stedet **Lagre (last ned)**: en ny fil lastes ned. Hvor den havner, bestemmer nettleseren, ikke Modultegneren. Vil du velge mappen hver gang, og den gamle filen for å erstatte den, endrer du innstillingene i nettleseren:
+  - **Safari** på en Mac: velg *Safari ▸ Innstillinger ▸ Generelt*, og sett **Plassering for filnedlasting** til **Spør for hver nedlasting**.
+  - **Firefox**: kryss av for **Spør hvor filer skal lagres før nedlasting** i innstillingene.
 - **Lagre som…** lagrer tegningen i en annen fil, og du fortsetter i den filen.
 - **Lagre i min katalog**, for endeprofiler, legger endeprofilen til i katalogen din, slik at modulene dine kan bruke den. En lokaletegning lagres som tegningen av lokalet sitt i katalogen din.
 - <registry>**Last opp til Modulregisteret**, for en endeprofil som er registerets, lagrer tegningen der som en ny revisjon, og i katalogen din. Det krever API-nøkkelen din i *Innstillinger*, og registeret må tillate deg å administrere endeprofiler. Hvis noen har lastet opp en nyere tegning, avviser registeret din: hent katalogen fra registeret og sammenlign først.</registry>

@@ -3,6 +3,7 @@
 @inject DrawingDocuments Documents
 @inject NavigationManager Navigation
 @inject BrowserDialogs Dialogs
+@inject BrowserEnvironment Browser
 @inject Tellurian.Trains.Drawing.App.Catalogues.CatalogueService Catalogues
 @inject Tellurian.Trains.Drawing.App.Settings.SettingsService Settings
 @inject Tellurian.Trains.Drawing.App.Layouts.LayoutModuleService LayoutModules
@@ -153,9 +154,12 @@ else
     </p>
     @if (!Documents.CanSaveInPlace)
     {
-        <p class="note">@T["DownloadNote"]</p>
+        <p class="note" id="download-note">@T[DownloadNoteKey]</p>
     }
     </text>;
+
+    /// <summary>Where a download is saved is a setting in the browser, which the note tells how to change in those that have been looked up.</summary>
+    private string DownloadNoteKey => Browser.Capabilities.Kind is BrowserKind.Safari or BrowserKind.Firefox ? $"DownloadNote_{Browser.Capabilities.Kind}" : "DownloadNote";
 
     /// <summary>What saving and sharing tell, and the choice of what a drawing is in the Module Registry: below the editors' menu bar, outside the File menu.</summary>
     private RenderFragment NoticesFragment(Draft current) => @<text>

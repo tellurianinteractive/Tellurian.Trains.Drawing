@@ -1038,4 +1038,6 @@
   <data name="ShowModuleGroups" xml:space="preserve"><value>Show the module groups</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Marks each group of modules with a coloured band and its name, on screen and when printed. The choice is kept for all layout drawings.</value></data>
   <data name="WhyModuleDraw" xml:space="preserve"><value>Why Module Draw?</value></data>
+  <data name="DownloadNote_Safari" xml:space="preserve"><value>Safari can't save in place: Save downloads a new file. To choose the folder yourself, on a Mac, choose Safari ▸ Settings ▸ General and set File download location to Ask for each download. Then choose the old file to replace it.</value></data>
+  <data name="DownloadNote_Firefox" xml:space="preserve"><value>Firefox can't save in place: Save downloads a new file. To choose the folder yourself, tick Ask where to save files before downloading in Firefox's settings. Then choose the old file to replace it.</value></data>
 </root>

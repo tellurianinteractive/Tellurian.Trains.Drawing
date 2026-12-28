@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.29.2
+Veröffentlicht am 2026-12-28
+- In Safari und Firefox sagen das Menü *Datei* und seine Hilfe, wie du beim Speichern einer Datei den Ordner wählst: Das ist eine Einstellung im Browser.
+
 ## Version 0.29.1
 Veröffentlicht am 2026-12-28
 - Die Willkommensseite zeigt, was der Modulzeichner jetzt kann, auch Anlagenzeichnungen und Gleise auf Modulen, und verweist auf eine neue Seite, *Warum der Modulzeichner?*

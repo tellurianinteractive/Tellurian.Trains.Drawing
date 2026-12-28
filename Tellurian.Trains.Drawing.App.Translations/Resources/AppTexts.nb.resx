@@ -1038,4 +1038,6 @@
   <data name="ShowModuleGroups" xml:space="preserve"><value>Vis modulgruppene</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerer hver gruppe av moduler med et farget bånd og navnet, på skjermen og ved utskrift. Valget gjelder alle anleggstegninger.</value></data>
   <data name="WhyModuleDraw" xml:space="preserve"><value>Hvorfor Modultegneren?</value></data>
+  <data name="DownloadNote_Safari" xml:space="preserve"><value>Safari kan ikke lagre i den eksisterende filen: Lagre laster ned en ny fil. Vil du velge mappen selv, på en Mac, velger du Safari ▸ Innstillinger ▸ Generelt og setter Plassering for filnedlasting til Spør for hver nedlasting. Velg deretter den gamle filen for å erstatte den.</value></data>
+  <data name="DownloadNote_Firefox" xml:space="preserve"><value>Firefox kan ikke lagre i den eksisterende filen: Lagre laster ned en ny fil. Vil du velge mappen selv, krysser du av for Spør hvor filer skal lagres før nedlasting i innstillingene til Firefox. Velg deretter den gamle filen for å erstatte den.</value></data>
 </root>

@@ -1038,4 +1038,6 @@
   <data name="ShowModuleGroups" xml:space="preserve"><value>Modulgruppen anzeigen</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Kennzeichnet jede Gruppe von Modulen mit einem farbigen Band und ihrem Namen, auf dem Bildschirm und beim Drucken. Die Wahl gilt für alle Anlagenzeichnungen.</value></data>
   <data name="WhyModuleDraw" xml:space="preserve"><value>Warum der Modulzeichner?</value></data>
+  <data name="DownloadNote_Safari" xml:space="preserve"><value>Safari kann nicht in die vorhandene Datei speichern: Speichern lädt eine neue Datei herunter. Um den Ordner selbst zu wählen, wähle auf einem Mac Safari ▸ Einstellungen ▸ Allgemein und stelle Speicherort für Downloads auf Für jeden Download fragen. Wähle dann die alte Datei, um sie zu ersetzen.</value></data>
+  <data name="DownloadNote_Firefox" xml:space="preserve"><value>Firefox kann nicht in die vorhandene Datei speichern: Speichern lädt eine neue Datei herunter. Um den Ordner selbst zu wählen, setze in den Einstellungen von Firefox den Haken bei Jedes Mal nachfragen, wo eine Datei gespeichert werden soll. Wähle dann die alte Datei, um sie zu ersetzen.</value></data>
 </root>
