@@ -79,13 +79,13 @@ public static class LocalityDrawingHandles
                 var obstacle = locality.Obstacles[handle.Index];
                 var area = obstacle.TryGetCircle(out var center, out _)
                     ? (2 * point.DistanceTo(center) >= MinimumSize ? PathDrawing.Circle(center, 2 * point.DistanceTo(center)) : null)
-                    : DragCorner(obstacle.Area, handle.Part, point);
+                    : AreaMeasures.WithCornerAt(obstacle.Area, handle.Part, point);
                 if (area is null) return false;
                 obstacle.Area = area;
                 return true;
             case LocalityDrawingItemKind.NoGoZoneHandle when handle.Index < locality.NoGoZones.Count:
                 var zone = locality.NoGoZones[handle.Index];
-                if (DragCorner(zone.Area, handle.Part, point) is not { } zoneArea) return false;
+                if (AreaMeasures.WithCornerAt(zone.Area, handle.Part, point) is not { } zoneArea) return false;
                 zone.Area = zoneArea;
                 return true;
             case LocalityDrawingItemKind.DoorHandle when handle.Index < locality.Doors.Count:
@@ -93,24 +93,6 @@ public static class LocalityDrawingHandles
             default:
                 return false;
         }
-    }
-
-    /// <summary>
-    /// Moves corner <paramref name="corner"/> of a closed area to <paramref name="point"/>. A rectangle keeps its
-    /// opposite corner and its rotation; null if it would be narrower than <see cref="MinimumSize"/>.
-    /// </summary>
-    private static PathDrawing? DragCorner(PathDrawing area, int corner, Point point)
-    {
-        var corners = PathCorners.From(area);
-        if (corner >= corners.Corners.Count) return null;
-        if (!corners.TryGetRectangle(out _, out _, out _, out var rotation)) return corners.WithCorner(corner, point).ToDrawing();
-        var opposite = corners.Corners[(corner + 2) % 4];
-        var along = Vector.FromAngle(rotation);
-        var across = along.LeftNormal;
-        var diagonal = point - opposite;
-        double width = diagonal.Dot(along), depth = diagonal.Dot(across);
-        if (Math.Abs(width) < MinimumSize || Math.Abs(depth) < MinimumSize) return null;
-        return PathDrawing.Rectangle(opposite + diagonal / 2, Math.Abs(width), Math.Abs(depth), rotation);
     }
 
     /// <summary>

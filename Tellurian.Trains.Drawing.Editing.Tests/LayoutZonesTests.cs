@@ -112,6 +112,56 @@ public sealed class LayoutZonesTests
     }
 
     [TestMethod]
+    public void ACornerOfTheChosenZoneIsChosenAndDragged()
+    {
+        var plan = Empty().Do(ZoneCommands.Add(ZoneKind.Public, PathDrawing.Polyline([new(4000, 4000), new(7000, 4000), new(5000, 6000)], isClosed: true)));
+        var scene = LayoutScene.Of(plan);
+        var pointer = new LayoutPointer();
+        var zone = new ZoneReference(ZoneKind.Public, 1);
+
+        pointer.Down(plan, scene, new(5100, 5000), 100);
+        pointer.Up();
+        Assert.AreEqual(zone, pointer.Zone);
+        Assert.IsNull(pointer.ZoneCorner);
+
+        // Just outside the zone, but near its corner; the corner doesn't jump to the pointer.
+        pointer.Down(plan, scene, new(7050, 4000), 100);
+        Assert.AreEqual(zone, pointer.Zone);
+        Assert.AreEqual(1, pointer.ZoneCorner);
+        Assert.IsTrue(pointer.Move(plan, scene, new(8050, 4500), 100));
+        Assert.IsTrue(new Point(8000, 4500).IsCloseTo(PathCorners.From(pointer.MovingZoneArea!).Corners[1]));
+
+        plan = plan.Do(pointer.Up()!);
+        pointer.Refresh(plan, scene);
+        var corners = PathCorners.From(plan.FindZone(zone)!.Area).Corners;
+        Assert.IsTrue(new Point(4000, 4000).IsCloseTo(corners[0]) && new Point(8000, 4500).IsCloseTo(corners[1]) && new Point(5000, 6000).IsCloseTo(corners[2]), "only that corner is moved");
+        Assert.AreEqual(1, pointer.ZoneCorner, "still chosen");
+        Assert.IsNull(pointer.MovingZoneArea);
+
+        pointer.Down(plan, scene, new(8000, 4500), 100);
+        Assert.IsNull(pointer.Up(), "a click moves nothing");
+
+        pointer.SelectZoneCorner(2);
+        pointer.Refresh(plan.Do(ZoneCommands.SetArea(zone, PathDrawing.Circle(new(5000, 5000), 1000))), scene);
+        Assert.IsNull(pointer.ZoneCorner, "a corner that isn't there any more is let go");
+        pointer.SelectZoneCorner(0);
+        pointer.SelectZone(null);
+        Assert.IsNull(pointer.ZoneCorner);
+    }
+
+    [TestMethod]
+    public void ACornerOfAZoneNotChosenIsNotGrabbed()
+    {
+        var plan = Empty().Do(ZoneCommands.Add(ZoneKind.Public, Area(5000, 5000)));
+        var pointer = new LayoutPointer();
+
+        pointer.Down(plan, LayoutScene.Of(plan), new(3510, 4010), 100);
+
+        Assert.IsNotNull(pointer.Zone);
+        Assert.IsNull(pointer.ZoneCorner);
+    }
+
+    [TestMethod]
     public void AnEditedPlanHasCopiesOfTheReservedAreas()
     {
         var plan = Empty().Do(ZoneCommands.Add(ZoneKind.Reserved, Area(5000, 5000), "N scale"));

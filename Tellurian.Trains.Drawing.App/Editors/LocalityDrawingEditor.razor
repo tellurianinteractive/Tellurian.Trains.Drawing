@@ -80,15 +80,9 @@
                         }
                     }
                     @* The numbers of the selected area's corners, as in its properties. *@
-                    @if (SelectedArea is { } area && !AreaMeasures.TryGetCircle(area, out _, out _))
+                    @if (SelectedArea is { } area)
                     {
-                        var middle = area.ToPath().Bounds.Center;
-                        var areaCorners = PathCorners.From(area).Corners;
-                        @for (var i = 0; i < areaCorners.Count; i++)
-                        {
-                            var outwards = areaCorners[i] - middle;
-                            <WorldText At="@(outwards.Length < Tolerance.Length ? areaCorners[i] : areaCorners[i] + outwards.Normalized * _view.ToWorld(CornerNumberPixels))" Text="@((i + 1).ToString(CultureInfo.CurrentCulture))" Size="_view.ToWorld(DimensionTextPixels)" Class="area-corner-number" />
-                        }
+                        <AreaCornerNumbers Area="area" Distance="_view.ToWorld(CornerNumberPixels)" TextSize="_view.ToWorld(DimensionTextPixels)" />
                     }
                     @if (Snapped is { } snap)
                     {
@@ -194,7 +188,7 @@
                             }
                         </select>
                         <TextField Label="@T["Label"]" Value="@obstacle.Label" ValueChanged="v => Apply(LocalityDrawingCommands.SetObstacle(item.Index, obstacle.With(edited => edited.Label = Trimmed(v))))" />
-                        <AreaProperties @key="item" Area="obstacle.Area" IsCentreFirst="@(obstacle.Kind == ObstacleKind.Pillar)" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
+                        <AreaProperties @key="item" Area="@(SelectedArea ?? obstacle.Area)" Corner="SelectedAreaCorner" CornerChanged="corner => SelectAreaCorner(item, corner)" IsCentreFirst="@(obstacle.Kind == ObstacleKind.Pillar)" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
                         break;
                     case { Kind: LocalityDrawingItemKind.Door } item when item.Index < locality.Doors.Count:
                         var door = locality.Doors[item.Index];
@@ -230,7 +224,7 @@
                     case { Kind: LocalityDrawingItemKind.NoGoZone } item when item.Index < locality.NoGoZones.Count:
                         var zone = locality.NoGoZones[item.Index];
                         <TextField Label="@T["NoGoReason"]" Value="@zone.Reason" ValueChanged="v => { if (!string.IsNullOrWhiteSpace(v)) Apply(LocalityDrawingCommands.SetNoGoZone(item.Index, zone.With(edited => edited.Reason = v.Trim()))); }" />
-                        <AreaProperties @key="item" Area="zone.Area" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
+                        <AreaProperties @key="item" Area="@(SelectedArea ?? zone.Area)" Corner="SelectedAreaCorner" CornerChanged="corner => SelectAreaCorner(item, corner)" AreaChanged="area => Apply(LocalityDrawingCommands.SetArea(item, area))" />
                         break;
                     case { Kind: LocalityDrawingItemKind.Corner } item when item.Index < Corners.Corners.Count:
                         var point = Corners.Corners[item.Index];
@@ -445,6 +439,15 @@ else
         _ => null,
     };
 
+    /// <summary>The corner whose handle is selected, of the one selected obstacle or no-go zone.</summary>
+    private int? SelectedAreaCorner => _selection.Count == 1 && _selection.Items[0] is { Kind: LocalityDrawingItemKind.ObstacleHandle or LocalityDrawingItemKind.NoGoZoneHandle } handle ? handle.Part : null;
+
+    /// <summary>Selects the handle of a corner chosen in the properties of <paramref name="item"/>, or the item itself for none.</summary>
+    private void SelectAreaCorner(LocalityDrawingItem item, int? corner) => _selection.Select(
+        corner is not int part ? item
+        : item.Kind == LocalityDrawingItemKind.NoGoZone ? LocalityDrawingItem.NoGoZoneHandle(item.Index, part)
+        : LocalityDrawingItem.ObstacleHandle(item.Index, part));
+
     private const double CornerNumberPixels = 14;
 
     private string SelectionTitle => SingleSelected is { } item ? T[$"LocalityDrawingItem_{item.Kind}"] : T["LocalityDrawingProperties"];
@@ -631,8 +634,9 @@ else
 
     private void OnDocumentChanged(object? sender, EventArgs e)
     {
-        // Indexes refer to the current lists, so a selection that no longer exists is cleared.
+        // Indexes refer to the current lists, so a selection that no longer exists is cleared, except that a corner's item stays selected.
         var locality = _document!.Current;
+        if (SingleSelected is { } owner && !LocalityDrawingHandles.Exists(locality, _selection.Items[0]) && LocalityDrawingHandles.Exists(locality, owner)) _selection.Select(owner);
         if (_selection.Items.Any(i => !LocalityDrawingHandles.Exists(locality, i))) _selection.Clear();
         Refresh();
     }

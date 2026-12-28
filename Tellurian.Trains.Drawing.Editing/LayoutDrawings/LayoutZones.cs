@@ -73,12 +73,11 @@ public static class ZoneCommands
     }
 
     /// <summary>Moves the zone <paramref name="zone"/> by <paramref name="offset"/> mm, without turning it.</summary>
-    public static IEditCommand<LayoutDrawing> Move(ZoneReference zone, Vector offset)
-    {
-        var moved = new Transform(Angle.Zero, offset);
-        PathDrawing Moved(PathDrawing area) => PathDrawing.From(area.ToPath().Transformed(moved));
-        return Change("Move zone", zone, (_, reserved) => reserved.Area = Moved(reserved.Area), (_, visitors) => visitors.Area = Moved(visitors.Area));
-    }
+    public static IEditCommand<LayoutDrawing> Move(ZoneReference zone, Vector offset) =>
+        Change("Move zone", zone, (_, reserved) => reserved.Area = Moved(reserved.Area, offset), (_, visitors) => visitors.Area = Moved(visitors.Area, offset));
+
+    /// <summary>The area <paramref name="area"/> moved by <paramref name="offset"/> mm.</summary>
+    internal static PathDrawing Moved(PathDrawing area, Vector offset) => PathDrawing.From(area.ToPath().Transformed(new Transform(Angle.Zero, offset)));
 
     /// <summary>Gives the zone <paramref name="zone"/> a label, or none.</summary>
     public static IEditCommand<LayoutDrawing> SetLabel(ZoneReference zone, string? label)

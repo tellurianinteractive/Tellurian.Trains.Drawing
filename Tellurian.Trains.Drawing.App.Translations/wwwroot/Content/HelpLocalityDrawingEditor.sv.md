@@ -4,7 +4,7 @@ Rita lokalen där modulerna ska ställas upp: väggar, pelare, inredning, dörra
 
 ## Verktyg
 
-- **Markera**: klicka för att markera, dra för att flytta. Skift håller flytten rak, Alt stänger av fästningen. Dra ett hörn eller en vägg för att ändra lokalens form; dörrarna följer sin vägg. Ett markerat föremål har handtag för att ändra storleken; dra inuti det för att flytta det.
+- **Markera**: klicka för att markera, dra för att flytta. Skift håller flytten rak, Alt stänger av fästningen. Dra ett hörn eller en vägg för att ändra lokalens form; dörrarna följer sin vägg. Ett markerat föremål har handtag för att ändra storleken; dra inuti det för att flytta det. Ett hörn på en möbel eller en spärrad yta som du klickar på eller drar väljs även i listan med hörn i egenskaperna, där måtten följer med.
 - **Väggar**: klicka på väggarnas hörn, och klicka på det första hörnet igen för att sluta dem. De nya väggarna ersätter de gamla.
 - **Rund pelare** och **Fyrkantig pelare**: klicka där pelarens mitt är; ändra storleken i egenskaperna.
 - **Inredning**, t.ex. en scen eller en disk, och **Spärrad yta**, en yta där inget får ställas: klicka på hörnen, och klicka på det första hörnet igen för att sluta.

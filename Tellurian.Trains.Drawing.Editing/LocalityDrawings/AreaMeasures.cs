@@ -31,6 +31,38 @@ public static class AreaMeasures
         return corners[reference];
     }
 
+    /// <summary>The corners of <paramref name="area"/> by their numbers; none for a circle.</summary>
+    public static IReadOnlyList<Point> CornersOf(PathDrawing area) => TryGetCircle(area, out _, out _) ? [] : PathCorners.From(area).Corners;
+
+    /// <summary>
+    /// The area with corner <paramref name="corner"/> dragged to <paramref name="position"/>. A rectangle keeps its opposite corner
+    /// and its rotation, so it stays a rectangle; null if it would be narrower than <see cref="LocalityDrawingHandles.MinimumSize"/>,
+    /// or if there is no such corner.
+    /// </summary>
+    public static PathDrawing? WithCornerAt(PathDrawing area, int corner, Point position)
+    {
+        ArgumentNullException.ThrowIfNull(area);
+        var corners = PathCorners.From(area);
+        if (corner < 0 || corner >= corners.Corners.Count) return null;
+        if (!corners.TryGetRectangle(out _, out _, out _, out _)) return corners.WithCorner(corner, position)?.ToDrawing();
+        // Along the first side and across it as drawn, so that the corners keep their numbers.
+        var opposite = corners.Corners[(corner + 2) % 4];
+        var diagonal = position - opposite;
+        var first = (corners.Corners[1] - corners.Corners[0]).Normalized;
+        var second = (corners.Corners[3] - corners.Corners[0]).Normalized;
+        var along = first * diagonal.Dot(first);
+        var across = second * diagonal.Dot(second);
+        if (along.Length < LocalityDrawingHandles.MinimumSize || across.Length < LocalityDrawingHandles.MinimumSize) return null;
+        // The next corner is along the first side from an even corner, and across it from an odd one.
+        var isEven = corner % 2 == 0;
+        var changed = new Point[4];
+        changed[corner] = opposite + along + across;
+        changed[(corner + 1) % 4] = opposite + (isEven ? across : along);
+        changed[(corner + 2) % 4] = opposite;
+        changed[(corner + 3) % 4] = opposite + (isEven ? along : across);
+        return new PathCorners([.. changed], [0, 0, 0, 0], isClosed: true).ToDrawing();
+    }
+
     /// <summary>The whole area moved so that its reference point is at <paramref name="position"/>.</summary>
     public static PathDrawing MovedTo(PathDrawing area, int reference, Point position) =>
         PathDrawing.From(area.ToPath().Transformed(new Transform(Angle.Zero, position - PositionOf(area, reference))));

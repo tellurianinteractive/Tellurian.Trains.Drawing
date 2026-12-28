@@ -4,7 +4,7 @@ Tegn lokalet der modulene skal settes opp: vegger, søyler, inventar, dører og 
 
 ## Verktøy
 
-- **Merk**: klikk for å merke, dra for å flytte. Skift holder flyttingen rett, Alt slår av festing. Dra et hjørne eller en vegg for å endre lokalets form; dørene følger veggen sin. Et merket element har håndtak for å endre størrelsen; dra inni det for å flytte det.
+- **Merk**: klikk for å merke, dra for å flytte. Skift holder flyttingen rett, Alt slår av festing. Dra et hjørne eller en vegg for å endre lokalets form; dørene følger veggen sin. Et merket element har håndtak for å endre størrelsen; dra inni det for å flytte det. Et hjørne av et møbel eller et sperret område som du klikker på eller drar i, velges også i listen over hjørner i egenskapene, der målene følger med.
 - **Vegger**: klikk på veggenes hjørner, og klikk på det første hjørnet igjen for å lukke dem. De nye veggene erstatter de gamle.
 - **Rund søyle** og **Firkantet søyle**: klikk der søylens midtpunkt er; endre størrelsen i egenskapene.
 - **Inventar**, f.eks. en scene eller en disk, og **Sperret område**, et område der ingenting kan stå: klikk på hjørnene, og klikk på det første hjørnet igjen for å lukke.

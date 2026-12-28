@@ -4,7 +4,7 @@ Tegn lokalet, hvor modulerne skal stilles op: vægge, søjler, inventar, døre o
 
 ## Værktøjer
 
-- **Markér**: klik for at markere, træk for at flytte. Skift holder flytningen lige, Alt slår fastgørelse fra. Træk et hjørne eller en væg for at ændre lokalets form; dørene følger deres væg. Et markeret element har håndtag til at ændre størrelsen; træk inden i det for at flytte det.
+- **Markér**: klik for at markere, træk for at flytte. Skift holder flytningen lige, Alt slår fastgørelse fra. Træk et hjørne eller en væg for at ændre lokalets form; dørene følger deres væg. Et markeret element har håndtag til at ændre størrelsen; træk inden i det for at flytte det. Et hjørne af et møbel eller et spærret område, som du klikker på eller trækker i, vælges også i listen over hjørner i egenskaberne, hvor målene følger med.
 - **Vægge**: klik på væggenes hjørner, og klik på det første hjørne igen for at lukke dem. De nye vægge erstatter de gamle.
 - **Rund søjle** og **Firkantet søjle**: klik, hvor søjlens midte er; ændr størrelsen i egenskaberne.
 - **Inventar**, f.eks. en scene eller en disk, og **Spærret område**, et område, hvor intet må stå: klik på hjørnerne, og klik på det første hjørne igen for at lukke.

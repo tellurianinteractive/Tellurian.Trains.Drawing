@@ -93,4 +93,25 @@ public sealed class AreaMeasuresTests
         Assert.AreEqual((new Point(1000, 500), new Point(0, 0), "Fire hose"), (zone.Obstacles[0].Area.Start, zone.NoGoZones[0].Area.Start, zone.NoGoZones[0].Reason));
         Assert.AreSame(locality, LocalityDrawingCommands.SetArea(LocalityDrawingItem.Obstacle(5), moved).Apply(locality));
     }
+
+    [TestMethod]
+    [DataRow(false), DataRow(true)]
+    public void ARectanglesDraggedCornerKeepsItsNumber(bool isClockwise)
+    {
+        Point[] corners = isClockwise ? [new(0, 0), new(0, 1000), new(2000, 1000), new(2000, 0)] : [new(0, 0), new(2000, 0), new(2000, 1000), new(0, 1000)];
+        var area = new PathCorners([.. corners], [0, 0, 0, 0], isClosed: true).ToDrawing();
+        for (var i = 0; i < 4; i++)
+        {
+            // Outwards, and past the opposite corner.
+            foreach (var to in new[] { corners[i] + new Vector(corners[i].X > 0 ? 300 : -300, corners[i].Y > 0 ? 200 : -200), corners[(i + 2) % 4] + new Vector(corners[i].X > 0 ? -300 : 300, corners[i].Y > 0 ? -200 : 200) })
+            {
+                var changed = AreaMeasures.WithCornerAt(area, i, to)!;
+                Assert.IsTrue(to.IsCloseTo(AreaMeasures.PositionOf(changed, i)), $"corner {i + 1}");
+                Assert.IsTrue(corners[(i + 2) % 4].IsCloseTo(AreaMeasures.PositionOf(changed, (i + 2) % 4)), "the opposite one stays");
+                Assert.IsTrue(changed.TryGetRectangle(out _, out _, out _, out _));
+            }
+        }
+        Assert.IsNull(AreaMeasures.WithCornerAt(area, 0, corners[2]), "too small");
+        Assert.IsNull(AreaMeasures.WithCornerAt(area, 4, new(0, 0)), "no such corner");
+    }
 }

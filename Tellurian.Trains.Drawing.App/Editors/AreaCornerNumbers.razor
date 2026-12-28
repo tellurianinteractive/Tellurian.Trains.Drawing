@@ -1,0 +1,23 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.Editing.LocalityDrawings
+@using Tellurian.Trains.Models.Drawings.Geometry
+
+@* The numbers of an area's corners, as in its properties (AreaProperties), written outside them; none for a circle. *@
+@{
+    var middle = Area.ToPath().Bounds.Center;
+}
+@foreach (var (i, corner) in AreaMeasures.CornersOf(Area).Index())
+{
+    var outwards = corner - middle;
+    <WorldText At="@(outwards.Length < Tolerance.Length ? corner : corner + outwards.Normalized * Distance)" Text="@((i + 1).ToString(CultureInfo.CurrentCulture))" Size="TextSize" Class="area-corner-number" />
+}
+
+@code {
+    [Parameter, EditorRequired] public PathDrawing Area { get; set; } = default!;
+
+    /// <summary>How far from its corner a number is, mm.</summary>
+    [Parameter, EditorRequired] public double Distance { get; set; }
+
+    /// <summary>The height of the numbers, mm.</summary>
+    [Parameter, EditorRequired] public double TextSize { get; set; }
+}

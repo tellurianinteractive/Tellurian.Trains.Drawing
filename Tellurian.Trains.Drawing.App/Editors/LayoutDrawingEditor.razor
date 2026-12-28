@@ -84,7 +84,7 @@
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
-                            TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen"
+                            TrackColorOf="m => StandardOf(m)?.TrackColor" PrintSubtitle="@PrintSubtitle" OnChange="c => Do(c)" OnChosen="OnChosen" OnZoneDragged="StateHasChanged"
                             PathTool="ActiveTool" OnClick="@(_drawsPaths && _pathsAlongSides ? AddPathAlongSide : null)" PathWidth="@(_drawsZones ? 0 : Plan.DefaultWalkingPathWidth)" ShowsEndProfiles="_showsEndProfiles" ZoneText="@(kind => T[$"ZoneKind_{kind}"])" />
         </div>
         <EditorSplitter Label="@T["PaneDivider"]" WidthKey="tellurian-drawing.layout-side-width" />
@@ -160,7 +160,7 @@
                     else if (SelectedZone is { } zone)
                     {
                         <p id="selected-zone"><b>@Names.Zone(zone.Reference)</b></p>
-                        <p class="detail" id="zone-area">@T.Format("ZoneArea", AreaDimensions.SquareMetresText(zone.Area))</p>
+                        <p class="detail" id="zone-area">@T.Format("ZoneArea", AreaDimensions.SquareMetresText(_pointer.MovingZoneArea ?? zone.Area))</p>
                         <label class="property-label" for="zone-kind">@T["ZoneKind"]</label>
                         <select id="zone-kind" value="@zone.Reference.Kind" @onchange="e => ChangeZoneKind(zone.Reference, e)">
                             @foreach (var kind in Enum.GetValues<ZoneKind>())
@@ -169,7 +169,7 @@
                             }
                         </select>
                         <TextField Label="@T["ZoneLabel"]" Value="@zone.Label" ValueChanged="v => Do(ZoneCommands.SetLabel(zone.Reference, v))" />
-                        <AreaProperties @key="zone.Reference" Area="zone.Area" AreaChanged="area => Do(ZoneCommands.SetArea(zone.Reference, area))" />
+                        <AreaProperties @key="zone.Reference" Area="@(_pointer.MovingZoneArea ?? zone.Area)" Corner="_pointer.ZoneCorner" CornerChanged="_pointer.SelectZoneCorner" AreaChanged="area => Do(ZoneCommands.SetArea(zone.Reference, area))" />
                         <div class="pane-buttons">
                             <button type="button" id="delete-zone" class="danger" @onclick="() => RemoveZone(zone.Reference)">@T["DeleteZone"]</button>
                         </div>

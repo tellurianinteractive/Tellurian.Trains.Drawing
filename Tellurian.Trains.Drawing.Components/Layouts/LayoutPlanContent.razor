@@ -114,14 +114,12 @@
     /// <summary>The chosen zone.</summary>
     [Parameter] public ZoneReference? SelectedZone { get; set; }
 
-    /// <summary>The zone that is being dragged, and how far.</summary>
+    /// <summary>The zone that is being dragged, or reshaped by a corner, and its area as it is now.</summary>
     [Parameter] public ZoneReference? MovingZone { get; set; }
-    [Parameter] public Vector ZoneOffset { get; set; } = Vector.Zero;
+    [Parameter] public PathDrawing? MovingZoneArea { get; set; }
 
     /// <summary>The zones as they are shown now: a dragged one where it is dragged to, with its text and measures.</summary>
-    private IEnumerable<LayoutZone> Zones => Plan.Zones().Select(z => z.Reference == MovingZone
-        ? z with { Area = PathDrawing.From(z.Area.ToPath().Transformed(new Transform(Angle.Zero, ZoneOffset))) }
-        : z);
+    private IEnumerable<LayoutZone> Zones => Plan.Zones().Select(z => z.Reference == MovingZone && MovingZoneArea is { } area ? z with { Area = area } : z);
 
     /// <summary>The text of a zone without a label of its own, by its kind; none without it.</summary>
     [Parameter] public Func<ZoneKind, string>? ZoneText { get; set; }

@@ -1,4 +1,5 @@
 using Tellurian.Trains.Drawing.Editing.Commands;
+using Tellurian.Trains.Drawing.Editing.LocalityDrawings;
 using Tellurian.Trains.Models.Drawings.Geometry;
 
 namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
@@ -8,7 +9,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// joined), a joint or a module, and a drag of any of them, or of the mark of the anchor, moves the whole connected group (HP-5),
 /// which snaps to a free end of another group and is joined to it when released. A drag of the group's handle turns it.
 /// A drag of a module's floating label moves the label (HP-9). A click on a walking path outside the modules chooses it (HP-18), and one on a zone
-/// where there is nothing else chooses the zone, and a drag of it moves it.
+/// where there is nothing else chooses the zone, and a drag of it moves it. A corner of the chosen zone is chosen by a click and moved by a drag.
 /// </summary>
 public sealed class LayoutPointer
 {
@@ -17,6 +18,7 @@ public sealed class LayoutPointer
     private TurnHandle? _handle;
     private (SceneLabel Label, SceneModule Module)? _label;
     private ZoneReference? _pressedZone;
+    private (int Corner, Point Position)? _pressedCorner;
 
     /// <summary>The chosen module, placed or not.</summary>
     public int? ModuleId { get; private set; }
@@ -25,13 +27,27 @@ public sealed class LayoutPointer
     public int? WalkingPathId { get; private set; }
 
     /// <summary>The chosen zone; nothing else is chosen with it.</summary>
-    public ZoneReference? Zone { get; private set; }
+    public ZoneReference? Zone
+    {
+        get;
+        private set
+        {
+            field = value;
+            ZoneCorner = null;
+        }
+    }
 
-    /// <summary>The zone being dragged; null when none is.</summary>
+    /// <summary>The chosen corner of the chosen zone, by its index.</summary>
+    public int? ZoneCorner { get; private set; }
+
+    /// <summary>The zone being dragged, or reshaped by one of its corners; null when none is.</summary>
     public ZoneReference? MovingZone { get; private set; }
 
     /// <summary>How far the dragged zone is moved now.</summary>
     public Vector ZoneOffset { get; private set; } = Vector.Zero;
+
+    /// <summary>The area of the dragged zone as it is now; null when none is dragged.</summary>
+    public PathDrawing? MovingZoneArea { get; private set; }
 
     /// <summary>The chosen free end, where the next module is joined.</summary>
     public ExitReference? FreeEnd { get; private set; }
@@ -59,6 +75,9 @@ public sealed class LayoutPointer
 
     /// <summary>How far from the middle of an end its mark is, so that the marks of two ends that meet don't cover each other, in parts of the tolerance.</summary>
     public const double EndMarkOffset = 1;
+
+    /// <summary>How far a corner is dragged before it moves, in parts of the tolerance: less than other things, since a corner is often moved only a little.</summary>
+    private const double CornerDragThreshold = 0.25;
 
     /// <summary>Where the mark of a free end is, for marks of <paramref name="size"/> mm.</summary>
     public static Point MarkOf(SceneEnd end, double size)
@@ -106,6 +125,9 @@ public sealed class LayoutPointer
         Joint = null;
     }
 
+    /// <summary>Chooses a corner of the chosen zone, e.g. in the list of its corners; null chooses none.</summary>
+    public void SelectZoneCorner(int? corner) => ZoneCorner = Zone is null ? null : corner;
+
     /// <summary>Chooses a free end; its module isn't chosen, so that the one to be joined can be.</summary>
     public void SelectFreeEnd(ExitReference? exit)
     {
@@ -147,15 +169,24 @@ public sealed class LayoutPointer
         if (scene.FindFreeEnd(FreeEnd) is null) FreeEnd = null;
         if (scene.FindJoint(Joint) is null) Joint = null;
         if (plan.FindWalkingPath(WalkingPathId) is null) WalkingPathId = null;
-        if (plan.FindZone(Zone) is null) Zone = null;
+        if (plan.FindZone(Zone) is not { } zone) Zone = null;
+        else if (ZoneCorner >= AreaMeasures.CornersOf(zone.Area).Count) ZoneCorner = null;
     }
 
-    /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them.</summary>
+    /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them, and the corners of the chosen zone before all.</summary>
     public void Down(LayoutDrawing plan, LayoutScene scene, Point point, double tolerance)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
         EndDrag();
+        if (plan.FindZone(Zone) is { } chosen && CornerAt(chosen.Area, point, tolerance) is { } corner)
+        {
+            ZoneCorner = corner.Corner;
+            _pressedZone = chosen.Reference;
+            _pressedCorner = corner;
+            _from = point;
+            return;
+        }
         var end = scene.FreeEnds.Select(e => (Mark: (object)e, Distance: MarkOf(e, tolerance).DistanceTo(point)));
         var joint = scene.Joints.Select(j => (Mark: (object)j, Distance: j.Pose.Position.DistanceTo(point)));
         var anchor = plan.Anchors.Select(a => scene.Find(a.ModuleId)).OfType<SceneModule>().Where(m => m.Outline is not null)
@@ -214,9 +245,20 @@ public sealed class LayoutPointer
         if (_pressedZone is { } pressedZone)
         {
             var dragged = point - _from;
-            if (MovingZone is null && dragged.Length <= tolerance) return false;
+            if (MovingZone is null && dragged.Length <= (_pressedCorner is null ? tolerance : tolerance * CornerDragThreshold)) return false;
+            if (plan.FindZone(pressedZone) is not { } zone) return false;
+            if (_pressedCorner is { } corner)
+            {
+                // Where the zone would be too narrow, it stays as it last was.
+                if (AreaMeasures.WithCornerAt(zone.Area, corner.Corner, corner.Position + dragged) is not { } reshaped) return false;
+                MovingZoneArea = reshaped;
+            }
+            else
+            {
+                ZoneOffset = dragged;
+                MovingZoneArea = ZoneCommands.Moved(zone.Area, dragged);
+            }
             MovingZone = pressedZone;
-            ZoneOffset = dragged;
             return true;
         }
         if (_label is { } label)
@@ -244,7 +286,8 @@ public sealed class LayoutPointer
     /// <summary>The pointer is released: the command that makes the drag, or null when nothing was dragged.</summary>
     public IEditCommand<LayoutDrawing>? Up()
     {
-        var command = MovingZone is { } zone ? ZoneCommands.Move(zone, ZoneOffset)
+        var command = MovingZone is { } reshaped && _pressedCorner is not null && MovingZoneArea is { } area ? ZoneCommands.SetArea(reshaped, area)
+            : MovingZone is { } zone ? ZoneCommands.Move(zone, ZoneOffset)
             : _label is { } label ? (MovingLabel is null ? null : LayoutPlanCommands.PlaceLabel(label.Label.ModuleId, label.Module.Placement.Inverse().Apply(label.Label.Box.Center + LabelOffset)))
             : _pressed is null || MovingGroup is null ? null
             : _handle is { } handle ? LayoutPlanCommands.TurnGroup(_pressed.Id, Movement.Rotation, handle.Centre)
@@ -254,14 +297,22 @@ public sealed class LayoutPointer
         return command;
     }
 
+    /// <summary>The corner of <paramref name="area"/> nearest <paramref name="point"/>, within <paramref name="tolerance"/> mm; null when there is none.</summary>
+    private static (int Corner, Point Position)? CornerAt(PathDrawing area, Point point, double tolerance) =>
+        AreaMeasures.CornersOf(area).Select((position, i) => ((int Corner, Point Position)?)(i, position))
+            .Where(c => c!.Value.Position.DistanceTo(point) <= tolerance)
+            .MinBy(c => c!.Value.Position.DistanceTo(point));
+
     private void EndDrag()
     {
         _pressed = null;
         _handle = null;
         _label = null;
         _pressedZone = null;
+        _pressedCorner = null;
         MovingZone = null;
         ZoneOffset = Vector.Zero;
+        MovingZoneArea = null;
         MovingLabel = null;
         LabelOffset = Vector.Zero;
         MovingGroup = null;

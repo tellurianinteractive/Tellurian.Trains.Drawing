@@ -48,7 +48,7 @@ else
                         var corner = corners.Corners[i];
                         var sweep = corners.Sweeps[i];
                         <tr class="@(index == reference ? "selected" : null)">
-                            <td><button type="button" class="link" title="@T["PositionOf"]" @onclick="() => _reference = index">@(index + 1)</button></td>
+                            <td><button type="button" class="link" title="@T["PositionOf"]" @onclick="() => ChooseAsync(index)">@(index + 1)</button></td>
                             <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corner.X" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithCorner(index, new(v, corner.Y)))" /></td>
                             <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corner.Y" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithCorner(index, new(corner.X, v)))" /></td>
                             <td><NumberField Label="" Unit="@null" Decimals="3" LengthUnit="LengthUnit.Metre" Value="corners.LengthOf(index)" Min="AreaMeasures.MinimumSize" ReadOnly="@(sweep != 0)" InvalidText="@T["InvalidNumber"]" ValueChanged="v => ChangeAsync(corners.WithLength(index, v))" /></td>
@@ -63,7 +63,7 @@ else
         <button type="button" id="area-add-corner" @onclick="() => AddCornerAsync(corners, reference)">@T["AddCorner"]</button>
         @if (!isRectangle)
         {
-            <button type="button" id="area-delete-corner" disabled="@(corners.Corners.Count <= corners.MinimumCorners)" @onclick="() => ChangeAsync(corners.WithoutCorner(reference))">@T["DeleteCorner"]</button>
+            <button type="button" id="area-delete-corner" disabled="@(corners.Corners.Count <= corners.MinimumCorners)" @onclick="() => DeleteCornerAsync(corners, reference)">@T["DeleteCorner"]</button>
         }
     </div>
     <p class="area-corners pane-help">@T["AreaMeasuresHelp"]</p>
@@ -71,6 +71,7 @@ else
 
 @code {
     private int? _reference;
+    private int? _corner;
 
     /// <summary>The area, a closed path in the locality's coordinates.</summary>
     [Parameter, EditorRequired] public PathDrawing Area { get; set; } = default!;
@@ -78,8 +79,22 @@ else
     /// <summary>Raised with the changed area.</summary>
     [Parameter] public EventCallback<PathDrawing> AreaChanged { get; set; }
 
+    /// <summary>The corner chosen in the drawing, which becomes the reference point; null when none is.</summary>
+    [Parameter] public int? Corner { get; set; }
+
+    /// <summary>Raised when a corner is chosen here; null for the centre.</summary>
+    [Parameter] public EventCallback<int?> CornerChanged { get; set; }
+
     /// <summary>Whether a rectangle's position is that of its centre until the user chooses, as for a pillar; otherwise that of its first corner.</summary>
     [Parameter] public bool IsCentreFirst { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        // Only a corner newly chosen in the drawing, so that the reference point chosen here stays when the area changes.
+        if (Corner == _corner) return;
+        _corner = Corner;
+        if (Corner is int corner) _reference = corner;
+    }
 
     /// <summary>The point that the position is of: the one chosen, while the area has it.</summary>
     private int Reference(PathCorners corners, bool isRectangle)
@@ -88,17 +103,29 @@ else
         return chosen == AreaMeasures.Centre && !isRectangle ? 0 : Math.Min(chosen, corners.Corners.Count - 1);
     }
 
-    private void ChooseReference(ChangeEventArgs e)
+    private Task ChooseReference(ChangeEventArgs e) =>
+        int.TryParse(e.Value as string, NumberStyles.Integer, CultureInfo.InvariantCulture, out var reference) ? ChooseAsync(reference) : Task.CompletedTask;
+
+    /// <summary>Makes <paramref name="reference"/> the reference point, and chooses it in the drawing when it is a corner.</summary>
+    private Task ChooseAsync(int reference)
     {
-        if (int.TryParse(e.Value as string, NumberStyles.Integer, CultureInfo.InvariantCulture, out var reference)) _reference = reference;
+        _reference = reference;
+        return CornerChanged.InvokeAsync(reference == AreaMeasures.Centre ? null : reference);
     }
 
     /// <summary>Adds a corner in the middle of the side after the reference corner, which makes a rectangle a shape with corners of its own.</summary>
-    private Task AddCornerAsync(PathCorners corners, int reference)
+    private async Task AddCornerAsync(PathCorners corners, int reference)
     {
         var side = Math.Max(0, reference);
-        _reference = side + 1;
-        return ChangeAsync(corners.WithCornerInserted(side));
+        await ChangeAsync(corners.WithCornerInserted(side));
+        await ChooseAsync(side + 1);
+    }
+
+    /// <summary>Deletes the reference corner; none is then chosen in the drawing.</summary>
+    private async Task DeleteCornerAsync(PathCorners corners, int reference)
+    {
+        await CornerChanged.InvokeAsync(null);
+        await ChangeAsync(corners.WithoutCorner(reference));
     }
 
     private Task ChangeAsync(PathCorners? corners) => ChangeAsync(corners?.ToDrawing());

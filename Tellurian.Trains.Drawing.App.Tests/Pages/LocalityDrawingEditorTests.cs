@@ -293,6 +293,31 @@ public sealed class LocalityDrawingEditorTests
         Assert.IsTrue(new Point(1000, 2500).IsCloseTo(PathCorners.From(zone.Area).Corners[1]));
     }
 
+    [TestMethod]
+    public async Task ADraggedCornerOfANoGoZoneIsChosenInItsListAndShowsItsMeasures()
+    {
+        using var context = new AppTestContext();
+        var page = RenderLocalityDrawing(context, LocalityDrawing.Rectangle("Hall", 12000, 8000)
+            .With(l => l.Add(new NoGoZone { Reason = "Fire hose", Area = PathDrawing.Polyline([new(2000, 1000), new(5000, 1000), new(3000, 4000)], isClosed: true) })), selection: "NoGoZone:0");
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+
+        await page.InvokeAsync(() => canvas.PointerDown(5000, 1000, 0, 0, 0, 1, 0, "mouse"));
+        Assert.AreEqual("2", page.Find("#area-corners tr.selected button").TextContent.Trim());
+
+        await page.InvokeAsync(() => canvas.PointerMove(6000, 2000, 100, 0, -1, 1, 0, "mouse"));
+        CollectionAssert.AreEqual(new[] { "6", "2" }, page.FindAll("#area-corners tr.selected input").Take(2).Select(i => i.GetAttribute("value")).ToArray(), "while it is dragged");
+        Assert.IsTrue(new Point(5000, 1000).IsCloseTo(PathCorners.From(Current(page).NoGoZones[0].Area).Corners[1]), "not changed until it is released");
+
+        await page.InvokeAsync(() => canvas.PointerUp(6000, 2000, 100, 0, 0, 0, 0, "mouse"));
+        Assert.IsTrue(new Point(6000, 2000).IsCloseTo(PathCorners.From(Current(page).NoGoZones[0].Area).Corners[1]));
+
+        page.Find("#area-add-corner").Click();
+        Assert.AreEqual("3", page.Find("#area-corners tr.selected button").TextContent.Trim());
+        page.FindAll("#area-corners tbody button")[3].Click();
+        page.Find("#undo").Click();
+        Assert.HasCount(3, page.FindAll("#area-corners tbody tr"), "the zone is still selected when its chosen corner is undone");
+    }
+
     private static IRenderedComponent<DrawingPage> RenderLocalityDrawing(AppTestContext context, LocalityDrawing locality, string? selection = null)
     {
         var draft = context.Services.GetRequiredService<DrawingDocuments>().CreateAsync(DrawingFileSerializer.Serialize(locality)).Result;

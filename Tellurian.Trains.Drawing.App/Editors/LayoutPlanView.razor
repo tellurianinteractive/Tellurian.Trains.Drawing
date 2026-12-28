@@ -2,6 +2,7 @@
 @using Tellurian.Trains.Drawing.Components.Layouts
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Drawing.Editing.LocalityDrawings
 @using Tellurian.Trains.Drawing.Editing.Snapping
 @using Tellurian.Trains.Drawing.Editing.Tools
 @using Tellurian.Trains.Models.Drawings.Geometry
@@ -12,11 +13,23 @@
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
         <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles"
-                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" MovingZone="Pointer.MovingZone" ZoneOffset="Pointer.ZoneOffset" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
+                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" MovingZone="Pointer.MovingZone" MovingZoneArea="Pointer.MovingZoneArea" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
                      MovingGroup="Pointer.MovingGroup" Snap="Pointer.Snap" Turning="Pointer.Turning" Movement="Pointer.Movement" MeasureFormat="LayoutTexts.Metres" JointText="_texts.Joint" FreeEndText="@(end => $"{_texts.EndOfModuleAndProfile(end)}. {T["FreeEndHelp"]}")" AnchorText="@T["AnchorModule"]" LockedText="@T["AnchorLocked"]" TurnText="@T["TurnHandleHelp"]" />
+        @* The corners of the chosen zone, to choose and drag, with their numbers as in its properties. *@
+        @if (PathTool is null && Plan.FindZone(Pointer.Zone) is { } zone)
+        {
+            var area = Pointer.MovingZoneArea ?? zone.Area;
+            var half = View.ToWorld(HandlePixels) / 2;
+            <AreaCornerNumbers Area="area" Distance="View.ToWorld(CornerNumberPixels)" TextSize="View.ToWorld(TextPixels)" />
+            @foreach (var (i, corner) in AreaMeasures.CornersOf(area).Index())
+            {
+                <rect class="@(i == Pointer.ZoneCorner ? "editor-handle zone-corner selected" : "editor-handle zone-corner")"
+                      x="@SvgPath.Number(corner.X - half)" y="@SvgPath.Number(corner.Y - half)" width="@SvgPath.Number(2 * half)" height="@SvgPath.Number(2 * half)" />
+            }
+        }
         @if (PathTool?.Preview is { } preview)
         {
             <path class="walking-path-preview" d="@SvgPath.From(preview)" fill="none" stroke="#d4a72c" stroke-opacity="0.5" stroke-width="@SvgPath.Number(PathWidth)" stroke-linejoin="round" style="vector-effect: none" />
@@ -69,6 +82,8 @@
     private const double TolerancePixels = 12;
     private const double PointedPixels = 22;
     private const double SnapMarkPixels = 5;
+    private const double HandlePixels = 8;
+    private const double CornerNumberPixels = 14;
 
     /// <summary>How much room is shown around the locality, in parts of its larger side.</summary>
     private const double Margin = 0.04;
@@ -120,6 +135,9 @@
     /// <summary>Raised when something else is chosen.</summary>
     [Parameter] public EventCallback OnChosen { get; set; }
 
+    /// <summary>Raised while a zone or one of its corners is dragged, so that its measures can be shown as they are now.</summary>
+    [Parameter] public EventCallback OnZoneDragged { get; set; }
+
     /// <summary>The area of a locality to show at first.</summary>
     public static BoundingBox BoundsOf(LocalityDrawing locality, LayoutScene scene)
     {
@@ -155,10 +173,14 @@
         return OnChosen.InvokeAsync();
     }
 
-    private void OnMove(CanvasPointerEventArgs e)
+    private Task OnMove(CanvasPointerEventArgs e)
     {
-        if (PathTool is { } tool) tool.PointerMove(e.ToToolPointer(View.ToWorld(SnapEngine.DefaultTolerancePixels)));
-        else Pointer.Move(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
+        if (PathTool is { } tool)
+        {
+            tool.PointerMove(e.ToToolPointer(View.ToWorld(SnapEngine.DefaultTolerancePixels)));
+            return Task.CompletedTask;
+        }
+        return Pointer.Move(Plan, Scene, e.World, View.ToWorld(TolerancePixels)) && Pointer.MovingZone is not null ? OnZoneDragged.InvokeAsync() : Task.CompletedTask;
     }
 
     private Task OnUpAsync(CanvasPointerEventArgs e) => PathTool is null && Pointer.Up() is { } command ? OnChange.InvokeAsync(command) : Task.CompletedTask;

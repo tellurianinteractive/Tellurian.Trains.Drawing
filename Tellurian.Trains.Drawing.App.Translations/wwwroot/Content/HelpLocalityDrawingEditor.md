@@ -4,7 +4,7 @@ Draw the locality where the modules will be set up: its walls, pillars, furnitur
 
 ## Tools
 
-- **Select**: click to select, drag to move. Shift keeps the move straight, Alt turns snapping off. Drag a corner or a wall to reshape the locality; doors follow their wall. A selected item has handles to resize it; drag inside it to move it.
+- **Select**: click to select, drag to move. Shift keeps the move straight, Alt turns snapping off. Drag a corner or a wall to reshape the locality; doors follow their wall. A selected item has handles to resize it; drag inside it to move it. A corner of furniture or a no-go zone that you click or drag is also chosen in the list of corners in the properties, where its measures follow.
 - **Walls**: click the corners of the walls, and click the first corner again to close them. The new walls replace the old ones.
 - **Round pillar** and **Square pillar**: click where the centre of the pillar is; change its size in the properties.
 - **Furniture**, e.g. a stage or a counter, and **No-go zone**, an area where nothing may be placed: click the corners, and click the first corner again to close.

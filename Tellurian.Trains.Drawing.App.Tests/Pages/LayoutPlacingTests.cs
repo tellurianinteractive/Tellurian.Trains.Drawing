@@ -445,6 +445,39 @@ public sealed class LayoutPlacingTests
         Assert.IsEmpty(page.FindAll(".zone-pane"));
     }
 
+    [TestMethod]
+    public async Task ADraggedCornerOfAZoneIsChosenInItsListAndShowsItsMeasures()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        var canvas = page.FindComponent<DrawingCanvas>().Instance;
+        page.Find("#draw-zones").Click();
+        page.Find("#add-zone-by-measures").Click();
+        page.Find("#area-add-corner").Click();
+        Assert.HasCount(5, page.FindAll(".zone-corner"));
+        Assert.HasCount(5, page.FindAll(".area-corner-number"));
+        Assert.HasCount(1, page.FindAll(".zone-corner.selected"));
+
+        var from = PathCorners.From(Current(page).ReservedAreas.Single().Area).Corners[3];
+        await page.InvokeAsync(() => canvas.PointerDown(from.X, from.Y, 0, 0, 0, 1, 0, "mouse"));
+        Assert.AreEqual("4", page.Find("#area-corners tr.selected button").TextContent.Trim());
+        Assert.IsTrue(page.FindAll(".zone-corner")[3].ClassList.Contains("selected"));
+
+        await page.InvokeAsync(() => canvas.PointerMove(from.X + 1000, from.Y + 500, 100, 0, -1, 1, 0, "mouse"));
+        string X() => page.FindAll("#area-corners tr.selected input")[0].GetAttribute("value")!;
+        var expected = Tellurian.Trains.Models.Drawings.Components.NumberInput.Format((from.X + 1000) / 1000, 3, System.Globalization.CultureInfo.CurrentCulture);
+        Assert.AreEqual(expected, X(), "while it is dragged");
+        Assert.AreEqual(expected, page.Find("#area-x").GetAttribute("value"));
+        Assert.IsTrue(from.IsCloseTo(PathCorners.From(Current(page).ReservedAreas.Single().Area).Corners[3]), "not changed until it is released");
+
+        await page.InvokeAsync(() => canvas.PointerUp(from.X + 1000, from.Y + 500, 100, 0, 0, 0, 0, "mouse"));
+        Assert.IsTrue(new Point(from.X + 1000, from.Y + 500).IsCloseTo(PathCorners.From(Current(page).ReservedAreas.Single().Area).Corners[3]));
+        Assert.AreEqual(expected, X());
+
+        page.FindAll("#area-corners tbody button")[1].Click();
+        Assert.IsTrue(page.FindAll(".zone-corner")[1].ClassList.Contains("selected"), "a corner chosen in the list is chosen in the drawing");
+    }
+
     private static void Press(IRenderedComponent<DrawingPage> page, string key)
     {
         var keyboard = page.FindComponent<Tellurian.Trains.Drawing.Components.Keyboard.EditorKeyboard>().Instance;
