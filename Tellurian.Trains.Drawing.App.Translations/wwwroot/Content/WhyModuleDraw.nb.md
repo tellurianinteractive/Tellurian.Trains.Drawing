@@ -8,7 +8,7 @@ CAD-programmer koster penger, ofte som et årlig abonnement, og gratisversjonene
 
 ## Den vet hva en modul er
 
-For et CAD-program er en modul bare linjer og buer. Du må selv kunne standarden og tegne hver detalj riktig for hånd. Modultegneren kjenner standardene, som FREMO og MMM, med deres endeprofiler:
+For et CAD-program er en modul bare linjer og buer. Du må selv kunne standarden og tegne hver detalj riktig for hånd. Modultegneren arbeider med standardene i katalogen din, som FREMO og MMM, og endeprofilene deres:
 
 - En rett eller kurvet modul lages ut fra noen få mål: lengde, radius, vinkel og bredde.
 - Hver modulende får en endeprofil fra standarden, med sporene på riktig sted.
@@ -19,7 +19,7 @@ For et CAD-program er en modul bare linjer og buer. Du må selv kunne standarden
 
 I CAD betyr en anleggstegning å kopiere modultegninger inn i én fil og flytte og dreie hver av dem for hånd til endene møtes. Hver endring i rekkefølgen betyr å gjøre det på nytt, og ingen kontrollerer at modulene faktisk passer sammen. I Modultegneren:
 
-- Du importerer modulene til treffet, fra filer som eierne har delt, eller fra Modulregisteret, og setter dem i rekkefølge. Hver modul kobler seg selv til den forrige.
+- Du importerer modulene til treffet, fra filer som eierne har delt,<registry> eller fra Modulregisteret,</registry> og setter dem i rekkefølge. Hver modul kobler seg selv til den forrige.
 - Å snu en modul eller endre rekkefølgen er ett klikk; resten av strekningen følger med.
 - Skjøtene kontrolleres mot endeprofiler og høyder, og moduler som overlapper vegger, søyler, nødutganger eller hverandre, vises med en gang.
 - Grener, sløyfer, operatørområder, gangveier og duck-unders er en del av planen.
@@ -29,4 +29,4 @@ I CAD betyr en anleggstegning å kopiere modultegninger inn i én fil og flytte 
 
 Tegningene lagres som åpne filer som alle kan lese med Modultegneren, uten lisens og uten riktig versjon av et CAD-program. Filformatene er åpent spesifisert, slik at også andre programmer kan bruke dem. Del filene slik du vil: en modul som er tegnet én gang, kan brukes i hver anleggstegning, på hvert treff.
 
-Modulregisteret er frivillig, men gjør samarbeid enklere: standardene, endeprofilene, modulene og lokaletegningene som deles der, er tilgjengelige for alle. Uten det mangler ingenting: hver tegning kan lagres, deles og gjenbrukes som filer.
+<registry>Modulregisteret er frivillig, men gjør samarbeid enklere: standardene, endeprofilene, modulene og lokaletegningene som deles der, er tilgjengelige for alle. Uten det mangler ingenting: hver tegning kan lagres, deles og gjenbrukes som filer.</registry>

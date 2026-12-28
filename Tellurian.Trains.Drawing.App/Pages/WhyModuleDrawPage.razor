@@ -1,0 +1,29 @@
+@page "/why"
+@inject ContentDocuments Content
+
+@* Why the app is there and what it does better than a CAD program, linked from the information page. Its text is the localised
+   Markdown document Content/WhyModuleDraw.md in the Translations project. *@
+<PageTitle>@T["WhyModuleDraw"]</PageTitle>
+<Tellurian.Trains.Drawing.App.Catalogues.ApiKeyWatch OnChanged="LoadAsync" />
+
+<article class="information">
+    <h1>@T["WhyModuleDraw"]</h1>
+
+    @((MarkupString)html)
+
+    <div class="toolbar">
+        <a class="button primary" id="get-started" href="@Home.Url">@T["InformationContinue"]</a>
+    </div>
+</article>
+
+@code {
+    public const string Url = "why";
+
+    private string html = "";
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    /// <summary>Reads the text, again when the settings have been read: it depends on whether the user uses the Module Registry.</summary>
+    private async Task LoadAsync() =>
+        html = await Content.HtmlAsync(ContentDocuments.WhyModuleDraw, System.Globalization.CultureInfo.CurrentUICulture);
+}

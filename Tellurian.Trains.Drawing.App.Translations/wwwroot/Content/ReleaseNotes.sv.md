@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.29.1
+Utgiven 2026-12-28
+- Välkomstsidan berättar vad Modulritaren kan göra nu, även banritningar och spår på moduler, och länkar till en ny sida, *Varför Modulritaren?*
+
 ## Version 0.29.0
 Utgiven 2026-12-28
 - **Modulgrupper**: moduler som följer på varandra i en linje, t.ex. en stations, kan göras till en grupp med ett namn. Flytta eller vänd någon av dem, så följer hela gruppen med som ett stycke. En grupp har en egen rad i *Linjer*, och ett färgat band och sitt namn i ritningen.

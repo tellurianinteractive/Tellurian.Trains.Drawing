@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.29.1
+Veröffentlicht am 2026-12-28
+- Die Willkommensseite zeigt, was der Modulzeichner jetzt kann, auch Anlagenzeichnungen und Gleise auf Modulen, und verweist auf eine neue Seite, *Warum der Modulzeichner?*
+
 ## Version 0.29.0
 Veröffentlicht am 2026-12-28
 - **Modulgruppen**: Module, die in einer Strecke aufeinander folgen, z. B. die eines Bahnhofs, lassen sich zu einer Gruppe mit einem Namen machen. Verschiebst oder drehst du eines davon, folgt die ganze Gruppe als ein Stück. Eine Gruppe hat eine eigene Zeile unter *Strecken* und in der Zeichnung ein farbiges Band und ihren Namen.

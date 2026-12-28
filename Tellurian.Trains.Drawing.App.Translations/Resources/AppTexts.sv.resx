@@ -1037,4 +1037,5 @@
   <data name="TakeOutGroupHelp" xml:space="preserve"><value>Ta ut gruppens alla moduler ur banan. Gruppen löses då upp, och modulerna finns kvar i listan.</value></data>
   <data name="ShowModuleGroups" xml:space="preserve"><value>Visa modulgrupperna</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerar varje grupp av moduler med ett färgat band och dess namn, på skärmen och vid utskrift. Valet gäller alla banritningar.</value></data>
+  <data name="WhyModuleDraw" xml:space="preserve"><value>Varför Modulritaren?</value></data>
 </root>

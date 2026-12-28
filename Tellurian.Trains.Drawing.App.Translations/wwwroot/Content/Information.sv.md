@@ -7,11 +7,10 @@ Modulritaren är till för att rita ändprofiler, moduler och banritningar för 
 Detta är en förhandsversion att prova på. Filformatet kan ännu ändras före version 1.0. Det här kan du göra nu:
 
 - **Ändprofiler**: rita dem efter en måttsatt ritning, med spår och skruvhål, och skriv ut dem.
-- **Moduler**: skapa en rak eller kurvad modul, eller en med båda, med en ändprofil i varje ände. Identifiera den med FREMO-beteckning eller namn, dela in den i sektioner och skriv ut den.
+- **Moduler**: skapa en rak eller kurvad modul, eller en med båda, eller gör en från en DXF-fil, eller från SketchUp-filer med ett verktyg för Windows. Ge den ändprofiler, rita dess spår, dela in den i sektioner och skriv ut den.
 - **Lokalritningar**: rita väggar, pelare, inredning, dörrar, nödutgångar och spärrade ytor, se golvytan och skriv ut ritningen.
-- **Katalog**: standarderna FREMO och MMM med deras ändprofiler, dina egna standarder och tillägg, och ändprofiler som importeras från filer.
-
-Inte klart ännu: att rita spåret på en modul, och banritningar, där moduler placeras i en lokal och kontrolleras så att de passar ihop.
+- **Banritningar**: placera moduler i en lokal genom att lägga dem i ordning, linje för linje, med grenar och slingor. Se direkt hur skarvarna passar och vad som står i vägen. Gruppera moduler, lägg till gångvägar och zoner, och skriv ut ritningen och en lista över modulerna per ägare.
+- **Katalog**: standarderna, tilläggen och ändprofilerna du ritar med. Den är tom från början: importera en katalog som andra har delat, eller lägg till egna.
 
 Utkast sparas automatiskt i den här webbläsaren medan du arbetar. Spara dina ritningar som filer för att behålla dem och dela dem.
 

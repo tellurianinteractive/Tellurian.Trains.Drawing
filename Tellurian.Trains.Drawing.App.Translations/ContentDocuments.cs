@@ -20,6 +20,7 @@ public sealed class ContentDocuments([FromKeyedServices(ContentDocuments.Markdow
 
     public const string Information = "Information";
     public const string ReleaseNotes = "ReleaseNotes";
+    public const string WhyModuleDraw = "WhyModuleDraw";
 
     /// <summary>The browsers that have their own advice on keeping the app's data; the others get <c>KeepDataOther</c>.</summary>
     public static readonly IReadOnlyList<string> KeepDataBrowsers = ["Chrome", "Edge", "Firefox", "Safari", "Other"];

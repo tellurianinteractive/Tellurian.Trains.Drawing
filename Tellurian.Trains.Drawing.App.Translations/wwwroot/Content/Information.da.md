@@ -7,11 +7,10 @@ Modultegneren er til at tegne endeprofiler, moduler og anlægstegninger til modu
 Dette er en forhåndsversion til afprøvning. Filformatet kan stadig ændres før version 1.0. Det kan du gøre nu:
 
 - **Endeprofiler**: tegn dem efter en måltegning, med spor og skruehuller, og udskriv dem.
-- **Moduler**: opret et lige eller kurvet modul, eller et med begge dele, med en endeprofil i hver ende. Identificer det med FREMO-betegnelse eller navn, opdel det i sektioner, og udskriv det.
+- **Moduler**: opret et lige eller kurvet modul, eller et med begge dele, eller lav et fra en DXF-fil, eller fra SketchUp-filer med et værktøj til Windows. Giv det endeprofiler, tegn dets spor, opdel det i sektioner, og udskriv det.
 - **Lokaletegninger**: tegn vægge, søjler, inventar, døre, nødudgange og spærrede områder, se gulvarealet, og udskriv tegningen.
-- **Katalog**: FREMO-standarderne med deres endeprofiler, dine egne standarder og tilføjelser, og endeprofiler importeret fra filer.
-
-Ikke klar endnu: at tegne sporet på et modul, og anlægstegninger, hvor moduler placeres i et lokale og kontrolleres for, om de passer sammen.
+- **Anlægstegninger**: placér moduler i et lokale ved at sætte dem i rækkefølge, strækning for strækning, med grene og sløjfer. Se med det samme, hvordan samlingerne passer, og hvad der står i vejen. Gruppér moduler, tilføj gangveje og zoner, og udskriv tegningen og en liste over modulerne pr. ejer.
+- **Katalog**: standarderne, tilføjelserne og endeprofilerne, du tegner med. Det er tomt til at begynde med: importér et katalog, som andre har delt, eller tilføj dine egne.
 
 Kladder gemmes automatisk i denne browser, mens du arbejder. Gem dine tegninger som filer for at beholde og dele dem.
 

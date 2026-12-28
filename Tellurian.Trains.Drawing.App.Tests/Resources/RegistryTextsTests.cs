@@ -16,8 +16,8 @@ public sealed partial class RegistryTextsTests
     [GeneratedRegex("Registry|[Mm]odul-?[Rr]egist|[Rr]egistret|[Rr]egisteret|\\bRegisters?\\b", RegexOptions.None, matchTimeoutMilliseconds: 1000)]
     private static partial Regex Mentioned();
 
-    /// <summary>Documents not looked at: the settings' help tells how to get a key, and WhyModuleDraw isn't shown in the app.</summary>
-    private static readonly string[] Exempt = ["HelpSettings", "WhyModuleDraw"];
+    /// <summary>Documents not looked at: the settings' help tells how to get a key.</summary>
+    private static readonly string[] Exempt = ["HelpSettings"];
 
     [TestMethod]
     [DataRow("Open files<registry>, or fetch them</registry>.", "Open files, or fetch them.", "Open files.")]
@@ -100,6 +100,19 @@ public sealed partial class RegistryTextsTests
         var help = context.Render<HelpButton>(p => p.Add(h => h.For, "Settings"));
         help.Find("button.help-toggle").Click();
         help.WaitForAssertion(() => Assert.Contains("Getting an API key", help.Find(".help-popover-body").TextContent));
+    }
+
+    [TestMethod]
+    public void TheWelcomePageLinksToWhyModuleDraw()
+    {
+        using var context = new AppTestContext();
+        Assert.AreEqual("why", context.Render<InformationPage>().Find("#why-module-draw").GetAttribute("href"));
+
+        var page = context.Render<WhyModuleDrawPage>();
+
+        page.WaitForAssertion(() => Assert.Contains("made for exactly this one job", page.Markup));
+        Assert.AreEqual("Why Module Draw?", page.Find("h1").TextContent);
+        Assert.DoesNotContain("Module Registry", page.Markup);
     }
 
     [TestMethod]

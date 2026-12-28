@@ -7,11 +7,10 @@ Module Draw is for drawing model railway end profiles, modules and layout drawin
 This is a pre-release for trying out. The file format may still change before version 1.0. This is what you can do now:
 
 - **End profiles**: draw them from a dimensioned drawing, with tracks and screw holes, and print them.
-- **Modules**: create a straight or curved module, or one with both, with an end profile at each end. Identify it by its FREMO designation or a name, divide it into sections, and print it.
+- **Modules**: create a straight or curved module, or one with both, or make one from a DXF file, or from SketchUp files with a tool for Windows. Give it end profiles, draw its tracks, divide it into sections, and print it.
 - **Locality drawings**: draw the walls, pillars, furniture, doors, emergency exits and no-go zones, see the floor area, and print the drawing.
-- **Catalogue**: the FREMO and MMM standards with their end profiles, your own standards and add-ons, and end profiles imported from files.
-
-Not ready yet: drawing the track on a module, and layout drawings, where modules are placed in a locality and checked to fit.
+- **Layout drawings**: place modules in a locality by putting them in order, line by line, with branches and loops. See at once how the joints fit and what stands in the way. Group modules, add walking paths and zones, and print the drawing and a list of the modules by owner.
+- **Catalogue**: the standards, add-ons and end profiles you draw with. It is empty at first: import a catalogue that others have shared, or add your own.
 
 Drafts are saved automatically in this browser while you work. Save your drawings to files to keep them and to share them.
 

@@ -1037,4 +1037,5 @@
   <data name="TakeOutGroupHelp" xml:space="preserve"><value>Take all modules of the group out of the layout. The group is then dissolved, and the modules stay in the list.</value></data>
   <data name="ShowModuleGroups" xml:space="preserve"><value>Show the module groups</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Marks each group of modules with a coloured band and its name, on screen and when printed. The choice is kept for all layout drawings.</value></data>
+  <data name="WhyModuleDraw" xml:space="preserve"><value>Why Module Draw?</value></data>
 </root>

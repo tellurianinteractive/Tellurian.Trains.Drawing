@@ -8,7 +8,7 @@ CAD-Programme kosten Geld, oft als jährliches Abonnement, und die kostenlosen V
 
 ## Er weiß, was ein Modul ist
 
-Für ein CAD-Programm ist ein Modul nur Linien und Bögen. Du musst die Norm selbst kennen und jedes Detail von Hand richtig zeichnen. Der Modulzeichner kennt die Normen, wie FREMO und MMM, mit ihren Endprofilen:
+Für ein CAD-Programm ist ein Modul nur Linien und Bögen. Du musst die Norm selbst kennen und jedes Detail von Hand richtig zeichnen. Der Modulzeichner arbeitet mit den Normen in deinem Katalog, wie FREMO und MMM, und ihren Endprofilen:
 
 - Ein gerades oder gebogenes Modul entsteht aus wenigen Maßen: Länge, Radius, Winkel und Breite.
 - Jedes Modulende bekommt ein Endprofil aus der Norm, mit den Gleisen an der richtigen Stelle.
@@ -19,7 +19,7 @@ Für ein CAD-Programm ist ein Modul nur Linien und Bögen. Du musst die Norm sel
 
 Im CAD bedeutet eine Anlagenzeichnung, Modulzeichnungen in eine Datei zu kopieren und jede von Hand zu verschieben und zu drehen, bis die Enden zusammenpassen. Jede Änderung der Reihenfolge heißt, alles noch einmal zu machen, und niemand prüft, ob die Module wirklich zusammenpassen. Im Modulzeichner:
 
-- Du importierst die Module für das Treffen, aus Dateien, die ihre Besitzer geteilt haben, oder aus dem Modulregister, und bringst sie in eine Reihenfolge. Jedes Modul schließt sich von selbst an das vorige an.
+- Du importierst die Module für das Treffen, aus Dateien, die ihre Besitzer geteilt haben,<registry> oder aus dem Modulregister,</registry> und bringst sie in eine Reihenfolge. Jedes Modul schließt sich von selbst an das vorige an.
 - Ein Modul umzudrehen oder die Reihenfolge zu ändern, ist ein Klick; der Rest der Strecke folgt.
 - Die Übergänge werden gegen Endprofile und Höhen geprüft, und Module, die Wände, Säulen, Notausgänge oder einander überlappen, werden sofort gezeigt.
 - Abzweige, Schleifen, Bedienflächen, Laufwege und Duck-Unders gehören zum Plan.
@@ -29,4 +29,4 @@ Im CAD bedeutet eine Anlagenzeichnung, Modulzeichnungen in eine Datei zu kopiere
 
 Die Zeichnungen werden als offene Dateien gespeichert, die jeder mit dem Modulzeichner lesen kann, ohne Lizenz und ohne die richtige Version eines CAD-Programms. Die Dateiformate sind offen spezifiziert, sodass auch andere Programme sie nutzen können. Teile die Dateien, wie du willst: Ein einmal gezeichnetes Modul kann in jeder Anlagenzeichnung, bei jedem Treffen verwendet werden.
 
-Das Modulregister ist freiwillig, erleichtert aber die Zusammenarbeit: Die Normen, Endprofile, Module und Raumzeichnungen, die dort geteilt werden, sind für alle zur Hand. Ohne es fehlt nichts: Jede Zeichnung kann als Datei gespeichert, geteilt und wiederverwendet werden.
+<registry>Das Modulregister ist freiwillig, erleichtert aber die Zusammenarbeit: Die Normen, Endprofile, Module und Raumzeichnungen, die dort geteilt werden, sind für alle zur Hand. Ohne es fehlt nichts: Jede Zeichnung kann als Datei gespeichert, geteilt und wiederverwendet werden.</registry>

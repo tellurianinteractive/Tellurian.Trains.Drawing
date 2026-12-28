@@ -1037,4 +1037,5 @@
   <data name="TakeOutGroupHelp" xml:space="preserve"><value>Alle Module der Gruppe aus der Anlage herausnehmen. Die Gruppe wird dann aufgelöst, und die Module bleiben in der Liste.</value></data>
   <data name="ShowModuleGroups" xml:space="preserve"><value>Modulgruppen anzeigen</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Kennzeichnet jede Gruppe von Modulen mit einem farbigen Band und ihrem Namen, auf dem Bildschirm und beim Drucken. Die Wahl gilt für alle Anlagenzeichnungen.</value></data>
+  <data name="WhyModuleDraw" xml:space="preserve"><value>Warum der Modulzeichner?</value></data>
 </root>

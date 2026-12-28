@@ -1037,4 +1037,5 @@
   <data name="TakeOutGroupHelp" xml:space="preserve"><value>Ta alle modulene i gruppen ut av anlegget. Gruppen løses da opp, og modulene blir i listen.</value></data>
   <data name="ShowModuleGroups" xml:space="preserve"><value>Vis modulgruppene</value></data>
   <data name="ShowModuleGroupsHelp" xml:space="preserve"><value>Markerer hver gruppe av moduler med et farget bånd og navnet, på skjermen og ved utskrift. Valget gjelder alle anleggstegninger.</value></data>
+  <data name="WhyModuleDraw" xml:space="preserve"><value>Hvorfor Modultegneren?</value></data>
 </root>

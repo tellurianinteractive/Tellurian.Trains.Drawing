@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.29.1
+Udgivet 2026-12-28
+- Velkomstsiden fortæller, hvad Modultegneren kan nu, også anlægstegninger og spor på moduler, og linker til en ny side, *Hvorfor Modultegneren?*
+
 ## Version 0.29.0
 Udgivet 2026-12-28
 - **Modulgrupper**: moduler, der følger efter hinanden i en strækning, f.eks. en stations, kan gøres til en gruppe med et navn. Flyt eller vend et af dem, så følger hele gruppen med som ét stykke. En gruppe har sin egen række i *Strækninger* og et farvet bånd og sit navn i tegningen.

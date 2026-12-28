@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.29.1
+Released 2026-12-28
+- The welcome page tells what Module Draw can do now, layout drawings and tracks on modules included, and links to a new page, *Why Module Draw?*
+
 ## Release 0.29.0
 Released 2026-12-28
 - **Module groups**: modules that follow each other in a line, e.g. those of a station, can be made a group with a name. Move or turn around any of them, and the whole group follows as one piece. A group has a row of its own in *Lines*, and a coloured band and its name in the drawing.
