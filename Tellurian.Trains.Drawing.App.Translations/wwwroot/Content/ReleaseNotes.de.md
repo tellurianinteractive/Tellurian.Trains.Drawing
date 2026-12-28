@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.30.1
+Veröffentlicht am 2026-12-28
+- **Kopfstück hinzufügen** im Bereich *Umriss* macht die ausgewählte Linie des Umrisses zum Kopfstück, von Ecke zu Ecke, statt nach Lage und Breite zu fragen. Für ein schmaleres Kopfstück füge zuerst Ecken hinzu, wo es anfangen und enden soll.
+- Ein Kopfstück, das verschoben oder breiter gemacht wird, bleibt an der Ecke stehen, an der seine Linie endet, und kann so nicht mehr außerhalb des Modulumrisses landen.
+
 ## Version 0.30.0
 Veröffentlicht am 2026-12-28
 - **Berichte ▸ Module nach verantwortlicher Person** ersetzt *Module nach Besitzer*: Der Bericht ist nach der Person gruppiert, die die Module zum Treffen mitbringt, und das ist nicht immer der Besitzer. Die Besitzer stehen bei jedem Modul.

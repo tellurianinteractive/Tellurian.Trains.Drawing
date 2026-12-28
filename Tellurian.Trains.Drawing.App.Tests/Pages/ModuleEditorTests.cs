@@ -380,8 +380,9 @@ public sealed class ModuleEditorTests
         Assert.AreEqual(50, Measure.PointToSegment(copy[0], before[0], before[1]), 1e-6, "A new track 50 mm from it.");
     }
 
-    // The outline drawn by hand: a corner put on the upper side and typed 50 mm higher, and an end plate put on the side,
-    // which gets an end profile in the Ends pane though the module, drawn by hand now, isn't redrawn.
+    // The work order for a new end: a line of the outline is selected, made an end plate, given an end profile in the Ends
+    // pane, though the module, drawn by hand now, isn't redrawn, and a track is drawn from it. Then a corner is put on the
+    // lower side and typed 50 mm higher.
     [TestMethod]
     public void OutlineGetsACornerAndAnEndPlateOnASide()
     {
@@ -396,7 +397,8 @@ public sealed class ModuleEditorTests
         Click(page, Point.Lerp(corners[0], corners[1], 0.3));
         Assert.IsNotNull(page.Find(".outline-pane #add-outline-corner"), "The line is selected.");
         page.Find("#add-end-plate").Click();
-        Assert.HasCount(3, editor.Current!.Module.Drawing.EndPlates, "An end plate in the middle of the side.");
+        Assert.HasCount(3, editor.Current!.Module.Drawing.EndPlates, "The selected line is an end plate.");
+        Assert.AreEqual(corners[0].DistanceTo(corners[1]), editor.Current!.Module.Drawing.EndPlates[^1].Width, TestTolerance.Precision, "From corner to corner.");
 
         var plateId = editor.Current!.Module.Drawing.EndPlates[^1].Id;
         page.Find($"#end-profile-plate-{plateId}").Change(B96.Id.ToString());
@@ -409,6 +411,19 @@ public sealed class ModuleEditorTests
         page.Find("#undo").Click();
         Assert.HasCount(1, editor.Current!.Module.Drawing.ExitsOn(plateId));
 
+        page.Find("#tool-track").Click();
+        var profileTrack = ModuleGeometry.TrackPositions(editor.Current!.Module.Drawing.ExitsOn(plateId).Single(), B96).Single().Position;
+        var plate = editor.Current!.Module.Drawing.EndPlate(plateId)!;
+        Click(page, profileTrack);
+        Click(page, plate.Pose.Advanced(-100).Position);
+        Press(page, "Enter");
+        var track = Tellurian.Trains.Drawing.Editing.Modules.ModuleTrackPlan.Points(editor.Current!.Module.Drawing.TrackElements[^1]);
+        Assert.AreEqual(0, profileTrack.DistanceTo(track[0]), TestTolerance.Precision, "The track is drawn from the new end's track.");
+
+        // The other long side gets a corner.
+        side = Enumerable.Range(0, editor.Current!.Module.Drawing.Sides.Count).MinBy(i => Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(editor.Current!.Module.Drawing, i).Average(p => p.Y));
+        corners = Tellurian.Trains.Drawing.Editing.Modules.ModuleOutline.Corners(editor.Current!.Module.Drawing, side);
+        page.Find("#tool-outline").Click();
         Click(page, Point.Lerp(corners[0], corners[1], 0.1));
         page.Find("#add-outline-corner").Click();
         var y = page.Find("#outline-corner-y");

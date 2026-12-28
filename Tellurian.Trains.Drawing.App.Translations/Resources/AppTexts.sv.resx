@@ -297,8 +297,7 @@
   <data name="DeleteOutlineCorner" xml:space="preserve"><value>Ta bort hörn</value></data>
   <data name="AddOutlineCorner" xml:space="preserve"><value>Lägg till hörn</value></data>
   <data name="AddEndPlate" xml:space="preserve"><value>Lägg till ändplatta</value></data>
-  <data name="EndPlateAlong" xml:space="preserve"><value>Mitten från linjens början</value></data>
-  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Var på linjen ändplattans mitt är, i mm från linjens början; dess mitt om du inte anger något annat.</value></data>
+  <data name="AddEndPlateHelp" xml:space="preserve"><value>Gör den markerade linjen till en ändplatta, från hörn till hörn. För en smalare platta lägger du först till hörn där den ska börja och sluta.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Spårplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Total spårlängd {0} mm</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spår möts, men inte som en växel</value></data>
@@ -339,7 +338,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>marklinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>kontur</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>hål för styrpinnar</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Markera en linje för att lägga ett hörn eller en ändplatta på den; dra ett hörn, eller skriv dess läge, för att forma modulen. En sektionsgräns måste passa den nya konturen.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Markera en linje för att lägga ett hörn på den eller göra den till en ändplatta; dra ett hörn, eller skriv dess läge, för att forma modulen. En sektionsgräns måste passa den nya konturen.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicka på markytans punkter från vänster till höger; tryck Enter för att avsluta. Den ersätter den gamla marklinjen.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicka där ett skruvhål ska sitta; det fästs mot kanter, andra hål och rutnätet.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klicka där ett spår ska ligga; dess RÖK ligger alltid på RÖK-linjen.</value></data>

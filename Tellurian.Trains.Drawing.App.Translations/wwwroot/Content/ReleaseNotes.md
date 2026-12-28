@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.30.1
+Released 2026-12-28
+- **Add end plate** in the *Outline* pane makes the selected line of the outline the end plate, from corner to corner, instead of asking for a position and a width. For a narrower plate, first add corners where it is to start and end.
+- An end plate that is moved or made wider stops at the corner where its line ends, so it can no longer end up outside the module's outline.
+
 ## Release 0.30.0
 Released 2026-12-28
 - **Reports ▸ Modules by responsible person** replaces *Modules by owner*: it is grouped by the person who brings the modules to the meeting, who isn't always the owner. The owners are shown for each module.

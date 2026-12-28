@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.30.1
+Utgiven 2026-12-28
+- **Lägg till ändplatta** i panelen *Kontur* gör den markerade linjen i konturen till ändplatta, från hörn till hörn, i stället för att fråga efter läge och bredd. För en smalare platta lägger du först till hörn där den ska börja och sluta.
+- En ändplatta som flyttas eller görs bredare stannar vid hörnet där dess linje slutar, så den kan inte längre hamna utanför modulens kontur.
+
 ## Version 0.30.0
 Utgiven 2026-12-28
 - **Rapporter ▸ Moduler per ansvarig person** ersätter *Moduler per ägare*: den grupperas per person som tar med modulerna till träffen, vilket inte alltid är ägaren. Ägarna visas för varje modul.

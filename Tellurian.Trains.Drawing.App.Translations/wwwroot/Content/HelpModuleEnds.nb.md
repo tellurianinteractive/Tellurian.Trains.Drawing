@@ -24,7 +24,7 @@ Hver ende har en bokstav, A, B, C …, som står ved den inne i modulen og vises
 
 Klikk på en endeplate i tegningen for å velge den; hjørnene får håndtak.
 
-- Dra platen for å flytte den langs linjen sin, eller bruk piltastene. Dra et av hjørnene for å gjøre den bredere eller smalere på den siden; hjørnene fester seg til omrissets hjørner. **Endeplatens bredde** gjør den så bred som du skriver, og den beholder midten sin.
+- Dra platen for å flytte den langs linjen sin, eller bruk piltastene. Dra et av hjørnene for å gjøre den bredere eller smalere på den siden; hjørnene fester seg til omrissets hjørner. **Endeplatens bredde** gjør den så bred som du skriver, og den beholder midten sin. Der omrisset fortsetter rett fram ved siden av platen, stopper platen ved hjørnet der den linjen slutter.
 - Sidene som møter platen, følger hjørnene, og endene blir værende der sporene når den, så endeprofilene beholder plassen sin ved sporene.
 - Bare en plate som møtes av rette sider, kan flyttes eller gjøres bredere; en plate mellom buede sider blir der den er.
 - **Slett endeplaten**, eller Delete-tasten, fjerner den valgte platen og endene på den: modulens side går rett over der den var. Sporene blir værende slik de er tegnet. En moduls siste endeplate kan ikke slettes.

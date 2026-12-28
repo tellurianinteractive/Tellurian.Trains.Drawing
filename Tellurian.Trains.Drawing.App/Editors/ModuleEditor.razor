@@ -445,14 +445,7 @@
                         <p class="detail" id="outline-line-length">@T.Format("TrackPartLength", Mm(length))</p>
                         <div class="pane-buttons">
                             <button type="button" id="add-outline-corner" @onclick="() => AddOutlineCorner(line)">@T["AddOutlineCorner"]</button>
-                        </div>
-                        <h3>@T["AddEndPlate"]</h3>
-                        <div class="property-grid">
-                            <NumberField Id="end-plate-along" Label="@T["EndPlateAlong"]" Help="@T.Help("EndPlateAlong")" Value="_plateAlong ?? length / 2" Min="0" InvalidText="@T["InvalidNumber"]" ValueChanged="v => _plateAlong = v" />
-                            <NumberField Id="end-plate-width" Label="@T["Width"]" Value="_plateWidth" Min="1" InvalidText="@T["InvalidNumber"]" ValueChanged="v => _plateWidth = v" />
-                        </div>
-                        <div class="pane-buttons">
-                            <button type="button" id="add-end-plate" @onclick="() => AddEndPlate(line, length)">@T["AddEndPlate"]</button>
+                            <button type="button" id="add-end-plate" title="@T["AddEndPlateHelp"]" @onclick="() => AddEndPlate(line)">@T["AddEndPlate"]</button>
                         </div>
                     }
                     <p class="pane-help">@T["OutlineHelp"]</p>
@@ -722,12 +715,6 @@ else
     /// <summary>The selected line of the outline, if one is.</summary>
     private ModuleItem? SelectedSideLine => _selection.Items.Where(i => i.Kind == ModuleItemKind.SideLine).Select(i => (ModuleItem?)i).FirstOrDefault();
 
-    /// <summary>Where along the selected line a new end plate's middle is, mm; its middle until the user says.</summary>
-    private double? _plateAlong;
-
-    /// <summary>The width of a new end plate, mm.</summary>
-    private double _plateWidth = 500;
-
     private void MoveOutlineCorner(ModuleItem corner, Point shown) =>
         Apply(ModuleOutline.MoveCorner(corner.Joint, corner.Point, ModuleCoordinates.FromShown(_document!.Current, shown, _corner)));
 
@@ -744,12 +731,11 @@ else
         _selection.Select(ModuleItem.OfSideCorner(line.Joint, line.Point + 1));
     }
 
-    /// <summary>Puts an end plate on the line; it gets its end profile in the Ends pane.</summary>
-    private void AddEndPlate(ModuleItem line, double length)
+    /// <summary>Makes the line an end plate; it gets its end profile in the Ends pane.</summary>
+    private void AddEndPlate(ModuleItem line)
     {
         _selection.Clear();
-        Apply(ModuleOutline.AddEndPlate(line.Joint, line.Point, _plateAlong ?? length / 2, _plateWidth));
-        _plateAlong = null;
+        Apply(ModuleOutline.AddEndPlate(line.Joint, line.Point));
     }
 
     /// <summary>The track of the selection, if it is one track or points of one track.</summary>
@@ -1029,7 +1015,6 @@ else
         // The outline's items and the others aren't selected together.
         if ((tool == ModuleTool.Outline) != _scene.IsDrawingOutline) _selection.Clear();
         _scene.IsDrawingOutline = tool == ModuleTool.Outline;
-        _plateAlong = null;
         _jointPreview = null;
         _activeTool = tool;
     }

@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.30.1
+Udgivet 2026-12-28
+- **Tilføj endeplade** i panelet *Omrids* gør den markerede linje i omridset til endeplade, fra hjørne til hjørne, i stedet for at spørge om placering og bredde. Til en smallere plade tilføjer du først hjørner, hvor den skal begynde og slutte.
+- En endeplade, der flyttes eller gøres bredere, stopper ved hjørnet, hvor dens linje slutter, så den ikke længere kan havne uden for modulets omrids.
+
 ## Version 0.30.0
 Udgivet 2026-12-28
 - **Rapporter ▸ Moduler pr. ansvarlig person** erstatter *Moduler pr. ejer*: den grupperes efter den person, der tager modulerne med til træffet, og det er ikke altid ejeren. Ejerne vises for hvert modul.

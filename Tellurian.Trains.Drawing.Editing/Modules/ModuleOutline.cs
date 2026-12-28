@@ -5,7 +5,7 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 
 /// <summary>
 /// The commands that draw a module's outline as a polygon (spec MD-22): move, insert and delete the corners of its sides,
-/// and put an end plate on a straight line of a side. A side runs from one end plate's corner to the next; its corners in
+/// and make a straight line of a side an end plate. A side runs from one end plate's corner to the next; its corners in
 /// between are the ends of its lines, and a corner between two straight lines can be moved, while the ends of an arc stay.
 /// A side changed by hand is drawn by hand (<see cref="SideMode.Custom"/>), so the module is no longer redrawn from its
 /// template. The sections are cut again from the new outline; a change that a section divider doesn't fit is refused.
@@ -33,7 +33,7 @@ public static class ModuleOutline
         return corner > 0 && corner < steps.Count && steps[corner - 1] is LineStep && steps[corner] is LineStep;
     }
 
-    /// <summary>Whether line <paramref name="line"/> of side <paramref name="side"/> is straight, so a corner or an end plate can be put on it.</summary>
+    /// <summary>Whether line <paramref name="line"/> of side <paramref name="side"/> is straight, so a corner can be put on it, or it can be made an end plate.</summary>
     public static bool IsStraight(ModuleDrawing drawing, int side, int line)
     {
         ArgumentNullException.ThrowIfNull(drawing);
@@ -82,27 +82,26 @@ public static class ModuleOutline
         });
 
     /// <summary>
-    /// Puts an end plate <paramref name="width"/> mm wide on straight line <paramref name="line"/> of side
-    /// <paramref name="side"/>, its middle <paramref name="along"/> mm from the line's start: the side becomes two, with the
-    /// plate between them, facing out of the module. The plate has no end profile yet; it gets one in the Ends pane. Zones
-    /// attached to the side keep to its first part. Nothing changes when the plate doesn't fit on the line.
+    /// Makes straight line <paramref name="line"/> of side <paramref name="side"/> an end plate, from corner to corner, so the
+    /// plate is always a part of the outline: the side becomes two, with the plate between them, facing out of the module. A
+    /// line that begins or ends its side makes the new plate meet the next one at their corners, with a side without length
+    /// between them. The plate has no end profile yet; it gets one in the Ends pane. Zones attached to the side keep to the
+    /// longer of their parts beside the plate.
     /// </summary>
-    public static IEditCommand<ModuleFileContent> AddEndPlate(int side, int line, double along, double width) =>
+    public static IEditCommand<ModuleFileContent> AddEndPlate(int side, int line) =>
         new EditCommand<ModuleFileContent>("Add end plate", content =>
         {
             var drawing = content.Module.Drawing;
-            if (!IsStraight(drawing, side, line) || width <= 0) return content;
+            if (!IsStraight(drawing, side, line)) return content;
             var corners = Corners(drawing, side);
-            var (a, b) = (corners[line], corners[line + 1]);
-            var length = a.DistanceTo(b);
-            if (along - width / 2 < Tolerance.Length || along + width / 2 > length - Tolerance.Length) return content;
-            var direction = (b - a).Normalized;
-            var (left, right) = (a + direction * (along - width / 2), a + direction * (along + width / 2));
             // Walking counter-clockwise, the outside is on the right; seen from outside, the plate's left corner comes first.
+            var (left, right) = (corners[line], corners[line + 1]);
+            var width = left.DistanceTo(right);
+            if (width < Tolerance.Written) return content;
             var plate = new ModuleEndPlate
             {
                 Id = drawing.EndPlates.Select(p => p.Id).DefaultIfEmpty().Max() + 1,
-                Pose = new Pose(Point.Lerp(left, right, 0.5), (-direction.LeftNormal).Direction),
+                Pose = new Pose(Point.Lerp(left, right, 0.5), (-(right - left).Normalized.LeftNormal).Direction),
                 Width = width,
             };
             var old = drawing.Sides[side];
@@ -112,24 +111,30 @@ public static class ModuleOutline
                 s.ToPlate = plate.Id;
                 s.ToExit = null;
                 s.Mode = SideMode.Custom;
-                s.Path = new PathDrawing { Start = old.Path.Start, Steps = [.. steps.Take(line), new LineStep(left)] };
+                s.Path = new PathDrawing { Start = old.Path.Start, Steps = line == 0 ? [new LineStep(left)] : [.. steps.Take(line)] };
             });
             var second = old.With(s =>
             {
                 s.FromPlate = plate.Id;
                 s.FromExit = null;
                 s.Mode = SideMode.Custom;
-                s.Path = new PathDrawing { Start = right, Steps = [new LineStep(b), .. steps.Skip(line + 1)] };
+                s.Path = new PathDrawing { Start = right, Steps = line == steps.Count - 1 ? [new LineStep(right)] : [.. steps.Skip(line + 1)] };
             });
-            var firstLength = first.Path.ToPath().Length;
-            SideAttachment? Moved(SideAttachment? attachment) => attachment switch
+            var plateStart = first.Path.ToPath().Length;
+            var plateEnd = plateStart + width;
+            var sideEnd = old.Path.ToPath().Length;
+            SideAttachment? Moved(SideAttachment? attachment)
             {
-                null => null,
-                { SideIndex: var i } when i > side => attachment with { SideIndex = i + 1 },
-                { SideIndex: var i } when i == side && attachment.From >= firstLength => null,
-                { SideIndex: var i } when i == side && attachment.To is { } to && to > firstLength => attachment with { To = firstLength },
-                _ => attachment,
-            };
+                if (attachment is null || attachment.SideIndex < side) return attachment;
+                if (attachment.SideIndex > side) return attachment with { SideIndex = attachment.SideIndex + 1 };
+                var to = attachment.To ?? sideEnd;
+                var before = Math.Min(to, plateStart) - attachment.From;
+                var after = to - Math.Max(attachment.From, plateEnd);
+                if (Math.Max(before, after) < Tolerance.Written) return null;
+                return before >= after
+                    ? attachment with { To = Math.Min(to, plateStart) }
+                    : attachment with { SideIndex = side + 1, From = Math.Max(attachment.From, plateEnd) - plateEnd, To = attachment.To is null ? null : to - plateEnd };
+            }
             var changed = drawing.With(d =>
             {
                 d.EndPlates = [.. d.EndPlates, plate];
@@ -151,7 +156,38 @@ public static class ModuleOutline
             (s.FromPlate != plateId || s.Path.Steps is [LineStep, ..]) && (s.ToPlate != plateId || s.Path.Steps is [.., LineStep]));
     }
 
-    /// <summary>Makes end plate <paramref name="plateId"/> <paramref name="width"/> mm wide, keeping its middle.</summary>
+    /// <summary>
+    /// How far end plate <paramref name="plate"/>'s left and right corners can go outwards along its line: to the corner where
+    /// the line ends, when the outline goes on straight beside the plate, or not at all where it meets another plate. Beyond
+    /// that the outline would fold back on itself, with the plate outside it. Without limit where the outline turns at the
+    /// plate's corner, since it then follows the corner.
+    /// </summary>
+    private static (double Left, double Right) RoomBeside(ModuleDrawing drawing, ModuleEndPlate plate)
+    {
+        var (left, right) = (double.PositiveInfinity, double.PositiveInfinity);
+        for (var i = 0; i < drawing.Sides.Count; i++)
+        {
+            var corners = Corners(drawing, i);
+            if (corners.Count < 2) continue;
+            if (drawing.Sides[i].FromPlate == plate.Id) right = Room(corners[0], corners[1], plate.Pose.Left);
+            if (drawing.Sides[i].ToPlate == plate.Id) left = Room(corners[^1], corners[^2], -plate.Pose.Left);
+        }
+        return (left, right);
+
+        static double Room(Point corner, Point next, Vector outwards)
+        {
+            var length = corner.DistanceTo(next);
+            if (length < Tolerance.Written) return 0;
+            var along = (next - corner).Dot(outwards);
+            var isStraightOn = along > 0 && corner.DistanceTo(next - outwards * along) < Tolerance.Written;
+            return isStraightOn ? length : double.PositiveInfinity;
+        }
+    }
+
+    /// <summary>
+    /// Makes end plate <paramref name="plateId"/> <paramref name="width"/> mm wide, keeping its middle, but no wider on
+    /// either side than to the corner where its line ends (<see cref="RoomBeside"/>).
+    /// </summary>
     public static IEditCommand<ModuleFileContent> SetEndPlateWidth(int plateId, double width) =>
         new EditCommand<ModuleFileContent>("Change end plate width", content =>
             content.Module.Drawing.EndPlate(plateId) is { } plate && WithEndPlateChanged(content, plateId, (plate.Width - width) / 2, (width - plate.Width) / 2) is { } changed ? changed : content);
@@ -170,6 +206,11 @@ public static class ModuleOutline
                 if (result.Module.Drawing.EndPlate(plateItems.Key) is not { } plate) continue;
                 var along = offset.Dot(plate.Pose.Left);
                 var whole = plateItems.Any(i => i.Kind == ModuleItemKind.EndPlate);
+                if (whole)
+                {
+                    var room = RoomBeside(result.Module.Drawing, plate);
+                    along = Math.Max(-room.Left, Math.Min(room.Right, along));
+                }
                 var left = whole || plateItems.Contains(ModuleItem.OfPlateCorner(plate.Id, 0)) ? along : 0;
                 var right = whole || plateItems.Contains(ModuleItem.OfPlateCorner(plate.Id, 1)) ? along : 0;
                 result = WithEndPlateChanged(result, plate.Id, left, right) ?? result;
@@ -181,13 +222,15 @@ public static class ModuleOutline
     /// The content with end plate <paramref name="plateId"/>'s left corner moved <paramref name="leftMove"/> mm and its right
     /// corner <paramref name="rightMove"/> mm along it (towards <see cref="Pose.Left"/>): the sides that meet it start or end
     /// at its new corners, a line that gets no length is left out, things attached to a side keep their place, and its ends
-    /// keep theirs, a new offset on the plate. Null when the plate can't be changed or gets no width, or the outline can't be
+    /// keep theirs, a new offset on the plate. A corner stops where the plate's line ends (<see cref="RoomBeside"/>). Null when the plate can't be changed or gets no width, or the outline can't be
     /// used.
     /// </summary>
     private static ModuleFileContent? WithEndPlateChanged(ModuleFileContent content, int plateId, double leftMove, double rightMove)
     {
         var drawing = content.Module.Drawing;
         if (drawing.EndPlate(plateId) is not { } plate || !CanChangeEndPlate(drawing, plateId)) return null;
+        var room = RoomBeside(drawing, plate);
+        (leftMove, rightMove) = (Math.Max(leftMove, -room.Left), Math.Min(rightMove, room.Right));
         var width = plate.Width + rightMove - leftMove;
         if (width < Tolerance.Written || Math.Abs(leftMove) + Math.Abs(rightMove) < Tolerance.Length) return null;
         var shift = (leftMove + rightMove) / 2;
@@ -281,12 +324,14 @@ public static class ModuleOutline
         var (first, second) = (drawing.Sides[before], drawing.Sides[after]);
         var firstLength = first.Path.ToPath().Length;
         var across = Corners(first.Path)[^1].DistanceTo(second.Path.Start);
+        // A side without length, where the plate met another one at their corners, adds no line.
+        static IEnumerable<PathStep> StepsOf(ModuleSide side) => side.Path.ToPath().Length < Tolerance.Written ? [] : side.Path.Steps;
         var joined = first.With(s =>
         {
             s.ToPlate = second.ToPlate;
             s.ToExit = second.ToExit;
             s.Mode = SideMode.Custom;
-            s.Path = new PathDrawing { Start = first.Path.Start, Steps = [.. first.Path.Steps, new LineStep(second.Path.Start), .. second.Path.Steps] };
+            s.Path = new PathDrawing { Start = first.Path.Start, Steps = [.. StepsOf(first), new LineStep(second.Path.Start), .. StepsOf(second)] };
         });
         // The joined side takes the first one's place; the second one's is taken out.
         int NewIndex(int old) => old == after ? NewIndex(before) : old > after ? old - 1 : old;

@@ -24,7 +24,7 @@ Hver ende har et bogstav, A, B, C …, der står ved den inde i modulet og vises
 
 Klik på en endeplade i tegningen for at vælge den; dens hjørner får håndtag.
 
-- Træk pladen for at flytte den langs sin linje, eller brug piletasterne. Træk et af dens hjørner for at gøre den bredere eller smallere i den side; hjørnerne fanges af omridsets hjørner. **Endepladens bredde** gør den så bred, som du skriver, og den beholder sin midte.
+- Træk pladen for at flytte den langs sin linje, eller brug piletasterne. Træk et af dens hjørner for at gøre den bredere eller smallere i den side; hjørnerne fanges af omridsets hjørner. **Endepladens bredde** gør den så bred, som du skriver, og den beholder sin midte. Hvor omridset fortsætter lige ud ved siden af pladen, stopper pladen ved hjørnet, hvor den linje slutter.
 - Siderne, der møder pladen, følger dens hjørner, og dens ender bliver, hvor sporene når den, så dens endeprofiler beholder deres plads ved sporene.
 - Kun en plade, som mødes af lige sider, kan flyttes eller gøres bredere; en plade mellem buede sider bliver, hvor den er.
 - **Slet endepladen**, eller Delete-tasten, fjerner den valgte plade og dens ender: modulets side går lige hen over, hvor den var. Sporene bliver, som de er tegnet. Et moduls sidste endeplade kan ikke slettes.

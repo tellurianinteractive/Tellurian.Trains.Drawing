@@ -297,8 +297,7 @@
   <data name="DeleteOutlineCorner" xml:space="preserve"><value>Delete corner</value></data>
   <data name="AddOutlineCorner" xml:space="preserve"><value>Add corner</value></data>
   <data name="AddEndPlate" xml:space="preserve"><value>Add end plate</value></data>
-  <data name="EndPlateAlong" xml:space="preserve"><value>Middle from the line's start</value></data>
-  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Where on the line the end plate's middle is, in mm from the line's start; its middle unless you give another.</value></data>
+  <data name="AddEndPlateHelp" xml:space="preserve"><value>Makes the selected line an end plate, from corner to corner. For a narrower plate, first add corners where it is to start and end.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Track plan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Total track length {0} mm</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Three tracks meet, but not as a turnout</value></data>
@@ -339,7 +338,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>ground line</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>outline</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>guide pin holes</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Select a line to put a corner or an end plate on it; drag a corner, or type its position, to shape the module. A section divider has to fit the new outline.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Select a line to put a corner on it or make it an end plate; drag a corner, or type its position, to shape the module. A section divider has to fit the new outline.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Click the points of the landscape surface from left to right; press Enter to finish. It replaces the old ground line.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Click where a screw hole goes; it snaps to edges, other holes and the grid.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Click where a track goes; its rail top is always at the rail-top line.</value></data>

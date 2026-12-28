@@ -3,8 +3,8 @@ using Tellurian.Trains.Drawing.Editing.Modules;
 namespace Tellurian.Trains.Drawing.Editing.Tests;
 
 /// <summary>
-/// A module's outline drawn as a polygon (spec MD-22): corners on its sides moved, added and deleted, and end plates put on
-/// a straight line of a side, on a 1000 mm straight module with 500 mm end plates.
+/// A module's outline drawn as a polygon (spec MD-22): corners on its sides moved, added and deleted, and a
+/// straight line of a side made an end plate, on a 1000 mm straight module with 500 mm end plates.
 /// </summary>
 [TestClass]
 public sealed class ModuleOutlineTests
@@ -112,31 +112,133 @@ public sealed class ModuleOutlineTests
         Assert.AreSame(content, ModuleOutline.MoveCorner(side, 1, corner + new Vector(0, 100)).Apply(content));
     }
 
-    // A 300 mm end plate in the middle of the upper side: the side becomes two with the plate between, facing out.
-    [TestMethod]
-    public void EndPlateIsPutOnAStraightLineOfASide()
+    /// <summary>
+    /// The content with corners on the upper side that make its line 1 the middle <paramref name="width"/> mm of it.
+    /// </summary>
+    private static ModuleFileContent WithMiddleLine(ModuleFileContent content, double width)
     {
-        var content = Straight();
+        var side = UpperSide(content);
+        var ends = ModuleOutline.Corners(content.Module.Drawing, side);
+        var (middle, half) = (Point.Lerp(ends[0], ends[1], 0.5), (ends[1] - ends[0]).Normalized * (width / 2));
+        content = ModuleOutline.InsertCorner(side, 0).Apply(content);
+        content = ModuleOutline.MoveCorner(side, 1, middle - half).Apply(content);
+        content = ModuleOutline.InsertCorner(side, 1).Apply(content);
+        return ModuleOutline.MoveCorner(side, 2, middle + half).Apply(content);
+    }
+
+    /// <summary>The end plate's corners are on the outline, and the module is on its inner side.</summary>
+    private static void AssertPlateIsOnOutline(ModuleFileContent content, ModuleEndPlate plate, ModuleFileContent original)
+    {
+        var outline = new Polyline(ModuleJoints.Outline(original)!.Tessellate().Points, isClosed: true);
+        foreach (var corner in new[] { plate.LeftCorner, plate.RightCorner })
+            Assert.AreEqual(0, Measure.PointToPolyline(corner, outline), Precision, "The plate is a part of the outline.");
+        Assert.IsFalse(outline.Contains(plate.Pose.Advanced(10).Position), "It faces out of the module.");
+        Assert.AreEqual(Area(original), Area(content), 1e-6, "The outline is the same shape.");
+        Assert.IsEmpty(ModuleGeometry.OutlineLinesWithoutLength(content.Module.Drawing));
+    }
+
+    // The 300 mm line in the middle of the upper side: the side becomes two with the plate between, facing out.
+    [TestMethod]
+    public void SelectedLineBecomesTheEndPlate()
+    {
+        var content = WithMiddleLine(Straight(), 300);
         var side = UpperSide(content);
         var corners = ModuleOutline.Corners(content.Module.Drawing, side);
-        var length = corners[0].DistanceTo(corners[1]);
 
-        content = ModuleOutline.AddEndPlate(side, 0, length / 2, 300).Apply(content);
+        content = ModuleOutline.AddEndPlate(side, 1).Apply(content);
 
         var drawing = content.Module.Drawing;
         Assert.HasCount(3, drawing.EndPlates);
         Assert.HasCount(3, drawing.Sides);
         var plate = drawing.EndPlates[^1];
         Assert.AreEqual(300, plate.Width, Precision);
-        Assert.IsFalse(new Polyline(ModuleJoints.Outline(content)!.Tessellate().Points, isClosed: true).Contains(plate.Pose.Advanced(10).Position), "It faces out of the module.");
-        Assert.AreEqual(Area(Straight()), Area(content), 1e-6, "The outline is the same shape.");
+        Assert.AreEqual(0, corners[1].DistanceTo(plate.LeftCorner), Precision);
+        Assert.AreEqual(0, corners[2].DistanceTo(plate.RightCorner), Precision);
+        AssertPlateIsOnOutline(content, plate, Straight());
+    }
+
+    // The whole upper side: the plate meets the module's other plates at their corners. Deleted, the side is as it was.
+    [TestMethod]
+    public void WholeSideBecomesAnEndPlateAndASideAgain()
+    {
+        var original = Straight();
+        var side = UpperSide(original);
+        var corners = ModuleOutline.Corners(original.Module.Drawing, side);
+
+        var content = ModuleOutline.AddEndPlate(side, 0).Apply(original);
+
+        var plate = content.Module.Drawing.EndPlates[^1];
+        Assert.AreEqual(corners[0].DistanceTo(corners[1]), plate.Width, Precision);
+        AssertPlateIsOnOutline(content, plate, original);
+        Assert.AreSame(content, ModuleOutline.MoveEndPlates([ModuleItem.OfPlate(plate.Id)], plate.Pose.Left * 50).Apply(content), "It has nowhere to go.");
+
+        content = ModuleOutline.DeleteEndPlates([ModuleItem.OfPlate(plate.Id)]).Apply(content);
+        Assert.HasCount(2, ModuleOutline.Corners(content.Module.Drawing, UpperSide(content)));
+        Assert.AreEqual(Area(original), Area(content), 1e-6);
+    }
+
+    // The back edge left by a deleted end plate is made an end plate again.
+    [TestMethod]
+    public void BackEdgeBecomesAnEndPlate()
+    {
+        var original = Straight();
+        var deleted = original.Module.Drawing.EndPlates[1];
+        var content = ModuleOutline.DeleteEndPlates([ModuleItem.OfPlate(deleted.Id)]).Apply(original);
+
+        content = ModuleOutline.AddEndPlate(0, 1).Apply(content);
+
+        var plate = content.Module.Drawing.EndPlates[^1];
+        Assert.AreEqual(0, deleted.LeftCorner.DistanceTo(plate.LeftCorner), Precision);
+        Assert.AreEqual(0, deleted.RightCorner.DistanceTo(plate.RightCorner), Precision);
+        AssertPlateIsOnOutline(content, plate, original);
     }
 
     [TestMethod]
-    public void EndPlateThatDoesntFitIsNotPut()
+    [DataRow(10000)]
+    [DataRow(-10000)]
+    public void MovedPlateStopsWhereItsLineEnds(double distance)
     {
-        var content = Straight();
-        Assert.AreSame(content, ModuleOutline.AddEndPlate(UpperSide(content), 0, 50, 300).Apply(content));
+        var original = Straight();
+        var content = WithMiddleLine(original, 300);
+        content = ModuleOutline.AddEndPlate(UpperSide(content), 1).Apply(content);
+        var plate = content.Module.Drawing.EndPlates[^1];
+
+        content = ModuleOutline.MoveEndPlates([ModuleItem.OfPlate(plate.Id)], plate.Pose.Left * distance).Apply(content);
+
+        var moved = content.Module.Drawing.EndPlates[^1];
+        Assert.AreEqual(300, moved.Width, Precision, "It keeps its width.");
+        Assert.AreEqual(350, plate.Pose.Position.DistanceTo(moved.Pose.Position), 0.1, "It stops at the corner.");
+        AssertPlateIsOnOutline(content, moved, original);
+    }
+
+    [TestMethod]
+    public void WidenedPlateStopsWhereItsLineEnds()
+    {
+        var original = Straight();
+        var content = WithMiddleLine(original, 300);
+        content = ModuleOutline.AddEndPlate(UpperSide(content), 1).Apply(content);
+
+        content = ModuleOutline.SetEndPlateWidth(content.Module.Drawing.EndPlates[^1].Id, 5000).Apply(content);
+
+        var plate = content.Module.Drawing.EndPlates[^1];
+        Assert.AreEqual(1000, plate.Width, 0.1);
+        AssertPlateIsOnOutline(content, plate, original);
+    }
+
+    // A public side after the plate stays where it is, on the second of the two sides.
+    [TestMethod]
+    public void ZoneBesideTheNewPlateKeepsItsPlace()
+    {
+        var content = WithMiddleLine(Straight(), 300);
+        var side = UpperSide(content);
+        content = content with { Module = content.Module.With(m => m.Drawing = m.Drawing.With(d => d.PublicSides = [new PublicSide { Attachment = new SideAttachment { SideIndex = side, From = 700, To = 900 } }])) };
+
+        content = ModuleOutline.AddEndPlate(side, 1).Apply(content);
+
+        var attachment = content.Module.Drawing.PublicSides.Single().Attachment;
+        Assert.AreEqual(side + 1, attachment.SideIndex);
+        Assert.AreEqual(50, attachment.From, 0.1);
+        Assert.AreEqual(250, attachment.To!.Value, 0.1);
     }
 
     // The new plate gets an end profile in the Ends pane, though the module, drawn by hand now, isn't redrawn: the exit is
@@ -144,10 +246,8 @@ public sealed class ModuleOutlineTests
     [TestMethod]
     public void EndPlateOnASideGetsAnEndProfileWithoutRedrawing()
     {
-        var content = Straight();
-        var side = UpperSide(content);
-        var length = ModuleOutline.Corners(content.Module.Drawing, side) is var c ? c[0].DistanceTo(c[1]) : 0;
-        content = ModuleOutline.AddEndPlate(side, 0, length / 2, 600).Apply(content);
+        var content = WithMiddleLine(Straight(), 600);
+        content = ModuleOutline.AddEndPlate(UpperSide(content), 1).Apply(content);
         var plateId = content.Module.Drawing.EndPlates[^1].Id;
         var profile = Catalogue.FindEndProfile(Profile, "H0")!;
 

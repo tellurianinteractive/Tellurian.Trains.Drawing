@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.30.1
+Utgitt 2026-12-28
+- **Legg til endeplate** i panelet *Omriss* gjør den merkede linjen i omrisset til endeplate, fra hjørne til hjørne, i stedet for å spørre om plassering og bredde. For en smalere plate legger du først til hjørner der den skal begynne og slutte.
+- En endeplate som flyttes eller gjøres bredere, stopper ved hjørnet der linjen dens slutter, så den ikke lenger kan havne utenfor modulens omriss.
+
 ## Versjon 0.30.0
 Utgitt 2026-12-28
 - **Rapporter ▸ Moduler per ansvarlig person** erstatter *Moduler per eier*: den grupperes etter personen som tar med modulene til treffet, og det er ikke alltid eieren. Eierne vises for hver modul.

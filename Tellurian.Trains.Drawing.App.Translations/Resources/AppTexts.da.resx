@@ -297,8 +297,7 @@
   <data name="DeleteOutlineCorner" xml:space="preserve"><value>Slet hjørne</value></data>
   <data name="AddOutlineCorner" xml:space="preserve"><value>Tilføj hjørne</value></data>
   <data name="AddEndPlate" xml:space="preserve"><value>Tilføj endeplade</value></data>
-  <data name="EndPlateAlong" xml:space="preserve"><value>Midten fra linjens start</value></data>
-  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Hvor på linjen endepladens midte er, i mm fra linjens start; dens midte, hvis du ikke angiver andet.</value></data>
+  <data name="AddEndPlateHelp" xml:space="preserve"><value>Gør den markerede linje til en endeplade, fra hjørne til hjørne. Til en smallere plade tilføjer du først hjørner, hvor den skal begynde og slutte.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Sporplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Samlet sporlængde {0} mm</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Tre spor mødes, men ikke som et sporskifte</value></data>
@@ -339,7 +338,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>terrænlinje</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>omrids</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>huller til styrestifter</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Markér en linje for at sætte et hjørne eller en endeplade på den; træk et hjørne, eller skriv dets placering, for at forme modulet. En sektionsgrænse skal passe til det nye omrids.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Markér en linje for at sætte et hjørne på den eller gøre den til en endeplade; træk et hjørne, eller skriv dets placering, for at forme modulet. En sektionsgrænse skal passe til det nye omrids.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klik på terrænets punkter fra venstre mod højre; tryk Enter for at afslutte. Den erstatter den gamle terrænlinje.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klik hvor et skruehul skal sidde; det fastgøres til kanter, andre huller og gitteret.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klik hvor et spor skal ligge; dets skinneoverkant ligger altid på referencelinjen.</value></data>

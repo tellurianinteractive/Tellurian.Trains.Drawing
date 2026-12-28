@@ -24,7 +24,7 @@ Jedes Ende hat einen Buchstaben, A, B, C …, der innen im Modul daneben steht u
 
 Klicke auf ein Kopfstück in der Zeichnung, um es auszuwählen; seine Ecken bekommen Griffe.
 
-- Ziehe das Kopfstück, um es entlang seiner Linie zu verschieben, oder nimm die Pfeiltasten. Ziehe eine seiner Ecken, um es auf dieser Seite breiter oder schmaler zu machen; die Ecken rasten an den Ecken des Umrisses ein. **Breite des Kopfstücks** macht es so breit, wie du eingibst; seine Mitte bleibt.
+- Ziehe das Kopfstück, um es entlang seiner Linie zu verschieben, oder nimm die Pfeiltasten. Ziehe eine seiner Ecken, um es auf dieser Seite breiter oder schmaler zu machen; die Ecken rasten an den Ecken des Umrisses ein. **Breite des Kopfstücks** macht es so breit, wie du eingibst; seine Mitte bleibt. Wo der Umriss neben dem Kopfstück gerade weitergeht, bleibt das Kopfstück an der Ecke stehen, an der diese Linie endet.
 - Die Seiten, die an das Kopfstück stoßen, folgen seinen Ecken, und seine Enden bleiben, wo die Gleise es erreichen, sodass seine Endprofile ihren Platz an den Gleisen behalten.
 - Nur ein Kopfstück zwischen geraden Seiten kann verschoben oder verbreitert werden; eines zwischen gebogenen Seiten bleibt, wo es ist.
 - **Kopfstück löschen** oder die Entf-Taste entfernt das ausgewählte Kopfstück mit seinen Enden: Die Seite des Moduls geht gerade dort entlang, wo es war. Die Gleise bleiben, wie sie gezeichnet sind. Das letzte Kopfstück eines Moduls kann nicht gelöscht werden.

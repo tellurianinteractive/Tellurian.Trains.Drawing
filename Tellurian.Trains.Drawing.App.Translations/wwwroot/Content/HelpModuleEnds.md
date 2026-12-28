@@ -24,7 +24,7 @@ Each end has a letter, A, B, C …, written at it inside the module, and listed 
 
 Click an end plate in the drawing to select it; its corners get handles.
 
-- Drag the plate to move it along its line, or use the arrow keys. Drag one of its corners to make it wider or narrower on that side; corners snap to the outline's corners. **Plate width** makes it as wide as you type, keeping its middle.
+- Drag the plate to move it along its line, or use the arrow keys. Drag one of its corners to make it wider or narrower on that side; corners snap to the outline's corners. **Plate width** makes it as wide as you type, keeping its middle. Where the outline goes on straight beside the plate, the plate stops at the corner where that line ends.
 - The sides that meet the plate follow its corners, and its ends stay where the tracks reach it, so its end profiles keep their place on the tracks.
 - Only a plate met by straight sides can be moved or widened; a plate between curved sides keeps its place.
 - **Delete end plate**, or the Delete key, takes the selected plate and its ends away: the module's side goes straight across where it was. The tracks stay as they are drawn. A module's last end plate can't be deleted.

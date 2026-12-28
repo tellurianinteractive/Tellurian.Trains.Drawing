@@ -152,14 +152,13 @@ public sealed class EndPlateChangeTests
             "The sides' ends at the plate's corners move with it, so it doesn't snap to them.");
     }
 
-    // A 300 mm plate put in the middle of the upper side, with an end profile, and deleted again: the side is one again.
+    // The upper side made an end plate, with an end profile, and deleted again: the side is one again.
     [TestMethod]
     public void DeletedEndPlateJoinsItsSidesAndTakesItsEnds()
     {
         var original = Straight();
         var side = Enumerable.Range(0, original.Module.Drawing.Sides.Count).MaxBy(i => ModuleOutline.Corners(original.Module.Drawing, i).Average(p => p.Y));
-        var length = ModuleOutline.Corners(original.Module.Drawing, side) is var c ? c[0].DistanceTo(c[1]) : 0;
-        var content = ModuleOutline.AddEndPlate(side, 0, length / 2, 600).Apply(original);
+        var content = ModuleOutline.AddEndPlate(side, 0).Apply(original);
         var plateId = content.Module.Drawing.EndPlates[^1].Id;
         content = ModuleEnds.SetPlateEndProfile(plateId, Catalogue.FindEndProfile(Profile, "H0")!, Catalogue).Apply(content);
         Assert.IsTrue(ModuleOutline.CanDeleteEndPlate(content.Module.Drawing, plateId));

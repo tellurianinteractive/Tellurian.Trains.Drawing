@@ -297,8 +297,7 @@
   <data name="DeleteOutlineCorner" xml:space="preserve"><value>Ecke löschen</value></data>
   <data name="AddOutlineCorner" xml:space="preserve"><value>Ecke hinzufügen</value></data>
   <data name="AddEndPlate" xml:space="preserve"><value>Kopfstück hinzufügen</value></data>
-  <data name="EndPlateAlong" xml:space="preserve"><value>Mitte ab Linienanfang</value></data>
-  <data name="EndPlateAlongHelp" xml:space="preserve"><value>Wo auf der Linie die Mitte des Kopfstücks liegt, in mm vom Anfang der Linie; ihre Mitte, wenn du nichts anderes angibst.</value></data>
+  <data name="AddEndPlateHelp" xml:space="preserve"><value>Macht die ausgewählte Linie zu einem Kopfstück, von Ecke zu Ecke. Für ein schmaleres Kopfstück füge zuerst Ecken hinzu, wo es anfangen und enden soll.</value></data>
   <data name="TrackPlanPane" xml:space="preserve"><value>Gleisplan</value></data>
   <data name="TotalTrackLength" xml:space="preserve"><value>Gesamte Gleislänge {0} mm</value></data>
   <data name="TrackProblem_NotATurnout" xml:space="preserve"><value>Drei Gleise treffen sich, aber nicht als Weiche</value></data>
@@ -339,7 +338,7 @@
   <data name="Difference_GroundLine" xml:space="preserve"><value>Geländelinie</value></data>
   <data name="Difference_Outline" xml:space="preserve"><value>Umriss</value></data>
   <data name="Difference_GuidePinHoles" xml:space="preserve"><value>Passstiftlöcher</value></data>
-  <data name="OutlineHelp" xml:space="preserve"><value>Wähle eine Linie aus, um eine Ecke oder ein Kopfstück darauf zu setzen; ziehe eine Ecke oder gib ihre Lage ein, um das Modul zu formen. Eine Segmentgrenze muss zum neuen Umriss passen.</value></data>
+  <data name="OutlineHelp" xml:space="preserve"><value>Wähle eine Linie aus, um eine Ecke darauf zu setzen oder sie zu einem Kopfstück zu machen; ziehe eine Ecke oder gib ihre Lage ein, um das Modul zu formen. Eine Segmentgrenze muss zum neuen Umriss passen.</value></data>
   <data name="GroundLineHelp" xml:space="preserve"><value>Klicke die Punkte der Geländeoberfläche von links nach rechts an; Eingabe beendet. Sie ersetzt die alte Geländelinie.</value></data>
   <data name="ScrewHoleHelp" xml:space="preserve"><value>Klicke dorthin, wo ein Schraubenloch hinkommt; es rastet an Kanten, anderen Löchern und am Raster ein.</value></data>
   <data name="TrackHelp" xml:space="preserve"><value>Klicke dorthin, wo ein Gleis liegt; seine SOK liegt immer auf der SOK-Linie.</value></data>
