@@ -5,6 +5,7 @@ Här byggs banan: varje linje är en lista över sina moduler i den ordning de s
 - **Dra en modul** uppåt eller nedåt till en annan plats i sin linje, eller till en annan linje. Ett blått streck visar var den hamnar.
 - **Dra in en modul** från listan över moduler till höger, och tillbaka dit för att ta ut den. Eller välj en modul i en linje och tryck på **Sätt in** vid en annan, som då hamnar efter den.
 - **↑** och **↓** flyttar en modul ett steg, även på en pekskärm, där det inte går att dra. **⇄** vänder den. **✕** tar ut den, och linjen sluter sig.
+- **Välj flera moduler** genom att klicka på dem med Ctrl (Cmd på en Mac) nedtryckt, en i taget, eller med Skift, alla från den senast valda i linjen. Det går också i ritningen. **✕** eller Delete tar ut alla. När de följer på varandra i en linje flyttar du dem eller vänder dem som ett stycke genom att dra en av dem, eller med **↑**, **↓** och **⇄**.
 - **Välj änden**: klicka på en modul, och välj under **Kopplad till** vilken ände den är kopplad till, t.ex. en av en stations tre ändar. Den flyttas dit, med det som sitter ihop med den på dess andra sida. *Inget, står för sig själv* lossar den.
 - **Börja en separat linje** genom att dra en modul till rutan längst ner. Den är inte kopplad till de andra, och du drar och vrider den till sin plats i ritningen.
 - **Grenar** har egna listor, under linjen de utgår från. En station med en fri tredje ände har en ruta att dra grenens första modul till. När du flyttar en station följer dess grenar med.

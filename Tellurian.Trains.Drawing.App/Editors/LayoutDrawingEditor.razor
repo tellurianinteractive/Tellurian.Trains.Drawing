@@ -179,7 +179,7 @@
             @* Side by side, so that a module is dragged a short way from one list to the other, each scrolled by itself. *@
             <div class="layout-lists">
             <EditorPane Class="layout-order-pane" Title="@T["LayoutOrderPane"]" Help="LayoutOrder">
-                <LayoutLines Plan="Plan" Scene="_scene" SelectedId="SelectedId" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnJoint="ChooseJoint" />
+                <LayoutLines Plan="Plan" Scene="_scene" SelectedIds="_pointer.ModuleIds" @bind-Dragged="_dragged" Change="Do" Centre="() => _view.Center" OnSelect="SelectInLine" OnToggle="ToggleInLine" OnSelectTo="SelectInLineTo" OnJoint="ChooseJoint" />
             </EditorPane>
             <EditorPane Class="layout-modules-pane" Title="@T["LayoutModulesPane"]" Help="LayoutModules">
                 <details class="add-modules" open="@(Plan.Layout.Modules.Count == 0)">
@@ -265,7 +265,7 @@
                     <ul class="item-list layout-modules" @ondragover="Ignored" @ondragover:preventDefault @ondrop="TakeOutDropped" @ondrop:preventDefault>
                         @foreach (var placed in Shown)
                         {
-                            <li @key="placed.Id" class="@(placed.Id == SelectedId ? "selected" : null)" draggable="@(placed.Module.HasDrawing ? "true" : "false")" data-drag-module="@placed.Id"
+                            <li @key="placed.Id" class="@(_pointer.ModuleIds.Contains(placed.Id) ? "selected" : null)" draggable="@(placed.Module.HasDrawing ? "true" : "false")" data-drag-module="@placed.Id"
                                 title="@(placed.Module.HasDrawing ? T["DragModuleHelp"] : null)" @ondragstart="() => _dragged = placed.Module.HasDrawing ? placed.Id : null" @ondragend="() => _dragged = null">
                                 @if (IsPlaced(placed.Id))
                                 {
@@ -275,7 +275,7 @@
                                 {
                                     <button type="button" class="place-module" data-module="@placed.Id" disabled="@(!placed.Module.HasDrawing)" title="@(placed.Module.HasDrawing ? T[PlaceHelpKey] : T["PlaceNeedsDrawing"])" @onclick="() => Place(placed.Id)">@T[PlaceKey]</button>
                                 }
-                                <button type="button" class="link" aria-pressed="@(placed.Id == SelectedId ? "true" : "false")" @onclick="() => Select(placed.Id)">@LayoutTexts.Name(placed.Module)</button>
+                                <button type="button" class="link" aria-pressed="@(_pointer.ModuleIds.Contains(placed.Id) ? "true" : "false")" @onclick="() => Select(placed.Id)">@LayoutTexts.Name(placed.Module)</button>
                                 @if (!placed.Module.HasDrawing)
                                 {
                                     <span class="badge unsaved">@T["NoDrawing"]</span>
@@ -303,6 +303,12 @@
             {
                 <EditorPane Class="layout-joining-pane" Title="@T["LayoutJoiningPane"]" Help="LayoutPlacing">
                     <LayoutJoinProperties Plan="Plan" Scene="_scene" FreeEnd="_scene.FindFreeEnd(_pointer.FreeEnd)" Joint="_scene.FindJoint(_pointer.Joint)" Change="Do" />
+                </EditorPane>
+            }
+            @if (_pointer.ModuleIds.Count > 1)
+            {
+                <EditorPane Class="selected-modules-pane" Title="@T["SelectedModulesPane"]" Help="LayoutOrder">
+                    <SelectedModules @key="@string.Join(' ', _pointer.ModuleIds)" Plan="Plan" ModuleIds="_pointer.ModuleIds" Change="Do" />
                 </EditorPane>
             }
             @if (Selected is { } selected)
@@ -470,6 +476,7 @@
 
     private LayoutTexts Names => new(T, Plan);
 
+    /// <summary>The chosen module; null when none is or several are.</summary>
     private int? SelectedId => _pointer.ModuleId;
 
     /// <summary>Whether a module is in the layout, joined or by itself.</summary>
@@ -549,7 +556,8 @@
             _changed = await Modules.ModulesWithChangesAsync(plan.Id);
             if (await EditorSession<LayoutDrawing>.LoadStateAsync(Workbench, key) is { } state)
             {
-                if (SelectedId is null && state.Selection is [var selection, ..] && int.TryParse(selection, CultureInfo.InvariantCulture, out var id) && plan.Layout.FindModule(id) is not null) _pointer.SelectModule(id);
+                if (SelectedId is null) _pointer.SelectModules([.. state.Selection.Select(s => int.TryParse(s, CultureInfo.InvariantCulture, out var id) ? id : (int?)null).OfType<int>()]);
+                _pointer.Refresh(plan, _scene);
                 // Drafts from before the modules could be placed have a view of nothing.
                 if (state.Scale < 1)
                 {
@@ -559,7 +567,7 @@
             }
             _session = new(key, _document, SaveDraftAsync, Workbench, Reload, Time)
             {
-                CaptureState = () => new(_view.Center.X, _view.Center.Y, _view.Scale, SelectedId is int selected ? [selected.ToString(CultureInfo.InvariantCulture)] : []),
+                CaptureState = () => new(_view.Center.X, _view.Center.Y, _view.Scale, [.. _pointer.ModuleIds.Select(m => m.ToString(CultureInfo.InvariantCulture))]),
             };
             _session.Autosave.Saved += OnAutosaveChanged;
             _session.Autosave.SaveFailed += OnAutosaveFailed;
@@ -732,6 +740,20 @@
         _pointer.SelectModule(id);
     }
 
+    /// <summary>Chooses a module in the list of its line besides those chosen, or no longer (HP-6).</summary>
+    private void ToggleInLine(int id)
+    {
+        _pointed = null;
+        _pointer.ToggleModule(Plan, id);
+    }
+
+    /// <summary>Chooses the modules in the list of a line from the one last chosen to this one (HP-6).</summary>
+    private void SelectInLineTo(int id)
+    {
+        _pointed = null;
+        _pointer.SelectModulesTo(Plan, id);
+    }
+
     /// <summary>Chooses nothing.</summary>
     private void Deselect()
     {
@@ -778,12 +800,12 @@
         if (!isInserted) _pointer.SelectFreeEnd(_scene.NextEnd(id)?.Exit);
     }
 
-    /// <summary>Takes out a module that is dragged from its line back to the collection.</summary>
+    /// <summary>Takes out a module that is dragged from its line back to the collection, with the others that are chosen with it.</summary>
     private void TakeOutDropped()
     {
         var dragged = _dragged;
         _dragged = null;
-        if (dragged is int id && IsPlaced(id)) Do(LayoutPlanCommands.TakeOut(id));
+        if (dragged is int id && IsPlaced(id)) Do(LayoutPlanCommands.TakeOut(_pointer.ModuleIds.Contains(id) ? _pointer.ModuleIds : [id]));
     }
 
     /// <summary>Shows where a finding is.</summary>
@@ -1020,7 +1042,7 @@
             case EditorAction.Delete when _drawsZones: _zoneTool.KeyDown(shortcut.Key); break;
             case EditorAction.Delete when SelectedPath is { } path: RemovePath(path.Id); break;
             case EditorAction.Delete when SelectedZone is { } zone: RemoveZone(zone.Reference); break;
-            case EditorAction.Delete when SelectedId is int id && IsPlaced(id): Do(LayoutPlanCommands.TakeOut(id)); break;
+            case EditorAction.Delete when _pointer.ModuleIds.Any(IsPlaced): Do(LayoutPlanCommands.TakeOut([.. _pointer.ModuleIds.Where(IsPlaced)])); break;
             case EditorAction.Fit when _planView is not null: return _planView.FitAsync();
         }
         return Task.CompletedTask;

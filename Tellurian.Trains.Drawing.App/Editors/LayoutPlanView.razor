@@ -13,7 +13,7 @@
                OnPointerDown="OnDown" OnPointerMove="OnMove" OnPointerUp="OnUpAsync">
     <ChildContent>
         <LayoutPlanContent Plan="Plan" Scene="Scene" TextSize="View.ToWorld(TextPixels)" MeasureFormat="LayoutTexts.Measure" TrackColorOf="TrackColorOf" ShowsEndProfiles="ShowsEndProfiles"
-                           SelectedId="Pointer.ModuleId" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" MovingZone="Pointer.MovingZone" MovingZoneArea="Pointer.MovingZoneArea" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
+                           SelectedIds="Pointer.ModuleIds" SelectedWalkingPath="Pointer.WalkingPathId" SelectedZone="Pointer.Zone" MovingZone="Pointer.MovingZone" MovingZoneArea="Pointer.MovingZoneArea" ZoneText="ZoneText" Errors="_errors" MovingGroup="Pointer.MovingGroup" Movement="Pointer.Movement" MovingLabel="Pointer.MovingLabel" LabelOffset="Pointer.LabelOffset" />
     </ChildContent>
     <Overlay>
         <LayoutMarks Plan="Plan" Scene="Scene" Findings="Findings" Size="View.ToWorld(MarkPixels)" Tolerance="View.ToWorld(TolerancePixels)" FreeEnd="Pointer.FreeEnd" Joint="Pointer.Joint"
@@ -169,7 +169,8 @@
         }
         if (e.Button != 0) return Task.CompletedTask;
         if (OnClick is { } click && click(e.World, View.ToWorld(TolerancePixels))) return Task.CompletedTask;
-        Pointer.Down(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
+        if (e.ShiftKey || e.IsAdditive) Pointer.DownForSeveral(Plan, Scene, e.World, isRange: e.ShiftKey);
+        else Pointer.Down(Plan, Scene, e.World, View.ToWorld(TolerancePixels));
         return OnChosen.InvokeAsync();
     }
 

@@ -8,7 +8,7 @@
 @inject IJSRuntime JS
 
 @* The modules as one list for each line (HP-3, HP-19), which the layout is built by: modules are dragged within a list, between lists and in
-   from the collection, or moved by the buttons. The drawing follows. How the joints fit is only marked. *@
+   from the collection, or moved by the buttons. Several chosen modules that follow each other are dragged and moved as one piece (HP-6). The drawing follows. How the joints fit is only marked. *@
 <div class="layout-lines" id="layout-order">
     @{
         var attachments = LayoutAttachments.Of(Plan);
@@ -23,6 +23,10 @@
                 @foreach (var row in list.Rows)
                 {
                     var after = row.Index + 1;
+                    var moved = MovedWith(row.ModuleId);
+                    var several = moved.Count > 1;
+                    // Chosen modules are taken out together wherever they are.
+                    var takenOut = SelectedIds.Contains(row.ModuleId) ? SelectedIds : [row.ModuleId];
                     <li @key="row.ModuleId" class="@RowClass(row)" draggable="true" data-drag-module="@row.ModuleId"
                         @ondragstart="() => DraggedChanged.InvokeAsync(row.ModuleId)" @ondragend="EndDragAsync"
                         @ondragenter="() => _over = (line.Id, after)" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(line, after)" @ondrop:preventDefault>
@@ -31,15 +35,15 @@
                         {
                             @JointButton(joint)
                         }
-                        <button type="button" class="link" aria-pressed="@(row.ModuleId == SelectedId ? "true" : "false")" @onclick="() => OnSelect.InvokeAsync(row.ModuleId)">@_texts.Module(row.ModuleId)</button>
+                        <button type="button" class="link" aria-pressed="@(SelectedIds.Contains(row.ModuleId) ? "true" : "false")" @onclick="e => SelectAsync(e, row.ModuleId)">@_texts.Module(row.ModuleId)</button>
                         <span class="line-actions">
-                            <button type="button" class="row-earlier" title="@T["MoveEarlierHelp"]" aria-label="@T["MoveEarlier"]" disabled="@(row.Index == 0)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(row.ModuleId, isForward: false), row.ModuleId)">↑</button>
-                            <button type="button" class="row-later" title="@T["MoveLaterHelp"]" aria-label="@T["MoveLater"]" disabled="@(after == list.Rows.Count)" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(row.ModuleId, isForward: true), row.ModuleId)">↓</button>
-                            <button type="button" class="row-flip" title="@T["FlipModuleHelp"]" aria-label="@T["FlipModule"]" @onclick="() => ApplyAsync(LayoutPlanCommands.Flip(row.ModuleId), row.ModuleId)">⇄</button>
-                            <button type="button" class="row-take-out" title="@T["TakeOutHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(row.ModuleId), row.ModuleId)">✕</button>
+                            <button type="button" class="row-earlier" title="@T[several ? "MoveModulesEarlierHelp" : "MoveEarlierHelp"]" aria-label="@T["MoveEarlier"]" disabled="@(list.Rows[0].ModuleId == moved[0])" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(moved, isForward: false), moved)">↑</button>
+                            <button type="button" class="row-later" title="@T[several ? "MoveModulesLaterHelp" : "MoveLaterHelp"]" aria-label="@T["MoveLater"]" disabled="@(list.Rows[^1].ModuleId == moved[^1])" @onclick="() => ApplyAsync(LayoutPlanCommands.MoveInLine(moved, isForward: true), moved)">↓</button>
+                            <button type="button" class="row-flip" title="@T[several ? "FlipModulesHelp" : "FlipModuleHelp"]" aria-label="@T["FlipModule"]" @onclick="() => ApplyAsync(LayoutPlanCommands.Flip(moved), moved)">⇄</button>
+                            <button type="button" class="row-take-out" title="@T[takenOut.Count > 1 ? "TakeOutModulesHelp" : "TakeOutHelp"]" aria-label="@T["TakeOut"]" @onclick="() => ApplyAsync(LayoutPlanCommands.TakeOut(takenOut), takenOut)">✕</button>
                         </span>
                     </li>
-                    @if (row.ModuleId == SelectedId)
+                    @if (SelectedIds is [var only] && row.ModuleId == only)
                     {
                         @* Beside the row rather than in it, since a row is dragged. *@
                         var now = attachments.Find(row.ModuleId)?.To;
@@ -73,11 +77,11 @@
             }
             @foreach (var end in list.BranchEnds)
             {
-                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartBranch(id, end), _ => [end.ModuleId])" @ondrop:preventDefault>@T.Format("DropBranch", _texts.EndOfModule(end))</p>
+                <p @key="end.ToString()" class="@Zone("drop-branch", end)" @ondragenter="() => _over = end" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(ids => LayoutPlanCommands.StartBranch(ids, end), _ => [end.ModuleId])" @ondrop:preventDefault>@T.Format("DropBranch", _texts.EndOfModule(end))</p>
             }
         </section>
     }
-    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(id => LayoutPlanCommands.StartLine(id, Centre()), _ => [])" @ondrop:preventDefault>@T[Plan.Layout.Lines.Count == 0 ? "DropFirst" : "DropNewLine"]</p>
+    <p class="@Zone("drop-line", NewLine)" @ondragenter="() => _over = NewLine" @ondragover="Ignored" @ondragover:preventDefault @ondrop="() => DropAsync(ids => LayoutPlanCommands.StartLine(ids, Centre()), _ => [])" @ondrop:preventDefault>@T[Plan.Layout.Lines.Count == 0 ? "DropFirst" : "DropNewLine"]</p>
 </div>
 @if (_problem is not null)
 {
@@ -101,7 +105,8 @@
 
     [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
     [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
-    [Parameter] public int? SelectedId { get; set; }
+    /// <summary>The chosen modules.</summary>
+    [Parameter] public IReadOnlyList<int> SelectedIds { get; set; } = [];
 
     /// <summary>The module being dragged, also from the collection.</summary>
     [Parameter] public int? Dragged { get; set; }
@@ -115,6 +120,12 @@
 
     /// <summary>Raised when a module is chosen, or has been put somewhere.</summary>
     [Parameter] public EventCallback<int> OnSelect { get; set; }
+
+    /// <summary>Raised when a module is clicked with Ctrl or Cmd, to be chosen besides the others or no longer.</summary>
+    [Parameter] public EventCallback<int> OnToggle { get; set; }
+
+    /// <summary>Raised when a module is clicked with Shift, to be chosen with those from the one last chosen.</summary>
+    [Parameter] public EventCallback<int> OnSelectTo { get; set; }
 
     /// <summary>Raised when a joint is chosen.</summary>
     [Parameter] public EventCallback<SceneJoint> OnJoint { get; set; }
@@ -140,16 +151,24 @@
     }
 
     private Task DropAsync(Line line, int index) => DropAsync(
-        id => LayoutPlanCommands.Arrange(id, line.Id, index),
+        ids => LayoutPlanCommands.Arrange(ids, line.Id, index),
         id => [.. line.Entries.Select(e => e.ModuleId).Where((m, i) => m != id && (i == index - 1 || i == index))],
-        id => line.Entries.FindIndex(e => e.ModuleId == id) is var own && own >= 0 && (index == own || index == own + 1));
+        ids => ModuleSequence.Of(Plan.Layout, ids) is { } sequence && sequence.Line.Id == line.Id && index >= sequence.Index && index <= sequence.End);
 
-    /// <summary>Puts the dragged module somewhere, unless that is where it is already.</summary>
-    private async Task DropAsync(Func<int, IEditCommand<LayoutDrawing>> command, Func<int, IReadOnlyList<int>> neighbours, Func<int, bool>? isThere = null)
+    /// <summary>The modules that are moved when the module <paramref name="id"/> is: all the chosen ones when it is one of them and they follow each other, else only itself. In the order of their line.</summary>
+    private IReadOnlyList<int> MovedWith(int id) =>
+        SelectedIds.Count > 1 && SelectedIds.Contains(id) && ModuleSequence.Of(Plan.Layout, SelectedIds) is { } sequence ? sequence.ModuleIds : [id];
+
+    /// <summary>Chooses a module, or several with the keys that do so in other programs.</summary>
+    private Task SelectAsync(MouseEventArgs e, int id) =>
+        e.ShiftKey ? OnSelectTo.InvokeAsync(id) : e.CtrlKey || e.MetaKey ? OnToggle.InvokeAsync(id) : OnSelect.InvokeAsync(id);
+
+    /// <summary>Puts the dragged module somewhere, with those that are moved with it, unless that is where they are already.</summary>
+    private async Task DropAsync(Func<IReadOnlyList<int>, IEditCommand<LayoutDrawing>> command, Func<int, IReadOnlyList<int>> neighbours, Func<IReadOnlyList<int>, bool>? isThere = null)
     {
         var dragged = Dragged;
         await EndDragAsync();
-        if (dragged is int id && isThere?.Invoke(id) != true) await ApplyAsync(command(id), id, neighbours(id));
+        if (dragged is int id && MovedWith(id) is var moved && isThere?.Invoke(moved) != true) await ApplyAsync(command(moved), moved, neighbours(id));
     }
 
     private Task EndDragAsync()
@@ -163,13 +182,14 @@
     {
         var to = targets.FirstOrDefault(t => t.ToString() == chosen);
         if (to is null && chosen == (now?.ToString() ?? string.Empty)) return;
-        await ApplyAsync(LayoutPlanCommands.Attach(moduleId, to), moduleId, to is null ? [] : [to.ModuleId]);
+        await ApplyAsync(LayoutPlanCommands.Attach(moduleId, to), [moduleId], to is null ? [] : [to.ModuleId]);
     }
 
-    private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, int moduleId, params IReadOnlyList<int> neighbours)
+    /// <summary>Makes a change to some modules. A single one is then chosen; several are chosen already.</summary>
+    private async Task ApplyAsync(IEditCommand<LayoutDrawing> command, IReadOnlyList<int> moduleIds, params IReadOnlyList<int> neighbours)
     {
-        _problem = Change(command) ? null : _texts.Problem(PlacingProblem.Of(Plan, moduleId, neighbours), moduleId);
-        if (_problem is null) await OnSelect.InvokeAsync(moduleId);
+        _problem = Change(command) ? null : moduleIds is [var only] ? _texts.Problem(PlacingProblem.Of(Plan, only, neighbours), only) : T["CannotPlaceSo"];
+        if (_problem is null && moduleIds is [var moved]) await OnSelect.InvokeAsync(moved);
     }
 
     /// <summary>The space between two modules, where one can be dropped.</summary>
@@ -183,7 +203,7 @@
 
     private string Zone(string name, object place) => Dragged is not null && place.Equals(_over) ? $"{name} over" : name;
 
-    private string RowClass(LayoutListRow row) => $"line-module{(row.ModuleId == SelectedId ? " selected" : null)}{(row.ModuleId == Dragged ? " dragged" : null)}";
+    private string RowClass(LayoutListRow row) => $"line-module{(SelectedIds.Contains(row.ModuleId) ? " selected" : null)}{(Dragged is int dragged && MovedWith(dragged).Contains(row.ModuleId) ? " dragged" : null)}";
 
     public async ValueTask DisposeAsync()
     {

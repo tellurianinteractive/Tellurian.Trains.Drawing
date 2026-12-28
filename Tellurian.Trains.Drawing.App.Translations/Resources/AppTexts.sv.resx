@@ -1012,4 +1012,12 @@
   <data name="ReportLength" xml:space="preserve"><value>Längd (mm)</value></data>
   <data name="OwnerNotGiven" xml:space="preserve"><value>Ägare saknas</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Sida {0} av {1}</value></data>
+  <data name="SelectedModulesPane" xml:space="preserve"><value>Valda moduler</value></data>
+  <data name="SelectedModulesCount" xml:space="preserve"><value>{0} moduler valda</value></data>
+  <data name="FlipModulesHelp" xml:space="preserve"><value>Vänd de valda modulerna som ett stycke, så att det som satt före dem sitter efter dem.</value></data>
+  <data name="MoveModulesEarlierHelp" xml:space="preserve"><value>Låt de valda modulerna tillsammans byta plats med modulen före dem i linjen.</value></data>
+  <data name="MoveModulesLaterHelp" xml:space="preserve"><value>Låt de valda modulerna tillsammans byta plats med modulen efter dem i linjen.</value></data>
+  <data name="TakeOutModulesHelp" xml:space="preserve"><value>Ta ut de valda modulerna ur banan (Delete). Linjen sluter sig där de var, och de finns kvar i listan.</value></data>
+  <data name="ModulesInSequence" xml:space="preserve"><value>De följer på varandra i en linje, och flyttas och vänds som ett stycke.</value></data>
+  <data name="ModulesNotInSequence" xml:space="preserve"><value>Bara moduler som följer på varandra i en linje kan flyttas och vändas tillsammans.</value></data>
 </root>

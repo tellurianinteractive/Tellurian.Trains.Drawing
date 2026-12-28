@@ -1012,4 +1012,12 @@
   <data name="ReportLength" xml:space="preserve"><value>Length (mm)</value></data>
   <data name="OwnerNotGiven" xml:space="preserve"><value>Owner not given</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="SelectedModulesPane" xml:space="preserve"><value>Selected modules</value></data>
+  <data name="SelectedModulesCount" xml:space="preserve"><value>{0} modules selected</value></data>
+  <data name="FlipModulesHelp" xml:space="preserve"><value>Turn the selected modules around as one piece, so that what was joined before them is joined after them.</value></data>
+  <data name="MoveModulesEarlierHelp" xml:space="preserve"><value>Let the selected modules together change places with the module before them in the line.</value></data>
+  <data name="MoveModulesLaterHelp" xml:space="preserve"><value>Let the selected modules together change places with the module after them in the line.</value></data>
+  <data name="TakeOutModulesHelp" xml:space="preserve"><value>Take the selected modules out of the layout (Delete). The line closes up where they were, and they stay in the list.</value></data>
+  <data name="ModulesInSequence" xml:space="preserve"><value>They follow each other in a line, and are moved and turned around as one piece.</value></data>
+  <data name="ModulesNotInSequence" xml:space="preserve"><value>Only modules that follow each other in a line can be moved and turned around together.</value></data>
 </root>

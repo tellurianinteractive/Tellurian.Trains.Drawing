@@ -1623,6 +1623,8 @@ button.danger, a.button.danger {
     background: #fff;
     font-size: 0.9rem;
     cursor: grab;
+    /* Shift and a click chooses modules, not text. */
+    user-select: none;
 }
 
     .line-module.selected {

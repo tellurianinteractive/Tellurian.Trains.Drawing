@@ -8,7 +8,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// to end, never placed one by one: a group of joined modules stands where its anchor does. Whatever is changed, the modules
 /// that aren't concerned stay where they are. A command that can't be done changes nothing.
 /// </summary>
-public static class LayoutPlanCommands
+public static partial class LayoutPlanCommands
 {
     /// <summary>Places a module joined to nothing, the start of a new group, whose anchor it is.</summary>
     public static IEditCommand<LayoutDrawing> Place(int moduleId, Pose pose) => Command("Place module", plan =>
@@ -183,21 +183,33 @@ public static class LayoutPlanCommands
         var entries = line.Entries;
         var own = entries.FindIndex(e => e.ModuleId == moduleId);
         if (index < 0 || index > entries.Count || own >= 0 && (index == own || index == own + 1)) return false;
-        var isAfter = index > 0 || line.StartAt is not null;
+        var (at, isAfter) = EndBefore(plan, line, index);
+        return Put(plan, moduleId, at, isAfter, OrderWith(plan, [moduleId], line, own >= 0 && own < index ? index - 1 : index));
+    }
+
+    /// <summary>The end that what is put before number <paramref name="index"/> in a line is joined to, and whether it comes after that end in the line, rather than before it.</summary>
+    private static (ExitReference At, bool IsAfter) EndBefore(LayoutDrawing plan, Line line, int index)
+    {
+        var entries = line.Entries;
         var at = index > 0 ? ExitReference.To(entries[index - 1].ModuleId, entries[index - 1].Exit) : line.StartAt ?? ExitReference.To(entries[0].ModuleId, entries[0].Entry);
         var joints = LayoutJoints.Of(plan.Layout);
         // A module without that end is joined by another one that is free, e.g. the only one it has, or one of several on the same side.
         if (!joints.Exits(at.ModuleId).Contains(at) && joints.FreeExits(at.ModuleId).OrderByDescending(e => e.Number == 1).FirstOrDefault() is { } free) at = free;
-        var wanted = Without(plan, moduleId).ToList();
-        var number = plan.Layout.Lines.ToList().IndexOf(line);
-        var place = own >= 0 && own < index ? index - 1 : index;
-        wanted[number] = wanted[number] with { ModuleIds = [.. wanted[number].ModuleIds.Take(place), moduleId, .. wanted[number].ModuleIds.Skip(place)] };
-        return Put(plan, moduleId, at, isAfter, wanted);
+        return (at, index > 0 || line.StartAt is not null);
     }
 
-    /// <summary>The order of the lines without a module.</summary>
-    private static IReadOnlyList<LineOrder> Without(LayoutDrawing plan, int moduleId) =>
-        [.. LineOrder.Of(plan.Layout).Select(l => l with { ModuleIds = [.. l.ModuleIds.Where(m => m != moduleId)] })];
+    /// <summary>The order of the lines with <paramref name="moduleIds"/> taken from where they are and put at <paramref name="place"/> in <paramref name="line"/>, counted without them.</summary>
+    private static List<LineOrder> OrderWith(LayoutDrawing plan, IReadOnlyList<int> moduleIds, Line line, int place)
+    {
+        var wanted = Without(plan, moduleIds).ToList();
+        var number = plan.Layout.Lines.ToList().IndexOf(line);
+        wanted[number] = wanted[number] with { ModuleIds = [.. wanted[number].ModuleIds.Take(place), .. moduleIds, .. wanted[number].ModuleIds.Skip(place)] };
+        return wanted;
+    }
+
+    /// <summary>The order of the lines without some modules.</summary>
+    private static IReadOnlyList<LineOrder> Without(LayoutDrawing plan, params IReadOnlyList<int> moduleIds) =>
+        [.. LineOrder.Of(plan.Layout).Select(l => l with { ModuleIds = [.. l.ModuleIds.Where(m => !moduleIds.Contains(m))] })];
 
     /// <summary>Joins a module to the end <paramref name="at"/>, between it and what is joined there, if anything.</summary>
     /// <param name="plan">The layout drawing, which is changed.</param>
@@ -233,9 +245,13 @@ public static class LayoutPlanCommands
 
     /// <summary>Parts a module from the ones before and after it in its line, which are joined to each other instead; branches from it stay joined to it.</summary>
     /// <returns>False when there are none.</returns>
-    private static bool TakeFromLine(LayoutJoints joints, LineEntry entry)
+    private static bool TakeFromLine(LayoutJoints joints, LineEntry entry) =>
+        TakeFromLine(joints, ExitReference.To(entry.ModuleId, entry.Entry), ExitReference.To(entry.ModuleId, entry.Exit));
+
+    /// <summary>Parts what is between the ends <paramref name="entrance"/> and <paramref name="exit"/> from the modules before and after it, which are joined to each other instead.</summary>
+    /// <returns>False when there are none.</returns>
+    private static bool TakeFromLine(LayoutJoints joints, ExitReference entrance, ExitReference exit)
     {
-        var (entrance, exit) = (ExitReference.To(entry.ModuleId, entry.Entry), ExitReference.To(entry.ModuleId, entry.Exit));
         var (before, after) = (joints.At(entrance), joints.At(exit));
         if (before is null && after is null) return false;
         if (before is not null) joints.Remove(before);
@@ -419,10 +435,13 @@ public static class LayoutPlanCommands
     }
 
     /// <summary>The place nearest to <paramref name="wanted"/> with room for the module; <paramref name="wanted"/> itself when there is none.</summary>
-    private static Point Spot(LayoutDrawing plan, int moduleId, Point wanted)
+    private static Point Spot(LayoutDrawing plan, int moduleId, Point wanted) =>
+        LayoutShapes.OutlineOf(plan.Layout.FindModule(moduleId)!.Module, plan.Layout.FindEndProfile)?.Bounds is { } size ? Spot(plan, size, [], wanted) : wanted;
+
+    /// <summary>The place nearest to <paramref name="wanted"/> with room for something as large as <paramref name="size"/>, where the modules <paramref name="moving"/> aren't in the way.</summary>
+    private static Point Spot(LayoutDrawing plan, BoundingBox size, IReadOnlyList<int> moving, Point wanted)
     {
-        if (LayoutShapes.OutlineOf(plan.Layout.FindModule(moduleId)!.Module, plan.Layout.FindEndProfile)?.Bounds is not { } size) return wanted;
-        var taken = LayoutScene.Of(plan).Modules.Where(m => m.Outline is not null).Select(m => m.Outline!.Bounds.Inflated(SpotStep / 2)).ToList();
+        var taken = LayoutScene.Of(plan).Modules.Where(m => m.Outline is not null && !moving.Contains(m.Id)).Select(m => m.Outline!.Bounds.Inflated(SpotStep / 2)).ToList();
         var walls = plan.Locality.Outline.ToPath().Bounds;
         bool IsFree(Point at)
         {

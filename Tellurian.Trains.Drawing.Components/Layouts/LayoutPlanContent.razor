@@ -63,7 +63,7 @@
         @foreach (var module in group)
         {
             <PlacedModuleContent @key="module.Id" Module="module" EndProfiles="Plan.Layout.FindEndProfile" TrackColor="@(TrackColorOf?.Invoke(module.Placed.Module) ?? ModuleStandard.DefaultTrackColor)"
-                                 IsSelected="module.Id == SelectedId" HasError="Errors?.Contains(module.Id) == true" IsNameFloating="Scene.LabelOf(module.Id) is not null" ShowsEndProfiles="ShowsEndProfiles" />
+                                 IsSelected="SelectedIds.Contains(module.Id)" HasError="Errors?.Contains(module.Id) == true" IsNameFloating="Scene.LabelOf(module.Id) is not null" ShowsEndProfiles="ShowsEndProfiles" />
         }
     </g>
 }
@@ -77,7 +77,7 @@
 @foreach (var label in Scene.Labels.Select(Shown))
 {
     var (box, anchor) = (label.Box, label.Anchor);
-    <g @key="label.ModuleId" class="@($"lm-label{(label.ModuleId == SelectedId ? " selected" : null)}{(label.Overlaps ? " overlaps" : null)}")" data-label="@label.ModuleId">
+    <g @key="label.ModuleId" class="@($"lm-label{(SelectedIds.Contains(label.ModuleId) ? " selected" : null)}{(label.Overlaps ? " overlaps" : null)}")" data-label="@label.ModuleId">
         <line class="lm-label-line" x1="@SvgPath.Number(anchor.X)" y1="@SvgPath.Number(anchor.Y)" x2="@SvgPath.Number(box.Center.X)" y2="@SvgPath.Number(box.Center.Y)" />
         <circle class="lm-label-anchor" cx="@SvgPath.Number(anchor.X)" cy="@SvgPath.Number(anchor.Y)" r="@SvgPath.Number(label.TitleSize / 5)" />
         <rect class="lm-label-frame" x="@SvgPath.Number(box.Min.X)" y="@SvgPath.Number(box.Min.Y)" width="@SvgPath.Number(box.Width)" height="@SvgPath.Number(box.Height)" rx="@SvgPath.Number(label.TitleSize / 4)" />
@@ -106,7 +106,8 @@
     /// <summary>The track colour of a module, by its standard.</summary>
     [Parameter] public Func<Module, string?>? TrackColorOf { get; set; }
 
-    [Parameter] public int? SelectedId { get; set; }
+    /// <summary>The chosen modules.</summary>
+    [Parameter] public IReadOnlyList<int> SelectedIds { get; set; } = [];
 
     /// <summary>Whether the names of the end profiles are written at the modules' ends.</summary>
     [Parameter] public bool ShowsEndProfiles { get; set; }

@@ -1012,4 +1012,12 @@
   <data name="ReportLength" xml:space="preserve"><value>Länge (mm)</value></data>
   <data name="OwnerNotGiven" xml:space="preserve"><value>Besitzer nicht angegeben</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Seite {0} von {1}</value></data>
+  <data name="SelectedModulesPane" xml:space="preserve"><value>Ausgewählte Module</value></data>
+  <data name="SelectedModulesCount" xml:space="preserve"><value>{0} Module ausgewählt</value></data>
+  <data name="FlipModulesHelp" xml:space="preserve"><value>Die ausgewählten Module als ein Stück umdrehen, sodass das, was vor ihnen angesetzt war, nach ihnen angesetzt ist.</value></data>
+  <data name="MoveModulesEarlierHelp" xml:space="preserve"><value>Die ausgewählten Module zusammen mit dem vorigen Modul der Strecke den Platz tauschen lassen.</value></data>
+  <data name="MoveModulesLaterHelp" xml:space="preserve"><value>Die ausgewählten Module zusammen mit dem nächsten Modul der Strecke den Platz tauschen lassen.</value></data>
+  <data name="TakeOutModulesHelp" xml:space="preserve"><value>Die ausgewählten Module aus der Anlage herausnehmen (Entf). Die Strecke schließt sich, wo sie waren, und sie bleiben in der Liste.</value></data>
+  <data name="ModulesInSequence" xml:space="preserve"><value>Sie folgen in einer Strecke aufeinander und werden als ein Stück verschoben und umgedreht.</value></data>
+  <data name="ModulesNotInSequence" xml:space="preserve"><value>Nur Module, die in einer Strecke aufeinander folgen, können zusammen verschoben und umgedreht werden.</value></data>
 </root>

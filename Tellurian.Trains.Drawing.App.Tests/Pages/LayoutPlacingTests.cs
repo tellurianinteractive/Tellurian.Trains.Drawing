@@ -1,4 +1,5 @@
 using Bunit;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Trains.Drawing.App.Editors;
 using Tellurian.Trains.Drawing.App.Layouts;
@@ -112,6 +113,45 @@ public sealed class LayoutPlacingTests
         Assert.HasCount(2, page.FindAll(".place-module"));
         Drag(page, "Undrawn", ".drop-line");
         Assert.HasCount(1, page.FindAll(".layout-line"), "a module without a drawing can't be placed");
+    }
+
+    [TestMethod]
+    public void SeveralModulesAreMovedTurnedAndTakenOutTogether()
+    {
+        using var context = new AppTestContext();
+        var (_, page) = Open(context);
+        foreach (var name in new[] { "Alfa", "Curve", "Beta" }) Place(page, name);
+        void Click(int row, bool ctrl = false, bool shift = false) => page.FindAll("#layout-order .link")[row].Click(new MouseEventArgs { CtrlKey = ctrl, ShiftKey = shift });
+        Click(1);
+        Assert.IsEmpty(page.FindAll("#selected-modules"));
+
+        Click(2, shift: true);
+        Assert.AreEqual("2 modules selected", page.Find("#selected-modules").TextContent);
+        Assert.HasCount(2, page.FindAll(".line-module.selected"));
+        Assert.HasCount(2, page.FindAll(".editor-canvas .lm-module.selected"));
+        Assert.IsTrue(page.Find("#move-modules-later").HasAttribute("disabled"), "they are last");
+
+        page.FindAll(".row-earlier")[2].Click();
+        CollectionAssert.AreEqual(new[] { "Curve", "Beta", "Alfa" }, Order(page));
+        page.Find("#flip-modules").Click();
+        CollectionAssert.AreEqual(new[] { "Beta", "Curve", "Alfa" }, Order(page));
+        Assert.HasCount(2, page.FindAll(".line-module.selected"), "still chosen");
+        Drag(page, "Curve", ".drop-last");
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta", "Curve" }, Order(page));
+
+        Click(1);
+        Click(0, ctrl: true);
+        Click(1, ctrl: true);
+        Click(2, ctrl: true);
+        Assert.IsTrue(page.Find("#flip-modules").HasAttribute("disabled"), "they don't follow each other");
+        Press(page, "Delete");
+        CollectionAssert.AreEqual(new[] { "Beta" }, Order(page));
+        page.Find("#undo").Click();
+        CollectionAssert.AreEqual(new[] { "Alfa", "Beta", "Curve" }, Order(page), "one change");
+        Click(0);
+        Click(2, ctrl: true);
+        page.FindAll(".row-take-out")[2].Click();
+        CollectionAssert.AreEqual(new[] { "Beta" }, Order(page), "also by the button of one of them");
     }
 
     [TestMethod]

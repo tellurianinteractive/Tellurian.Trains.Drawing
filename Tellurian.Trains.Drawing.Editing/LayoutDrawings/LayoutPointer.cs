@@ -8,7 +8,7 @@ namespace Tellurian.Trains.Drawing.Editing.LayoutDrawings;
 /// What is chosen in a layout drawing and what the pointer does in it: a click chooses a free end (where the next module is
 /// joined), a joint or a module, and a drag of any of them, or of the mark of the anchor, moves the whole connected group (HP-5),
 /// which snaps to a free end of another group and is joined to it when released. A drag of the group's handle turns it.
-/// A drag of a module's floating label moves the label (HP-9). A click on a walking path outside the modules chooses it (HP-18), and one on a zone
+/// A click with Ctrl (Cmd) or Shift chooses several modules (HP-6). A drag of a module's floating label moves the label (HP-9). A click on a walking path outside the modules chooses it (HP-18), and one on a zone
 /// where there is nothing else chooses the zone, and a drag of it moves it. A corner of the chosen zone is chosen by a click and moved by a drag.
 /// </summary>
 public sealed class LayoutPointer
@@ -20,8 +20,14 @@ public sealed class LayoutPointer
     private ZoneReference? _pressedZone;
     private (int Corner, Point Position)? _pressedCorner;
 
-    /// <summary>The chosen module, placed or not.</summary>
-    public int? ModuleId { get; private set; }
+    /// <summary>The module that a range of modules is chosen from: the one last chosen by itself.</summary>
+    private int? _rangeFrom;
+
+    /// <summary>The chosen module, placed or not; null also when several are chosen.</summary>
+    public int? ModuleId => ModuleIds is [var only] ? only : null;
+
+    /// <summary>The chosen modules (HP-6): a single one, placed or not, or several placed ones.</summary>
+    public IReadOnlyList<int> ModuleIds { get; private set; } = [];
 
     /// <summary>The chosen walking path; nothing else is chosen with it.</summary>
     public int? WalkingPathId { get; private set; }
@@ -96,9 +102,58 @@ public sealed class LayoutPointer
     /// <summary>Chooses a module, e.g. in the list; null chooses nothing.</summary>
     public void SelectModule(int? moduleId)
     {
-        ModuleId = moduleId;
+        _rangeFrom = moduleId;
+        Choose(moduleId is int id ? [id] : []);
+    }
+
+    /// <summary>Chooses exactly <paramref name="moduleIds"/>, e.g. those that were chosen when the drawing was left.</summary>
+    public void SelectModules(IReadOnlyList<int> moduleIds)
+    {
+        ArgumentNullException.ThrowIfNull(moduleIds);
+        _rangeFrom = moduleIds.Count > 0 ? moduleIds[^1] : null;
+        Choose(moduleIds);
+    }
+
+    /// <summary>Chooses a placed module besides those chosen, or no longer when it is one of them (Ctrl or Cmd and a click).</summary>
+    public void ToggleModule(LayoutDrawing plan, int moduleId)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        if (plan.Layout.FindEntry(moduleId) is null) return;
+        SelectSeveral(ModuleIds.Contains(moduleId) ? ModuleIds.Where(m => m != moduleId) : ModuleIds.Append(moduleId), plan);
+        _rangeFrom = moduleId;
+    }
+
+    /// <summary>
+    /// Chooses the modules from the one last chosen to <paramref name="moduleId"/> in their line (Shift and a click). One in another line is
+    /// chosen besides those chosen.
+    /// </summary>
+    public void SelectModulesTo(LayoutDrawing plan, int moduleId)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        if (plan.Layout.LineOf(moduleId) is not { } line) return;
+        var to = line.Entries.FindIndex(e => e.ModuleId == moduleId);
+        var from = line.Entries.FindIndex(e => e.ModuleId == _rangeFrom);
+        if (from >= 0)
+        {
+            SelectSeveral(line.Entries.Skip(Math.Min(from, to)).Take(Math.Abs(to - from) + 1).Select(e => e.ModuleId), plan);
+            return;
+        }
+        SelectSeveral(ModuleIds.Append(moduleId), plan);
+        _rangeFrom = moduleId;
+    }
+
+    /// <summary>Chooses those of <paramref name="moduleIds"/> that are placed, and no free end, since that is for one module to be joined.</summary>
+    private void SelectSeveral(IEnumerable<int> moduleIds, LayoutDrawing plan)
+    {
+        FreeEnd = null;
+        Choose([.. moduleIds.Distinct().Where(m => plan.Layout.FindEntry(m) is not null)]);
+    }
+
+    private void Choose(IReadOnlyList<int> moduleIds)
+    {
+        ModuleIds = moduleIds;
         Joint = null;
-        if (moduleId is null) return;
+        if (moduleIds.Count == 0) return;
         WalkingPathId = null;
         Zone = null;
     }
@@ -109,7 +164,7 @@ public sealed class LayoutPointer
         EndDrag();
         WalkingPathId = id;
         Zone = null;
-        ModuleId = null;
+        ModuleIds = [];
         FreeEnd = null;
         Joint = null;
     }
@@ -120,7 +175,7 @@ public sealed class LayoutPointer
         EndDrag();
         Zone = zone;
         WalkingPathId = null;
-        ModuleId = null;
+        ModuleIds = [];
         FreeEnd = null;
         Joint = null;
     }
@@ -134,6 +189,7 @@ public sealed class LayoutPointer
         FreeEnd = exit;
         Joint = null;
         if (exit is null) return;
+        if (ModuleIds.Count > 1) ModuleIds = [];
         WalkingPathId = null;
         Zone = null;
     }
@@ -144,7 +200,7 @@ public sealed class LayoutPointer
         Joint = exit;
         if (exit is null) return;
         FreeEnd = null;
-        ModuleId = null;
+        ModuleIds = [];
         WalkingPathId = null;
         Zone = null;
     }
@@ -153,7 +209,7 @@ public sealed class LayoutPointer
     public void Cancel()
     {
         EndDrag();
-        ModuleId = null;
+        ModuleIds = [];
         FreeEnd = null;
         Joint = null;
         WalkingPathId = null;
@@ -165,12 +221,26 @@ public sealed class LayoutPointer
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(scene);
-        if (ModuleId is int id && plan.Layout.FindModule(id) is null) ModuleId = null;
+        // Several chosen modules are placed ones; a single one stays chosen when it is taken out.
+        ModuleIds = [.. ModuleIds.Where(m => ModuleIds.Count > 1 ? plan.Layout.FindEntry(m) is not null : plan.Layout.FindModule(m) is not null)];
         if (scene.FindFreeEnd(FreeEnd) is null) FreeEnd = null;
         if (scene.FindJoint(Joint) is null) Joint = null;
         if (plan.FindWalkingPath(WalkingPathId) is null) WalkingPathId = null;
         if (plan.FindZone(Zone) is not { } zone) Zone = null;
         else if (ZoneCorner >= AreaMeasures.CornersOf(zone.Area).Count) ZoneCorner = null;
+    }
+
+    /// <summary>
+    /// A press at <paramref name="point"/> with a key that chooses several modules held down: with Shift a range (<see cref="SelectModulesTo"/>), else one more
+    /// or less (<see cref="ToggleModule"/>). Nothing is dragged by it, and the marks on the modules aren't in its way; where no module is, nothing changes.
+    /// </summary>
+    public void DownForSeveral(LayoutDrawing plan, LayoutScene scene, Point point, bool isRange)
+    {
+        ArgumentNullException.ThrowIfNull(scene);
+        EndDrag();
+        if ((scene.LabelAt(point)?.ModuleId ?? scene.ModuleAt(point)?.Id) is not int id) return;
+        if (isRange) SelectModulesTo(plan, id);
+        else ToggleModule(plan, id);
     }
 
     /// <summary>A press at <paramref name="point"/>: marks within <paramref name="tolerance"/> mm come before the modules under them, and the corners of the chosen zone before all.</summary>

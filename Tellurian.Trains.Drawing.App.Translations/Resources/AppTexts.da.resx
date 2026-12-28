@@ -1012,4 +1012,12 @@
   <data name="ReportLength" xml:space="preserve"><value>Længde (mm)</value></data>
   <data name="OwnerNotGiven" xml:space="preserve"><value>Ejer ikke angivet</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Side {0} af {1}</value></data>
+  <data name="SelectedModulesPane" xml:space="preserve"><value>Valgte moduler</value></data>
+  <data name="SelectedModulesCount" xml:space="preserve"><value>{0} moduler valgt</value></data>
+  <data name="FlipModulesHelp" xml:space="preserve"><value>Vend de valgte moduler som ét stykke, så det, der var koblet til før dem, kobles til efter dem.</value></data>
+  <data name="MoveModulesEarlierHelp" xml:space="preserve"><value>Lad de valgte moduler sammen bytte plads med modulet før dem i strækningen.</value></data>
+  <data name="MoveModulesLaterHelp" xml:space="preserve"><value>Lad de valgte moduler sammen bytte plads med modulet efter dem i strækningen.</value></data>
+  <data name="TakeOutModulesHelp" xml:space="preserve"><value>Tag de valgte moduler ud af anlægget (Delete). Strækningen lukker sig, hvor de var, og de bliver i listen.</value></data>
+  <data name="ModulesInSequence" xml:space="preserve"><value>De følger efter hinanden i en strækning og flyttes og vendes som ét stykke.</value></data>
+  <data name="ModulesNotInSequence" xml:space="preserve"><value>Kun moduler, der følger efter hinanden i en strækning, kan flyttes og vendes sammen.</value></data>
 </root>
