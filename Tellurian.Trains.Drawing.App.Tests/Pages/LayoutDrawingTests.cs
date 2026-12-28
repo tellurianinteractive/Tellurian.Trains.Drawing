@@ -386,7 +386,12 @@ public sealed class LayoutDrawingTests
         void Refresh()
         {
             page.Find("#refresh-modules").Click();
-            page.WaitForAssertion(() => Assert.AreEqual("0 modules added, 1 updated.", page.Find("#layout-status").TextContent));
+            // The status of the refresh before is the same text, and stays until this one has begun: wait for this one to end.
+            page.WaitForAssertion(() =>
+            {
+                Assert.IsFalse(page.Find("#refresh-modules").HasAttribute("aria-busy"));
+                Assert.AreEqual("0 modules added, 1 updated.", page.Find("#layout-status").TextContent);
+            });
             Autosave(context, page);
         }
 
