@@ -44,4 +44,4 @@ Two ends of modules that are already connected can be joined too, to close a loo
 
 ## Reports
 
-**Modules by owner**, in the *Reports* menu, lists the modules placed in the layout with their standard and length, grouped by owner. It is shown as A4 pages, as it is printed: several owners can be on the same page, but an owner is never divided between two pages. If an owner has more modules than a page holds, that page is written smaller. Modules without owners' names are listed by their prefix.
+**Modules by responsible person**, in the *Reports* menu, lists the modules placed in the layout with their owners, standard and length, grouped by the person who brings them to the meeting. It is shown as A4 pages, as it is printed: several persons can be on the same page, but a person is never divided between two pages. If a person brings more modules than a page holds, that page is written smaller. Modules that no responsible person is given for come last; give the person under *Selected module*. A module without owners' names is shown with its prefix.

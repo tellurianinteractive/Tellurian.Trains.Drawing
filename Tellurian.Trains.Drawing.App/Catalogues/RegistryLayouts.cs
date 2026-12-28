@@ -36,7 +36,8 @@ public sealed record RegistryLayoutModules(RegistryLayout Layout, IReadOnlyList<
 /// <summary>A module registered for a meeting layout.</summary>
 /// <param name="ModuleId">The module's id in the Registry.</param>
 /// <param name="File">The module file, with the station and its tracks when it is one; without a drawing when the module has none.</param>
-public sealed record RegistryLayoutModule(int ModuleId, JsonElement File);
+/// <param name="ResponsiblePerson">The name of the participant the module is registered on, who brings it; null when the Registry doesn't tell.</param>
+public sealed record RegistryLayoutModule(int ModuleId, JsonElement File, string? ResponsiblePerson = null);
 
 /// <summary>Whose modules the user may give drawings (<c>GET /api/modules/owners</c>).</summary>
 /// <param name="Kind">A person or a group.</param>

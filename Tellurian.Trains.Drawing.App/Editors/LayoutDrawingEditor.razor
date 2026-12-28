@@ -74,13 +74,13 @@
         </Draw>
         <Reports>
             <div class="menu-items">
-                <button type="button" class="menu-item" id="report-modules-by-owner" title="@T["ModulesByOwnerHelp"]" disabled="@(_scene.Connections.Members.Count == 0)" @onclick="() => _showsModulesByOwner = true">@T["ModulesByOwner"]</button>
+                <button type="button" class="menu-item" id="report-modules-by-person" title="@T["ModulesByPersonHelp"]" disabled="@(_scene.Connections.Members.Count == 0)" @onclick="() => _showsModulesByPerson = true">@T["ModulesByPerson"]</button>
             </div>
         </Reports>
     </DrawingMenuBar>
-    @if (_showsModulesByOwner)
+    @if (_showsModulesByPerson)
     {
-        <ModulesByOwnerReport Plan="Plan" Scene="_scene" Closed="() => _showsModulesByOwner = false" />
+        <ModulesByPersonReport Plan="Plan" Scene="_scene" Closed="() => _showsModulesByPerson = false" />
     }
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
@@ -330,7 +330,14 @@
                             <ModuleView @key="selected" Module="selected.Module" EndProfiles="Plan.Layout.FindEndProfile" Standard="StandardOf(selected.Module)" FitText="@T["ZoomToFit"]" Error="@T["CannotShow"]" />
                         </div>
                     }
+                    <div class="property-grid" id="responsible-person">
+                        <TextField @key="selected.Id" Label="@T["ResponsiblePerson"]" Help="@T["ResponsiblePersonHelp"]" Value="@selected.ResponsiblePerson" ValueChanged="v => Do(LayoutPlanCommands.SetResponsiblePerson(selected.Id, v))" />
+                    </div>
                     <dl class="properties">
+                        @if (!string.IsNullOrWhiteSpace(selected.Module.ModuleOwners))
+                        {
+                            <dt>@T["ModuleOwners"]</dt><dd>@selected.Module.ModuleOwners</dd>
+                        }
                         <dt>@T["Standard"]</dt><dd>@(selected.Module.Standard?.ShortName ?? "–")</dd>
                         @if (selected.Module.OperationLocation is { } location)
                         {
@@ -405,8 +412,8 @@
     /// <summary>Whether zones are being drawn, when clicks in the drawing go to <see cref="_zoneTool"/> instead of choosing.</summary>
     private bool _drawsZones;
 
-    /// <summary>Whether the report of modules by owner is shown over the drawing.</summary>
-    private bool _showsModulesByOwner;
+    /// <summary>Whether the report of modules by responsible person is shown over the drawing.</summary>
+    private bool _showsModulesByPerson;
 
     /// <summary>The kind of the zones being drawn.</summary>
     private ZoneKind _newZoneKind = ZoneKind.Reserved;
@@ -952,7 +959,7 @@
             Change("Add modules", plan =>
             {
                 foreach (var module in collected.Modules)
-                    results.Add((module, plan.Layout.Take(module.File, collected.RegistryLayoutId, id => _catalogue?.FindStandard(id), isRegistryUsed: HasApiKey).Change));
+                    results.Add((module, plan.Layout.Take(module.File, collected.RegistryLayoutId, id => _catalogue?.FindStandard(id), isRegistryUsed: HasApiKey, module.ResponsiblePerson).Change));
             });
         _problems =
         [
@@ -1039,9 +1046,9 @@
     private Task OnShortcut(EditorShortcut shortcut)
     {
         // The drawing isn't edited while it is behind a report.
-        if (_showsModulesByOwner)
+        if (_showsModulesByPerson)
         {
-            if (shortcut.Action == EditorAction.Cancel) _showsModulesByOwner = false;
+            if (shortcut.Action == EditorAction.Cancel) _showsModulesByPerson = false;
             return Task.CompletedTask;
         }
         switch (shortcut.Action)

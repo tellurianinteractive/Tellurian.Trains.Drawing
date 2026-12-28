@@ -362,7 +362,7 @@ Validation logic lives in `Model` and is unit-tested without UI. Parts of it can
 
 ### Phase 11 – Reports, export and print (≈2 weeks)
 1. Summary bar and hall plan summary, including modules per standard and the number of clamped joints and clamps needed (RP-1).
-2. Module list per owner with CSV export (RP-2).
+2. Module list per responsible person with CSV export (RP-2).
 3. SVG export (serialize the rendered drawing with print styles) and PNG export (SVG → canvas → blob in JS) for end profiles, modules and hall plans (EX-1).
 4. Print view (EX-2):
    - chosen scale (1:1 for end profiles) or fit-to-page;

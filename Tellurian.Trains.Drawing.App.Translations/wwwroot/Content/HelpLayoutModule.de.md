@@ -12,6 +12,10 @@ Hier korrigierst du ein Modul der Anlagenzeichnung oder zeichnest eines, das kei
 - **Verbundene Module nach diesem platzieren** macht es zu dem, das stehen bleibt, wenn andere geändert werden. **Sperre die verbundenen Module**, damit sie nicht versehentlich verschoben werden.
 - **Aufbaumaße**, an dem Modul, nach dem die anderen platziert werden, sagen, wohin es beim Aufbau gehört: die Abstände von einer Ecke zu zwei Wänden oder Säulen und sein Winkel zur ersten Wand. Gib sie ein, wenn du im Raum gemessen hast; die verbundenen Module kommen dann dorthin. Sie werden gedruckt.
 
+## Wer das Modul mitbringt
+
+**Verantwortliche Person** ist die Person, die das Modul zum Treffen mitbringt. Es ist immer eine Person, nie eine Gruppe, und nicht immer der Besitzer. Schreibe den Namen bei allen Modulen, die die Person mitbringt, gleich, denn der Bericht *Module nach verantwortlicher Person* ist danach gruppiert. <registry>Bei einem Modul, das du von einem Treffen geholt hast, ist es der Teilnehmer, auf den das Modul im Modulregister angemeldet ist. Holst du die Module des Treffens erneut, wird ersetzt, was du geschrieben hast.</registry>
+
 ## Ein Modul bearbeiten
 
 **Modul bearbeiten** öffnet es im Moduleditor. Wenn du fertig bist, drücke die Schaltfläche oben im Menü *Datei*:

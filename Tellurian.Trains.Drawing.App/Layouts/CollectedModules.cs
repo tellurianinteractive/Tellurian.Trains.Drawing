@@ -11,7 +11,8 @@ public sealed record CollectedModules(IReadOnlyList<CollectedModule> Modules, IR
 /// <summary>A module file gathered for a layout drawing.</summary>
 /// <param name="Source">The file's name, or the module's id in the Registry.</param>
 /// <param name="File">The module file.</param>
-public sealed record CollectedModule(string Source, ModuleFileContent File);
+/// <param name="ResponsiblePerson">Who brings it to the meeting, as registered in the Registry; null for a file.</param>
+public sealed record CollectedModule(string Source, ModuleFileContent File, string? ResponsiblePerson = null);
 
 /// <summary>A module of a layout drawing that something is done for, e.g. drawing it.</summary>
 public sealed record LayoutModuleTarget(LayoutDrawing Plan, PlacedModule Placed);

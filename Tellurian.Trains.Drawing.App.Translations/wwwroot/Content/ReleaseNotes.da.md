@@ -1,5 +1,10 @@
 # Udgivelsesnoter
 
+## Version 0.30.0
+Udgivet 2026-12-28
+- **Rapporter ▸ Moduler pr. ansvarlig person** erstatter *Moduler pr. ejer*: den grupperes efter den person, der tager modulerne med til træffet, og det er ikke altid ejeren. Ejerne vises for hvert modul.
+- **Ansvarlig person** kan angives for hvert modul i en anlægstegning, under *Valgt modul*. <registry>For moduler fra et træf i Modulregistret udfyldes den deltager, modulet er tilmeldt på; hent træffets moduler igen for at udfylde den for dem, du allerede har.</registry>
+
 ## Version 0.29.2
 Udgivet 2026-12-28
 - I Safari og Firefox fortæller menuen *Filer* og dens hjælp, hvordan du vælger mappen, når en fil gemmes: det er en indstilling i browseren.

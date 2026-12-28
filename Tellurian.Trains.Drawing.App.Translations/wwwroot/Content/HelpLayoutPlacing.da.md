@@ -44,4 +44,4 @@ To ender på moduler, der allerede er koblet sammen, kan også kobles sammen, fo
 
 ## Rapporter
 
-**Moduler pr. ejer**, i menuen *Rapporter*, viser modulerne, der er placeret i anlægget, med standard og længde, grupperet efter ejer. Rapporten vises som A4-sider, som den udskrives: flere ejere kan stå på samme side, men en ejer deles aldrig mellem to sider. Har en ejer flere moduler, end der er plads til på en side, skrives den side med mindre tekst. Moduler uden ejernes navne står under deres præfiks.
+**Moduler pr. ansvarlig person**, i menuen *Rapporter*, viser modulerne, der er placeret i anlægget, med ejere, standard og længde, grupperet efter den person, der tager dem med til træffet. Rapporten vises som A4-sider, som den udskrives: flere personer kan stå på samme side, men en person deles aldrig mellem to sider. Tager en person flere moduler med, end der er plads til på en side, skrives den side med mindre tekst. Moduler uden ansvarlig person kommer sidst; angiv personen under *Valgt modul*. Et modul uden ejernes navne vises med sit præfiks.

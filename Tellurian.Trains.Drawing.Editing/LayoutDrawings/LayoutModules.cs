@@ -57,8 +57,11 @@ public static class LayoutModules
         /// Whether the user's app talks to the Registry. Then a file doesn't replace a module from there; without it, the user
         /// exchanges files with the Registry by hand, so a corrected file must update the module.
         /// </param>
+        /// <param name="responsiblePerson">
+        /// Who brings the module to the meeting, as registered there (HP-26); null when not known, and then the one given before stays.
+        /// </param>
         /// <returns>What was done, and the module in the layout, if any.</returns>
-        public (LayoutModuleChange Change, PlacedModule? Placed) Take(ModuleFileContent file, int? registryLayoutId = null, Func<Guid, ModuleStandard?>? findStandard = null, bool isRegistryUsed = true)
+        public (LayoutModuleChange Change, PlacedModule? Placed) Take(ModuleFileContent file, int? registryLayoutId = null, Func<Guid, ModuleStandard?>? findStandard = null, bool isRegistryUsed = true, string? responsiblePerson = null)
         {
             ArgumentNullException.ThrowIfNull(file);
             if (layout.Scale is { } scale && file.Module.Standard?.Scale is { } own && !string.Equals(scale.ShortName, own.ShortName, StringComparison.OrdinalIgnoreCase))
@@ -67,12 +70,14 @@ public static class LayoutModules
             {
                 if (registryLayoutId is null && isRegistryUsed && existing.IsFromRegistry) return (LayoutModuleChange.IsFromRegistry, existing);
                 if (registryLayoutId is int id) existing.ExternalReferences = FromLayout(existing, id);
+                if (!string.IsNullOrWhiteSpace(responsiblePerson)) existing.ResponsiblePerson = responsiblePerson.Trim();
                 layout.Update(existing, file, findStandard);
                 return (LayoutModuleChange.Updated, existing);
             }
             var placed = layout.Place(file.Module.Copy());
             placed.Module.CompleteEnds();
             if (registryLayoutId is int layoutId) placed.ExternalReferences = FromLayout(placed, layoutId);
+            if (!string.IsNullOrWhiteSpace(responsiblePerson)) placed.ResponsiblePerson = responsiblePerson.Trim();
             layout.IncludeNeedsOf(file, findStandard);
             return (LayoutModuleChange.Added, placed);
         }

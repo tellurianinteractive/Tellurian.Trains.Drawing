@@ -1247,11 +1247,15 @@ label.stacked {
         }
 
         .report-page thead th:nth-child(3) {
-            width: 16%;
+            width: 20%;
         }
 
-    .report-page .report-owner th {
-        height: calc(var(--owner-height) * var(--list-scale));
+        .report-page thead th:nth-child(4) {
+            width: 14%;
+        }
+
+    .report-page .report-person th {
+        height: calc(var(--person-height) * var(--list-scale));
         font-size: calc(12pt * var(--list-scale));
         vertical-align: bottom;
     }

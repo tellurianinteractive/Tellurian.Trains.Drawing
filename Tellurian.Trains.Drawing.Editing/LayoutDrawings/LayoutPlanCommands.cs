@@ -303,14 +303,18 @@ public static partial class LayoutPlanCommands
 
     /// <summary>Puts the floating label of a module at <paramref name="position"/>, its centre in the module's coordinates (HP-9).</summary>
     public static IEditCommand<LayoutDrawing> PlaceLabel(int moduleId, Point position) =>
-        Command("Move label", plan => ChangeLabel(plan, moduleId, placed => placed.WithLabel(placed.LabelPlacement, position)));
+        Command("Move label", plan => ChangeModule(plan, moduleId, placed => placed.WithLabel(placed.LabelPlacement, position)));
 
     /// <summary>Chooses how a module's name is written (HP-9); a label put by hand is then placed anew.</summary>
     public static IEditCommand<LayoutDrawing> SetLabelPlacement(int moduleId, ModuleLabelPlacement placement) =>
-        Command("Change label", plan => ChangeLabel(plan, moduleId, placed => placed.WithLabel(placement, null)));
+        Command("Change label", plan => ChangeModule(plan, moduleId, placed => placed.WithLabel(placement, null)));
+
+    /// <summary>Gives the person who brings a module to the meeting (HP-26), placed or not; nobody when <paramref name="name"/> is blank.</summary>
+    public static IEditCommand<LayoutDrawing> SetResponsiblePerson(int moduleId, string? name) =>
+        Command("Change responsible person", plan => ChangeModule(plan, moduleId, placed => placed.WithResponsiblePerson(name)));
 
     /// <summary>Puts a changed copy of a placed module in the edited plan, which shares its placed modules with the one before.</summary>
-    private static bool ChangeLabel(LayoutDrawing plan, int moduleId, Func<PlacedModule, PlacedModule> change)
+    private static bool ChangeModule(LayoutDrawing plan, int moduleId, Func<PlacedModule, PlacedModule> change)
     {
         if (plan.Layout.FindModule(moduleId) is not { } placed) return false;
         var changed = change(placed);

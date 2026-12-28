@@ -1006,11 +1006,13 @@
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Legger til en gangvei gjennom hver duck-under på de plasserte modulene som mangler en</value></data>
   <data name="ZoneArea" xml:space="preserve"><value>Areal: {0}</value></data>
   <data name="ReportsMenu" xml:space="preserve"><value>Rapporter</value></data>
-  <data name="ModulesByOwner" xml:space="preserve"><value>Moduler per eier</value></data>
-  <data name="ModulesByOwnerHelp" xml:space="preserve"><value>Viser modulene som er plassert i anlegget, per eier på A4-sider for utskrift</value></data>
+  <data name="ModulesByPerson" xml:space="preserve"><value>Moduler per ansvarlig person</value></data>
+  <data name="ModulesByPersonHelp" xml:space="preserve"><value>Viser modulene som er plassert i anlegget, per person som tar dem med, på A4-sider for utskrift</value></data>
   <data name="ReportModule" xml:space="preserve"><value>Modul</value></data>
   <data name="ReportLength" xml:space="preserve"><value>Lengde (mm)</value></data>
-  <data name="OwnerNotGiven" xml:space="preserve"><value>Eier ikke oppgitt</value></data>
+  <data name="ResponsibleNotGiven" xml:space="preserve"><value>Ansvarlig person ikke oppgitt</value></data>
+  <data name="ResponsiblePerson" xml:space="preserve"><value>Ansvarlig person</value></data>
+  <data name="ResponsiblePersonHelp" xml:space="preserve"><value>Personen som tar med modulen til treffet. Det er alltid en person, aldri en gruppe, og ikke alltid eieren.</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Side {0} av {1}</value></data>
   <data name="SelectedModulesPane" xml:space="preserve"><value>Valgte moduler</value></data>
   <data name="SelectedModulesCount" xml:space="preserve"><value>{0} moduler valgt</value></data>

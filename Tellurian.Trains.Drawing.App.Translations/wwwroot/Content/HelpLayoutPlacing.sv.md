@@ -44,4 +44,4 @@ Två ändar på moduler som redan sitter ihop kan också kopplas ihop, för att 
 
 ## Rapporter
 
-**Moduler per ägare**, i menyn *Rapporter*, listar modulerna som är placerade i banan med standard och längd, grupperade per ägare. Den visas som A4-sidor, så som den skrivs ut: flera ägare kan stå på samma sida, men en ägare delas aldrig mellan två sidor. Har en ägare fler moduler än en sida rymmer skrivs den sidan med mindre text. Moduler utan ägarnas namn listas efter sitt prefix.
+**Moduler per ansvarig person**, i menyn *Rapporter*, listar modulerna som är placerade i banan med ägare, standard och längd, grupperade per person som tar med dem till träffen. Den visas som A4-sidor, så som den skrivs ut: flera personer kan stå på samma sida, men en person delas aldrig mellan två sidor. Tar en person med fler moduler än en sida rymmer skrivs den sidan med mindre text. Moduler utan ansvarig person kommer sist; ange personen under *Vald modul*. En modul utan ägarnas namn visas med sitt prefix.

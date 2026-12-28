@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.30.0
+Utgiven 2026-12-28
+- **Rapporter ▸ Moduler per ansvarig person** ersätter *Moduler per ägare*: den grupperas per person som tar med modulerna till träffen, vilket inte alltid är ägaren. Ägarna visas för varje modul.
+- **Ansvarig person** kan anges för varje modul i en banritning, under *Vald modul*. <registry>För moduler från en träff i Modulregistret fylls den deltagare i som modulen är anmäld på; hämta träffens moduler igen för att fylla i den för dem du redan har.</registry>
+
 ## Version 0.29.2
 Utgiven 2026-12-28
 - I Safari och Firefox talar menyn *Arkiv* och dess hjälp om hur du väljer mapp när en fil sparas: det är en inställning i webbläsaren.

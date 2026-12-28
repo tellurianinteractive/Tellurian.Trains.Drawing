@@ -55,7 +55,7 @@ public sealed class LayoutDrawingTests
             _modules = modules.ToDictionary(IdOf);
             context.Registry.Answers["GET layouts"] = () => (HttpStatusCode.OK, $"[{Layout}]");
             context.Registry.Answers[$"GET layouts/{MeetingLayoutId}/modules"] = () => CanRead
-                ? (HttpStatusCode.OK, $$"""{"layout":{{Layout}},"modules":[{{string.Join(',', _modules.Select(m => $$"""{"moduleId":{{m.Key}},"hasDrawing":true,"file":{{DrawingFileSerializer.Serialize(m.Value)}},"regions":[]}"""))}}]}""")
+                ? (HttpStatusCode.OK, $$"""{"layout":{{Layout}},"modules":[{{string.Join(',', _modules.Select(m => $$"""{"moduleId":{{m.Key}},"hasDrawing":true,"file":{{DrawingFileSerializer.Serialize(m.Value)}},"regions":[],"responsiblePerson":{{(ResponsiblePerson is null ? "null" : $"\"{ResponsiblePerson}\"")}}}"""))}}]}""")
                 : (HttpStatusCode.InternalServerError, "");
             foreach (var id in _modules.Keys)
                 context.Registry.Answers[$"POST modules/{id}/drawing"] = () =>
@@ -69,6 +69,9 @@ public sealed class LayoutDrawingTests
         }
 
         public bool CanRead { get; set; } = true;
+
+        /// <summary>The participant all modules are registered on; null as from a Registry that doesn't tell.</summary>
+        public string? ResponsiblePerson { get; set; }
         public HttpStatusCode UploadStatus { get; set; } = HttpStatusCode.OK;
         public ModuleFileContent this[int id] { get => _modules[id]; set => _modules[id] = value; }
 
@@ -370,6 +373,34 @@ public sealed class LayoutDrawingTests
         page.WaitForAssertion(() => Assert.AreEqual("0 modules added, 1 updated.", page.Find("#layout-status").TextContent));
         Autosave(context, page);
         Assert.AreEqual("Corrected", Saved(context, id).Layout.Modules.Single().Module.Note);
+    }
+
+    [TestMethod]
+    public async Task TheParticipantAModuleIsRegisteredOnBringsIt()
+    {
+        await using var context = new AppTestContext();
+        var (id, _) = WithPlan(context);
+        var registry = new MeetingRegistry(context, Tellby()) { ResponsiblePerson = "Anna Andersson" };
+        var page = Open(context, id);
+        string? Person() => Saved(context, id).Layout.Modules.Single().ResponsiblePerson;
+        void Refresh()
+        {
+            page.Find("#refresh-modules").Click();
+            page.WaitForAssertion(() => Assert.AreEqual("0 modules added, 1 updated.", page.Find("#layout-status").TextContent));
+            Autosave(context, page);
+        }
+
+        Download(page);
+        Autosave(context, page);
+        Assert.AreEqual("Anna Andersson", Person(), "not the owner");
+
+        registry.ResponsiblePerson = "Bo Berg";
+        Refresh();
+        Assert.AreEqual("Bo Berg", Person());
+
+        registry.ResponsiblePerson = null;
+        Refresh();
+        Assert.AreEqual("Bo Berg", Person(), "kept when the Registry doesn't tell");
     }
 
     [TestMethod]

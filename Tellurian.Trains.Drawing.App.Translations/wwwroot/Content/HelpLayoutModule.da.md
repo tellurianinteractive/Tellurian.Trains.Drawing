@@ -12,6 +12,10 @@ Her retter du et modul i anlægstegningen eller tegner et, der ikke har en tegni
 - **Placér de sammenkoblede moduler efter dette** gør det til det, der bliver stående, når andre ændres. **Lås de sammenkoblede moduler**, så de ikke flyttes ved en fejl.
 - **Opstillingsmål**, på det modul, de andre placeres efter, fortæller, hvor det skal stå, når anlægget stilles op: afstandene fra et hjørne af det til to vægge eller søjler og dets vinkel til den første væg. Skriv dem, hvis du har målt i lokalet, så flytter de sammenkoblede moduler derhen. De udskrives.
 
+## Hvem der tager modulet med
+
+**Ansvarlig person** er den person, der tager modulet med til træffet. Det er altid en person, aldrig en gruppe, og ikke altid ejeren. Skriv navnet ens for alle moduler, som personen tager med, da rapporten *Moduler pr. ansvarlig person* grupperes efter det. <registry>For et modul, du har hentet fra et træf, er det den deltager, modulet er tilmeldt på i Modulregistret. Henter du træffets moduler igen, erstattes det, du har skrevet.</registry>
+
 ## Redigér et modul
 
 **Redigér modulet** åbner det i moduleditoren. Når du er færdig, trykker du på knappen øverst i menuen *Filer*:

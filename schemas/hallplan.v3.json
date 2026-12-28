@@ -2337,6 +2337,12 @@
           ]
         },
         "labelPosition": true,
+        "responsiblePerson": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "externalReferences": {
           "type": [
             "object",

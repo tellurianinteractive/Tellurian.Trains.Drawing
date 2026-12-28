@@ -1006,11 +1006,13 @@
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Fügt einen Laufweg durch jedes Duck-under der gesetzten Module hinzu, das keinen hat</value></data>
   <data name="ZoneArea" xml:space="preserve"><value>Fläche: {0}</value></data>
   <data name="ReportsMenu" xml:space="preserve"><value>Berichte</value></data>
-  <data name="ModulesByOwner" xml:space="preserve"><value>Module nach Besitzer</value></data>
-  <data name="ModulesByOwnerHelp" xml:space="preserve"><value>Listet die in der Anlage platzierten Module nach Besitzer auf, auf A4-Seiten zum Drucken</value></data>
+  <data name="ModulesByPerson" xml:space="preserve"><value>Module nach verantwortlicher Person</value></data>
+  <data name="ModulesByPersonHelp" xml:space="preserve"><value>Listet die in der Anlage platzierten Module nach der Person auf, die sie mitbringt, auf A4-Seiten zum Drucken</value></data>
   <data name="ReportModule" xml:space="preserve"><value>Modul</value></data>
   <data name="ReportLength" xml:space="preserve"><value>Länge (mm)</value></data>
-  <data name="OwnerNotGiven" xml:space="preserve"><value>Besitzer nicht angegeben</value></data>
+  <data name="ResponsibleNotGiven" xml:space="preserve"><value>Verantwortliche Person nicht angegeben</value></data>
+  <data name="ResponsiblePerson" xml:space="preserve"><value>Verantwortliche Person</value></data>
+  <data name="ResponsiblePersonHelp" xml:space="preserve"><value>Die Person, die das Modul zum Treffen mitbringt. Es ist immer eine Person, nie eine Gruppe, und nicht immer der Besitzer.</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Seite {0} von {1}</value></data>
   <data name="SelectedModulesPane" xml:space="preserve"><value>Ausgewählte Module</value></data>
   <data name="SelectedModulesCount" xml:space="preserve"><value>{0} Module ausgewählt</value></data>

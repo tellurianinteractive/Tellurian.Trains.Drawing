@@ -1006,11 +1006,13 @@
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Adds a walking path through each duck-under of the placed modules that has none</value></data>
   <data name="ZoneArea" xml:space="preserve"><value>Area: {0}</value></data>
   <data name="ReportsMenu" xml:space="preserve"><value>Reports</value></data>
-  <data name="ModulesByOwner" xml:space="preserve"><value>Modules by owner</value></data>
-  <data name="ModulesByOwnerHelp" xml:space="preserve"><value>Lists the modules placed in the layout by owner, on A4 pages to print</value></data>
+  <data name="ModulesByPerson" xml:space="preserve"><value>Modules by responsible person</value></data>
+  <data name="ModulesByPersonHelp" xml:space="preserve"><value>Lists the modules placed in the layout by the person who brings them, on A4 pages to print</value></data>
   <data name="ReportModule" xml:space="preserve"><value>Module</value></data>
   <data name="ReportLength" xml:space="preserve"><value>Length (mm)</value></data>
-  <data name="OwnerNotGiven" xml:space="preserve"><value>Owner not given</value></data>
+  <data name="ResponsibleNotGiven" xml:space="preserve"><value>Responsible person not given</value></data>
+  <data name="ResponsiblePerson" xml:space="preserve"><value>Responsible person</value></data>
+  <data name="ResponsiblePersonHelp" xml:space="preserve"><value>The person who brings the module to the meeting. It is always a person, never a group, and not always the owner.</value></data>
   <data name="ReportPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
   <data name="SelectedModulesPane" xml:space="preserve"><value>Selected modules</value></data>
   <data name="SelectedModulesCount" xml:space="preserve"><value>{0} modules selected</value></data>

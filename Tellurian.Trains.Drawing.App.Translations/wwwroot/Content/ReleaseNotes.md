@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.30.0
+Released 2026-12-28
+- **Reports ▸ Modules by responsible person** replaces *Modules by owner*: it is grouped by the person who brings the modules to the meeting, who isn't always the owner. The owners are shown for each module.
+- **Responsible person** can be given for each module of a layout drawing, under *Selected module*. <registry>For modules from a meeting in the Module Registry it is filled in with the participant the module is registered on; get the meeting's modules again to fill it in for those you already have.</registry>
+
 ## Release 0.29.2
 Released 2026-12-28
 - In Safari and Firefox, the *File* menu and its help tell how to choose the folder when a file is saved: it is a setting in the browser.

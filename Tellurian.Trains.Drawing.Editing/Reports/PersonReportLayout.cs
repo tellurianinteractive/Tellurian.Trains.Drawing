@@ -1,11 +1,11 @@
 namespace Tellurian.Trains.Drawing.Editing.Reports;
 
 /// <summary>
-/// Divides the report of modules by owner into A4 pages in portrait: as many owners on each page as fit, in order, but never
-/// an owner on two pages. An owner with more modules than a page holds gets a page of its own, written smaller. The measures
+/// Divides the report of modules by responsible person into A4 pages in portrait: as many persons on each page as fit, in order, but never
+/// a person on two pages. A person with more modules than a page holds gets a page of its own, written smaller. The measures
 /// are millimetres on paper; the page is shown and printed with the same ones.
 /// </summary>
-public static class OwnerReportLayout
+public static class PersonReportLayout
 {
     public const double PageWidth = 210, PageHeight = 297;
 
@@ -21,27 +21,27 @@ public static class OwnerReportLayout
     /// <summary>The headings of the columns, below the title.</summary>
     public const double ColumnHeadingHeight = 6;
 
-    /// <summary>The line with an owner's name, with the space above it.</summary>
-    public const double OwnerHeight = 10;
+    /// <summary>The line with a person's name, with the space above it.</summary>
+    public const double PersonHeight = 10;
 
     /// <summary>The line of a module.</summary>
     public const double ModuleHeight = 5.5;
 
-    /// <summary>The height there is for owners and modules on a page.</summary>
+    /// <summary>The height there is for persons and modules on a page.</summary>
     public const double ListHeight = PageHeight - 2 * Margin - TitleHeight - ColumnHeadingHeight - FooterHeight;
 
-    /// <summary>The pages of <paramref name="owners"/>, in their order.</summary>
-    public static IReadOnlyList<OwnerReportPage> Pages(IReadOnlyList<OwnerModules> owners)
+    /// <summary>The pages of <paramref name="persons"/>, in their order.</summary>
+    public static IReadOnlyList<PersonReportPage> Pages(IReadOnlyList<PersonModules> persons)
     {
-        ArgumentNullException.ThrowIfNull(owners);
-        var pages = new List<OwnerReportPage>();
-        var page = new List<OwnerModules>();
+        ArgumentNullException.ThrowIfNull(persons);
+        var pages = new List<PersonReportPage>();
+        var page = new List<PersonModules>();
         var used = 0.0;
-        foreach (var owner in owners)
+        foreach (var person in persons)
         {
-            var height = HeightOf(owner);
+            var height = HeightOf(person);
             if (page.Count > 0 && used + height > ListHeight) Finish();
-            page.Add(owner);
+            page.Add(person);
             used += height;
         }
         if (page.Count > 0) Finish();
@@ -55,10 +55,10 @@ public static class OwnerReportLayout
         }
     }
 
-    /// <summary>How high an owner with its modules is when it isn't written smaller.</summary>
-    public static double HeightOf(OwnerModules owner)
+    /// <summary>How high a person with their modules is when it isn't written smaller.</summary>
+    public static double HeightOf(PersonModules person)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-        return OwnerHeight + owner.Modules.Count * ModuleHeight;
+        ArgumentNullException.ThrowIfNull(person);
+        return PersonHeight + person.Modules.Count * ModuleHeight;
     }
 }

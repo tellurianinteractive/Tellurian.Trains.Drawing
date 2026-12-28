@@ -295,21 +295,25 @@ public sealed class LayoutPlacingTests
     }
 
     [TestMethod]
-    public void TheReportListsThePlacedModulesByOwner()
+    public void TheReportListsThePlacedModulesByTheResponsiblePerson()
     {
         using var context = new AppTestContext();
         var (_, page) = Open(context);
-        Assert.IsTrue(page.Find("#report-modules-by-owner").HasAttribute("disabled"), "nothing is placed");
+        Assert.IsTrue(page.Find("#report-modules-by-person").HasAttribute("disabled"), "nothing is placed");
         Place(page, "Alfa");
 
-        page.Find("#report-modules-by-owner").Click();
+        page.Find("#report-modules-by-person").Click();
 
         Assert.HasCount(1, page.FindAll(".report-page"));
-        Assert.AreEqual("Owner not given (1)", page.Find(".report-owner").TextContent);
-        CollectionAssert.AreEqual(new[] { "Alfa", Standard.ShortName, "1,000" }, page.FindAll(".report-page td").Select(c => c.TextContent).ToArray());
+        Assert.AreEqual("Responsible person not given (1)", page.Find(".report-person").TextContent);
+        CollectionAssert.AreEqual(new[] { "Alfa", "", Standard.ShortName, "1,000" }, page.FindAll(".report-page td").Select(c => c.TextContent).ToArray());
 
         page.Find("#report-close").Click();
         Assert.IsEmpty(page.FindAll(".report-view"));
+
+        page.Find("#responsible-person input").Change("Anna");
+        page.Find("#report-modules-by-person").Click();
+        Assert.AreEqual("Anna (1)", page.Find(".report-person").TextContent);
     }
 
     [TestMethod]

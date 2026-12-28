@@ -38,13 +38,13 @@ public sealed class LayoutModuleService(IWorkbench workbench, IFileService files
                 result = folder is null ? null : DrawingImport.FromFiles(folder.Files.Select(f => ImportSource.FromText(f.Name, f.Text)), ModuleKind);
                 break;
         }
-        return result is null ? null : Read(result.Files.Select(f => (f.Name, f.Json)), result.Problems, registryLayoutId: null);
+        return result is null ? null : Read(result.Files.Select(f => (f.Name, f.Json, (string?)null)), result.Problems, registryLayoutId: null);
     }
 
     /// <summary>Lets the user pick one module file, e.g. with the drawing of a module that has none; null when cancelled.</summary>
     public async Task<CollectedModules?> PickOneAsync(CancellationToken cancellationToken = default) =>
         await files.OpenAsync(FileTypes.Of(ModuleKind), multiple: false, cancellationToken) is [var file, ..]
-            ? Read([(file.Name, file.Text)], [], registryLayoutId: null)
+            ? Read([(file.Name, file.Text, null)], [], registryLayoutId: null)
             : null;
 
     /// <summary>The meeting layouts in the Registry with registered modules of <paramref name="scale"/>; those at the locality <paramref name="localityId"/> first.</summary>
@@ -57,7 +57,7 @@ public sealed class LayoutModuleService(IWorkbench workbench, IFileService files
     /// <exception cref="ModuleRegistryException">There is no API key in the settings, or the Registry couldn't be reached or didn't accept the key.</exception>
     public async Task<CollectedModules?> DownloadAsync(int registryLayoutId, CancellationToken cancellationToken = default) =>
         await registry.LayoutModulesAsync(registryLayoutId, await ApiKeyAsync(cancellationToken), cancellationToken) is { } answer
-            ? Read(answer.Modules.Select(m => ($"{m.ModuleId}", m.File.GetRawText())), [], registryLayoutId)
+            ? Read(answer.Modules.Select(m => ($"{m.ModuleId}", m.File.GetRawText(), m.ResponsiblePerson)), [], registryLayoutId)
             : null;
 
     /// <summary>
@@ -241,15 +241,15 @@ public sealed class LayoutModuleService(IWorkbench workbench, IFileService files
 
     private static LayoutLink Link(LayoutDrawing plan, PlacedModule placed, bool hasChanges) => new(plan.Id, plan.Name, placed.Id, placed.IsFromRegistry, hasChanges);
 
-    private static CollectedModules Read(IEnumerable<(string Name, string Json)> texts, IEnumerable<ImportProblem> problems, int? registryLayoutId)
+    private static CollectedModules Read(IEnumerable<(string Name, string Json, string? ResponsiblePerson)> texts, IEnumerable<ImportProblem> problems, int? registryLayoutId)
     {
         var modules = new List<CollectedModule>();
         var unread = problems.ToList();
-        foreach (var (name, json) in texts)
+        foreach (var (name, json, responsiblePerson) in texts)
         {
             try
             {
-                modules.Add(new(name, DrawingFileSerializer.DeserializeModule(json)));
+                modules.Add(new(name, DrawingFileSerializer.DeserializeModule(json), responsiblePerson));
             }
             catch (DrawingFileException ex)
             {

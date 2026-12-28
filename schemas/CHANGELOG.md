@@ -4,6 +4,12 @@ Changes to the drawing file schemas (spec EX-7). Within a major schema version, 
 changes are allowed: additions that older readers can ignore. Changes that aren't additions are collected in one
 new version per file kind, and files of the older version are upgraded when they are opened.
 
+## 2026-12-28 (Models packages 1.10.1): who brings a module
+In hall plan (layout drawing) files; no new schema version.
+- **`responsiblePerson`** on a placed module, written only when known: the name of the person who brings the module to the
+  meeting and is responsible for it there. Always a person, never a group, and not necessarily an owner (`moduleOwners`).
+  Older readers ignore it.
+
 ## 2026-12-28 (Models packages 1.10.0): module groups
 In hall plan (layout drawing) files; no new schema version.
 - **`moduleGroups`** in the layout, written only when there are any: modules that belong together under a name, each group

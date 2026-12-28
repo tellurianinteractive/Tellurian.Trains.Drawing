@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.30.0
+Veröffentlicht am 2026-12-28
+- **Berichte ▸ Module nach verantwortlicher Person** ersetzt *Module nach Besitzer*: Der Bericht ist nach der Person gruppiert, die die Module zum Treffen mitbringt, und das ist nicht immer der Besitzer. Die Besitzer stehen bei jedem Modul.
+- **Verantwortliche Person** lässt sich für jedes Modul einer Anlagenzeichnung unter *Ausgewähltes Modul* angeben. <registry>Bei Modulen von einem Treffen im Modulregister wird der Teilnehmer eingetragen, auf den das Modul angemeldet ist; hole die Module des Treffens erneut, um ihn bei den schon vorhandenen einzutragen.</registry>
+
 ## Version 0.29.2
 Veröffentlicht am 2026-12-28
 - In Safari und Firefox sagen das Menü *Datei* und seine Hilfe, wie du beim Speichern einer Datei den Ordner wählst: Das ist eine Einstellung im Browser.

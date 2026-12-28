@@ -5,11 +5,11 @@
 @inject IJSRuntime JS
 @inject TimeProvider Time
 
-@* The modules used in a layout drawing by owner (RP-2), as the A4 pages that are printed: the print styles show only these pages.
-   Which owners are on which page, and every height, is decided by OwnerReportLayout. *@
+@* The modules used in a layout drawing by the person who brings them (RP-2), as the A4 pages that are printed: the print styles show only these pages.
+   Which persons are on which page, and every height, is decided by PersonReportLayout. *@
 <div class="report-view" role="dialog" aria-modal="true" aria-labelledby="report-title" tabindex="-1" @ref="_view" @onkeydown="OnKeyAsync">
     <div class="report-bar">
-        <h1 id="report-title">@T["ModulesByOwner"]</h1>
+        <h1 id="report-title">@T["ModulesByPerson"]</h1>
         <button type="button" class="primary" id="report-print" @onclick="PrintAsync">@T["Print"]</button>
         <button type="button" id="report-close" @onclick="Closed">@T["Close"]</button>
     </div>
@@ -18,20 +18,20 @@
         var page = _pages[i];
         <section class="report-page" style="@PageStyle(page)">
             <header>
-                <h2>@T["ModulesByOwner"]</h2>
+                <h2>@T["ModulesByPerson"]</h2>
                 <p>@_subtitle</p>
             </header>
             <table>
                 <thead>
-                    <tr><th scope="col">@T["ReportModule"]</th><th scope="col">@T["Standard"]</th><th scope="col" class="number">@T["ReportLength"]</th></tr>
+                    <tr><th scope="col">@T["ReportModule"]</th><th scope="col">@T["ModuleOwners"]</th><th scope="col">@T["Standard"]</th><th scope="col" class="number">@T["ReportLength"]</th></tr>
                 </thead>
-                @foreach (var owner in page.Owners)
+                @foreach (var person in page.Persons)
                 {
                     <tbody>
-                        <tr class="report-owner"><th scope="rowgroup" colspan="3">@(owner.Owner ?? T["OwnerNotGiven"]) (@owner.Modules.Count.ToString(CultureInfo.CurrentCulture))</th></tr>
-                        @foreach (var module in owner.Modules)
+                        <tr class="report-person"><th scope="rowgroup" colspan="4">@(person.Person ?? T["ResponsibleNotGiven"]) (@person.Modules.Count.ToString(CultureInfo.CurrentCulture))</th></tr>
+                        @foreach (var module in person.Modules)
                         {
-                            <tr><td>@module.Name</td><td>@module.Standard</td><td class="number">@module.Length?.ToString("N0", CultureInfo.CurrentCulture)</td></tr>
+                            <tr><td>@module.Name</td><td>@module.Owners</td><td>@module.Standard</td><td class="number">@module.Length?.ToString("N0", CultureInfo.CurrentCulture)</td></tr>
                         }
                     </tbody>
                 }
@@ -43,7 +43,7 @@
 
 @code {
     private ElementReference _view;
-    private IReadOnlyList<OwnerReportPage> _pages = [];
+    private IReadOnlyList<PersonReportPage> _pages = [];
     private string _subtitle = string.Empty;
 
     [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
@@ -55,7 +55,7 @@
 
     protected override void OnParametersSet()
     {
-        _pages = OwnerReportLayout.Pages(ModulesByOwner.Of(Plan, Scene, LayoutTexts.Name));
+        _pages = PersonReportLayout.Pages(ModulesByPerson.Of(Plan, Scene, LayoutTexts.Name));
         string?[] about = [Plan.Name, Plan.Locality.Name, Time.GetLocalNow().ToString("d", CultureInfo.CurrentCulture)];
         _subtitle = string.Join(", ", about.Where(t => !string.IsNullOrWhiteSpace(t)));
     }
@@ -66,8 +66,8 @@
         if (firstRender) await _view.FocusAsync();
     }
 
-    private static string PageStyle(OwnerReportPage page) => string.Create(CultureInfo.InvariantCulture,
-        $"--page-width: {OwnerReportLayout.PageWidth}mm; --page-height: {OwnerReportLayout.PageHeight}mm; --page-margin: {OwnerReportLayout.Margin}mm; --title-height: {OwnerReportLayout.TitleHeight}mm; --footer-height: {OwnerReportLayout.FooterHeight}mm; --column-heading-height: {OwnerReportLayout.ColumnHeadingHeight}mm; --owner-height: {OwnerReportLayout.OwnerHeight}mm; --module-height: {OwnerReportLayout.ModuleHeight}mm; --list-scale: {page.Scale:0.####}");
+    private static string PageStyle(PersonReportPage page) => string.Create(CultureInfo.InvariantCulture,
+        $"--page-width: {PersonReportLayout.PageWidth}mm; --page-height: {PersonReportLayout.PageHeight}mm; --page-margin: {PersonReportLayout.Margin}mm; --title-height: {PersonReportLayout.TitleHeight}mm; --footer-height: {PersonReportLayout.FooterHeight}mm; --column-heading-height: {PersonReportLayout.ColumnHeadingHeight}mm; --person-height: {PersonReportLayout.PersonHeight}mm; --module-height: {PersonReportLayout.ModuleHeight}mm; --list-scale: {page.Scale:0.####}");
 
     private Task OnKeyAsync(KeyboardEventArgs e) => e.Key == "Escape" ? Closed.InvokeAsync() : Task.CompletedTask;
 

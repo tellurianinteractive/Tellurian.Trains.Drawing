@@ -12,6 +12,10 @@ Here you correct a module of the layout drawing, or draw one that has no drawing
 - **Place the connected modules by this one** makes it the one that stays where it is when others are changed. **Lock the connected modules** to keep them from being moved by mistake.
 - **Set-up measures**, on the module the others are placed by, tell where to put it when the layout is set up: the distances from a corner of it to two walls or pillars, and its angle to the first wall. Type them if you have measured in the locality; the connected modules then move there. They are printed.
 
+## Who brings the module
+
+**Responsible person** is the person who brings the module to the meeting. It is always a person, never a group, and not always the owner. Type the name the same way for all modules that the person brings, since the report *Modules by responsible person* is grouped by it. <registry>For a module you got from a meeting, it is the participant that the module is registered on in the Module Registry. Getting the meeting's modules again replaces what you have typed.</registry>
+
 ## Edit a module
 
 **Edit the module** opens it in the module editor. When you are done, press the button at the top of its *File* menu:
