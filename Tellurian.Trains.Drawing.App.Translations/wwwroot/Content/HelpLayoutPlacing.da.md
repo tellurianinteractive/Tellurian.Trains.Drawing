@@ -41,3 +41,7 @@ To ender i samme gruppe kan også kobles sammen, for at lukke en sløjfe eller l
 ## Udskriv
 
 **Udskriv**, i menuen *Filer*, giver lokalet med alle moduler på én side, med opstillingsmålene og de samlinger, der kræver opmærksomhed.
+
+## Rapporter
+
+**Moduler pr. ejer**, i menuen *Rapporter*, viser modulerne, der er placeret i anlægget, med standard og længde, grupperet efter ejer. Rapporten vises som A4-sider, som den udskrives: flere ejere kan stå på samme side, men en ejer deles aldrig mellem to sider. Har en ejer flere moduler, end der er plads til på en side, skrives den side med mindre tekst. Moduler uden ejernes navne står under deres præfiks.

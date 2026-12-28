@@ -1005,4 +1005,11 @@
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Gångvägar genom duck-under</value></data>
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Lägger till en gångväg genom varje duck-under på de placerade modulerna som saknar en</value></data>
   <data name="ZoneArea" xml:space="preserve"><value>Yta: {0}</value></data>
+  <data name="ReportsMenu" xml:space="preserve"><value>Rapporter</value></data>
+  <data name="ModulesByOwner" xml:space="preserve"><value>Moduler per ägare</value></data>
+  <data name="ModulesByOwnerHelp" xml:space="preserve"><value>Listar modulerna som är placerade i banan per ägare, på A4-sidor att skriva ut</value></data>
+  <data name="ReportModule" xml:space="preserve"><value>Modul</value></data>
+  <data name="ReportLength" xml:space="preserve"><value>Längd (mm)</value></data>
+  <data name="OwnerNotGiven" xml:space="preserve"><value>Ägare saknas</value></data>
+  <data name="ReportPage" xml:space="preserve"><value>Sida {0} av {1}</value></data>
 </root>

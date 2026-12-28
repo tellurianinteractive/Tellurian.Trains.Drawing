@@ -41,3 +41,7 @@ Auch zwei Enden derselben Gruppe können verbunden werden, um eine Schleife zu s
 ## Drucken
 
 **Drucken** im Menü *Datei* ergibt den Raum mit allen Modulen auf einer Seite, mit den Aufbaumaßen und den Stößen, die Aufmerksamkeit brauchen.
+
+## Berichte
+
+**Module nach Besitzer** im Menü *Berichte* listet die in der Anlage platzierten Module mit Standard und Länge auf, gruppiert nach Besitzer. Der Bericht wird als A4-Seiten angezeigt, so wie er gedruckt wird: Mehrere Besitzer können auf derselben Seite stehen, aber ein Besitzer wird nie auf zwei Seiten verteilt. Hat ein Besitzer mehr Module, als auf eine Seite passen, wird diese Seite kleiner geschrieben. Module ohne Namen der Besitzer stehen unter ihrem Präfix.

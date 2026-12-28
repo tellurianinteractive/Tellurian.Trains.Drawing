@@ -1,0 +1,85 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.App.Layouts
+@using Tellurian.Trains.Drawing.Editing.LayoutDrawings
+@using Tellurian.Trains.Drawing.Editing.Reports
+@inject IJSRuntime JS
+@inject TimeProvider Time
+
+@* The modules used in a layout drawing by owner (RP-2), as the A4 pages that are printed: the print styles show only these pages.
+   Which owners are on which page, and every height, is decided by OwnerReportLayout. *@
+<div class="report-view" role="dialog" aria-modal="true" aria-labelledby="report-title" tabindex="-1" @ref="_view" @onkeydown="OnKeyAsync">
+    <div class="report-bar">
+        <h1 id="report-title">@T["ModulesByOwner"]</h1>
+        <button type="button" class="primary" id="report-print" @onclick="PrintAsync">@T["Print"]</button>
+        <button type="button" id="report-close" @onclick="Closed">@T["Close"]</button>
+    </div>
+    @for (var i = 0; i < _pages.Count; i++)
+    {
+        var page = _pages[i];
+        <section class="report-page" style="@PageStyle(page)">
+            <header>
+                <h2>@T["ModulesByOwner"]</h2>
+                <p>@_subtitle</p>
+            </header>
+            <table>
+                <thead>
+                    <tr><th scope="col">@T["ReportModule"]</th><th scope="col">@T["Standard"]</th><th scope="col" class="number">@T["ReportLength"]</th></tr>
+                </thead>
+                @foreach (var owner in page.Owners)
+                {
+                    <tbody>
+                        <tr class="report-owner"><th scope="rowgroup" colspan="3">@(owner.Owner ?? T["OwnerNotGiven"]) (@owner.Modules.Count.ToString(CultureInfo.CurrentCulture))</th></tr>
+                        @foreach (var module in owner.Modules)
+                        {
+                            <tr><td>@module.Name</td><td>@module.Standard</td><td class="number">@module.Length?.ToString("N0", CultureInfo.CurrentCulture)</td></tr>
+                        }
+                    </tbody>
+                }
+            </table>
+            <footer>@T.Format("ReportPage", i + 1, _pages.Count)</footer>
+        </section>
+    }
+</div>
+
+@code {
+    private ElementReference _view;
+    private IReadOnlyList<OwnerReportPage> _pages = [];
+    private string _subtitle = string.Empty;
+
+    [Parameter, EditorRequired] public LayoutDrawing Plan { get; set; } = default!;
+
+    [Parameter, EditorRequired] public LayoutScene Scene { get; set; } = default!;
+
+    /// <summary>Called when the user is done with the report.</summary>
+    [Parameter] public EventCallback Closed { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        _pages = OwnerReportLayout.Pages(ModulesByOwner.Of(Plan, Scene, LayoutTexts.Name));
+        string?[] about = [Plan.Name, Plan.Locality.Name, Time.GetLocalNow().ToString("d", CultureInfo.CurrentCulture)];
+        _subtitle = string.Join(", ", about.Where(t => !string.IsNullOrWhiteSpace(t)));
+    }
+
+    /// <summary>Takes the focus, so that Escape closes the report and other keys don't edit the drawing behind it.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await _view.FocusAsync();
+    }
+
+    private static string PageStyle(OwnerReportPage page) => string.Create(CultureInfo.InvariantCulture,
+        $"--page-width: {OwnerReportLayout.PageWidth}mm; --page-height: {OwnerReportLayout.PageHeight}mm; --page-margin: {OwnerReportLayout.Margin}mm; --title-height: {OwnerReportLayout.TitleHeight}mm; --footer-height: {OwnerReportLayout.FooterHeight}mm; --column-heading-height: {OwnerReportLayout.ColumnHeadingHeight}mm; --owner-height: {OwnerReportLayout.OwnerHeight}mm; --module-height: {OwnerReportLayout.ModuleHeight}mm; --list-scale: {page.Scale:0.####}");
+
+    private Task OnKeyAsync(KeyboardEventArgs e) => e.Key == "Escape" ? Closed.InvokeAsync() : Task.CompletedTask;
+
+    private async Task PrintAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("print");
+        }
+        catch (JSException)
+        {
+            // Printing isn't available, e.g. in a restricted browser; nothing is lost.
+        }
+    }
+}

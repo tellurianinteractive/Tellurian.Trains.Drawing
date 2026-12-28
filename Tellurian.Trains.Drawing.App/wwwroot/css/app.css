@@ -1158,6 +1158,153 @@ label.stacked {
         }
 }
 
+/* A report: its A4 pages over the editor as they are printed. The heights are those of OwnerReportLayout, which decides
+   what is on each page, so nothing in a page may make a line higher: long texts are cut. */
+.report-view {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: auto;
+    background: #6b7280;
+    outline: none;
+}
+
+.report-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    border-bottom: 1px solid var(--app-border);
+}
+
+    .report-bar h1 {
+        margin: 0 auto 0 0;
+        font-size: 1.2rem;
+    }
+
+.report-page {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--page-width);
+    height: var(--page-height);
+    margin: 1rem auto;
+    padding: var(--page-margin);
+    overflow: hidden;
+    color: #000;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.2;
+}
+
+    .report-page header {
+        height: var(--title-height);
+        overflow: hidden;
+    }
+
+    .report-page h2, .report-page header p {
+        margin: 0 0 1mm;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .report-page h2 {
+        font-size: 16pt;
+    }
+
+    .report-page table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .report-page th, .report-page td {
+        box-sizing: border-box;
+        height: calc(var(--module-height) * var(--list-scale));
+        padding: 0 2mm 0 0;
+        overflow: hidden;
+        font-size: calc(10pt * var(--list-scale));
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        border-bottom: 0.2mm solid #c8c8c8;
+    }
+
+    .report-page thead th {
+        height: var(--column-heading-height);
+        font-size: 9pt;
+        border-bottom: 0.3mm solid #000;
+    }
+
+        .report-page thead th:nth-child(2) {
+            width: 28%;
+        }
+
+        .report-page thead th:nth-child(3) {
+            width: 16%;
+        }
+
+    .report-page .report-owner th {
+        height: calc(var(--owner-height) * var(--list-scale));
+        font-size: calc(12pt * var(--list-scale));
+        vertical-align: bottom;
+    }
+
+    .report-page .number {
+        padding-right: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .report-page footer {
+        position: absolute;
+        right: var(--page-margin);
+        bottom: var(--page-margin);
+        font-size: 9pt;
+    }
+
+@page report {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+    /* Only the report's pages are printed while it is shown, not the drawing's sheet. */
+    .app-main:has(.report-view) .editor-layout, .app-main:has(.report-view) .drawing-notices,
+    .app-main:has(.report-view) .drawing-menubar, .report-bar {
+        display: none !important;
+    }
+
+    .app-main:has(.report-view) {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .report-view {
+        position: static;
+        overflow: visible;
+        background: none;
+    }
+
+    .report-page {
+        page: report;
+        margin: 0;
+        break-inside: avoid;
+        break-after: page;
+    }
+
+        .report-page:last-child {
+            break-after: auto;
+        }
+}
+
 /* Help: a "?" after a heading opens "About this page" as a popover beside it (HelpButton). */
 h1:has(> .help-anchor), h2:has(> .help-anchor) {
     display: flex;

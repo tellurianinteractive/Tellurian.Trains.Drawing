@@ -1005,4 +1005,11 @@
   <data name="AddDuckUnderPaths" xml:space="preserve"><value>Laufwege durch Duck-under</value></data>
   <data name="AddDuckUnderPathsHelp" xml:space="preserve"><value>Fügt einen Laufweg durch jedes Duck-under der gesetzten Module hinzu, das keinen hat</value></data>
   <data name="ZoneArea" xml:space="preserve"><value>Fläche: {0}</value></data>
+  <data name="ReportsMenu" xml:space="preserve"><value>Berichte</value></data>
+  <data name="ModulesByOwner" xml:space="preserve"><value>Module nach Besitzer</value></data>
+  <data name="ModulesByOwnerHelp" xml:space="preserve"><value>Listet die in der Anlage platzierten Module nach Besitzer auf, auf A4-Seiten zum Drucken</value></data>
+  <data name="ReportModule" xml:space="preserve"><value>Modul</value></data>
+  <data name="ReportLength" xml:space="preserve"><value>Länge (mm)</value></data>
+  <data name="OwnerNotGiven" xml:space="preserve"><value>Besitzer nicht angegeben</value></data>
+  <data name="ReportPage" xml:space="preserve"><value>Seite {0} von {1}</value></data>
 </root>

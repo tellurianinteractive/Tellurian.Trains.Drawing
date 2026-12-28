@@ -277,7 +277,7 @@ Validation runs continuously and its results appear in a **problems list** and a
 | ID | Pri | Requirement |
 |---|---|---|
 | RP-1 | M | Layout drawing summary: number of modules (total, per standard, and meeting/not meeting each preferred add-on), total module length (m), main line length, number of open ends, joints with warnings or errors, **number of clamped joints and clamps needed**. |
-| RP-2 | M | Module list grouped by owner: name, length, standard, position label/number. CSV export. |
+| RP-2 | M | Module list grouped by owner: name, length, standard, position label/number. CSV export.<br>*Built 2026-12-28:* **Reports ▸ Modules by owner** in a layout drawing lists the **placed** modules with name, standard and length, as A4 pages in portrait to print. Several owners share a page, but an owner is **never divided between two pages**; one with more modules than a page holds gets a page of its own, written smaller. A module with several owners is listed once, under all their names; without owners' names it is listed by its prefix. The position number (RP-4) and the CSV export aren't built. |
 | RP-3 | S | Joint list: module A/exit – module B/exit, end profiles, join method (bolted/clamped, number of clamps), status. |
 | RP-4 | S | Placement numbering (automatic or manual) used in printouts, e.g. for the set-up crew. |
 

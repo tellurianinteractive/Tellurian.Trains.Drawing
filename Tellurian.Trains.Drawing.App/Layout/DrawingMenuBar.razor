@@ -1,5 +1,5 @@
 @* The menu bar of an editor, for what concerns the drawing as a whole and is seldom changed: File, with saving, sharing and
-   printing it, Properties, with what it is called and what it is set up with, and Draw, with what else can be drawn in it. The editor's panes are for the drawing itself.
+   printing it, Properties, with what it is called and what it is set up with, Draw, with what else can be drawn in it, and Reports, with lists to print. The editor's panes are for the drawing itself.
    The menus are shown in the app's top bar, between its links, and the drawing's name and whether it is kept in its middle
    (MainLayout's outlets); without that layout, as in tests, in a bar above the editor. *@
 @if (InHeader)
@@ -63,6 +63,12 @@ else
                 @Draw
             </DrawingMenu>
         }
+        @if (Reports is not null)
+        {
+            <DrawingMenu Id="reports-menu" Label="@T["ReportsMenu"]">
+                @Reports
+            </DrawingMenu>
+        }
     </text>;
 
     private RenderFragment ToolsMenu => @<span class="drawing-menubar-tools">@Tools</span>;
@@ -86,6 +92,9 @@ else
 
     /// <summary>The Draw menu, after Properties: what can be drawn in the drawing besides its main content, each starting a way of drawing; none when there is nothing.</summary>
     [Parameter] public RenderFragment? Draw { get; set; }
+
+    /// <summary>The Reports menu, after Draw: lists of what is in the drawing, to print; none when there are none.</summary>
+    [Parameter] public RenderFragment? Reports { get; set; }
 
     /// <summary>What saving and sharing tell, below the menu bar, where it stays when a menu closes.</summary>
     [Parameter] public RenderFragment? Notices { get; set; }

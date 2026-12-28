@@ -41,3 +41,7 @@ Two ends of the same group can be joined too, to close a loop or let a branch re
 ## Print
 
 **Print**, in the *File* menu, gives the locality with all modules on one page, with the set-up measures and the joints that need attention.
+
+## Reports
+
+**Modules by owner**, in the *Reports* menu, lists the modules placed in the layout with their standard and length, grouped by owner. It is shown as A4 pages, as it is printed: several owners can be on the same page, but an owner is never divided between two pages. If an owner has more modules than a page holds, that page is written smaller. Modules without owners' names are listed by their prefix.

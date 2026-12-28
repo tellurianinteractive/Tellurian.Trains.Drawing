@@ -2,6 +2,7 @@
 @using Tellurian.Trains.Drawing.App.Catalogues
 @using Tellurian.Trains.Drawing.App.Layouts
 @using Tellurian.Trains.Drawing.App.Pages
+@using Tellurian.Trains.Drawing.App.Reports
 @using Tellurian.Trains.Drawing.Components.Keyboard
 @using Tellurian.Trains.Drawing.Components.Layout
 @using Tellurian.Trains.Drawing.Editing.Commands
@@ -70,7 +71,16 @@
                 <button type="button" id="add-duck-under-paths" title="@T["AddDuckUnderPathsHelp"]" disabled="@(!ModuleWalkingPaths.LacksDuckUnderPaths(Plan))" @onclick="() => Do(ModuleWalkingPaths.AddDuckUnderPaths())">@T["AddDuckUnderPaths"]</button>
             </div>
         </Draw>
+        <Reports>
+            <div class="menu-items">
+                <button type="button" class="menu-item" id="report-modules-by-owner" title="@T["ModulesByOwnerHelp"]" disabled="@(_scene.Connections.Members.Count == 0)" @onclick="() => _showsModulesByOwner = true">@T["ModulesByOwner"]</button>
+            </div>
+        </Reports>
     </DrawingMenuBar>
+    @if (_showsModulesByOwner)
+    {
+        <ModulesByOwnerReport Plan="Plan" Scene="_scene" Closed="() => _showsModulesByOwner = false" />
+    }
     <div class="editor-layout with-lists">
         <div class="editor-canvas">
             <LayoutPlanView @ref="_planView" Plan="Plan" Scene="_scene" Pointer="_pointer" Findings="_findings" View="_view" ViewChanged="OnViewChangedAsync" KeepsView="_keepsView" Pointed="_pointed"
@@ -383,6 +393,9 @@
 
     /// <summary>Whether zones are being drawn, when clicks in the drawing go to <see cref="_zoneTool"/> instead of choosing.</summary>
     private bool _drawsZones;
+
+    /// <summary>Whether the report of modules by owner is shown over the drawing.</summary>
+    private bool _showsModulesByOwner;
 
     /// <summary>The kind of the zones being drawn.</summary>
     private ZoneKind _newZoneKind = ZoneKind.Reserved;
@@ -980,6 +993,12 @@
 
     private Task OnShortcut(EditorShortcut shortcut)
     {
+        // The drawing isn't edited while it is behind a report.
+        if (_showsModulesByOwner)
+        {
+            if (shortcut.Action == EditorAction.Cancel) _showsModulesByOwner = false;
+            return Task.CompletedTask;
+        }
         switch (shortcut.Action)
         {
             case EditorAction.Undo: _document!.Undo(); break;

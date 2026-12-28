@@ -41,3 +41,7 @@ To ender i samme gruppe kan også kobles sammen, for å lukke en sløyfe eller l
 ## Skriv ut
 
 **Skriv ut**, i menyen *Fil*, gir lokalet med alle moduler på én side, med oppstillingsmålene og de skjøtene som krever oppmerksomhet.
+
+## Rapporter
+
+**Moduler per eier**, i menyen *Rapporter*, viser modulene som er plassert i anlegget, med standard og lengde, gruppert etter eier. Rapporten vises som A4-sider, slik den skrives ut: flere eiere kan stå på samme side, men en eier deles aldri mellom to sider. Har en eier flere moduler enn det er plass til på en side, skrives den siden med mindre tekst. Moduler uten eiernes navn står under prefikset sitt.

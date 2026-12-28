@@ -41,3 +41,7 @@ Två ändar i samma grupp kan också kopplas ihop, för att sluta en slinga elle
 ## Skriv ut
 
 **Skriv ut**, i menyn *Arkiv*, ger lokalen med alla moduler på en sida, med uppbyggnadsmåtten och de skarvar som behöver uppmärksamhet.
+
+## Rapporter
+
+**Moduler per ägare**, i menyn *Rapporter*, listar modulerna som är placerade i banan med standard och längd, grupperade per ägare. Den visas som A4-sidor, så som den skrivs ut: flera ägare kan stå på samma sida, men en ägare delas aldrig mellan två sidor. Har en ägare fler moduler än en sida rymmer skrivs den sidan med mindre text. Moduler utan ägarnas namn listas efter sitt prefix.
