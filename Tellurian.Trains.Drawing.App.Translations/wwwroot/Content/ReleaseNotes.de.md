@@ -1,11 +1,11 @@
 # Versionshinweise
 
 ## Version 0.31.0
-Veröffentlicht am 2026-12-28
+Veröffentlicht am 2026-12-29
 - Auf der Seite *Neues Modul* kann Ende B **Keins: kein Kopfstück** sein, für ein Modul, in dem die Strecke endet. Es wird nur an Ende A mit einem Kopfstück gezeichnet, und seine Gleise enden an Prellböcken.
 
 ## Version 0.30.1
-Veröffentlicht am 2026-12-28
+Veröffentlicht am 2026-12-29
 - **Kopfstück hinzufügen** im Bereich *Umriss* macht die ausgewählte Linie des Umrisses zum Kopfstück, von Ecke zu Ecke, statt nach Lage und Breite zu fragen. Für ein schmaleres Kopfstück füge zuerst Ecken hinzu, wo es anfangen und enden soll.
 - Ein Kopfstück, das verschoben oder breiter gemacht wird, bleibt an der Ecke stehen, an der seine Linie endet, und kann so nicht mehr außerhalb des Modulumrisses landen.
 

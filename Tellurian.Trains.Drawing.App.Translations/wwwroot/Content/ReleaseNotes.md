@@ -1,11 +1,11 @@
 # Release Notes
 
 ## Release 0.31.0
-Released 2026-12-28
+Released 2026-12-29
 - On the *New module* page, end B can be **None: no end plate**, for a module where the line ends. It is drawn with an end plate at end A only, and its tracks end at buffer stops.
 
 ## Release 0.30.1
-Released 2026-12-28
+Released 2026-12-29
 - **Add end plate** in the *Outline* pane makes the selected line of the outline the end plate, from corner to corner, instead of asking for a position and a width. For a narrower plate, first add corners where it is to start and end.
 - An end plate that is moved or made wider stops at the corner where its line ends, so it can no longer end up outside the module's outline.
 
