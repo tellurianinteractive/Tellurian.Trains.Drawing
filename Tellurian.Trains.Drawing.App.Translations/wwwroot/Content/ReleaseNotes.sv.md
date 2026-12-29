@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.31.0
+Utgiven 2026-12-28
+- På sidan *Ny modul* kan ände B vara **Ingen: ingen ändplatta**, för en modul där linjen slutar. Den ritas med en ändplatta bara i ände A, och spåren slutar vid stoppbockar.
+
 ## Version 0.30.1
 Utgiven 2026-12-28
 - **Lägg till ändplatta** i panelen *Kontur* gör den markerade linjen i konturen till ändplatta, från hörn till hörn, i stället för att fråga efter läge och bredd. För en smalare platta lägger du först till hörn där den ska börja och sluta.

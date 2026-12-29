@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.31.0
+Udgivet 2026-12-28
+- På siden *Nyt modul* kan ende B være **Ingen: ingen endeplade**, til et modul, hvor linjen ender. Det tegnes kun med en endeplade i ende A, og sporene ender ved sporstoppere.
+
 ## Version 0.30.1
 Udgivet 2026-12-28
 - **Tilføj endeplade** i panelet *Omrids* gør den markerede linje i omridset til endeplade, fra hjørne til hjørne, i stedet for at spørge om placering og bredde. Til en smallere plade tilføjer du først hjørner, hvor den skal begynde og slutte.

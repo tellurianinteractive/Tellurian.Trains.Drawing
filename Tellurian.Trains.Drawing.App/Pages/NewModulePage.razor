@@ -75,7 +75,7 @@ else
 
         <label>
             <span>@T["FirstEndProfile"]</span>
-            <select id="endProfile" @bind="form.EndProfileId">
+            <select id="endProfile" @bind="form.EndProfileId" @bind:after="KeepSecondEndChoice">
                 @foreach (var profile in EndProfiles)
                 {
                     <option value="@profile.Id">@ProfileText(profile)</option>
@@ -84,24 +84,32 @@ else
             </select>
         </label>
 
-        @if (form.HasEndProfiles)
-        {
-            <label>
-                <span>@T["SecondEndProfile"]</span>
-                <select id="secondEndProfile" @bind="form.SecondEndProfileId">
-                    <option value="@Guid.Empty">@T["SameEndProfile"]</option>
+        <label>
+            <span>@T["SecondEndProfile"]</span>
+            <select id="secondEndProfile" @bind="form.SecondEndProfileId">
+                <option value="@Guid.Empty">@T["SameEndProfile"]</option>
+                <option value="@Form.NoSecondEnd">@T["NoSecondEnd"]</option>
+                @if (form.HasEndProfiles)
+                {
                     @foreach (var profile in EndProfilesOfScale)
                     {
                         <option value="@profile.Id">@ProfileText(profile)</option>
                     }
-                </select>
-            </label>
-
-            <label class="inline"><input type="checkbox" id="endewender" @bind="form.IsEndewender" /> @T["IsEndewender"]</label>
+                }
+            </select>
+        </label>
+        @if (!form.HasSecondEnd)
+        {
+            <p class="note" id="no-second-end">@T["NoSecondEndHelp"]</p>
         }
-        else
+
+        @if (!form.HasEndProfiles)
         {
             <p class="note" id="end-plates-only">@T["EndPlatesOnlyHelp"]</p>
+        }
+        else if (form.HasSecondEnd)
+        {
+            <label class="inline"><input type="checkbox" id="endewender" @bind="form.IsEndewender" /> @T["IsEndewender"]</label>
         }
 
         <label class="inline"><input type="checkbox" id="operation-location" @bind="form.IsOperationLocation" /> @T["NewModuleOperationLocation"]</label>
@@ -310,6 +318,7 @@ else
         if (hasStraight) form.Straight = parameters.Straight is > 0 ? parameters.Straight : parameters.Length;
         if (hasCurve) (form.Radius, form.Angle) = (parameters.Radius, parameters.Angle);
         form.Width = parameters.Width;
+        if (parameters.IsEndOfLine && parameters.Exits.Count(e => !ModuleAutoDraw.IsInternal(e)) <= 1) form.SecondEndProfileId = Form.NoSecondEnd;
         if (AutoDrawEndProfiles.Deduce(parameters, all) is not { IsDeduced: true, Parameters.Exits: var exits }) return;
         var profiles = exits.Where(e => !ModuleAutoDraw.IsInternal(e)).Select(e => e.EndProfileId).OfType<Guid>().ToList();
         if (profiles.Count > 0 && EndProfiles.Any(p => p.Id == profiles[0])) form.EndProfileId = profiles[0];
@@ -325,8 +334,14 @@ else
     {
         form.StandardId = standard.Id ?? Guid.Empty;
         form.EndProfileId = EndProfiles.FirstOrDefault()?.Id ?? Guid.Empty;
-        if (!EndProfilesOfScale.Any(p => p.Id == form.SecondEndProfileId)) form.SecondEndProfileId = Guid.Empty;
+        if (form.HasSecondEnd && !EndProfilesOfScale.Any(p => p.Id == form.SecondEndProfileId)) form.SecondEndProfileId = Guid.Empty;
         form.Radius = standard.DefaultCurveRadius ?? Form.FallbackRadius;
+    }
+
+    /// <summary>Without end profiles, end B is as end A or none: an end profile chosen for it is no longer a choice.</summary>
+    private void KeepSecondEndChoice()
+    {
+        if (!form.HasEndProfiles && form.HasSecondEnd) form.SecondEndProfileId = Guid.Empty;
     }
 
     private async Task CreateAsync()
@@ -360,8 +375,9 @@ else
             ModuleOwners = form.ModuleOwners,
             Standard = catalogue.FindStandard(form.StandardId)!,
             EndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.EndProfileId) : null,
-            SecondEndProfile = form.HasEndProfiles ? catalogue.FindEndProfile(form.SecondEndProfileId) : null,
-            IsEndProfileSwitcher = form.HasEndProfiles && form.IsEndewender,
+            SecondEndProfile = form.HasEndProfiles && form.HasSecondEnd ? catalogue.FindEndProfile(form.SecondEndProfileId) : null,
+            IsEndOfLine = !form.HasSecondEnd,
+            IsEndProfileSwitcher = form.HasEndProfiles && form.HasSecondEnd && form.IsEndewender,
             IsOperationLocation = form.IsOperationLocation,
             Straight = form.Straight ?? 0,
             Radius = form.Radius ?? 0,
@@ -426,8 +442,13 @@ else
 
         public bool HasEndProfiles => EndProfileId != Guid.Empty;
 
-        /// <summary><see cref="Guid.Empty"/>: the same as end A.</summary>
+        /// <summary>The choice of no end B: neither an end plate nor an end profile, since the line ends in the module.</summary>
+        public static readonly Guid NoSecondEnd = Guid.AllBitsSet;
+
+        /// <summary><see cref="Guid.Empty"/>: the same as end A; <see cref="NoSecondEnd"/>: the module has no end B.</summary>
         public Guid SecondEndProfileId { get; set; }
+
+        public bool HasSecondEnd => SecondEndProfileId != NoSecondEnd;
 
         public bool IsEndewender { get; set; }
 

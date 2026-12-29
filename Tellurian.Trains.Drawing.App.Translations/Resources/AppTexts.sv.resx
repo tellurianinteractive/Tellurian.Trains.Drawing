@@ -51,6 +51,8 @@
   <data name="FirstEndProfile" xml:space="preserve"><value>Ändprofil i ände A</value></data>
   <data name="SecondEndProfile" xml:space="preserve"><value>Ändprofil i ände B</value></data>
   <data name="SameEndProfile" xml:space="preserve"><value>Samma som ände A</value></data>
+  <data name="NoSecondEnd" xml:space="preserve"><value>Ingen: ingen ändplatta</value></data>
+  <data name="NoSecondEndHelp" xml:space="preserve"><value>Linjen slutar i modulen: den får bara en ändplatta, i ände A, och en rak kant i den andra änden. Spåren slutar vid stoppbockar före den kanten.</value></data>
   <data name="IsEndewender" xml:space="preserve"><value>Ändevändare (den osymmetriska ändprofilen byter sida)</value></data>
   <data name="OneTrack" xml:space="preserve"><value>1 spår</value></data>
   <data name="TrackCount" xml:space="preserve"><value>{0} spår</value></data>

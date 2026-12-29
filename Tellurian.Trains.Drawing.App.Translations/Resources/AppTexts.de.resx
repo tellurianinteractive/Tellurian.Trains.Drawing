@@ -51,6 +51,8 @@
   <data name="FirstEndProfile" xml:space="preserve"><value>Endprofil an Ende A</value></data>
   <data name="SecondEndProfile" xml:space="preserve"><value>Endprofil an Ende B</value></data>
   <data name="SameEndProfile" xml:space="preserve"><value>Wie Ende A</value></data>
+  <data name="NoSecondEnd" xml:space="preserve"><value>Keins: kein Kopfstück</value></data>
+  <data name="NoSecondEndHelp" xml:space="preserve"><value>Die Strecke endet im Modul: Es bekommt nur an Ende A ein Kopfstück und am anderen Ende eine gerade Kante. Seine Gleise enden vor dieser Kante an Prellböcken.</value></data>
   <data name="IsEndewender" xml:space="preserve"><value>Endewender (das asymmetrische Endprofil wechselt die Seite)</value></data>
   <data name="OneTrack" xml:space="preserve"><value>1 Gleis</value></data>
   <data name="TrackCount" xml:space="preserve"><value>{0} Gleise</value></data>

@@ -49,7 +49,7 @@ public sealed class ModuleEndPlatesTests
         page.Find("#name").Change("Plates");
         page.Find("#endProfile").Change(Guid.Empty.ToString());
         Assert.IsNotNull(page.Find("#end-plates-only"));
-        Assert.IsEmpty(page.FindAll("#secondEndProfile"), "Without end profiles there is no second one to choose.");
+        Assert.HasCount(2, page.FindAll("#secondEndProfile option"), "End B is as end A, or none.");
         page.Find("#width").Change("600");
         page.Find("form").Submit();
         page.WaitForAssertion(() => Assert.HasCount(1, context.Workbench.Drafts));

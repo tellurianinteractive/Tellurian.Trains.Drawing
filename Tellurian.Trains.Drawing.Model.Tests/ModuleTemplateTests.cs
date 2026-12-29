@@ -40,6 +40,36 @@ public sealed class ModuleTemplateTests
         Assert.AreEqual(1000, Measures(result).Length!.Value, Precision);
     }
 
+    // The line ends in the module: one end plate, tracks with buffer stops, and nothing to note.
+    [TestMethod]
+    [DataRow(ModuleTemplateKind.Straight)]
+    [DataRow(ModuleTemplateKind.Curve)]
+    [DataRow(ModuleTemplateKind.StraightAndCurve)]
+    public void EndOfLineTemplateHasOneEnd(ModuleTemplateKind kind)
+    {
+        var result = (Template(kind) with { EndProfile = HandMadeCatalogue.FremoDouble, IsEndOfLine = true }).Create(Catalogue);
+        Assert.AreEqual(AutoDrawStatus.Complete, result.Status, string.Join("; ", result.Notes));
+        Assert.IsEmpty(result.Notes);
+        var drawing = result.Module!.Drawing;
+        Assert.HasCount(1, drawing.EndPlates);
+        Assert.AreEqual(ModuleTemplate.FirstExit, drawing.Exits.Single().Label);
+        Assert.HasCount(2, drawing.TrackElements.OfType<BufferStop>());
+    }
+
+    // End plates only, or a station: one end plate still, without tracks through the module.
+    [TestMethod]
+    public void EndOfLineTemplateCanBeWithoutEndProfileOrThroughTracks()
+    {
+        var plate = (Template(ModuleTemplateKind.Straight) with { EndProfile = null, Width = 500, IsEndOfLine = true }).Create(Catalogue);
+        Assert.HasCount(1, plate.Module!.Drawing.EndPlates, string.Join("; ", plate.Notes));
+        Assert.IsEmpty(plate.Notes);
+        Assert.IsEmpty(plate.Module.Drawing.TrackElements);
+
+        var station = (Template(ModuleTemplateKind.Straight) with { IsOperationLocation = true, IsEndOfLine = true }).Create(Catalogue);
+        Assert.HasCount(1, station.Module!.Drawing.EndPlates);
+        Assert.HasCount(1, station.Module.Drawing.TrackElements, "Only the short track from the end plate.");
+    }
+
     [TestMethod]
     public void CurveTemplateIgnoresTheStraight()
     {

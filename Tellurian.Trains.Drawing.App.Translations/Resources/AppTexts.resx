@@ -51,6 +51,8 @@
   <data name="FirstEndProfile" xml:space="preserve"><value>End profile at end A</value></data>
   <data name="SecondEndProfile" xml:space="preserve"><value>End profile at end B</value></data>
   <data name="SameEndProfile" xml:space="preserve"><value>Same as end A</value></data>
+  <data name="NoSecondEnd" xml:space="preserve"><value>None: no end plate</value></data>
+  <data name="NoSecondEndHelp" xml:space="preserve"><value>The line ends in the module: it gets an end plate at end A only, and a straight edge at the other end. Its tracks end at buffer stops before that edge.</value></data>
   <data name="IsEndewender" xml:space="preserve"><value>Endewender (the asymmetric end profile changes side)</value></data>
   <data name="OneTrack" xml:space="preserve"><value>1 track</value></data>
   <data name="TrackCount" xml:space="preserve"><value>{0} tracks</value></data>

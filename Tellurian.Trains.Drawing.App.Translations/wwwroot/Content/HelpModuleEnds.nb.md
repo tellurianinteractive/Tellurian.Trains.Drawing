@@ -11,6 +11,8 @@ Panelet *Ender* viser modulens ender og endeprofilene deres.
 
 En modul kan tegnes med endeplatene før den har endeprofiler: velg *Ingen ennå: bare endeplater* på siden *Ny modul* og angi bredden på platene. En plate som ingen spor når ennå, vises her som **Endeplate 1**, **Endeplate 2**.
 
+For en modul der linjen slutter, velger du *Ingen: ingen endeplate* for ende B på siden *Ny modul*. Modulen får bare en endeplate i ende A og en rett kant i den andre enden, og sporene slutter ved sporstoppere før den kanten.
+
 Hver ende har en bokstav, A, B, C …, som står ved den inne i modulen og vises her som for eksempel **Ende C**. I en anleggstegning kalles en ende ved bokstaven sin, så bokstavene i tegningen er de som står i listene. En endeplate får bokstaven sin så snart et spor når den, også før den har en endeprofil.
 
 - Klikk på en endeplate i tegningen for å merke den, og velg endeprofilen her. Velg *Ingen endeprofil* for å fjerne den igjen.

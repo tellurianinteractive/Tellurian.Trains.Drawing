@@ -4,7 +4,7 @@ namespace Tellurian.Trains.Drawing.Model.AutoDraw;
 
 /// <summary>
 /// The quick-create templates (MD-3): a straight, a curved and a straight + curve module with two exits,
-/// "A" and "B". Each exit can have its own end profile, also of another standard of the same scale, e.g. FREMO at
+/// "A" and "B", or only "A" when the line ends in the module (<see cref="IsEndOfLine"/>). Each exit can have its own end profile, also of another standard of the same scale, e.g. FREMO at
 /// one end and MMM at the other. Templates are drawn with auto-draw (MD-20).
 /// </summary>
 public sealed record ModuleTemplate
@@ -42,6 +42,12 @@ public sealed record ModuleTemplate
     /// <summary>The end profile of exit B; null uses <see cref="EndProfile"/>.</summary>
     public EndProfile? SecondEndProfile { get; init; }
 
+    /// <summary>
+    /// The line ends in the module: it has exit A only, and neither an end plate nor an end profile at the other end, where
+    /// its tracks end at buffer stops. <see cref="SecondEndProfile"/> isn't used.
+    /// </summary>
+    public bool IsEndOfLine { get; init; }
+
     /// <summary>The module turns an asymmetric end profile over (<i>Endewender</i>).</summary>
     public bool IsEndProfileSwitcher { get; init; }
 
@@ -74,7 +80,7 @@ public sealed record ModuleTemplate
     /// <summary>The auto-draw parameters for this template.</summary>
     public AutoDrawParameters ToParameters()
     {
-        var second = SecondEndProfile ?? EndProfile;
+        var second = IsEndOfLine ? EndProfile : SecondEndProfile ?? EndProfile;
         var exit = new AutoDrawExit { Label = FirstExit, Direction = ExitSide.Left, EndProfile = EndProfile?.Designation ?? string.Empty, EndProfileId = EndProfile?.Id };
         var hasStraight = Kind is ModuleTemplateKind.Straight or ModuleTemplateKind.StraightAndCurve;
         var hasCurve = Kind is ModuleTemplateKind.Curve or ModuleTemplateKind.StraightAndCurve;
@@ -91,8 +97,9 @@ public sealed record ModuleTemplate
             Width = Width,
             PlateWidth = EndProfile is null ? Width : null,
             NumberOfThroughTracks = IsOperationLocation ? 0 : EndProfile is null || second is null ? null : Math.Max(EndProfile.Tracks.Count, second.Tracks.Count),
-            Exits = [exit, exit with { Label = SecondExit, Direction = ExitSide.Right, EndProfile = second?.Designation ?? string.Empty, EndProfileId = second?.Id }],
-            IsEndProfileSwitcher = IsEndProfileSwitcher,
+            IsEndOfLine = IsEndOfLine,
+            Exits = IsEndOfLine ? [exit] : [exit, exit with { Label = SecondExit, Direction = ExitSide.Right, EndProfile = second?.Designation ?? string.Empty, EndProfileId = second?.Id }],
+            IsEndProfileSwitcher = IsEndProfileSwitcher && !IsEndOfLine,
             CurveDirection = CurveDirection,
             StraightPosition = StraightPosition,
             CurveSides = hasCurve ? CurveSides : default,

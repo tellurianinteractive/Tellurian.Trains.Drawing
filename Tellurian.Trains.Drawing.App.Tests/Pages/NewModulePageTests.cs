@@ -123,7 +123,7 @@ public sealed class NewModulePageTests
         using var context = new AppTestContext();
         var page = context.Render<NewModulePage>();
         var first = page.Find("#endProfile").GetAttribute("value");
-        var second = page.FindAll("#secondEndProfile option").Select(o => o.GetAttribute("value")).First(v => v != Guid.Empty.ToString() && v != first);
+        var second = page.FindAll("#secondEndProfile option").Select(o => o.GetAttribute("value")).First(v => v != Guid.Empty.ToString() && v != Guid.AllBitsSet.ToString() && v != first);
 
         page.Find("#secondEndProfile").Change(second);
         page.Find("#endewender").Change(true);
@@ -133,6 +133,45 @@ public sealed class NewModulePageTests
         var module = DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts.Values.Single().Json).Module;
         Assert.IsTrue(module.IsEndProfileSwitcher);
         CollectionAssert.AreEqual(new[] { first, second }, module.Drawing.Exits.Select(e => e.EndProfile!.Id.ToString()).ToArray());
+    }
+
+    [TestMethod]
+    public void EndProfileOfEndBIsForgottenWithEndPlatesOnly()
+    {
+        using var context = new AppTestContext();
+        var page = context.Render<NewModulePage>();
+        page.Find("#secondEndProfile").Change(page.FindAll("#secondEndProfile option")[^1].GetAttribute("value"));
+
+        page.Find("#endProfile").Change(Guid.Empty.ToString());
+
+        Assert.AreEqual(Guid.Empty.ToString(), page.Find("#secondEndProfile").GetAttribute("value"));
+    }
+
+    [TestMethod]
+    public void EndBCanBeNoneAlsoWithEndPlatesOnly()
+    {
+        foreach (var isPlateOnly in new[] { false, true })
+        {
+            using var context = new AppTestContext();
+            var page = context.Render<NewModulePage>();
+            var none = page.FindAll("#secondEndProfile option").Single(o => o.TextContent == "None: no end plate").GetAttribute("value");
+            if (isPlateOnly)
+            {
+                page.Find("#endProfile").Change(Guid.Empty.ToString());
+                page.Find("#width").Change("500");
+            }
+
+            page.Find("#secondEndProfile").Change(none);
+            Assert.IsEmpty(page.FindAll("#endewender"), "One end can't change side.");
+            page.Find("#standard").Change(page.Find("#standard").GetAttribute("value"));
+            if (isPlateOnly) page.Find("#endProfile").Change(Guid.Empty.ToString());
+            page.Find("form").Submit();
+            page.WaitForAssertion(() => Assert.HasCount(1, context.Workbench.Drafts));
+
+            var drawing = DrawingFileSerializer.DeserializeModule(context.Workbench.Drafts.Values.Single().Json).Module.Drawing;
+            Assert.HasCount(1, drawing.EndPlates);
+            Assert.HasCount(isPlateOnly ? 0 : 1, drawing.Exits);
+        }
     }
 
     // The module drawing fills the window beside the file actions, and can be printed with its name as title.
