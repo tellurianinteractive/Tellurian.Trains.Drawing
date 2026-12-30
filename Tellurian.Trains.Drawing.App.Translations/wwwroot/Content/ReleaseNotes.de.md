@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.31.1
+Veröffentlicht am 2026-12-30
+- Ein Kurvenmodul lässt sich wieder öffnen, nachdem seine Segmente geändert wurden oder es neu gezeichnet wurde. Manche wurden gespeichert, ließen sich danach aber nur mit einem Fehler öffnen; jetzt öffnen sie sich, wie sie sind, und nichts ist verloren gegangen.
+
 ## Version 0.31.0
 Veröffentlicht am 2026-12-29
 - Auf der Seite *Neues Modul* kann Ende B **Keins: kein Kopfstück** sein, für ein Modul, in dem die Strecke endet. Es wird nur an Ende A mit einem Kopfstück gezeichnet, und seine Gleise enden an Prellböcken.

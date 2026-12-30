@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.31.1
+Utgiven 2026-12-30
+- En kurvmodul kan öppnas igen efter att dess sektioner har ändrats eller den har ritats om. Vissa sparades men gick sedan inte att öppna utan gav ett fel; nu går de att öppna som de är, och inget har gått förlorat.
+
 ## Version 0.31.0
 Utgiven 2026-12-29
 - På sidan *Ny modul* kan ände B vara **Ingen: ingen ändplatta**, för en modul där linjen slutar. Den ritas med en ändplatta bara i ände A, och spåren slutar vid stoppbockar.

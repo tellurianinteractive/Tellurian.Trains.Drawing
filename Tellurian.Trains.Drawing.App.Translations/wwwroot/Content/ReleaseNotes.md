@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.31.1
+Released 2026-12-30
+- A curved module can be opened again after its sections were changed or it was drawn anew. Some were saved but then failed to open with an error; they open now as they are, with nothing lost.
+
 ## Release 0.31.0
 Released 2026-12-29
 - On the *New module* page, end B can be **None: no end plate**, for a module where the line ends. It is drawn with an end plate at end A only, and its tracks end at buffer stops.

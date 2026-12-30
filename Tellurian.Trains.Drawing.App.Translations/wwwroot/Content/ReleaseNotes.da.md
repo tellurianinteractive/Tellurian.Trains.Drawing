@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.31.1
+Udgivet 2026-12-30
+- Et kurvemodul kan åbnes igen, efter at dets sektioner er ændret, eller det er tegnet om. Nogle blev gemt, men kunne derefter ikke åbnes og gav en fejl; nu kan de åbnes, som de er, og intet er gået tabt.
+
 ## Version 0.31.0
 Udgivet 2026-12-29
 - På siden *Nyt modul* kan ende B være **Ingen: ingen endeplade**, til et modul, hvor linjen ender. Det tegnes kun med en endeplade i ende A, og sporene ender ved sporstoppere.

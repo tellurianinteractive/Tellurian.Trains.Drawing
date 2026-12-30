@@ -1,5 +1,9 @@
 # Versjonsmerknader
 
+## Versjon 0.31.1
+Utgitt 2026-12-30
+- En kurvemodul kan åpnes igjen etter at seksjonene er endret eller den er tegnet på nytt. Noen ble lagret, men kunne deretter ikke åpnes og ga en feil; nå kan de åpnes som de er, og ingenting er gått tapt.
+
 ## Versjon 0.31.0
 Utgitt 2026-12-29
 - På siden *Ny modul* kan ende B være **Ingen: ingen endeplate**, for en modul der linjen slutter. Den tegnes med en endeplate bare i ende A, og sporene slutter ved sporstoppere.
