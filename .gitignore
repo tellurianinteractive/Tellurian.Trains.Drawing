@@ -345,3 +345,6 @@ healthchecksdb
 
 # SketchUp backup files
 *.skb
+
+# macOS Finder
+.DS_Store
