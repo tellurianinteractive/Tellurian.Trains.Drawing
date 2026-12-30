@@ -17,6 +17,6 @@ Der Bereich *Gleise* listet die Gleise des Moduls auf, auf denen Züge geplant w
 
 ## Gleiselemente
 
-Jedes Gleiselement der Zeichnung gehört zu einem Gleis der Liste oder zu keinem. Wähle für jedes Element das Gleis; zeige auf eine Zeile, um das Element in der Zeichnung zu sehen. Die Zeile eines in der Zeichnung ausgewählten Gleises wird hervorgehoben. Um nur einen Abschnitt eines Elements einem Gleis zu geben, nutze das Werkzeug *Gleisabschnitt*. Eine Weiche gehört den Gleisen gemeinsam, die sich in ihr treffen: Gib sie einem von ihnen, meist dem Hauptgleis. Das Gleis beiderseits der Weichen kann ebenfalls zum Hauptgleis gehören; es zählt nicht zur Länge.
+Jedes Gleiselement der Zeichnung gehört zu einem Gleis der Liste oder zu keinem. Wähle für jedes Element das Gleis; zeige auf eine Zeile, um das Element in der Zeichnung zu sehen. Die Zeile eines in der Zeichnung ausgewählten Gleises wird hervorgehoben, und die Bereiche scrollen zu ihr. Um nur einen Abschnitt eines Elements einem Gleis zu geben, nutze das Werkzeug *Gleisabschnitt*. Eine Weiche gehört den Gleisen gemeinsam, die sich in ihr treffen: Gib sie einem von ihnen, meist dem Hauptgleis. Das Gleis beiderseits der Weichen kann ebenfalls zum Hauptgleis gehören; es zählt nicht zur Länge.
 
 Der Abstand, bei dem Züge frei vorbeifahren, kommt aus der Norm des Moduls und wird im Katalog festgelegt.

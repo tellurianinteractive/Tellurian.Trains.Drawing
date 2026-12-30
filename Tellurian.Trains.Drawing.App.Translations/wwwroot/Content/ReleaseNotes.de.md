@@ -1,5 +1,9 @@
 # Versionshinweise
 
+## Version 0.32.1
+Veröffentlicht am 2026-12-30
+- Wenn du in der Zeichnung ein Gleis auswählst, scrollen die Bereiche zu seiner hervorgehobenen Zeile im Bereich *Gleise*.
+
 ## Version 0.32.0
 Veröffentlicht am 2026-12-30
 - **Ein Abschnitt eines Gleises kann zu einem Bahnhofsgleis gemacht werden**, wo du willst, auch auf einem langen Gleis, auf das nichts trifft und das **Teilen** nicht teilen kann. Wähle das neue Werkzeug **Gleisabschnitt**, oder klicke mit der rechten Maustaste auf das Gleis und wähle **Abschnitt markieren…**, markiere, wo Züge stehen können, oder gib die Abstände ein, und wähle das Gleis. Der Rest des Gleises bleibt daran angeschlossen.

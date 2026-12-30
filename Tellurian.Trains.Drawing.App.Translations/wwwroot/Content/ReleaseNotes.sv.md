@@ -1,5 +1,9 @@
 # Versionsinformation
 
+## Version 0.32.1
+Utgiven 2026-12-30
+- När du markerar ett spår i ritningen rullas panelerna till dess framhävda rad i panelen *Spår*.
+
 ## Version 0.32.0
 Utgiven 2026-12-30
 - **En del av ett spår kan göras till ett stationsspår**, var du vill, även på ett långt spår som inget möter och som **Dela** inte kan dela. Välj det nya verktyget **Spårdel**, eller högerklicka på spåret och välj **Markera en del…**, markera var tåg kan stå, eller skriv avstånden, och välj spår. Resten av spåret förblir anslutet till det.

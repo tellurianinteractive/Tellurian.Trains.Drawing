@@ -1,5 +1,9 @@
 # Release Notes
 
+## Release 0.32.1
+Released 2026-12-30
+- When you select a track in the drawing, the panes scroll to its highlighted row in the *Tracks* pane.
+
 ## Release 0.32.0
 Released 2026-12-30
 - **A part of a track can be made a station track**, wherever you like, also on a long track that nothing meets and that **Split** can't divide. Choose the new tool **Track part**, or right-click the track and choose **Mark a part…**, mark where trains can stand, or type the distances, and choose the track. The rest of the track stays joined to it.

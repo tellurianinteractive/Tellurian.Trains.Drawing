@@ -6,6 +6,8 @@
 @using Tellurian.Trains.Drawing.Editing.Commands
 @using Tellurian.Trains.Drawing.Editing.Input
 @using Tellurian.Trains.Drawing.Editing.Modules
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @* The tracks of a module as train planning sees them (MD-8): the list of tracks with the properties that aren't
    geometry, and which track each track element of the drawing is part of. Lengths are in metres here, as in a
@@ -144,6 +146,38 @@
 
     /// <summary>Raised with the track element to show in the drawing, or null for none.</summary>
     [Parameter] public EventCallback<int?> ElementHighlighted { get; set; }
+
+    private IJSObjectReference? _script;
+    private int? _shownElement;
+
+    /// <summary>Scrolls to the row of the track element when another is selected in the drawing.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (SelectedElement == _shownElement) return;
+        _shownElement = SelectedElement;
+        if (SelectedElement is null) return;
+        try
+        {
+            _script ??= await JS.InvokeAsync<IJSObjectReference>("import", "./Editors/ModuleTracksPane.razor.js");
+            if (_script is not null) await _script.InvokeVoidAsync("showSelectedRow");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+            // The row is highlighted all the same.
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_script is null) return;
+        try
+        {
+            await _script.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+        }
+    }
 
     private static bool Checked(ChangeEventArgs e) => e.Value is true;
 

@@ -149,7 +149,12 @@ public sealed class ModuleEditorTests
         Assert.HasCount(1, page.FindAll(".module-tracks tr.selected"));
         Assert.AreEqual("1", page.Find(".track-elements tr.selected select").GetAttribute("value"));
 
+        int Scrolls() => context.JSInterop.Invocations.Count(i => i.Identifier == "showSelectedRow");
+        var before = Scrolls();
         Click(page, OnTrack(page, 200));
+        Assert.AreEqual(before + 1, Scrolls(), "Scrolled to once for the newly selected track.");
+        page.Find("#show-end-profiles").Change(true);
+        Assert.AreEqual(before + 1, Scrolls(), "Not again while the same track is selected.");
         Assert.AreEqual(string.Empty, page.Find(".track-elements tr.selected select").GetAttribute("value"), "The piece before it is on no track.");
         Assert.IsEmpty(page.FindAll(".module-tracks tr.selected"));
 

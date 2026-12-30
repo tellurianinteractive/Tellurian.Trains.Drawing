@@ -1,5 +1,9 @@
 # Udgivelsesnoter
 
+## Version 0.32.1
+Udgivet 2026-12-30
+- Når du markerer et spor i tegningen, ruller panelerne til dets fremhævede række i panelet *Spor*.
+
 ## Version 0.32.0
 Udgivet 2026-12-30
 - **En del af et spor kan gøres til et stationsspor**, hvor du vil, også på et langt spor, som intet møder, og som **Del** ikke kan dele. Vælg det nye værktøj **Spordel**, eller højreklik på sporet og vælg **Markér en del…**, markér, hvor tog kan holde, eller skriv afstandene, og vælg spor. Resten af sporet forbliver tilsluttet.

@@ -56,6 +56,7 @@ internal sealed class AppTestContext : BunitContext
         Services.AddSingleton<CatalogueProblems>();
         Services.AddSingleton<global::Tellurian.Trains.Drawing.App.Errors.ErrorReports>();
         JSInterop.Mode = JSRuntimeMode.Loose;
+        JSInterop.SetupModule("./Editors/ModuleTracksPane.razor.js").Mode = JSRuntimeMode.Loose;
     }
 
     /// <summary>Chooses the country with the two-letter <paramref name="code"/> in the settings, e.g. SE for the MMM standards.</summary>

@@ -17,6 +17,6 @@ Ruten *Spor* viser sporene på modulen som tog planlegges på, slik en ruteplanl
 
 ## Sporelementer
 
-Hvert sporelement i tegningen er en del av ett spor i listen eller av ingen. Velg spor for hvert element; pek på en rad for å se elementet i tegningen. Raden for et spor som er merket i tegningen, utheves. For å gi bare en del av et element til et spor bruker du verktøyet *Spordel*. En sporveksel deles av sporene som møtes i den: gi den til ett av dem, vanligvis hovedsporet. Sporet på hver side av sporvekslene kan også være en del av hovedsporet; det legges ikke til lengden.
+Hvert sporelement i tegningen er en del av ett spor i listen eller av ingen. Velg spor for hvert element; pek på en rad for å se elementet i tegningen. Raden for et spor som er merket i tegningen, utheves, og panelene ruller til den. For å gi bare en del av et element til et spor bruker du verktøyet *Spordel*. En sporveksel deles av sporene som møtes i den: gi den til ett av dem, vanligvis hovedsporet. Sporet på hver side av sporvekslene kan også være en del av hovedsporet; det legges ikke til lengden.
 
 Avstanden der tog passerer fritt, kommer fra modulens standard og angis i katalogen.
