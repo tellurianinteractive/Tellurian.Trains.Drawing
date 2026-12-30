@@ -8,6 +8,7 @@ Modulet tegnes ud fra sine ender, endeprofiler og spor. I editoren deler du det 
 - **Sektionsgrænse**: klik, hvor modulet er delt; der tilføjes en lige grænse på tværs af sporet. Værktøjet kan ikke bruges, når modulet ikke har en kontur.
 - **Spor**: klik punkterne i et spor, tegnet som en polylinje; se hjælpen til panelet *Spor*.
 - **Omrids**: tegn modulets omrids som en polygon, og sæt endeplader på dets sider; se hjælpen til panelet *Omrids*.
+- **Spordel**: markér en del af et spor, og gør den til et stationsspor; se hjælpen til panelet *Spordel*.
 
 Linjen nederst i panelet fortæller, hvad det valgte værktøj gør.
 
@@ -31,7 +32,7 @@ Drej på musehjulet for at zoome ind eller ud ved markøren, som bliver stående
 
 Tasterne virker overalt på siden, undtagen mens du skriver i et felt.
 
-- **1**–**4** vælger et værktøj i knappernes rækkefølge. **0** viser hele tegningen.
+- **1**–**5** vælger et værktøj i knappernes rækkefølge. **0** viser hele tegningen.
 - **Ctrl+Z** fortryder og **Ctrl+Y** gentager (⌘ på en Mac).
 - **Delete** eller **Backspace** sletter det markerede.
 - **Piletasterne** flytter det markerede 1 mm, med **Skift** 10 mm.

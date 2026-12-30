@@ -17,6 +17,6 @@ The *Tracks* pane lists the tracks of the module that trains are planned on, as 
 
 ## Track elements
 
-Each track element of the drawing is part of one track of the list, or of none. Choose the track for each element; point at a row to see the element in the drawing. A turnout is shared by the tracks that meet in it: give it to one of them, usually the main track. The track on each side of the turnouts can be part of the main track too; it doesn't add to the length.
+Each track element of the drawing is part of one track of the list, or of none. Choose the track for each element; point at a row to see the element in the drawing. The row of a track selected in the drawing is highlighted. To give only a part of an element to a track, use the *Track part* tool. A turnout is shared by the tracks that meet in it: give it to one of them, usually the main track. The track on each side of the turnouts can be part of the main track too; it doesn't add to the length.
 
 The distance at which trains pass freely comes from the module's standard, and is set in the catalogue.

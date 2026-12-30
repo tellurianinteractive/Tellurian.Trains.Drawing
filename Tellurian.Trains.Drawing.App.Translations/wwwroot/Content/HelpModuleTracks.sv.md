@@ -17,6 +17,6 @@ Rutan *Spår* listar de spår på modulen som tåg planeras på, så som en tidt
 
 ## Spårelement
 
-Varje spårelement i ritningen är en del av ett spår i listan, eller av inget. Välj spår för varje element; peka på en rad för att se elementet i ritningen. En växel delas av de spår som möts i den: ge den till ett av dem, vanligen huvudspåret. Spåret på var sida om växlarna kan också vara en del av huvudspåret; det läggs inte till längden.
+Varje spårelement i ritningen är en del av ett spår i listan, eller av inget. Välj spår för varje element; peka på en rad för att se elementet i ritningen. Raden för ett spår som är markerat i ritningen framhävs. För att ge bara en del av ett element till ett spår använder du verktyget *Spårdel*. En växel delas av de spår som möts i den: ge den till ett av dem, vanligen huvudspåret. Spåret på var sida om växlarna kan också vara en del av huvudspåret; det läggs inte till längden.
 
 Avståndet där tåg passerar fritt kommer från modulens standard, och anges i katalogen.

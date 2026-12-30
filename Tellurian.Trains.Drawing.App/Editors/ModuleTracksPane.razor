@@ -16,6 +16,8 @@
     var tracks = module.Tracks.OrderBy(t => t.DisplayOrder).ToList();
     var elements = drawing.TrackElements.Where(e => e is not (BufferStop or Turntable)).ToList();
     var selected = tracks.FirstOrDefault(t => t.Id == _selected);
+    // The station track of the element selected in the drawing, pointed out in the list too.
+    var trackOfSelected = SelectedElement is { } selectedElement ? elements.Find(e => e.Id == selectedElement)?.StationTrackId : null;
 }
 <EditorPane Class="tracks-pane" Title="@T["Tracks"]" Help="ModuleTracks" Problems="Problems(T, module, EndProfiles).Count()">
     @if (tracks.Count > 0)
@@ -26,7 +28,7 @@
                 @foreach (var track in tracks)
                 {
                     var id = track.Id;
-                    <tr class="@(id == _selected ? "selected" : null)">
+                    <tr class="@(id == _selected || id == trackOfSelected ? "selected" : null)">
                         <td><button type="button" class="link track-link" @onclick="() => _selected = id">@(string.IsNullOrWhiteSpace(track.Designation) ? "–" : track.Designation)</button></td>
                         <td class="number track-length">@Metres(track.Length) m</td>
                         <td class="number">@(track.PlatformLength > 0 ? $"{Metres(track.PlatformLength)} m" : "–")</td>
@@ -93,7 +95,7 @@
                     {
                         var element = elements[i];
                         var elementId = element.Id;
-                        <tr @onmouseenter="() => ElementHighlighted.InvokeAsync(elementId)" @onmouseleave="() => ElementHighlighted.InvokeAsync(null)">
+                        <tr class="@(elementId == SelectedElement ? "selected" : null)" aria-current="@(elementId == SelectedElement ? "true" : null)" @onmouseenter="() => ElementHighlighted.InvokeAsync(elementId)" @onmouseleave="() => ElementHighlighted.InvokeAsync(null)">
                             <td>@ElementText(element, i)</td>
                             <td>
                                 <select class="element-track" aria-label="@ElementText(element, i)" value="@(element.StationTrackId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty)"
@@ -136,6 +138,9 @@
 
     /// <summary>Raised with each change, as a command the editor applies.</summary>
     [Parameter] public EventCallback<IEditCommand<ModuleFileContent>> Changed { get; set; }
+
+    /// <summary>The track element selected in the drawing, whose row is highlighted, with that of its station track.</summary>
+    [Parameter] public int? SelectedElement { get; set; }
 
     /// <summary>Raised with the track element to show in the drawing, or null for none.</summary>
     [Parameter] public EventCallback<int?> ElementHighlighted { get; set; }

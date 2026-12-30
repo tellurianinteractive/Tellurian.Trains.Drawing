@@ -1,0 +1,67 @@
+@using System.Globalization
+@using Tellurian.Trains.Drawing.Components.Properties
+@using Tellurian.Trains.Drawing.Editing.Input
+@using Tellurian.Trains.Drawing.Editing.Modules
+
+@* The part of a track marked with the track part tool (MD-8): how far its ends are from the ends of the track, typed or as
+   marked, and which station track it becomes. *@
+<EditorPane Class="track-part-pane" Title="@T["TrackPartPane"]" Help="ModuleTrackPart">
+    @if (Part is { } part && TrackParts.PathOf(Content.Module.Drawing, part.TrackId) is { } path)
+    {
+        var after = path.Length - part.To;
+        var tracks = Content.Module.Tracks.OrderBy(t => t.DisplayOrder).ToList();
+        <p class="detail" id="track-part-length">@T.Format("TrackPartLength", NumberInput.Format(part.Length, 1, CultureInfo.CurrentCulture))</p>
+        <div class="property-grid">
+            <NumberField Id="track-part-before" Label="@T["TrackPartBefore"]" Value="part.From" Min="0" InvalidText="@T["InvalidNumber"]"
+                         ValueChanged="v => Marked.InvokeAsync(part with { From = v })" />
+            <NumberField Id="track-part-after" Label="@T["TrackPartAfter"]" Value="after" Min="0" InvalidText="@T["InvalidNumber"]"
+                         ValueChanged="v => Marked.InvokeAsync(part with { To = path.Length - v })" />
+            <label class="property-label" for="track-part-of">@T["TrackElementOf"]</label>
+            <select id="track-part-of" value="@Chosen" @onchange="e => _chosen = e.Value as string">
+                <option value="@New">@T.Format("NewStationTrack", StationTrackList.FreeDesignation(tracks))</option>
+                @foreach (var track in tracks)
+                {
+                    <option value="@track.Id.ToString(CultureInfo.InvariantCulture)">@track.Designation</option>
+                }
+                <option value="">@T["NoTrack"]</option>
+            </select>
+        </div>
+        <div class="pane-buttons">
+            <button type="button" id="make-track-part" class="primary" @onclick="() => MakeAsync(part)">@T["MakeTrackPart"]</button>
+        </div>
+    }
+    <p class="pane-help">@T["TrackPartHelp"]</p>
+</EditorPane>
+
+@code {
+    private const string New = "new";
+
+    /// <summary>The station track chosen: an id, <see cref="New"/>, or empty for none; a new one until the user chooses.</summary>
+    private string? _chosen;
+
+    /// <summary>The module as edited now.</summary>
+    [Parameter, EditorRequired] public ModuleFileContent Content { get; set; } = default!;
+
+    /// <summary>The part marked, once both its ends are.</summary>
+    [Parameter, EditorRequired] public TrackPart? Part { get; set; }
+
+    /// <summary>Raised with the part as changed by typing.</summary>
+    [Parameter] public EventCallback<TrackPart> Marked { get; set; }
+
+    /// <summary>Raised when the part is to be made, with the id of its station track, which may be new, or null for none.</summary>
+    [Parameter] public EventCallback<(TrackPart Part, int? StationTrackId)> Made { get; set; }
+
+    /// <summary>The choice, as long as its track is in the list.</summary>
+    private string Chosen => _chosen is "" || Content.Module.Tracks.Any(t => t.Id.ToString(CultureInfo.InvariantCulture) == _chosen) ? _chosen! : New;
+
+    private Task MakeAsync(TrackPart part)
+    {
+        int? id = Chosen switch
+        {
+            "" => null,
+            New => StationTrackList.FreeId(Content.Module.Tracks),
+            var chosen => int.Parse(chosen, CultureInfo.InvariantCulture),
+        };
+        return Made.InvokeAsync((part, id));
+    }
+}

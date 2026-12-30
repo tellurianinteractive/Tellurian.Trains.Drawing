@@ -508,6 +508,16 @@
   <data name="TrackMenuProperties" xml:space="preserve"><value>Spor…</value></data>
   <data name="SplitTrack" xml:space="preserve"><value>Del</value></data>
   <data name="SplitTrackHelp" xml:space="preserve"><value>Deler sporet i egne spor mellom stedene der noe møter det: punktene, der andre spor greiner av, enkle og doble kryssveksler, og der det krysser modulens omriss. Ikke ved sporkryss.</value></data>
+  <data name="ModTool_Part" xml:space="preserve"><value>Spordel</value></data>
+  <data name="TrackPartToolHelp" xml:space="preserve"><value>Klikk på et spor der delen begynner, og deretter der den slutter, eller dra mellom de to stedene. De festes til sporets punkter og til stedene der andre spor møter det (Alt: uten festing). Escape forkaster den.</value></data>
+  <data name="MarkTrackPart" xml:space="preserve"><value>Merk en del…</value></data>
+  <data name="MarkTrackPartHelp" xml:space="preserve"><value>Merk en valgfri del av sporet og gjør den til et stasjonsspor, også der ingenting møter sporet.</value></data>
+  <data name="TrackPartPane" xml:space="preserve"><value>Spordel</value></data>
+  <data name="TrackPartBefore" xml:space="preserve"><value>Fra sporets begynnelse</value></data>
+  <data name="TrackPartAfter" xml:space="preserve"><value>Fra sporets slutt</value></data>
+  <data name="NewStationTrack" xml:space="preserve"><value>Nytt spor {0}</value></data>
+  <data name="MakeTrackPart" xml:space="preserve"><value>Del sporet</value></data>
+  <data name="TrackPartHelp" xml:space="preserve"><value>Merk hvor tog kan stå uten å være i veien for tog på andre spor, og velg hvilket spor det er. Resten av sporet forblir tilkoblet.</value></data>
   <data name="JointPointsHelp" xml:space="preserve"><value>Skriv inn punktenes plassering, eller dra dem i tegningen. Et nytt punkt legges til etter det merkede; flytt det for å få grensen til å knekke. Endene blir på modulens kant.</value></data>
   <data name="SectionsHelp" xml:space="preserve"><value>En modul med flere seksjoner deles av seksjonsgrenser. Velg Seksjonsgrense og klikk der modulen er delt, og merk deretter grensen for å angi nøyaktig plassering. Grenser mellom seksjoner passer alltid.</value></data>
   <data name="NoOutlineForSections" xml:space="preserve"><value>Denne modulen har ingen kontur å dele i seksjoner.</value></data>

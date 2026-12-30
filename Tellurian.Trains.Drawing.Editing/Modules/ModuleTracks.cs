@@ -12,6 +12,9 @@ namespace Tellurian.Trains.Drawing.Editing.Modules;
 /// <param name="catalogue">Finds the standard's end profiles that the module doesn't embed.</param>
 public sealed class ModuleTracks(ModuleStandard? standard, Func<Guid, EndProfile?>? catalogue = null)
 {
+    /// <summary>How much shorter than marked a part may be measured before its length is entered, metres: rounding to the millimetre.</summary>
+    private const double LengthTolerance = 0.0015;
+
     /// <summary>
     /// Adds a track with <paramref name="designation"/> last in the list, with <paramref name="id"/> or else the lowest
     /// id that no track has. Trains are planned to use it until the user says otherwise.
@@ -65,6 +68,28 @@ public sealed class ModuleTracks(ModuleStandard? standard, Func<Guid, EndProfile
                 {
                     foreach (var element in copy.Drawing.TrackElements.Where(e => e.Id == elementId)) element.StationTrackId = trackId;
                 }));
+
+    /// <summary>
+    /// Makes <paramref name="part"/> of a track a track element of its own, joined to what is left on either side, and part of
+    /// track <paramref name="trackId"/>, which is added to the list when it isn't there; null for no track, which only divides
+    /// it. The user has marked how far trains can stand, so a track that is only this part is as long as marked: where the
+    /// standard's fouling distance would make it shorter, the length is entered instead of following the drawing.
+    /// </summary>
+    public IEditCommand<ModuleFileContent> MakePart(TrackPart part, int? trackId) =>
+        new EditCommand<ModuleFileContent>("Divide track", content =>
+        {
+            if (TrackParts.Divided(content.Module.Drawing, part, trackId) is not { } drawing) return content;
+            if (trackId is not { } id) return Measured(content with { Module = content.Module.With(m => m.Drawing = drawing) });
+            if (content.Module.Tracks.All(t => t.Id != id)) content = Add(StationTrackList.FreeDesignation(content.Module.Tracks), id).Apply(content);
+            var isWhole = drawing.TrackElements.Count(e => e.StationTrackId == id) == 1;
+            var module = content.Module.With(m => m.Drawing = drawing);
+            if (isWhole) module = WithTrack(module, id, t => t.With(c => c.IsLengthEntered = false));
+            var measured = Measured(content with { Module = module });
+            var marked = StationTrackMeasurement.Metres(TrackParts.PathOf(drawing, part.TrackId)!.Length);
+            return isWhole && measured.Module.Tracks.First(t => t.Id == id).Length < marked - LengthTolerance
+                ? SetLength(id, marked).Apply(measured)
+                : measured;
+        });
 
     /// <summary>The module with its tracks measured again, e.g. after its shape was changed.</summary>
     public ModuleFileContent Measured(ModuleFileContent content)

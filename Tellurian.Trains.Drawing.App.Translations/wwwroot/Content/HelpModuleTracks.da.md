@@ -17,6 +17,6 @@ Ruden *Spor* viser de spor på modulet, som tog planlægges på, sådan som en k
 
 ## Sporelementer
 
-Hvert sporelement i tegningen er en del af ét spor i listen eller af intet. Vælg spor for hvert element; peg på en række for at se elementet i tegningen. Et sporskifte deles af de spor, der mødes i det: giv det til et af dem, normalt hovedsporet. Sporet på hver side af sporskifterne kan også være en del af hovedsporet; det lægges ikke til længden.
+Hvert sporelement i tegningen er en del af ét spor i listen eller af intet. Vælg spor for hvert element; peg på en række for at se elementet i tegningen. Rækken for et spor, der er markeret i tegningen, fremhæves. For kun at give en del af et element til et spor bruger du værktøjet *Spordel*. Et sporskifte deles af de spor, der mødes i det: giv det til et af dem, normalt hovedsporet. Sporet på hver side af sporskifterne kan også være en del af hovedsporet; det lægges ikke til længden.
 
 Afstanden, hvor tog passerer frit, kommer fra modulets standard og angives i kataloget.

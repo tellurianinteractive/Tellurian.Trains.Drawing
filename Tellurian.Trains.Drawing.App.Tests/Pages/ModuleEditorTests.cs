@@ -126,6 +126,39 @@ public sealed class ModuleEditorTests
     }
 
     [TestMethod]
+    public void APartOfATrackIsMarkedFromItsMenuMadeAStationTrackAndHighlightedInTheTracksPane()
+    {
+        using var context = new AppTestContext();
+        var page = OpenStraightModule(context, isStation: false);
+        Module Current() => page.FindComponent<ModuleEditor>().Instance.Current!.Module;
+
+        RightClick(page, OnTrack(page, 1000), new(120, 80));
+        Assert.IsTrue(page.Find("#track-menu-split").HasAttribute("disabled"), "Nothing meets the track.");
+        page.Find("#track-menu-part").Click();
+        Assert.IsEmpty(page.FindAll("#track-menu"));
+        Click(page, OnTrack(page, 400));
+        Assert.IsEmpty(page.FindAll("#make-track-part"), "Only its start is chosen.");
+        Click(page, OnTrack(page, 1500));
+        Assert.HasCount(2, page.FindAll(".editor-track-part-end"));
+        page.Find("#track-part-after").Change("600");
+        page.Find("#make-track-part").Click();
+
+        Assert.HasCount(3, Current().Drawing.TrackElements);
+        Assert.AreEqual(1.0, Current().Tracks.Single().Length, 1e-9);
+        Assert.IsEmpty(page.FindAll(".track-part-pane"), "Back to selecting, with the part selected.");
+        Assert.HasCount(1, page.FindAll(".module-tracks tr.selected"));
+        Assert.AreEqual("1", page.Find(".track-elements tr.selected select").GetAttribute("value"));
+
+        Click(page, OnTrack(page, 200));
+        Assert.AreEqual(string.Empty, page.Find(".track-elements tr.selected select").GetAttribute("value"), "The piece before it is on no track.");
+        Assert.IsEmpty(page.FindAll(".module-tracks tr.selected"));
+
+        page.Find("#undo").Click();
+        Assert.HasCount(1, Current().Drawing.TrackElements, "One step back undoes it all.");
+        Assert.IsEmpty(Current().Tracks);
+    }
+
+    [TestMethod]
     public void ASlipFollowsItsCrossingWhileATrackIsDragged()
     {
         using var context = new AppTestContext();

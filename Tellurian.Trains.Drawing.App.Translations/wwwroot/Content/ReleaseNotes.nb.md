@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.32.0
+Utgitt 2026-12-30
+- **En del av et spor kan gjøres til et stasjonsspor**, hvor du vil, også på et langt spor som ingenting møter, og som **Del** ikke kan dele. Velg det nye verktøyet **Spordel**, eller høyreklikk på sporet og velg **Merk en del…**, merk hvor tog kan stå, eller skriv inn avstandene, og velg spor. Resten av sporet forblir tilkoblet.
+- Sporet som er merket i tegningen, utheves i panelet *Spor*.
+
 ## Versjon 0.31.1
 Utgitt 2026-12-30
 - En kurvemodul kan åpnes igjen etter at seksjonene er endret eller den er tegnet på nytt. Noen ble lagret, men kunne deretter ikke åpnes og ga en feil; nå kan de åpnes som de er, og ingenting er gått tapt.

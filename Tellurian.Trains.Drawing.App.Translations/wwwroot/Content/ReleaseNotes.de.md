@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.32.0
+Veröffentlicht am 2026-12-30
+- **Ein Abschnitt eines Gleises kann zu einem Bahnhofsgleis gemacht werden**, wo du willst, auch auf einem langen Gleis, auf das nichts trifft und das **Teilen** nicht teilen kann. Wähle das neue Werkzeug **Gleisabschnitt**, oder klicke mit der rechten Maustaste auf das Gleis und wähle **Abschnitt markieren…**, markiere, wo Züge stehen können, oder gib die Abstände ein, und wähle das Gleis. Der Rest des Gleises bleibt daran angeschlossen.
+- Das in der Zeichnung ausgewählte Gleis wird im Bereich *Gleise* hervorgehoben.
+
 ## Version 0.31.1
 Veröffentlicht am 2026-12-30
 - Ein Kurvenmodul lässt sich wieder öffnen, nachdem seine Segmente geändert wurden oder es neu gezeichnet wurde. Manche wurden gespeichert, ließen sich danach aber nur mit einem Fehler öffnen; jetzt öffnen sie sich, wie sie sind, und nichts ist verloren gegangen.

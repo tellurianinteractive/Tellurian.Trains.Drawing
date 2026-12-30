@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.32.0
+Utgiven 2026-12-30
+- **En del av ett spår kan göras till ett stationsspår**, var du vill, även på ett långt spår som inget möter och som **Dela** inte kan dela. Välj det nya verktyget **Spårdel**, eller högerklicka på spåret och välj **Markera en del…**, markera var tåg kan stå, eller skriv avstånden, och välj spår. Resten av spåret förblir anslutet till det.
+- Spåret som är markerat i ritningen framhävs i panelen *Spår*.
+
 ## Version 0.31.1
 Utgiven 2026-12-30
 - En kurvmodul kan öppnas igen efter att dess sektioner har ändrats eller den har ritats om. Vissa sparades men gick sedan inte att öppna utan gav ett fel; nu går de att öppna som de är, och inget har gått förlorat.

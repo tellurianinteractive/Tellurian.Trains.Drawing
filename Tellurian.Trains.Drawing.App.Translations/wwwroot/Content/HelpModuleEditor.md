@@ -8,6 +8,7 @@ The module is drawn from its end plates, end profiles and track. In the editor y
 - **Section divider**: click where the module is divided; a straight divider is added across the track there. The tool can't be used when the module has no outline.
 - **Track**: click the points of a track, drawn as a polyline; see the help of the *Track* pane.
 - **Outline**: draw the module's outline as a polygon, and put end plates on its sides; see the help of the *Outline* pane.
+- **Track part**: mark a part of a track and make it a station track; see the help of the *Track part* pane.
 
 The line at the bottom of the pane tells what the chosen tool does.
 
@@ -31,7 +32,7 @@ Turn the mouse wheel to zoom in or out at the pointer, which stays in place; on 
 
 The keys work wherever you are on the page, except while you type in a field.
 
-- **1**–**4** choose a tool, in the order of the buttons. **0** shows the whole drawing.
+- **1**–**5** choose a tool, in the order of the buttons. **0** shows the whole drawing.
 - **Ctrl+Z** undoes and **Ctrl+Y** redoes (⌘ on a Mac).
 - **Delete** or **Backspace** deletes what is selected.
 - **Arrow keys** move what is selected 1 mm, with **Shift** 10 mm.

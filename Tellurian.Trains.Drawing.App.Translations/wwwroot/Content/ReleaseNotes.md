@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.32.0
+Released 2026-12-30
+- **A part of a track can be made a station track**, wherever you like, also on a long track that nothing meets and that **Split** can't divide. Choose the new tool **Track part**, or right-click the track and choose **Mark a part…**, mark where trains can stand, or type the distances, and choose the track. The rest of the track stays joined to it.
+- The track selected in the drawing is highlighted in the *Tracks* pane.
+
 ## Release 0.31.1
 Released 2026-12-30
 - A curved module can be opened again after its sections were changed or it was drawn anew. Some were saved but then failed to open with an error; they open now as they are, with nothing lost.
