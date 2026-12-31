@@ -128,8 +128,9 @@ other track reaches is a section divider, going on straight through the turntabl
 
 A module with two end plates gets a main path, its centre line, when the plates show it: a straight when they face each
 other in line, a single curve of one radius when they are at an angle and equally far from the corner the curve turns
-round. Its measures (length, straight, radius, angle, width) are taken along it, and the Module Registry takes them on
-upload. Other shapes get no main path, and the Registry keeps the measures it has.
+round, or a straight and a curve when the tracks follow them. Its measures (length, straight, radius, angle, width) are
+taken along it, and the Module Registry takes them on upload. Other shapes get no main path: the Registry then refers to
+the drawing for the dimensions, or keeps those entered when they fit the drawn length.
 
 The module's name is the file's name. Each file gives one module.
 

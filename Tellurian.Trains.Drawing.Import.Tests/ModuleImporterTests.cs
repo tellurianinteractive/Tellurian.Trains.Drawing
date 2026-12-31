@@ -63,6 +63,26 @@ public sealed class ModuleImporterTests
     }
 
     [TestMethod]
+    public void AStraightAndACurveGetAMainPathThatTheTrackFollows()
+    {
+        var main = new PathBuilder(Pose.Origin).Straight(400).Curve(2000, 30).Build();
+        List<Point> right = [.. main.Offset(-250).Tessellate(0.1).Points], left = [.. main.Offset(250).Tessellate(0.1).Points];
+        List<Point> outline = [.. right, .. Enumerable.Reverse(left), right[0]];
+        var drawing = new CadDrawing { Lines = [.. LinesOf(outline), .. LinesOf([.. main.Tessellate(0.1).Points])] };
+
+        var module = ModuleImporter.Import(drawing, "Curve").Module!;
+
+        var dimensions = ModuleRegistryDimensions.From(module.Drawing, _ => null);
+        Assert.AreEqual(ModuleShape.Regular, dimensions.Shape);
+        Assert.AreEqual(400, dimensions.Straight!.Value, 5);
+        Assert.AreEqual(2000, dimensions.Radius!.Value, 20);
+        Assert.AreEqual(30, dimensions.Angle!.Value, 0.1);
+        Assert.IsNotNull(module.Drawing.MainPath);
+
+        static IEnumerable<CadLine> LinesOf(List<Point> points) => points.Zip(points.Skip(1), (from, to) => new CadLine(from, to, "0"));
+    }
+
+    [TestMethod]
     public void MunkerodIsAStraightStationOfTenSections()
     {
         var result = SampleDrawings.Import(SampleDrawings.Munkerod);

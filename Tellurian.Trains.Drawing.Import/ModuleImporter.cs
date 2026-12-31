@@ -79,8 +79,9 @@ public static class ModuleImporter
             TrackElements = WithTurntables(Tracks(recognized, turntables, Moved), turntables, Moved),
             OperatorSpaces = [.. recognized.WorkAreas.Select(area => new OperatorSpace { Area = PathDrawing.Polyline(area.Select(Moved), isClosed: true) })],
         };
-        if (MainPathFinder.Find(moduleDrawing.EndPlates) is { } main) moduleDrawing.MainPath = PathDrawing.From(main);
         moduleDrawing.NumberTrackElements();
+        // The module's measures are taken along it; the Module Registry finds it the same way in drawings without one.
+        if (ModuleMainPath.Of(moduleDrawing) is { } main) moduleDrawing.MainPath = PathDrawing.From(main);
         moduleDrawing = WithSections(moduleDrawing, recognized.Dividers.Select(d => d.Select(Moved).ToList()), findings);
 
         if (cleaned.RemovedShapes > 0)
