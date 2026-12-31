@@ -617,6 +617,32 @@ public sealed class LayoutPlacingTests
             texts.Finding(new(LayoutFindingCode.TooFewLegs, alfa, Point.Origin, beta, first, OtherExit: second)), "not about the end profiles");
     }
 
+    /// <summary>Connected modules are drawn as one element named by their line's id, and a floating label as one named by its module's id.</summary>
+    [TestMethod]
+    public void AFloatingLabelOfAModuleWithTheSameIdAsALineIsShown()
+    {
+        using var context = new AppTestContext();
+        var plan = DrawingFileSerializer.DeserializeLayoutDrawing(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Grimslöv H0.layoutdrawing.json")));
+        plan.Layout.CompleteEnds();
+        LayoutPlanCommands.FreeUnplaced(plan);
+        // The main line with the id of one of the modules placed.
+        var anchor = plan.Anchors[0];
+        var id = LayoutScene.Of(plan).Modules.First(m => plan.Layout.Lines.All(l => l.Id != m.Id)).Id;
+        plan.Layout.Lines.Single(l => l.Id == anchor.LineId).Id = id;
+        anchor.LineId = id;
+        var modules = LayoutScene.Of(plan).Modules;
+        Assert.IsTrue(modules.Any(m => m.Group == id) && modules.Any(m => m.Id == id));
+        LayoutDrawing With(ModuleLabelPlacement placement) => LayoutPlanCommands.SetLabelPlacement(id, placement).Apply(plan);
+        var (without, with) = (With(ModuleLabelPlacement.OnModule), With(ModuleLabelPlacement.Floating));
+
+        var shown = context.Render<LayoutPlanContent>(p => p.Add(c => c.Plan, without).Add(c => c.Scene, LayoutScene.Of(without)));
+        Assert.IsEmpty(shown.FindAll($"[data-label='{id}']"));
+        shown.Render(p => p.Add(c => c.Plan, with).Add(c => c.Scene, LayoutScene.Of(with)));
+
+        Assert.HasCount(1, shown.FindAll($"[data-label='{id}']"));
+        Assert.HasCount(modules.Select(m => m.Group).Distinct().Count(), shown.FindAll(".layout-group"));
+    }
+
     [TestMethod]
     public void AnEndOnTheLowerSideIsCalledByItsLetterOnly()
     {

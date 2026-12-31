@@ -59,7 +59,7 @@
 }
 @foreach (var group in Scene.Modules.GroupBy(m => m.Group))
 {
-    <g @key="group.Key" class="layout-group" transform="@(group.Key == MovingGroup ? Matrix(Movement) : null)">
+    <g @key="@($"connected-{group.Key}")" class="layout-group" transform="@(group.Key == MovingGroup ? Matrix(Movement) : null)">
         @* The module groups: a band around their modules, under them (HP-25). Opaque in a group that is see-through as a whole, so that the modules' bands look like one. *@
         @if (ShowsModuleGroups)
         {
@@ -90,7 +90,7 @@
 @foreach (var label in Scene.Labels.Select(Shown))
 {
     var (box, anchor) = (label.Box, label.Anchor);
-    <g @key="label.ModuleId" class="@($"lm-label{(SelectedIds.Contains(label.ModuleId) ? " selected" : null)}{(label.Overlaps ? " overlaps" : null)}")" data-label="@label.ModuleId">
+    <g @key="@($"label-{label.ModuleId}")" class="@($"lm-label{(SelectedIds.Contains(label.ModuleId) ? " selected" : null)}{(label.Overlaps ? " overlaps" : null)}")" data-label="@label.ModuleId">
         <line class="lm-label-line" x1="@SvgPath.Number(anchor.X)" y1="@SvgPath.Number(anchor.Y)" x2="@SvgPath.Number(box.Center.X)" y2="@SvgPath.Number(box.Center.Y)" />
         <circle class="lm-label-anchor" cx="@SvgPath.Number(anchor.X)" cy="@SvgPath.Number(anchor.Y)" r="@SvgPath.Number(label.TitleSize / 5)" />
         <rect class="lm-label-frame" x="@SvgPath.Number(box.Min.X)" y="@SvgPath.Number(box.Min.Y)" width="@SvgPath.Number(box.Width)" height="@SvgPath.Number(box.Height)" rx="@SvgPath.Number(label.TitleSize / 4)" />

@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Version 0.32.2
+Veröffentlicht am 2026-12-31
+- Eine Layoutzeichnung mit mehreren Linien, die nicht miteinander verbunden sind, lässt sich wieder öffnen. Manche gaben beim Öffnen einen Fehler, je nachdem, welche Module ihren Namen in einer Beschriftung daneben hatten; nichts darin ist verloren gegangen.
+- Ein importiertes Modul, das aus einer Geraden und einer anschließenden Kurve besteht oder umgekehrt, erhält seine Maße (Länge, Gerade, Radius, Winkel und Breite), wenn die Gleise dieser Form folgen.
+
 ## Version 0.32.1
 Veröffentlicht am 2026-12-30
 - Wenn du in der Zeichnung ein Gleis auswählst, scrollen die Bereiche zu seiner hervorgehobenen Zeile im Bereich *Gleise*.

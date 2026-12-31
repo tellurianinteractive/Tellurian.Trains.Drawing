@@ -1,5 +1,10 @@
 # Release Notes
 
+## Release 0.32.2
+Released 2026-12-31
+- A layout drawing with several lines that aren't joined to each other opens again. Some failed to open with an error, depending on which modules had their name in a label beside them; nothing in them was lost.
+- An imported module that is a straight followed by a curve, or a curve followed by a straight, gets its measures (length, straight, radius, angle and width) when its tracks follow that shape.
+
 ## Release 0.32.1
 Released 2026-12-30
 - When you select a track in the drawing, the panes scroll to its highlighted row in the *Tracks* pane.

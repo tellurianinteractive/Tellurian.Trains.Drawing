@@ -1,5 +1,10 @@
 # Versjonsmerknader
 
+## Versjon 0.32.2
+Utgitt 2026-12-31
+- En layouttegning med flere linjer som ikke er koblet til hverandre, kan åpnes igjen. Noen ga en feil når de ble åpnet, avhengig av hvilke moduler som hadde navnet i en etikett ved siden av; ingenting i dem er gått tapt.
+- En importert modul som er en rett del etterfulgt av en kurve, eller omvendt, får målene sine (lengde, rett, radius, vinkel og bredde) når sporene følger den formen.
+
 ## Versjon 0.32.1
 Utgitt 2026-12-30
 - Når du merker et spor i tegningen, ruller panelene til den uthevede raden i panelet *Spor*.

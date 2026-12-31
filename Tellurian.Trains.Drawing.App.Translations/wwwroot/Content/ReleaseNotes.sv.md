@@ -1,5 +1,10 @@
 # Versionsinformation
 
+## Version 0.32.2
+Utgiven 2026-12-31
+- En layoutritning med flera linjer som inte är anslutna till varandra går att öppna igen. Vissa gav ett fel när de öppnades, beroende på vilka moduler som hade namnet i en etikett bredvid; inget i dem har gått förlorat.
+- En importerad modul som är en raksträcka följd av en kurva, eller tvärtom, får sina mått (längd, rakt, radie, vinkel och bredd) när spåren följer den formen.
+
 ## Version 0.32.1
 Utgiven 2026-12-30
 - När du markerar ett spår i ritningen rullas panelerna till dess framhävda rad i panelen *Spår*.
